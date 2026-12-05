@@ -45,8 +45,8 @@ percent/bar for Telegram reports derive from this file (§T5).
 
 # ADDENDUM R — execute research & learning (R1–R11)
 
-- [ ] R0.1 Extend task.md with R1–R11 (this section); record AD-013 correction in docs/decisions.md (build≠execution)
-- [ ] R0.2 Send §T-format Telegram report announcing research execution start
+- [x] R0.1 Extend task.md with R1–R11 (this section); record AD-013 correction in docs/decisions.md (build≠execution)
+- [x] R0.2 Send §T-format Telegram report announcing research execution start
 - [ ] R1.1 Fetch + extract teachable RULES from BabyPips School, Quantpedia, CME Group Education, TradingwithRayner, SMB blog, TradingView public script descriptions (hypotheses only)
 - [ ] R1.2 YouTube transcripts of seed channels; on blocker record verbatim in task.md "Broke" and use channel written articles
 - [ ] R1.3 Books: published concepts with citations (Elder triple-screen + 2%/6%; Murphy MA/ADX filters; Brooks pullback/breakout; Douglas discipline; ICT sweep/FVG/OB) — no pirated text
