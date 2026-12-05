@@ -1,0 +1,82 @@
+chart-surgeon demo run — 2026-12-05 13:00 UTC
+====================================================================
+
+Chart Surgery snapshot (synthetic EURUSD, W1->M5)
+  bias: {'W1': 'up', 'D1': 'up', 'H4': 'up', 'H1': 'up', 'M15': 'range', 'M5': 'range'}
+  direction_hint: long | trigger: none
+  zones: 30 marked (demand, supply)
+  strategy zone-retest      -> long (conf 0.70)
+  strategy break-retest     -> long (conf 0.60)
+  strategy liquidity-sweep  -> no-opinion (conf 0.00)
+  strategy trend-pullback   -> no-opinion (conf 0.00)
+
+--------------------------------------------------------------------
+PASS candidate (Example A symbol S1, 9/11 gates)
+--------------------------------------------------------------------
+PASS S1 -> long (gates passed 9/11, threshold 8)
+  [PASS] G1: Regime & trend alignment — top-down bias {'W1': 'up', 'D1': 'up', 'H4': 'up', 'H1': 'up', 'M15': 'up', 'M5': 'up'} aligns with long
+  [PASS] G2: Setup quality & zone confluence — zones=[demand] evidence=['displacement', 'fvg']
+  [PASS] G3: Multi-TF confluence — zone_tf=H1 trigger_tf=M5
+  [PASS] G4: Reward:Risk >= min — R:R 5.00 vs min 3.00
+  [PASS] G5: Cost feasibility — EV after costs (0.1200) > 2x costs (0.0800)
+  [PASS] G6: News/event filter — news_mode=False blocked=False
+  [FAIL] G7: Session & liquidity quality — quality=0.4 vs min 0.50
+  [PASS] G8: Correlation & total exposure — open+new risk 0.0500 vs cap 0.3000; correlated open=none
+  [PASS] G9: Strategy consensus — 2 independent strategies agree (2 required)
+  [PASS] G10: Money-management fit — risk $0.0500 <= allowed $0.0500; margin $1.0000 <= free $5.0000
+  [FAIL] G11: Sentiment/positioning alignment — positioning score 0.40
+  note: passed 9/11 gates (threshold 8)
+
+--------------------------------------------------------------------
+WAIT candidate (patience is a feature)
+--------------------------------------------------------------------
+WAIT GBPUSD -> long (gates passed 7/11, threshold 8)
+  [PASS] G1: Regime & trend alignment — top-down bias {'W1': 'up', 'D1': 'up', 'H4': 'up', 'H1': 'up', 'M15': 'up', 'M5': 'up'} aligns with long
+  [FAIL] G2: Setup quality & zone confluence — zones=[SR] evidence=none
+  [PASS] G3: Multi-TF confluence — zone_tf=H1 trigger_tf=M5
+  [PASS] G4: Reward:Risk >= min — R:R 3.00 vs min 3.00
+  [PASS] G5: Cost feasibility — EV after costs (0.0500) > 2x costs (0.0400)
+  [PASS] G6: News/event filter — news_mode=False blocked=False
+  [FAIL] G7: Session & liquidity quality — quality=0.3 vs min 0.50
+  [FAIL] G8: Correlation & total exposure — open+new risk 0.0500 vs cap 0.3000; correlated open=['corr']
+  [PASS] G9: Strategy consensus — 2 independent strategies agree (2 required)
+  [PASS] G10: Money-management fit — risk $0.0500 <= allowed $0.0500; margin $0.5000 <= free $5.0000
+  [FAIL] G11: Sentiment/positioning alignment — positioning score 0.20
+  note: passed 7/11 gates (threshold 8) — patience is a feature; WAIT/NO-TRADE is a first-class output
+  note: failing gates: G2, G7, G8, G11
+
+--------------------------------------------------------------------
+BLOCK candidate (R:R below user minimum)
+--------------------------------------------------------------------
+BLOCK USDJPY -> long (gates passed 8/11, threshold 8)
+  HARD BLOCK: hard block: R:R 1.50 below user minimum 3.00
+  HARD BLOCK: hard block: cost-infeasibility (EV after costs (0.0175) <= 2x costs (0.0400) -> cost-infeasible)
+  [PASS] G1: Regime & trend alignment — top-down bias {'W1': 'up', 'D1': 'up', 'H4': 'up', 'H1': 'up', 'M15': 'up', 'M5': 'up'} aligns with long
+  [PASS] G2: Setup quality & zone confluence — zones=[demand] evidence=['displacement', 'fvg']
+  [PASS] G3: Multi-TF confluence — zone_tf=H1 trigger_tf=M5
+  [FAIL] G4: Reward:Risk >= min — R:R 1.50 vs min 3.00
+  [FAIL] G5: Cost feasibility — EV after costs (0.0175) <= 2x costs (0.0400) -> cost-infeasible
+  [PASS] G6: News/event filter — news_mode=False blocked=False
+  [PASS] G7: Session & liquidity quality — quality=0.9 vs min 0.50
+  [PASS] G8: Correlation & total exposure — open+new risk 0.0500 vs cap 0.3000; correlated open=none
+  [PASS] G9: Strategy consensus — 2 independent strategies agree (2 required)
+  [PASS] G10: Money-management fit — risk $0.0500 <= allowed $0.0500; margin $0.5000 <= free $5.0000
+  [FAIL] G11: Sentiment/positioning alignment — positioning score 0.40
+  note: hard blocks are non-overridable (§5)
+  note: hard block: R:R 1.50 below user minimum 3.00
+  note: hard block: cost-infeasibility (EV after costs (0.0175) <= 2x costs (0.0400) -> cost-infeasible)
+
+--------------------------------------------------------------------
+Money manager allocation (Example A)
+--------------------------------------------------------------------
+S1 rank 1 — long — 3 layer(s), EV/$risk 2.0688
+   layer share 40% | prob 0.70 | entry 100.0000 | SL 99.5000 | TP 102.5000 | notional $4.0000 | EV $0.0480
+   layer share 35% | prob 0.60 | entry 100.2000 | SL 99.5988 | TP 103.2060 | notional $2.9167 | EV $0.0338
+   layer share 25% | prob 0.55 | entry 100.4000 | SL 99.6972 | TP 103.9140 | notional $1.7857 | EV $0.0216
+S2 rank 2 — long — 1 layer(s), EV/$risk 1.7286
+   layer share 100% | prob 0.55 | entry 200.0000 | SL 198.6000 | TP 207.0000 | notional $7.1429 | EV $0.0864
+S3 rank 3 — long — 1 layer(s), EV/$risk 1.5000
+   layer share 100% | prob 0.50 | entry 300.0000 | SL 297.6000 | TP 312.0000 | notional $6.2500 | EV $0.0750
+dropped S4 — notional $1.2500 below broker min $1.40
+
+margin used: $2.2095 of $5.00 equity; concurrent trades: 3

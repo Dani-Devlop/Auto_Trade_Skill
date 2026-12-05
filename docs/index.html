@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chart-surgeon · Auto_Trade_Skill</title>
+<style>
+  :root {
+    --bg: #0e1117;
+    --panel: #161b26;
+    --border: #2a3142;
+    --text: #e6e8ee;
+    --muted: #9aa3b5;
+    --accent: #4da3ff;
+    --warn-bg: #2b1d1d;
+    --warn-border: #b3563f;
+    --warn-text: #f0b9a5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 3rem 1.5rem;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { margin-bottom: 2rem; }
+  h1 { font-size: 2rem; letter-spacing: -0.02em; }
+  h1 .sub { color: var(--muted); font-weight: 500; }
+  p.desc { color: var(--muted); margin-top: 0.75rem; max-width: 60ch; }
+  .warning {
+    margin: 1.5rem 0 2.5rem;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  .warning strong { color: #ffd9c9; }
+  h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin: 2.25rem 0 1rem;
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 { font-size: 1rem; color: var(--accent); margin-bottom: 0.35rem; }
+  .card p { font-size: 0.85rem; color: var(--muted); }
+  .links { margin-top: 0.5rem; }
+  .links a {
+    display: inline-block;
+    margin-right: 1.25rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .links a:hover { text-decoration: underline; }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>chart-surgeon <span class="sub">· Auto_Trade_Skill</span></h1>
+      <p class="desc">A general-purpose, free, open-source (MIT) AI trading skill for Claude Code, Claude Desktop, and any skill-capable agent. Multi-timeframe Chart Surgery (W1 to M1), an 11-gate confirmation engine, cost-first feasibility checks, layered bracket sizing, and full journaling. Python 3.12, standard library only, offline, paper trading by default.</p>
+    </header>
+
+    <div class="warning">
+      <strong>Educational software — not financial advice.</strong>
+      Most day traders lose money. Do not trade with money you cannot afford to lose.
+      Live mode is off by default and gated behind a promotion ladder.
+    </div>
+
+    <h2>Repository</h2>
+    <div class="links">
+      <a href="https://github.com/Dani-Devlop/Auto_Trade_Skill">GitHub — Dani-Devlop/Auto_Trade_Skill</a>
+      <a href="https://github.com/Dani-Devlop/Auto_Trade_Skill/blob/main/README.md">README</a>
+      <a href="https://github.com/Dani-Devlop/Auto_Trade_Skill/blob/main/LICENSE">License (MIT)</a>
+    </div>
+
+    <h2>Docs</h2>
+    <div class="cards">
+      <a class="card" href="gates.md">
+        <h3>Gates</h3>
+        <p>Full G1–G12 specification: pass conditions, hard blocks, EV formula, strictness thresholds, and G12 source scoring.</p>
+      </a>
+      <a class="card" href="money.md">
+        <h3>Money Management</h3>
+        <p>Cost-adjusted EV ranking, layer share policy, fixed-fractional × half-Kelly sizing, tiny-account rule, and the drawdown de-risk ladder.</p>
+      </a>
+      <a class="card" href="curriculum.md">
+        <h3>Curriculum</h3>
+        <p>Learning pipeline: extract rule candidates from seed sources, backtest with ≥ 200 occurrences, promote or retire.</p>
+      </a>
+      <a class="card" href="promotion.md">
+        <h3>Promotion Ladder</h3>
+        <p>Backtest → paper (≥ 150 trades, win rate ≥ 55%, PF ≥ 1.5, DD ≤ 15%) → live at 25% risk → gradual scale-up.</p>
+      </a>
+      <a class="card" href="decisions.md">
+        <h3>Decisions</h3>
+        <p>Append-only architecture decision log documenting interpretation choices and their rationale.</p>
+      </a>
+    </div>
+
+    <footer>MIT License · Author: Dani-Devlop · Not financial advice</footer>
+  </div>
+</body>
+</html>
