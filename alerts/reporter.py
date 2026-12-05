@@ -116,20 +116,61 @@ def report_from_task_md(extra_lines: list[str] | None = None,
 
 
 # ---- sending (T2, T8) --------------------------------------------------------
+TG_LIMIT = 3800  # safe under Telegram's 4096-char hard limit
+
+
+def _chunk(text: str, limit: int = TG_LIMIT) -> list[str]:
+    """Split text into <=limit-char chunks at line boundaries (part n/N)."""
+    if len(text) <= limit:
+        return [text]
+    lines, parts, cur = text.splitlines(keepends=True), [], ""
+    for ln in lines:
+        while len(ln) > limit:  # single overlong line: hard-split
+            parts.append(cur)
+            cur = ""
+            parts.append(ln[:limit])
+            ln = ln[limit:]
+        if len(cur) + len(ln) > limit:
+            parts.append(cur)
+            cur = ln
+        else:
+            cur += ln
+    if cur.strip():
+        parts.append(cur)
+    if len(parts) > 1:
+        parts = [p + "(part %d/%d)" % (i + 1, len(parts)) if i == len(parts) - 1
+                 else p.rstrip("\n") + "\n(cont.)" for i, p in enumerate(parts)]
+    return parts
+
+
 def send_telegram(text: str, bot_token: str | None = None, chat_id: str | None = None,
                   retry_wait_seconds: int = 60, _sleep=time.sleep) -> dict:
     """Direct HTTPS POST. Scrubs secrets (S8). Retries once after 60s (T8).
+    Chunks long reports into multiple messages (Telegram 4096-char limit).
     Returns dict {ok: bool, status/error}. NEVER raises, NEVER blocks builds.
     """
     token = bot_token or _env_value("TELEGRAM_BOT_TOKEN")
     chat = chat_id or _env_value("TELEGRAM_OWNER_CHAT_ID")
-    payload = scrub(text)
     if not token or not chat:
         return {"ok": False, "error": "missing TELEGRAM_BOT_TOKEN or TELEGRAM_OWNER_CHAT_ID"}
+    chunks = _chunk(scrub(text))
+    first_error = None
+    for chunk in chunks:
+        res = _send_one(chunk, token, chat, retry_wait_seconds, _sleep)
+        if not res["ok"]:
+            if first_error is None:
+                first_error = res
+    if first_error is not None:
+        return first_error
+    return {"ok": True, "status": 200, "messages": len(chunks)}
+
+
+def _send_one(payload_text: str, token: str, chat: str,
+              retry_wait_seconds: int, _sleep=time.sleep) -> dict:
     url = "https://api.telegram.org/bot%s/sendMessage" % token
     data = urllib.parse.urlencode({
         "chat_id": chat,
-        "text": payload,
+        "text": payload_text,
         "disable_web_page_preview": "true",
     }).encode()
     attempts = [0, retry_wait_seconds]
