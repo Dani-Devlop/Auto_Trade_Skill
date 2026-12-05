@@ -1,1 +1,276 @@
-# Auto_Trade_Skill
+# chart-surgeon · Auto_Trade_Skill
+
+A general-purpose, free, open-source (MIT) AI trading skill for Claude Code, Claude Desktop, and any skill-capable agent. No signup, no paid API by default. Python 3.12, standard library only, fully offline. **Paper trading by default — the skill never places a live order without your explicit typed approval.**
+
+> **WARNING — EDUCATIONAL SOFTWARE, NOT FINANCIAL ADVICE.**
+>
+> Most day traders lose money. Do not trade with money you cannot afford to lose.
+> Live mode is **OFF** by default and gated behind a promotion ladder (see [docs/promotion.md](docs/promotion.md)).
+> Nothing in this repository is a recommendation to buy or sell any instrument. This skill is built
+> to demonstrate disciplined process — analysis, gating, costing, sizing, journaling — not to promise profit.
+
+---
+
+## Core doctrine
+
+- **Patience is a feature.** WAIT / NO-TRADE is a first-class output, never a failure state. Most bars deserve no trade.
+- **Never trust external performance claims.** Every signal, rule, and strategy passes our own backtests before it can be traded. Claims are inputs, not evidence.
+- **Costs everywhere.** Any trade whose expected profit after costs does not exceed 2x total costs is rejected (G5).
+- **No-lose-entry.** Enter only with positive expected value after costs and a known invalidation level; cut losers fast; never average down; never move a stop against an open position.
+- **Forex majors + XAUUSD first.** Crypto comes later, behind funding-rate gates.
+- **Chart Surgery.** Multi-timeframe top-down analysis W1 → D1 → H4 → H1 → M15 → M5 → M1: bias, zones, triggers, invalidation.
+- **Price action is the core.** ICT/SMC concepts are used as confluence evidence only, never as standalone triggers.
+- **Log everything.** Every candidate, gate score, WAIT, and BLOCK is journaled — including the trades not taken.
+
+## Architecture
+
+```
+                       ┌──────────────────────┐
+                       │     onboarding       │  17 questions
+                       └──────────┬───────────┘
+                                  ▼
+                        trader/config.json
+                                  │
+                                  ▼
+                       ┌──────────────────────┐
+                       │      scheduler       │  24/7 loop, AUTO session, calendar
+                       └──────────┬───────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │    market-regime     │  trend / bias / range (EMA, ATR)
+                       └──────────┬───────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │    chart-surgery     │  W1 → M1 top-down zones
+                       └──────────┬───────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │   strategy-library   │  PA core, SMC/ICT evidence
+                       └──────────┬───────────┘
+                                  ▼
+  external sources ──▶   ┌──────────────────────┐
+  (Telegram/YouTube/     │     gate-engine      │  G1–G12 + hard blocks
+   Instagram/X/web,      │  PASS / WAIT / BLOCK │
+   candidates only)      └──────────┬───────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │    risk-manager      │  limits, leverage cap, DD ladder
+                       └──────────┬───────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │    money-manager     │  cost-adjusted EV ranking, layers
+                       └──────────┬───────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │      execution       │  paper broker / MT5 bridge / crypto stub
+                       └──────────┬───────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │       journal        │  every candidate, trade, review
+                       └──────────┬───────────┘
+                                  │
+              ┌───────────────────┴───────────────────┐
+              ▼                                       ▼
+   ┌─────────────────────┐   extract → backtest   ┌───────────────────┐
+   │   backtest-engine   │◀─── promote / retire ──│      learning     │
+   │ walk-forward, MC,   │                        └─────────┬─────────┘
+   │ anti-overfit        │                                  ▼
+   └─────────────────────┘                       ┌───────────────────┐
+                                                 │  alerts / reporter│  Telegram progress
+                                                 └───────────────────┘  reports
+```
+
+- `signal-ingest` feeds **candidates only** into the gate engine — channel signals are never executed on trust (G12 applies).
+- `backtest-engine` + `learning` close the loop: extract rule candidates → backtest each → promote or retire.
+- `alerts/reporter` sends Telegram progress reports (build progress, decisions, weekly summaries).
+
+## Modules
+
+| Module | Purpose |
+| --- | --- |
+| `onboarding` | 17-question setup interview; writes `trader/config.json` |
+| `market-regime` | Trend/bias/range classification per timeframe (EMA stack, ATR) |
+| `chart-surgery` | Top-down W1 → M1 analysis: bias, zones, FVG/OB/liquidity, triggers, invalidation |
+| `strategy-library` | Price-action core + ICT/SMC evidence; independent strategy votes and consensus |
+| `gate-engine` | G1–G12 confirmation gates + non-overridable hard blocks; PASS/WAIT/BLOCK with reasons |
+| `signal-ingest` | Telegram/YouTube/Instagram/X/web parsers; candidates only, dedupe, full gating incl. G12 |
+| `backtest-engine` | Event-driven backtests with full cost model, walk-forward, Monte Carlo, anti-overfit battery |
+| `risk-manager` | Per-trade risk cap, daily/weekly loss limits, consecutive-loss pause, cooldowns, effective-leverage cap, drawdown de-risk ladder, kill-switch |
+| `money-manager` | Cost-adjusted EV ranking, layered bracket entries, fixed-fractional x half-Kelly sizing |
+| `execution` | Paper broker (default; hedging + netting), MT5 bridge, crypto exchange adapter stub |
+| `journal` | Logs every candidate including WAIT/BLOCK, trades with MFE/MAE, reviews, drift detection |
+| `learning` | Rule-candidate extraction → backtest → promote/retire pipeline |
+| `alerts` | Telegram reporter: progress, decisions, weekly summaries (secret-scrubbed) |
+| `scheduler` | 24/7 loop, AUTO session selection, economic-calendar awareness, price/zone alerts |
+| `docs` | This documentation set (gates, money, curriculum, promotion, decisions) + GitHub Pages |
+| `tests` | Offline unittest suite, including known-answer tests for worked examples A–C |
+
+Every module ships its own `SKILL.md` (agent instructions), Python tools, and unit tests.
+
+## Install
+
+### Option A — Claude Code / Claude Desktop skill
+
+Copy the repository folder into your skills directory (for example `~/.claude/skills/Auto_Trade_Skill`) or add it as a plugin. The root `SKILL.md` routes the agent to each module's `SKILL.md` and enforces the pipeline order.
+
+### Option B — Manual
+
+```bash
+git clone https://github.com/Dani-Devlop/Auto_Trade_Skill.git
+cd Auto_Trade_Skill
+python3 -m unittest discover -s tests   # no dependencies; stdlib only
+python3 scripts/demo_run.py             # demo decision: PASS / WAIT / BLOCK with reasons
+python3 onboarding/onboarding.py        # interactive /setup interview
+```
+
+No third-party dependencies exist; Python 3.12 standard library is sufficient. Note: the upstream repository uses the SHA-256 object format — clones adopt it automatically; brand-new local repositories should be initialized with `git init --object-format=sha256`.
+
+## Onboarding flow
+
+`python3 onboarding/onboarding.py` asks 17 questions and writes `trader/config.json` (gitignored). `config.example.json` is the template.
+
+| # | Question | Choices / Default |
+| --- | --- | --- |
+| 1 | Trading style | day / swing / scalp / **hybrid** (default) |
+| 2 | Markets | **forex majors + XAUUSD** (default); crypto optional, phase 2 |
+| 3 | Timeframe ladder | **AUTO**: W1/D1 → H4/H1 → M15/M5 → M1 |
+| 4 | Session | **AUTO** |
+| 5 | Risk per trade | **1%** |
+| 6 | Daily/weekly losing-trade limits | **3 / 7**, plus optional % drawdown cap (default 15%) |
+| 7 | Consecutive-loss pause | **after 3** |
+| 8 | Max concurrent trades | **AI decides**, hard cap **4** |
+| 9 | Personality | **balanced** |
+| 10 | Goal | **growth + learning + validation** |
+| 11 | Gate strictness | **standard**: self ≥ 8/11, external ≥ 9/11 + G12 |
+| 12 | Max effective leverage | **10x** even if the broker offers 1:100 |
+| 13 | Min strategy consensus | **2** |
+| 14 | Turbo mode | **OFF** — warning: 1-min high-leverage crypto scalps can erase a week of profit in one minute |
+| 15 | Cooldown policy | **auto** |
+| 16 | External signal sources | **empty** by default; user may add 20–100, usable only after G12 own-backtest validation |
+| 17 | Live mode | **OFF**, per-order approval **ON** |
+
+## Gate engine summary
+
+Every candidate passes through G1–G11 (self setups) plus G12 (external sources only). Full specification: [docs/gates.md](docs/gates.md).
+
+| Gate | Question |
+| --- | --- |
+| G1 | Regime & trend alignment across the ladder |
+| G2 | Setup quality & zone confluence |
+| G3 | Multi-timeframe confluence (W1 → M1) |
+| G4 | R:R ≥ user minimum (default 3:1) with a logical stop |
+| G5 | Cost feasibility: EV > 2x all costs, broker min notional, margin within leverage cap, funding for crypto |
+| G6 | News / event filter |
+| G7 | Session & liquidity quality |
+| G8 | Correlation & total exposure cap |
+| G9 | Strategy consensus (default ≥ 2 strategies agree) |
+| G10 | Money-management fit |
+| G11 | Sentiment / positioning |
+| G12 | Source validation (external signals only) |
+
+**Pass rules.** Self setups must pass at least 8 of G1–G11 at standard strictness. External candidates must pass at least 9 of G1–G11 **and** G12. Hard blocks are non-overridable by the AI. Outputs are `PASS`, `WAIT` (hard blocks clean but passed gates below threshold), or `BLOCK`, always with per-gate reasons.
+
+## Worked examples
+
+The exact numbers below are asserted by offline tests.
+
+### Example A — $5 account
+
+Setup: risk 1% = **$0.05/trade**; broker min notional **$1.40**; effective leverage cap **10x**; round-trip cost model **0.4% of notional**.
+
+| Symbol | Gate failures | Score (of 11) | Consensus | Verdict |
+| --- | --- | --- | --- | --- |
+| S1 | G7, G11 | 9 | 2 | PASS |
+| S2 | G7, G11 | 9 | 2 | PASS |
+| S3 | G2, G7, G11 | 8 | 2 | PASS |
+| S4 | G5, G7, G11 | 8 | 2 | PASS* |
+
+All four pass the self threshold (8). *S4's single entry would fall below the broker minimum notional — a **soft G5 fail** dropped later by the allocator, not a hard block.
+
+Ranking by cost-adjusted EV per $ risked: **S1 2.07 > S2 1.73 > S3 1.50 > S4 (infeasible, dropped: notional $1.25 < $1.40)**.
+
+S1 receives 3 layered entries — 40% / 35% / 25% of the $0.05 risk budget:
+
+| Layer | Share | Risk | Stop distance | Notional | Zone hit prob | RR | EV after costs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 40% | $0.0200 | 0.5% | $4.00 | ~70% | 5:1 | $0.048 |
+| 2 | 35% | $0.0175 | 0.6% | $2.92 | ~60% | 5:1 | $0.034 |
+| 3 | 25% | $0.0125 | 0.7% | $1.79 | ~55% | 5:1 | $0.022 |
+
+Each layer is an independent bracket order (own SL + TP), RR 5:1 (≥ 3:1 minimum), and each layer's EV after costs exceeds 2x that layer's costs (2x thresholds ≈ $0.032 / $0.023 / $0.014). S2 and S3 receive 1 entry each.
+
+A separate candidate with a **$0.30 target** and **$0.70 total costs** is **REFUSED by G5** (EV after costs **−$0.52**, hard block).
+
+### Example B — $3,000 MT5 demo
+
+| Item | Value |
+| --- | --- |
+| Account | $3,000, Forex Hedged USD |
+| Broker leverage | 1:100, but effective leverage capped at **10x** |
+| Trade | EURUSD long, risk 1% = $30 |
+| Stop | 0.5% → notional **$6,000** |
+| Margin | **$600** at 10x (broker 1:100 would require only $60) |
+| Round-trip costs | 0.08% = **$4.80** |
+| EV | 70% hit prob, RR 3 → **+$49.20** > 2x costs ($9.60) → **G5 clean** |
+| Accounting | Paper broker supports **both hedging and netting** |
+| Limits | 3 losing trades/day, 7/week; pause + 24h cooldown after 3 consecutive losses |
+
+### Example C — crypto turbo refusal (default)
+
+| Item | Value |
+| --- | --- |
+| Setup | BTCUSDT 1-min scalp at 50x margin leverage — $1,500 notional on $30 margin (1.5x account-level effective leverage), RR 3, 70% hit prob |
+| EV before costs | **+$21.60** (positive — looks profitable before costs) |
+| Costs | fees $1.50 + funding $21.00 (extreme 1.4%/8h squeeze, one funding period) + spread $0.30 = **$22.80** |
+| EV after costs | **−$1.20** → **G5 BLOCK** (hard) with reasons (also turbo mode disabled by default) |
+| Turbo mode | Disabled by default (a normal-funding variant: costs $2.70, EV +$18.90 → passes only when the user explicitly enables turbo AND costs are feasible) |
+
+## Money management summary
+
+- PASS candidates are ranked by **cost-adjusted EV per $ risked**.
+- The best symbol may take 2–3 **layered** entries; others take 1; minimum 2 layers when capital allows.
+- Each layer is an independent bracket order with its own SL and TP.
+- Sizing: fixed-fractional base (user risk %, default 1%) x half-Kelly scaler, capped by the user risk lock.
+- Drawdown de-risk ladder: halve new size at 60% of the DD cap, pause new trades at the cap, resume at 50% size until equity recovers above 90% of the pre-drawdown peak.
+
+Full specification: [docs/money.md](docs/money.md).
+
+## Promotion ladder
+
+1. **Research / backtest** — every rule must survive the backtest battery with full costs.
+2. **Paper** — ≥ 150 trades across ≥ 2 regimes; win rate ≥ 55%, PF ≥ 1.5, DD ≤ 15% (costs included).
+3. **Live at 25% normal risk** for 2 weeks.
+4. **Gradual scale-up** only if metrics hold.
+
+Each step is gated. Full specification: [docs/promotion.md](docs/promotion.md).
+
+## Learning
+
+Pipeline: source → extract rule candidates → backtest each → promote / retire.
+
+Seed sources: books (*Trading in the Zone*, *The New Trading for a Living*, *Technical Analysis of the Financial Markets*, *Market Wizards*, Al Brooks price action series, ICT/SMC core material); YouTube (Rayner Teo, SMB Capital, TradingView, Humbled Trader, ICT-related); sites (BabyPips, Quantpedia, CME education, broker education); free data (MT5 built-in history, Yahoo Finance, Stooq, Binance public data).
+
+The skill learns **RULES** — never copies signals or claimed results. Full curriculum: [docs/curriculum.md](docs/curriculum.md).
+
+## Signal ingestion
+
+Telegram / YouTube / Instagram / X / web parsers feed a 20–100 source registry. Channel output is treated as **candidates only**: deduplicated, then passed through the full gate engine including G12 (own-backtest source validation). A channel signal is never executed on trust.
+
+## Roadmap
+
+- **v1** — forex majors + XAUUSD (paper + MT5 demo).
+- **v1.1** — MT5 live behind the promotion ladder.
+- **v2** — crypto adapters (Binance/Bybit) with funding-rate gates.
+- Turbo mode stays **OFF by default**, with the warning that 1-minute high-leverage crypto scalps can erase a week of profit in one minute.
+
+## Safety & secrets
+
+- Credentials are provided **only** via a local, gitignored `.env` (see [.env.example](.env.example)). Never commit secrets.
+- A pre-commit secret scanner (`scripts/secret_scan.py`) blocks commits containing secret-like patterns.
+- `paper` is the default runtime mode; `live_mode` is false and `per_order_approval` is true in the shipped config.
+- Kill-switch command halts all new orders and can flatten exposure (see risk-manager).
+- Not-financial-advice: this is educational software. Most day traders lose money; do not trade with money you cannot afford to lose.
+
+## License
+
+MIT. Author: Dani-Devlop.

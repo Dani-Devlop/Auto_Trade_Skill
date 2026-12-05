@@ -1,0 +1,47 @@
+# Architecture Decision Log
+
+Decisions are dated and append-only. Newest entries go at the bottom.
+
+## 2026-12-05
+
+### AD-001 — Example A wording: "symbol#1 two entries" vs "layers 40%/35%/25%"
+
+The worked-example draft used the phrase "symbol#1 two entries" while the layered shape specified shares of 40%/35%/25%. **Decision:** implement **3 layered bracket entries** for the top-ranked symbol, consistent with the layered entry shape and the minimum-2-layers rule. S1 receives layers at 40%/35%/25% of the $0.05 risk budget ($0.0200/$0.0175/$0.0125), each with its own stop distance (0.5%/0.6%/0.7%), notional ($4.00/$2.92/$1.79), zone hit probability (~70%/~60%/~55%), RR 5:1, and its own SL+TP bracket. S2 and S3 receive 1 entry each.
+
+### AD-002 — "$0.05 cost/trade" approximated as 0.4% round-trip of notional
+
+Example A's brief said "$0.05 cost/trade". The exact $0.05 total is mathematically infeasible alongside RR 5:1 layers with p ≤ 0.70 under the EV > 2×costs rule, so the conservative documented cost model was chosen: **0.4% round-trip of notional** (≈ $0.037 for the 3-layer plan: $4.00 + $2.92 + $1.79 total notional). All Example A numbers assert against this model.
+
+### AD-003 — EV rule interpretation
+
+"Reject trades with expected profit < 2x total costs" is interpreted as: the **expected profit AFTER costs** must exceed **2× total costs**. Concretely, with `EV = p*(RR*risk) - (1-p)*risk - costs`, G5 passes when `EV > 2 * costs`. Implemented in `common/costs.py::expected_value`, the single source of truth for gate-engine, money-manager, backtest-engine, and execution.
+
+### AD-004 — Below-broker-minimum notional is soft, EV/margin/leverage failures are hard
+
+A **single entry whose notional falls below the broker minimum** is a **soft G5 gate fail**: gate-engine records it, and the allocator (money-manager) drops the candidate when ranking/allocating (Example A's S4: notional $1.25 < $1.40). By contrast, cost-infeasibility on **EV, margin, or leverage** grounds is a **hard block** (non-overridable; Example C).
+
+### AD-005 — Concurrent-trade hard cap counts symbols, not brackets
+
+The hard cap of 4 concurrent trades counts **distinct symbols with open positions**, not individual layer brackets. Layered brackets on one symbol count as one concurrent trade, so a 3-layer plan on the top symbol consumes one slot, leaving room for other symbols.
+
+### AD-006 — G11 sentiment handling when data is absent
+
+Sentiment/positioning data is frequently unavailable. **Decision:** when sentiment data is **absent**, G11 records a **neutral pass with a note** (no vote either way). When data is **present and contradicts** the trade direction, G11 **fails** (soft fail counted against the threshold). G11 never fails merely because data is missing.
+
+### AD-007 — MT5 bridge platform requirements and investor password
+
+The MT5 bridge requires a **Windows terminal or a MetaTrader MCP server**; Linux sandboxes run the paper broker instead. The MT5 **investor password is read-only monitoring** and is never used for placing orders — order credentials come strictly from the local gitignored `.env`.
+
+### AD-008 — WAIT semantics
+
+`WAIT` means **hard blocks are clean** but the number of passed gates is **below the strictness threshold**. In other words: nothing is dangerous about the setup right now, it simply is not confirmed enough to trade. WAIT candidates are journaled with full gate reasons and may be re-evaluated later; WAIT is a first-class, expected outcome, not an error.
+
+### AD-009 — SHA-256 object format for the GitHub remote
+
+The GitHub remote repository uses the **SHA-256 object format**. Local clones adopt the remote's format automatically, but brand-new local repositories must be initialized with `git init --object-format=sha256` to remain push-compatible.
+
+### AD-010 — Layer share policy v1
+
+Layer shares (largest at the highest-probability zone): **3 zones → [40%, 35%, 25%]; 2 zones → [55%, 45%]; 1 zone → [100%]**. The best-ranked symbol may take 2–3 layered entries, others take 1, with a minimum of 2 layers when capital allows. Each layer is an independent bracket order. Documented in docs/money.md; asserted by the offline worked-example tests.
+
+## Future decisions append below

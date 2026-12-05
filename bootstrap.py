@@ -13,6 +13,7 @@ MODULE_DIRS = [
     "common", "onboarding", "market-regime", "chart-surgery", "strategy-library",
     "gate-engine", "signal-ingest", "backtest-engine", "risk-manager",
     "money-manager", "execution", "journal", "learning", "alerts", "scheduler",
+    "scripts",
 ]
 
 
