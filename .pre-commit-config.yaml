@@ -1,0 +1,20 @@
+# Local pre-commit configuration.
+#
+# This hook runs the repository's secret scanner on every commit.
+# It FAILS the commit if secret-like patterns are found (API keys,
+# tokens, passwords, private key blocks, hardcoded credentials).
+#
+# Install:  pip install pre-commit && pre-commit install
+# Run once: pre-commit run --all-files
+# Bypass is intentionally discouraged; if the scanner false-positives,
+# adjust scripts/secret_scan.py allowlist patterns instead of skipping.
+
+repos:
+  - repo: local
+    hooks:
+      - id: secret-scan
+        name: secret-scan
+        entry: python3 scripts/secret_scan.py
+        language: system
+        pass_filenames: false
+        always_run: true
