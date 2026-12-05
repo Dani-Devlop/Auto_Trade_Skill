@@ -1,0 +1,22 @@
+# ---- secrets (S3) ----
+.env
+.env.*
+!.env.example
+*.secret
+trader/secrets*
+
+# ---- runtime local state ----
+trader/config.json
+journal/state/
+journal/*.jsonl
+data/cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.unit_test_tmp/
+
+# ---- editor ----
+.vscode/
+.idea/
+*.swp
+.DS_Store

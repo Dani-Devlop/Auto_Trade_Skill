@@ -1,0 +1,170 @@
+"""Telegram reporter (§T): direct Bot API sends, exact §T4 message format.
+
+- T2: plain text via api.telegram.org/bot<TOKEN>/sendMessage, chat_id=owner,
+  disable_web_page_preview=true. NEVER scheduled messages; sends on trigger.
+- T4/T5: progress bar (20 chars, filled = round(percent/5)), percent 1 decimal.
+- S8: every outbound text is secret-scrubbed first.
+- T8: on send failure retry once after 60s, then log locally and continue.
+"""
+from __future__ import annotations
+
+import datetime
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# ---- secret scrubbing (S8) -------------------------------------------------
+SECRET_PATTERNS = [
+    re.compile(r"ghp_[A-Za-z0-9]{20,}"),
+    re.compile(r"gho_[A-Za-z0-9]{20,}"),
+    re.compile(r"ghu_[A-Za-z0-9]{20,}"),
+    re.compile(r"ghs_[A-Za-z0-9]{20,}"),
+    re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
+    re.compile(r"\b\d{8,12}:[A-Za-z0-9_-]{30,}\b"),          # telegram bot tokens
+    re.compile(r"AKIA[0-9A-Z]{16}"),                          # aws keys
+    re.compile(r"xox[baprs]-[A-Za-z0-9-]{10,}"),              # slack
+    re.compile(r"(?i)(password|passwd|pwd|secret|api[_-]?key|token)\s*[=:]\s*\S+"),
+    re.compile(r"(?i)(MT5_PASSWORD|GH_TOKEN|TELEGRAM_BOT_TOKEN)\s*=\s*\S+"),
+]
+
+
+def scrub(text: str) -> str:
+    """Remove any secret-looking substring before send/log (S8)."""
+    out = text
+    for pat in SECRET_PATTERNS:
+        out = pat.sub("****", out)
+    return out
+
+
+# ---- .env loader (never prints values) --------------------------------------
+def load_env(path: Path | None = None) -> dict:
+    env = {}
+    p = path or (ROOT / ".env")
+    if p.exists():
+        for line in p.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            env[k.strip()] = v.strip()
+    return env
+
+
+def _env_value(key: str) -> str | None:
+    val = os.environ.get(key)
+    if val:
+        return val
+    return load_env().get(key)
+
+
+# ---- §T4/T5 formatting -------------------------------------------------------
+def progress_bar(percent: float, width: int = 20) -> str:
+    filled = int(round(percent / 5.0))
+    filled = max(0, min(width, filled))
+    return "[" + "█" * filled + "░" * (width - filled) + "]"
+
+
+def build_report(done: list[str], undone: list[str], broke: list[str] | None = None,
+                 extra_lines: list[str] | None = None, now_utc: datetime.datetime | None = None) -> str:
+    """Exact §T4 layout. done/undone are task ids like 'P0.1 scaffold'."""
+    total = len(done) + len(undone)
+    percent = (len(done) / total * 100.0) if total else 0.0
+    ts = (now_utc or datetime.datetime.now(datetime.timezone.utc)).strftime("%Y-%m-%d %H:%M:%S")
+    lines = [
+        "Skill Trade",
+        "",
+        "📊 Skill Trade Report",
+        "🕒 %s UTC" % ts,
+        "",
+        "%s %.1f%%" % (progress_bar(percent), percent),
+        "Done ✅:",
+    ]
+    lines += (done or ["(none)"])
+    lines.append("")
+    lines.append("Undone:")
+    lines += (undone or ["(none)"])
+    lines.append("")
+    lines.append("Broke:")
+    lines += (broke or ["none"])
+    if extra_lines:
+        lines.append("")
+        lines += extra_lines
+    return "\n".join(lines)
+
+
+# ---- task.md parsing (T5: percent from task.md checkboxes) -------------------
+def parse_task_md(path: Path | None = None) -> tuple[list[str], list[str]]:
+    p = path or (ROOT / "task.md")
+    done, undone = [], []
+    for line in p.read_text().splitlines():
+        m = re.match(r"^\s*-\s\[([ xX])\]\s*(.+?)\s*$", line)
+        if m:
+            (done if m.group(1).lower() == "x" else undone).append(m.group(2))
+    return done, undone
+
+
+def report_from_task_md(extra_lines: list[str] | None = None,
+                        broke: list[str] | None = None,
+                        now_utc: datetime.datetime | None = None) -> str:
+    done, undone = parse_task_md()
+    return build_report(done, undone, broke=broke, extra_lines=extra_lines, now_utc=now_utc)
+
+
+# ---- sending (T2, T8) --------------------------------------------------------
+def send_telegram(text: str, bot_token: str | None = None, chat_id: str | None = None,
+                  retry_wait_seconds: int = 60, _sleep=time.sleep) -> dict:
+    """Direct HTTPS POST. Scrubs secrets (S8). Retries once after 60s (T8).
+    Returns dict {ok: bool, status/error}. NEVER raises, NEVER blocks builds.
+    """
+    token = bot_token or _env_value("TELEGRAM_BOT_TOKEN")
+    chat = chat_id or _env_value("TELEGRAM_OWNER_CHAT_ID")
+    payload = scrub(text)
+    if not token or not chat:
+        return {"ok": False, "error": "missing TELEGRAM_BOT_TOKEN or TELEGRAM_OWNER_CHAT_ID"}
+    url = "https://api.telegram.org/bot%s/sendMessage" % token
+    data = urllib.parse.urlencode({
+        "chat_id": chat,
+        "text": payload,
+        "disable_web_page_preview": "true",
+    }).encode()
+    attempts = [0, retry_wait_seconds]
+    result = {"ok": False, "error": "untried"}
+    for i, wait in enumerate(attempts):
+        if i > 0:
+            _sleep(wait)  # T8: retry once after 60s
+        try:
+            req = urllib.request.Request(url, data=data, method="POST")
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                body = resp.read().decode()
+                if resp.status == 200 and '"ok":true' in body.replace(" ", ""):
+                    return {"ok": True, "status": resp.status}
+                result = {"ok": False, "error": "http %s: %s" % (resp.status, scrub(body[:200]))}
+        except Exception as exc:  # noqa: BLE001 - reporter must never crash the build
+            result = {"ok": False, "error": scrub("%s: %s" % (type(exc).__name__, exc))}
+    return result
+
+
+# ---- CLI ---------------------------------------------------------------------
+def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Send a §T4 Skill Trade report")
+    ap.add_argument("--auto", action="store_true", help="build report from task.md")
+    ap.add_argument("--text", default=None, help="raw text to send instead")
+    ap.add_argument("--dry-run", action="store_true", help="print message, do not send")
+    args = ap.parse_args()
+    msg = args.text or report_from_task_md()
+    print(scrub(msg))
+    if args.dry_run:
+        return 0
+    res = send_telegram(msg)
+    print("send result:", res)
+    return 0 if res.get("ok") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
