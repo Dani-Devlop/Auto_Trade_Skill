@@ -44,4 +44,7 @@ The GitHub remote repository uses the **SHA-256 object format**. Local clones ad
 
 Layer shares (largest at the highest-probability zone): **3 zones → [40%, 35%, 25%]; 2 zones → [55%, 45%]; 1 zone → [100%]**. The best-ranked symbol may take 2–3 layered entries, others take 1, with a minimum of 2 layers when capital allows. Each layer is an independent bracket order. Documented in docs/money.md; asserted by the offline worked-example tests.
 
-## Future decisions append below
+## AD-011 (2026-12-05) — GitHub Pages deploy failures on a SHA-256 repository. The remote repo Dani-Devlop/Auto_Trade_Skill was created with the SHA-256 object format. Three deploy-docs runs failed at Checkout with verbatim error `fatal: couldn't find remote ref <sha>` (repeated 3x per run, exit 128). Root cause: the runner's `git init` defaults to SHA-1, mismatching the SHA-256 server, so `actions/checkout` (v4 and v5) could not fetch the triggering commit; a local SHA fetch succeeded because the local clone carried `extensions.objectformat=sha256`. Fix: the Checkout step was replaced by `git -c extensions.objectformat=sha256 clone --depth 1` — run 4a6af7e1 completed successfully and Pages now serves HTTP 200. Local clones must be initialized with `git init --object-format=sha256` (see AD-009).
+AD-012 (2026-12-05) — deploy.yml trigger syntax. The first version contained a corrupted `branches:` value (`ain]`), so push events never triggered the workflow; only manual dispatches ran. Fixed to `branches: [main]` and validated programmatically before commit.
+
+Future decisions append below
