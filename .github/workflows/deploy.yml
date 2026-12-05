@@ -1,7 +1,8 @@
 name: deploy-docs
 
 # Publishes docs/ to GitHub Pages via Actions (§G5).
-# Triggers: every push to main + manual dispatch.
+# Note: this repository uses the SHA-256 object format, so the standard
+# actions/checkout step is replaced by a SHA-256-aware clone.
 on:
   push:
     branches: [main]
@@ -23,8 +24,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
+      - name: Checkout (SHA-256 aware)
+        run: git -c extensions.objectformat=sha256 clone --depth 1 "https://github.com/Dani-Devlop/Auto_Trade_Skill.git" .
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
