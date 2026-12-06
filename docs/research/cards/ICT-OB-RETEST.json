@@ -1,0 +1,228 @@
+{
+  "rule_id": "ICT-OB-RETEST",
+  "run_id": "bbca83081807",
+  "params_center": {
+    "displacement_atr": 1.5,
+    "atr_period": 14,
+    "target_r": 2.0
+  },
+  "aggregate": {
+    "n_trades": 585,
+    "win_rate": 0.3419,
+    "profit_factor": 0.7937,
+    "expectancy_r": -0.1617,
+    "expectancy": -13.265226,
+    "max_dd_pct": 70.0,
+    "sharpe_like": -0.1117,
+    "avg_bars": 11.8
+  },
+  "per_symbol": [
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 243,
+      "win_rate": 0.3416,
+      "profit_factor": 0.7086,
+      "expectancy_r": -0.2452,
+      "expectancy": -19.073275,
+      "max_dd_pct": 50.75,
+      "sharpe_like": -0.1673,
+      "avg_bars": 13.6
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 235,
+      "win_rate": 0.3362,
+      "profit_factor": 0.7917,
+      "expectancy_r": -0.1615,
+      "expectancy": -14.132593,
+      "max_dd_pct": 41.43,
+      "sharpe_like": -0.1132,
+      "avg_bars": 10.1
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 42,
+      "win_rate": 0.381,
+      "profit_factor": 1.1734,
+      "expectancy_r": 0.1108,
+      "expectancy": 10.233793,
+      "max_dd_pct": 7.13,
+      "sharpe_like": 0.0751,
+      "avg_bars": 15.6
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 52,
+      "win_rate": 0.3462,
+      "profit_factor": 1.0185,
+      "expectancy_r": 0.0124,
+      "expectancy": 0.222697,
+      "max_dd_pct": 10.73,
+      "sharpe_like": 0.0086,
+      "avg_bars": 8.8
+    },
+    {
+      "symbol": "PAXGUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 13,
+      "win_rate": 0.3077,
+      "profit_factor": 0.7646,
+      "expectancy_r": -0.1814,
+      "expectancy": -18.891674,
+      "max_dd_pct": 5.53,
+      "sharpe_like": -0.1245,
+      "avg_bars": 8.4
+    }
+  ],
+  "stress_2x_costs": {
+    "n_trades": 585,
+    "win_rate": 0.3402,
+    "profit_factor": 0.6252,
+    "expectancy_r": -0.3392,
+    "expectancy": -21.815829,
+    "max_dd_pct": 88.64,
+    "sharpe_like": -0.225,
+    "avg_bars": 11.8
+  },
+  "walk_forward": [
+    {
+      "fold": 0,
+      "best_params": {
+        "displacement_atr": 2.0,
+        "atr_period": 14,
+        "target_r": 2.0
+      },
+      "train_pf": 1.2454,
+      "test_pf": 0.2883,
+      "test_n": 37,
+      "test_wr": 0.1622
+    },
+    {
+      "fold": 1,
+      "best_params": {
+        "displacement_atr": 1.5,
+        "atr_period": 14,
+        "target_r": 2.0
+      },
+      "train_pf": 0.747,
+      "test_pf": 0.7005,
+      "test_n": 143,
+      "test_wr": 0.3287
+    },
+    {
+      "fold": 2,
+      "best_params": {
+        "displacement_atr": 1.5,
+        "atr_period": 14,
+        "target_r": 2.0
+      },
+      "train_pf": 0.7525,
+      "test_pf": 0.0,
+      "test_n": 0,
+      "test_wr": 0.0
+    }
+  ],
+  "wf_scoring": [
+    {
+      "fold": 0,
+      "best_params": {
+        "displacement_atr": 2.0,
+        "atr_period": 14,
+        "target_r": 2.0
+      },
+      "train_pf": 1.2454,
+      "test_pf": 0.2883,
+      "test_n": 37,
+      "test_wr": 0.1622
+    },
+    {
+      "fold": 1,
+      "best_params": {
+        "displacement_atr": 1.5,
+        "atr_period": 14,
+        "target_r": 2.0
+      },
+      "train_pf": 0.747,
+      "test_pf": 0.7005,
+      "test_n": 143,
+      "test_wr": 0.3287
+    }
+  ],
+  "wf_oos_folds_pf_ge_1": 0,
+  "pooled_wf_oos": {
+    "n_trades": 180,
+    "win_rate": 0.2944,
+    "profit_factor": 0.6069,
+    "expectancy_r": -0.3434,
+    "expectancy": -32.247126,
+    "max_dd_pct": 47.46,
+    "sharpe_like": -0.2407,
+    "avg_bars": 12.0
+  },
+  "sub_periods": [
+    {
+      "third": 0,
+      "n_trades": 199,
+      "pf": 0.958
+    },
+    {
+      "third": 1,
+      "n_trades": 195,
+      "pf": 0.7509
+    },
+    {
+      "third": 2,
+      "n_trades": 189,
+      "pf": 0.6968
+    }
+  ],
+  "sub_periods_ok": 0,
+  "perturbation": {
+    "variants": 7,
+    "pf_list": [
+      0.7937,
+      0.8064,
+      0.7639,
+      0.7926,
+      0.8381,
+      0.7361,
+      0.8452
+    ],
+    "mean_pf": 0.7966,
+    "pf_std": 0.0386,
+    "stable": false
+  },
+  "promotion_bar": {
+    "n_trades_min": 200,
+    "profit_factor_min": 1.3,
+    "win_rate_min": 0.5,
+    "max_dd_pct_max_1pct_risk": 20.0,
+    "cost_sensitivity_max": 0.5,
+    "wf_oos_folds_min": 2,
+    "perturb_mean_pf_min": 1.0,
+    "subperiod_ok_folds_min": 2
+  },
+  "decision": "RETIRED",
+  "reasons": [
+    "PF 0.79 < 1.3",
+    "WR 0.34 < 0.50",
+    "DD 70.0% > 20% @1% risk",
+    "WF OOS folds 0 < 2",
+    "perturbation unstable (mean 0.80 std 0.04)",
+    "sub-period OK thirds 0 < 2"
+  ],
+  "trades_evidence": {
+    "path": "docs/research/trades/ICT-OB-RETEST.json",
+    "sha256": "f3e719626b34ecdeaeceba72f67e68d831219027ad7d53d7a968765f565b2714",
+    "n_trades": 585
+  }
+}

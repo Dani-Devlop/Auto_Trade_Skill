@@ -1,0 +1,161 @@
+{
+  "rule_id": "MURPHY-ADX25",
+  "run_id": "829e6853fb89",
+  "params_center": {
+    "adx_period": 14,
+    "adx_min": 25.0,
+    "atr_stop": 1.5,
+    "target_r": 2.0
+  },
+  "aggregate": {
+    "n_trades": 2348,
+    "win_rate": 0.3428,
+    "profit_factor": 0.8907,
+    "expectancy_r": -0.0795,
+    "expectancy": -4.033238,
+    "max_dd_pct": 94.13,
+    "sharpe_like": -0.0558,
+    "avg_bars": 13.6
+  },
+  "per_symbol": [
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 955,
+      "win_rate": 0.334,
+      "profit_factor": 0.8037,
+      "expectancy_r": -0.1502,
+      "expectancy": -8.203943,
+      "max_dd_pct": 81.61,
+      "sharpe_like": -0.1064,
+      "avg_bars": 13.4
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 960,
+      "win_rate": 0.3354,
+      "profit_factor": 0.8697,
+      "expectancy_r": -0.0953,
+      "expectancy": -6.627207,
+      "max_dd_pct": 70.01,
+      "sharpe_like": -0.0673,
+      "avg_bars": 13.8
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 180,
+      "win_rate": 0.3722,
+      "profit_factor": 1.1489,
+      "expectancy_r": 0.0954,
+      "expectancy": 9.175547,
+      "max_dd_pct": 21.42,
+      "sharpe_like": 0.0656,
+      "avg_bars": 14.2
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 181,
+      "win_rate": 0.3591,
+      "profit_factor": 1.0942,
+      "expectancy_r": 0.0613,
+      "expectancy": 5.342663,
+      "max_dd_pct": 16.99,
+      "sharpe_like": 0.0425,
+      "avg_bars": 14.3
+    },
+    {
+      "symbol": "PAXGUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 72,
+      "win_rate": 0.4444,
+      "profit_factor": 1.4736,
+      "expectancy_r": 0.2771,
+      "expectancy": 29.280858,
+      "max_dd_pct": 7.21,
+      "sharpe_like": 0.185,
+      "avg_bars": 9.7
+    }
+  ],
+  "stress_2x_costs": {
+    "n_trades": 2348,
+    "win_rate": 0.3428,
+    "profit_factor": 0.7752,
+    "expectancy_r": -0.1781,
+    "expectancy": -6.106908,
+    "max_dd_pct": 99.38,
+    "sharpe_like": -0.1246,
+    "avg_bars": 13.6
+  },
+  "walk_forward": [],
+  "wf_scoring": [],
+  "wf_oos_folds_pf_ge_1": 0,
+  "pooled_wf_oos": {
+    "n_trades": 0
+  },
+  "sub_periods": [
+    {
+      "third": 0,
+      "n_trades": 784,
+      "pf": 0.8678
+    },
+    {
+      "third": 1,
+      "n_trades": 770,
+      "pf": 0.9953
+    },
+    {
+      "third": 2,
+      "n_trades": 794,
+      "pf": 0.8188
+    }
+  ],
+  "sub_periods_ok": 0,
+  "perturbation": {
+    "variants": 9,
+    "pf_list": [
+      0.8907,
+      0.8639,
+      0.8847,
+      0.8619,
+      0.888,
+      0.8207,
+      0.9178,
+      0.8576,
+      0.9055
+    ],
+    "mean_pf": 0.8768,
+    "pf_std": 0.0291,
+    "stable": false
+  },
+  "promotion_bar": {
+    "n_trades_min": 200,
+    "profit_factor_min": 1.3,
+    "win_rate_min": 0.5,
+    "max_dd_pct_max_1pct_risk": 20.0,
+    "cost_sensitivity_max": 0.5,
+    "wf_oos_folds_min": 2,
+    "perturb_mean_pf_min": 1.0,
+    "subperiod_ok_folds_min": 2
+  },
+  "decision": "RETIRED",
+  "reasons": [
+    "PF 0.89 < 1.3",
+    "WR 0.34 < 0.50",
+    "DD 94.1% > 20% @1% risk",
+    "perturbation unstable (mean 0.88 std 0.03)",
+    "sub-period OK thirds 0 < 2"
+  ],
+  "trades_evidence": {
+    "path": "docs/research/trades/MURPHY-ADX25.json",
+    "sha256": "91408201739eb2d496622d1a68e99508055df6b0114eee5d7b283fb479db0678",
+    "n_trades": 2348
+  }
+}

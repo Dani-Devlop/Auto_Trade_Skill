@@ -1,0 +1,314 @@
+{
+  "rule_id": "RY-MAE-20MA-CANDLE",
+  "run_id": "69cbe70a1059",
+  "params_center": {
+    "trend_ema": 200,
+    "value_ma": 20,
+    "atr_period": 14,
+    "target_r": 2.0
+  },
+  "aggregate": {
+    "n_trades": 1601,
+    "win_rate": 0.3117,
+    "profit_factor": 0.3383,
+    "expectancy_r": -0.9707,
+    "expectancy": -42.494465,
+    "max_dd_pct": 100.0,
+    "sharpe_like": -0.3346,
+    "avg_bars": 5.8
+  },
+  "per_symbol": [
+    {
+      "symbol": "AUDUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 158,
+      "win_rate": 0.3101,
+      "profit_factor": 0.3651,
+      "expectancy_r": -0.8319,
+      "expectancy": -46.929648,
+      "max_dd_pct": 74.6,
+      "sharpe_like": -0.4119,
+      "avg_bars": 4.9
+    },
+    {
+      "symbol": "EURJPY",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 154,
+      "win_rate": 0.3442,
+      "profit_factor": 0.4442,
+      "expectancy_r": -0.6782,
+      "expectancy": -42.920569,
+      "max_dd_pct": 68.66,
+      "sharpe_like": -0.3272,
+      "avg_bars": 6.6
+    },
+    {
+      "symbol": "EURUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 174,
+      "win_rate": 0.3448,
+      "profit_factor": 0.3127,
+      "expectancy_r": -1.136,
+      "expectancy": -50.615888,
+      "max_dd_pct": 88.07,
+      "sharpe_like": -0.3113,
+      "avg_bars": 6.5
+    },
+    {
+      "symbol": "GBPUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 180,
+      "win_rate": 0.3167,
+      "profit_factor": 0.2965,
+      "expectancy_r": -1.0753,
+      "expectancy": -47.978182,
+      "max_dd_pct": 86.36,
+      "sharpe_like": -0.4811,
+      "avg_bars": 5.0
+    },
+    {
+      "symbol": "NZDUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 153,
+      "win_rate": 0.3007,
+      "profit_factor": 0.2432,
+      "expectancy_r": -1.5014,
+      "expectancy": -59.746619,
+      "max_dd_pct": 91.81,
+      "sharpe_like": -0.3839,
+      "avg_bars": 4.6
+    },
+    {
+      "symbol": "USDCAD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 176,
+      "win_rate": 0.1989,
+      "profit_factor": 0.1543,
+      "expectancy_r": -1.623,
+      "expectancy": -53.841382,
+      "max_dd_pct": 94.84,
+      "sharpe_like": -0.6055,
+      "avg_bars": 6.0
+    },
+    {
+      "symbol": "USDCHF",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 174,
+      "win_rate": 0.3506,
+      "profit_factor": 0.3061,
+      "expectancy_r": -1.1342,
+      "expectancy": -51.340423,
+      "max_dd_pct": 89.47,
+      "sharpe_like": -0.2556,
+      "avg_bars": 4.2
+    },
+    {
+      "symbol": "USDJPY",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 175,
+      "win_rate": 0.2857,
+      "profit_factor": 0.2781,
+      "expectancy_r": -1.1902,
+      "expectancy": -50.498885,
+      "max_dd_pct": 88.39,
+      "sharpe_like": -0.478,
+      "avg_bars": 6.1
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 117,
+      "win_rate": 0.3333,
+      "profit_factor": 0.9329,
+      "expectancy_r": -0.0468,
+      "expectancy": -5.486545,
+      "max_dd_pct": 11.49,
+      "sharpe_like": -0.033,
+      "avg_bars": 7.5
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 106,
+      "win_rate": 0.2642,
+      "profit_factor": 0.6805,
+      "expectancy_r": -0.2437,
+      "expectancy": -22.167981,
+      "max_dd_pct": 27.2,
+      "sharpe_like": -0.1833,
+      "avg_bars": 7.6
+    },
+    {
+      "symbol": "PAXGUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 34,
+      "win_rate": 0.6176,
+      "profit_factor": 2.7594,
+      "expectancy_r": 0.7424,
+      "expectancy": 82.759891,
+      "max_dd_pct": 4.89,
+      "sharpe_like": 0.5034,
+      "avg_bars": 7.5
+    }
+  ],
+  "stress_2x_costs": {
+    "n_trades": 1601,
+    "win_rate": 0.2911,
+    "profit_factor": 0.1997,
+    "expectancy_r": -1.5965,
+    "expectancy": -48.407064,
+    "max_dd_pct": 100.0,
+    "sharpe_like": -0.454,
+    "avg_bars": 5.8
+  },
+  "walk_forward": [
+    {
+      "fold": 0,
+      "best_params": {
+        "trend_ema": 200,
+        "value_ma": 20,
+        "atr_period": 14,
+        "target_r": 3.0
+      },
+      "train_pf": 0.4457,
+      "test_pf": 0.3482,
+      "test_n": 398,
+      "test_wr": 0.2437
+    },
+    {
+      "fold": 1,
+      "best_params": {
+        "trend_ema": 200,
+        "value_ma": 20,
+        "atr_period": 14,
+        "target_r": 3.0
+      },
+      "train_pf": 0.3977,
+      "test_pf": 0.3736,
+      "test_n": 416,
+      "test_wr": 0.2428
+    },
+    {
+      "fold": 2,
+      "best_params": {
+        "trend_ema": 200,
+        "value_ma": 20,
+        "atr_period": 14,
+        "target_r": 3.0
+      },
+      "train_pf": 0.3633,
+      "test_pf": 0.0,
+      "test_n": 0,
+      "test_wr": 0.0
+    }
+  ],
+  "wf_scoring": [
+    {
+      "fold": 0,
+      "best_params": {
+        "trend_ema": 200,
+        "value_ma": 20,
+        "atr_period": 14,
+        "target_r": 3.0
+      },
+      "train_pf": 0.4457,
+      "test_pf": 0.3482,
+      "test_n": 398,
+      "test_wr": 0.2437
+    },
+    {
+      "fold": 1,
+      "best_params": {
+        "trend_ema": 200,
+        "value_ma": 20,
+        "atr_period": 14,
+        "target_r": 3.0
+      },
+      "train_pf": 0.3977,
+      "test_pf": 0.3736,
+      "test_n": 416,
+      "test_wr": 0.2428
+    }
+  ],
+  "wf_oos_folds_pf_ge_1": 0,
+  "pooled_wf_oos": {
+    "n_trades": 814,
+    "win_rate": 0.2432,
+    "profit_factor": 0.3607,
+    "expectancy_r": -1.0385,
+    "expectancy": -81.830256,
+    "max_dd_pct": 99.99,
+    "sharpe_like": -0.349,
+    "avg_bars": 7.2
+  },
+  "sub_periods": [
+    {
+      "third": 0,
+      "n_trades": 446,
+      "pf": 0.4032
+    },
+    {
+      "third": 1,
+      "n_trades": 561,
+      "pf": 0.2881
+    },
+    {
+      "third": 2,
+      "n_trades": 588,
+      "pf": 0.335
+    }
+  ],
+  "sub_periods_ok": 0,
+  "perturbation": {
+    "variants": 9,
+    "pf_list": [
+      0.3383,
+      0.35,
+      0.3283,
+      0.3381,
+      0.3256,
+      0.3439,
+      0.3299,
+      0.2984,
+      0.3641
+    ],
+    "mean_pf": 0.3352,
+    "pf_std": 0.0183,
+    "stable": false
+  },
+  "promotion_bar": {
+    "n_trades_min": 200,
+    "profit_factor_min": 1.3,
+    "win_rate_min": 0.5,
+    "max_dd_pct_max_1pct_risk": 20.0,
+    "cost_sensitivity_max": 0.5,
+    "wf_oos_folds_min": 2,
+    "perturb_mean_pf_min": 1.0,
+    "subperiod_ok_folds_min": 2
+  },
+  "decision": "RETIRED",
+  "reasons": [
+    "PF 0.34 < 1.3",
+    "WR 0.31 < 0.50",
+    "DD 100.0% > 20% @1% risk",
+    "WF OOS folds 0 < 2",
+    "perturbation unstable (mean 0.34 std 0.02)",
+    "sub-period OK thirds 0 < 2"
+  ],
+  "trades_evidence": {
+    "path": "docs/research/trades/RY-MAE-20MA-CANDLE.json",
+    "sha256": "341aa0569c873ccbde5ab6552f0746ad0f1129c933b1b8b22bc77d118241c50b",
+    "n_trades": 1601
+  }
+}

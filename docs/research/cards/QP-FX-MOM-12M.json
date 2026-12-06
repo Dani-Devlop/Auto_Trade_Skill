@@ -1,0 +1,53 @@
+{
+  "rule_id": "QP-FX-MOM-12M",
+  "run_id": "537a83a471aa",
+  "universe": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "AUDUSD",
+    "USDCAD",
+    "USDCHF",
+    "NZDUSD",
+    "EURJPY"
+  ],
+  "lookback_days": 252,
+  "rebalance_days": 21,
+  "top_n": 3,
+  "bottom_n": 3,
+  "cost_frac_rt": 0.0017,
+  "cost_model": "COST x sum|dw| per rebalance (actual position changes)",
+  "avg_turnover": 0.7516,
+  "months": 267,
+  "mean_monthly_return": -0.00189,
+  "annualized_return": -0.0227,
+  "annualized_vol": 0.1226,
+  "sharpe": -0.185,
+  "max_dd_pct": 53.73,
+  "profit_factor_monthly": 0.854,
+  "win_rate_monthly": 0.5019,
+  "sub_periods": [
+    {
+      "third": 0,
+      "n_months": 89,
+      "mean_monthly": -0.0048,
+      "positive": false
+    },
+    {
+      "third": 1,
+      "n_months": 89,
+      "mean_monthly": 0.00093,
+      "positive": true
+    },
+    {
+      "third": 2,
+      "n_months": 89,
+      "mean_monthly": -0.0018,
+      "positive": false
+    }
+  ],
+  "stress_2x_costs_mean_monthly": -0.00317,
+  "stress_positive": false,
+  "decision_note": "\u00a710 bar adaptation for a portfolio rule (no per-trade stop): Sharpe >= 0.5, PF_monthly >= 1.2, positive in >= 2/3 thirds, positive mean at 2x costs. Quantpedia claims (Sharpe 0.3, maxDD -45.87%, negative OOS) recorded in curriculum_extractions.md as claims only.",
+  "passes_own_backtest": false
+}

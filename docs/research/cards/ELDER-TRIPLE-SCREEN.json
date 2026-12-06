@@ -1,0 +1,239 @@
+{
+  "rule_id": "ELDER-TRIPLE-SCREEN",
+  "run_id": "808f8fd51330",
+  "params_center": {
+    "weekly_ema": 26,
+    "daily_ema": 13,
+    "atr_period": 22,
+    "target_r": 2.0
+  },
+  "aggregate": {
+    "n_trades": 2845,
+    "win_rate": 0.296,
+    "profit_factor": 0.3009,
+    "expectancy_r": -1.0981,
+    "expectancy": -27.265269,
+    "max_dd_pct": 100.0,
+    "sharpe_like": -0.3435,
+    "avg_bars": 5.6
+  },
+  "per_symbol": [
+    {
+      "symbol": "AUDUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 315,
+      "win_rate": 0.2984,
+      "profit_factor": 0.3052,
+      "expectancy_r": -1.095,
+      "expectancy": -30.87346,
+      "max_dd_pct": 97.37,
+      "sharpe_like": -0.4027,
+      "avg_bars": 6.0
+    },
+    {
+      "symbol": "EURJPY",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 327,
+      "win_rate": 0.2966,
+      "profit_factor": 0.2777,
+      "expectancy_r": -1.2119,
+      "expectancy": -30.17698,
+      "max_dd_pct": 98.73,
+      "sharpe_like": -0.3089,
+      "avg_bars": 5.9
+    },
+    {
+      "symbol": "EURUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 311,
+      "win_rate": 0.3473,
+      "profit_factor": 0.3661,
+      "expectancy_r": -0.8829,
+      "expectancy": -30.308378,
+      "max_dd_pct": 94.45,
+      "sharpe_like": -0.3591,
+      "avg_bars": 5.1
+    },
+    {
+      "symbol": "GBPUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 296,
+      "win_rate": 0.2669,
+      "profit_factor": 0.2249,
+      "expectancy_r": -1.3826,
+      "expectancy": -33.321974,
+      "max_dd_pct": 98.68,
+      "sharpe_like": -0.4383,
+      "avg_bars": 6.3
+    },
+    {
+      "symbol": "NZDUSD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 321,
+      "win_rate": 0.2773,
+      "profit_factor": 0.2553,
+      "expectancy_r": -1.3117,
+      "expectancy": -30.779695,
+      "max_dd_pct": 98.91,
+      "sharpe_like": -0.403,
+      "avg_bars": 4.6
+    },
+    {
+      "symbol": "USDCAD",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 333,
+      "win_rate": 0.2553,
+      "profit_factor": 0.2258,
+      "expectancy_r": -1.2731,
+      "expectancy": -29.658699,
+      "max_dd_pct": 98.78,
+      "sharpe_like": -0.4845,
+      "avg_bars": 5.0
+    },
+    {
+      "symbol": "USDCHF",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 305,
+      "win_rate": 0.259,
+      "profit_factor": 0.1943,
+      "expectancy_r": -1.5812,
+      "expectancy": -32.593048,
+      "max_dd_pct": 99.43,
+      "sharpe_like": -0.4128,
+      "avg_bars": 5.2
+    },
+    {
+      "symbol": "USDJPY",
+      "interval": "1d",
+      "source": "frankfurter",
+      "n_trades": 284,
+      "win_rate": 0.2958,
+      "profit_factor": 0.258,
+      "expectancy_r": -1.3415,
+      "expectancy": -34.686103,
+      "max_dd_pct": 98.53,
+      "sharpe_like": -0.3059,
+      "avg_bars": 6.6
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 148,
+      "win_rate": 0.3176,
+      "profit_factor": 0.8659,
+      "expectancy_r": -0.096,
+      "expectancy": -9.785958,
+      "max_dd_pct": 25.58,
+      "sharpe_like": -0.0685,
+      "avg_bars": 6.2
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 160,
+      "win_rate": 0.3563,
+      "profit_factor": 1.0481,
+      "expectancy_r": 0.0321,
+      "expectancy": 2.223554,
+      "max_dd_pct": 13.23,
+      "sharpe_like": 0.0223,
+      "avg_bars": 5.8
+    },
+    {
+      "symbol": "PAXGUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 45,
+      "win_rate": 0.5111,
+      "profit_factor": 1.749,
+      "expectancy_r": 0.4084,
+      "expectancy": 43.409915,
+      "max_dd_pct": 3.61,
+      "sharpe_like": 0.2709,
+      "avg_bars": 6.1
+    }
+  ],
+  "stress_2x_costs": {
+    "n_trades": 2845,
+    "win_rate": 0.2742,
+    "profit_factor": 0.1823,
+    "expectancy_r": -1.7137,
+    "expectancy": -28.33155,
+    "max_dd_pct": 100.0,
+    "sharpe_like": -0.4475,
+    "avg_bars": 5.6
+  },
+  "walk_forward": [],
+  "wf_scoring": [],
+  "wf_oos_folds_pf_ge_1": 0,
+  "pooled_wf_oos": {
+    "n_trades": 0
+  },
+  "sub_periods": [
+    {
+      "third": 0,
+      "n_trades": 882,
+      "pf": 0.3351
+    },
+    {
+      "third": 1,
+      "n_trades": 973,
+      "pf": 0.2723
+    },
+    {
+      "third": 2,
+      "n_trades": 986,
+      "pf": 0.3005
+    }
+  ],
+  "sub_periods_ok": 0,
+  "perturbation": {
+    "variants": 9,
+    "pf_list": [
+      0.3009,
+      0.293,
+      0.2965,
+      0.3064,
+      0.3081,
+      0.3061,
+      0.3026,
+      0.2573,
+      0.3362
+    ],
+    "mean_pf": 0.3008,
+    "pf_std": 0.0204,
+    "stable": false
+  },
+  "promotion_bar": {
+    "n_trades_min": 200,
+    "profit_factor_min": 1.3,
+    "win_rate_min": 0.5,
+    "max_dd_pct_max_1pct_risk": 20.0,
+    "cost_sensitivity_max": 0.5,
+    "wf_oos_folds_min": 2,
+    "perturb_mean_pf_min": 1.0,
+    "subperiod_ok_folds_min": 2
+  },
+  "decision": "RETIRED",
+  "reasons": [
+    "PF 0.30 < 1.3",
+    "WR 0.30 < 0.50",
+    "DD 100.0% > 20% @1% risk",
+    "perturbation unstable (mean 0.30 std 0.02)",
+    "sub-period OK thirds 0 < 2"
+  ],
+  "trades_evidence": {
+    "path": "docs/research/trades/ELDER-TRIPLE-SCREEN.json",
+    "sha256": "06dee73dada7769d38cf223cc51f981e62efb6a37d2ebcb7c106468f896da735",
+    "n_trades": 2845
+  }
+}

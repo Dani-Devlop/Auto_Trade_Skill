@@ -1,0 +1,155 @@
+{
+  "rule_id": "RY-INSIDEBAR-BREAK",
+  "run_id": "32a2514a3af3",
+  "params_center": {
+    "trend_ma": 50,
+    "target_r": 2.0
+  },
+  "aggregate": {
+    "n_trades": 1499,
+    "win_rate": 0.3562,
+    "profit_factor": 0.8253,
+    "expectancy_r": -0.1357,
+    "expectancy": -6.734717,
+    "max_dd_pct": 93.67,
+    "sharpe_like": -0.092,
+    "avg_bars": 12.9
+  },
+  "per_symbol": [
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 578,
+      "win_rate": 0.3356,
+      "profit_factor": 0.6893,
+      "expectancy_r": -0.2626,
+      "expectancy": -13.744373,
+      "max_dd_pct": 80.85,
+      "sharpe_like": -0.1794,
+      "avg_bars": 13.8
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 619,
+      "win_rate": 0.3522,
+      "profit_factor": 0.8061,
+      "expectancy_r": -0.1521,
+      "expectancy": -10.264293,
+      "max_dd_pct": 66.25,
+      "sharpe_like": -0.1036,
+      "avg_bars": 13.0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 129,
+      "win_rate": 0.3876,
+      "profit_factor": 1.1426,
+      "expectancy_r": 0.0939,
+      "expectancy": 8.739287,
+      "max_dd_pct": 21.74,
+      "sharpe_like": 0.0628,
+      "avg_bars": 12.2
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 129,
+      "win_rate": 0.3876,
+      "profit_factor": 1.1809,
+      "expectancy_r": 0.1134,
+      "expectancy": 11.022288,
+      "max_dd_pct": 13.75,
+      "sharpe_like": 0.0786,
+      "avg_bars": 11.8
+    },
+    {
+      "symbol": "PAXGUSDT",
+      "interval": "1d",
+      "source": "binance",
+      "n_trades": 44,
+      "win_rate": 0.5,
+      "profit_factor": 1.6451,
+      "expectancy_r": 0.3595,
+      "expectancy": 37.574114,
+      "max_dd_pct": 6.32,
+      "sharpe_like": 0.2374,
+      "avg_bars": 6.4
+    }
+  ],
+  "stress_2x_costs": {
+    "n_trades": 1499,
+    "win_rate": 0.3496,
+    "profit_factor": 0.6396,
+    "expectancy_r": -0.331,
+    "expectancy": -10.867015,
+    "max_dd_pct": 99.64,
+    "sharpe_like": -0.2081,
+    "avg_bars": 12.9
+  },
+  "walk_forward": [],
+  "wf_scoring": [],
+  "wf_oos_folds_pf_ge_1": 0,
+  "pooled_wf_oos": {
+    "n_trades": 0
+  },
+  "sub_periods": [
+    {
+      "third": 0,
+      "n_trades": 482,
+      "pf": 0.9742
+    },
+    {
+      "third": 1,
+      "n_trades": 485,
+      "pf": 0.795
+    },
+    {
+      "third": 2,
+      "n_trades": 531,
+      "pf": 0.7349
+    }
+  ],
+  "sub_periods_ok": 0,
+  "perturbation": {
+    "variants": 5,
+    "pf_list": [
+      0.8253,
+      0.7978,
+      0.8029,
+      0.7761,
+      0.8538
+    ],
+    "mean_pf": 0.8112,
+    "pf_std": 0.0296,
+    "stable": false
+  },
+  "promotion_bar": {
+    "n_trades_min": 200,
+    "profit_factor_min": 1.3,
+    "win_rate_min": 0.5,
+    "max_dd_pct_max_1pct_risk": 20.0,
+    "cost_sensitivity_max": 0.5,
+    "wf_oos_folds_min": 2,
+    "perturb_mean_pf_min": 1.0,
+    "subperiod_ok_folds_min": 2
+  },
+  "decision": "RETIRED",
+  "reasons": [
+    "PF 0.83 < 1.3",
+    "WR 0.36 < 0.50",
+    "DD 93.7% > 20% @1% risk",
+    "perturbation unstable (mean 0.81 std 0.03)",
+    "sub-period OK thirds 0 < 2"
+  ],
+  "trades_evidence": {
+    "path": "docs/research/trades/RY-INSIDEBAR-BREAK.json",
+    "sha256": "21527985ce973b04fd4e9104d308ef95651498fe144b3a698d64b7931b7c3cb6",
+    "n_trades": 1499
+  }
+}
