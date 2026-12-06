@@ -1,0 +1,133 @@
+{
+  "batches_done": 1,
+  "mc_trades": 5484400,
+  "real_trades": 27422,
+  "cells": {
+    "BP-MA-CROSS-10-20": {
+      "real": 1994,
+      "mc": 398800,
+      "p50_final": 0.0,
+      "median_dd": 100.0,
+      "ruin": 0
+    },
+    "BP-MA-RIBBON-10-20-50": {
+      "real": 2044,
+      "mc": 408800,
+      "p50_final": 0.0,
+      "median_dd": 100.0,
+      "ruin": 0
+    },
+    "BROOKS-2ND-ENTRY": {
+      "real": 473,
+      "mc": 94600,
+      "p50_final": 682.98,
+      "median_dd": 93.32,
+      "ruin": 0
+    },
+    "ELDER-TRIPLE-SCREEN": {
+      "real": 2845,
+      "mc": 569000,
+      "p50_final": 0.0,
+      "median_dd": 100.0,
+      "ruin": 0
+    },
+    "ICT-FVG-RETRACE": {
+      "real": 158,
+      "mc": 31600,
+      "p50_final": 4384.38,
+      "median_dd": 57.02,
+      "ruin": 0
+    },
+    "ICT-OB-RETEST": {
+      "real": 585,
+      "mc": 117000,
+      "p50_final": 3723.09,
+      "median_dd": 65.63,
+      "ruin": 0
+    },
+    "ICT-SWEEP-RECLAIM": {
+      "real": 2415,
+      "mc": 483000,
+      "p50_final": 15.58,
+      "median_dd": 99.85,
+      "ruin": 0
+    },
+    "MURPHY-ADX25": {
+      "real": 2348,
+      "mc": 469600,
+      "p50_final": 1086.93,
+      "median_dd": 90.95,
+      "ruin": 0
+    },
+    "MURPHY-MA-SLOPE": {
+      "real": 1929,
+      "mc": 385800,
+      "p50_final": 0.0,
+      "median_dd": 100.0,
+      "ruin": 0
+    },
+    "ORB-S-30M": {
+      "real": 1703,
+      "mc": 340600,
+      "p50_final": 2038.97,
+      "median_dd": 81.66,
+      "ruin": 0
+    },
+    "RY-INSIDEBAR-BREAK": {
+      "real": 1499,
+      "mc": 299800,
+      "p50_final": 1205.73,
+      "median_dd": 89.34,
+      "ruin": 0
+    },
+    "RY-MA-CROSS-50-200-STAGE": {
+      "real": 16,
+      "mc": 3200,
+      "p50_final": 11340.48,
+      "median_dd": 2.82,
+      "ruin": 0
+    },
+    "RY-MA-CROSS-50-200": {
+      "real": 317,
+      "mc": 63400,
+      "p50_final": 1709.39,
+      "median_dd": 85.06,
+      "ruin": 0
+    },
+    "RY-MAE-20MA-CANDLE": {
+      "real": 1601,
+      "mc": 320200,
+      "p50_final": 0.0,
+      "median_dd": 100.0,
+      "ruin": 0
+    },
+    "SMB-FAILED-BREAK": {
+      "real": 1811,
+      "mc": 362200,
+      "p50_final": 133.27,
+      "median_dd": 98.69,
+      "ruin": 0
+    },
+    "SMB-RANGEBREAK": {
+      "real": 1715,
+      "mc": 343000,
+      "p50_final": 2102.55,
+      "median_dd": 80.65,
+      "ruin": 0
+    },
+    "SMB-RETEST-RECLAIM": {
+      "real": 1257,
+      "mc": 251400,
+      "p50_final": 349.03,
+      "median_dd": 96.64,
+      "ruin": 0
+    },
+    "TV-SUPERTREND-10-3": {
+      "real": 2712,
+      "mc": 542400,
+      "p50_final": 4.93,
+      "median_dd": 99.96,
+      "ruin": 0
+    }
+  }
+}
