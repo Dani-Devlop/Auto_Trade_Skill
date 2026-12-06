@@ -1,0 +1,64 @@
+{
+  "run_id": "6762c9ced65d",
+  "window": [
+    1072828800,
+    1796428800
+  ],
+  "dry_run_rule": "RY-MA-CROSS-50-200",
+  "universes": [
+    "AUDUSD",
+    "EURJPY",
+    "EURUSD",
+    "GBPUSD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY",
+    "BTCUSDT",
+    "ETHUSDT",
+    "PAXGUSDT"
+  ],
+  "n_candidates": 277,
+  "status_counts": {
+    "PASS": 134,
+    "BLOCK": 143
+  },
+  "n_executed": 124,
+  "win_rate": 0.371,
+  "profit_factor": 0.78,
+  "max_dd_pct": 16.19,
+  "final_balance": 2742.63,
+  "by_third": {
+    "0": {
+      "n": 59,
+      "wr": 0.3898305084745763,
+      "net": -88.36
+    },
+    "1": {
+      "n": 65,
+      "wr": 0.35384615384615387,
+      "net": -169.01
+    }
+  },
+  "config": {
+    "min_rr": 2.0,
+    "risk_per_trade_pct": 1.0,
+    "min_strategy_consensus": 2,
+    "max_effective_leverage": 10.0,
+    "total_open_risk_cap_pct": 6.0,
+    "news_mode": false
+  },
+  "risk_config": {
+    "daily_max_losing_trades": 3,
+    "weekly_max_losing_trades": 7,
+    "consecutive_loss_pause": 3,
+    "cooldown_policy": {
+      "after_daily_limit": "rest_of_day",
+      "after_consecutive_losses_hours": 24
+    },
+    "max_concurrent_trades": 4,
+    "max_effective_leverage": 10.0,
+    "dd_halve_at_pct": 15.0,
+    "dd_pause_at_pct": 60.0
+  }
+}
