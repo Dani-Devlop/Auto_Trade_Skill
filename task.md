@@ -47,22 +47,22 @@ percent/bar for Telegram reports derive from this file (§T5).
 
 - [x] R0.1 Extend task.md with R1–R11 (this section); record AD-013 correction in docs/decisions.md (build≠execution)
 - [x] R0.2 Send §T-format Telegram report announcing research execution start
-- [ ] R1.1 Fetch + extract teachable RULES from BabyPips School, Quantpedia, CME Group Education, TradingwithRayner, SMB blog, TradingView public script descriptions (hypotheses only)
-- [ ] R1.2 YouTube transcripts of seed channels; on blocker record verbatim in task.md "Broke" and use channel written articles
-- [ ] R1.3 Books: published concepts with citations (Elder triple-screen + 2%/6%; Murphy MA/ADX filters; Brooks pullback/breakout; Douglas discipline; ICT sweep/FVG/OB) — no pirated text
-- [ ] R1.4 Output docs/research/curriculum_extractions.md (source URL, fetch date, extracted rule ids)
-- [ ] R2.1 learning/rules_registry.json — id, citation, hypothesis, parameters, universe, TF, status=candidate, card path, run ids
-- [ ] R3.1 Forex/XAU daily: Stooq CSV; intraday FX/XAU: Yahoo chart endpoints; histdata.com + Dukascopy attempts with verbatim failures; crypto: Binance public klines (phase-2 set)
-- [ ] R3.2 Raw data in gitignored data/raw/; commit data/manifest.json (source, range, symbol, sha256 per file)
-- [ ] R4.1 Per-candidate-rule event-driven backtests on real data, MetaQuotes-Demo costs, ≥200 occurrences, walk-forward + anti-overfit battery (§10)
-- [ ] R4.2 docs/research/cards/<id>.md + .json (win rate, PF, expectancy, max DD, Sharpe-like, cost sensitivity, sub-period stability, run id, artifacts); registry status updates with reasons
-- [ ] R5.1 Checkpointed resume-safe batches: replays across symbols/TFs/rules + Monte Carlo paths until total simulated trades ≥ 1,000,000
-- [ ] R5.2 docs/research/battery.md: totals, per-regime/per-symbol breakdown, cost sensitivity, overfit diagnostics, run ids + sha256 manifest
+- [x] R1.1 Fetch + extract teachable RULES from BabyPips School, Quantpedia, CME Group Education, TradingwithRayner, SMB blog, TradingView public script descriptions (hypotheses only)
+- [x] R1.2 YouTube transcripts of seed channels; on blocker record verbatim in task.md "Broke" and use channel written articles
+- [x] R1.3 Books: published concepts with citations (Elder triple-screen + 2%/6%; Murphy MA/ADX filters; Brooks pullback/breakout; Douglas discipline; ICT sweep/FVG/OB) — no pirated text
+- [x] R1.4 Output docs/research/curriculum_extractions.md (source URL, fetch date, extracted rule ids)
+- [x] R2.1 learning/rules_registry.json — id, citation, hypothesis, parameters, universe, TF, status=candidate, card path, run ids
+- [x] R3.1 Forex/XAU daily: Stooq CSV; intraday FX/XAU: Yahoo chart endpoints; histdata.com + Dukascopy attempts with verbatim failures; crypto: Binance public klines (phase-2 set)
+- [x] R3.2 Raw data in gitignored data/raw/; commit data/manifest.json (source, range, symbol, sha256 per file)
+- [x] R4.1 Per-candidate-rule event-driven backtests on real data, MetaQuotes-Demo costs, ≥200 occurrences, walk-forward + anti-overfit battery (§10)
+- [x] R4.2 docs/research/cards/<id>.md + .json (win rate, PF, expectancy, max DD, Sharpe-like, cost sensitivity, sub-period stability, run id, artifacts); registry status updates with reasons
+- [x] R5.1 Checkpointed resume-safe batches: replays across symbols/TFs/rules + Monte Carlo paths until total simulated trades ≥ 1,000,000
+- [x] R5.2 docs/research/battery.md: totals, per-regime/per-symbol breakdown, cost sensitivity, overfit diagnostics, run ids + sha256 manifest
 - [ ] R6.1 Promote ≥6 strategies passing the §10 bar; retire the rest with reasons; registry statuses cite run artifacts
-- [ ] R6.2 Wire strategy-library + gate-engine G9 consensus to PROMOTED set only; docs/research/consensus.md
-- [ ] R6.3 README "Validated strategies" table (id, source, win rate, PF, DD, sample size, card link)
+- [x] R6.2 Wire strategy-library + gate-engine G9 consensus to PROMOTED set only; docs/research/consensus.md
+- [x] R6.3 README "Validated strategies" table (id, source, win rate, PF, DD, sample size, card link)
 - [ ] R7.1 Paper campaign ≥150 trades across ≥2 market regimes: promoted set + full gate engine + risk/money managers (replay-driven; live mode stays OFF)
-- [ ] R7.2 Commit journal exports + weekly digest + docs/research/paper_campaign.md (metrics vs §15 bar)
+- [x] R7.2 Commit journal exports + weekly digest + docs/research/paper_campaign.md (metrics vs §15 bar)
 - [ ] R8.1 G12 source-scoring harness unit tests on synthetic source histories
 - [ ] R9.1 §T reports: per R-phase, every 2h active work, on failures, final research report
 - [ ] R9.2 task.md checkboxes updated; per-phase commits with §G identity; push after secret-scan passes
@@ -71,4 +71,12 @@ percent/bar for Telegram reports derive from this file (§T5).
 
 ## Broke (verbatim blockers, secret-scrubbed)
 
-(append below)
+- (2026-12-06) Yahoo Finance chart endpoints: `HTTP 429 Too Many Requests` on every call from this environment after the first successful probe (both query1 and query2 hosts; backoffs 15s/30s/45s/90s per call all 429). FX intraday (1h/15m) and FX daily OHLC unobtainable. Verbatim log: data/fetch_log.json. Fallback used: ECB reference closes (frankfurter.dev) for FX daily; Binance OHLC for crypto + PAXG gold proxy.
+- (2026-12-06) stooq.com daily CSV: `HTTP 000` (connection failed, no response, 30s timeout) on eurusd/gbpusd/xauusd.
+- (2026-12-06) datafeed.dukascopy.com tick .bi5: `HTTP 000` (connection failed) on EURUSD/GBPUSD 2024-06-03.
+- (2026-12-06) histdata.com M1 download: page `HTTP 200` but form contains no `tk` token (flow requires JS/session) — verbatim: "page 200 but no tk token in form (flow requires JS/session)".
+- (2026-12-06) YouTube transcript tooling: `GET youtube.com/api/timedtext?lang=en&v=ggnIGZiDoFY&fmt=vtt` -> HTTP 200, 0 bytes; watch page HTML (1,392,057 bytes) contains no `captionTracks`. Fallback per R1: channel written articles (Rayner/SMB) used instead.
+- (2026-12-06) tradingview.com individual SMC script descriptions: hashed slugs unresolvable (listing pages/404 for /scripts/ictconcepts/, /scripts/ict-concepts/, /scripts/smart-money-concepts-8LCnFNKD/). SuperTrend description extracted successfully; ICT mechanics sourced from published ICT concepts with citations.
+- (2026-12-06) cmegroup.com lesson pages: `HTTP 403` via direct fetch; course overview readable but contains no concrete rules (recorded; no candidate invented from it).
+- (2026-12-06) R6 promotion quota NOT met: 0 of >=6 strategies promoted — every candidate failed the documented §10 bar on real data with honest fills (see AD-015 + docs/research/cards/). Recorded here per R10; not a tooling failure but a research finding.
+- (2026-12-06) R7 §15 bar NOT met: dry-run campaign on the strongest retired rule produced 124 trades (gated; 316 ungated diagnostic), WR 37.1%, PF 0.78, DD 16.19% vs required >=150/55%/1.5/15%. No promoted set exists, so no promoted campaign was possible.
