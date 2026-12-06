@@ -49,5 +49,6 @@
   "stress_2x_costs_mean_monthly": -0.00317,
   "stress_positive": false,
   "decision_note": "\u00a710 bar adaptation for a portfolio rule (no per-trade stop): Sharpe >= 0.5, PF_monthly >= 1.2, positive in >= 2/3 thirds, positive mean at 2x costs. Quantpedia claims (Sharpe 0.3, maxDD -45.87%, negative OOS) recorded in curriculum_extractions.md as claims only.",
-  "passes_own_backtest": false
+  "passes_own_backtest": false,
+  "decision": "RETIRED"
 }
