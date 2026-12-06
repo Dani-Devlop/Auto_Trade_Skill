@@ -1,0 +1,189 @@
+{
+  "rule_id": "SMB-RETEST-RECLAIM",
+  "run_id": "54c198c262fc",
+  "params_center": {
+    "range_hours": 4,
+    "max_retest_bars": 4,
+    "target_r": 2.0
+  },
+  "aggregate": {
+    "n_trades": 1257,
+    "win_rate": 0.3365,
+    "profit_factor": 0.6389,
+    "expectancy_r": -0.2594,
+    "expectancy": -12.879366,
+    "max_dd_pct": 96.57,
+    "sharpe_like": -0.2069,
+    "avg_bars": 3.6
+  },
+  "per_symbol": [
+    {
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 622,
+      "win_rate": 0.3392,
+      "profit_factor": 0.5983,
+      "expectancy_r": -0.2974,
+      "expectancy": -13.675398,
+      "max_dd_pct": 85.2,
+      "sharpe_like": -0.2381,
+      "avg_bars": 3.7
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "1h",
+      "source": "binance",
+      "n_trades": 635,
+      "win_rate": 0.3339,
+      "profit_factor": 0.6811,
+      "expectancy_r": -0.2222,
+      "expectancy": -12.09963,
+      "max_dd_pct": 80.89,
+      "sharpe_like": -0.1765,
+      "avg_bars": 3.6
+    }
+  ],
+  "stress_2x_costs": {
+    "n_trades": 1257,
+    "win_rate": 0.3158,
+    "profit_factor": 0.4438,
+    "expectancy_r": -0.4821,
+    "expectancy": -15.106676,
+    "max_dd_pct": 99.79,
+    "sharpe_like": -0.3747,
+    "avg_bars": 3.6
+  },
+  "walk_forward": [
+    {
+      "fold": 0,
+      "best_params": {
+        "range_hours": 4,
+        "max_retest_bars": 6,
+        "target_r": 2.0
+      },
+      "train_pf": 0.6383,
+      "test_pf": 0.6118,
+      "test_n": 351,
+      "test_wr": 0.3162
+    },
+    {
+      "fold": 1,
+      "best_params": {
+        "range_hours": 4,
+        "max_retest_bars": 6,
+        "target_r": 2.0
+      },
+      "train_pf": 0.5541,
+      "test_pf": 0.72,
+      "test_n": 372,
+      "test_wr": 0.3522
+    },
+    {
+      "fold": 2,
+      "best_params": {
+        "range_hours": 4,
+        "max_retest_bars": 6,
+        "target_r": 2.0
+      },
+      "train_pf": 0.6658,
+      "test_pf": 0.0,
+      "test_n": 0,
+      "test_wr": 0.0
+    }
+  ],
+  "wf_scoring": [
+    {
+      "fold": 0,
+      "best_params": {
+        "range_hours": 4,
+        "max_retest_bars": 6,
+        "target_r": 2.0
+      },
+      "train_pf": 0.6383,
+      "test_pf": 0.6118,
+      "test_n": 351,
+      "test_wr": 0.3162
+    },
+    {
+      "fold": 1,
+      "best_params": {
+        "range_hours": 4,
+        "max_retest_bars": 6,
+        "target_r": 2.0
+      },
+      "train_pf": 0.5541,
+      "test_pf": 0.72,
+      "test_n": 372,
+      "test_wr": 0.3522
+    }
+  ],
+  "wf_oos_folds_pf_ge_1": 0,
+  "pooled_wf_oos": {
+    "n_trades": 723,
+    "win_rate": 0.3347,
+    "profit_factor": 0.6658,
+    "expectancy_r": -0.2294,
+    "expectancy": -18.710513,
+    "max_dd_pct": 82.99,
+    "sharpe_like": -0.1846,
+    "avg_bars": 3.8
+  },
+  "sub_periods": [
+    {
+      "third": 0,
+      "n_trades": 434,
+      "pf": 0.7456
+    },
+    {
+      "third": 1,
+      "n_trades": 408,
+      "pf": 0.5491
+    },
+    {
+      "third": 2,
+      "n_trades": 415,
+      "pf": 0.6244
+    }
+  ],
+  "sub_periods_ok": 0,
+  "perturbation": {
+    "variants": 7,
+    "pf_list": [
+      0.6389,
+      0.5847,
+      0.5967,
+      0.6442,
+      0.6363,
+      0.595,
+      0.6514
+    ],
+    "mean_pf": 0.621,
+    "pf_std": 0.0277,
+    "stable": false
+  },
+  "promotion_bar": {
+    "n_trades_min": 200,
+    "profit_factor_min": 1.3,
+    "win_rate_min": 0.5,
+    "max_dd_pct_max_1pct_risk": 20.0,
+    "cost_sensitivity_max": 0.5,
+    "wf_oos_folds_min": 2,
+    "perturb_mean_pf_min": 1.0,
+    "subperiod_ok_folds_min": 2
+  },
+  "decision": "RETIRED",
+  "reasons": [
+    "PF 0.64 < 1.3",
+    "WR 0.34 < 0.50",
+    "DD 96.6% > 20% @1% risk",
+    "WF OOS folds 0 < 2",
+    "perturbation unstable (mean 0.62 std 0.03)",
+    "sub-period OK thirds 0 < 2"
+  ],
+  "trades_evidence": {
+    "path": "docs/research/trades/SMB-RETEST-RECLAIM.json",
+    "sha256": "7b6297e3bb39ea794dc61aa76f7e084148f62768491b74cc82af76804df6c00a",
+    "n_trades": 1257
+  }
+}
