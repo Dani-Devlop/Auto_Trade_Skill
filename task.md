@@ -67,7 +67,7 @@ percent/bar for Telegram reports derive from this file (§T5).
 - [x] R9.1 §T reports: per R-phase, every 2h active work, on failures, final research report
 - [x] R9.2 task.md checkboxes updated; per-phase commits with §G identity; push after secret-scan passes
 - [x] R10.1 Honesty audit: every claimed number traces to a saved run artifact (path + run id + sha256); blockers verbatim (scrubbed) in task.md "Broke"
-- [ ] R11.1 Acceptance: docs/research/ complete (curriculum_extractions.md, cards/, battery.md, consensus.md, paper_campaign.md); registry consistent; README table; tests green; secret scan clean; pushed as Dani-Devlop; final Telegram report
+- [x] R11.1 Acceptance: docs/research/ complete (curriculum_extractions.md, cards/, battery.md, consensus.md, paper_campaign.md); registry consistent; README table; tests green; secret scan clean; pushed as Dani-Devlop; final Telegram report
 
 ## Broke (verbatim blockers, secret-scrubbed)
 
