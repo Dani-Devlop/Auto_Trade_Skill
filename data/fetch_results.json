@@ -1,0 +1,215 @@
+{
+  "ok": [
+    {
+      "step": "binance-1d BTCUSDT",
+      "record": {
+        "path": "data/raw/binance/BTCUSDT_1d.csv",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "interval": "1d",
+        "rows": 3300,
+        "first_ts": "2017-11-23T00:00:00",
+        "last_ts": "2026-12-05T00:00:00",
+        "sha256": "f8710dfa52d886dfeafd28e3b6dc419f72f30c890f2595ae5de72cff6e4c6cf2",
+        "bytes": 284952,
+        "fetched_utc": "2026-12-05T21:40:04.032182Z"
+      },
+      "seconds": 1.7
+    },
+    {
+      "step": "binance-1d ETHUSDT",
+      "record": {
+        "path": "data/raw/binance/ETHUSDT_1d.csv",
+        "source": "binance",
+        "symbol": "ETHUSDT",
+        "interval": "1d",
+        "rows": 3300,
+        "first_ts": "2017-11-23T00:00:00",
+        "last_ts": "2026-12-05T00:00:00",
+        "sha256": "629b4497e6c1aff028ea2bf23ca1dfaff0ca3c84fd5752908b5aa6b57b3a1d76",
+        "bytes": 272905,
+        "fetched_utc": "2026-12-05T21:40:05.555280Z"
+      },
+      "seconds": 1.1
+    },
+    {
+      "step": "binance-1h BTCUSDT",
+      "record": {
+        "path": "data/raw/binance/BTCUSDT_1h.csv",
+        "source": "binance",
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "rows": 17520,
+        "first_ts": "2024-12-05T22:00:00",
+        "last_ts": "2026-12-05T21:00:00",
+        "sha256": "7243bf4dde4b24e4befc656da2a7e58d1b257f3351ccbb5c09472bd55733acdb",
+        "bytes": 1513990,
+        "fetched_utc": "2026-12-05T21:40:12.186897Z"
+      },
+      "seconds": 6.2
+    },
+    {
+      "step": "binance-1h ETHUSDT",
+      "record": {
+        "path": "data/raw/binance/ETHUSDT_1h.csv",
+        "source": "binance",
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "rows": 17520,
+        "first_ts": "2024-12-05T22:00:00",
+        "last_ts": "2026-12-05T21:00:00",
+        "sha256": "603759b302dd2ec850d9c2e0eb31c94a20c24b845f8008c31e30080326a8c51e",
+        "bytes": 1447651,
+        "fetched_utc": "2026-12-05T21:40:17.760643Z"
+      },
+      "seconds": 5.2
+    }
+  ],
+  "fail": [
+    {
+      "step": "yahoo-daily EURUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily GBPUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily USDJPY=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily AUDUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily USDCAD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily USDCHF=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily NZDUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily XAUUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-daily EURJPY=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h EURUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h GBPUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h USDJPY=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h AUDUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h USDCAD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h USDCHF=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h NZDUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h XAUUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-1h EURJPY=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-15m EURUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-15m GBPUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-15m USDJPY=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-15m AUDUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "yahoo-15m XAUUSD=X",
+      "detail": "yahoo chart endpoint returned no candles",
+      "seconds": 0.1
+    },
+    {
+      "step": "stooq-daily eurusd",
+      "detail": "connection failed (HTTP 000, no response)",
+      "seconds": 30.0
+    },
+    {
+      "step": "stooq-daily gbpusd",
+      "detail": "connection failed (HTTP 000, no response)",
+      "seconds": 30.1
+    },
+    {
+      "step": "stooq-daily xauusd",
+      "detail": "connection failed (HTTP 000, no response)",
+      "seconds": 30.0
+    },
+    {
+      "step": "histdata eurusd 2023",
+      "detail": "page 200 but no tk token in form (flow requires JS/session)",
+      "seconds": 1.3
+    },
+    {
+      "step": "dukascopy EURUSD tick 2024-06-03",
+      "detail": "connection failed (HTTP 000)",
+      "seconds": 20.4
+    },
+    {
+      "step": "dukascopy GBPUSD tick 2024-06-03",
+      "detail": "connection failed (HTTP 000)",
+      "seconds": 16.2
+    }
+  ]
+}

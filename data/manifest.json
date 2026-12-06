@@ -1,0 +1,184 @@
+{
+  "generated_utc": "2026-12-05T22:42:18.137288Z",
+  "files": [
+    {
+      "path": "data/raw/binance/BTCUSDT_1d.csv",
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "interval": "1d",
+      "rows": 3300,
+      "first_ts": "1511395200",
+      "last_ts": "1796428800",
+      "sha256": "f8710dfa52d886dfeafd28e3b6dc419f72f30c890f2595ae5de72cff6e4c6cf2",
+      "bytes": 284952
+    },
+    {
+      "path": "data/raw/binance/BTCUSDT_1h.csv",
+      "source": "binance",
+      "symbol": "BTCUSDT",
+      "interval": "1h",
+      "rows": 17520,
+      "first_ts": "1733436000",
+      "last_ts": "1796504400",
+      "sha256": "7243bf4dde4b24e4befc656da2a7e58d1b257f3351ccbb5c09472bd55733acdb",
+      "bytes": 1513990
+    },
+    {
+      "path": "data/raw/binance/ETHUSDT_1d.csv",
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "interval": "1d",
+      "rows": 3300,
+      "first_ts": "1511395200",
+      "last_ts": "1796428800",
+      "sha256": "629b4497e6c1aff028ea2bf23ca1dfaff0ca3c84fd5752908b5aa6b57b3a1d76",
+      "bytes": 272905
+    },
+    {
+      "path": "data/raw/binance/ETHUSDT_1h.csv",
+      "source": "binance",
+      "symbol": "ETHUSDT",
+      "interval": "1h",
+      "rows": 17520,
+      "first_ts": "1733436000",
+      "last_ts": "1796504400",
+      "sha256": "603759b302dd2ec850d9c2e0eb31c94a20c24b845f8008c31e30080326a8c51e",
+      "bytes": 1447651
+    },
+    {
+      "path": "data/raw/binance/PAXGUSDT_1d.csv",
+      "source": "binance",
+      "symbol": "PAXGUSDT",
+      "interval": "1d",
+      "rows": 1100,
+      "first_ts": "1701475200",
+      "last_ts": "1796428800",
+      "sha256": "68031914ad805ab9564c88415d368484b5f6ade532a9fcb18f651bce76b624dd",
+      "bytes": 90070
+    },
+    {
+      "path": "data/raw/frankfurter/AUDUSD_1d.csv",
+      "source": "frankfurter",
+      "symbol": "AUDUSD",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "97f7c06c8a1e16eb0071bb9aed4e28ad35096bd82f5651cfb6822c8cb0457d7e",
+      "bytes": 393588
+    },
+    {
+      "path": "data/raw/frankfurter/EURJPY_1d.csv",
+      "source": "frankfurter",
+      "symbol": "EURJPY",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "6f0de0841dc60ecef5a6996f9ed464545648c0a6882e45cfe7e1775b0ac33fdf",
+      "bytes": 440224
+    },
+    {
+      "path": "data/raw/frankfurter/EURUSD_1d.csv",
+      "source": "frankfurter",
+      "symbol": "EURUSD",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "5f60ae6ffb4696c12f9767d80d9c94736a993999405dbee365a4f396c09a3818",
+      "bytes": 393588
+    },
+    {
+      "path": "data/raw/frankfurter/GBPUSD_1d.csv",
+      "source": "frankfurter",
+      "symbol": "GBPUSD",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "75f712809782cb73f83b8c4d54fd155155a23223433429975b2c5e05e0533277",
+      "bytes": 393588
+    },
+    {
+      "path": "data/raw/frankfurter/NZDUSD_1d.csv",
+      "source": "frankfurter",
+      "symbol": "NZDUSD",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "9d895b3ffdf00d4105edd8aea4baa2324c9fdeb82fca4a2f3c1e719b01d8dcab",
+      "bytes": 393588
+    },
+    {
+      "path": "data/raw/frankfurter/USDCAD_1d.csv",
+      "source": "frankfurter",
+      "symbol": "USDCAD",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "9588389691829d216954e0aca784df157b4cc128275968d7abdfadcb619680cf",
+      "bytes": 393588
+    },
+    {
+      "path": "data/raw/frankfurter/USDCHF_1d.csv",
+      "source": "frankfurter",
+      "symbol": "USDCHF",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "3257a8bd6bc87ce6a518138505550e8301543cd7273d38c21f33b2849b712e82",
+      "bytes": 393588
+    },
+    {
+      "path": "data/raw/frankfurter/USDJPY_1d.csv",
+      "source": "frankfurter",
+      "symbol": "USDJPY",
+      "interval": "1d",
+      "rows": 5874,
+      "first_ts": "1072828800",
+      "last_ts": "1796342400",
+      "sha256": "30921ee3db4dfe74f6fac92e6fc31e4e86ac8370d527ccee0a5ae364e006bad5",
+      "bytes": 435464
+    },
+    {
+      "path": "data/raw/sources/babypips_breakouts.html",
+      "source": "sources",
+      "sha256": "b7871ff675235d25b6314802ed7c2d7a51cb16e657d4578a6a4bbef1855ab440",
+      "bytes": 5221
+    },
+    {
+      "path": "data/raw/sources/babypips_sr.html",
+      "source": "sources",
+      "sha256": "f1576ddc39105fd67a772658e2af4465204ad50e2ff7dbba63c5493bd3121cd3",
+      "bytes": 5176
+    },
+    {
+      "path": "data/raw/sources/cme_ta.html",
+      "source": "sources",
+      "sha256": "eecde3fafbde4090c30e610a7ed4b8d877f8351c0490e4189574890e8a5a4f7e",
+      "bytes": 602
+    },
+    {
+      "path": "data/raw/sources/rayner_trendfollowing.html",
+      "source": "sources",
+      "sha256": "fd1febae0e99ff2480916831e9598328596a3b9489192f9a0ecaac96f52b4659",
+      "bytes": 5186
+    },
+    {
+      "path": "data/raw/sources/smb_rangebreak.html",
+      "source": "sources",
+      "sha256": "9a211862febf8daf9a7f4fe403259414331e94ec781e7b192fe5abf2efbac913",
+      "bytes": 274829
+    },
+    {
+      "path": "data/raw/sources/tv_smc.html",
+      "source": "sources",
+      "sha256": "09e9d074bb2dae00557b688a4870621bcd37bcefeb0b087597b5a5970be4bed1",
+      "bytes": 391788
+    }
+  ]
+}
