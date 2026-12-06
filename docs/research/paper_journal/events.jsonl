@@ -1,0 +1,176 @@
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1099872000}, "ts": 1796515692.9626422}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1100217600}, "ts": 1796515692.9792945}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1101254400}, "ts": 1796515692.9955654}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDJPY", "ts": 1116547200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515693.0191963}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1117065600}, "ts": 1796515693.0488915}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1117152000}, "ts": 1796515693.0779173}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1117411200}, "ts": 1796515693.1065717}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1118188800}, "ts": 1796515693.134323}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1118361600}, "ts": 1796515693.1569314}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "AUDUSD", "ts": 1120521600, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515693.1807816}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1120780800}, "ts": 1796515693.2124908}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1124064000}, "ts": 1796515693.2454982}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1128643200}, "ts": 1796515693.2784636}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1145923200}, "ts": 1796515693.3348472}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1147219200}, "ts": 1796515693.3890665}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1147305600}, "ts": 1796515693.4419289}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1148342400}, "ts": 1796515693.4987502}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1149638400}, "ts": 1796515693.5625303}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1158105600}, "ts": 1796515693.6365027}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1159920000}, "ts": 1796515693.7046723}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1164326400}, "ts": 1796515693.791552}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1172188800}, "ts": 1796515693.8789222}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1174348800}, "ts": 1796515693.968624}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1179273600}, "ts": 1796515694.0878494}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1188777600}, "ts": 1796515694.2171419}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1190937600}, "ts": 1796515694.3517592}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1191888000}, "ts": 1796515694.47099}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "EURJPY", "ts": 1193356800, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515694.6076534}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1193356800}, "ts": 1796515694.7306042}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1200355200}, "ts": 1796515694.8859928}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1201132800}, "ts": 1796515695.0440435}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDCAD", "ts": 1210636800, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515695.2273676}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1211932800}, "ts": 1796515695.4108653}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1214438400}, "ts": 1796515695.5819266}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1218067200}, "ts": 1796515695.764143}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1220572800}, "ts": 1796515695.9655454}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1221004800}, "ts": 1796515696.153001}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1221091200}, "ts": 1796515696.3474917}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1222128000}, "ts": 1796515696.5545716}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1224806400}, "ts": 1796515696.7524238}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1242864000}, "ts": 1796515697.0039272}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1242864000}, "ts": 1796515697.2443368}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1243382400}, "ts": 1796515697.4941177}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1243555200}, "ts": 1796515697.7551816}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1243555200}, "ts": 1796515698.0022264}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1245283200}, "ts": 1796515698.7742443}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1251417600}, "ts": 1796515699.0509837}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1261958400}, "ts": 1796515699.3595886}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1265241600}, "ts": 1796515699.685038}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1265846400}, "ts": 1796515700.0012267}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1267142400}, "ts": 1796515700.3302882}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1270080000}, "ts": 1796515700.6598969}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDJPY", "ts": 1272240000, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515701.0231788}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1275523200}, "ts": 1796515701.3769157}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1278979200}, "ts": 1796515701.753621}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1279065600}, "ts": 1796515702.1192508}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1280880000}, "ts": 1796515702.493507}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1282089600}, "ts": 1796515702.840332}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1282262400}, "ts": 1796515703.2060406}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1282694400}, "ts": 1796515703.597177}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1284336000}, "ts": 1796515704.3766432}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1286409600}, "ts": 1796515704.7811043}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1299456000}, "ts": 1796515705.6174698}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1313020800}, "ts": 1796515706.1149094}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1316736000}, "ts": 1796515706.6219778}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1317340800}, "ts": 1796515707.1375282}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1317772800}, "ts": 1796515707.6458132}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1317772800}, "ts": 1796515708.1295478}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1320105600}, "ts": 1796515708.651999}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1320969600}, "ts": 1796515709.1431975}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1329696000}, "ts": 1796515709.7232218}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1330387200}, "ts": 1796515710.273912}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDJPY", "ts": 1330992000, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515710.8621647}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1332288000}, "ts": 1796515711.432193}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1333584000}, "ts": 1796515712.0193846}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1335139200}, "ts": 1796515712.6193957}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1337558400}, "ts": 1796515713.2217631}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1338249600}, "ts": 1796515713.786547}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1338940800}, "ts": 1796515714.4039893}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDCAD", "ts": 1340582400, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515715.0195143}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1341532800}, "ts": 1796515715.6367812}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 6.296295, "entry": 78.35, "ev_after_costs": 3.443579, "margin": 342.562269, "notional": 3425.622687, "prob": 0.56, "risk_amount": 14.323344, "rr": 2.0, "share_pct": 100.0, "sl": 78.6776, "stop_frac": 0.004181238034460621, "tp": 77.6948}, "reasons": ["EV after costs (3.4436) <= 2x costs (12.5926) -> cost-infeasible"]}], "symbol": "USDJPY", "ts": 1344211200}, "ts": 1796515716.289734}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1344988800}, "ts": 1796515716.883241}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1345420800}, "ts": 1796515717.5161326}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 4.737582, "entry": 0.99336, "ev_after_costs": 5.039329, "margin": 257.757463, "notional": 2577.574625, "prob": 0.56, "risk_amount": 14.37781, "rr": 2.0, "share_pct": 100.0, "sl": 0.998901, "stop_frac": 0.005578038173471871, "tp": 0.982278}, "reasons": ["EV after costs (5.0393) <= 2x costs (9.4752) -> cost-infeasible"]}], "symbol": "USDCAD", "ts": 1345766400}, "ts": 1796515718.1385887}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 4.195371, "entry": 1.6217, "ev_after_costs": 5.58154, "margin": 228.257405, "notional": 2282.57405, "prob": 0.56, "risk_amount": 14.37781, "rr": 2.0, "share_pct": 100.0, "sl": 1.611485, "stop_frac": 0.006298945550964953, "tp": 1.64213}, "reasons": ["EV after costs (5.5815) <= 2x costs (8.3907) -> cost-infeasible"]}], "symbol": "GBPUSD", "ts": 1347840000}, "ts": 1796515718.7812388}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1351209600}, "ts": 1796515719.3858798}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1351641600}, "ts": 1796515720.0495956}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "EURJPY", "ts": 1353283200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515720.711863}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDJPY", "ts": 1354579200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515721.3973215}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1361923200}, "ts": 1796515722.10868}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1362355200}, "ts": 1796515722.8174565}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "AUDUSD", "ts": 1363910400, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515723.5550342}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1367539200}, "ts": 1796515724.311252}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1369267200}, "ts": 1796515725.0027502}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1371168000}, "ts": 1796515725.6831386}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1371427200}, "ts": 1796515726.4002268}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1372982400}, "ts": 1796515727.0873334}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "EURUSD", "ts": 1375056000, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515727.7812567}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1379030400}, "ts": 1796515728.578076}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1379548800}, "ts": 1796515729.362441}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1383177600}, "ts": 1796515730.1384382}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1398816000}, "ts": 1796515731.0387223}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 6.111670999999999, "entry": 1.3589, "ev_after_costs": 3.572421, "margin": 332.517488, "notional": 3325.174879, "prob": 0.56, "risk_amount": 14.241311, "rr": 2.0, "share_pct": 100.0, "sl": 1.36472, "stop_frac": 0.00428287585547129, "tp": 1.34726}, "reasons": ["EV after costs (3.5724) <= 2x costs (12.2233) -> cost-infeasible"]}], "symbol": "EURUSD", "ts": 1404777600}, "ts": 1796515731.8731267}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 3.9303079999999997, "entry": 138.29, "ev_after_costs": 5.753784, "margin": 213.836148, "notional": 2138.361484, "prob": 0.56, "risk_amount": 14.241311, "rr": 2.0, "share_pct": 100.0, "sl": 139.211, "stop_frac": 0.0066599175645382334, "tp": 136.448}, "reasons": ["EV after costs (5.7538) <= 2x costs (7.8606) -> cost-infeasible"]}], "symbol": "EURJPY", "ts": 1405296000}, "ts": 1796515732.7733727}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 5.387546, "entry": 1.0744, "ev_after_costs": 4.296546, "margin": 293.120015, "notional": 2931.200145, "prob": 0.56, "risk_amount": 14.241311, "rr": 2.0, "share_pct": 100.0, "sl": 1.07962, "stop_frac": 0.004858525688756518, "tp": 1.06396}, "reasons": ["EV after costs (4.2965) <= 2x costs (10.7751) -> cost-infeasible"]}], "symbol": "USDCAD", "ts": 1405900800}, "ts": 1796515733.7238474}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 5.6267700000000005, "entry": 101.57, "ev_after_costs": 4.057322, "margin": 306.135445, "notional": 3061.354453, "prob": 0.56, "risk_amount": 14.241311, "rr": 2.0, "share_pct": 100.0, "sl": 102.0425, "stop_frac": 0.004651964162646418, "tp": 100.625}, "reasons": ["EV after costs (4.0573) <= 2x costs (11.2535) -> cost-infeasible"]}], "symbol": "USDJPY", "ts": 1405987200}, "ts": 1796515734.6638615}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 4.6641449999999995, "entry": 0.90234, "ev_after_costs": 5.019947, "margin": 253.761942, "notional": 2537.619422, "prob": 0.56, "risk_amount": 14.241311, "rr": 2.0, "share_pct": 100.0, "sl": 0.897276, "stop_frac": 0.005612075270962241, "tp": 0.912468}, "reasons": ["EV after costs (5.0199) <= 2x costs (9.3283) -> cost-infeasible"]}], "symbol": "USDCHF", "ts": 1406073600}, "ts": 1796515735.6134508}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 4.747669, "entry": 105.29, "ev_after_costs": 4.936423, "margin": 258.306229, "notional": 2583.062286, "prob": 0.56, "risk_amount": 14.241311, "rr": 2.0, "share_pct": 100.0, "sl": 104.7095, "stop_frac": 0.005513344097255206, "tp": 106.451}, "reasons": ["EV after costs (4.9364) <= 2x costs (9.4953) -> cost-infeasible"]}], "symbol": "USDJPY", "ts": 1410134400}, "ts": 1796515736.5736215}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1410912000}, "ts": 1796515737.500614}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1411084800}, "ts": 1796515738.4467356}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1411603200}, "ts": 1796515739.377664}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1412553600}, "ts": 1796515740.3436432}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1416355200}, "ts": 1796515741.300422}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "EURJPY", "ts": 1424390400, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515742.278803}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1433116800}, "ts": 1796515743.3755567}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "GBPUSD", "ts": 1435881600, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515744.4559915}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "EURJPY", "ts": 1438560000, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515745.5128682}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1439856000}, "ts": 1796515746.5779579}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1440374400}, "ts": 1796515747.696965}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "EURJPY", "ts": 1442275200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515748.7568812}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1444176000}, "ts": 1796515749.8109803}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1444953600}, "ts": 1796515750.9499788}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1446768000}, "ts": 1796515752.0878208}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "EURJPY", "ts": 1447286400, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515753.2028089}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1448496000}, "ts": 1796515754.3177807}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDJPY", "ts": 1450310400, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515755.4937184}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1452556800}, "ts": 1796515756.6649842}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1458691200}, "ts": 1796515757.8349316}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1459209600}, "ts": 1796515758.9856238}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1459296000}, "ts": 1796515760.1949005}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1460592000}, "ts": 1796515761.4304042}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1460937600}, "ts": 1796515762.6502056}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1477353600}, "ts": 1796515763.9632373}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1477872000}, "ts": 1796515765.3474894}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1477958400}, "ts": 1796515766.6164687}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDJPY", "ts": 1480982400, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515767.9381807}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1482192000}, "ts": 1796515769.2559166}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURJPY", "ts": 1482796800}, "ts": 1796515770.5763168}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1483920000}, "ts": 1796515771.877971}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1488844800}, "ts": 1796515773.2763107}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1494806400}, "ts": 1796515774.7436848}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "GBPUSD", "ts": 1495065600}, "ts": 1796515776.2301714}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCHF", "ts": 1495584000}, "ts": 1796515777.678688}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "EURUSD", "ts": 1495670400}, "ts": 1796515779.082916}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1499385600}, "ts": 1796515780.483405}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDCAD", "ts": 1499990400}, "ts": 1796515781.8721802}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1500249600}, "ts": 1796515783.2911005}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "USDJPY", "ts": 1500595200, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515784.7449162}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "NZDUSD", "ts": 1509494400}, "ts": 1796515786.2445362}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "USDJPY", "ts": 1509926400}, "ts": 1796515787.7398553}
+{"kind": "plan_dropped", "payload": {"dropped": [{"layer": {"costs": 3.209689, "entry": 0.99109, "ev_after_costs": 6.209611, "margin": 174.629411, "notional": 1746.294114, "prob": 0.56, "risk_amount": 13.851912, "rr": 2.0, "share_pct": 100.0, "sl": 0.983229, "stop_frac": 0.007932175685356492, "tp": 1.006813}, "reasons": ["EV after costs (6.2096) <= 2x costs (6.4194) -> cost-infeasible"]}], "symbol": "USDCHF", "ts": 1511136000}, "ts": 1796515789.3373299}
+{"kind": "placement", "payload": {"placed": 1, "rejected": [], "symbol": "AUDUSD", "ts": 1512691200}, "ts": 1796515790.8423219}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "EURJPY", "ts": 1523491200, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515801.6881654}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "NZDUSD", "ts": 1547683200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515811.545371}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDJPY", "ts": 1576627200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515826.620109}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "GBPUSD", "ts": 1586217600, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515838.4912074}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "GBPUSD", "ts": 1597795200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515852.945593}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "ETHUSDT", "ts": 1627862400, "votes": ["long", "long", "long", null, "short"]}, "ts": 1796515869.258115}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDCAD", "ts": 1630627200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515871.530195}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "GBPUSD", "ts": 1630972800, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515874.118142}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "BTCUSDT", "ts": 1631664000, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515874.156349}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "BTCUSDT", "ts": 1642118400, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515881.2381349}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "EURJPY", "ts": 1677456000, "votes": ["long", "long", "long", null, "short"]}, "ts": 1796515907.913174}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "AUDUSD", "ts": 1682035200, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515913.29005}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "NZDUSD", "ts": 1689292800, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515921.5338225}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDCAD", "ts": 1695859200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515924.4843717}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "USDCHF", "ts": 1699315200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515933.8416526}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "AUDUSD", "ts": 1714003200, "votes": ["short", "short", "short", null, "long"]}, "ts": 1796515973.8577447}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "EURUSD", "ts": 1716163200, "votes": [null, "short", "short", null, "long"]}, "ts": 1796515980.0339246}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "ETHUSDT", "ts": 1723075200, "votes": [null, "long", "long", null, "short"]}, "ts": 1796515995.9675388}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "BTCUSDT", "ts": 1743984000, "votes": [null, "long", "long", null, "short"]}, "ts": 1796516042.2635105}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "ETHUSDT", "ts": 1751328000, "votes": [null, "short", "short", null, "long"]}, "ts": 1796516066.5427508}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "USDCAD", "ts": 1769990400, "votes": [null, "long", "long", null, "short"]}, "ts": 1796516084.8321488}
+{"kind": "direction_conflict", "payload": {"promoted": "short", "symbol": "EURUSD", "ts": 1776902400, "votes": ["long", "long", "long", "long", "short"]}, "ts": 1796516096.1727512}
+{"kind": "direction_conflict", "payload": {"promoted": "long", "symbol": "ETHUSDT", "ts": 1788134400, "votes": [null, "short", "short", null, "long"]}, "ts": 1796516111.7079678}
