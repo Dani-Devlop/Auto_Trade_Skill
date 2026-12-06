@@ -1,0 +1,449 @@
+{
+  "version": "R2.1",
+  "generated_utc": "2026-12-06",
+  "note": "Every entry starts as candidate (R2). Status changes (promoted/retired) must cite a run id + artifact path (R10). Close-only universes (frankfurter-ECB daily) cannot host wick-dependent rules (ICT-*, SMB-*) \u2014 those run on wick-bearing data only (binance OHLC, yahoo intraday when reachable).",
+  "promotion_bar": {
+    "n_trades_min": 200,
+    "profit_factor_min": 1.5,
+    "win_rate_min": 0.5,
+    "max_dd_pct_max_at_1pct_risk": 15.0,
+    "cost_sensitivity": "PF at 2x costs must stay >= 1.0",
+    "walk_forward": "OOS test PF >= 1.0 in >= 2/3 folds (params chosen on train folds only)",
+    "perturbation": "\u00b120% per numeric param across symbols: mean PF >= 1.0 and stable flag",
+    "sub_period_stability": "PF >= 1.0 in >= 2/3 chronological thirds",
+    "paper_campaign_bar_15": ">=150 trades, WR >= 55%, PF >= 1.5, DD <= 15%"
+  },
+  "rules": [
+    {
+      "id": "RY-MA-CROSS-50-200",
+      "source": "tradingwithrayner.com/moving-average-crossover (fetched 2026-12-06)",
+      "hypothesis": "Long when 50MA crosses above 200MA, short opposite; exit via 3xATR(20) trailing band flip; 1% risk. Rayner publishes 43.26% WR on 3 markets 2000-2018 (claim, not evidence).",
+      "parameters": {
+        "fast_ma": 50,
+        "slow_ma": 200,
+        "atr_period": 20,
+        "atr_mult": 3.0,
+        "risk_pct": 1.0
+      },
+      "instrument_universe": [
+        "frankfurter FX daily 2004-2026",
+        "binance BTC/ETH daily+1h",
+        "PAXG (gold proxy) daily"
+      ],
+      "timeframe": "1d (1h for crypto)",
+      "status": "retired",
+      "card_path": "docs/research/cards/RY-MA-CROSS-50-200.md",
+      "run_ids": [
+        "a8ae6bf9ed39"
+      ]
+    },
+    {
+      "id": "BP-MA-CROSS-10-20",
+      "source": "babypips.com/learn/forex/moving-averages (fetched 2026-12-06)",
+      "hypothesis": "10/20 MA crossover timing per BabyPips short-term guideline; exit on opposite cross or 2R target.",
+      "parameters": {
+        "fast_ma": 10,
+        "slow_ma": 20,
+        "target_r": 2.0,
+        "stop_frac_atr": 1.5
+      },
+      "instrument_universe": [
+        "frankfurter FX daily",
+        "binance BTC/ETH 1h"
+      ],
+      "timeframe": "1d",
+      "status": "retired",
+      "card_path": "docs/research/cards/BP-MA-CROSS-10-20.md",
+      "run_ids": [
+        "637aeec9299a"
+      ]
+    },
+    {
+      "id": "BP-MA-RIBBON-10-20-50",
+      "source": "babypips.com/learn/forex/moving-averages (fetched 2026-12-06)",
+      "hypothesis": "Ordered ribbon (10>20>50 up) defines regime; enter on pullback close toward 20MA band while ribbon ordered; stop 1.5xATR; 2R target.",
+      "parameters": {
+        "ma1": 10,
+        "ma2": 20,
+        "ma3": 50,
+        "atr_stop": 1.5,
+        "target_r": 2.0
+      },
+      "instrument_universe": [
+        "frankfurter FX daily",
+        "binance daily"
+      ],
+      "timeframe": "1d",
+      "status": "retired",
+      "card_path": "docs/research/cards/BP-MA-RIBBON-10-20-50.md",
+      "run_ids": [
+        "d4b6fcb9a8a5"
+      ]
+    },
+    {
+      "id": "RY-MAE-20MA-CANDLE",
+      "source": "tradingwithrayner.com/price-action-trading (fetched 2026-12-06)",
+      "hypothesis": "Trend (close>200EMA, EMA rising) + pullback to 20EMA + hammer/engulfing trigger; stop 1 ATR below trigger low; 2R target. Wick-dependent trigger requires OHLC universes for hammer leg (close-only uses engulfing-on-close variant).",
+      "parameters": {
+        "trend_ema": 200,
+        "value_ma": 20,
+        "atr_period": 14,
+        "target_r": 2.0
+      },
+      "instrument_universe": [
+        "frankfurter FX daily (close-variant)",
+        "binance/PAXG OHLC"
+      ],
+      "timeframe": "1d",
+      "status": "retired",
+      "card_path": "docs/research/cards/RY-MAE-20MA-CANDLE.md",
+      "run_ids": [
+        "69cbe70a1059"
+      ]
+    },
+    {
+      "id": "RY-INSIDEBAR-BREAK",
+      "source": "tradingwithrayner.com/price-action-trading (fetched 2026-12-06)",
+      "hypothesis": "Inside bar within trend; enter on break of mother bar extreme; stop opposite side of mother bar; 2R target. Wick-dependent.",
+      "parameters": {
+        "trend_ma": 50,
+        "target_r": 2.0
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h+1d",
+        "PAXG daily",
+        "yahoo intraday (blocked 2026-12-06)"
+      ],
+      "timeframe": "1d/1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/RY-INSIDEBAR-BREAK.md",
+      "run_ids": [
+        "32a2514a3af3"
+      ]
+    },
+    {
+      "id": "TV-SUPERTREND-10-3",
+      "source": "tradingview.com/scripts/supertrend/ (fetched 2026-12-06)",
+      "hypothesis": "ATR(10)x3 band flip = entry, band = trailing exit; 2R target variant vs pure trail variant.",
+      "parameters": {
+        "atr_period": 10,
+        "atr_mult": 3.0,
+        "exit_mode": "trail|target2r"
+      },
+      "instrument_universe": [
+        "frankfurter FX daily",
+        "binance BTC/ETH 1h",
+        "PAXG daily"
+      ],
+      "timeframe": "1d/1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/TV-SUPERTREND-10-3.md",
+      "run_ids": [
+        "22e4cbc430d2"
+      ]
+    },
+    {
+      "id": "ICT-SWEEP-RECLAIM",
+      "source": "ICT published concepts (charter/lecture material, concepts+citations per R1.3); TradingView SMC descriptions blocked (404/403 recorded)",
+      "hypothesis": "Wick sweep of 20-bar swing extreme then close back inside => reversal entry, stop beyond sweep extreme, 2R target.",
+      "parameters": {
+        "swing_len": 20,
+        "reclaim_window": 3,
+        "target_r": 2.0
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h",
+        "PAXG daily",
+        "yahoo intraday (blocked)"
+      ],
+      "timeframe": "1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/ICT-SWEEP-RECLAIM.md",
+      "run_ids": [
+        "3066077b3064"
+      ]
+    },
+    {
+      "id": "ICT-FVG-RETRACE",
+      "source": "ICT published concepts (concepts+citations)",
+      "hypothesis": "Displacement (body >= 1.5xATR) creates 3-candle FVG; limit entry at FVG 50% (consequent encroachment); stop beyond far edge; 2R target.",
+      "parameters": {
+        "displacement_atr": 1.5,
+        "atr_period": 14,
+        "target_r": 2.0,
+        "max_wait_bars": 40
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h",
+        "PAXG daily"
+      ],
+      "timeframe": "1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/ICT-FVG-RETRACE.md",
+      "run_ids": [
+        "eaf619003fb6"
+      ]
+    },
+    {
+      "id": "ICT-OB-RETEST",
+      "source": "ICT published concepts (concepts+citations)",
+      "hypothesis": "Last opposite candle before displacement = order block; enter on first retest; stop beyond block extreme; 2R target.",
+      "parameters": {
+        "displacement_atr": 1.5,
+        "atr_period": 14,
+        "target_r": 2.0,
+        "max_wait_bars": 40
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h",
+        "PAXG daily"
+      ],
+      "timeframe": "1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/ICT-OB-RETEST.md",
+      "run_ids": [
+        "bbca83081807"
+      ]
+    },
+    {
+      "id": "SMB-RANGEBREAK",
+      "source": "smbtraining.com Range Break Trading cheat-sheet PDF (fetched 2026-12-06)",
+      "hypothesis": "Range from first H bars of UTC day; enter on close beyond range with momentum; stop opposite range side; 2:1 target; flat by day end.",
+      "parameters": {
+        "range_hours": 4,
+        "target_r": 2.0,
+        "eod_exit": true
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h",
+        "yahoo FX 1h (blocked 2026-12-06)"
+      ],
+      "timeframe": "1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/SMB-RANGEBREAK.md",
+      "run_ids": [
+        "95fd5cc8efa9"
+      ]
+    },
+    {
+      "id": "SMB-RETEST-RECLAIM",
+      "source": "smbtraining.com Range Break Trading cheat-sheet PDF (fetched 2026-12-06)",
+      "hypothesis": "After range break, retest of breakout level + TURN candle (close in break direction) => entry; stop below turn candle; 2R target.",
+      "parameters": {
+        "range_hours": 4,
+        "target_r": 2.0,
+        "max_retest_bars": 6
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h",
+        "yahoo FX 1h (blocked 2026-12-06)"
+      ],
+      "timeframe": "1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/SMB-RETEST-RECLAIM.md",
+      "run_ids": [
+        "54c198c262fc"
+      ]
+    },
+    {
+      "id": "SMB-FAILED-BREAK",
+      "source": "smbtraining.com Range Break Trading cheat-sheet PDF (fetched 2026-12-06)",
+      "hypothesis": "Break then close back inside = failed break; enter reversal on first close back into range; stop beyond failed extreme; target other range end.",
+      "parameters": {
+        "range_hours": 4,
+        "max_wait_bars": 8
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h",
+        "yahoo FX 1h (blocked 2026-12-06)"
+      ],
+      "timeframe": "1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/SMB-FAILED-BREAK.md",
+      "run_ids": [
+        "37f60ec119f2"
+      ]
+    },
+    {
+      "id": "ORB-S-30M",
+      "source": "chartinglens.com/blog/opening-range-breakout-strategy (supplementary via search, fetched 2026-12-06)",
+      "hypothesis": "Opening range (first 4x1h bars of UTC day for 24/7 crypto; 30m where data allows); enter on close beyond range; stop opposite side; 2R; source states 40-60% WR expectation (claim).",
+      "parameters": {
+        "range_bars": 4,
+        "target_r": 2.0,
+        "volume_filter": true
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h"
+      ],
+      "timeframe": "1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/ORB-S-30M.md",
+      "run_ids": [
+        "f043d4251268"
+      ]
+    },
+    {
+      "id": "MURPHY-MA-SLOPE",
+      "source": "John J. Murphy, Technical Analysis of the Financial Markets (published concepts, citation per R1.3)",
+      "hypothesis": "SMA(50) with slope confirmation defines trend; enter on 3-bar pullback toward SMA in confirmed trend; stop 1.5xATR(22, close-to-close proxy on close-only data); 2R target.",
+      "parameters": {
+        "sma": 50,
+        "slope_lookback": 5,
+        "pullback_bars": 3,
+        "atr_period": 22,
+        "target_r": 2.0
+      },
+      "instrument_universe": [
+        "frankfurter FX daily",
+        "binance daily+1h",
+        "PAXG daily"
+      ],
+      "timeframe": "1d",
+      "status": "retired",
+      "card_path": "docs/research/cards/MURPHY-MA-SLOPE.md",
+      "run_ids": [
+        "3eb48ae9e6f0"
+      ]
+    },
+    {
+      "id": "MURPHY-ADX25",
+      "source": "John J. Murphy, Technical Analysis of the Financial Markets (published concepts, citation per R1.3)",
+      "hypothesis": "ADX(14) >= 25 gates trend participation with DI direction; enter with DI on close-of-signal; stop 1.5xATR; 2R target; ADX<20 no trade.",
+      "parameters": {
+        "adx_period": 14,
+        "adx_min": 25,
+        "atr_stop": 1.5,
+        "target_r": 2.0
+      },
+      "instrument_universe": [
+        "binance BTC/ETH 1h",
+        "PAXG daily"
+      ],
+      "timeframe": "1h/1d",
+      "status": "retired",
+      "card_path": "docs/research/cards/MURPHY-ADX25.md",
+      "run_ids": [
+        "829e6853fb89"
+      ]
+    },
+    {
+      "id": "ELDER-TRIPLE-SCREEN",
+      "source": "Alexander Elder, The New Trading for a Living (published concepts, citation per R1.3; simplification documented in card)",
+      "hypothesis": "Weekly trend screen (weekly close > weekly EMA(26), mechanically resampled from daily) + daily trigger (close crossing above EMA(13) in weekly uptrend); stop 1xATR(22); 2R target; Elder 2%/6% risk caps live in risk-manager.",
+      "parameters": {
+        "weekly_ema": 26,
+        "daily_ema": 13,
+        "atr_period": 22,
+        "target_r": 2.0
+      },
+      "instrument_universe": [
+        "frankfurter FX daily",
+        "binance daily",
+        "PAXG daily"
+      ],
+      "timeframe": "1d (weekly screen)",
+      "status": "retired",
+      "card_path": "docs/research/cards/ELDER-TRIPLE-SCREEN.md",
+      "run_ids": [
+        "808f8fd51330"
+      ]
+    },
+    {
+      "id": "BROOKS-2ND-ENTRY",
+      "source": "Al Brooks, Trading Price Action series (published concepts, citation per R1.3; mechanical simplification documented in card)",
+      "hypothesis": "Trend = 20EMA slope + closes on trend side; second pullback (second entry) with close back in trend direction => entry; stop below second-entry extreme; 2R target.",
+      "parameters": {
+        "ema": 20,
+        "target_r": 2.0,
+        "max_pullback_bars": 10
+      },
+      "instrument_universe": [
+        "frankfurter FX daily (close-variant)",
+        "binance 1h"
+      ],
+      "timeframe": "1d/1h",
+      "status": "retired",
+      "card_path": "docs/research/cards/BROOKS-2ND-ENTRY.md",
+      "run_ids": [
+        "df09cb138ea8"
+      ]
+    },
+    {
+      "id": "QP-FX-MOM-12M",
+      "source": "quantpedia.com/strategies/currency-momentum-factor (fetched 2026-12-06)",
+      "hypothesis": "Monthly rotation: long top-3 / short bottom-3 of 12-month FX momentum vs USD across 8 pairs; equal weight; monthly rebalance. Quantpedia publishes Sharpe 0.3, maxDD -45.87% and negative OOS (claims; motivates testing).",
+      "parameters": {
+        "lookback_days": 252,
+        "top_n": 3,
+        "bottom_n": 3,
+        "rebalance_days": 21,
+        "cost_frac": 0.0017
+      },
+      "instrument_universe": [
+        "frankfurter FX daily 8 pairs"
+      ],
+      "timeframe": "1d (monthly rebalance)",
+      "status": "retired",
+      "card_path": "docs/research/cards/QP-FX-MOM-12M.md",
+      "run_ids": [
+        "537a83a471aa"
+      ],
+      "retire_reason": "267 months 2004-2026, ECB daily closes, 12m momentum, long top-3/short bottom-3: annualized -2.27%, Sharpe -0.185, maxDD 53.7%, PF(monthly) 0.85; sub-periods not consistently positive; 2x-cost stress negative. Consistent with Quantpedia published OOS deterioration (claim)."
+    },
+    {
+      "id": "QP-CARRY",
+      "source": "quantpedia.com/fx-carry-value-momentum-strategies-over-their-200-year-history (fetched 2026-12-06)",
+      "hypothesis": "Signal-weighted carry portfolio (long high-yield vs USD). NOT BACKTESTED: requires interest-rate/swap data; free rate feeds unreachable from sandbox (stooq HTTP 000, dukascopy HTTP 000 recorded). Kept as documented candidate awaiting data.",
+      "parameters": {},
+      "instrument_universe": [
+        "frankfurter FX daily (prices only)"
+      ],
+      "timeframe": "1d",
+      "status": "candidate-untested-no-data",
+      "card_path": "docs/research/cards/QP-CARRY.md",
+      "run_ids": []
+    },
+    {
+      "id": "RY-MA-CROSS-50-200-STAGE",
+      "source": "tradingwithrayner.com/price-action-trading stage doctrine applied to the MA-cross system (pre-registered variant; fetched 2026-12-06)",
+      "hypothesis": "RY-MA-CROSS-50-200 entries gated by Rayner's own 4-stage filter: only take crosses whose direction matches the 200MA slope (advancing/declining stages); same 3xATR trail, 1% risk.",
+      "parameters": {
+        "fast_ma": 50,
+        "slow_ma": 200,
+        "atr_period": 20,
+        "atr_mult": 3.0,
+        "slope_lookback": 10
+      },
+      "instrument_universe": [
+        "frankfurter FX daily 2004-2026",
+        "binance BTC/ETH daily",
+        "PAXG daily"
+      ],
+      "timeframe": "1d",
+      "status": "retired",
+      "card_path": "docs/research/cards/RY-MA-CROSS-50-200-STAGE.md",
+      "run_ids": [
+        "b51482c74f8b"
+      ]
+    }
+  ],
+  "concept_map_not_backtestable": [
+    {
+      "concept": "Douglas discipline (Trading in the Zone)",
+      "wired_into": "journal adherence + gate hard-blocks (behavior, not signal)"
+    },
+    {
+      "concept": "Elder 2%/6% risk caps",
+      "wired_into": "risk-manager per-trade cap + weekly limit"
+    },
+    {
+      "concept": "RY-STAGE-FILTER-200 (4 market stages)",
+      "wired_into": "context filter parameter inside RY-* rules and market-regime module"
+    },
+    {
+      "concept": "BabyPips range caveat (MAs fail in ranges)",
+      "wired_into": "regime gate: trend rules require trending regime"
+    }
+  ]
+}

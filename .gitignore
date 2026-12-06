@@ -20,3 +20,7 @@ __pycache__/
 .idea/
 *.swp
 .DS_Store
+
+# ---- research data (R3): raw bulk never committed; manifest is committed ----
+data/raw/
+data/fetch_log.json
