@@ -245,10 +245,20 @@ class TrendPullbackStrategy(Strategy):
 def evaluate_all(surgery: dict, candles_by_tf: Dict[str, List[Candle]], regime: dict,
                  strategies: Optional[List[Strategy]] = None) -> List[StrategyVote]:
     """Run the default independent strategy set (or a custom list) and
-    return one StrategyVote per strategy, in the given order."""
+    return one StrategyVote per strategy, in the given order.
+
+    Default set = the four PA strategies + one voter per PROMOTED registry
+    rule (R6.2: gate-engine G9 consensus is wired to the promoted set only;
+    candidate/retired rules never vote)."""
     if strategies is None:
         strategies = [ZoneRetestStrategy(), BreakRetestStrategy(),
                       LiquiditySweepStrategy(), TrendPullbackStrategy()]
+        try:
+            import validated
+            strategies = strategies + validated.default_validated_strategies()
+        except Exception as exc:  # noqa: BLE001 - degraded, not fatal
+            import sys
+            print("validated strategies unavailable: %s" % exc, file=sys.stderr)
     return [s.evaluate(surgery, candles_by_tf, regime) for s in strategies]
 
 
