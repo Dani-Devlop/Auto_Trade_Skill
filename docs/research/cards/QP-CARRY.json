@@ -1,0 +1,7 @@
+{
+  "rule_id": "QP-CARRY",
+  "run_id": null,
+  "decision": "UNTESTED-NO-DATA",
+  "reason": "Carry requires interest-rate/swap data; all free rate feeds unreachable from this environment (stooq HTTP 000, Dukascopy HTTP 000, verbatim in data/fetch_log.json). Kept as candidate-untested-no-data in the registry; it can never vote or execute while untested.",
+  "source": "quantpedia.com/fx-carry-value-momentum-strategies-over-their-200-year-history (fetched 2026-12-06)"
+}
