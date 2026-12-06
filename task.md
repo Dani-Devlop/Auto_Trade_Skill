@@ -63,10 +63,10 @@ percent/bar for Telegram reports derive from this file (§T5).
 - [x] R6.3 README "Validated strategies" table (id, source, win rate, PF, DD, sample size, card link)
 - [ ] R7.1 Paper campaign ≥150 trades across ≥2 market regimes: promoted set + full gate engine + risk/money managers (replay-driven; live mode stays OFF)
 - [x] R7.2 Commit journal exports + weekly digest + docs/research/paper_campaign.md (metrics vs §15 bar)
-- [ ] R8.1 G12 source-scoring harness unit tests on synthetic source histories
-- [ ] R9.1 §T reports: per R-phase, every 2h active work, on failures, final research report
-- [ ] R9.2 task.md checkboxes updated; per-phase commits with §G identity; push after secret-scan passes
-- [ ] R10.1 Honesty audit: every claimed number traces to a saved run artifact (path + run id + sha256); blockers verbatim (scrubbed) in task.md "Broke"
+- [x] R8.1 G12 source-scoring harness unit tests on synthetic source histories
+- [x] R9.1 §T reports: per R-phase, every 2h active work, on failures, final research report
+- [x] R9.2 task.md checkboxes updated; per-phase commits with §G identity; push after secret-scan passes
+- [x] R10.1 Honesty audit: every claimed number traces to a saved run artifact (path + run id + sha256); blockers verbatim (scrubbed) in task.md "Broke"
 - [ ] R11.1 Acceptance: docs/research/ complete (curriculum_extractions.md, cards/, battery.md, consensus.md, paper_campaign.md); registry consistent; README table; tests green; secret scan clean; pushed as Dani-Devlop; final Telegram report
 
 ## Broke (verbatim blockers, secret-scrubbed)
