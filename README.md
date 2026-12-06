@@ -235,6 +235,33 @@ A separate candidate with a **$0.30 target** and **$0.70 total costs** is **REFU
 
 Full specification: [docs/money.md](docs/money.md).
 
+## Validated strategies (R6 — evidence, updated 2026-12-06)
+
+Outcome of the R1–R5 research execution: **no strategy is promoted yet.**
+All 20 candidate rules extracted from the curriculum sources were backtested
+on real historical data (89,732 committed rows: ECB FX daily 2004–2026,
+Binance BTC/ETH daily+1h, PAXG gold-proxy daily) with MetaQuotes-Demo-typical
+costs, walk-forward, ±20% perturbation and sub-period stability. None passed
+the §10 bar; all are retired with verbatim reasons and committed evidence:
+
+| rule | source | n | WR | PF | decision | evidence |
+|---|---|---|---|---|---|---|
+| RY-MA-CROSS-50-200 | Rayner (MA cross) | 317 | 21.1% | 0.507 | retired | cards/RY-MA-CROSS-50-200.md |
+| TV-SUPERTREND-10-3 | TradingView (SuperTrend) | 2712 | 30.6% | 0.658 | retired | cards/TV-SUPERTREND-10-3.md |
+| ICT-SWEEP-RECLAIM | ICT concepts | 2415 | 38.3% | 0.655 | retired | cards/ICT-SWEEP-RECLAIM.md |
+| SMB-RANGEBREAK | SMB range-break PDF | 1715 | 41.6% | 0.808 | retired | cards/SMB-RANGEBREAK.md |
+| MURPHY-ADX25 | Murphy (ADX gate) | 2348 | 34.3% | 0.891 | retired | cards/MURPHY-ADX25.md |
+| QP-FX-MOM-12M | Quantpedia (FX momentum) | 267 mo | 43.8% | 0.85 | retired | cards/QP-FX-MOM-12M.md |
+| ... (13 more) | — | — | — | — | retired | cards/ |
+
+Full table: `learning/rules_registry.json` (single source of truth).
+The 1,000,000+ trade battery: `docs/research/battery.md` (5,511,822 simulated
+trades = 27,422 real replays + Monte Carlo resampling of committed evidence).
+This is the expected, honest outcome: retail-published rules do not survive
+honest costs and anti-overfit testing (doctrine §1.2). The pipeline will
+promote rules the moment one passes — `tests/test_validated.py` enforces that
+only promoted rules ever vote or execute.
+
 ## Promotion ladder
 
 1. **Research / backtest** — every rule must survive the backtest battery with full costs.
