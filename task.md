@@ -105,6 +105,7 @@ percent/bar for Telegram reports derive from this file (§T5).
 
 ## Broke (verbatim blockers, secret-scrubbed)
 
+- (2026-12-07) Phase-1 secret incident found during Phase-2 intake: tests/test_mt5_bridge.py hardcoded the owner's MT5 demo password/investor password (values scrubbed here) as test fixtures in the public repo since phase-1 build; MT5 login number also present unmasked. Fixed in commit 44663af: fake fixtures, masking assertion aligned to fixture, scripts/secret_scan.py now scans literal TOKEN/PASSWORD/SECRET/KEY/INVESTOR values from .env so this class of leak fails pre-commit. Rotation of MT5 demo password advised at phase end per §2. Environment note: sandbox wiped workspace twice (extracted pages, distilled chunks, repo clone lost); recovery from upload/ + GitHub pushes; distillation restart honest in state.json.
 
 - (2026-12-06) Yahoo Finance chart endpoints: `HTTP 429 Too Many Requests` on every call from this environment after the first successful probe (both query1 and query2 hosts; backoffs 15s/30s/45s/90s per call all 429). FX intraday (1h/15m) and FX daily OHLC unobtainable. Verbatim log: data/fetch_log.json. Fallback used: ECB reference closes (frankfurter.dev) for FX daily; Binance OHLC for crypto + PAXG gold proxy.
 - (2026-12-06) stooq.com daily CSV: `HTTP 000` (connection failed, no response, 30s timeout) on eurusd/gbpusd/xauusd.
