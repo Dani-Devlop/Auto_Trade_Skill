@@ -26,3 +26,20 @@ raw books are never committed.
 - citation spot-checks: 5/5 by synthesis agent (logged in synthesis file) + supervisor re-verified p.68 (trending decision) and p.121 (Signal Bars: Reversal Bars chapter) directly against the source PDF.
 
 ---
+
+## Book 2 — brooks_ranges: Trading Price Action: Trading Ranges (Al Brooks) — LEARNED 2026-12-07
+
+- source pdf sha256 `fa0d635fd144…` · 617 pdf pages · **coverage 100%** (1,788 distilled entries, 160 figure notes, 8 part-divider/blank flagged pages, index 606-617 + front matter skipped with reasons)
+- artifacts: [learned file](docs/research/learned/brooks_ranges.md) · [synthesis](docs/research/learned/synthesis/brooks_ranges.md) · [recall audit](docs/research/learned/audits/brooks_ranges.md) (28 summaries, drift=0 after 2 page-cite corrections) · [chunks](docs/research/learned/_chunks/brooks_ranges/)
+- book thesis: the market always tries to break out AND always tries to make breakouts fail; ~80% of breakouts and reversals fail, so ranges dominate and every range is a pullback on a higher TF; ranges give high-probability extreme fades plus 60%-bias continuation on breakout; only take trades with a positive trader's equation; barbwire/tight ranges demand standing aside.
+- doctrine mapping highlights:
+  - entry: fade range extremes with limits, prefer second entries (p.24-25 area); breakout above range with follow-through, buy breakout pullbacks (mid-book); tight range = breakout mode, do not trade inside (p.380)
+  - exit: measured moves into range targets; scale at magnets; two-tick stops acceptable only with >=6-tick reward and 30-40% odds math (p.541)
+  - risk: trader's equation in low-probability/high-reward form; holiday ranges (p.541 area)
+  - microstructure: 90%+ institutional volume; dueling lines (p.344)
+  - psychology: patience in barbwire; doing nothing is a position (book-wide)
+- playbook candidates (10, candidate status): BR-high2-ma-pullback, BR-spike-measured-move, BR-range-extreme-fade, BR-breakout-pullback, BR-20gapbar-ma-test, BR-final-flag-trendline-break, BR-barbwire-whipsaw-fade, BR-stoprun-midday-trap, BR-double-bottom-bull-flag, BR-tight-range-breakout-mode
+- open questions: breakout follow-through probabilities per session on FX; fade-edge viability after spread; 20-gap-bar equivalence on 24h markets; barbwire detection thresholds for automation
+- supervisor re-verified p.411 (tight trading range 51-55% odds) directly against source PDF; synthesis agent logged 5/5 spot checks.
+
+---
