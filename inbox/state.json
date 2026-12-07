@@ -41,10 +41,23 @@
    "audit": "drift=0 after 2 page-cite corrections over 28 summaries"
   },
   "brooks_reversals": {
-   "status": "pending",
+   "status": "learned",
    "pages_total": 578,
    "chunks_total": 7,
-   "chunks_done": []
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "coverage": "100%",
+   "entries": 1752,
+   "figures": 180,
+   "learned_sha256_12": "920b9dd7134c",
+   "audit": "drift=0 after 2 corrections over 26 summaries"
   },
   "volman_upa": {
    "status": "pending",

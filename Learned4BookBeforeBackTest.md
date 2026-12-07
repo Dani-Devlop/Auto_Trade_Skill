@@ -43,3 +43,20 @@ raw books are never committed.
 - supervisor re-verified p.411 (tight trading range 51-55% odds) directly against source PDF; synthesis agent logged 5/5 spot checks.
 
 ---
+
+## Book 3 — brooks_reversals: Trading Price Action: Reversals (Al Brooks) — LEARNED 2026-12-07
+
+- source pdf sha256 `881f25611518…` · 578 pdf pages · **coverage 100%** (1,752 distilled entries, 180 figure notes, 10 part-divider/blank flagged pages, front matter/index skipped with reasons)
+- artifacts: [learned file](docs/research/learned/brooks_reversals.md) · [synthesis](docs/research/learned/synthesis/brooks_reversals.md) · [recall audit](docs/research/learned/audits/brooks_reversals.md) (26 summaries, drift=0 after 2 corrections) · [chunks](docs/research/learned/_chunks/brooks_reversals/)
+- book thesis: reversals offer the best R:R but ~80% fail; a reversal is a process (trend-line break → test of extreme → second reversal convincing the always-in flip), not a candle pattern; most reversals end in ranges; early entries ~40-50% WR with multi-R reward, confirmed flips 60%+; climaxes/trapped traders power turns; same minimal method (5-min, 20-EMA, one-tick stops, smaller size when stops widen).
+- doctrine mapping highlights:
+  - entry: trend-line break + test + second entry (LL major reversal long p.early-book; LH short); wedge/TCL overshoot three-push; failed-breakout stop-run entries
+  - exit: reversals often become ranges — take quick profits; scalp out at 1x-2x when countertrend
+  - risk: reversal sizing cut when stops must widen; early-entry WR assumptions must support trader's equation
+  - microstructure: climax exhaustion; trapped-trader fuel; institutional vacuums at S/R
+  - psychology: not trying to pick tops/bottoms blindly; flipping always-in only on confirmation
+- playbook candidates (12, candidate status): BX-ll-reversal-long, BX-lh-reversal-short, BX-final-flag-reversal, BX-climax-reversal-fade, BX-wedge-tcl-reversal, BX-failed-breakout-stoprun, BX-micro-double-extreme, BX-opening-reversal-swing, BX-always-in-flip-pullback, BX-double-bottom-pullback-long, BX-capitulation-gap-long, BX-hs-fail-continuation
+- open questions: trend-line-break detection thresholds; climax quantification without eyeballing; second-entry reliability per TF/session on FX; reversal-to-range classification automation
+- synthesis agent logged 5/5 citation spot-checks; audit drift=0 after 2 page-cite corrections.
+
+---
