@@ -22,10 +22,23 @@
    "audit": "drift=0 after 3 page-cite corrections over 26 summaries"
   },
   "brooks_ranges": {
-   "status": "pending",
+   "status": "learned",
    "pages_total": 617,
    "chunks_total": 7,
-   "chunks_done": []
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "coverage": "100%",
+   "entries": 1788,
+   "figures": 160,
+   "learned_sha256_12": "3d0337c8513e",
+   "audit": "drift=0 after 2 page-cite corrections over 28 summaries"
   },
   "brooks_reversals": {
    "status": "pending",
