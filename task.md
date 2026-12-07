@@ -69,7 +69,42 @@ percent/bar for Telegram reports derive from this file (§T5).
 - [x] R10.1 Honesty audit: every claimed number traces to a saved run artifact (path + run id + sha256); blockers verbatim (scrubbed) in task.md "Broke"
 - [x] R11.1 Acceptance: docs/research/ complete (curriculum_extractions.md, cards/, battery.md, consensus.md, paper_campaign.md); registry consistent; README table; tests green; secret scan clean; pushed as Dani-Devlop; final Telegram report
 
+## Phase 2 — deep learning from owner's books -> validation -> promotion (FINAL v5)
+
+### F2 infrastructure
+- [x] F2.0 .env persisted from owner CONFIG (chmod 600, gitignored); masked confirms only; MT5 creds read-only use
+- [x] F2.1 .gitignore extended (inbox/raw/, inbox/unwrapped/, inbox/parts/, inbox/figures/, inbox/extracted/, inbox/distilled/, *.zip.docx wrappers); secret scanner + pre-commit reused
+- [x] F2.2 §4 identity verified via API (login Dani-Devlop, id 214831379); local git user.name/email set; repo push permission confirmed
+
+### B1 intake (folder 1)
+- [x] B1.I1 manifest verified: 7 units, every byte size matches manifest (2).txt
+- [x] B1.I2 .docx transport wrappers stripped (byte-identical copies); zip-slip-safe extraction
+- [x] B1.I3 x0 -> Brooks Reversals reassembled from 2 parts (80,313,686 bytes = part.json total_bytes); x1 -> Brooks Trends reassembled from 2 parts (54,160,421 bytes)
+- [x] B1.I4 7/7 book sha256 match book manifest.txt (Trends/Ranges/Reversals/Volman x2/YTC/Naked Forex)
+
+### B1 per-book S1-S10 (order per PROMPT.txt; coverage must reach 100% before "learned")
+- [ ] B1.B1 Brooks Trends (Trading Price Action Trends)
+- [ ] B1.B2 Brooks Ranges (Trading Price Action Trading Ranges)
+- [ ] B1.B3 Brooks Reversals (Trading Price Action Reversals)
+- [ ] B1.B4 Volman Understanding (Understanding Price Action, 5-min)
+- [ ] B1.B5 Volman Scalping (Forex Price Action Scalping)
+- [ ] B1.B6 Beggs YTC (YTC Price Action Trader, 6 volumes)
+- [ ] B1.B7 Naked Forex (Nekritin & Peters)
+
+### B1 closeout
+- [ ] B1.X1 Learned4BookBeforeBackTest.md per-book appendices complete + committed
+- [ ] B1.X2 batch report sent (§T4); STOP and await folder 2
+
+### Phase-2 later stages (BLOCKED by §8 learning gate until all 7 batches learned)
+- [ ] P2.M1 Cross-asset validation matrix: >=15 FX (M1-M5-M15-M30-H1-H4-D1-W1) + >=20 crypto (M1-M5-M15-H1-H4-D1), >=24 months, >=1,000,000 REAL replay trades (checkpointed, resume-safe), Monte Carlo counted separately
+- [ ] P2.F1 Flaw loop per scenario (v1->v2->confirmation) + Learned4BookAfterBacktest.md
+- [ ] P2.PR1 Promotion per §12 bar (WR>=55%, PF>=1.5, DD<=15%, >=200 occurrences, >=2 symbols AND >=2 regimes); honest zero allowed; wire into skill + README tables
+- [ ] P2.S1 scripts/fresh_install_check.py simulates new user (no .env, no MT5); graceful skips; docs/INSTALL.md
+- [ ] P2.PC1 Paper campaign >=150 trades across >=2 regimes AND >=2 asset classes (only if >=1 promoted)
+- [ ] P2.D1 Definition-of-done acceptance: manifests verified, coverage 100% all books, learned files committed before any backtest, secret scan clean, pushed as Dani-Devlop, final Telegram report
+
 ## Broke (verbatim blockers, secret-scrubbed)
+
 
 - (2026-12-06) Yahoo Finance chart endpoints: `HTTP 429 Too Many Requests` on every call from this environment after the first successful probe (both query1 and query2 hosts; backoffs 15s/30s/45s/90s per call all 429). FX intraday (1h/15m) and FX daily OHLC unobtainable. Verbatim log: data/fetch_log.json. Fallback used: ECB reference closes (frankfurter.dev) for FX daily; Binance OHLC for crypto + PAXG gold proxy.
 - (2026-12-06) stooq.com daily CSV: `HTTP 000` (connection failed, no response, 30s timeout) on eurusd/gbpusd/xauusd.
