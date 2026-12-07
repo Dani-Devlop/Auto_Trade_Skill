@@ -60,3 +60,20 @@ raw books are never committed.
 - synthesis agent logged 5/5 citation spot-checks; audit drift=0 after 2 page-cite corrections.
 
 ---
+
+## Book 4 — volman_upa: Understanding Price Action (Bob Volman) — LEARNED 2026-12-07
+
+- source pdf sha256 `a566b445a611…` · 438 pdf pages · **coverage 100%** (825 distilled entries, 142 figure notes, front matter/index skipped with reasons)
+- artifacts: [learned file](docs/research/learned/volman_upa.md) · [synthesis](docs/research/learned/synthesis/volman_upa.md) · [recall audit](docs/research/learned/audits/volman_upa.md) (24 summaries, drift=0 after 6 corrections incl. pip minimums, session windows, Ww/Mm entry details) · [chunks](docs/research/learned/_chunks/volman_upa/)
+- book thesis: 5-min FX/index trading off structural patterns at concrete barriers; the pattern (sr-level, squeeze/box, combi powerbar+inside bar, 25-ema pullback reversal) defines a small action zone; entries wait for the pattern to BREAK then trade the immediate follow-through with tight initial stops (20/10 style baseline); risk capped ~2%; stand down around news; reduced-target interventions when follow-through is doubtful.
+- doctrine mapping highlights:
+  - entry: break of pattern line/box with powerbar confirmation (p.multiple); second-instance entries after a skipped break; 25ema pullback reversals
+  - exit: pre-planned reduced targets at opposing structure; adverse-development exit ladder; scalps take quick profit at first barrier
+  - risk: ~2% cap per trade; news stand-down windows; low-volatility markets need special handling
+  - microstructure: broker/spread dependence for 5-min FX scalping; session liquidity (index futures at US open)
+  - psychology: patience for the pattern; no forcing in stale boxes
+- playbook candidates (12, candidate status): VU-squeeze-break, VU-combi-break, VU-pattern-break-pullback, VU-pullback-reversal-25ema, VU-trade-for-failure, VU-ww-mm-breakout, VU-bracket-20-10-base, VU-resistance-exit-scalp, VU-reversal-exit-manager, VU-news-flat-window, VU-lowvol-tick-scalp, VU-futures-open-scalp
+- open questions: pattern-line detection automation; box/squeeze definitions in code; session windows CET vs UTC for FX majors; 20/10 bracket economics after spread on 5-digit FX quotes
+- synthesis agent logged 5/5 citation spot-checks; audit drift=0 after 6 corrections (all recomputed from digest).
+
+---

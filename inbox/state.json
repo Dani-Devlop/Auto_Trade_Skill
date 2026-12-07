@@ -60,10 +60,21 @@
    "audit": "drift=0 after 2 corrections over 26 summaries"
   },
   "volman_upa": {
-   "status": "pending",
+   "status": "learned",
    "pages_total": 438,
    "chunks_total": 5,
-   "chunks_done": []
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "coverage": "100%",
+   "entries": 825,
+   "figures": 142,
+   "learned_sha256_12": "89e191175b46",
+   "audit": "drift=0 after 6 corrections over 24 summaries"
   },
   "volman_fpas": {
    "status": "pending",
