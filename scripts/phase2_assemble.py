@@ -70,7 +70,7 @@ def assemble(book: str, total: int) -> dict:
                     continue
             page_kind[e["page"]] = e["kind"]
         md_text = (cdir / (jf.stem + ".md")).read_text()
-        for m in re.finditer(r"^### p\.(\d+)(?:\s*-\s*(\d+))?\s*\((.*)\)\s*$", md_text, re.M):
+        for m in re.finditer(r"^### p{1,2}\.(\d+)(?:\s*-\s*(\d+))?\s*\((.*)\)\s*$", md_text, re.M):
             a = int(m.group(1))
             b = int(m.group(2)) if m.group(2) else a  # range headers expand to every page
             cls = m.group(3).strip()

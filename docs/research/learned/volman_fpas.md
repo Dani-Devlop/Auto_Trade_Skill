@@ -19,8 +19,8 @@
 
 - actionable pages: 4, 6-9, 12-20, 22-26, 28-34, 36-39, 42-86, 88-144, 146-246, 250-289, 292-315, 318-331, 334-353
 - needs_ocr / part-divider pages: none
-- skipped pages (front matter/TOC/blank/index/ads; reasons in chunk mds): 1-3, 5, 10-11, 21, 27, 35, 40-41, 87, 145, 247-249, 290-291, 316-317, 332-333
-- pages missing from accounting: 354-359
+- skipped pages (front matter/TOC/blank/index/ads; reasons in chunk mds): 1-3, 5, 10-11, 21, 27, 35, 40-41, 87, 145, 247-249, 290-291, 316-317, 332-333, 354-359
+- pages missing from accounting: none — 100% page accounting
 
 ## Entry kinds (S4)
 | kind | count |
