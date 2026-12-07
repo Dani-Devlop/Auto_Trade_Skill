@@ -77,10 +77,20 @@
    "audit": "drift=0 after 6 corrections over 24 summaries"
   },
   "volman_fpas": {
-   "status": "pending",
+   "status": "learned",
    "pages_total": 359,
    "chunks_total": 4,
-   "chunks_done": []
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "coverage": "100%",
+   "entries": 776,
+   "figures": 75,
+   "learned_sha256_12": "9381564af45d",
+   "audit": "drift=0 over 30 summaries"
   },
   "beggs_ytc": {
    "status": "pending",

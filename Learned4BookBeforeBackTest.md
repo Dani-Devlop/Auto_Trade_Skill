@@ -77,3 +77,21 @@ raw books are never committed.
 - synthesis agent logged 5/5 citation spot-checks; audit drift=0 after 6 corrections (all recomputed from digest).
 
 ---
+
+## Book 5 — volman_fpas: Forex Price Action Scalping (Bob Volman) — LEARNED 2026-12-07
+
+- source pdf sha256 `907e8c89dc0f…` · 359 pdf pages · **coverage 100%** (776 distilled entries, 75 figure notes, 1 flagged page, front matter/index skipped with reasons)
+- artifacts: [learned file](docs/research/learned/volman_fpas.md) · [synthesis](docs/research/learned/synthesis/volman_fpas.md) · [recall audit](docs/research/learned/audits/volman_fpas.md) (30 summaries, drift=0) · [chunks](docs/research/learned/_chunks/volman_fpas/)
+- book thesis: professional 5-min FX scalping from a small toolkit of structural breaks (first/second break at 20-EMA, double doji, block break, range break with squeeze, advanced range breaks) executed with fixed-fractional sizing (units = capital x 2 x stop-factor, ~1% risk model), tight brackets, and strict session/condition selection; unfavorable conditions (news, stale boxes) are no-trade zones.
+- doctrine mapping highlights:
+  - entry: 2nd break of M/W at 20ema; block break with tension; range break on proper squeeze; missed-break retests
+  - exit: fixed R targets + barrier-aware early exits; boomerang midrange re-entries
+  - sizing: units = capital x 2 x (100/stop-pips) approximation, 1% model (p.324 formula verified)
+  - risk: 1% per trade cap; trade volume scaling; words-of-caution checklist
+  - microstructure: spread/broker costs dominate scalping economics; session selection
+  - psychology: patience for tension; acceptance of missed trades
+- playbook candidates (10, candidate status): VF-sb-mw-second-break, VF-fb-shock-pullback-first-break, VF-dd-20ema-double-doji, VF-bb-block-break-tension, VF-rb-squeeze-range-break, VF-irb-boomerang-midrange, VF-arb-pullback-barrier, VF-arb-cluster-rebreak, VF-countertrend-odd-event-break, VF-missed-break-retest
+- open questions: 20-EMA break mechanics on M1/M5 FX data; squeeze quantification; EURUSD/GBPUSD-only universe vs skill's 15-pair matrix; cost feasibility of 10-15 pip scalps at typical retail spreads
+- supervisor verified audit spot-check excerpt (p.324 sizing formula PASS); agent logged 5/5.
+
+---
