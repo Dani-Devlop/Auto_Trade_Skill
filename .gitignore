@@ -24,3 +24,12 @@ __pycache__/
 # ---- research data (R3): raw bulk never committed; manifest is committed ----
 data/raw/
 data/fetch_log.json
+
+# ---- Phase-2 intake (v5): transport wrappers + raw books never committed ----
+inbox/raw/
+inbox/unwrapped/
+inbox/parts/
+inbox/figures/
+inbox/extracted/
+inbox/distilled/
+*.zip.docx
