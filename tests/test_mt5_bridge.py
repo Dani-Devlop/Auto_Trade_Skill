@@ -30,7 +30,7 @@ class FakeMT5:
 
     def account_info(self):
         class Info:
-            login = 10013976002
+            login = 99900011122
             margin_mode = "hedging"
             leverage = 100
             balance = 3000.0
@@ -52,27 +52,27 @@ class FakeMT5:
 class TestConnect(unittest.TestCase):
     def test_connect_success_and_no_password_leak(self):
         fake = FakeMT5()
-        bridge = MT5Bridge(mt5_module=fake, env={"MT5_LOGIN": "10013976002",
-                                                 "MT5_PASSWORD": "AiV*5rPo",
+        bridge = MT5Bridge(mt5_module=fake, env={"MT5_LOGIN": "99900011122",
+                                                 "MT5_PASSWORD": "demo-fixture-pw",
                                                  "MT5_SERVER": "MetaQuotes-Demo"})
         self.assertTrue(bridge.available())
         res = bridge.connect()
         self.assertTrue(res["ok"])
-        self.assertEqual(res["account"]["login"], 10013976002)
+        self.assertEqual(res["account"]["login"], 99900011122)
         # password never appears anywhere in bridge outputs
         import json
         blob = json.dumps(res) + str(bridge._account_info)
-        self.assertNotIn("AiV*5rPo", blob)
+        self.assertNotIn("demo-fixture-pw", blob)
 
     def test_login_failure_masks_credentials(self):
         fake = FakeMT5(fail_login=True)
-        bridge = MT5Bridge(mt5_module=fake, env={"MT5_LOGIN": "10013976002",
-                                                 "MT5_PASSWORD": "AiV*5rPo",
+        bridge = MT5Bridge(mt5_module=fake, env={"MT5_LOGIN": "99900011122",
+                                                 "MT5_PASSWORD": "demo-fixture-pw",
                                                  "MT5_SERVER": "MetaQuotes-Demo"})
         res = bridge.connect()
         self.assertFalse(res["ok"])
-        self.assertIn("1001****002", res["error"])
-        self.assertNotIn("AiV*5rPo", res["error"])
+        self.assertIn("9990****122", res["error"])
+        self.assertNotIn("demo-fixture-pw", res["error"])
 
     def test_initialize_failure(self):
         bridge = MT5Bridge(mt5_module=FakeMT5(fail_initialize=True), env={})
@@ -129,7 +129,7 @@ class TestOrders(unittest.TestCase):
         self.assertEqual(candles[0].close, 2.5)
 
     def test_investor_mode_read_only(self):
-        bridge = MT5Bridge(mt5_module=FakeMT5(), env={"MT5_INVESTOR": "@7WsFpUp"})
+        bridge = MT5Bridge(mt5_module=FakeMT5(), env={"MT5_INVESTOR": "@fixture-investor"})
         self.assertTrue(bridge.investor_mode())
 
 

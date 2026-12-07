@@ -28,6 +28,27 @@ PATTERNS = [
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".zip", ".pdf", ".ico"}
 
 
+def env_literal_values(root: Path = ROOT) -> list[str]:
+    """Real secret VALUES from the local .env (never printed; used as scan needles)."""
+    vals = []
+    envp = root / ".env"
+    if envp.exists():
+        for line in envp.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            # only TRUE secrets (tokens/passwords/keys) — identifiers like server
+            # names, logins or chat ids legitimately appear in tracked configs
+            if not __import__("re").search(r"TOKEN|PASSWORD|SECRET|KEY|INVESTOR", k, __import__("re").I):
+                continue
+            v = v.strip().strip('"').strip("'")
+            if len(v) >= 6:
+                vals.append(v)
+    return vals
+
+
 def tracked_files(root: Path = ROOT) -> list[str]:
     try:
         out = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True)
@@ -51,6 +72,9 @@ def scan(root: Path = ROOT) -> list[tuple[str, int, str]]:
             for name, pat in PATTERNS:
                 if pat.search(line):
                     hits.append((rel, lineno, name))
+        for val in env_literal_values(root):
+            if val in text:
+                hits.append((rel, 0, "owner-env-value"))
     return hits
 
 
