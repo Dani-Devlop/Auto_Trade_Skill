@@ -1,13 +1,61 @@
 {
-  "phase": "2", "batch": 1,
-  "note": "Sandbox wiped workspace twice (extracted pages + distilled chunks lost; raw PDFs restorable from upload/). Distillation restarts with self-extracting chunk agents writing into docs/research/learned/_chunks/<book>/; every batch is committed+pushed immediately for durability.",
-  "books": {
-    "brooks_trends":  {"status": "in_progress", "pages_total": 479, "chunks_total": 6, "chunks_done": []},
-    "brooks_ranges":  {"status": "pending",     "pages_total": 617, "chunks_total": 7, "chunks_done": []},
-    "brooks_reversals":{"status": "pending",    "pages_total": 578, "chunks_total": 7, "chunks_done": []},
-    "volman_upa":     {"status": "pending",     "pages_total": 438, "chunks_total": 5, "chunks_done": []},
-    "volman_fpas":    {"status": "pending",     "pages_total": 359, "chunks_total": 4, "chunks_done": []},
-    "beggs_ytc":      {"status": "pending",     "pages_total": 624, "chunks_total": 7, "chunks_done": []},
-    "naked_forex":    {"status": "pending",     "pages_total": 290, "chunks_total": 4, "chunks_done": []}
+ "phase": "2",
+ "batch": 1,
+ "note": "Sandbox wiped workspace twice (extracted pages + distilled chunks lost; raw PDFs restorable from upload/). Distillation restarts with self-extracting chunk agents writing into docs/research/learned/_chunks/<book>/; every batch is committed+pushed immediately for durability.",
+ "books": {
+  "brooks_trends": {
+   "status": "learned",
+   "pages_total": 479,
+   "chunks_total": 6,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "coverage": "100%",
+   "entries": 1363,
+   "figures": 130,
+   "learned_sha256_12": "e2c14a9a4ca0",
+   "audit": "drift=0 after 3 page-cite corrections over 26 summaries"
+  },
+  "brooks_ranges": {
+   "status": "pending",
+   "pages_total": 617,
+   "chunks_total": 7,
+   "chunks_done": []
+  },
+  "brooks_reversals": {
+   "status": "pending",
+   "pages_total": 578,
+   "chunks_total": 7,
+   "chunks_done": []
+  },
+  "volman_upa": {
+   "status": "pending",
+   "pages_total": 438,
+   "chunks_total": 5,
+   "chunks_done": []
+  },
+  "volman_fpas": {
+   "status": "pending",
+   "pages_total": 359,
+   "chunks_total": 4,
+   "chunks_done": []
+  },
+  "beggs_ytc": {
+   "status": "pending",
+   "pages_total": 624,
+   "chunks_total": 7,
+   "chunks_done": []
+  },
+  "naked_forex": {
+   "status": "pending",
+   "pages_total": 290,
+   "chunks_total": 4,
+   "chunks_done": []
   }
+ }
 }
