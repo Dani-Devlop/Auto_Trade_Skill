@@ -113,3 +113,21 @@ raw books are never committed.
 - supervisor verified audit spot-check excerpt (p.481 1%/2%/3% risk ladder PASS); agent logged 5/5.
 
 ---
+
+## Book 7 — naked_forex: Naked Forex (Nekritin & Peters) — LEARNED 2026-12-07
+
+- source pdf sha256 `5039e34432a4…` · 290 pdf pages · **coverage 100%** (473 distilled entries, 134 figure notes, 3 full-page chart-image pages flagged needs_ocr, front matter/index skipped with reasons)
+- artifacts: [learned file](docs/research/learned/naked_forex.md) · [synthesis](docs/research/learned/synthesis/naked_forex.md) · [recall audit](docs/research/learned/audits/naked_forex.md) (30 summaries, drift=0) · [chunks](docs/research/learned/_chunks/naked_forex/)
+- book thesis: indicator-free forex trading off obvious support/resistance zones with a small setup zoo — big shadow, kangaroo tail, big belt (weekend gap), wammies/moolahs (double tests), last kiss, trendy kangaroo — sized with low-leverage (~10:1 effective max) and win-rate mindset; emotional discipline and routine beat prediction.
+- doctrine mapping highlights:
+  - entry: zone-rejection triggers (shadow/tail/belt closes), double-test second entries (wammie/moolah), last-kiss filtered breakouts
+  - exit: fixed R or zone-target exits; mechanical variant (Molly's rules) for emotion removal
+  - sizing: ~10:1 max effective leverage stance; consistent % risk
+  - risk: zone-invalidation stops; correlated-exposure caution (yen-basket day overlay)
+  - microstructure: broker/spread choice for swing FX; weekend gap mechanics
+  - psychology: determination/routine in drawdowns; mechanical rules to bypass emotion
+- playbook candidates (9, candidate status): NF-big-shadow, NF-kangaroo-tail, NF-big-belt, NF-wammie, NF-moolah, NF-last-kiss, NF-trendy-kangaroo, NF-mech-shadow, NF-yen-basket
+- open questions: zone detection automation (round numbers/old S/R); kangaroo-tail rejection criteria; weekend-gap handling on 24h FX pairs; double-test double-bottom/top labeling rules
+- supervisor verified audit spot-check excerpt (p.276 determination PASS); agent logged 5/5.
+
+---

@@ -112,10 +112,21 @@
    "audit": "drift=0 over 28 summaries"
   },
   "naked_forex": {
-   "status": "pending",
+   "status": "learned",
    "pages_total": 290,
    "chunks_total": 4,
-   "chunks_done": []
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "coverage": "100%",
+   "entries": 473,
+   "figures": 134,
+   "learned_sha256_12": "aa04e19e8979",
+   "audit": "drift=0 over 30 summaries"
   }
- }
+ },
+ "batch1_status": "all 7 books learned 100% coverage; closeout in progress"
 }
