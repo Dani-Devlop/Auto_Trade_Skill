@@ -1,0 +1,24 @@
+=== batch3 intake ===
+manifest: {"batch3_1.zip": 15297992, "batch3_2.zip": 28423126, "batch3_x0_p0.zip": 47186382, "batch3_x0_p1.zip": 25056350}
+UNIT batch3_1.zip: bytes=15297992 expected=15297992 size_ok=True zip_magic=True sha256=a8d8143897fc unwrap=/home/z/my-project/ats_remote/inbox/unwrapped/batch3_1.zip
+UNIT batch3_2.zip: bytes=28423126 expected=28423126 size_ok=True zip_magic=True sha256=61cc8bb44ad9 unwrap=/home/z/my-project/ats_remote/inbox/unwrapped/batch3_2.zip
+UNIT batch3_x0_p0.zip: bytes=47186382 expected=47186382 size_ok=True zip_magic=True sha256=5057b3ed5161 unwrap=/home/z/my-project/ats_remote/inbox/unwrapped/batch3_x0_p0.zip
+UNIT batch3_x0_p1.zip: bytes=25056350 expected=25056350 size_ok=True zip_magic=True sha256=72ad72d037b3 unwrap=/home/z/my-project/ats_remote/inbox/unwrapped/batch3_x0_p1.zip
+EXTRACT batch3_1.zip -> inbox/raw/batch3/3/Advances in Financial Machine Learning (López de Prado, Marcos) (z-library.sk, 1lib.sk, z-lib.sk).pdf (8898479 bytes, sha256_12=6a8aa2742bae)
+EXTRACT batch3_1.zip -> inbox/raw/batch3/3/Evidence-Based Technical Analysis Applying the Scientific Method and Statistical Inference to Trading Signals (David R. Aronson(auth.)) (z-library.sk, 1lib.sk, z-lib.sk).pdf (3130487 bytes, sha256_12=8896ace097b7)
+EXTRACT batch3_1.zip -> inbox/raw/batch3/3/Leveraged Trading A professional approach to trading FX, stocks on margin, CFDs, spread bets and futures for all traders (Robert Carver) (z-library.sk, 1lib.sk, z-lib.sk).epub (832758 bytes, sha256_12=066409454da8)
+EXTRACT batch3_1.zip -> inbox/raw/batch3/3/Machine Trading Deploying Computer Algorithms to Conquer the Markets (Ernest P. Chan) (z-library.sk, 1lib.sk, z-lib.sk).pdf (1463189 bytes, sha256_12=012e1fe8e728)
+EXTRACT batch3_1.zip -> inbox/raw/batch3/3/Marcos López de Prado Advances in financial machine learning (Mörke, Mathis) (z-library.sk, 1lib.sk, z-lib.sk).pdf (424972 bytes, sha256_12=690499d55819)
+EXTRACT batch3_1.zip -> inbox/raw/batch3/3/Mathematical Appendices to The Probability of Backtest Overfitting (Bailey, David H. Borwein etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf (545643 bytes, sha256_12=912871c9f431)
+EXTRACT batch3_2.zip -> inbox/raw/batch3/3/Quantitative Trading How to Build Your Own Algorithmic Trading Business. (Ernest P. Chan) (z-library.sk, 1lib.sk, z-lib.sk).pdf (9504562 bytes, sha256_12=f7dbdf28d1f6)
+EXTRACT batch3_2.zip -> inbox/raw/batch3/3/Systematic Trading A unique new method for designing trading and investing systems (Robert Carver) (z-library.sk, 1lib.sk, z-lib.sk).pdf (12164624 bytes, sha256_12=380736f086b0)
+EXTRACT batch3_2.zip -> inbox/raw/batch3/3/The Deflated Sharpe Ratio Correcting for Selection Bias, Backtest Overfitting, and Non-Normality (Bailey, David H López de Prado, Marcos) (z-library.sk, 1lib.sk, z-lib.sk).pdf (5080476 bytes, sha256_12=459483da1ec3)
+EXTRACT batch3_2.zip -> inbox/raw/batch3/3/Time series momentum ( etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf (1027574 bytes, sha256_12=5115fb0a810d)
+EXTRACT batch3_2.zip -> inbox/raw/batch3/3/Volatility-Managed Portfolios (MOREIRA, ALAN MUIR, TYLER) (z-library.sk, 1lib.sk, z-lib.sk).pdf (644008 bytes, sha256_12=8fa2dfb7b7cb)
+CHUNK batch3_x0_p0.zip -> /home/z/my-project/ats_remote/inbox/parts/batch3/batch3_x0_p0 members=['part00', 'part.json']
+PART_JSON batch3_x0_p0.zip: {"batch": 3, "book": "New trading systems and methods (Kaufman, Perry J etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf", "of": 2, "part": 0, "total_bytes": 72241808}
+CHUNK batch3_x0_p1.zip -> /home/z/my-project/ats_remote/inbox/parts/batch3/batch3_x0_p1 members=['part01', 'part.json']
+PART_JSON batch3_x0_p1.zip: {"batch": 3, "book": "New trading systems and methods (Kaufman, Perry J etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf", "of": 2, "part": 1, "total_bytes": 72241808}
+CHUNKSET batch={3} book={'New trading systems and methods (Kaufman, Perry J etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf'} of={2} parts_present=[0, 1]
+REASSEMBLED New trading systems and methods (Kaufman, Perry J etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf: 72241808/72241808 bytes ok=True sha256_12=d76ce853aa8a at inbox/raw/batch3/New trading systems and methods (Kaufman, Perry J etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+CHUNKS_DELETED (part.json contents preserved in this log)

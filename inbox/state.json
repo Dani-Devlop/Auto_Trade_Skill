@@ -268,5 +268,113 @@
   "livermore_rso": 1176191,
   "wyckoff_sitr": 223631
  },
- "next_expected": "Folder 3 (Batch 3)"
+ "next_expected": "B3 per-book S1-S10 (order: chan_quantitative, chan_machine, carver_systematic, carver_leveraged, kaufman, aronson, ldp_afml, morke flag, DSR, PBO, TSMOM, Vol-Managed)",
+ "batch3": {
+  "intake": {
+   "units": {
+    "batch3_1.zip": {
+     "bytes": 15297992,
+     "sha256_12": "a8d8143897fc",
+     "manifest_ok": true
+    },
+    "batch3_2.zip": {
+     "bytes": 28423126,
+     "sha256_12": "61cc8bb44ad9",
+     "manifest_ok": true
+    },
+    "batch3_x0_p0.zip": {
+     "bytes": 47186382,
+     "sha256_12": "5057b3ed5161",
+     "manifest_ok": true
+    },
+    "batch3_x0_p1.zip": {
+     "bytes": 25056350,
+     "sha256_12": "72ad72d037b3",
+     "manifest_ok": true
+    }
+   },
+   "intake_log": "inbox/intake_log_b3.txt",
+   "reassembled": {
+    "kaufman_systems": {
+     "bytes": 72241808,
+     "ok": true,
+     "sha256_12": "d76ce853aa8a",
+     "parts": 2
+    }
+   },
+   "files": {
+    "chan_quantitative": {
+     "bytes": 9504562,
+     "sha256_12": "f7dbdf28d1f6",
+     "pages": 256
+    },
+    "chan_machine": {
+     "bytes": 1463189,
+     "sha256_12": "012e1fe8e728",
+     "pages": 267
+    },
+    "carver_systematic": {
+     "bytes": 12164624,
+     "sha256_12": "380736f086b0",
+     "pages": 326
+    },
+    "carver_leveraged": {
+     "bytes": 832758,
+     "sha256_12": "066409454da8",
+     "format": "epub"
+    },
+    "kaufman_systems": {
+     "bytes": 72241808,
+     "sha256_12": "d76ce853aa8a",
+     "pages": 1208
+    },
+    "aronson_ebta": {
+     "bytes": 3130487,
+     "sha256_12": "8896ace097b7",
+     "pages": 528
+    },
+    "ldp_afml": {
+     "bytes": 8898479,
+     "sha256_12": "6a8aa2742bae",
+     "pages": 393
+    },
+    "morke_afml": {
+     "bytes": 424972,
+     "sha256_12": "690499d55819",
+     "pages": 3,
+     "flag": "summary-only companion; logged, not primary"
+    },
+    "bailey_dsr": {
+     "bytes": 5080476,
+     "sha256_12": "459483da1ec3",
+     "pages": 14
+    },
+    "bailey_pbo_appx": {
+     "bytes": 545643,
+     "sha256_12": "912871c9f431",
+     "pages": 8
+    },
+    "bailey_pbo_main": {
+     "bytes": 1145522,
+     "sha256_12": "d8bfbadaaedb430d",
+     "pages": 34,
+     "source_url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf"
+    },
+    "moskowitz_tsmom": {
+     "bytes": 1027574,
+     "sha256_12": "5115fb0a810d",
+     "pages": 23
+    },
+    "moreira_vol": {
+     "bytes": 644008,
+     "sha256_12": "8fa2dfb7b7cb",
+     "pages": 55
+    }
+   },
+   "missing": {
+    "chan_algorithmic": "not in folder 3 units; §5.7 marked MISSING once, owner notified in unit Telegram + will appear in batch report; NOT counted as learned"
+   }
+  },
+  "batch3_status": "intake complete 13/13 planned items (12 files + PBO main fetched); chan_algorithmic MISSING; S1-S10 starting per PROMPT order"
+ }
 }

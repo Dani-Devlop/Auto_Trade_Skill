@@ -1,0 +1,25 @@
+PHASE-2 BATCH CONTRACT (self-contained; repo Dani-Devlop/Auto_Trade_Skill, main)
+0 Resume: read repo task.md + inbox/state.json + learned manifest FIRST; never restart completed books.
+1 Secrets: workspace .env chmod600 gitignored; never commit/echo/log; masked confirms; pre-commit secret scan + test; raw PDFs never committed.
+2 Telegram: direct sendMessage, never scheduled. Per unit: "📥 Received <unit> | batch N | sha256 <12hex> | next: <title>". Per book: "📚 Learned: <title> | pages X/Y | figures N | coverage 100% | sha256 <12hex>". Periodic/batch/final format: Skill Trade / 📊 Skill Trade Report / 🕒 UTC / [20-char bar] pct% / Done ✅ / Undone / Broke (verbatim scrubbed). Every 2h active work. Send fail: retry once 60s then log, never block.
+3 GitHub: GH_TOKEN env only; identity Dani-Devlop, email {id}+Dani-Devlop@users.noreply.github.com; all commits author+committer; verify author.login; push after secret-scan; auth fail stop+report, never fabricate.
+4 Intake Mode D: every unit an independent zip <=45MB. batchN_k.zip = whole books. batchN_x<b>_p<k>.zip = one chunk + part.json {batch,book,part,of,total_bytes}; when all "of" present, cat chunks in order into inbox/raw/batchN/<book>; verify bytes; delete chunks; log. Verify sizes vs this folder manifest.txt; zip-slip-safe extract; missing/corrupt unit => request ONLY it.
+5 Per-book pipeline (no skip): S1 verify; S2 full page-by-page text; S3 every figure extracted + chart pages rendered 150-200dpi + OCR + plain-language description per figure with page id; S4 note-by-note every definition/rule/setup/condition/exception/parameter/table/checklist with page cite; S5 cross-link doctrine area; S6 docs/research/learned/<id>.md (metadata, coverage table, definitions, rules, figures, playbook candidates, open questions); S7 append to Learned4BookBeforeBackTest.md; S8 recall audit >=20 closed-book summaries diff vs file, drift>0 re-read until 0; S9 commit + 📚; S10 state.json update. Coverage = processed_actionable/total_actionable = 100%; skipped front-matter listed with ranges.
+6 Gate: backtests BLOCKED until ALL 7 batches learned + Learned4BookBeforeBackTest.md complete+committed. Before each backtest batch re-read learned sections; every card cites pages/figures.
+7 After learning: playbooks; matrix >=15 FX (M1 M5 M15 M30 H1 H4 D1 W1) + >=20 crypto (M1 M5 M15 H1 H4 D1), >=24 months, >=1,000,000 REAL replay trades checkpointed, Monte Carlo counted separately; honest fills+session costs; walk-forward/anti-overfit/DSR/PBO; flaw loop v1->v2; Learned4BookAfterBacktest.md (cites, matrix, flaws, revisions, final exact rules, verdicts); promotion only WR>=55%, PF>=1.5, DD<=15%, costs included, >=200 occurrences, >=2 symbols AND >=2 regimes; wire into skill + README tables; honest zero allowed; live OFF; fresh-install safety check; paper >=150 trades if promoted; every number traces to artifact sha256.
+8 This folder = ONE batch. Process ONLY its books in the order below; commit per book; send batch report; then STOP and await the next folder.
+
+THIS FOLDER = BATCH 3. BOOK ORDER:
+Chan Quantitative
+Chan Algorithmic (if present)
+Chan Machine
+Carver Systematic
+Carver Leveraged (epub)
+Kaufman
+Aronson
+Lopez de Prado ORIGINAL
+(Morke 424KB = summary-only flag)
+Deflated Sharpe
+PBO appendices (+ main fetched)
+Time Series Momentum
+Volatility-Managed
