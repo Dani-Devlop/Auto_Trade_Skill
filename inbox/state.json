@@ -1,6 +1,6 @@
 {
  "phase": "2",
- "batch": 1,
+ "batch": 2,
  "note": "Sandbox wiped workspace twice (extracted pages + distilled chunks lost; raw PDFs restorable from upload/). Distillation restarts with self-extracting chunk agents writing into docs/research/learned/_chunks/<book>/; every batch is committed+pushed immediately for durability.",
  "books": {
   "brooks_trends": {
@@ -128,5 +128,145 @@
    "audit": "drift=0 over 30 summaries"
   }
  },
- "batch1_status": "all 7 books learned 100% coverage; closeout in progress"
+ "batch1_status": "all 7 books learned 100% coverage; closeout in progress",
+ "batch2": {
+  "intake": {
+   "unit": "batch2_1.zip",
+   "bytes": 36435403,
+   "sha256_12": "92bb8f458d90",
+   "manifest_ok": true,
+   "unwrap": "inbox/unwrapped/batch2_1.zip",
+   "intake_log": "inbox/intake_log_b2.txt",
+   "items": {
+    "dalton_mom": {
+     "pdf_bytes": 17474053,
+     "sha256_12": "abffd067b20a",
+     "pages": 370
+    },
+    "dalton_mip": {
+     "pdf_bytes": 3711506,
+     "sha256_12": "e1776497e9bf",
+     "pages": 225
+    },
+    "coulling_vpa": {
+     "pdf_bytes": 8065743,
+     "sha256_12": "24a10a3999d1",
+     "pages": 273
+    },
+    "livermore_rso": {
+     "pdf_bytes": 7182333,
+     "sha256_12": "096dd1f1a5c6",
+     "pages": 438
+    }
+   },
+   "agent_fetched": {
+    "wyckoff_sitr": {
+     "source_url": "https://archive.org/details/studiesintaperea00wyckrich",
+     "file_url": "https://dn720702.ca.archive.org/0/items/studiesintaperea00wyckrich/studiesintaperea00wyckrich.pdf",
+     "pd_evidence": "item metadata possible copyright status NOT_IN_COPYRIGHT; 1910 publication",
+     "pdf_sha256": "210912f514644256371f3cdd1c2f284d7d56b58468a143fabce024828c3b15f6",
+     "pages": 204
+    }
+   }
+  },
+  "wyckoff_course": {
+   "status": "MISSING",
+   "reason": "no public-domain-verifiable source: archive.org course compilations are community uploads without copyright evidence; primary SITR fetched instead; owner notified once in batch report"
+  },
+  "books": {
+   "dalton_mom": {
+    "status": "learned",
+    "pages_total": 370,
+    "chunks_total": 4,
+    "chunks_done": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "coverage": "100%",
+    "entries": 772,
+    "figures": 173,
+    "needs_ocr": 1,
+    "learned_sha256_12": "39ac58f5a323",
+    "audit": "drift=0 over 25 summaries"
+   },
+   "dalton_mip": {
+    "status": "learned",
+    "pages_total": 225,
+    "chunks_total": 3,
+    "chunks_done": [
+     1,
+     2,
+     3
+    ],
+    "coverage": "100%",
+    "entries": 625,
+    "figures": 82,
+    "needs_ocr": 0,
+    "learned_sha256_12": "32be0a8d3d5d",
+    "audit": "drift=0 over 25 summaries"
+   },
+   "coulling_vpa": {
+    "status": "learned",
+    "pages_total": 273,
+    "chunks_total": 3,
+    "chunks_done": [
+     1,
+     2,
+     3
+    ],
+    "coverage": "100%",
+    "entries": 480,
+    "figures": 82,
+    "needs_ocr": 0,
+    "learned_sha256_12": "d70319d33fc5",
+    "audit": "drift=0 over 25 summaries"
+   },
+   "livermore_rso": {
+    "status": "learned",
+    "pages_total": 438,
+    "chunks_total": 5,
+    "chunks_done": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "coverage": "100%",
+    "entries": 1017,
+    "figures": 116,
+    "needs_ocr": 0,
+    "learned_sha256_12": "f370447d44e8",
+    "audit": "drift=0 over 30 summaries"
+   },
+   "wyckoff_sitr": {
+    "status": "learned",
+    "pages_total": 204,
+    "chunks_total": 3,
+    "chunks_done": [
+     1,
+     2,
+     3
+    ],
+    "coverage": "100%",
+    "entries": 440,
+    "figures": 21,
+    "needs_ocr": 1,
+    "learned_sha256_12": "484699efa83a",
+    "audit": "drift=0 over 30 summaries",
+    "source": "archive.org studiesintaperea00wyckrich (PD)"
+   }
+  },
+  "batch2_status": "all 5 books learned 100% coverage (4 owner + 1 PD-fetched); wyckoff course MISSING (no PD source); batch report sent; STOP awaiting folder 3"
+ },
+ "pages_extracted": {
+  "dalton_mom": 499588,
+  "dalton_mip": 417833,
+  "coulling_vpa": 415571,
+  "livermore_rso": 1176191,
+  "wyckoff_sitr": 223631
+ },
+ "next_expected": "Folder 3 (Batch 3)"
 }

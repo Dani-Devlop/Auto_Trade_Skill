@@ -1,0 +1,23 @@
+UNWRAP batch2_1.zip.docx -> batch2_1.zip bytes=36435403 manifest_ok=True sha256=92bb8f458d90
+EXTRACT batch2_1.zip staged_files=4 uncompressed_total=36433635
+ITEM 2/A Complete Guide To Volume Price Analysis Read the book then read the market (Anna Coulling) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=8065743 sha256=24a10a3999d11fbf49b03aa82223132d64ab155ecb04648ad46919ff0faf7515
+ITEM 2/Markets in Profile Profiting from the Auction Process (James F. Dalton, Robert Bevan Dalton etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=3711506 sha256=e1776497e9bfbef49674d8f4abfd48b0cf3ee7748f2f6510f3aa6f0911e013d0
+ITEM 2/Mind Over Markets Power Trading with Market Generated Information, Updated Edition (James F. Dalton, Eric T. Jones etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=17474053 sha256=abffd067b20a3ec931a91a71d040d03c2a40d5247918b65ce0e499bebd381081
+ITEM 2/Reminiscences of a stock operator with new commentary and insights on the life and times of Jesse Livermore (New York Stock Exchange.Livermore etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=7182333 sha256=096dd1f1a5c621d4b3f165adc9ef4350fa16c03043dde0cc3dae1cfc34a3a513
+DONE inventory=/tmp/b2_inventory.json items=4
+TELEGRAM-DOWN (no TG token in env): suppressed sends this session, logged here per §T.
+🔄 Resuming Phase 2 from B2-intake. State: B1 complete (7/7 learned, verified on remote main ed0c933, author Dani-Devlop). Next: dalton_mom (Mind Over Markets)
+📥 Received batch2_1.zip | batch 2 | sha256 92bb8f458d90 | next: Dalton — Mind Over Markets
+📥 Agent-fetched wyckoff_sitr (archive.org studiesintaperea00wyckrich, PD) | batch 2 | sha256 210912f51464 | wyckoff course MISSING (no PD-verifiable source)
+📚 Learned: Mind Over Markets | pages 370/370 | figures 173 | coverage 100% | sha256 39ac58f5a323
+📚 Learned: Markets in Profile | pages 225/225 | figures 82 | coverage 100% | sha256 32be0a8d3d5d
+📚 Learned: A Complete Guide to Volume Price Analysis | pages 273/273 | figures 82 | coverage 100% | sha256 d70319d33fc5
+📚 Learned: Reminiscences of a Stock Operator | pages 438/438 | figures 116 | coverage 100% | sha256 f370447d44e8
+📚 Learned: Studies in Tape Reading (PD fetch) | pages 204/204 | figures 21 | coverage 100% | sha256 484699efa83a
+
+📊 Skill Trade Report
+🕒 2026-12-08 10:58 UTC
+██████████████████░░ 90.1%
+Done ✅: B2 intake verified (batch2_1.zip 36,435,403B = manifest, sha 92bb8f458d90, .docx wrapper stripped, zip-slip-safe); 5/5 B2 books LEARNED 100% coverage drift=0 — dalton_mom 772e/173f, dalton_mip 625e/82f, coulling_vpa 480e/82f, livermore_rso 1017e/116f, wyckoff_sitr 440e/21f (PD fetch archive.org 210912f51464); Learned4BookBeforeBackTest.md anchors Book 8-12 (38 new playbook candidates, cumulative 113); commits 56bba1e..f2891fd authored/committed as Dani-Devlop; secret scan clean (309 files); state.json next=Folder 3
+Undone: B3-B7 (awaiting folders 3-7); backtest gate CLOSED until all 7 batches learned + Before-File complete; git push pending GH_TOKEN (commits staged locally)
+Broke: Telegram send FAILED — no TG_BOT_TOKEN in workspace .env (only DATABASE_URL present; CONFIG block unavailable in resumed session; §T messages logged verbatim here). git push FAILED — verbatim: fatal: could not read Username for 'https://github.com': terminal prompts disabled (no GH_TOKEN). wyckoff course component MISSING — no public-domain-verifiable source (§5.7, notified once).

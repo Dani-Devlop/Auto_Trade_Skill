@@ -1,0 +1,23 @@
+{
+  "chunk": 5,
+  "book": "livermore_rso",
+  "pages": [353, 438],
+  "actionable": [353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 403, 404, 405, 406, 407, 409, 411, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432],
+  "skipped": [
+    {"pages": "364", "reason": "endnotes (chapter 21 bibliographic references)"},
+    {"pages": "386", "reason": "endnotes (chapter 22 references)"},
+    {"pages": "402", "reason": "endnotes (chapter 23 references, items 12-30)"},
+    {"pages": "408", "reason": "endnotes (chapter 24 references)"},
+    {"pages": "410", "reason": "blank page"},
+    {"pages": "412", "reason": "blank page"},
+    {"pages": "433", "reason": "credits (image permission credits, chapters I-V)"},
+    {"pages": "434", "reason": "credits (image permission credits, chapters VI-XV)"},
+    {"pages": "435", "reason": "credits (image permission credits, chapters XVI-XXIV)"},
+    {"pages": "436", "reason": "blank page"},
+    {"pages": "437", "reason": "about the author (Jon D. Markman bio)"},
+    {"pages": "438", "reason": "back-matter praise (reviewer blurbs)"}
+  ],
+  "entries": 220,
+  "figures": 4,
+  "needs_ocr": 0
+}
