@@ -268,7 +268,7 @@
   "livermore_rso": 1176191,
   "wyckoff_sitr": 223631
  },
- "next_expected": "B3 per-book S1-S10 (order: chan_quantitative, chan_machine, carver_systematic, carver_leveraged, kaufman, aronson, ldp_afml, morke flag, DSR, PBO, TSMOM, Vol-Managed)",
+ "next_expected": "Folder 4 (Batch 4) from owner — do NOT start B4 until manifest+zips arrive; backtest gate remains CLOSED",
  "batch3": {
   "intake": {
    "units": {
@@ -375,7 +375,7 @@
     "chan_algorithmic": "not in folder 3 units; §5.7 marked MISSING once, owner notified in unit Telegram + will appear in batch report; NOT counted as learned"
    }
   },
-  "batch3_status": "intake complete 13/13 planned items (12 files + PBO main fetched); chan_algorithmic MISSING; S1-S10 starting per PROMPT order",
+  "batch3_status": "COMPLETE: 12/13 items learned @100% coverage (chan_algorithmic MISSING, §5.7, owner notified once); morke logged summary-only; batch report sent; STOP awaiting folder 4",
   "books": {
    "chan_quantitative": {
     "status": "learned",
@@ -501,6 +501,17 @@
     "needs_ocr": 0,
     "learned_sha256_12": "d7b14d3d06d3",
     "audit": "drift=0 over 30 summaries"
+   },
+   "kaufman_systems": {
+    "status": "learned",
+    "pages_total": 1208,
+    "chunks_total": 8,
+    "coverage": "100%",
+    "entries": 1756,
+    "figures": 327,
+    "needs_ocr": 58,
+    "learned_sha256_12": "e02fa87c6ebf",
+    "audit": "drift=0 over 80 summaries"
    }
   }
  }

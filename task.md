@@ -140,3 +140,29 @@ percent/bar for Telegram reports derive from this file (§T5).
 - (2026-12-06) cmegroup.com lesson pages: `HTTP 403` via direct fetch; course overview readable but contains no concrete rules (recorded; no candidate invented from it).
 - (2026-12-06) R6 promotion quota NOT met: 0 of >=6 strategies promoted — every candidate failed the documented §10 bar on real data with honest fills (see AD-015 + docs/research/cards/). Recorded here per R10; not a tooling failure but a research finding.
 - (2026-12-06) R7 §15 bar NOT met: dry-run campaign on the strongest retired rule produced 124 trades (gated; 316 ungated diagnostic), WR 37.1%, PF 0.78, DD 16.19% vs required >=150/55%/1.5/15%. No promoted set exists, so no promoted campaign was possible.
+
+### B3 intake (folder 3) — resumed 2026-12-09 after credentials re-supply
+- [x] B3.R1 credentials re-injected + verified (GitHub Dani-Devlop, Telegram ok); B2 closeout push completed (59645da); sha256 repo reconciled onto remote (local sandbox copy was a SHA-256-format reconstruction; remote canonical)
+- [x] B3.I1 manifest verified: 4 units byte-exact (batch3_1 a8d8143897fc, batch3_2 61cc8bb44ad9, batch3_x0_p0 5057b3ed5161, batch3_x0_p1 72ad72d037b3)
+- [x] B3.I2 .docx wrappers stripped (PK headers); zip-slip-safe extraction; Kaufman reassembled 72,241,808/72,241,808 from 2 parts, chunks deleted
+- [x] B3.I3 12 raw files + PBO main fetched (davidhbailey.com/dhbpapers/backtest-prob.pdf, sha d8bfbadaaedb430d); chan_algorithmic MISSING (§5.7, owner notified once)
+- [x] B3.I4 S2/S3: 3,084+ pages extracted page-by-page; digests built; 1,000+ figure pages rendered PNG @150dpi; OCR pass (ldp 22pp, aronson 1pp); Kaufman figure detection via text markers (pdfimages timed out on 72MB file)
+
+### B3 per-book S1-S10 (order per PROMPT.txt)
+- [x] B3.B1 Chan Quantitative — 256pp, 335 entries, drift=0, sha 2aa64ee2d1bb
+- [x] B3.B2 Chan Algorithmic — MISSING (not in folder 3; §5.7)
+- [x] B3.B3 Chan Machine — 267pp, 407 entries, drift=0, sha 8989dcf1664a
+- [x] B3.B4 Carver Systematic — 326pp, 340 entries, drift=0, sha 20c5fd7c711b
+- [x] B3.B5 Carver Leveraged (EPUB) — 6,273 lines, 256 entries, drift=0, sha 89a15a5a123b
+- [x] B3.B6 Kaufman — 1,208pp, 1,756 entries, drift=0 over 80 summaries, sha (see learned file)
+- [x] B3.B7 Aronson EBTA — 528pp, 709 entries, drift=0, sha d7b14d3d06d3
+- [x] B3.B8 Lopez de Prado AFML ORIGINAL — 393pp, 569 entries, drift=0, sha c6d8a2ac700b
+- [x] B3.B9 Morke review — 3pp logged summary-only (NOT primary)
+- [x] B3.B10 Deflated Sharpe — 14pp, 54 entries, drift=0, sha cbf526b38edf
+- [x] B3.B11 PBO main + appendices — 34pp + 8pp, 119 entries, drift=0, sha 46ef5542e844 / 85a00ef26080
+- [x] B3.B12 Time Series Momentum — 23pp, 115 entries, drift=0, sha 6adf47b2f117
+- [x] B3.B13 Volatility-Managed Portfolios — 55pp, 96 entries, drift=0, sha 32da206c7ac1
+
+### B3 closeout
+- [x] B3.X1 Learned4BookBeforeBackTest.md anchors Book 13-24 (cumulative playbook candidates now 113 + 42 batch-3)
+- [x] B3.X2 batch report sent (§T4); STOP and await folder 4 — backtest gate CLOSED
