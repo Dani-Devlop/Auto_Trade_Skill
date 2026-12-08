@@ -93,7 +93,7 @@ percent/bar for Telegram reports derive from this file (§T5).
 
 ### B1 closeout
 - [x] B1.X1 Learned4BookBeforeBackTest.md per-book appendices complete + committed (7 anchors, 75 playbook candidates total)
-- [ ] B1.X2 batch report sent (§T4); STOP and await folder 2
+- [x] B1.X2 batch report sent (§T4); STOP and await folder 2 — batch-1 Telegram report delivered (200 OK), all work pushed under Dani-Devlop
 
 ### Phase-2 later stages (BLOCKED by §8 learning gate until all 7 batches learned)
 - [ ] P2.M1 Cross-asset validation matrix: >=15 FX (M1-M5-M15-M30-H1-H4-D1-W1) + >=20 crypto (M1-M5-M15-H1-H4-D1), >=24 months, >=1,000,000 REAL replay trades (checkpointed, resume-safe), Monte Carlo counted separately
