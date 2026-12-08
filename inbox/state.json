@@ -375,6 +375,52 @@
     "chan_algorithmic": "not in folder 3 units; §5.7 marked MISSING once, owner notified in unit Telegram + will appear in batch report; NOT counted as learned"
    }
   },
-  "batch3_status": "intake complete 13/13 planned items (12 files + PBO main fetched); chan_algorithmic MISSING; S1-S10 starting per PROMPT order"
+  "batch3_status": "intake complete 13/13 planned items (12 files + PBO main fetched); chan_algorithmic MISSING; S1-S10 starting per PROMPT order",
+  "books": {
+   "chan_quantitative": {
+    "status": "learned",
+    "pages_total": 256,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 335,
+    "figures": 8,
+    "needs_ocr": 9,
+    "learned_sha256_12": "2aa64ee2d1bb",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "bailey_dsr": {
+    "status": "learned",
+    "pages_total": 14,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 54,
+    "figures": 8,
+    "needs_ocr": 0,
+    "learned_sha256_12": "cbf526b38edf",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "moskowitz_tsmom": {
+    "status": "learned",
+    "pages_total": 23,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 115,
+    "figures": 7,
+    "needs_ocr": 0,
+    "learned_sha256_12": "6adf47b2f117",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "moreira_vol": {
+    "status": "learned",
+    "pages_total": 55,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 96,
+    "figures": 14,
+    "needs_ocr": 0,
+    "learned_sha256_12": "32da206c7ac1",
+    "audit": "drift=0 over 20 summaries"
+   }
+  }
  }
 }

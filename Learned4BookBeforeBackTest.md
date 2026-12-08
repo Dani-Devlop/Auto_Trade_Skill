@@ -211,3 +211,29 @@ raw books are never committed.
 
 ---
 
+
+# - Batch 3 anchors (appended 2026-12-09) -
+
+## Book 13 - chan_quantitative: Quantitative Trading: How to Build Your Own Algorithmic Trading Business (Ernest P. Chan) - LEARNED 2026-12-09
+- source sha256 2aa64ee2d1bb... · pages 256 (202 actionable, skipped listed in learned file) · distilled entries 335 · figure notes 8 · needs_ocr 9
+- coverage 100% page accounting (chunks: 2); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/chan_quantitative.md · docs/research/learned/_chunks/chan_quantitative/ · docs/research/learned/audits/chan_quantitative.md · docs/research/learned/synthesis/chan_quantitative.md
+- playbook candidates (6, candidate status): CQ-PAIR-GLDGDX, CQ-REV-1D-OPEN, CQ-BOUL-ES-5M, CQ-CPO-REGIME, CQ-KELLY-HALF, CQ-SEASON-RB-NG
+
+## Book 14 - bailey_dsr: The Deflated Sharpe Ratio (Bailey & Lopez de Prado) - LEARNED 2026-12-09
+- source sha256 cbf526b38edf... · pages 14 (13 actionable, skipped listed in learned file) · distilled entries 54 · figure notes 8 · needs_ocr 0
+- coverage 100% page accounting (chunks: 1); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/bailey_dsr.md · docs/research/learned/_chunks/bailey_dsr/ · docs/research/learned/audits/bailey_dsr.md · docs/research/learned/synthesis/bailey_dsr.md
+- playbook candidates (3, candidate status): BD-DSR-GATE, BD-TRIAL-LOG, BD-N-EST
+
+## Book 15 - moskowitz_tsmom: Time Series Momentum (Moskowitz, Ooi & Pedersen) - LEARNED 2026-12-09
+- source sha256 6adf47b2f117... · pages 23 (23 actionable, skipped listed in learned file) · distilled entries 115 · figure notes 7 · needs_ocr 0
+- coverage 100% page accounting (chunks: 1); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/moskowitz_tsmom.md · docs/research/learned/_chunks/moskowitz_tsmom/ · docs/research/learned/audits/moskowitz_tsmom.md · docs/research/learned/synthesis/moskowitz_tsmom.md
+- playbook candidates (2, candidate status): MT-TSMOM-12-1, MT-HORIZON-CAP
+
+## Book 16 - moreira_vol: Volatility-Managed Portfolios (Moreira & Muir) - LEARNED 2026-12-09
+- source sha256 32da206c7ac1... · pages 55 (50 actionable, skipped listed in learned file) · distilled entries 96 · figure notes 14 · needs_ocr 0
+- coverage 100% page accounting (chunks: 1); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/moreira_vol.md · docs/research/learned/_chunks/moreira_vol/ · docs/research/learned/audits/moreira_vol.md · docs/research/learned/synthesis/moreira_vol.md
+- playbook candidates (3, candidate status): MV-VOLTGT-22, MV-CAP-1.5, MV-ITM-CALLS
