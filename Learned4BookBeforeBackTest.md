@@ -131,3 +131,83 @@ raw books are never committed.
 - supervisor verified audit spot-check excerpt (p.276 determination PASS); agent logged 5/5.
 
 ---
+## Book 8 — dalton_mom: Mind Over Markets (Dalton, Jones, Dalton, Updated Ed.) — LEARNED 2026-12-08
+
+- source pdf sha256 `abffd067b20a…` · 370 pdf pages · **coverage 100%** (772 distilled entries, 173 figure notes (inferred from captions), 1 needs_ocr page (p.93 TPO grid), 32 skipped pages with reasons)
+- artifacts: [learned file](docs/research/learned/dalton_mom.md) · [synthesis](docs/research/learned/synthesis/dalton_mom.md) · [recall audit](docs/research/learned/audits/dalton_mom.md) (25 summaries, drift=0) · [chunks](docs/research/learned/_chunks/dalton_mom/)
+- book thesis: Market Profile logic novice→expert — TPO structure, six day types, four open types, initiative vs responsive control, balance/imbalance, six special situations (3-I, Neutral-Extreme, VA Rule, Spikes, balance breakouts, gaps), performance equation.
+- doctrine mapping highlights:
+  - entry: open-type plays; VA Rule; balance-breakout acceptance; gap-with-initiative
+  - exit: one-timeframing cessation; excess at extremes; POC migration; gap-erasure stops
+  - risk: never fade trend days; no shorts at bracket lows before acceptance; breakout-failure scenarios pre-defined
+  - microstructure: IB/range-extension/tail validation; HV-attract/LV-reject execution
+  - psychology: results equation (self-understanding ≥75%); whole-brained prep
+- playbook candidates (10, candidate status): MP-open-drive, MP-open-test-drive, MP-open-rejection-reverse, MP-open-auction-imbalance, MP-trend-day-ride, MP-ddt-reentry-fade, MP-value-area-rule, MP-spike-acceptance, MP-balance-breakout, MP-gap-go
+- open questions: TPO/IB definition on 24h FX/crypto sessions; VA-rule filter thresholds; gap-fade odds on 24h sessions; p.93 needs visual pass
+- supervisor verified audit spot-check excerpt (chunk_3 Value-Area Rule statistics 94%/97%) — PASS; agent logged 5/5.
+
+## Book 9 — dalton_mip: Markets in Profile (Dalton with R.B. Dalton) — LEARNED 2026-12-08
+
+- source pdf sha256 `e1776497e9bf…` · 225 pdf pages · **coverage 100%** (625 distilled entries, 82 figure notes (inferred), 0 needs_ocr, 25 skipped pages with reasons)
+- artifacts: [learned file](docs/research/learned/dalton_mip.md) · [synthesis](docs/research/learned/synthesis/dalton_mip.md) · [recall audit](docs/research/learned/audits/dalton_mip.md) (25 summaries, drift=0) · [chunks](docs/research/learned/_chunks/dalton_mip/)
+- book thesis: auction process across timeframes — brackets ~70-80% of time, balance-extreme trade location, excess vs acceptance, volume semantics (direction × volume), profile shapes, 70/30 diversified book capstone.
+- doctrine mapping highlights:
+  - entry: balance-extreme fades on low volume; breakouts on rising volume+acceptance; excess/spike reversals
+  - exit: volume-divergence exits; poor lows/highs; structure-deterioration exits by own volition
+  - sizing: 70/30 long/short book, 25%/35% rebalance bands (policy candidate)
+  - risk: stop-raid vs true breakout; flat before major news; faster exits in counter-auctions
+  - psychology: daily confidence checklist; act before proof is incontrovertible
+- playbook candidates (7, candidate status): MIP-balance-extreme-fade, MIP-balance-breakout, MIP-excess-reversal, MIP-shape-continuation, MIP-volume-divergence-exit, MIP-anchor-mean-reversion, MIP-7030-diversification
+- open questions: extreme-volume threshold parameterization; 3-5 test heuristic on FX/crypto; 2006-equity band policy regime transfer
+- supervisor verified audit spot-check excerpt (chunk_2 p-shape/b-shape checklist) — PASS; agent logged 5/5.
+
+## Book 10 — coulling_vpa: A Complete Guide to Volume Price Analysis (Coulling) — LEARNED 2026-12-08
+
+- source pdf sha256 `24a10a3999d1…` · 273 pdf pages · **coverage 100%** (480 distilled entries, 82 figure notes (inferred), 0 needs_ocr, 13 skipped pages with reasons)
+- artifacts: [learned file](docs/research/learned/coulling_vpa.md) · [synthesis](docs/research/learned/synthesis/coulling_vpa.md) · [recall audit](docs/research/learned/audits/coulling_vpa.md) (25 summaries, drift=0) · [chunks](docs/research/learned/_chunks/coulling_vpa/)
+- book thesis: Wyckoff/VSA lineage — three laws (supply/demand, cause-effect, effort-result), validation-vs-anomaly bar discipline, accumulation/distribution campaigns, climaxes/tests, breakout clear-water, pivot-sequence trend following, three-timeframe method.
+- doctrine mapping highlights:
+  - entry: test-long; stopping-volume reversal; buying-climax reversal; clear-water breakouts; pivot-sequence follow
+  - exit: pivot-failure congestion exits; momentum-warning reductions; 2-4-session climax transfers
+  - sizing: 1% risk default; cause-and-effect scales targets
+  - risk: WIN/WIN stops (inside congestion/opposite side); anomaly set as cancel triggers; NFP stop-hunt doji
+  - microstructure: tick volume ≈90% FX proxy; same-feed relative volume; VAP density; delta
+  - psychology: supertanker patience; VPA non-automatable warning
+- playbook candidates (8, candidate status): VPA-test-long, VPA-upthrust-fade, VPA-no-supply-pullback, VPA-stopping-volume-reversal, VPA-buying-climax-reversal, VPA-breakout-clear-water, VPA-congestion-pivot-follow, VPA-momentum-warning
+- open questions: tick-volume proxy validation per pair/session; inverted climax naming normalization; session relative-volume anchoring; Fig 4.13 caption erratum
+- supervisor verified audit spot-check excerpt (chunk_2 test section low/high-volume branches) — PASS; agent logged 5/5.
+
+## Book 11 — livermore_rso: Reminiscences of a Stock Operator (Lefèvre; annotated) — LEARNED 2026-12-08
+
+- source pdf sha256 `096dd1f1a5c6…` · 438 pdf pages · **coverage 100%** (1,017 distilled entries, 116 figure notes (mostly archival plates, inferred), 0 needs_ocr, 48 skipped pages with reasons)
+- artifacts: [learned file](docs/research/learned/livermore_rso.md) · [synthesis](docs/research/learned/synthesis/livermore_rso.md) · [recall audit](docs/research/learned/audits/livermore_rso.md) (30 summaries, drift=0) · [chunks](docs/research/learned/_chunks/livermore_rso/)
+- book thesis: survival doctrine — sit tight with the primary trend, pyramid only what acts right (1/5 probes, trailing stops), never average losers, cut losses fast, confirm with real size, time element over price, tips are poison, liquidity governs exits, hope/fear inversion.
+- doctrine mapping highlights:
+  - entry: round-number/range-limit breakouts; confirm-then-scale real-size tests; leaders-fail rotation
+  - exit: sell to sleeping point; 1-point trailing behind pyramid adds; reaction-based selling; liquidity partials
+  - sizing: one-fifth probes; big bets on winners; capital segregation (annuities/trusts)
+  - risk: no averaging down; no tips/inside info; never peril secured capital
+  - microstructure: tape-lag/slippage realism; real-size market response reads
+  - psychology: hope/fear inversion; judgment over gratitude; sitting tight as the core skill
+- playbook candidates (6, candidate status): RSO-round-number-breakout, RSO-pyramid-trailing, RSO-confirm-then-scale, RSO-leaders-fail-rotate, RSO-news-lag-fade, RSO-liquidity-exit
+- open questions: breakout distance/confirmation parameters; ATR-normalized trailing-stop equivalent; commentary pages paraphrase-only (copyright)
+- supervisor verified audit spot-check excerpt (chunk_5 sitting-tight sections p.423-427) — PASS; agent logged 5/5.
+
+## Book 12 — wyckoff_sitr: Studies in Tape Reading (Wyckoff 1910, public domain) — LEARNED 2026-12-08
+
+- source pdf sha256 `210912f51464…` · 204 pdf pages · **coverage 100%** (440 distilled entries, 21 figure notes (text-referenced charts/tables), 1 needs_ocr page (p.196 compounding table), 19 skipped pages with reasons) · agent-fetched: archive.org item studiesintaperea00wyckrich (NOT_IN_COPYRIGHT evidence in state.json); wyckoff course component MISSING (no PD-verifiable source — notified once)
+- artifacts: [learned file](docs/research/learned/wyckoff_sitr.md) · [synthesis](docs/research/learned/synthesis/wyckoff_sitr.md) · [recall audit](docs/research/learned/audits/wyckoff_sitr.md) (30 summaries, drift=0) · [chunks](docs/research/learned/_chunks/wyckoff_sitr/)
+- book thesis: tape reading = immediate-trend science — resistance-anchored ratcheted stops, cost-derived 2-5pt profit minimums, volume tests of leaders, line of least resistance, dull-market accumulation breakouts, composite-trend discipline, hourly swing cadence, Nimble-Eighth compounding business plan.
+- doctrine mapping highlights:
+  - entry: dull-market breakout buys; least-resistance breaks; leader volume-test turns
+  - exit: culmination-of-trend exits (spectacular bid = bait); four close reasons; flat at the gong
+  - sizing: 10-share/$1,000 units; Nimble-Eighth compounding cap 1,200 shares; separate long-swing lots
+  - risk: ~2pt max gross loss; never widen stops; averaging forbidden; no trades against composite trend
+  - microstructure: pair-of-scales volume weighing; leader absorption 25-50k shares; break-to-advance ratios
+  - psychology: seclusion/equanimity; overtrading→fear; clean slate daily
+- playbook candidates (7, candidate status): SITR-dull-market-breakout, SITR-resistance-stop, SITR-volume-test-leader, SITR-least-resistance-break, SITR-composite-trend-filter, SITR-leader-rotation, SITR-hourly-swing-catch
+- open questions: relative-volume translation of 1910 share-lot thresholds; session-close analogue on 24h markets; p.196 visual pass
+- supervisor verified audit spot-check excerpt (chunk_2 dull-markets section) — PASS; agent logged 5/5.
+
+---
+

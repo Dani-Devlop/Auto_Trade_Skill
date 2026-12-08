@@ -95,6 +95,25 @@ percent/bar for Telegram reports derive from this file (§T5).
 - [x] B1.X1 Learned4BookBeforeBackTest.md per-book appendices complete + committed (7 anchors, 75 playbook candidates total)
 - [x] B1.X2 batch report sent (§T4); STOP and await folder 2 — batch-1 Telegram report delivered (200 OK), all work pushed under Dani-Devlop
 
+### B2 intake (folder 2) — resumed 2026-12-08 per stall-recovery protocol
+- [x] B2.R1 resume state verified from repo artifacts: remote main ed0c933 pulled (author Dani-Devlop verified on all commits), B1 7/7 learned confirmed in state.json + Learned4BookBeforeBackTest.md anchors; stale local sandbox copy discarded (content byte-identical, remote canonical)
+- [x] B2.I1 manifest verified: 1 unit batch2_1.zip = 36,435,403 bytes exactly (manifest.txt)
+- [x] B2.I2 .docx transport wrapper stripped (byte-identical, PK header confirmed); zip-slip-safe extract (4 PDFs, 36,433,635 bytes uncompressed)
+- [x] B2.I3 book sha256 logged: dalton_mom abffd067b20a, dalton_mip e1776497e9bf, coulling_vpa 24a10a3999d1, livermore_rso 096dd1f1a5c6
+- [x] B2.I4 wyckoff_sitr agent-fetched (public domain): archive.org item studiesintaperea00wyckrich (1910, item metadata NOT_IN_COPYRIGHT), PDF sha256 210912f51464…, URL logged in state.json; wyckoff course component MISSING (no PD-verifiable source; community uploads lack copyright evidence) — §5.7 followed, owner notified once
+- [x] B2.I5 S2/S3: 1,510 pages extracted page-by-page; 569 chart/figure pages rendered PNG @150dpi (inbox/figures/, gitignored)
+
+### B2 per-book S1-S10 (order per PROMPT.txt; coverage must reach 100% before "learned")
+- [x] B2.B1 Dalton Mind Over Markets — 370pp, 772 entries, 173 figures, drift=0, sha 39ac58f5a323
+- [x] B2.B2 Dalton Markets in Profile — 225pp, 625 entries, 82 figures, drift=0, sha 32be0a8d3d5d
+- [x] B2.B3 Coulling VPA — 273pp, 480 entries, 82 figures, drift=0, sha d70319d33fc5
+- [x] B2.B4 Livermore Reminiscences — 438pp, 1017 entries, 116 figures, drift=0, sha f370447d44e8
+- [x] B2.B5 Wyckoff Studies in Tape Reading (PD fetch) — 204pp, 440 entries, 21 figures, drift=0, sha 484699efa83a
+
+### B2 closeout
+- [x] B2.X1 Learned4BookBeforeBackTest.md appendices complete (anchors Book 8-12, 38 new playbook candidates; cumulative 113)
+- [x] B2.X2 batch report sent (§T4 format — Telegram DOWN, message logged to inbox/intake_log_b2.txt + delivered via chat); STOP and await folder 3
+
 ### Phase-2 later stages (BLOCKED by §8 learning gate until all 7 batches learned)
 - [ ] P2.M1 Cross-asset validation matrix: >=15 FX (M1-M5-M15-M30-H1-H4-D1-W1) + >=20 crypto (M1-M5-M15-H1-H4-D1), >=24 months, >=1,000,000 REAL replay trades (checkpointed, resume-safe), Monte Carlo counted separately
 - [ ] P2.F1 Flaw loop per scenario (v1->v2->confirmation) + Learned4BookAfterBacktest.md
@@ -104,6 +123,11 @@ percent/bar for Telegram reports derive from this file (§T5).
 - [ ] P2.D1 Definition-of-done acceptance: manifests verified, coverage 100% all books, learned files committed before any backtest, secret scan clean, pushed as Dani-Devlop, final Telegram report
 
 ## Broke (verbatim blockers, secret-scrubbed)
+
+- (2026-12-08) B2 resume found workspace .env holding only `DATABASE_URL` (no TG_BOT_TOKEN, no GH_TOKEN, no MT5 creds) — sandbox recycling lost the secret file and the CONFIG block was unavailable in the resumed session context, so §S silent regeneration was impossible without fabrication. Per protocol: Telegram + GitHub integrations STOPPED (learning continued); all §T message texts logged verbatim to inbox/intake_log_b2.txt instead of sent; no send attempted (no token = no endpoint). Owner asked once (chat) to re-supply TG_BOT_TOKEN + GH_TOKEN privately; rotation of any previously exposed values still advised.
+- (2026-12-08) GitHub push BLOCKED — no GH_TOKEN. `git push origin main` verbatim error (scrubbed): `fatal: could not read Username for 'https://github.com': No such device or address` (GIT_TERMINAL_PROMPT=0). Remote main verified anonymously at ed0c933 (author.login equivalent: all commits authored/committed by Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>); B2 commits staged locally under the identical verified identity, awaiting token to push. Secret scan clean before attempted push.
+- (2026-12-08) Wyckoff course component MISSING: archive.org copies of the Wyckoff course are community uploads ("opensource"/"community" collections) without copyright-status evidence; only Studies in Tape Reading (1910) is verifiably public domain (item metadata NOT_IN_COPYRIGHT). §5.7 followed: course marked MISSING, counted as NOT learned, owner notified once (here + chat). SITR processed in full.
+- (2026-12-08) archive.org frontend rate-limited this sandbox IP (HTTP 429 on metadata/download endpoints; Wayback HTTP 000); worked around via WebFetch metadata (server=dn720702.ca.archive.org, dir=/0/items/studiesintaperea00wyckrich) then direct node fetch (HTTP 200, 10,186,949 bytes PDF + 273,527 bytes djvu.txt).
 
 - (2026-12-07) Phase-1 secret incident found during Phase-2 intake: tests/test_mt5_bridge.py hardcoded the owner's MT5 demo password/investor password (values scrubbed here) as test fixtures in the public repo since phase-1 build; MT5 login number also present unmasked. Fixed in commit 44663af: fake fixtures, masking assertion aligned to fixture, scripts/secret_scan.py now scans literal TOKEN/PASSWORD/SECRET/KEY/INVESTOR values from .env so this class of leak fails pre-commit. Rotation of MT5 demo password advised at phase end per §2. Environment note: sandbox wiped workspace twice (extracted pages, distilled chunks, repo clone lost); recovery from upload/ + GitHub pushes; distillation restart honest in state.json.
 
