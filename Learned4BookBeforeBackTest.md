@@ -95,3 +95,21 @@ raw books are never committed.
 - supervisor verified audit spot-check excerpt (p.324 sizing formula PASS); agent logged 5/5.
 
 ---
+
+## Book 6 — beggs_ytc: YTC Price Action Trader, 6 volumes (Lance Beggs) — LEARNED 2026-12-07
+
+- source pdf sha256 `3440af450939…` · 624 pdf pages · **coverage 100%** (1,185 distilled entries, 309 figure notes, 1 flagged page, front matter/index skipped with reasons)
+- artifacts: [learned file](docs/research/learned/beggs_ytc.md) · [synthesis](docs/research/learned/synthesis/beggs_ytc.md) · [recall audit](docs/research/learned/audits/beggs_ytc.md) (28 summaries, drift=0) · [chunks](docs/research/learned/_chunks/beggs_ytc/)
+- book thesis: top-down trade selection (H4/H1 context → H1/M15 setup → M15/M5 trigger) with a small setup family — TST of S/R, BOF (breakout failure), BPB (breakout pullback), weak pullbacks, complex pullbacks with undercut traps — all validated against trend/momentum/structure context; wholesale limit-entry protocol optional; risk 1% max per trade, daily timeout 2%, daily stop 3%.
+- doctrine mapping highlights:
+  - entry: TST/BOF/BPB trigger rules with entry-confirmation candles (M15/M5); limit "wholesale" protocol for patient entries
+  - exit: initial stop beyond structure; partial scaling at 1R options; trailing on higher-TF swing structure
+  - sizing: max 1% risk per trade (p.481 verified); graduated size during drawdown
+  - risk: daily timeout at 2% drawdown from session highs; daily stop 3%; session-open read gates
+  - psychology: journaling every candidate incl. skipped setups; patience at range boundaries
+  - analysis: session-open strength/weakness read; trend/momentum/structure context trio
+- playbook candidates (10, candidate status): BY-tst-sr-hold, BY-bof-trap, BY-bpb-continuation, BY-pb-weak-pullback, BY-cpb-undercut, BY-climax-fade, BY-news-exhaustion, BY-lwp-limit-protocol, BY-session-open-read, BY-range-boundary-set
+- open questions: TST/BOF/BPF classification thresholds; session windows for FX majors vs the book's index/CFD focus; daily timeout mechanics in 24h markets; undercut-trap detection automation
+- supervisor verified audit spot-check excerpt (p.481 1%/2%/3% risk ladder PASS); agent logged 5/5.
+
+---

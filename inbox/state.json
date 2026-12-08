@@ -93,10 +93,23 @@
    "audit": "drift=0 over 30 summaries"
   },
   "beggs_ytc": {
-   "status": "pending",
+   "status": "learned",
    "pages_total": 624,
    "chunks_total": 7,
-   "chunks_done": []
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "coverage": "100%",
+   "entries": 1185,
+   "figures": 309,
+   "learned_sha256_12": "5dfebc88f9bd",
+   "audit": "drift=0 over 28 summaries"
   },
   "naked_forex": {
    "status": "pending",
