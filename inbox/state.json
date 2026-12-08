@@ -468,6 +468,39 @@
     "learned_sha256_12": "85a00ef26080",
     "audit": "drift=0 over 10 summaries",
     "format": "pdf"
+   },
+   "carver_systematic": {
+    "status": "learned",
+    "pages_total": 326,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 340,
+    "figures": 24,
+    "needs_ocr": 21,
+    "learned_sha256_12": "20c5fd7c711b",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "ldp_afml": {
+    "status": "learned",
+    "pages_total": 393,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 569,
+    "figures": 153,
+    "needs_ocr": 27,
+    "learned_sha256_12": "c6d8a2ac700b",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "aronson_ebta": {
+    "status": "learned",
+    "pages_total": 528,
+    "chunks_total": 3,
+    "coverage": "100%",
+    "entries": 709,
+    "figures": 179,
+    "needs_ocr": 0,
+    "learned_sha256_12": "d7b14d3d06d3",
+    "audit": "drift=0 over 30 summaries"
    }
   }
  }

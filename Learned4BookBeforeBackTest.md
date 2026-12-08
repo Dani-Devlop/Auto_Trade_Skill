@@ -261,3 +261,21 @@ raw books are never committed.
 - coverage 100% accounting (chunks: 1); recall audit drift=0 over 10 summaries
 - artifacts: docs/research/learned/bailey_pbo_appx.md · _chunks/bailey_pbo_appx/ · audits/bailey_pbo_appx.md · synthesis/bailey_pbo_appx.md
 - playbook candidates (1, candidate status): BPA-PBO-SENSITIVITY
+
+## Book 21 - carver_systematic: Systematic Trading (Robert Carver) - LEARNED 2026-12-09
+- source sha256 20c5fd7c711b... · pages 326 (270 actionable, skipped listed in learned file) · distilled entries 340 · figure notes 24 · needs_ocr 21
+- coverage 100% page accounting (chunks: 2); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/carver_systematic.md · _chunks/carver_systematic/ · audits/carver_systematic.md · synthesis/carver_systematic.md
+- playbook candidates (6, candidate status): CS-FCAP-BUFFER, CS-HALFKELLY-VOLTGT, CS-EWMAC-SET, CS-IDM-CORR, CS-COST-SPEEDLIMIT, CS-BOOTSTRAP-WEIGHTS
+
+## Book 22 - ldp_afml: Advances in Financial Machine Learning (Marcos Lopez de Prado (ORIGINAL)) - LEARNED 2026-12-09
+- source sha256 c6d8a2ac700b... · pages 393 (300 actionable, skipped listed in learned file) · distilled entries 569 · figure notes 153 · needs_ocr 27
+- coverage 100% page accounting (chunks: 2); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/ldp_afml.md · _chunks/ldp_afml/ · audits/ldp_afml.md · synthesis/ldp_afml.md
+- playbook candidates (7, candidate status): LDP-TRIPLE-BARRIER, LDP-META-LABEL, LDP-PURGED-CV, LDP-FFD, LDP-OTR, LDP-HRP, LDP-BETSIZE-PROB
+
+## Book 23 - aronson_ebta: Evidence-Based Technical Analysis (David R. Aronson) - LEARNED 2026-12-09
+- source sha256 d7b14d3d06d3... · pages 528 (465 actionable, skipped listed in learned file) · distilled entries 709 · figure notes 179 · needs_ocr 0
+- coverage 100% page accounting (chunks: 3); recall audit drift=0 over 30 summaries
+- artifacts: docs/research/learned/aronson_ebta.md · _chunks/aronson_ebta/ · audits/aronson_ebta.md · synthesis/aronson_ebta.md
+- playbook candidates (4, candidate status): AE-PERM-TEST, AE-MINING-NULL, AE-WALKFORWARD-3, AE-DETREND-BENCH
