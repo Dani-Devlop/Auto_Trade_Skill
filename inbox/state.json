@@ -420,6 +420,54 @@
     "needs_ocr": 0,
     "learned_sha256_12": "32da206c7ac1",
     "audit": "drift=0 over 20 summaries"
+   },
+   "chan_machine": {
+    "status": "learned",
+    "pages_total": 267,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 407,
+    "figures": 43,
+    "needs_ocr": 11,
+    "learned_sha256_12": "8989dcf1664a",
+    "audit": "drift=0 over 20 summaries",
+    "format": "pdf"
+   },
+   "carver_leveraged": {
+    "status": "learned",
+    "pages_total": 6273,
+    "chunks_total": 3,
+    "coverage": "100%",
+    "entries": 256,
+    "figures": 18,
+    "needs_ocr": 0,
+    "learned_sha256_12": "89a15a5a123b",
+    "audit": "drift=0 over 30 summaries",
+    "format": "epub"
+   },
+   "bailey_pbo_main": {
+    "status": "learned",
+    "pages_total": 34,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 95,
+    "figures": 13,
+    "needs_ocr": 0,
+    "learned_sha256_12": "46ef5542e844",
+    "audit": "drift=0 over 20 summaries",
+    "format": "pdf"
+   },
+   "bailey_pbo_appx": {
+    "status": "learned",
+    "pages_total": 8,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 24,
+    "figures": 3,
+    "needs_ocr": 0,
+    "learned_sha256_12": "85a00ef26080",
+    "audit": "drift=0 over 10 summaries",
+    "format": "pdf"
    }
   }
  }

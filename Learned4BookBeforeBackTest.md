@@ -237,3 +237,27 @@ raw books are never committed.
 - coverage 100% page accounting (chunks: 1); recall audit drift=0 over 20 summaries
 - artifacts: docs/research/learned/moreira_vol.md · docs/research/learned/_chunks/moreira_vol/ · docs/research/learned/audits/moreira_vol.md · docs/research/learned/synthesis/moreira_vol.md
 - playbook candidates (3, candidate status): MV-VOLTGT-22, MV-CAP-1.5, MV-ITM-CALLS
+
+## Book 17 - chan_machine: Machine Trading: Deploying Computer Algorithms to Conquer the Markets (Ernest P. Chan) - LEARNED 2026-12-09
+- source: PDF · 267 pp (220 actionable) · distilled entries 407 · figure notes 43 · needs_ocr 11
+- coverage 100% accounting (chunks: 2); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/chan_machine.md · _chunks/chan_machine/ · audits/chan_machine.md · synthesis/chan_machine.md
+- playbook candidates (5, candidate status): CM-KALMAN-PAIRS, CM-PCA-FACTORS, CM-GARCH-SHORTVOL, CM-BTC-MR, CM-OFLOW-THRESH
+
+## Book 18 - carver_leveraged: Leveraged Trading (Robert Carver) - LEARNED 2026-12-09
+- source: EPUB · epub lines 1-6273 (46 actionable blocks) · distilled entries 256 · figure notes 18 · needs_ocr 0
+- coverage 100% accounting (chunks: 3); recall audit drift=0 over 30 summaries
+- artifacts: docs/research/learned/carver_leveraged.md · _chunks/carver_leveraged/ · audits/carver_leveraged.md · synthesis/carver_leveraged.md
+- playbook candidates (5, candidate status): CL-MAC-16-64, CL-STOP-TRAIL-0.5, CL-IDM-DIVERSIFY, CL-FORECAST-SCALE, CL-BROKER-CHECK
+
+## Book 19 - bailey_pbo_main: The Probability of Backtest Overfitting (Bailey, Borwein, Lopez de Prado & Zhu) - LEARNED 2026-12-09
+- source: PDF · 34 pp (32 actionable) · distilled entries 95 · figure notes 13 · needs_ocr 0
+- coverage 100% accounting (chunks: 1); recall audit drift=0 over 20 summaries
+- artifacts: docs/research/learned/bailey_pbo_main.md · _chunks/bailey_pbo_main/ · audits/bailey_pbo_main.md · synthesis/bailey_pbo_main.md
+- playbook candidates (3, candidate status): BP-CSCV-S16, BP-TRIAL-DISCLOSURE, BP-DEGRADATION
+
+## Book 20 - bailey_pbo_appx: Mathematical Appendices to The Probability of Backtest Overfitting (Bailey, Borwein, Lopez de Prado & Zhu) - LEARNED 2026-12-09
+- source: PDF · 8 pp (8 actionable) · distilled entries 24 · figure notes 3 · needs_ocr 0
+- coverage 100% accounting (chunks: 1); recall audit drift=0 over 10 summaries
+- artifacts: docs/research/learned/bailey_pbo_appx.md · _chunks/bailey_pbo_appx/ · audits/bailey_pbo_appx.md · synthesis/bailey_pbo_appx.md
+- playbook candidates (1, candidate status): BPA-PBO-SENSITIVITY
