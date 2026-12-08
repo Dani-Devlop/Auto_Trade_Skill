@@ -83,16 +83,16 @@ percent/bar for Telegram reports derive from this file (§T5).
 - [x] B1.I4 7/7 book sha256 match book manifest.txt (Trends/Ranges/Reversals/Volman x2/YTC/Naked Forex)
 
 ### B1 per-book S1-S10 (order per PROMPT.txt; coverage must reach 100% before "learned")
-- [ ] B1.B1 Brooks Trends (Trading Price Action Trends)
-- [ ] B1.B2 Brooks Ranges (Trading Price Action Trading Ranges)
-- [ ] B1.B3 Brooks Reversals (Trading Price Action Reversals)
-- [ ] B1.B4 Volman Understanding (Understanding Price Action, 5-min)
-- [ ] B1.B5 Volman Scalping (Forex Price Action Scalping)
-- [ ] B1.B6 Beggs YTC (YTC Price Action Trader, 6 volumes)
-- [ ] B1.B7 Naked Forex (Nekritin & Peters)
+- [x] B1.B1 Brooks Trends (Trading Price Action Trends) — 479pp, 1363 entries, drift=0, sha e2c14a9a4ca0
+- [x] B1.B2 Brooks Ranges (Trading Price Action Trading Ranges) — 617pp, 1788 entries, drift=0, sha 3d0337c8513e
+- [x] B1.B3 Brooks Reversals (Trading Price Action Reversals) — 578pp, 1752 entries, drift=0, sha 920b9dd7134c
+- [x] B1.B4 Volman Understanding (Understanding Price Action, 5-min) — 438pp, 825 entries, drift=0, sha 89e191175b46
+- [x] B1.B5 Volman Scalping (Forex Price Action Scalping) — 359pp, 776 entries, drift=0, sha 9381564af45d
+- [x] B1.B6 Beggs YTC (YTC Price Action Trader, 6 volumes) — 624pp, 1185 entries, drift=0, sha 5dfebc88f9bd
+- [x] B1.B7 Naked Forex (Nekritin & Peters) — 290pp, 473 entries, drift=0, sha aa04e19e8979
 
 ### B1 closeout
-- [ ] B1.X1 Learned4BookBeforeBackTest.md per-book appendices complete + committed
+- [x] B1.X1 Learned4BookBeforeBackTest.md per-book appendices complete + committed (7 anchors, 75 playbook candidates total)
 - [ ] B1.X2 batch report sent (§T4); STOP and await folder 2
 
 ### Phase-2 later stages (BLOCKED by §8 learning gate until all 7 batches learned)
