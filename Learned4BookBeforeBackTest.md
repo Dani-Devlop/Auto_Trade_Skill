@@ -279,3 +279,9 @@ raw books are never committed.
 - coverage 100% page accounting (chunks: 3); recall audit drift=0 over 30 summaries
 - artifacts: docs/research/learned/aronson_ebta.md · _chunks/aronson_ebta/ · audits/aronson_ebta.md · synthesis/aronson_ebta.md
 - playbook candidates (4, candidate status): AE-PERM-TEST, AE-MINING-NULL, AE-WALKFORWARD-3, AE-DETREND-BENCH
+
+## Book 24 - kaufman_systems: New Trading Systems and Methods (Perry J. Kaufman) - LEARNED 2026-12-09
+- source sha256 e02fa87c6ebf... · pages 1208 (1117 actionable, skipped listed in learned file) · distilled entries 1756 · figure notes 327 · needs_ocr 58
+- coverage 100% page accounting (chunks: 8); recall audit drift=0 over 80 summaries
+- artifacts: docs/research/learned/kaufman_systems.md · _chunks/kaufman_systems/ · audits/kaufman_systems.md · synthesis/kaufman_systems.md
+- playbook candidates (8, candidate status): KS-DONCHIAN-ADAPT, KS-OSC-FADE, KS-DIVERGENCE, KS-KAMA-ER, KS-TRIPLE-SCREEN, KS-KURTOSIS-SKEW, KS-SHOCK-AUDIT, KS-GASP-ALLOC
