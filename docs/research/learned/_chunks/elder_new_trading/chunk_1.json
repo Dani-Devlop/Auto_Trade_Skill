@@ -1,0 +1,158 @@
+{
+ "chunk": 1,
+ "book": "elder_new_trading",
+ "pages": [
+  1,
+  104
+ ],
+ "actionable": [
+  2,
+  3,
+  10,
+  14,
+  15,
+  16,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104
+ ],
+ "skipped": [
+  {
+   "page": 1,
+   "reason": "front cover art (book title/author only)"
+  },
+  {
+   "page": 4,
+   "reason": "Internet Archive digitization stamp"
+  },
+  {
+   "page": 5,
+   "reason": "half-title page"
+  },
+  {
+   "page": 6,
+   "reason": "Wiley Trading series blurb"
+  },
+  {
+   "page": 7,
+   "reason": "title page"
+  },
+  {
+   "page": 8,
+   "reason": "copyright/legal page"
+  },
+  {
+   "page": 9,
+   "reason": "dedication page"
+  },
+  {
+   "page": 11,
+   "reason": "table of contents"
+  },
+  {
+   "page": 12,
+   "reason": "table of contents"
+  },
+  {
+   "page": 13,
+   "reason": "table of contents"
+  },
+  {
+   "page": 17,
+   "reason": "half-title page"
+  }
+ ],
+ "entries": 213,
+ "figures": 18,
+ "needs_ocr": [
+  3,
+  10,
+  14,
+  18,
+  86
+ ]
+}
