@@ -52,3 +52,7 @@ Byte verification: 24/24 remote-tracked learned files identical local↔remote; 
 Bookkeeping correction: state.json carver_leveraged learned_sha256_12 89a15a5a123b matched no artifact → corrected to byte-verified 441c2239a129 (local==remote).
 Lost-commit recovery: unpushed B4 closeout content re-committed onto fresh clone of 315e163 (original commits held only in recycled ats_remote clone, path gone).
 Credentials: recovered from durable download snapshot .env (moved to workspace .env chmod 600; copy removed from download/ area). Pings: GitHub /user → login Dani-Devlop (id 214831379) ✓; Telegram getMe → ok=true ✓. No fabricated values; placeholder strings from owner messages NOT used.
+Push: 315e163..a75dcee main->main exit=0; API verify: author.login=Dani-Devlop on remote head a75dceee1d4c.
+Telegram (§T2 direct sends, no retries needed): message_ids 1107 (resume+verified), 1108-1111 (📥 unit re-verification x4), 1112 (📊 Batch 3 re-confirmation + B4 reconciliation report) — 6/6 ok=True.
+Bookkeeping: state.json carver_leveraged sha corrected (441c2239a129) + reconciliation note; task.md B4.R4-R9 + Broke resolution + mask-regex slip recorded (scrubbed).
+STOP: awaiting Folder 5 (Batch 5); backtest gate CLOSED (all 7 batches + Before-File required).
