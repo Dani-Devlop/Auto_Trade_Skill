@@ -1,0 +1,35 @@
+# Queued Telegram messages (batch 7) — NOT sent: Telegram integration STOPPED (bot token invalid: getMe -> Not Found; OWNER_CHAT_ID absent)
+# Send these when a valid TG_BOT_TOKEN + OWNER_CHAT_ID are supplied. Retry-once rule applies per send. Never block on send.
+
+📥 Received batch7_1.zip | batch 7 | sha256 01646f339526 | next: agent-fetch Pseudo-Mathematics (Bailey et al. 2013)
+
+📥 Received bailey_pseudo_mathematics.pdf (agent-fetched, SSRN author version) | batch 7 | sha256 77d6ceade397 | next: ICT transcripts (2022 playlist enumerated)
+
+📚 Learned: Pseudo-Mathematics and Financial Charlatanism (Bailey, Borwein, Lopez de Prado & Zhu) | pages 32/32 | figures 8 | coverage 100% | sha256 8205c40b3adb
+
+Skill Trade
+📊 Skill Trade Report
+🕒 2026-12-09 21:52 UTC
+[####################] 100%
+Done ✅:
+- B7 intake: batch7_1.zip verified (321B stub, manifest OK; fetch-only batch confirmed); owner notes absent (optional)
+- bailey_pseudo_math LEARNED: 32pp, 79 entries, 8 figure notes (Fig 3 render-verified), drift=0 audit (22 summaries), anchor Book 42, 9 playbook candidates
+- Duplicates VERIFIED (not re-learned): Wyckoff SITR Book 12, PBO main Book 19/20, Thorp Kelly Book 28 (learned shas byte-matched vs ledger)
+- Learned4BookBeforeBackTest.md CLOSED: "COMPLETE — 7 batches, 42 anchors" (B1 7, B2 5, B3 12, B4 5, B5 6, B6 6, B7 1 new + 3 verified)
+- state.json + task.md updated; batch report + Phase-2A summary delivered via chat; secret scan clean; 16 local commits awaiting push
+Undone:
+- grimes_aasta MISSING (owner unit was README stub; free PDF unobtainable: source domains dead/bot-walled; archive.org rate-limited; pirate mirrors refused)
+- ICT mentorship transcripts (2016/2017/2022) MISSING: playlists enumerated (51-video 2022 manifest committed) but YouTube blocks datacenter IP (bot-check, no cookies); mirrors Cloudflare-walled
+- Wyckoff course MISSING (no public-domain source — carry-over from B2; wyckoffanalytics Cloudflare)
+- Phase 2B (validation matrix) awaits owner confirmation
+Broke:
+- push: fatal: could not read Username for 'https://github.com/': terminal prompts disabled (no valid GH_TOKEN; /user -> Bad credentials)
+- telegram: getMe -> ok:false "Not Found" (token invalid; OWNER_CHAT_ID absent)
+- youtube-transcript-api: IpBlocked (YouTube blocking requests from this IP range) x51; yt-dlp: Sign in to confirm you're not a bot (no cookies supplied)
+- adamgrimes.com: curl exit 28 timeout x2; archive.org: 429 Too Many Requests; wyckoffanalytics.com: Cloudflare "Just a moment..."
+Status: BACKTEST GATE CLOSED — awaiting owner go-ahead (reply 'START VALIDATION' to open Phase 2B; optionally re-supply MISSING units for delta learning)
+
+🎓 Phase 2A processed — all 7 batches processed; learning file closed.
+Summary: 7/7 batches processed, 42 anchors (41 books + 1 fetch-only paper), 398 total playbook candidates, ~16,000+ distilled entries. 3 B7 fetch items MISSING (honest log, never fabricated) — re-supply anytime for delta learning.
+Next: backtest gate opens on your word — Phase 2B: 1M+ replay trades across 15+ FX + 20+ crypto symbols, Monte Carlo separate, checkpointed, anti-overfit battery.
+Reply 'START VALIDATION' when ready.

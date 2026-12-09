@@ -422,3 +422,23 @@ raw books are never committed.
 - book thesis: Mediocristan vs Extremistan — where one observation dominates, Gaussian tools fail and Black Swans (rare, extreme, retrospectively-explained) concentrate; human toolkit is wrong (round-trip fallacy, narrative fallacy, silent evidence, ludic fallacy, induction/turkey problem); answer = skepticism + robustness/barbell structure + tail guards, not prediction.
 - doctrine targets: anti-overfit doctrine reinforcement + tail guards (casino circuit-breaker, bleed DD-ladder, vol-decline alarm, gap/news breakers) + sizing caps (never full Kelly; barbell structure) → gate-engine/risk-manager/journal.
 - playbook candidates (15, candidate status): BS-regime-classify BS-error-band-forecast BS-tetlock-record BS-narrative-flag BS-silent-evidence-screen BS-falsify-log BS-ludic-probability-gate BS-casino-circuit-breaker BS-bleed-dd-ladder BS-never-full-kelly BS-barbell-structure BS-vol-decline-alarm BS-ten-duplication-test BS-tail-metric-blacklist BS-record-length-screen
+
+# - Batch 7 anchors (appended 2026-12-10) -
+
+## Book 42 - bailey_pseudo_math: Pseudo-Mathematics and Financial Charlatanism (Bailey, Borwein, Lopez de Prado & Zhu; SSRN author version 7 Oct 2013) - LEARNED 2026-12-10
+- source sha256 77d6ceade397... · pages 32 pdf (agent-fetched: portfolioconstructionforum.edu.au mirror of the author PDF; ssrn abstract 2308659; ams.org canonical 403'd, davidhbailey.com lists HTML only) · distilled entries 79 · figure notes 8 (Fig 3 p.25 VERIFIED vs render) · needs_ocr 0
+- coverage 100% page accounting (chunks: 1); recall audit drift=0 over 22 summaries (0 corrections); skipped: pp.31-32 references only
+- artifacts: docs/research/learned/bailey_pseudo_math.md · _chunks/bailey_pseudo_math/ · audits/bailey_pseudo_math.md · synthesis/bailey_pseudo_math.md
+- book thesis: a backtest is the winner of an unreported tournament — selecting best-of-N on IS data guarantees expected-max Sharpe inflation (Prop 1, γ≈0.5772; N=10 ⇒ 1.57), MinBTL sets the length floor (Theorem 1; 45 configs need ≥5y at SR 1), and when returns have memory IS optimization actively maximizes OOS loss (re-centering + AR(1) proofs); not reporting trials is fraud by random screening.
+- doctrine targets: anti-overfit gates (trial-count disclosure, MinBTL screen, expected-max floor) + seasonal rules suspect-by-default + full-disclosure reporting → gate-engine/backtest-engine/risk-manager/journal/onboarding.
+- playbook candidates (9, candidate status): BPM-TRIAL-LOG BPM-EVALMAX-FLOOR BPM-MINBTL BPM-SEASONAL-FLAG BPM-MEMORY-OOS BPM-FILTER-BUDGET BPM-DISCLOSURE BPM-CHARLATAN-LEXICON BPM-PSR-INSUFFICIENT
+
+## Batch 7 verification records (fetch-only batch; duplicates NOT re-learned per contract §0)
+- VERIFIED already-learned 2026-12-10 (learned-file sha256_12 byte-matched vs state.json): wyckoff_sitr = Book 12 (484699efa83a, 204pp, archive.org PD) · bailey_pbo_main = Book 19 (46ef5542e844, 34pp, davidhbailey.com/dhbpapers/backtest-prob.pdf, source still live HTTP 206) · thorp_kelly = Book 28 (923bb15a486e, 44pp, Handbook of A&LM ch.9 owner-verified in B4; edwardothorp.com unreachable this session)
+- MISSING 2026-12-10 (never counted as learned; verbatim errors in task.md Broke + inbox/fetch_ledger_b7.json): grimes_aasta (owner unit was a 321B README stub; free PDF unobtainable — adamgrimes.com dead, adamhgrimes.com has no free-book offer, wayback/archive.org 429/000; pirate mirrors refused) · ICT mentorship transcripts (2016/2017/2022 playlists enumerated on official channel @InnerCircleTrader; YouTube blocks datacenter IP — IpBlocked/RequestBlocked/bot-check; transcript mirrors Cloudflare-walled) · Wyckoff course (no public-domain source — carry-over from B2; SMI course is copyrighted; wyckoffanalytics.com Cloudflare)
+- owner notes (batch7_2.zip): not uploaded (optional unit absent)
+
+# Learned4BookBeforeBackTest.md COMPLETE — 7 batches, 42 anchors.
+- B1 7 · B2 5 · B3 12 · B4 5 · B5 6 · B6 6 · B7 1 new + 3 verified duplicates + 3 MISSING (documented above; MISSING never counted as learned)
+- cumulative distilled entries ~16,000+; playbook candidates 398 cumulative (389 through B6 + 9 in B7)
+- backtest gate status: per owner B7 message, Phase 2B (validation) awaits owner confirmation; per contract §6 the three MISSING items remain uncovered until re-supplied or waived by owner

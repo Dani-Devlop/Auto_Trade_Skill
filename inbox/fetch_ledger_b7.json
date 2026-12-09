@@ -1,0 +1,162 @@
+{
+ "batch": 7,
+ "date": "2026-12-09T21:50:58.399556+00:00",
+ "policy": "free/legal sources only; pirate mirrors refused; MISSING never fabricated",
+ "fetches": [
+  {
+   "item": "bailey_pseudo_math",
+   "status": "FETCHED",
+   "attempts": [
+    {
+     "url": "https://www.davidhbailey.com/dhbpapers/pseudo-mathematics.pdf",
+     "result": "HTTP 404 (filename differs on Bailey site)"
+    },
+    {
+     "url": "https://www.davidhbailey.com/dhbpapers/ index (WebFetch)",
+     "result": "paper listed as Mathematical Investor blog HTML + SSRN abstract 2308659"
+    },
+    {
+     "url": "https://www.ams.org/notices/201405/rnoti-p458.pdf",
+     "result": "HTTP 403 (bot-blocked, curl)"
+    },
+    {
+     "url": "https://obj.portfolioconstructionforum.edu.au/articles_perspectives/Pseudo-mathematics-and-financial-charlatanism.pdf",
+     "result": "HTTP 200, 32pp PDF = SSRN author version (title page verified: 'This version: 7 October 2013', ssrn abstract 2308659)"
+    }
+   ],
+   "sha256_12": "77d6ceade397",
+   "bytes": null,
+   "saved": "inbox/raw/batch7/bailey_pseudo_mathematics.pdf"
+  },
+  {
+   "item": "grimes_aasta",
+   "status": "MISSING",
+   "attempts": [
+    {
+     "url": "owner unit batch7_1.zip",
+     "result": "321B README stub only, no PDF (manifest-matched; fetch-only batch by design)"
+    },
+    {
+     "url": "https://www.adamgrimes.com/",
+     "result": "curl exit 28 timeout x2 (000); WebFetch: 'Error 408 request timeout'"
+    },
+    {
+     "url": "https://www.adamhgrimes.com/ (live, HTTP 200)",
+     "result": "no free-PDF offer; AASTA sold via Wiley/Amazon; homepage has no download links (WebFetch full read)"
+    },
+    {
+     "url": "https://web.archive.org/cdx/search/cdx?url=adamgrimes.com/free-book",
+     "result": "empty response"
+    },
+    {
+     "url": "https://web.archive.org/cdx/... filter=mimetype:application/pdf domain=adamgrimes.com",
+     "result": "empty response"
+    },
+    {
+     "url": "https://archive.org/details/artscienceoftech0000grim",
+     "result": "archive.org rate-limited/blocked (HTTP 429 then 000); only controlled-lending copy listed in search anyway"
+    },
+    {
+     "url": "scribd/mirror copies found via search",
+     "result": "REFUSED - unauthorized copies, contract requires free/legal material"
+    }
+   ]
+  },
+  {
+   "item": "ict_transcripts (2016/2017/2022 mentorship)",
+   "status": "MISSING",
+   "attempts": [
+    {
+     "url": "yt-dlp flat-playlist @InnerCircleTrader/playlists",
+     "result": "OK: 36 playlists enumerated; 13 mentorship playlists identified (2016 M01-M04, 2017 M05-M12, 2022) - all official-channel IDs recorded"
+    },
+    {
+     "url": "https://www.youtube.com/playlist?list=PLdRG0akdZ5l_5KrsOmGFU_p7mN5xSKwFT (2022)",
+     "result": "OK: 51 videos flat-listed (ids+titles+durations in inbox/raw/batch7/ict_transcripts/2022/manifest.json)"
+    },
+    {
+     "url": "youtube-transcript-api per video",
+     "result": "IpBlocked: Could not retrieve a transcript ... YouTube is blocking requests from your IP-allocated range; RequestBlocked variants (51/51 failed, retries included)"
+    },
+    {
+     "url": "yt-dlp --write-auto-subs --extractor-args player_client=android,web_embedded,tv",
+     "result": "ERROR: [youtube] Sign in to confirm you're not a bot. Use --cookies-from-browser or --cookies (no cookies supplied; none on file)"
+    },
+    {
+     "url": "https://youtubetotranscript.com/transcript?v=kt6V4ai60fI",
+     "result": "Cloudflare challenge ('security verification')"
+    },
+    {
+     "url": "https://youtubetranscript.com/?server_vid2=kt6V4ai60fI",
+     "result": "Cloudflare challenge"
+    },
+    {
+     "url": "https://inv.nadeko.net/api/v1/captions/kt6V4ai60fI",
+     "result": "HTML redirect/verification page"
+    },
+    {
+     "url": "https://yewtu.be/api/v1/captions/kt6V4ai60fI",
+     "result": "browser-verification captcha"
+    }
+   ],
+   "evidence": "scripts/b7_ict_fetch.py + inbox/raw/batch7/ict_transcripts/2022/manifest.json (51 videos, 0 transcripts, all IpBlocked)"
+  },
+  {
+   "item": "wyckoff_course",
+   "status": "MISSING (carry-over from B2)",
+   "attempts": [
+    {
+     "url": "https://www.wyckoffanalytics.com/wp-content/uploads/2022/06/Wyckoff-Method-Wyckoff-Analytics-English-V2.pdf",
+     "result": "Cloudflare challenge page returned instead of PDF ('Just a moment...'); WebFetch retry: 'No Content Retrieved'"
+    },
+    {
+     "url": "https://archive.org/download/studiesintaperea00wyckrich/...",
+     "result": "archive.org HTTP 429 then 000 (rate-limited); B2 ledger already recorded 'wyckoff course MISSING (no PD source)'"
+    },
+    {
+     "url": "classroomoftraders.com / scribd course uploads",
+     "result": "REFUSED - copyrighted books hosted without authorization; SMI Wyckoff course is a commercial product"
+    }
+   ]
+  },
+  {
+   "item": "pbo_main (duplicate verification)",
+   "status": "VERIFIED_ALREADY_LEARNED",
+   "attempts": [
+    {
+     "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+     "result": "HTTP 206 live (source used in B3 unchanged)"
+    },
+    {
+     "result": "Book 19 anchor + learned file sha 46ef5542e844 == state.json (byte-verified 2026-12-10); NOT re-learned per contract \u00a70"
+    }
+   ]
+  },
+  {
+   "item": "thorp_kelly (duplicate verification)",
+   "status": "VERIFIED_ALREADY_LEARNED",
+   "attempts": [
+    {
+     "url": "https://www.edwardothorp.com/...",
+     "result": "curl 000 unreachable; WebFetch no content (site down/unreachable from sandbox)"
+    },
+    {
+     "result": "Book 28 anchor + learned file sha 923bb15a486e == state.json (byte-verified); owner-uploaded official Handbook ch.9 verified in B4; NOT re-learned per contract \u00a70"
+    }
+   ]
+  },
+  {
+   "item": "wyckoff_sitr (duplicate verification)",
+   "status": "VERIFIED_ALREADY_LEARNED",
+   "attempts": [
+    {
+     "result": "Book 12 anchor + learned file sha 484699efa83a == state.json (byte-verified); learned from archive.org PD scan in B2; NOT re-learned per contract \u00a70"
+    }
+   ]
+  },
+  {
+   "item": "owner_notes batch7_2.zip",
+   "status": "ABSENT (optional unit not uploaded)"
+  }
+ ]
+}
