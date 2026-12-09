@@ -1,0 +1,27 @@
+{
+ "batch": 7,
+ "manifest_units": {
+  "batch7_1.zip": 321
+ },
+ "units": {
+  "batch7_1.zip": {
+   "bytes": 321,
+   "sha256_12": "01646f339526",
+   "manifest_ok": true,
+   "wrapper": "batch7_1.zip.docx stripped (.docx suffix removed), PK verified"
+  }
+ },
+ "files": {
+  "7/README.txt": {
+   "bytes": 147,
+   "note": "stub only: 'Batch 7 = agent-fetched free/legal material (ICT transcripts, Grimes, Wyckoff, PBO main, Pseudo-Mathematics, Thorp official). Owner notes welcome.' \u2014 NO PDF inside unit; per unit text, Grimes PDF is agent-fetched like the rest"
+  }
+ },
+ "owner_notes": {
+  "batch7_2.zip": "not uploaded (optional unit absent)"
+ },
+ "extract_dir": "inbox/raw/batch7/",
+ "zip_slip_safe": true,
+ "raw_bytes_never_committed": true,
+ "date": "2026-12-09T21:32:08.775882+00:00"
+}

@@ -1,0 +1,7 @@
+INTAKE-B7 2026-12-09T21:32:08.776068+00:00
+manifest units: 1 -> {"batch7_1.zip": "321B"}
+wrapper batch7_1.zip.docx: 321B vs manifest 321B MATCH
+unwrapped batch7_1.zip: PK ok sha256_12=01646f339526
+extracted 1 member (zip-slip safe): 7/README.txt (147B stub, no PDF — batch is fetch-only by design)
+batch7_2.zip (optional owner notes): NOT uploaded
+INTAKE-B7 OK
