@@ -268,7 +268,7 @@
   "livermore_rso": 1176191,
   "wyckoff_sitr": 223631
  },
- "next_expected": "Folder 7 (Batch 7, fetch-only) from owner \u2014 do NOT start B7 until folder arrives; backtest gate remains CLOSED until ALL 7 batches learned + Before-File complete",
+ "next_expected": "Owner decision: (a) reply 'START VALIDATION' to open Phase 2B backtest gate, and/or (b) re-supply MISSING batch-7 units (grimes_aasta PDF, ICT transcripts, Wyckoff course) for delta learning; backtest gate per owner message opens only on owner confirmation",
  "batch3": {
   "intake": {
    "units": {
@@ -933,5 +933,81 @@
   },
   "batch6_status": "COMPLETE: 6/6 LEARNED @100% coverage each; anchors Book 36-41 (41 total); 3,428 entries; 86 batch playbook candidates (389 cumulative); 2 non-English editions (Spanish/Indonesian) distilled with 239 translation-risk flags; batch report delivered via chat (Telegram STOPPED \u2014 no token); push BLOCKED (no GH_TOKEN) after secret scan; STOP awaiting Folder 7 (fetch-only batch); backtest gate remains CLOSED"
  },
- "recycles_b6": "recycle #3 (~14:47 UTC: 11/12 chunk notes + pages + scripts + .git lost; tarball restore) and recycle #4 (~16:35 UTC: 8 more chunk notes + pages/digests/scripts/.git lost; tarball restore + deterministic re-run); all B6 raws/artifacts re-verified byte-exact post-recovery; per-book commits + download/ tarballs (incl. .git) thereafter"
+ "recycles_b6": "recycle #3 (~14:47 UTC: 11/12 chunk notes + pages + scripts + .git lost; tarball restore) and recycle #4 (~16:35 UTC: 8 more chunk notes + pages/digests/scripts/.git lost; tarball restore + deterministic re-run); all B6 raws/artifacts re-verified byte-exact post-recovery; per-book commits + download/ tarballs (incl. .git) thereafter",
+ "batch7": {
+  "intake": {
+   "date": "2026-12-09T21:51:16.353191+00:00",
+   "manifest_units": 1,
+   "units_ok": 1,
+   "units": [
+    {
+     "unit": "batch7_1.zip",
+     "bytes": 321,
+     "sha256_12": "01646f339526",
+     "manifest_ok": true,
+     "note": "321B README stub ('Batch 7 = agent-fetched free/legal material...') - NO PDF inside; fetch-only batch by design; wrapper .docx stripped, PK ok, zip-slip-safe"
+    }
+   ],
+   "owner_notes": "batch7_2.zip not uploaded (optional unit absent)",
+   "extract_dir": "inbox/raw/batch7/",
+   "raw_bytes_never_committed": true
+  },
+  "fetch_ledger": "inbox/fetch_ledger_b7.json (every attempt logged with verbatim outcome; pirate mirrors refused)",
+  "items": {
+   "bailey_pseudo_math": {
+    "status": "learned",
+    "format": "SSRN author version 7 Oct 2013 (32pp, digital text layer; math glyphs garbled - formulas reconstructed in own words, flagged)",
+    "sha256_12": "77d6ceade397",
+    "pages_total": 32,
+    "pages_actionable": 30,
+    "chunks": 1,
+    "entries": 79,
+    "figures": 8,
+    "figures_verified": "Fig 3 (p.25) visually verified vs 150dpi render; Figs 1-2, 4-8 caption+text-derived, renders archived",
+    "needs_ocr": 0,
+    "learned_sha256_12": "8205c40b3adb",
+    "audit": "drift=0 over 22 summaries (0 corrections)",
+    "playbooks": 9,
+    "coverage": "100%",
+    "anchor": "Book 42",
+    "gate_focus": "trial-count disclosure gate + MinBTL screen + expected-max SR floor + seasonal suspect-by-default + disclosure reporting"
+   },
+   "grimes_aasta": {
+    "status": "MISSING",
+    "reason": "owner unit = README stub; free PDF unobtainable: adamgrimes.com dead (timeout/Error 408), adamhgrimes.com live but no free-book offer, wayback CDX empty/429, archive.org 429/000, pirate mirrors REFUSED",
+    "not_counted_as_learned": true
+   },
+   "ict_transcripts": {
+    "status": "MISSING",
+    "reason": "YouTube blocks datacenter IP: youtube-transcript-api IpBlocked/RequestBlocked 51/51 (2022 playlist enumerated: 51 videos, manifest on disk); yt-dlp alt clients bot-check (no cookies supplied); mirrors Cloudflare/captcha",
+    "not_counted_as_learned": true
+   },
+   "wyckoff_course": {
+    "status": "MISSING",
+    "reason": "no public-domain source (carry-over from B2 ledger); wyckoffanalytics free PDF Cloudflare-walled; archive.org 429/000; SMI course copyrighted",
+    "not_counted_as_learned": true,
+    "note": "Wyckoff 'Studies in Tape Reading' itself IS learned - Book 12 (484699efa83a byte-verified 2026-12-10)"
+   },
+   "pbo_main": {
+    "status": "verified_already_learned",
+    "anchor": "Book 19 (+appx Book 20)",
+    "learned_sha256_12": "46ef5542e844",
+    "verification": "byte-matched vs state.json 2026-12-10; source backtest-prob.pdf still live (HTTP 206)"
+   },
+   "thorp_kelly": {
+    "status": "verified_already_learned",
+    "anchor": "Book 28",
+    "learned_sha256_12": "923bb15a486e",
+    "verification": "byte-matched vs state.json 2026-12-10; edwardothorp.com unreachable, B4 owner-verified official chapter stands"
+   },
+   "wyckoff_sitr": {
+    "status": "verified_already_learned",
+    "anchor": "Book 12",
+    "learned_sha256_12": "484699efa83a",
+    "verification": "byte-matched vs state.json 2026-12-10"
+   }
+  },
+  "recovery": "session opened with stale outer .git + dirty tree; project git chain recovered from B6 durability tarball phase2_b6_20261209_195901.tar.gz (Auto_Trade_Skill/.git, head bd31319, identity Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>); workspace tree rsync-restored to bd31319 exactly (403 dirty entries reconciled); no sandbox recycle during B7",
+  "batch7_status": "PROCESSED: 1/7 items newly learned (bailey_pseudo_math Book 42, drift=0/22); 3 items verified already-learned (Books 12, 19/20, 28 - byte-matched); 3 items MISSING (grimes_aasta, ICT transcripts, wyckoff course) - never counted as learned; owner notes absent; anchors 42 total; playbook candidates 398 cumulative (389+9); batch report delivered via chat (Telegram STOPPED - no token); push BLOCKED (no GH_TOKEN); STOP - Phase 2B (validation) awaits owner go-ahead + decision on MISSING re-supply"
+ }
 }
