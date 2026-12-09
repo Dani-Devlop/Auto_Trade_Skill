@@ -370,3 +370,55 @@ raw books are never committed.
 - artifacts: docs/research/learned/gao_mim.md · _chunks/gao_mim/ · audits/gao_mim.md · synthesis/gao_mim.md
 - book thesis: the market's first half-hour return (overnight-news dominated) predicts the last half-hour return the same day with predictive R2 1.6% (2.6% adding the second-to-last half hour); out-of-sample R2_OS 1.4-2.0%; a sign timer pays 6.67%/yr (Sharpe 1.08 vs 0.29 buy-and-hold; CER +6.02-6.18%/yr at risk aversion 5); predictability concentrates where institutions trade - high-vol/high-volume days (R2 3.1-3.3%), recessions (6.6%), macro-news days (FOMC minutes 11.0%); mechanisms: infrequent portfolio rebalancing + late-informed traders chasing morning news into the liquid close; replicates across ten ETFs, strongest in the least-liquid (CER to 17.71%/yr, FXI); mirror image: last-half-hour negatively predicts next morning (beta -9.12 SPY).
 - playbook candidates (12, candidate status): MIM-session-momentum-r1 MIM-sign-agreement-flat MIM-overnight-signal MIM-vol-tercile-filter MIM-volume-tercile-filter MIM-news-day-boost MIM-up-morning-only MIM-illiquid-etf-set MIM-spread-cost-gate MIM-monthend-skip MIM-r12-regime-gate MIM-recession-gate
+
+---
+
+# - Batch 6 anchors (appended 2026-12-09) -
+
+## Book 36 - douglas_zone: Trading in the Zone (Mark Douglas) - LEARNED 2026-12-09
+- source sha256 c3df07c75289... · pages 121 pdf (2-up scan; book-page cites from running heads; actionable/skipped accounting in learned file) · distilled entries 495 · figure notes 0 · needs_ocr 0
+- coverage 100% page accounting (chunks: 2); recall audit drift=0 over 34 summaries (5 corrections)
+- artifacts: docs/research/learned/douglas_zone.md · _chunks/douglas_zone/ · audits/douglas_zone.md · synthesis/douglas_zone.md
+- book thesis: consistency is a mindset product, not an analysis product — the market is a probabilistic stream of unique moments ("anything can happen"); pain-avoidance + need-to-be-right distort perception, so the cure is the five fundamental truths + four fundamentals installed through a mechanical 20-trade exercise (predefined risk you truly accept, scaling out to risk-free opportunity, taking every signal); rigid rules with flexible expectations.
+- doctrine targets: probabilistic mindset + accept-risk-before-entry → pre-trade checklist items (gate-engine); no-prediction discipline + expectancy-based reporting → journal/risk-manager; mechanical-stage exercise → onboarding.
+- playbook candidates (14, candidate status): ZN-1..14 (five-truths gate, accept-risk precommitment, 20-trade sample discipline, scaling-out to risk-free, rigid-rules/flexible-expectations, thinking-in-probabilities reporting, no-prediction journal rule, self-discipline-as-redirect, consistency-mindset equity expectations, market-anything-can-happen axiom, edge-definition lock, pain-avoidance audit, need-to-be-right veto, identity-formation practice)
+
+## Book 37 - steenbarger_tp2_es: Trading Psychology 2.0 (Brett Steenbarger) - LEARNED 2026-12-09
+- source sha256 290321079e70... · pages 808 pdf (SPANISH EDITION — distilled to English; cite pdf pages; translation-risk flags 121) · distilled entries 743 · figure notes 0 · needs_ocr 0
+- coverage 100% page accounting (chunks: 3); recall audit drift=0 over 33 summaries (8 corrections)
+- artifacts: docs/research/learned/steenbarger_tp2_es.md · _chunks/steenbarger_tp2_es/ · audits/steenbarger_tp2_es.md · synthesis/steenbarger_tp2_es.md
+- book thesis: discipline is a floor not a ceiling — even automated systems lose with mediocre process; treat the trader as an entrepreneur running an edge-factory (edges are perishable under regime change): audit your best trades → coordinate best practices into checklisted processes across seven activities → feed the loop with deliberate practice + objective metrics + well-being budget; emotions are information; rule retirement breaks ego-attachment to the "old owner's menu".
+- doctrine targets: deliberate practice + feedback loops + journal-as-coach → weekly digest + rule-retirement protocol enhancements (journal); process checklists → gate-engine/onboarding.
+- playbook candidates (15, candidate status): TP2-1..15 (best-practice audit, seven-activity process map, edge-perishability monitor, deliberate-practice loop, metrics-driven review, emotion-as-information journaling, well-being budget, rule-retirement protocol, adaptation-debt tracker, identity-flexibility practice, checklist process build, flowchartable routines, performance-management cadence, idea-generation factory, research-to-execution pipeline)
+
+## Book 38 - bellafiore_ogt: One Good Trade (Mike Bellafiore) - LEARNED 2026-12-09
+- source sha256 709fde666fdd... · pages 370 pdf (Wiley 2010; cite pdf pages) · distilled entries 423 · figure notes 8 (Figs 2.1, 4.1-4.7 verified vs renders) · needs_ocr 0
+- coverage 100% page accounting (chunks: 3); recall audit drift=0 over 27 summaries (12 corrections)
+- artifacts: docs/research/learned/bellafiore_ogt.md · _chunks/bellafiore_ogt/ · audits/bellafiore_ogt.md · synthesis/bellafiore_ogt.md
+- book thesis: every trade judged by soundness start-to-finish (prepared/planned/patient/disciplined/communicated/replayed — seven fundamentals), never by P&L; edge = Stocks In Play selection + tape-reading-before-charts + disciplined risk; prop-firm culture of review cadence builds the trader.
+- doctrine targets: pre-trade checklist + review cadence → G2 setup-quality scoring inputs + pre-trade discipline gate (gate-engine); reporting rules → journal.
+- playbook candidates (14, candidate status): OGT-seven-fundamentals-check OGT-sip-selection-gate OGT-two-second-plan-test OGT-tape-confirm-entry OGT-1x5-setup-gate OGT-fade-competence-gate OGT-if-then-approval OGT-max-intraday-loss OGT-tier-ladder OGT-time-of-day-sizing OGT-no-double-down OGT-stopped-out-slump-protocol OGT-prebell-ideas-sheet OGT-review-cadence-journal
+
+## Book 39 - bellafiore_playbook: The PlayBook (Mike Bellafiore) - LEARNED 2026-12-09
+- source sha256 33e6c9894ad1... · pages 484 pdf (printed ≈ pdf) · distilled entries 757 · figure notes 20 (chart/slide pages rendered @150dpi) · needs_ocr 0
+- coverage 100% page accounting (chunks: 3); recall audit drift=0 over 26 summaries (26 page re-anchors; unverified recalls flagged, not invented; no formal A/B/C rubric in book — actual: A+ setups → 30% intraday-stop sizing, 1-10 level scores, Radar ≥6)
+- artifacts: docs/research/learned/bellafiore_playbook.md · _chunks/bellafiore_playbook/ · audits/bellafiore_playbook.md · synthesis/bellafiore_playbook.md
+- book thesis: discretionary edge is built like athletic skill — archive, template (Big Picture/Intraday Fundamentals/TA/Tape/Intuition/Strategy/Management/Review), coach-edit nightly, review relentlessly until plays become instinct; process graded, not P&L.
+- doctrine targets: G2 setup-quality scoring (PB-setup-grading-ABC) + pre-trade discipline gate + review cadence (daily/weekly/monthly) → gate-engine/journal.
+- playbook candidates (15, candidate status): PB-playbook-archive-loop PB-five-checks-confluence PB-setup-grading-ABC PB-stock-in-play-catalysts PB-level-score-7of10 PB-fomo-veto PB-30pct-rule-sizing PB-tier-ladder-profit-gated PB-giveback-rule PB-reasons2sell-exit-list PB-daily-review-rubric PB-review-cadence-dwm PB-pippen-path-graduation PB-facts-not-vilification-journal PB-setup-ladder-no-made-up-plays
+
+## Book 40 - taleb_fooled: Fooled by Randomness (Nassim Nicholas Taleb) - LEARNED 2026-12-09
+- source sha256 fcbd09f0d062... · pages 111 pdf (2-up scan, full OCR; book-page cites from running heads) · distilled entries 283 · figure notes 0 · needs_ocr 111 (scan)
+- coverage 100% page accounting (chunks: 2); recall audit drift=0 over 30 summaries (2 corrections)
+- artifacts: docs/research/learned/taleb_fooled.md · _chunks/taleb_fooled/ · audits/taleb_fooled.md · synthesis/taleb_fooled.md
+- book thesis: every track record is one visible sample path among invisible alternative histories — judge decisions by the cost of the alternative, never outcomes; survivorship + data-snooping manufacture fake skill; skewness (not frequency) is the risk lens; stop judging managers, start judging decision processes; tail events dominate.
+- doctrine targets: anti-overfit doctrine reinforcement (survivorship/narrative/ludic fallacies) + tail guards (premium-tail kill-switch, calm-waters guard, ruin cap) + sizing caps (never full Kelly) → gate-engine/risk-manager/journal.
+- playbook candidates (13, candidate status): FB-cohort-track-record-screen FB-max-distribution-debias FB-snoop-variant-log FB-refute-never-confirm FB-adverse-selection-screen FB-ludic-regime-check FB-skewness-expectation-rule FB-calm-waters-guard FB-ruin-cap-supremacy FB-premium-tail-kill-switch FB-pascal-wager-stops FB-noise-signal-reporting FB-alternative-histories-log
+
+## Book 41 - taleb_blackswan: The Black Swan (Nassim Nicholas Taleb) - LEARNED 2026-12-09
+- source sha256 deb0e9c26662... · pages 614 pdf (INDONESIAN EDITION — distilled to English; book ≈ pdf − 38; translation-risk flags 118; full OCR) · distilled entries 727 · figure notes 6 + 1 plate (Fig 1 turkey b.53-54, Figs 11-12 b.348-349, Fig 14 S&P-500-minus-top-10 b.367 VERIFIED vs render, Figs 15-16 power-law tails b.528) · needs_ocr 614 (scan)
+- coverage 100% page accounting (chunks: 4); recall audit drift=0 over 31 summaries (1 correction); edition quirk: 9-chapter Postscript essay present, no glossary/index in range
+- artifacts: docs/research/learned/taleb_blackswan.md · _chunks/taleb_blackswan/ · audits/taleb_blackswan.md · synthesis/taleb_blackswan.md
+- book thesis: Mediocristan vs Extremistan — where one observation dominates, Gaussian tools fail and Black Swans (rare, extreme, retrospectively-explained) concentrate; human toolkit is wrong (round-trip fallacy, narrative fallacy, silent evidence, ludic fallacy, induction/turkey problem); answer = skepticism + robustness/barbell structure + tail guards, not prediction.
+- doctrine targets: anti-overfit doctrine reinforcement + tail guards (casino circuit-breaker, bleed DD-ladder, vol-decline alarm, gap/news breakers) + sizing caps (never full Kelly; barbell structure) → gate-engine/risk-manager/journal.
+- playbook candidates (15, candidate status): BS-regime-classify BS-error-band-forecast BS-tetlock-record BS-narrative-flag BS-silent-evidence-screen BS-falsify-log BS-ludic-probability-gate BS-casino-circuit-breaker BS-bleed-dd-ladder BS-never-full-kelly BS-barbell-structure BS-vol-decline-alarm BS-ten-duplication-test BS-tail-metric-blacklist BS-record-length-screen
