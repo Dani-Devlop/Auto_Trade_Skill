@@ -695,13 +695,31 @@
     "note": "needs_ocr pages are dividers/blank/index (no body text); 15 chunk-flagged garbled-text pages carried with (?) flags",
     "garbled_pages": 15,
     "gate_focus": "G5 cost feasibility parameters"
+   },
+   "lien_dts": {
+    "status": "learned",
+    "reading_order": 2,
+    "pdf_pages": 292,
+    "pages_actionable": 236,
+    "chunks_total": 5,
+    "entries": 800,
+    "figures": 97,
+    "needs_ocr": 9,
+    "coverage": "100%",
+    "source_sha256_12": "ef81cef64b7e",
+    "learned_sha256_12": "88ca70f4925b",
+    "audit": "drift=0 over 28 summaries (3 corrections, synthesis files)",
+    "playbooks": 15,
+    "note": "19 printed errata/anomalies logged (e.g. p.158 P/L 425/645 vs computed 325/745; p.97 ADX >20/>25 conflict) - recorded, never corrected",
+    "errata_flags": 19,
+    "gate_focus": "G6/G11 session & regime rules"
    }
   },
   "extraction": {
-   "pages_total": 657,
+   "pages_total": 949,
    "ocr_pages": 24,
    "note": "per-book figure-page renders in inbox/figures/<id>/ (gitignored, re-derivable from raws)"
   },
-  "batch5_status": "IN PROGRESS: 1/6 items learned @100% coverage; anchors Book 30 (cumulative 30 total); audits drift=0; awaiting remaining books"
+  "batch5_status": "IN PROGRESS: 2/6 items learned @100% coverage; anchors Book 31 (cumulative 31 total); audits drift=0; awaiting remaining books"
  }
 }
