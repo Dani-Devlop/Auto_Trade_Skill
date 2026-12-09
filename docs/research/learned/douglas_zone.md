@@ -132,7 +132,7 @@ Method: each note's secondary tag assigns one doctrine area (psychology/risk/ent
   12. If still uncomfortable: use a simulated brokerage service (identical process, no money at risk; Auditrack.com cited) (p.198-199).
   13. During the exercise: write down the five truths and seven principles, keep them visible, repeat with conviction; acknowledge conflicts without denial; refocus via self-discipline (p.200).
   14. Graduation criterion: one full sample size (≥20 trades) with no difficulty, resistance, or distracting thoughts — only then advance to the subjective/intuitive stages (p.201).
-- Attitude Survey (book p.xvi-xxi; reprint p.203-207): 27 agree/disagree items + 3 open prompts; take before reading and again after the final chapter; answers are an indication of mental-framework consistency.
+- Attitude Survey (book p.xvi-xxi; reprint p.203-207): 26 agree/disagree items + 4 open/yes-no prompts (items 25, 27, 29, 30); take before reading and again after the final chapter; answers are an indication of mental-framework consistency.
 - Self-monitoring / redirect procedure (book p.179): decide why you monitor (clear purpose); notice thought/word/deed; redirect toward the objective as often as necessary — this IS self-discipline.
 - Redo-the-losers exercise (book p.54): recalculate your equity curve assuming every error/recklessness loss is undone — most boom-and-busters would re-classify as consistent winners.
 - Dog-desensitization protocol (book p.160-161, the belief-change template): replace the absolutist belief ("all dogs are dangerous" → "most dogs are friendly, but some can be mean and nasty"); graduated positively-charged experiences; touch allowed only when desire exceeds belief energy by at least one degree.
@@ -172,7 +172,7 @@ Method: each note's secondary tag assigns one doctrine area (psychology/risk/ent
 - S&P exercise risk: three full points per contract; 3 contracts = $2,250 per trade; 20-trade worst case $45,000; E-Mini one-fifth value → $450 per trade → $9,000 over 20 trades (p.198).
 - Exercise market minimums: 300 shares or 3 futures contracts per trade; 30-minute edge with daily filter (p.189-192).
 - 1,000 T-bond contracts = $31,500 per tic; large trader's average position 500 contracts, positions over 1,000; one-contract trader's bridge 20 feet wide over a one-mile-deep canyon (p.175-176).
-- Running story: 50-60 yards initial limit; five-mile goal; two-mile course quarter-mile marks; two-thirds failure rate initially; 16 years of running; hockey up to four times a week at age over 50 (p.180-182).
+- Running story: 50-60 yards initial limit; five-mile goal; two-mile course quarter-mile marks; two-thirds failure rate initially; 16 years of running; hockey up to four times a week (p.180-182).
 - Practice benchmark: 10,000 or more golf balls (p.201); graduation: one sample size of ≥20 trades (p.201).
 - 18 years coaching; well over a thousand traders worked with (p.86-87, p.139).
 - Touch threshold: desire must exceed belief energy by at least one degree (p.161).
@@ -193,7 +193,7 @@ Master-contract targets: probabilistic mindset, accept-risk-before-entry, no-pre
 | 8 | Evaluate in sample sizes of ≥20 trades, never per trade (p.196-197) | — | expectancy reported per 20-trade blocks | edge-decay watch (p.196-197) | sample-size teaching |
 | 9 | 3:1 risk-to-reward; sub-50% win rate viable (p.195) | candidate-filter input | win-rate × RR expectancy reporting | RR floor policy | — |
 | 10 | Worst-case = lose all 20; size so it's acceptable; never soften risk parameters for comfort (p.197-198) | — | accumulated-risk disclosure | config-freeze rule; E-Mini-style size ladder | comfort-sizing walkthrough |
-| 11 | Monitor susceptibility for making errors (p.185) | — | error taxonomy (buy/sell flip, missed trades, screen absence p.97, p.53) | pause-after-3-losses compatibility (book: euphoria guard p.29, p.52) | self-monitoring redirect procedure (p.179) |
+| 11 | Monitor susceptibility for making errors (p.185) | — | error taxonomy (buy/sell flip p.53 + p.169; missed trades/screen absence p.169) | pause-after-3-losses compatibility (book: euphoria guard p.34-35, p.52) | self-monitoring redirect procedure (p.179) |
 | 12 | Same-time-frame signals; HTF only as filter (p.191-192) | timeframe-consistency gate | TF mismatch tag | — | — |
 | 13 | Attitude Survey before/after (p.xvi-xxi, p.203-207) | — | baseline attitude record | — | onboarding instrument (30 items) |
 | 14 | Written truths + principles visible while trading (p.200) | — | adherence affirmation log | — | consistency cue-card exercise |
@@ -205,7 +205,7 @@ Excluded from module logic (psychology-only, unfalsifiable or non-procedural): t
 - Scale-out thirds vs quarters: book gives T-bond/S&P tic parameters only; FX/crypto tick-size conversion and optimal fraction need replay data.
 - Attitude Survey has no scoring key — self-assessment only; how to weight the 30 items into an onboarding gate score without inventing weights.
 - Auditrack.com (p.199, the only simulated service cited) is a 2000-era reference — current equivalent must be sourced at implementation time.
-- Zone/collective-consciousness claims (p.90) are unfalsifiable — kept out of module logic; does any onboarding exercise capture their practical intent (left-brain/right-brain trust training, p.57) without the metaphysics?
+- Zone/collective-consciousness claims (p.90) are unfalsifiable — kept out of module logic; does any onboarding exercise capture their practical intent (left-brain/right-brain trust training, p.90-91) without the metaphysics?
 - Tic-based parameters (4 tics T-bond, ≤6 tics risk) assume fixed tick sizes; 24h FX/crypto instruments need ATR-or-tick equivalents defined per symbol before wiring into risk-manager.
 
 ## Errata/anomalies
@@ -215,9 +215,10 @@ Excluded from module logic (psychology-only, unfalsifiable or non-procedural): t
 - Scan-text artifacts (flagged, not reconstructed): "veiy" for "very", "lands" for "kinds", "DUSCCi Hi cne same time frame" (p.108), "reiracerr^nts" for "retracements" (p.109), "P/HFTFTFTC" style line garbles on a few page transitions. Zero needs_ocr pages — all meaning recoverable from context.
 - Publisher title-page anomaly: text layer renders the publisher line on the cover as partially garbled ("wcw VHDV • Tnnnurn . cvnucv…"); the cover scan itself is the only image content.
 - Page-cite convention caveat: front matter cites use roman numerals (xii-xxi) as printed in running heads; the 2×pdf−24 mapping holds only for the numbered body.
+- S8 audit fixes: (a) hockey-age figure in the running story is scan-garbled ("over u\j", book p.182 / pdf 104) — the earlier untraceable "at age over 50" in Parameters was removed, not reconstructed; (b) three pdf-page cites that leaked into book-page citations were corrected (Gate #11 journal "p.97"→p.169, Gate #11 risk "p.29"→p.34-35, Open questions "p.57"→p.90-91); (c) Attitude Survey split corrected to 26 agree/disagree + 4 open/yes-no (chunk_2 pdf p.116 note fixed as the source).
 
 ## Distilled notes location
 - Chunk notes (per-page, 495 entries): `docs/research/learned/_chunks/douglas_zone/chunk_1.md` (pdf 1-108, 410), `docs/research/learned/_chunks/douglas_zone/chunk_2.md` (pdf 109-116, 85)
-- Recall audit (S8, ≥20 closed-book summaries, drift target 0): `docs/research/learned/audits/douglas_zone.md` (pending — run after batch-6 chunk set completes)
+- Recall audit (S8): `docs/research/learned/audits/douglas_zone.md` — 34 closed-book summaries, 5 corrections, drift=0 (batch-6 audit complete)
 - Book-level synthesis + playbook candidates: `docs/research/learned/synthesis/douglas_zone.md`
 - Raw PDF: gitignored `workspace/inbox/raw/batch6/douglas_zone.pdf` (sha256_12 `c3df07c75289`) — never committed

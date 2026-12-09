@@ -150,7 +150,7 @@ Method: entries were assigned by section topic in the committed chunks cross-che
 - SMB PlayBook Checkup: twice-weekly peer scrutiny of a junior's favorite trade across 5 variables (big picture; intraday fundamentals; technical; tape; intuition) [pdf p.727-730].
 - Five-minute post-trade reset (Nahmnay): close the system 5 minutes after any trade; 4 process questions; >70% reduction in bad trades [pdf p.715].
 - Driver-evaluation retirement loop: classify candidate drivers (sentiment/positioning, momentum, breadth, vol/correlation) by statistical significance in the current regime; retire dropped drivers, promote new [pdf p.37-47, p.99].
-- Evidence ladder for edge death: randomness overwhelms an edge across 20→40→60→80→100 trades; low-frequency traders may need a full year to separate bad luck from paradigm death [pdf p.61].
+- Evidence ladder for edge death: randomness overwhelms an edge across 20→40→60→80→100 trades; low-frequency traders may need a full year to separate bad luck from paradigm death [pdf p.60].
 
 **Trading-process builds**
 - Participation-adaptive sizing chain: session volume vs same-time-of-day average → expected volatility → target distance and stop width → position size; Bayesian updating intraday [pdf p.99-101].
@@ -174,7 +174,7 @@ Method: entries were assigned by section topic in the committed chunks cross-che
 - **Enis conditioning checklist**: physical 30-45 min high-intensity 5-6×/week; social ≥3×/week; alternating mental learning targets; 5-minute morning gratitude [pdf p.668-669].
 - **Gus Joury's 8-step intraday self-control routine** (meditation → readiness checklist → conditions read → 1-2 contract probe → add-on-winner ladder with trailing exits → in-trade breathing → post-trade reset/EFT → daily stop-loss and 50-75% intraday-gain-loss stop) [pdf p.711-713].
 - **Steve Spencer's 18-item morning routine** (hydration → platforms → game plan → alerts → scanner → journal entries with entries/stops/targets/risk → AM meeting → breathing reset → audio prep) [pdf p.756-757].
-- **Pier's 24 performance functions** (Vision/Strategy/Execution/Feedback × 2 subdomains × 3 elements) as an end-of-day/week scorecard [pdf p.762-766].
+- **Pier's 24 performance functions** (Vision/Strategy/Execution/Feedback × 2 subdomains × 3 elements) as an end-of-day/week scorecard [pdf p.762-767].
 
 ## Parameters / Numbers
 - Loss limits (Vlad): 1.0% per day; 2.5% per week; 10% per month [pdf p.664].
@@ -183,9 +183,9 @@ Method: entries were assigned by section topic in the committed chunks cross-che
 - Overnight S&P stress scenario: 1% adverse excursion in the then-current vol regime [pdf p.605].
 - R/R paradox: a 5:1 reward is unattractive if odds of being stopped first are 8:1 [pdf p.606].
 - Confluence: ≥2 of 4 components favorable; R/R criterion minimum 2:1 [pdf p.736].
-- TICK thresholds: NYSE TICK ±800 (institutional baskets); $TICKI ±18 (program trading); trend-day floor example — NYSE TICK never exceeded +500 on a $TICKI-strong bounce [pdf p.593-597].
+- TICK thresholds: NYSE TICK ±800 (institutional baskets); $TICKI ±18 (program trading); trend-day floor example — NYSE TICK never exceeded +500 on a $TICKI-strong bounce [pdf p.592-597].
 - Correlation/volatility tracker: 20-day rolling windows; returns at high correlation+volatility significantly more positive than at low [pdf p.586].
-- SPY volume stats (year prior to writing): average daily volume a bit above 122 million shares, standard deviation almost 43 million; volume↔ATR correlation .82 (over 64% of daily range variance) [pdf p.100].
+- SPY volume stats (year prior to writing): average daily volume a bit above 122 million shares, standard deviation almost 43 million; volume↔ATR correlation .82 (over 64% of daily range variance) [pdf pp.99-100].
 - Steve Ryan scan: avg daily volume ≥1 million shares; ATR ≥1.5; price >$20; price vs SMA50; SMA20 vs SMA50; scan returns ~150-210 stocks nightly [pdf p.719-720].
 - Eldad's five-minute rule: >70% fewer bad trades [pdf p.715].
 - Gus: first trade 1-2 contracts; stop day at daily stop-loss or after losing 50-75% of intraday gains [pdf p.711-713].
@@ -196,11 +196,11 @@ Method: entries were assigned by section topic in the committed chunks cross-che
 - Schulz bedtime review: 4 timeframes (daily, hourly, 15-minute, 5-minute) [pdf p.747].
 - Yvan schedule anchors: 5:30 AM affirmations; 1:00 PM journal; 2:00 PM research block; 9:30 PM book chapter; 10:00-10:20 PM meditation; Sunday 1:00-2:30 PM journal review, 2:30-4:00 PM backtesting [pdf p.699-701].
 - Edison discipline: 1000+ patents; minor invention every 10 days, major every 6 months [pdf p.663].
-- Engagement stat: 29% of US/Canada workers engaged; over 70% not engaged or actively disengaged [pdf p.272-276].
-- Fordyce program: 93% applied principles, 81% increased happiness, 86% positive cognitive/behavioral change [pdf p.300].
-- Emmons gratitude experiment: 10 weeks; happiness +25% vs hassles group [pdf p.365]; Gottman 5:1 positive:negative communication ratio [pdf p.366].
-- Lo & Repin (2002): experienced traders show less emotional arousal than inexperienced [pdf p.644].
-- Evidence ladder: 20→40→60→80→100 trades [pdf p.61].
+- Engagement stat (Gallup): worldwide 142-country sample 13% engaged, 24% actively disengaged [pdf p.231-232]; US/Canada 29% engaged, over 70% not engaged or actively disengaged [pdf p.233].
+- Fordyce program: 93% applied principles, 81% increased happiness, 86% positive cognitive/behavioral change [pdf p.301].
+- Emmons gratitude experiment: 10 weeks; happiness +25% vs hassles group [pdf p.365]; Gottman 5:1 positive:negative communication ratio [pdf p.365].
+- Lo & Repin (2002): experienced traders show less emotional arousal than inexperienced [pdf p.643].
+- Evidence ladder: 20→40→60→80→100 trades [pdf p.60].
 - Blob basket composition: 10 stocks per sector × 9 sectors + 10 ETFs; constituents over half of sector-ETF weight [pdf p.580-582].
 
 ## Gate/Journal/Risk mappings
@@ -219,17 +219,17 @@ Method: entries were assigned by section topic in the committed chunks cross-che
 | Morning 12-question review before open [pdf p.677-678] | — | **weekly digest enhancement: aggregate the 12 answers across the week; item #12 ("what will I improve") seeds next week's digest goals** | — | daily habit, weekly roll-up |
 | Monthly structured review (Worch) [pdf p.717-718] | — | monthly digest: winners/losers features, environment read | risk up in favorable environments, back in murky | monthly cadence |
 | 24-function scorecard (Pier) [pdf p.762-766] | optional self-rating gate per function | scorecard rows map to digest metrics | — | self-assessment instrument |
-| Rule retirement: driver significance per regime; evidence ladder 20→100 trades; one change at a time [pdf p.37-47, p.574, p.61] | **gate-engine enhancement: rules carry a significance timestamp + trade-count evidence counter; gates auto-flag rules whose regime evidence has decayed** | **weekly digest enhancement: a "rule health" table — each active rule's current-regime significance, trades since last validation, and retire/promote recommendation** | retired rules lose their sizing gates | teaches rule impermanence early |
+| Rule retirement: driver significance per regime; evidence ladder 20→100 trades; one change at a time [pdf p.37-47, p.574, p.60] | **gate-engine enhancement: rules carry a significance timestamp + trade-count evidence counter; gates auto-flag rules whose regime evidence has decayed** | **weekly digest enhancement: a "rule health" table — each active rule's current-regime significance, trades since last validation, and retire/promote recommendation** | retired rules lose their sizing gates | teaches rule impermanence early |
 | Elimination rule — never add without removing [pdf p.739] | **gate-engine enhancement: adding a gate requires naming the gate it replaces** | digest tracks rule-count drift (complexity budget) | prevents checklist bloat | complexity cap in playbooks |
 
-**Weekly digest + rule-retirement emphasis (doctrine mapping targets):** (1) **journal-as-coach → weekly digest**: the digest consumes per-process journal channels, Norbert's 12 answers (esp. Q12 improvement plan), Gus state ratings, and personal-metric families (emotional/physical/cognitive/preparation [pdf p.620-622]) so each week ends with named process improvements, not impressions; (2) **rule-retirement protocol**: TP2 supplies the retirement evidence standard — statistical significance in the CURRENT regime (retro drivers dropped from the playbook [pdf p.37-47]), the 20→100-trade evidence ladder for edge death [pdf p.61], the one-change-at-a-time attribution rule [pdf p.574], and the add-only-by-removing complexity cap [pdf p.739] — making rule retirement a scheduled, evidence-driven digest item rather than a crisis response.
+**Weekly digest + rule-retirement emphasis (doctrine mapping targets):** (1) **journal-as-coach → weekly digest**: the digest consumes per-process journal channels, Norbert's 12 answers (esp. Q12 improvement plan), Gus state ratings, and personal-metric families (emotional/physical/cognitive/preparation [pdf p.620-622]) so each week ends with named process improvements, not impressions; (2) **rule-retirement protocol**: TP2 supplies the retirement evidence standard — statistical significance in the CURRENT regime (retro drivers dropped from the playbook [pdf p.37-47]), the 20→100-trade evidence ladder for edge death [pdf p.60], the one-change-at-a-time attribution rule [pdf p.574], and the add-only-by-removing complexity cap [pdf p.739] — making rule retirement a scheduled, evidence-driven digest item rather than a crisis response.
 
 ## Open questions
 - 2007-era basket composition (BP#1 ticker lists) is stale — needs re-derivation for current index constituents before any gate wiring.
 - Vlad's 1%/2.5%/10% ladder was sized for his capital base; the book itself warns levered professionals run tighter — what ladder fits our gate-engine's account profile?
 - $TICKI and $TICK.US-ST/$TICK.NQ-ST symbols are e-Signal-specific — which equivalent feeds does our stack expose?
 - The 20→100-trade evidence ladder is stated for edge death but no false-positive rate is given — how does it interact with our backtest sample sizes?
-- Chunk_2 flags "KEY [pdf p.284]" with an empty payload (chunk file anomaly) — the surrounding context (fear's signal value) was retained from adjacent bullets; original p.284 sentence unverified.
+- Chunk_2 flags "KEY [pdf p.284]" with an empty payload (chunk file anomaly) — the surrounding context (fear's signal value) was retained from adjacent bullets; original p.284 sentence unverified. S8 audit resolution: digest p.284 carries the KEY box "negative emotional experience can be very useful for managing trading risks" — matches the retained adjacent bullet; payload now verified.
 - Spanish edition's machine-translation echoes (121 flags) mean occasional sentence duplication; any future re-extraction should rerun the ≥60-char repeated-span detector per page.
 
 ## Errata/anomalies (Spanish-edition quirks, garbled pages)
@@ -238,6 +238,7 @@ Method: entries were assigned by section topic in the committed chunks cross-che
 - c3 (regenerated) strict echo flags at 566, 585-586, 601-602, 701, 734; structural artifacts: mid-sentence page-break truncations at 555-556 ("los datos se convierten en / guía de…"), 574-575 ("No estoy seguro yo / percibir una visión…"), 610 (double period), 664-665 ("no quisiera que tres meses… / me coloquen… más del 40 por ciento en el / capital restante"), 774-775 ("eventualmente '" cut at references boundary); run-in reference lines at 779-781; multi-column index flattened/scrambled at 783-807 (not actionable); EULA pointer at 808.
 - Front-matter quirk: Spanish edition preface contains machine-translation echo paragraphs (flagged pp.15-17); doctrine intact.
 - Numbers preserved despite quirks: decimal commas in source ("2,5 por ciento") normalized to 2.5% in distilled notes; all ratios/percentages match source values.
+- S8 recall audit cite fixes (all cite-level, content unchanged): evidence ladder p.61→p.60 (ladder + full-year passages print on p.60; p.61 is a paragraph tail); SPY volume stats pp.99-100; engagement stat pp.231-233 (not 272-276; worldwide 13%/24% restored); Fordyce results p.301; Lo & Repin p.643; Gottman ratio p.365; TICK ±800 defined p.592 (threshold range widened to 592-597); Pier scorecard application p.767 (24-function catalog itself pp.762-766). chunk_3 KEY-box off-by-ones vs digest (chunk-side only, never carried into this file's cites): BP#12 p.625→626, BP#15 p.632→634, BP#22 p.661→660, BP#45 p.730→731, BP#50 p.745→746, BP#56 p.766→767.
 
 ## Distilled notes location
 - `/home/z/my-project/Auto_Trade_Skill/docs/research/learned/_chunks/steenbarger_tp2_es/chunk_1.md` (pp.1-276, 240 entries)
