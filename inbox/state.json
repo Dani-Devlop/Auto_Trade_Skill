@@ -713,13 +713,30 @@
     "note": "19 printed errata/anomalies logged (e.g. p.158 P/L 425/645 vs computed 325/745; p.97 ADX >20/>25 conflict) - recorded, never corrected",
     "errata_flags": 19,
     "gate_focus": "G6/G11 session & regime rules"
+   },
+   "laidi_cti": {
+    "status": "learned",
+    "reading_order": 3,
+    "pdf_pages": 305,
+    "pages_actionable": 249,
+    "chunks_total": 5,
+    "entries": 838,
+    "figures": 142,
+    "needs_ocr": 12,
+    "coverage": "100%",
+    "source_sha256_12": "9ab2824c167c",
+    "learned_sha256_12": "e3c2960bc0d3",
+    "audit": "drift=0 over 26 summaries (6 corrections)",
+    "playbooks": 15,
+    "note": "stat-line erratas preserved+flagged: chunk_1b1 actionable 52-recorded vs 24-verified; chunk_1b2 entries 72-vs-80; figure stat flags 18/23, 59/57, 41/32; per-entry grep 838 audit-verified",
+    "gate_focus": "G6/G11 intermarket & regime rules"
    }
   },
   "extraction": {
-   "pages_total": 949,
+   "pages_total": 1254,
    "ocr_pages": 24,
    "note": "per-book figure-page renders in inbox/figures/<id>/ (gitignored, re-derivable from raws)"
   },
-  "batch5_status": "IN PROGRESS: 2/6 items learned @100% coverage; anchors Book 31 (cumulative 31 total); audits drift=0; awaiting remaining books"
+  "batch5_status": "IN PROGRESS: 3/6 items learned @100% coverage; anchors Book 32 (cumulative 32 total); audits drift=0; awaiting remaining books"
  }
 }
