@@ -1,0 +1,12 @@
+INTAKE-B6 2026-12-09T17:50:48.772937+00:00
+manifest units: 1 -> {"batch6_1.zip": "40871290B"}
+wrapper batch6_1.zip.docx: 40871290B vs manifest 40871290B MATCH
+unwrapped batch6_1.zip: PK ok sha256_12=f3af04006d96
+extracted 6 members (zip-slip safe)
+file 6/Black Swan (Nassim Nicholas Taleb) (z-library.sk, 1lib.sk, z-lib.sk).pdf: 4832604B sha=deb0e9c26662 pages=614
+file 6/Fooled by Randomness - The Hidden Role of Chance in Life and in the Markets (Nassim Nicholas Taleb) (z-library.sk, 1lib.sk, z-lib.sk).pdf: 9554078B sha=fcbd09f0d062 pages=111
+file 6/One Good Trade Inside the Highly Competitive World of Proprietary Trading (Wiley Trading) (Mike Bellafiore) (z-library.sk, 1lib.sk, z-lib.sk).pdf: 4125083B sha=709fde666fdd pages=370
+file 6/The PlayBook An Inside Look at How to Think Like a Professional Trader (Mike Bellafiore) (z-library.sk, 1lib.sk, z-lib.sk).pdf: 15677029B sha=33e6c9894ad1 pages=484
+file 6/Trading in the Zone Master the Market with Confidence, Discipline and a Winning Attitude (Mark Douglas) (z-library.sk, 1lib.sk, z-lib.sk).pdf: 2724126B sha=c3df07c75289 pages=121
+file 6/Trading Psychology 2.0 From Best Practices to Best Processes by Steenbarger, Brett N (Spanish edition) (Brett N. Steenbarger) (z-library.sk, 1lib.sk, z-lib.sk).pdf: 3955988B sha=290321079e70 pages=808
+INTAKE-B6 OK
