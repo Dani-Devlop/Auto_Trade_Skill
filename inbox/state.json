@@ -747,13 +747,30 @@
     "playbooks": 12,
     "note": "committed PDF verified as BIS Working Paper No 366 (Dec 2011, incl. Andreas Schrimpf; SSRN 1971680) - working-paper version of the JFE article; documented as Errata #1; Table 3 (1,50)-vs-(5,20) and Table A.2 subperiod flags preserved; rule 20 units corrected to annualized per caption",
     "gate_focus": "R4 rule battery specs"
+   },
+   "menkhoff_op": {
+    "status": "learned",
+    "reading_order": 5,
+    "pdf_pages": 37,
+    "pages_actionable": 33,
+    "chunks_total": 1,
+    "entries": 128,
+    "figures": 11,
+    "needs_ocr": 0,
+    "coverage": "100%",
+    "source_sha256_12": "f66fc2c189f5",
+    "learned_sha256_12": "53e9c33bc5b6",
+    "audit": "drift=0 over 24 summaries (3 corrections, audit-file only)",
+    "playbooks": 12,
+    "note": "Fig 4 (p.29) values verified against page render (solid 84.2-84.9/32.1/4.2; edges 83.6-86.7/24.1-40.3/1.8-6.9) - approximate flag lifted; p.4 filter-rule formula garbled in source text layer, preserved in own words",
+    "gate_focus": "psychology & session gates"
    }
   },
   "extraction": {
-   "pages_total": 1343,
+   "pages_total": 1380,
    "ocr_pages": 24,
    "note": "per-book figure-page renders in inbox/figures/<id>/ (gitignored, re-derivable from raws)"
   },
-  "batch5_status": "IN PROGRESS: 4/6 items learned @100% coverage; anchors Book 33 (cumulative 33 total); audits drift=0; awaiting remaining books"
+  "batch5_status": "IN PROGRESS: 5/6 items learned @100% coverage; anchors Book 34 (cumulative 34 total); audits drift=0; awaiting remaining books"
  }
 }
