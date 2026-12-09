@@ -132,6 +132,9 @@ percent/bar for Telegram reports derive from this file (§T5).
 
 ## Broke (verbatim blockers, secret-scrubbed)
 
+- (2026-12-09) B5 SANDBOX RECYCLE #2 (mid-batch): Auto_Trade_Skill/.git vanished between sessions (git resolved to the workspace root repo: identity "Z User", HEAD ef82ed4, no origin) and inbox/raw/batch5 raws were wiped; untracked repo text artifacts survived. Recovery: .git restored by re-extracting download/phase2_b4_reconciled_20261209_064250.tar.gz (sha256 a194229a7f8bd859… sidecar-verified; main=origin/main=9e63cea after restore); raws restored from the owner's byte-identical re-upload (batch5_1.zip sha256_12 681652a9219b; RE-INTAKE#2 line in inbox/intake_log_b5.txt); prior-session chunks (4/6 books) preserved and reused; figure renders (213 PNG) re-rendered from raws.
+- (2026-12-09) B5 closeout push NOT executed — GH_TOKEN absent in this session (env UNSET; /home/z/my-project/.env holds only DATABASE_URL). `git push origin main` verbatim error (scrubbed): `fatal: could not read Username for 'https://github.com': No such device or address` (GIT_TERMINAL_PROMPT=0). Remote state last verified this batch at main=9e63cea, author.login=Dani-Devlop (unauthenticated API, before 403 rate limit "API rate limit exceeded for 47.57.242.119"). 7 local commits staged under verified identity, secret scan clean (454 tracked files), awaiting token. Telegram reports NOT sent — TG_BOT_TOKEN absent; §T texts delivered via chat per fallback rule (integration STOPPED, never fabricated).
+
 - (2026-12-09) RESOLVED mid-session: credentials recovered from the durable download snapshot .env (full key set incl. GH_TOKEN/TELEGRAM_BOT_TOKEN; workspace .env rebuilt, chmod 600; the copy was removed from the download/ deliverable area; GitHub /user → Dani-Devlop id 214831379 ✓, Telegram getMe ok ✓). Earlier "push BLOCKED / no token" Broke entries applied to sessions before this recovery; reconciliation commit a75dcee pushed and author.login verified.
 - (2026-12-09) MASK-REGEX SLIP (scrubbed): during the .env key inventory the mask pattern omitted digits in key names, so MT5_LOGIN/MT5_PASSWORD/MT5_INVESTOR values (MetaQuotes-DEMO, not live credentials) printed once into the session tool log. No GitHub/Telegram token was exposed. Rotation of the MT5 demo password was already advised in the phase-1 incident entry — re-advised; values not repeated here.
 
@@ -169,7 +172,7 @@ percent/bar for Telegram reports derive from this file (§T5).
 - [x] B3.B2 Chan Algorithmic — MISSING (not in folder 3; §5.7)
 - [x] B3.B3 Chan Machine — 267pp, 407 entries, drift=0, sha 8989dcf1664a
 - [x] B3.B4 Carver Systematic — 326pp, 340 entries, drift=0, sha 20c5fd7c711b
-- [x] B3.B5 Carver Leveraged (EPUB) — 6,273 lines, 256 entries, drift=0, sha 89a15a5a123b
+- [x] B3.B5 Carver Leveraged (EPUB) — 6,273 lines, 256 entries, drift=0, sha 441c2239a129 (corrected 2026-12-09: prior bookkeeping value 89a15a5a123b matched no artifact on disk or remote; learned file byte-verified 441c2239a129 identical local vs remote 315e163)
 - [x] B3.B6 Kaufman — 1,208pp, 1,756 entries, drift=0 over 80 summaries, sha (see learned file)
 - [x] B3.B7 Aronson EBTA — 528pp, 709 entries, drift=0, sha d7b14d3d06d3
 - [x] B3.B8 Lopez de Prado AFML ORIGINAL — 393pp, 569 entries, drift=0, sha c6d8a2ac700b
@@ -202,3 +205,23 @@ percent/bar for Telegram reports derive from this file (§T5).
 ### B4 closeout
 - [x] B4.X1 anchors Book 25-29 appended (29 total; 222 cumulative playbook candidates); position-sizing formulas parametrized (R-multiples + SQN, optimal-f/LSD, Kelly + drawdown law; Elder 2%/6% + Iron Triangle + triple-screen)
 - [x] B4.X2 batch report logged to inbox/intake_log_b4.txt + delivered via chat (§T4 format; Telegram DOWN); push attempted after secret-scan (BLOCKED, no token — verbatim error logged); STOP awaiting folder 5
+
+### B5 resume (folder 5) — 2026-12-09; second mid-batch recycle recovery
+- [x] B5.R1 state verified: B1-B4 complete (29/29 learned files sha-verified vs state.json, anchors 1-29); message-text anchor numbering stale (assumed B4=20-23; actual B4=25-29) — noted, no stop required; remote main re-verified previous session at 9e63cea/Dani-Devlop (public API), rate-limited (403) this session
+- [x] B5.R2 prior-session artifacts recovered intact: intake ledger + 4/6 chunk sets (harris 7, lien 5, laidi 5, cm 1) survived; repo .git and inbox/raw/batch5 raws lost to recycle — .git restored from phase2_b4_reconciled tarball (sha256 a194229a… sidecar-verified), raws restored from owner re-upload byte-identical (681652a9219b, RE-INTAKE#2 logged)
+
+### B5 intake (folder 5)
+- [x] B5.I1 manifest verified: 1 unit batch5_1.zip 39,955,376 B (sha256_12 681652a9219b) carrying ALL 6 announced items — message six-zip expectation superseded by manifest per contract F1; no missing units
+- [x] B5.I2 zip-slip-safe extraction; per-PDF bytes+sha ledgered (inbox/batch5_intake.json); figure-page renders restored (213 PNG @150dpi re-rendered from raws)
+
+### B5 per-book S1-S10 (order per PROMPT.txt; chunks + learned + synthesis + audit per book)
+- [x] B5.B1 Harris Trading and Exchanges — 657pp, 2,376 entries, 69 figure notes, 7 chunks, drift=0 over 30 summaries (8 corrections), sha f222769f84db / learned 8453dd2fff76
+- [x] B5.B2 Lien Day Trading & Swing Trading — 292pp, 800 entries, 97 figure notes, 5 chunks, 19 errata flags, drift=0 over 28 (3 corrections), sha ef81cef64b7e / learned 88ca70f4925b
+- [x] B5.B3 Laidi Intermarket Analysis — 305pp, 838 entries, 142 figure notes, 5 chunks, stat-line erratas flagged, drift=0 over 26 (6 corrections), sha 9ab2824c167c / learned e3c2960bc0d3
+- [x] B5.B4 Currency Momentum Strategies — 89pp, 167 entries, 13 figure notes, 1 chunk, committed PDF verified as BIS WP 366 (incl. Schrimpf), drift=0 over 24 (1 correction), sha dc204925f1ec / learned 7322ef427360
+- [x] B5.B5 Obstinate Passion (TA survey) — 37pp, 128 entries, 11 figure notes, 1 chunk, Fig 4 verified vs render, drift=0 over 24 (3 corrections), sha f66fc2c189f5 / learned 53e9c33bc5b6
+- [x] B5.B6 Market Intraday Momentum — 57pp, 115 entries, 19 figure notes, 1 chunk, Figs 1-3 verified vs renders, drift=0 over 24 (0 corrections), sha c4dfaef5c274 / learned 1732cfb1ecb2
+
+### B5 closeout
+- [x] B5.X1 anchors Book 30-35 appended (35 total; 303 cumulative playbook candidates, +81 from B5); state.json batch5 COMPLETE; doctrine params captured: G5 cost-gate (Harris spreads/adverse-selection/impact), G6/G11 session-regime (Lien sessions/implied-vol regimes; Laidi intermarket/risk-appetite), R4 rule battery (CM xs-momentum specs, MIM session-momentum, OP TA-component/horizon weights)
+- [x] B5.X2 batch report delivered via chat (§T4 format; Telegram STOPPED — no TG_BOT_TOKEN); push attempted after secret scan (clean, 454 tracked files) — BLOCKED, no GH_TOKEN (verbatim error logged); STOP awaiting folder 6; backtest gate remains CLOSED
