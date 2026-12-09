@@ -322,3 +322,11 @@ raw books are never committed.
 - playbook candidates (15, candidate status): EL-2pct-6pct-gates EL-atr-trailing-stop EL-cuffing-breakeven EL-divergence-zero-cross EL-false-breakout-divergence EL-impulse-pullback EL-iron-triangle-sizing EL-kangaroo-tail EL-nhnl-spike-bounce EL-nic-second-extreme-stop EL-safezone-stop EL-stairstep-3atr-exits EL-trade-apgar EL-triple-screen-WS-fade EL-value-zone-entry
 
 ---
+
+## Book 30 - harris_te: Trading and Exchanges: Market Microstructure for Practitioners (Larry Harris) - LEARNED 2026-12-09
+
+- source pdf sha256 `f222769f84db…` · 657 pdf pages (590 actionable; skipped: front matter pp.1-15, part dividers/blank pp.44/233/289+290/431/495+496/613/631, bibliography pp.614-630, index pp.632-656) · distilled entries 2,376 · figure notes 69 · figure-page renders 0 PNG @150dpi (gitignored) · needs_ocr 12 · needs_ocr pages are dividers/blank/index (no body text); 15 chunk-flagged garbled-text pages carried with (?) flags
+- coverage 100% page accounting (chunks: 7); recall audit drift=0 over 30 summaries (8 corrections)
+- artifacts: docs/research/learned/harris_te.md · _chunks/harris_te/ · audits/harris_te.md · synthesis/harris_te.md
+- book thesis: liquidity provision vs adverse selection is the central tension: spreads decompose into a reversible transaction-cost component and a permanent adverse-selection component (Glosten-Milgrom 2*P*E), limit orders are free options with non-fill/chase/timing-option risk, and equilibrium spreads adjust until the marginal trader is indifferent; markets are tools for utilitarian flow, costs are the viability gate (most active managers underperform by trading too much, not by being wrong), and structure choices (dealer/order-driven/brokered/hybrid, tick size, halts, fragmentation) redistribute liquidity and informativeness rather than creating free quality upgrades.
+- playbook candidates (15, candidate status): HAR-spread-regime HAR-spread-decomp-check HAR-depth-min HAR-adverse-sel-markers HAR-mkt-vs-limit HAR-limit-payoff HAR-impact-cap HAR-exec-cost-budget HAR-cost-iceberg HAR-block-discipline HAR-crossing-use HAR-session-venue HAR-stop-guard HAR-info-event-window HAR-uninformed-gate
