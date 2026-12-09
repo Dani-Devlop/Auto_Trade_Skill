@@ -1,0 +1,320 @@
+# taleb_fooled chunk 1 (pdf pp.1-110)
+
+Source: Nassim Nicholas Taleb, *Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets*, 2nd ed. (Texere). OCR of PDF pages 1-110 = book front matter + book pp.1-201 (Prologue through Ch.14, Epilogue, Notes, Index start). Page-map verified from running heads: pdf11=book 2-3, left page ≈ 2·(pdf N)−20 from pdf11 onward; chapter openers occupy the left page of a spread (e.g. pdf23=book 26, Ch2 opener).
+
+## Coverage
+- pages processed: pdf 1-110 (all). Content pdf 10-108 = book pp.1-197 (Prologue, Part I Ch.1-7, Part II Ch.8-11, Part III Ch.12-14, Epilogue, Notes). Front matter pdf 1-9 contributed author/preface facts; chapter-title half-pages (pdf 13,30,40,44,52,59,65,68,73,81,84,94,97,101) contributed chapter abstracts (cited below); pdf 108 Epilogue/Notes contributed.
+- skipped: pdf 1-2 (title page + author bio — front matter; bio facts captured in Numbers), pdf 3-6 (Contents, book pp.vii-xiii — navigation only), pdf 109-110 (Index, book pp.198-201 — index-only, no new content; used to validate page cites), unnumbered blank halves of part-title spreads pdf 13 (Part I title), 65 (Part II title), 94 (Part III title).
+
+## Definitions / Fallacy taxonomy (term → definition → page)
+- **Lucky fool** — "a person who benefited from a disproportionate share of luck but attributes his success to some other, generally very precise, reason"; book's subject = luck perceived as skill, randomness perceived as determinism → [book p.1]
+- **Table P.1 "Table of Confusion"** — the book's master dichotomy: Luck/Skills, Randomness/Determinism, Probability/Certainty, Belief-conjecture/Knowledge-certitude, Theory/Reality, Anecdote-coincidence/Causality-law, Forecast/Prophecy; market: Lucky idiot/Skilled investor, Survivorship bias/Market outperformance; finance: Volatility/Return(drift), Stochastic/Deterministic variable; physics: Noise/Signal; philosophy of science: Epistemic/Physical probability, Induction/Deduction, Synthetic/Analytic proposition → [book pp.2-3]
+- **Alternative histories** — judge a performance not by results but "by the costs of the alternative (i.e., if history played out in a different way)"; decision quality ≠ outcome → [book p.26]
+- **Alternative accounting** — $10M earned via Russian roulette ≠ $10M earned via dentistry, though accountants treat them as identical → [book p.28]
+- **Blow up** (trading lingo) — not just losing money but "to lose more money than one ever expected, to the point of being thrown out of the business" → [book p.15]
+- **Sample path / alternative sample paths** — invisible histories; path ≠ outcome: examine the sequence of scenarios over time, not the terminal value ("not concerned with what the investor's worth would be in a year, but the heart-wrenching rides") → [book pp.41-42]
+- **Random run / random sample path** — succession of virtual historical events under varying uncertainty; "random" ≠ equiprobable → [book p.42]
+- **Stochastic processes** — "the dynamics of events unfolding with the course of time"; "the mathematics of history"; key: "it has time in it" → [book p.42]
+- **Monte Carlo generator** — simulated roulette wheel in software; generate thousands/millions of sample paths and study prevalent characteristics; "mathematics is a way of thinking... a tool to meditate, rather than to compute" → [book pp.42-44]
+- **Black swan problem / rare event** — reality is "more vicious than Russian roulette": revolver with hundreds/thousands of chambers so "after a few dozen tries, one forgets about the existence of a bullet, under a numbing false sense of security"; and the barrel/generator is not observable → [book pp.28-29]
+- **Denigration of history** — "gamblers, investors, and decision makers feel that the sort of things that happen to others would not necessarily happen to them"; historical determinism = believing one "would know" when history is being made → [book pp.28, 47-49]
+- **Ergodicity** — (under certain conditions) very long sample paths resemble each other; properties of a very long path ≈ Monte Carlo average of shorter ones; "bad trades catch up with you" → [book pp.50-51]
+- **Distilled thinking** — thinking based on information "stripped of meaningless but diverting clutter"; journalism vs history = noise vs information analog → [book p.51]
+- **Noise vs information** — noise has more randomness; over short time scales one observes variance, not returns → [book pp.51-53, 56-58]
+- **Gerontocracy principle** — favor old traders "using, as a selection criterion their cumulative years of experience rather than their absolute success (conditional on their having survived without blowing up)"; under regime switching the survivors are not necessarily the fittest → [book p.55]
+- **Regime switch** — "all of the attributes of a system change to the point of it becoming unrecognizable to the observer"; breaks naive Darwinian "survival of the fittest" → [book p.82]
+- **Negative mutations ("genetic noise")** — Gould: traits that survive "in spite of being worse, from the reproductive fitness standpoint"; cannot last more than a few generations (temporal aggregation) → [book p.81]
+- **Survivorship bias** — we see only winners; "the highest performing realization will be the most visible. Why? Because the losers do not show up" → [book pp.123, 117-123]
+- **Cross-sectional problem** — "at a given time in the market, the most profitable traders are likely to be those that are best fit to the latest cycle"; richest traders often the worst → [book p.74]
+- **Firehouse effect** (Marty O'Connell) — specialists who talk only to each other (firemen, emerging-market economists) converge on views an outside observer "would find ludicrous" → [book p.73]
+- **Skewness / asymmetry** — asymmetric odds (probabilities unequal) vs asymmetric outcomes (payoffs unequal); "Whenever there is asymmetry in outcomes, the average survival has nothing to do with the median survival" (Gould's median-vs-mean cancer insight) → [book pp.84-86]
+- **Rare event / "peso problem"** — econometricians' label from Mexican variables' erratic switching between stability and turbulence; generalized: "any behavior where the adage 'beware of calm waters' can hold"; rare events "are always unexpected, otherwise they would not occur" → [book pp.93-95]
+- **Crisis hunters** — traders with inverse rare events: "lose money frequently, but in small amounts, and make money rarely, but in large amounts" → [book p.96]
+- **Problem of induction / black swan (Hume→Mill)** — "No amount of observations of white swans can allow the inference that all swans are white, but the observation of a single black swan is sufficient to refute that conclusion" → [book p.100]
+- **Falsificationism (Popper)** — only two theory types: (1) known to be wrong (falsified), (2) not yet known to be wrong but exposed to refutation; a theory that states no conditions under which it would be wrong "would be termed charlatanism" (astrology vs Newton); the "problem of demarcation" → [book pp.106-107]
+- **Open society** — "no permanent truth is held to exist; this would allow counterideas to emerge"; a model of society that "cannot be left open for falsification is totalitarian" → [book p.108]
+- **Pascal's wager (applied)** — accept asymmetry in knowledge: use statistics/induction "to make aggressive bets, but... not... to manage my risks and exposure" → [book pp.109-110]
+- **Stop loss** — "a predetermined exit point, a protection from the black swan"; survivors know in advance which events would prove their conjecture wrong → [book p.110]
+- **Stationarity problem** — "if the incidence of red balls is itself randomly distributed, we will never get to know the composition of the urn" — the mischievous child replacing black balls; makes statistical knowledge "quite shaky" → [book p.97]
+- **Adverse selection** — investments that come to you (advertised funds, door-knockers) are disproportionately spurious survivors: "the chance of the soliciting party being a spurious survivor is closer to 100%" → [book p.132]
+- **Birthday paradox** — 23 people in a room → ~50% chance of a shared birthday; misperception of coincidence distributions → [book p.132]
+- **Data mining / data snooping / overfitting** — fitting the rule to the data by repeated search; "A random series will always present some detectable pattern" → [book pp.127, 133, 135]
+- **Reference case problem** — "there is no true attainable randomness in practice, only in theory" (Pearson's 1902 roulette test found non-randomness at 1-in-a-billion significance) → [book pp.139-140]
+- **Absence of evidence vs evidence of absence** — medical journalists mix the two; unpublished non-significant results carry information (Silver Blaze: "the dog did not bark") → [book pp.141, 162]
+- **Sandpile effect (nonlinearity)** — small input → disproportionate response ("the straw that broke the camel's back"); chaos theory = functions where small input yields disproportionate output → [book pp.142-143]
+- **Path-dependent outcome** — QWERTY: inferior keyboard wins via lock-in; "people patronize what other people like to do" → [book pp.144-145]
+- **Network externalities** — Microsoft/Gates: people use the software "because other people are equipped with his software, a purely circular effect" → [book p.145]
+- **Polya process** — urn where probability of guessing correctly depends on past success (wins raise win-probability); violates independence, hence "mathematically hard"; produces huge variance of outcomes (skewness) → [book p.146]
+- **Buridan's donkey** — random nudge breaks stalemates between two equal options; randomization as decision tool → [book pp.147-148]
+- **Probability blindness** — behavioral-finance finding that probability laws are counterintuitive and we "do not correctly understand contingencies" (Kahneman & Tversky) → [book pp.151-158]
+- **Normative vs positive science** — normative studies how things *should* be (efficient markets, rational expectations); positive how people *actually* behave; physics is positive, financial economics predominantly normative → [book pp.157-158]
+- **Conditional vs joint probability** — evidence compounds: joint probability of independent events = product; people (incl. Harvard lawyers, graduate students) err systematically → [book pp.155-156]
+- **Option blindness** — people "undervalue options as they are usually unable to correctly mentally evaluate instruments that deliver an uncertain payoff"; confusing expected value with most-likely scenario; options are NOT a wasting asset → [book pp.160-161]
+- **Premium sellers vs premium buyers** — sellers make steady money (flow) but carry blow-up tail risk: "eat like chickens and go to the bathroom like elephants"; buyers bleed small amounts for occasional large payoffs → [book p.161]
+- **Long volatility position** — "a position that will most likely lose a small quantity of money at expiration, but is expected to make money in the long run because of occasional spurts" → [book p.161]
+- **Smoothing kernel** — engineer's noise filter: small amplitude changes are more likely noise; likelihood of being signal increases exponentially with magnitude → [book pp.166-167]
+- **Gamblers' ticks** — superstitious behavioral associations between arbitrary acts and trading outcomes (cab entrance, tie, glasses) — biological, not cultural → [book pp.176-178]
+- **Skinner pigeon experiment (1948)** — randomly-fed pigeons developed hard-wired "rain-dance" rituals; humans likewise "are not made to view things as independent from each other" → [book pp.178-179]
+- **Type I / type II errors** — "it is emotionally harder to reject a hypothesis than to accept it" → [book p.179]
+- **Dialectician / skepticism (Carneades)** — never committed to premises or conclusions; skeptics' teaching: nothing accepted with certainty, "conclusions of various degrees of probability could be formed, and these supplied a guide to conduct" → [book pp.183-184]
+- **Path dependence of beliefs** — beliefs are path dependent "if the sequence of ideas is such that the first one dominates"; painting test (bought $20,000, now $40,000 — would you buy it now?) → [book pp.186-187]
+- **Scientism / charlatanism under equations** — "you can disguise charlatanism under the weight of equations, and nobody can catch you since there is no such thing as a controlled experiment" (economics, financial engineering) → [book pp.98, 146-147]
+- **Lucas critique** — if people are rational they figure out and arbitrage away predictable patterns, making past information useless for prediction → [book p.98]
+- **Natura non facit saltus fallacy** — "nature does not make jumps" (Linnaeus, Leibniz) was denied by quantum mechanics; life and markets are not continuous → [book p.82]
+
+## Rules / Principles (epistemic + trading rules, one per bullet)
+- Judge performance by the cost of alternatives, not by results: decision quality cannot be solely judged by outcome [book p.26].
+- Corollary — alternative accounting: income earned with hidden tail exposure is qualitatively different from income earned without it; ask "what could have happened" not only "what happened" [book pp.27-28].
+- Never play positive-carry games with unbounded hidden tail loss (Russian roulette with an unobservable barrel); "one does not observe the barrel of reality" [book pp.27-29].
+- Cap maximum loss absolutely: Nero "never puts himself in a situation where he can lose more than, say, $1,000,000 — regardless of the probability of such an event"; cap varies with accumulated yearly profits [book p.15].
+- Rapidly exit after a predetermined loss; never sell naked options [book p.15].
+- "I love taking small losses... I just need my winners to be large" — prefer frequent small losses/infrequent large wins (crisis-hunting profile) [book pp.15, 96].
+- "I am shooting for longevity" — objective is not to maximize profit but to keep the money machine alive; blowing up means returning to a despised alternative life [book pp.15-16].
+- Do not depend on asset appreciation for wealth: keep savings in the safest vehicles (Treasuries), get rich from cash-flow earnings, so "he does not have to worry about a bear market at all" [book p.16].
+- Work ethics draw people "to focus on noise rather than the signal" — trading rewards thinking hard over working hard; monitor positions at low frequency [book p.17].
+- Beware pecking-order envy: most people prefer $70,000 when others make $60,000 over $80,000 when others make $90,000 (Kahneman/Tversky) — judge yourself in absolute, not relative, terms [book p.20].
+- Know the generator, not the result: Jean-Patrice "cares only about the generator, entirely oblivious of the results"; force alternative plans for every conceivable disaster [book pp.32-34].
+- Beware the self-styled "bottom line" businesswise person — "the cemetery of markets is disproportionately well stocked with" them [book p.34].
+- Heroes are judged by behavior, not outcome (Iliad); evaluate strategies as if the win were one visible sample path among many [book p.35].
+- Do not confuse forecast with prophecy (Table P.1); a single wrong market call carries no undue significance — Shiller vs George Will [book pp.35-36].
+- Mistaking skill for luck is costly, but mistaking luck for skill (right column → left column confusion) is the costlier error direction; "bad information is worse than no information at all" [book p.4].
+- Beware borrowed wisdom: "almost all the smart things that have been proven by science appeared like lunacies at the time"; what "sounds intelligent" in media is suspicious [book p.38].
+- Do not confuse correctness with intelligibility — probabilistic truths resist sound-bite simplification; MBAs trained to over-simplify "tend to blow up in financial markets" [book p.37].
+- Risk-manager conflict-of-interest rule: without independent power, risk managers degenerate into vague self-covering memos (false-positive/false-negative dilemma); Taleb's solution: be both risk manager and boss [book pp.38-39].
+- Randomize to break true stalemates (Buridan's donkey) — but only when the options are genuinely equivalent [book pp.147-148].
+- Two ways to learn history: from the past by reading the elders, and from the future via the Monte Carlo toy; "summing under histories" (Feynman) [book pp.47-48].
+- Children learn only from their own burns (the stove is hot): adults too — all colleagues who denigrated history blew up (1987 crash, 1990 Japan, 1994 bonds, 1998 Russia, 2000 Nasdaq) claiming "these times are different" [book pp.48-49].
+- For an idea, age is beauty: survived cycles ⇒ some noise was filtered out; "it is optimal for someone, when in doubt, to systematically reject the new idea, information, or method" [book pp.51-52].
+- Information is toxic, not merely useless: minimize media exposure; prefer low-frequency distilled sources (The Economist weekly > WSJ daily) [book pp.52-53, 59].
+- Prefer aged, survived traders over young, profitable ones (gerontocracy): gray hair = evidence of rare-event resistance [book pp.55-56].
+- Judge trades by expectation (probability × payoff), never by frequency: "How frequent the profit is irrelevant; it is the magnitude of the outcome that counts" [book p.88].
+- "Bullish/bearish" are hollow words under skewness — one can believe the market more likely up (70%) yet short it because the downside magnitude dominates [book pp.87-88].
+- Jim Rogers' "90% of options expire as losses ⇒ sell options" is meaningless: with average 50x payoff on the winning 10%, buying options is "another way to go to the palazzo rather than the poorhouse" [book p.90].
+- Rare events are systematically undervalued: "the rarer the event, the more undervalued it will be in price" — the whole basis of Taleb's skewed-bet career [book p.89].
+- Do not trim outliers in finance: an event, "although rare, that brings large consequences cannot just be ignored" (unlike education/medicine averaging; global-warming scientists ignored temperature spikes that disproportionately melted the ice cap) [book p.91].
+- Reject a sole past time series as prediction: "I reject a sole time series of the past as an indication of future performance; I need a lot more than data"; yet learn from broad history — "things that never happened before do happen" [book pp.93-94].
+- Currencies with the greatest historical stability (pegged: Malaysia, Indonesia, Thailand 1997) are the most prone to crashes — calm waters are the trap [book p.93].
+- Niederhoffer's rule adopted by Taleb: "any 'testable' statement should be tested" — every testable proposition gets tested from 1996 on [book p.101].
+- But: use data only to disprove, never to prove — "I can use data to disprove a proposition, never to prove one. I can use history to refute a conjecture, never to affirm it" [book p.101].
+- Guard against naive empiricism in test interpretation: "accidents happen closer to home" may just reflect where driving time is spent (base-rate blindness) [book p.101].
+- Popper: a trader (or scientist) without a stated point that would make him change his mind is not a trader; declare falsification conditions in advance [book pp.106-107].
+- Pascal's-wager risk rule: "I will use statistics and inductive methods to make aggressive bets, but I will not use them to manage my risks and exposure"; costs of being wrong limited and not derived from past data; terminate trade at the predetermined stop loss [book pp.109-110].
+- Survivorship-bias rule for track records: the informational value of a track record depends on the size of the initial population and profession's randomness content — 10 managers ⇒ impressive; 10,000 ⇒ ignore [book pp.114-115, 130].
+- Count the monkeys: few people compute "the conditional probability of successful runs given the number of investors in operation over a given market history" [book p.114].
+- Adverse-selection rule: judge investments that come to you far more harshly than investments you seek [book p.132].
+- Do not confuse the distribution of the maximum (best book review, best performer) with the distribution of the variable itself [book pp.134, 129].
+- Beware the backtester/data snooper: "The more I try, the more I am likely, by mere luck, to find a rule that worked on past data"; rules in use today may themselves be survivors (Sullivan-Timmermann-White) [book pp.134-135].
+- Research-work-ethics warning: "the researcher with work ethics can find just about anything in data"; testing many relationships guarantees spurious ones (skirts-vs-market) [book pp.132-135].
+- Loser-visibility rule: statements that "other traders had also gotten into trouble" are self-incriminating — systemic losses signal a crowded community trade; "A trader's mental construction should direct him to do precisely what other people do not do" [book p.73].
+- No marriage to positions: "bad traders divorce their spouse sooner than abandon their positions"; loyalty to ideas is bad for traders and scientists [book p.79].
+- Do not change story to fit P&L: becoming a long-term investor after losses is denial, not strategy [book p.79].
+- Have a precise pre-committed game plan for losses; Carlos/John bought more bonds with no predetermined plan [book p.80].
+- Accept denial's antidote: treat the price on the screen as reality, not the abstract "value"; "liquidation/distress sales" explanations are classic denial [book p.80].
+- Behavior-checklist of the randomness fool (Ch.5 review): overestimation of belief accuracy; marriage to positions; story-switching; no loss plan; no stop-loss revision; denial [book pp.78-80].
+- Ergodicity humility: past five-year winners are expected to break even going forward; "nobody accepts randomness in his own success, only his failure" [book pp.129-130].
+- Monitor your P&L at low frequency and behind a threshold: Taleb denies himself his performance report "unless it hits a predetermined threshold" because emotion cannot do the noise/signal split (2% vs 98% judgment after a $100,000 profit) [book pp.57-59, 180].
+- Use tricks, not moralizing: we are "mere animals in need of lower forms of tricks, not lectures" — Odyssean mute command (TV sound off), no chocolate boxes under the trading desk, avoid eye contact with aggressive drivers [book pp.173-174, 180-181, 172-173].
+- Filter headlines mechanically: ignore any move within its usual daily percentage band; significance scales nonlinearly — a 2% move ≈ 4× a 1% move [book p.166].
+- Decisions should depend on variance/confidence interval, not the point estimate: pack for 60°±10 (Arizona), 60°±30 (Chicago), 60°±500 (alien planet) — "my activity in the market depends far less on where I think the market is going so much as it does on the degree of error I allow" [book p.168].
+- Start every meeting by assuming fallibility (Soros lesson): "we are a bunch of idiots who know nothing and are mistake prone, but happen to be endowed with the rare privilege of knowing it" [book p.189].
+- A culture of self-contradiction is a virtue: traders should be free of path dependence in beliefs (Babbage, Soros — "Every day is a clean slate") [book pp.185-187].
+- Beware the scientist more than science: "Science is great, but individual scientists are dangerous"; science evolves "from funeral to funeral" [book pp.189-190].
+- Stoic dignity as last control: "The only article Lady Fortuna has no control over is your behavior"; dress at your best on execution day; never self-pity, never blame [book pp.192-195].
+- Do not attempt to be Odysseus: mere sailors need wax in the ears — assume you cannot fight your emotions, only structure your exposure to them [book pp.170-172].
+
+## Arguments / Examples worth anchoring
+- Croesus & Solon: count no man happy until the end — the founding parable of rare events; "it ain't over until the fat lady sings" (Yogi Berra) [book pp.9-10].
+- Nero Tulip vs John the high-yield trader: conservative prop trader (income $300k-$2.5M, saves ~$500k/yr) vs flashy neighbor making ≥10× his income; Sept 1998 — John fired and nearly wiped out, Nero's conservatism vindicated [book pp.11-22].
+- Serotonin feedback: success (even luck-induced) raises serotonin → dominant posture → credibility → more success (vicious/virtuous cycle); monkeys injected with serotonin rise in pecking order; lucky fools "do not know that they belong to such category" [book pp.22-23].
+- Dentist vs rock star/janitor-lottery: judge professions by the average of entrants, not the sample of successes; reliving the janitor's life a million times, "one in a million would see him winning the New Jersey lottery" [book pp.24-25].
+- Russian roulette: $10M for 1-in-6 death; thousands of 25-year-olds playing annually ⇒ a handful of rich survivors "and a very large cemetery"; Taleb lost a comrade to this "game" in the Lebanese war [book pp.27-28].
+- Reality's revolver has "hundreds, even thousands of chambers" — false security after a few dozen tries [book p.28].
+- George Will vs Robert Shiller on TV: "you'd have lost money listening to him" is the classic humiliation of the probabilist; mixing forecast and prophecy is "symptomatic of randomness foolishness" [book pp.35-36].
+- Kenny vs Jean-Patrice bosses: presentable result-judge (a "perfect time bomb") vs risk-obsessed generator-watcher; the risk-obsessed boss survived in memory though not in career [book pp.32-34].
+- Monte Carlo attic: a million sample paths per minute; simulated Zorglubs, cancer cells, "idiotic bull"/"impetuous bear"/"cautious" traders — only option buyers (crisis hunters with bought insurance) had staying power; bears die in the rally, bulls at the bust [book pp.45-47].
+- Shiller's 1981 volatility paper: prices swing more than fundamentals (dividends proxy) ⇒ markets not efficient; Robert C. Merton attacked him methodologically, then co-founded a hedge fund (LTCM) that "blew up rather spectacularly from the black swan problem (with characteristic denial)" — "as if the Pope converted to Islam" [book pp.53-54].
+- History's lesson: every denigrator of history blew up "spectacularly" — 1987, 1990 Japan, 1994 bonds, 1998 Russia, 2000 Nasdaq — all claiming "these times are different" [book p.49].
+- Taleb's ancestry (Constantinople's fall, grandfather the deputy PM impoverished in the Lebanese war): fragility of wealth → preference for low financial risk over physical risk [book p.50].
+- Commuter train thought experiment: WSJ-reading commuters making "mass-scale idiotic decision-making" are the counterparty that keeps option trading profitable [book pp.52-53].
+- Renaissance Italian life insurers charged a man in his 20s the same as a man in his 50s — both survivors of the early-death filter (gerontocracy evidence) [book pp.55-56].
+- The dentist experiment: excellent investor, 15% excess return, 10% vol → 93% probability of a positive year but only 50.02% per second; minute-by-minute watching yields 241 pleasurable vs 239 unpleasurable minutes/day = 60,688 vs 60,271/year and emotional drain; monthly statements = 4 pangs, 8 pleasures/yr; yearly = 19 pleasant surprises per 20 years [book pp.56-58].
+- Noise-to-signal ratios: 0.7:1 per year, 2.32:1 per month, 30:1 per hour, 1796:1 per second [book p.58].
+- Behavioral asymmetry: a negative pang is not offset by a positive one — "up to 2.5 the magnitude of a positive one" → high-frequency monitoring guarantees emotional deficit [book p.59].
+- Reverse Turing test: rhetoric (Derrida-style) can be randomly generated (Dada Engine, Andrew Bulhak, Monash); scientific discourse cannot; business-speech Mad-lib test with 18 corporate phrases [book pp.62-63].
+- Hegel passage on sound/heat: "Even a Monte Carlo engine could not sound as random as the great philosophical master thinker" [book p.64].
+- Exquisite Cadavers: randomly assembled surreal poetry can be beautiful — the one place Taleb accepts being fooled (aesthetics carve-out) [book pp.64-67].
+- Carlos the emerging-market wizard: bought and averaged down (avg ~$52) through the summer 1998 slide, "Read my lips: It's a li-qui-da-tion!", "stop losses are for schmucks!", "too big to fail"; put ~half his $5M net worth in Russia Principal Bonds; RPB went 30s→20s→below $10; earned ~$80M cumulative 1992-97, lost $300M in one summer; dismissed; bank president demoted [book pp.68-74].
+- Louie the 52-year-old Brooklyn trader's verdict: "Economics Schmeconomics. It is all market dynamics" — survived every cycle over three decades [book p.74].
+- John the high-yield trader: 10% yield vs 5.5% borrowing = 4.5% differential levered to $3B face value; hedges via government bond futures "cocooned (or so he thought)"; Henry's risk math priced the loss at 1-in-10^24 years ("ten sigma" — doubling the odds to 2-in-10^24 "did not seem to matter"); seven years to hero, seven days to idiot; $14M personal stake in a $50M levered portfolio evaporated; employer lost >$600M after earning ~$250M over 7 years [book pp.74-78].
+- Julian Robertson: "legendary (rather, lucky)" macro investor "closing shop in 2000" — macro traders "dropping like flies" [book p.79].
+- Naive Darwinism rebuttal: negative mutations exist; under regime switches the "fittest" observed are merely sample-path-lucky; the longer without the rare event, the more vulnerable — "should one extend time to infinity, then, by ergodicity, that event will happen with certainty — the species will be wiped out" [book pp.81-83].
+- Gould's median-is-not-the-message: median stomach-cancer survival ~8 months, but mean far higher; survivors live ~normal 73.4-year insurance-table lifespan — median does not characterize a skewed distribution [book pp.84-85].
+- Taleb's trading-floor anecdote: 70% probability market goes up next week yet heavily short S&P500 futures — because if it goes down it "could go down a lot"; expectation negative ⇒ bearish despite bullish probability [book pp.87-88].
+- The arrogant Concorde passenger demanding market calls: "I neither concealed that I had no clue... and did not make predictions, period" [book pp.88-89].
+- 1987 crash made Taleb's career — the canonical beneficial rare event [book p.90].
+- Peso problem ecology: long calm periods attract yield hogs to the Mexican peso, blow-up, new traders with no memory, repeat; hedge-fund operator answered "We do not touch the Mexican peso. We only invest in the Russian ruble" and blew up months later, losing ~97% [book pp.94-95].
+- Mortgage-arb portfolio: "stable returns for long periods. Then, suddenly... the portfolio drops by 40% of its value when you expect, at the worst, a 4% drop" [book p.94].
+- Scientist/publisher asymmetry: the mouse-dissector and the dog-publishing house earn nothing for years — their time series shows no progress though each day raises the probability of a hit (Harry Potter once a decade) [book pp.95-96].
+- Statistical inference limits: confidence grows as √n (20 drawings vs 10 → ×1.41), but asymmetric distributions break this: knowledge of absence grows "more slowly than at the expected square root of n rate"; Hashem Pesaran's "more and better econometrics" rebutted — "most of econometrics could be useless" if stationarity fails [book pp.96-97].
+- Bush-immortality satire: "For 55 years, close to 16,000 observations, he did not die once. I can hence pronounce him as immortal, with a high degree of statistical significance" [book p.102].
+- Statement A vs B: "No swan is black because I looked at 4000 swans" (impossible to assert) vs "Not all swans are white" (provable by one black swan — cygnus atratus, Australia) [book p.102].
+- Niederhoffer contrast: he sells OTM options (steady income), Taleb buys them (lumpy rare payoff); Niederhoffer's empiricism "missed just a modicum of methodology" [book pp.100-103].
+- Popper discovered at Barnes & Noble, 21st & Fifth, 1987, via Soros; Soros "lived a Popperian life" — fallibility as strength [book pp.103-105].
+- Popper the man was un-Popperian (Magee; Vienna Circle anecdotes) — ideas ≠ their holders [book pp.108-109].
+- Infinite monkeys: one writes the Iliad; would you bet on the Odyssey sequel? Initial sample size determines the inference — 5 monkeys vs "a billion to the power one billion" [book pp.113-114].
+- Soros's manager cull: "half of you guys will be out by next year" — replicates survivorship mechanically [book p.128].
+- 10,000 fair-coin managers, fired after any losing year: 5,000 → 2,500 → 1,250 → 625 → 313 five-year winners "out of pure luck" [book p.128].
+- Negative-expectation cohort (45/55 urn, ±$10,000, expectation −$1,000/round): 4,500 → 2,025 → 911 → 410 → 184 survivors (<2%) dressed in business suits; "volatility actually helps bad investment decisions"; expectation of the maximum depends more on initial cohort size and volatility than on per-manager odds [book pp.128-129].
+- The mysterious letter: 10,000 names split bull/bear mailings, halving to correct receivers each month → ~200 final victims from a few thousand dollars of stamps; the neighbor who got only 2 letters remembers 1 right, 1 wrong [book pp.131-132].
+- The A. cigarette-lighter anecdote: track-record defensiveness followed by the 1994 bond-market blowup of his whole department (Greenspan surprise hike); six years later almost none still trade (ergodicity) [book p.130].
+- Birthday paradox (23 people ≈ 50%) and "it's a small world" (testing any-encounter-with-anyone vs a specific encounter — thousands-fold difference) [book pp.132-133].
+- Evelyn Adams won the New Jersey lottery twice (1 in 17 trillion) — Diaconis & Mosteller: odds 30-to-1 that someone, somewhere, gets so lucky [book p.133].
+- The Bible Code (Drosnin) as data mining into theology [book p.133].
+- Book-jacket survivorship: jackets carry only the best review; Sartre's possibly-drunk praise of Dos Passos became false consensus [book p.134].
+- Backtester confessions: "buy NASDAQ stocks if they close more than 1.83% above their average of the previous week" — tweak to 1.2% until it works = data snooping; Omega TradeStation night-testers "hit upon hypothetical gold somewhere"; Sullivan-Timmermann-White: today's rules are survivors of a universe of tried rules [book pp.134-136].
+- Earnings-season stars: 10,000 average companies → 5,000 profit-increasing "stars" in year 1 → 1,250 after three years → broker "strong buy" lists and 401(k) buying of pure luck [book p.137].
+- 1900 country-basket thought experiment: a rational buyer of all markets (US, UK, Imperial Russia, Argentina...) sees Russia and Argentina go to zero — survivors' markets are not the cohort; "markets will always go up in any 20-year period" is survivorship-biased [book p.137].
+- Cancer-cure testimonials & spontaneous remission: vitamins at $14.95; Linus Pauling's vitamin C; Carl Sagan's Lourdes study — cure rate lower than the spontaneous-remission average [book pp.138-139].
+- Pearson's July 1902 Monte Carlo runs: statistically significant (error < 1 in a billion) non-randomness — proves no attainable pure randomness (reference case problem) and that perfect randomness looks patterned; cancer-cluster dart-grid: 16 darts in a 16-square grid will essentially always show "clusters" [book pp.139-141].
+- Dog that did not bark: science publication bias — non-significant results carry information; "ein chadash tacht hashemesh" (nothing new under the sun) [book pp.140-141].
+- "I Have No Conclusion": Taleb never said every rich man is an idiot — "in absence of much additional information I prefer to reserve my judgment. It is safer." [book p.141]
+- Sandpile/Cleopatra's nose/butterfly-in-India: nonlinearity pervades; QWERTY lock-in; Bill Gates's success as circular network effect, "not the best in his business"; Brian Arthur (Santa Fe): "chance events coupled with positive feedback rather than technological superiority will determine economic superiority" [book pp.142-146].
+- Economics' math failure: Walras, Debreu, Samuelson imported math "too restrictive for the class of problems"; Polya process violates independence so standard math fails; Monte Carlo "frees us from the traps of inferior mathematics" [book pp.146-147].
+- Paris-or-Bahamas: brain cannot visualize a 50/50 linear combination of states; $1,000 fair bet (0 or $2,000 at 50/50, expectation $1,000) is not visualizable — one state dominates the picture → irrational betting [book pp.149-150].
+- Nero's secret revealed: diagnosed with cancer at 35; "72% 5-year actuarially adjusted survival rate" felt totally different from a "28% chance of death" — identical numbers, opposite emotions; "At no point... did Nero think of himself as 72% alive and 28% dead" [book pp.150-151].
+- Caveman habitat: species ~130,000 years, mostly African savannah; probability theory waited for gambling literature because efficient odds computation "was never necessary until very recently"; "our genes have not changed at all" [book pp.153-154].
+- O.J. Simpson trial: lawyer's "four people with his DNA characteristics" ignores joint events; "only 10% of men who brutalize their wives go on to murder them" vs the correct conditional (≈50% of murdered wives were previously battered by the husband); joint evidence compounds 1/100,000 × 1/100,000 = 1/10,000,000,000; blood-evidence odds "several trillion trillion" against him [book pp.154-156].
+- Feminist-bank-teller conjunction error: graduate students assign higher probability to the conjunction than to the component [book p.156].
+- Kahneman & Tversky "most influential economists of the century"; behavioral finance vs normative efficient-markets religion [book pp.157-158].
+- Paranoia was adaptive: brains overstating death-dangers survived and passed on genes — "we are built only to survive and procreate" [book pp.158-159].
+- The disease-test quiz (Deborah Bennett's Randomness): 5% false positives, disease prevalence 1/1,000, random testing → correct answer ≈2% (1 in 51); most doctors answered 95%; "Less than one in five professionals got it right" [book pp.159-160].
+- Option-value example: stock $100, 1-month call at $110 bought for $1 → 90% worth 0, ~10% worth avg $10 ⇒ expected value $1; "most people think 0"; professionals confuse expected value with most-likely scenario; regulators call options "a decaying or wasting asset" wrongly [book p.160].
+- Very few traders can hold a long-volatility position ("losing $1 for most expirations and making $10 once in a while") — flow addiction; premium sellers blow up with other people's money [book p.161].
+- "Average stock down 40% vs market down 10%" CNBC fallacy: maxima occur at different dates; by the distribution of the maximum of random variables, "the maximum of an average is necessarily less volatile than the average maximum" [book p.163].
+- Conditional life expectancy fallacy: "average American lives 73 years, so at 68 expect 5 more" is wrong; conditional expectancy grows with age (73→~9 more; 82→5 more); absurd parallel: 1% mortality, 99 successful ops, "you are our 100th, hence you have a 100% probability of dying on the table" [book pp.163-164].
+- Bloomberg headline noise: "Dow is up 1.03 on lower interest rates" — 1.03 on 11,000 is <0.01%, "perfect noise"; cyclist analogy (1.3s in a 3,000-mile race proves nothing); hospital A 52% boys vs hospital B 48% (post hoc ergo propter hoc); a proper causal claim needs multivariate analysis and >90% confidence [book pp.164-166].
+- The 7% drop of October 1997 vs 1.3-point Dow move: significance ratio "less than one millionth" [book p.166].
+- Figure 11.1/11.2: unfiltered data vs smoothing-kernel-cleaned data — brain cannot smooth by itself [book pp.166-167].
+- Gamblers' ticks: Taleb's own cab-entrance ritual, same-tie repetition, glasses-luck association; gambling defined as "an activity where the agent gets a thrill when confronting a random outcome"; world-class probability expert consulting a fortune teller before large positions and expensing it [book pp.176-178].
+- Skinner 1948: randomly-fed pigeons each developed idiosyncratic hard-wired rituals → human causal-link bias; felix qui potuit cognoscere causas makes hypothesis rejection emotionally hard [book pp.178-179].
+- Pyrrho chased by the ox: even the philosopher of equanimity "found it sometimes difficult to rid himself of his humanity" [book pp.179-180].
+- Taleb's performance-report rule: after a $100,000 gain, 2% probability strategy-is-profitable vs 98% noise; $1,000,000 gain ⇒ 99% profitable — yet emotions leap at noise; hence access is denied until thresholds [book p.180].
+- Smoking nurses outside Memorial-Sloan Kettering: knowing 1-in-3 lung-cancer odds does not change behavior — knowledge ≠ execution [book p.181].
+- Carneades in Rome (155 BC): argued for justice one day, refuted it the next; Cato expelled the ambassadors; skepticism → probability as graded belief (Korax, Gorgias, sixth-century BC Syracuse legal rhetoric) [book pp.183-184].
+- Cicero guided by probability, free to contradict himself; Paris 1968 graffiti "We demand the right to contradict ourselves!" [book pp.184-185].
+- Monsieur de Norpois (Proust): forgetting past opinions treated as shame — yet traders should be Norpoises; Nigel Babbage buys a currency hours after calling it weak; Soros's tennis partner Georgi Saulos: bearish → market rallies → "We made a killing... I changed my mind. We covered and went very long" [book pp.185-187].
+- Painting test for path dependence of beliefs ($20,000 → $40,000: would you buy it now?) [book p.187].
+- Rationality as amygdala defect: "purely rational behavior on the part of humans is a sign of a defect... the subject is, literally, a psychopath" — could Soros be a genetic anomaly? [book p.187]
+- Markowitz risk-measurement critique: Nobel (Swedish central bank prize) for computing future risk assuming known rules — "the game is not a deck of cards (we do not even know how many colors there are)"; LTCM (Merton & Scholes) collapsed summer 1998, made "absolutely no allowance... for the possibility of their not understanding markets"; the collapse birthed Taleb's Empirica as capital flowed to crisis hunters [book pp.188-189].
+- LTCM denial: principals blamed "vultures" instead of updating — "how did they know it was a rare event?" (problem of induction abused as excuse) [book p.189].
+- Science from funeral to funeral; doctoral theses are "defended" — scientists act like defense lawyers [book p.190].
+- Montherlant, Zeno of Kitium, Seneca: stoicism = "the attempt by man to get even with probability"; not the stiff upper lip — emotions allowed, dignified conduct required; Cavafy's "The God Abandons Antony" read at Jackie O.'s funeral (the poem advises Antony: no denial, no empty hopes, no coward's complaints) [book pp.191-194].
+- Personal-elegance protocol: "Dress at your best on your execution day"; be courteous to your assistant when losing money; "less business, but same attitude" (Camille Abousleiman) [book pp.194-195].
+- Epilogue: Nero beat the 28% odds, got rich in the 2000-odd crash window, took up a helicopter to beat London traffic — "the helicopter crashed as he was landing it near Battersea Park on a windy day... In the end the black swan got its man" [book pp.196-197].
+- Chapter-abstract anchors (chapter openers): Ch.1 social pecking order & concealed rare event [book p.11]; Ch.2 alternative histories & counterintuitive truths [book p.26]; Ch.3 Monte Carlo as metaphor, "Age is beauty... the new and the young are generally toxic" [book p.40]; Ch.4 Monte Carlo-generated nonsense, science wars [book p.60]; Ch.5 two rare events case study, "Life is not continuous" [book p.68]; Ch.6 skewness, "bull and bear have limited meaning outside of zoology", epistemological opacity [book p.84]; Ch.7 "chromodynamics of swans", Pascal's wager [book p.98]; Ch.8 three survivorship illustrations [book p.116]; Ch.9 coincidences, lucky-vs-competent [book p.126]; Ch.10 nonlinearities [book p.142]; Ch.11 probability blindness [book p.148]; Ch.12 gamblers' ticks [book p.174]; Ch.13 probability & skepticism [book p.182]; Ch.14 stoicism and personal elegance [book p.191]; Part II intro: the three bias families — (a) survivorship biases, (b) luck as the reason for extreme success, (c) biological inability to understand probability [book pp.112-115]; Part III intro: Odysseus tied to the mast = tricks, not willpower [book pp.170-171]; Prologue: 99.9% of past performance may be chance; trading = the world where luck/skill confusion is most prevalent [book pp.1-5].
+
+## Tables / Numbers (every concrete number with context + page)
+- Table P.1 distinctions list — see Definitions [book pp.2-3].
+- 99.9% of an excellent strategy/trader's past performance "attributable to chance, and chance alone" (rhetorical claim, Prologue) [book p.4].
+- Prop traders receive 7%-12% of profits generated [book p.14].
+- Nero's income range $300,000-$2,500,000/yr; saves ~$500,000/yr after-tax from ~$1,000,000 average income [book p.14].
+- Nero: 39 years old, 14 years in the business; max-loss cap ≈ $1,000,000 [book pp.15-16].
+- 1993 flat year (capital reduced); fall 1994 worldwide bond crash (surprise Fed tightening) blew up competitors [book pp.14-15].
+- John ≥10× Nero's income; ~5 years junior [book p.19].
+- Kahneman/Tversky pecking-order study: $70,000-vs-$60,000 preferred over $80,000-vs-$90,000 [book p.20].
+- Option sellers blown up in 1987, 1989, 1992, and 1998 [book p.20].
+- Dentist neighbor: 8 hours/day drilling teeth over 35 years; lottery win = 1 in 1,000,000 life-paths [book pp.24-25].
+- Russian roulette: $10,000,000 prize; 1 bullet, 6 chambers; 5 of 6 histories enrich, 1 obituary; 25-year-olds playing yearly rarely survive to 50; Monte Carlo variant with 500-chamber barrel [book pp.27, 43].
+- Wall Street career of Taleb: 15 years encountering executives judged "results delivered in a random manner" [book p.27].
+- Table 3.1 (probability of making money at different scales; 15% expected excess return, 10% vol): 1 year 93%; 1 quarter 77%; 1 month 67%; 1 day 54%; 1 hour 51.3%; 1 minute 50.17%; 1 second 50.02% [book p.57].
+- Dentist's daily emotional ledger: 8 trading hours/day → 241 pleasurable vs 239 unpleasurable minutes; yearly 60,688 vs 60,271 [book p.57].
+- 20-year horizon: 19 pleasant yearly surprises per 1 unpleasant (at 93%/yr) [book p.58].
+- Noise:signal ratio — 0.7:1 (year), 2.32:1 (month), 30:1 (hour), 1796:1 (second) [book p.58].
+- Negative-pang asymmetry: up to 2.5× the positive [book p.59].
+- 95% of Taleb's day free to think/read/research [book p.46].
+- Monte Carlo engine: a million sample paths per minute [book p.46].
+- 68% of sample paths within ±10% of the 15% return (5%-25%); 95% within −5%-35% (1σ/2σ normal bands) [book p.56].
+- Shiller's 1981 paper on market volatility (dividends proxy) [book pp.53-54].
+- Renaissance Italy: identical life-insurance pricing for men in their 20s and 50s [book pp.55-56].
+- Vienna Circle founded 1930s; Einstein's 1905 Brownian-motion paper; Keynes' Treatise on Probability (and Keynes blew up trading after excessive opulence) [book pp.45, 60-61].
+- Table 6.1 (asymmetric bet): A: 999/1,000 → +$1 (expectation $0.999); B: 1/1,000 → −$10,000 (expectation −$10.00); total expectation −$9.001 [book p.85].
+- Table 6.2 (skewed market call): up 70% × +1% = +0.7; down 30% × −10% = −3.00; total −2.3 [book p.88].
+- Jim Rogers/SEC study: "90 percent of all options expire as losses"; counterfactual 50× payoff on the 10% winners [book p.90].
+- Mortgage portfolio surprise: −40% realized vs −4% worst-case expectation [book p.94].
+- Russian ruble investors lost close to 97% (summer 1998) [book p.95].
+- Confidence scaling: n-fold sample size → √n knowledge; 20 vs 10 drawings → ×1.41 (√2) [book p.96].
+- Hume/Mill black swan formulation; Statement A 4,000 white swans; Bush: 55 years, ~16,000 observations without dying [book pp.100, 102].
+- "Accidents closer to home": ~20% of accidents within a 12-mile radius ≈ 20% of driving time [book p.101].
+- Carlos: hired 1992; cumulative earnings ~$80,000,000 (1992-97); lost $300,000,000 in summer 1998; averaged down ~$52; June: +$60M→+$20M ytd (would be +$100M on recovery); July RPB $43, ytd −$30M; personal $5,000,000 (~half net worth) in Russia Principal Bond; claimed floor "$48"; Aug: 30s → 20s → below $10 [book pp.70-73].
+- John: 7 years on Street by age 35; Pace Graduate Business School; 20% profit-share contract; 10% bond yield vs 5.5% borrowing = 4.5% differential; >$3,000,000,000 face value; Henry's pay $50,000→$600,000 in 3 years; revenues ~doubled yearly; final bonus $10,000,000 pretax (~$5,000,000 tax); net worth $1,000,000 at 32 → $16,000,000 at 35; $14,000,000 kept in business → $50,000,000 portfolio with $36,000,000 borrowed; wiped out in days (summer 1998); employer: earned ~$250,000,000 over 7 years, lost >$600,000,000 in days; event probability per Henry: 1 in 10^24 years ("ten sigma"), doubled = 2 in 10^24; residual net worth ~$1,000,000 (envy of 99.9% of humanity) [book pp.74-78].
+- Julian Robertson closed shop in 2000 [book p.79].
+- Blow-up waves: 1987 stock crash, 1990 Japan, 1994 bond débacle, 1998 Russia, 2000 Nasdaq [book p.49].
+- Gould: median survival ~8 months; survivors reach ~73.4 years (mortality tables) [book pp.84-85].
+- Monkeys: 5 monkeys (impressive) vs "a billion to the power one billion" (unimpressive) [book p.114].
+- Marc (Ch.8): $500,000/yr; ~1600 SAT; top 0.5% of US population (better than 99.5%); >90% of Harvard classmates; >60% of Yale Law classmates; bottom of Park Avenue co-op sample; book priced $27.95 [book pp.117-120].
+- The Millionaire Next Door correction: lower observed average millionaire net worth by ~50% to debias; a dollar in the average stock grew almost twenty-fold since 1982 [book pp.122-123].
+- Manager cohort math (fair game ±$10,000, fired after any losing year): 10,000 → 5,000 → 2,500 → 1,250 → 625 → 313 (≈3% with 5-year unblemished records) [book p.128].
+- Incompetent cohort (45 black/55 red urn; +$10,000 w.p. 45%, −$10,000 w.p. 55%; expectation −$1,000/round): 4,500 → 2,025 → 911 → 410 → 184 survivors (<2% of cohort) [book pp.128-129].
+- Population-size rule: 10 initial managers → invest half savings; 10,000 → ignore [book p.130].
+- 1994 bond crash: Greenspan surprise interest-rate hike ("harsh New York winter of 1994") [book p.130].
+- Mysterious letter scam: 10,000 names → 5,000 → 2,500 → ... → 500 finalists → 200 victims; cost = a few thousand dollars of postage [book p.131].
+- Adverse selection: searching 10,000 managers → 2/100 chance of a spurious survivor; answering your doorbell → ≈100% [book p.132].
+- Birthday paradox: 1/365.25; 23 people → ~50% [book p.132].
+- Small-world encounters: several-thousand-fold more probable than the specific-person version [book pp.132-133].
+- Evelyn Adams: NJ lottery twice, 1 in 17 trillion; Diaconis & Mosteller: 30-to-1 that someone somewhere does it [book p.133].
+- Backtest example: NASDAQ +1.83% above prior-week average (retuned to 1.2%); Sullivan, Timmerman & White 1999 (Journal of Finance) [book pp.134-135, 196].
+- Omega TradeStation: "tens of thousands of traders" [book p.136].
+- Earnings cohort: 10,000 companies ≈ risk-free → 5,000 stars yr1 → 1,250 stars after 3 years [book p.137].
+- Vitamins testimonial price $14.95 [book p.138].
+- Pearson: millions of roulette runs, July 1902, non-randomness at error < 1 in a billion [book p.139].
+- Cancer-cluster grid: 16 darts, 16 sub-squares, expected 1 dart/square; exact uniform spread "exceptionally rare" [book p.140].
+- Machiavelli: luck ≥50% of life outcomes [book p.126].
+- Fair-bet linear combination: $1,000 staked, 50% of $0 and 50% of $2,000 → expectation $1,000 [book p.150].
+- Nero's diagnosis: age 35; "72% 5-year actuarially adjusted survival rate" (= 28% death); cure pronounced after 3-5 years without clinical manifestations (closer to 3 at his age); he beat the odds [book pp.150-151, 196].
+- Human species ~130,000 years (mostly African savannah); "civilized" man ~8,000 years (Fertile Crescent strip "from Southeastern Syria to Southwestern Mesopotamia"); settlement example 3,000 years ago [book pp.153-154].
+- O.J. trial numbers: ≥4 LA residents with matching DNA characteristics; "10% of men who brutalize wives murder them" vs 50% of wife-murders committed by previously battering husbands; 1/500,000 blood-evidence innocence; joint probability 1/100,000 × 1/100,000 = 1/10,000,000,000; compounded odds "several trillion trillion" [book pp.155-156].
+- Disease test: 5% false positives; prevalence 1/1,000; doctors answer 95%; correct ≈2% = 1 in 51 (1 true + ~50 false positives per 1,000; test "95% accurate"); <1 in 5 professionals correct [book pp.159-160].
+- Call-option example: stock $100; strike $110, 1 month; premium $1; ~90% expire worthless, ~10% worth avg $10 → EV $1 [book p.160].
+- Fluorouracil: survival 21/100 → 24/100 (+3 points, possibly noise) [book p.162].
+- Average stock −40% from high vs market −10% from high (CNBC fallacy) [book p.163].
+- Life expectancy: 73 years at birth; at 73 (good health) ~9 more years; at 82 ~5 more; positive even at 100; surgery-parody: 1% mortality, 99th patient [book pp.163-164].
+- Bloomberg headlines: Dow +1.03 (<0.01% of 11,000); dollar −0.12 vs yen; cyclist margin 1 second / 1.3 seconds over 3,000 miles; hospitals 52% vs 48% boys [book p.165].
+- Significance thresholds: factor confidence <90% → story dead; 2% move ≈ 4× the significance of 1% (square law); Dow 1.3 points < 10⁻⁶ of the October 1997 7% drop [book p.166].
+- Weather-packing confidence intervals: 60°±10 (Arizona), 60°±30 (Chicago), 60°±500 (alien planet) [book p.168].
+- Smoker stat: lung cancer strikes 1 in 3 smokers [book p.181].
+- P&L inference thresholds: +$100,000 → 2% profitable / 98% noise; +$1,000,000 → 99% profitable [book p.180].
+- Carneades in Rome 155 BC; Korax sixth-century BC Syracuse; Paris 1968 graffiti [book pp.183-185].
+- Soros gave Jean-Manuel Rozan $20,000,000 (late 1980s) to start a trading company, then pulled it without explanation [book pp.186-187].
+- Painting test: bought $20,000, now worth $40,000 [book p.187].
+- LTCM: summer 1998 near-collapse; principals Robert Merton & Myron Scholes (Nobel Memorial — granted by Swedish central bank, not Nobel's will) [book pp.188-189].
+- Scientist stamina: 18-hour doctoral-thesis days [book p.190].
+- Nero's helicopter: 5 hours in Friday London traffic West from the City to the Cotswolds; crash on landing near Battersea Park, windy day, alone aboard [book p.197].
+- Notes/references captured (book p.196-197): Dryden translation of Plutarch's Lives; Fukuyama 1992 The End of History; Dawkins 1990 The Selfish Gene; Sokal 1996 Social Text hoax; monash.edu.au (Dada Engine); Magee 1997 Confessions of a Philosopher; Hacohen 2001 Karl Popper, The Formative Years; Sullivan, Timmerman & White 1999 JF; Corielli (Bocconi) on meta-analysis; Bennett 1998 Randomness (Harvard UP); Damasio 1995 Descartes' Error; Ledoux 1998 The Emotional Brain; Rozan 1999 Le fric.
+- Front matter: Taleb founder of Empirica Capital LLC (crisis-hunting fund); fellow at Courant Institute (NYU); MBA Wharton, Ph.D. Paris-Dauphine; inducted Derivatives Strategy Hall of Fame Feb 2001; author of Dynamic Hedging (Wiley 1997) [pdf p.2].
+- Preface method rules: write only what was personally witnessed or independently developed; everything that "remotely felt like work was out" [book p.xiii, pdf p.6].
+
+## Doctrine mapping (gate-engine / journal / risk-manager / onboarding)
+- **gate-engine (strategy/validation gates)** — survivorship bias → never evaluate a rule/manager without the initial-cohort size and culling rule (10 vs 10,000 managers; fired-after-losing-year cohorts, [book pp.114-115, 128-130]); data snooping/backtest overfitting → the backtester chapter is the direct ancestor of deflated-SRPC thinking: try-until-it-works inflates the max statistic (NASDAQ 1.83% example; Sullivan-Timmermann-White, [book pp.134-136]); birthday-paradox coincidence inflation → multiple-testing corrections ([book pp.132-133]); stationarity problem → regime-shift gates before trusting any time-series parameter ([book p.97]); Lucas critique → public patterns arbitrage away ([book p.98]); anti-overfit doctrine: data may refute, never confirm ([book p.101]).
+- **journal (trade journal / review cadence)** — noise-vs-signal Table 3.1 → review performance at low frequency (monthly/quarterly, never per-minute; 60,688 vs 60,271 emotional minutes, [book pp.57-58]); performance-report threshold rule — deny yourself P&L access below significance thresholds ($100k=2% skill, $1M=99%, [book p.180]); journal judgments by expectation not frequency (Table 6.1/6.2, [book pp.85, 88]); path-dependence-of-beliefs test in journal reviews (painting test, [book p.187]); record falsification conditions per trade (Popper, [book pp.106-107]); log the "alternative histories" cost of every decision ([book p.26]).
+- **risk-manager (tail guards)** — blow-up definition + Nero's $1M absolute loss cap scaled to yearly profits ([book pp.15-16]) → DD-ladder/kill-switch sizing; stop loss = "protection from the black swan", predetermined exit ([book p.110]); Pascal's-wager asymmetry: statistics for entry bets, never for risk management ([book pp.109-110]) → tail guards sized on worst-case, not historical frequency; peso-problem monitoring ("beware of calm waters") and pegged-currency trap ([book pp.93-95]) → gap/news circuit-breaker logic around calm-vol regimes; 10-sigma underestimation (John's Henry, 1-in-10^24) → never trust model-implied tail probabilities, double them and still distrust ([book p.77]); never sell naked options / premium-selling tail = "eat like chickens, bathroom like elephants" ([book pp.15, 161]) → short-vol strategies require kill-switch+cap; "look for the invisible risks of blowup in any portfolio" (Jean-Patrice, [book p.34]) → pre-mortem alternative-history stress tests; risk-manager independence vs false-positive career risk ([book pp.38-39]) → separation of risk authority from P&L authority; sizing caps: no full Kelly-style confidence — Taleb caps losses absolutely "regardless of the probability of such an event" ([book p.15]), i.e., probability-based sizing is subordinate to ruin-avoidance caps.
+- **onboarding (teaching novices)** — Table P.1 confusion taxonomy as day-1 vocabulary ([book pp.2-3]); lucky-fool definition & serotonin feedback ([book pp.1, 22-23]); dentist-vs-rockstar expectation framing ([book pp.24-25]); alternative accounting (roulette $10M ≠ dentist $10M, [book p.28]); skewed-bet arithmetic drills (999/1000×$1 vs 1/1000×$10,000; 70/30 market call, [book pp.85, 88]); median-is-not-the-message for skewed outcomes ([book pp.84-85]); disease-test base-rate drill (2% not 95%, [book pp.159-160]); gerontocracy: respect survived experience over recent P&L ([book p.55]); fool-traits checklist ([book pp.78-80]); emotional-design warnings: probability blindness, gamblers' ticks, Skinner pigeons ([book pp.151-160, 176-179]); tricks-not-willpower doctrine (wax in ears, mute TV, no chocolate at desk, [book pp.170-181]).
+
+## Open questions
+- Precise Monte Carlo parameters Taleb used for the dentist's Table 3.1 (assumed GBM with 10% annual vol; per-scale probabilities are implied, not shown derivable) — recompute to validate [book pp.56-57].
+- "Ten sigma" phrasing: Henry's 1-in-10^24 figure implies ~50σ under a unit normal, or is a rhetorical multiplier — exact model unstated [book p.77].
+- OCR gap: pdf p.13/Part-title pages and several chapter-opener pages are OCR-garbled ("FIV]", "eos", "MONKEYS ON TYPEWRITE", "Wax IN My Ears - Livinc WITH RANDOMITIS") — titles restored from ToC; quote-level fidelity for those halves is low [pdf pp.6, 44, 65, 94].
+- Chapter 14 and Epilogue are barely inside the page range (pdf 105-108): the Jackie O./stoic material is fully captured, but the Notes' footnote text for citations 8-13 relies on the numbered list OCR [book pp.196-197].
+- No explicit position-sizing formula (Kelly) appears in this range — the "never full Kelly" mapping is doctrinal inference from Nero's absolute cap and Pascal's-wager asymmetry, not a textual Kelly discussion (Kelly is treated in Taleb's Dynamic Hedging / later works).
+- Whether "alternative accounting" has a formal portfolio construction behind it is deferred by Taleb to Monte Carlo intuition only — no closed form given [book pp.28, 44].
+
+## Recall anchors (10 micro-summaries with page cites)
+1. **Table of Confusion**: the whole book is left-column (luck, noise, stochastic, induction) mistaken for right-column (skill, signal, determinism, deduction); misreading right-as-left is cheap, left-as-right is costly [book pp.2-4].
+2. **Alternative histories/alternative accounting**: judge decisions by unplayed histories; $10M from Russian roulette ≠ $10M from dentistry; reality's roulette has thousands of unobservable chambers [book pp.26-29].
+3. **Observation-frequency table (dentist)**: 15%/10% vol investor: 93% positive year but 50.02% positive second; noise:signal 0.7:1 yearly → 1796:1 per second; watch rarely or be emotionally bled (2.5× negative-pang asymmetry) [book pp.56-59].
+4. **Carlos & John case studies**: dip-buyers perfectly fit to the 1992-98 bull cycle — $80M earned/$300M lost; $16M→$1M via $36M leverage; model odds 1-in-10^24 ("ten sigma") blown through in days; richest = worst-fit-to-next-cycle (cross-sectional problem) [book pp.68-79].
+5. **Skewed-bet arithmetic**: 999/1000 × $1 − 1/1000 × $10,000 = −$9.001 expectation — frequency is irrelevant, magnitude rules; 70% up 1% / 30% down 10% ⇒ be "bearish" while bullish [book pp.85-88].
+6. **Survivorship engine**: fire half of 10,000 coin-flip managers yearly → 313 "great" 5-year track records from pure luck; with a −$1,000/round negative edge → 184 survivors (<2%); always ask the initial population size [book pp.128-130].
+7. **Induction/black swan**: no number of white swans proves whiteness; one black swan refutes; Popper: theories are only falsified or not-yet-falsified; Pascal's wager for traders — statistics for entries, never for risk; stop loss = black-swan protection [book pp.100-110].
+8. **Coincidence/dating biases**: 23 people → 50% shared birthday; letters scam 10,000→200 victims; lottery-twice = 30:1 someone somewhere; data snooping guarantees spurious patterns (NASDAQ 1.83% rule; TradeStation night-testers) [book pp.131-136].
+9. **Base-rate blindness in experts**: disease test (5% FP, 1/1,000 prevalence) → true positive ≈2%, yet 95% is the doctors' answer (<1 in 5 correct); O.J. trial joint-probability butchery; option worth $1 misjudged as 0 because most-likely ≠ expected [book pp.155-161].
+10. **Tricks over willpower**: brain knows noise/signal, heart does not — deny P&L access below thresholds, mute the TV, pre-commit exits, wear wax; "The only article Lady Fortuna has no control over is your behavior"; even Nero's surviving the cancer odds ended under a black swan (helicopter, Battersea Park) [book pp.170-195, 196-197].
