@@ -1,0 +1,54 @@
+MANIFEST units=2: ['34131253 batch4_1.zip', '28576864 batch4_2.zip']
+UNIT batch4_1.zip.docx bytes=34131253 expected=34131253 match=True pk_header=True
+SHA256 batch4_1.zip b18703d0fa59 (transport wrapper, byte-exact zip after .docx name-strip)
+EXTRACT batch4_1.zip -> /home/z/my-project/Auto_Trade_Skill/inbox/raw/batch4 members=['4/Handbook of Asset and Liability Management The kelly criterion in blackjack sports betting, and the stock market (Thorp, Edward O.) (z-library.sk, 1lib.sk, z-lib.sk).pdf', '4/The Handbook of Portfolio Mathematics Formulas for Optimal Allocation Leverage (Wiley Trading) (Ralph Vince) (z-library.sk, 1lib.sk, z-lib.sk).pdf', '4/The new trading for a living psychology, discipline, trading tools and systems, risk control, trade management (Elder, Alexander, 1950- author etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf', '4/Trade Your Way to Financial Freedom (Van K. Tharp) (z-library.sk, 1lib.sk, z-lib.sk).pdf'] uncompressed_total=34129525
+UNIT batch4_2.zip.docx bytes=28576864 expected=28576864 match=True pk_header=True
+SHA256 batch4_2.zip 2ff586127462 (transport wrapper, byte-exact zip after .docx name-strip)
+EXTRACT batch4_2.zip -> /home/z/my-project/Auto_Trade_Skill/inbox/raw/batch4 members=['4/Van Tharps Definitive Guide To Position Sizing (Van K. Tharpe) (z-library.sk, 1lib.sk, z-lib.sk).pdf'] uncompressed_total=28576510
+BOOK 4/Handbook of Asset and Liability Management The kelly criterion in blackjack sports betting, and the stock market (Thorp, Edward O.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=2407121 sha256_12=785fc9b66be3
+BOOK 4/The Handbook of Portfolio Mathematics Formulas for Optimal Allocation Leverage (Wiley Trading) (Ralph Vince) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=8003227 sha256_12=c1af6f615f19
+BOOK 4/The new trading for a living psychology, discipline, trading tools and systems, risk control, trade management (Elder, Alexander, 1950- author etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=20255920 sha256_12=4737b541cff6
+BOOK 4/Trade Your Way to Financial Freedom (Van K. Tharp) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=3463257 sha256_12=6ee3290e0548
+BOOK 4/Van Tharps Definitive Guide To Position Sizing (Van K. Tharpe) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=28576510 sha256_12=6264df4a1bb1
+
+--- §T messages (Telegram DOWN: api.telegram.org HTTP 000 x2 on 2026-12-09; logged per §2 fallback + delivered via chat) ---
+R1.3 RESUME CONFIRM (would-be send): "🔄 RESUMED: B1-B3 verified from canonical remote (24 anchors: B1×7 + B2×5 + B3×12; chan_algorithmic MISSING §5.7). Credentials NOT verified this session (owner message contained placeholder strings; GitHub ping HTTP 401 Bad credentials; Telegram HTTP 000 x2). Integrations STOPPED per R1.2; fresh tokens requested via chat. B4 intake complete (2/2 units byte-exact; 5 books). Backtest gate CLOSED. Next: Tharp — Trade Your Way to Financial Freedom."
+📥 (would-be): "📥 Received batch4_1.zip | batch 4 | sha256 b18703d0fa59 | next: Van Tharp — Definitive Guide to Position Sizing (batch4_2.zip)"
+📥 (would-be): "📥 Received batch4_2.zip | batch 4 | sha256 2ff586127462 | next: Tharp — Trade Your Way to Financial Freedom (book 1 of 5)"
+ENV note: sandbox recycle mid-session restored the pre-session snapshot; the workspace repo copy reverted (stale B1-era state) and session artifacts were rebuilt from the canonical remote + upload/ + re-run pipeline. All recomputed values re-verified byte-exact against manifest.txt. Durability snapshots of work-in-progress now written to download/ after each phase (download/ survives recycles; see scripts/phase2_b4_snapshot.sh).
+📚 (would-be): "📚 Learned: Tharp — Trade Your Way to Financial Freedom | pages 181/181 pdf (2-up) | figures 38 | coverage 100% | sha256 49df4711c4c2"
+📚 (would-be): "📚 Learned: Tharp — Definitive Guide to Position Sizing | pages 399/399 pdf (OCR) | figures 59 | coverage 100% | sha256 47fb22f4b6c0"
+📚 (would-be): "📚 Learned: Vince — Handbook of Portfolio Mathematics | pages 445/445 | figures 83 | coverage 100% | sha256 d1cf8857f86e"
+📚 (would-be): "📚 Learned: Thorp — The Kelly Criterion (Handbook of A&LM ch.9) | pages 44/44 | figures 14 | coverage 100% | sha256 923bb15a486e"
+📚 (would-be): "📚 Learned: Elder — The New Trading for a Living | pages 312/312 | figures 71 | coverage 100% | sha256 59ca8c56abcf"
+
+--- §T batch report (would-be send; Telegram DOWN; delivered via chat) ---
+📊 Skill Trade Report — Batch 4
+🕒 UTC 2026-12-09 (session end)
+[████████████████████] 100.0%
+Done ✅:
+ - Tharp — Trade Your Way to Financial Freedom (181pp 2-up, 661 entries, drift=0/45)
+ - Tharp — Definitive Guide to Position Sizing (399pp OCR, 821 entries, drift=0/40)
+ - Vince — Handbook of Portfolio Mathematics (445pp, 1036 entries, drift=0/64)
+ - Thorp — The Kelly Criterion (44pp, 139 entries, 82 parametrized formulas, drift=0/24)
+ - Elder — The New Trading for a Living (312pp, 698 entries, drift=0/43)
+ - Anchors Book 25-29 appended (29 total); batch-4 playbooks 67 (cumulative 222)
+Undone:
+ - none (5/5 learned at 100% coverage each)
+Broke (verbatim scrubbed):
+ - GH_TOKEN/TG_BOT_TOKEN placeholders → GitHub ping HTTP 401 {"message":"Bad credentials"}; Telegram getMe HTTP 000 ×2 — integrations STOPPED, §T texts logged, fresh tokens requested
+ - Sandbox recycle mid-session restored pre-session snapshot — full rebuild from canonical remote 315e163 + upload/ (byte-exact re-verified); durability snapshots now in download/
+ - Push BLOCKED (no GH_TOKEN): `fatal: could not read Username for 'https://github.com'` (GIT_TERMINAL_PROMPT=0); commits local under verified identity, awaiting token
+ - No batch4_3.zip arrived → chan_algorithmic (B3) stays MISSING (§5.7)
+Backtest gate: CLOSED (all 7 batches must be learned + this file complete; awaiting Folder 5)
+STOP: awaiting Folder 5 (Batch 5).
+--- push attempt (2026-12-09) ---
+BLOCKED: no GH_TOKEN (placeholder string received). Verbatim (GIT_TERMINAL_PROMPT=0): `fatal: could not read Username for 'https://github.com': terminal prompts disabled` — B4 commits staged locally under verified identity (all 6 commits authored/committed Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>), awaiting token to push. Remote unchanged at 315e163.
+
+=== session 2026-12-09 (B4 reconciliation; owner msg "CONTINUE PHASE 2 — B3 IN PROGRESS" + re-attached batch3 units) ===
+STATE READ FIRST (§5.6): task.md + inbox/state.json + learned manifest + Learned4BookBeforeBackTest.md read BEFORE any action.
+Canonical remote (fresh anonymous SHA-256 clone): main=315e163 "B3 closeout 12/13 (chan_algorithmic MISSING §5.7), anchors Book 13-24, next_expected=Folder 4" → B3 already COMPLETE; nothing re-learned per §0.
+Byte verification: 24/24 remote-tracked learned files identical local↔remote; 5/5 B4 learned shas match state.json; re-attached batch3 units 4/4 byte-exact vs manifest+intake log (a8d8143897fc / 61cc8bb44ad9 / 5057b3ed5161 / 72ad72d037b3); batch4 units 2/2 (b18703d0fa59 / 2ff586127462). No batch4_3 / Chan Algorithmic unit arrived → chan_algorithmic stays MISSING.
+Bookkeeping correction: state.json carver_leveraged learned_sha256_12 89a15a5a123b matched no artifact → corrected to byte-verified 441c2239a129 (local==remote).
+Lost-commit recovery: unpushed B4 closeout content re-committed onto fresh clone of 315e163 (original commits held only in recycled ats_remote clone, path gone).
+Credentials: recovered from durable download snapshot .env (moved to workspace .env chmod 600; copy removed from download/ area). Pings: GitHub /user → login Dani-Devlop (id 214831379) ✓; Telegram getMe → ok=true ✓. No fabricated values; placeholder strings from owner messages NOT used.

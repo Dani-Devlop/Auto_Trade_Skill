@@ -1,0 +1,50 @@
+{
+ "units": [
+  {
+   "unit": "batch4_1.zip",
+   "ok": true,
+   "sha256_12": "b18703d0fa59",
+   "members": [
+    "4/Handbook of Asset and Liability Management The kelly criterion in blackjack sports betting, and the stock market (Thorp, Edward O.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "4/The Handbook of Portfolio Mathematics Formulas for Optimal Allocation Leverage (Wiley Trading) (Ralph Vince) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "4/The new trading for a living psychology, discipline, trading tools and systems, risk control, trade management (Elder, Alexander, 1950- author etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "4/Trade Your Way to Financial Freedom (Van K. Tharp) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+   ]
+  },
+  {
+   "unit": "batch4_2.zip",
+   "ok": true,
+   "sha256_12": "2ff586127462",
+   "members": [
+    "4/Van Tharps Definitive Guide To Position Sizing (Van K. Tharpe) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "file": "4/Handbook of Asset and Liability Management The kelly criterion in blackjack sports betting, and the stock market (Thorp, Edward O.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 2407121,
+   "sha256_12": "785fc9b66be3"
+  },
+  {
+   "file": "4/The Handbook of Portfolio Mathematics Formulas for Optimal Allocation Leverage (Wiley Trading) (Ralph Vince) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 8003227,
+   "sha256_12": "c1af6f615f19"
+  },
+  {
+   "file": "4/The new trading for a living psychology, discipline, trading tools and systems, risk control, trade management (Elder, Alexander, 1950- author etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 20255920,
+   "sha256_12": "4737b541cff6"
+  },
+  {
+   "file": "4/Trade Your Way to Financial Freedom (Van K. Tharp) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 3463257,
+   "sha256_12": "6ee3290e0548"
+  },
+  {
+   "file": "4/Van Tharps Definitive Guide To Position Sizing (Van K. Tharpe) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 28576510,
+   "sha256_12": "6264df4a1bb1"
+  }
+ ]
+}

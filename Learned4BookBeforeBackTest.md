@@ -285,3 +285,40 @@ raw books are never committed.
 - coverage 100% page accounting (chunks: 8); recall audit drift=0 over 80 summaries
 - artifacts: docs/research/learned/kaufman_systems.md · _chunks/kaufman_systems/ · audits/kaufman_systems.md · synthesis/kaufman_systems.md
 - playbook candidates (8, candidate status): KS-DONCHIAN-ADAPT, KS-OSC-FADE, KS-DIVERGENCE, KS-KAMA-ER, KS-TRIPLE-SCREEN, KS-KURTOSIS-SKEW, KS-SHOCK-AUDIT, KS-GASP-ALLOC
+
+## Book 25 - tharp_trade_your_way: Trade Your Way to Financial Freedom (Van K. Tharp) - LEARNED 2026-12-09
+- source sha256 6ee3290e0548... · pages 181 pdf (2-up scan -> ~343 book pages; BOOK-page cites via calibrated LEFT=2*pdf-20/RIGHT=2*pdf-19) (176 actionable, skipped listed in learned file) · distilled entries 661 · figure notes 38 · needs_ocr 10
+- coverage 100% page accounting (chunks: 3); recall audit drift=0 over 45 summaries (6 corrections)
+- artifacts: docs/research/learned/tharp_trade_your_way.md · _chunks/tharp_trade_your_way/ · audits/tharp_trade_your_way.md · synthesis/tharp_trade_your_way.md
+- book thesis: a trading system is a business of expectancy x opportunity x position sizing — Holy Grail is inside (R-multiple thinking); entries are the least important component; expectancy (mean R) with enough opportunity beats win-rate worship; sizing models decide ruin or survival; discipline over prediction.
+- playbook candidates (14, candidate status): TY-01 TY-02 TY-03 TY-04 TY-05 TY-06 TY-07 TY-08 TY-09 TY-10 TY-11 TY-12 TY-13 TY-14 (named in synthesis: expectancy checklist gate, 55% entry-reliability test, NR setup, volatility breakout, noise-estimate stop, scaling-out-is-reverse-sizing warning, Models 1-4 sizing, etc.)
+
+## Book 26 - tharp_position_sizing: Van Tharp's Definitive Guide to Position Sizing (Van K. Tharp) - LEARNED 2026-12-09
+- source sha256 6264df4a1bb1... · pages 399 pdf (book ~ pdf-19; scanned, full OCR) (352 actionable, skipped listed in learned file) · distilled entries 821 · figure notes 59 · needs_ocr 70 (appendix screenshots + garbled table pages, (ocr?) flags)
+- coverage 100% page accounting (chunks: 4); recall audit drift=0 over 40 summaries (7 corrections)
+- artifacts: docs/research/learned/tharp_position_sizing.md · _chunks/tharp_position_sizing/ · audits/tharp_position_sizing.md · synthesis/tharp_position_sizing.md
+- book thesis: objectives drive sizing method; R-multiples + expectancy/SD = SQN system quality; percent-risk sizing via CPR with portfolio-heat governance; SQN and ruin tables set safe risk ceilings; martingale-family models (incl. naive Kelly/optimal-f use) belong on the avoid-list.
+- playbook candidates (15, candidate status): TPS-AVOID-LIST TPS-CPR TPS-FRPS-MAXDD TPS-HEAT-GOVERNANCE TPS-MC-VALIDATION TPS-MM-SPLIT TPS-PCTRISK-CAPS TPS-R-BOOK TPS-RDD-SIZING TPS-REBALANCE-SQN TPS-REGIME-SQN TPS-SCALE-OUT-MONITOR TPS-SQN-GATE TPS-TWOTIER TPS-VOL-EXPOSURE
+
+## Book 27 - vince_portfolio_math: The Handbook of Portfolio Mathematics (Ralph Vince) - LEARNED 2026-12-09
+- source sha256 c1af6f615f19... · pages 445 pdf (book ~ pdf-23) (414 actionable, skipped listed in learned file) · distilled entries 1036 · figure notes 83 · needs_ocr 7
+- coverage 100% page accounting (chunks: 4); recall audit drift=0 over 64 summaries (8 corrections)
+- artifacts: docs/research/learned/vince_portfolio_math.md · _chunks/vince_portfolio_math/ · audits/vince_portfolio_math.md · synthesis/vince_portfolio_math.md
+- book thesis: reinvestment turns arithmetic into geometric growth; optimal f maximizes TWR but its historical DD >= f property makes raw optimal f untradeable; portfolios are solved jointly in leverage space; the drawdown-constrained new model (maximize growth s.t. RD(b) <= tolerance) is the practical allocator.
+- playbook candidates (13, candidate status): VP-CORR-GUARD VP-DC-ALLOC VP-DD-BUDGET VP-DEPENDENCY-DEFAULT VP-F-SIZING VP-GRADIENT-SWITCH VP-HORIZON-T VP-LIQUIDITY-DEFAULT VP-MARGIN-CAP VP-ME-GATE VP-SCENARIO-GATE VP-SPLIT-EQUITY VP-WEIGHT
+
+## Book 28 - thorp_kelly: The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market (Edward O. Thorp) - LEARNED 2026-12-09
+- source sha256 785fc9b66be3... · pages 44 pdf (book pp.385-428) (42 actionable, title/TOC + references skipped) · distilled entries 139 · figure notes 14 · needs_ocr 0 · uploaded 2.4MB file VERIFIED as this paper (no fetch needed)
+- coverage 100% page accounting (chunks: 1); recall audit drift=0 over 24 summaries (5 corrections)
+- artifacts: docs/research/learned/thorp_kelly.md · _chunks/thorp_kelly/ · audits/thorp_kelly.md · synthesis/thorp_kelly.md
+- book thesis: maximize expected log growth; discrete Kelly f* = edge-over-odds (bp-q)/b, continuous f* = (m-r)/s^2; full Kelly carries x^(2/c-1) drawdown law (half-capital prob 1/2) so practitioners trade fractional Kelly 0.5f* <= f < f* (growth loss <= ~25%, ruin prob collapses x^3 at half Kelly); estimation error and joint-distribution requirements are hard constraints.
+- playbook candidates (10, candidate status): TK-half-kelly-band TK-dd-exponent-check TK-edge-shade TK-overbet-ban TK-goal-time-min TK-joint-dist-req TK-waiting-bet-dilution TK-significance-time TK-input-sensitivity TK-no-deploy-extreme
+
+## Book 29 - elder_new_trading: The New Trading for a Living (Alexander Elder) - LEARNED 2026-12-09
+- source sha256 4737b541cff6... · pages 312 pdf (book ~ pdf-18) (257 actionable, skipped listed in learned file) · distilled entries 698 · figure notes 71 · needs_ocr 6
+- coverage 100% page accounting (chunks: 3); recall audit drift=0 over 43 summaries (4 corrections)
+- artifacts: docs/research/learned/elder_new_trading.md · _chunks/elder_new_trading/ · audits/elder_new_trading.md · synthesis/elder_new_trading.md
+- book thesis: trading = mind + method + money; triple-screen orchestrates timeframes (factor-of-5 pairs; weekly trend + daily timing; same-direction = stand aside); Impulse color rules censor counter-trend entries; the 2% rule caps per-trade risk incl. costs, the 6% rule caps monthly loss+open-risk, Iron Triangle A/B converts both into exact position size.
+- playbook candidates (15, candidate status): EL-2pct-6pct-gates EL-atr-trailing-stop EL-cuffing-breakeven EL-divergence-zero-cross EL-false-breakout-divergence EL-impulse-pullback EL-iron-triangle-sizing EL-kangaroo-tail EL-nhnl-spike-bounce EL-nic-second-extreme-stop EL-safezone-stop EL-stairstep-3atr-exits EL-trade-apgar EL-triple-screen-WS-fade EL-value-zone-entry
+
+---
