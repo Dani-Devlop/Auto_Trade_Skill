@@ -730,13 +730,30 @@
     "playbooks": 15,
     "note": "stat-line erratas preserved+flagged: chunk_1b1 actionable 52-recorded vs 24-verified; chunk_1b2 entries 72-vs-80; figure stat flags 18/23, 59/57, 41/32; per-entry grep 838 audit-verified",
     "gate_focus": "G6/G11 intermarket & regime rules"
+   },
+   "menkhoff_cm": {
+    "status": "learned",
+    "reading_order": 4,
+    "pdf_pages": 89,
+    "pages_actionable": 80,
+    "chunks_total": 1,
+    "entries": 167,
+    "figures": 13,
+    "needs_ocr": 1,
+    "coverage": "100%",
+    "source_sha256_12": "dc204925f1ec",
+    "learned_sha256_12": "7322ef427360",
+    "audit": "drift=0 over 24 summaries (1 correction)",
+    "playbooks": 12,
+    "note": "committed PDF verified as BIS Working Paper No 366 (Dec 2011, incl. Andreas Schrimpf; SSRN 1971680) - working-paper version of the JFE article; documented as Errata #1; Table 3 (1,50)-vs-(5,20) and Table A.2 subperiod flags preserved; rule 20 units corrected to annualized per caption",
+    "gate_focus": "R4 rule battery specs"
    }
   },
   "extraction": {
-   "pages_total": 1254,
+   "pages_total": 1343,
    "ocr_pages": 24,
    "note": "per-book figure-page renders in inbox/figures/<id>/ (gitignored, re-derivable from raws)"
   },
-  "batch5_status": "IN PROGRESS: 3/6 items learned @100% coverage; anchors Book 32 (cumulative 32 total); audits drift=0; awaiting remaining books"
+  "batch5_status": "IN PROGRESS: 4/6 items learned @100% coverage; anchors Book 33 (cumulative 33 total); audits drift=0; awaiting remaining books"
  }
 }
