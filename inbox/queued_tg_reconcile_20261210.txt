@@ -1,0 +1,22 @@
+# Queued Telegram messages (reconcile v6) — NOT sent: Telegram integration STOPPED (v6 config TG_BOT_TOKEN is the placeholder "<FRESH TG_BOT_TOKEN>"; getMe -> 404 Not Found)
+# Send these when a valid TG_BOT_TOKEN + OWNER_CHAT_ID are supplied. Retry-once rule applies per send. Never block on send.
+# Owner chat id on file: 2040835005. Prior queued batches: queued_tg_b7.txt (+ earlier batch queues per intake logs).
+
+Skill Trade
+📊 Skill Trade Report
+🕒 2026-12-10 12:31 UTC
+[####################] 100%
+Done ✅:
+- Reconcile §4.1: 9/9 tarballs sha256-verified vs sidecars (b5 1209 · b6 1209 x6 · b7 1209 · b5dup 1210); per-tarball HEAD/anchors/state recorded
+- Reconcile §4.2: CANONICAL chain restored from b7(1209) a26bc12 — 103 commits, 17 ahead of origin/main 9e63cea; .git AND tree restored; identity Dani-Devlop verified on all unpushed commits; snapshot residue committed 5f193cf
+- Reconcile §4.3: divergent duplicate B5 re-run b5(1210) archived as DUPLICATE under docs/research/duplicate_run_b5_20261210/ (365 text files, no .git; commit e53d033); excluded from anchors/state/counts — B5 never double-counted
+- Reconcile §4.4: 42 contiguous anchors + banner "Learned4BookBeforeBackTest.md COMPLETE — 7 batches, 42 anchors" verified; 36/36 learned sha256_12 byte-match state.json; secret scan clean (918 tracked files); zero raw book bytes tracked; git fsck clean
+- §1: .env chmod 600 + gitignored (MT5 read-only creds stored; GH/TG left empty — v6 config held placeholders); pre-commit secret-scan hook installed + passing
+Undone:
+- §4.5 push BLOCKED — 19 local commits (B5/B6/B7 learning chain + reconcile) awaiting a valid GH_TOKEN (v6 config held the placeholder); remote main re-confirmed 9e63cea (B4 closeout, 29 anchors) via git ls-remote
+- §2 Telegram sends BLOCKED — no valid TG_BOT_TOKEN; this report queued for delivery on credential restore per §2
+- Phase 2B validation matrix awaits the exact owner words: START VALIDATION
+Broke:
+- push: remote: Invalid username or token. Password authentication is not supported for Git operations. / fatal: Authentication failed for 'https://github.com/Dani-Devlop/Auto_Trade_Skill.git/' (exit 128)
+- telegram: getMe -> {"ok":false,"error_code":404,"description":"Not Found"} (placeholder token; raw placeholder also rejected: curl (3) Malformed URL)
+Status: learning chain CANONICAL + VERIFIED locally (42 anchors, CLOSED banner) — STOP. Owner: paste fresh GH_TOKEN + TG_BOT_TOKEN, then push completes (remote = 42 anchors + CLOSED) and all queued reports deliver.
