@@ -268,7 +268,7 @@
   "livermore_rso": 1176191,
   "wyckoff_sitr": 223631
  },
- "next_expected": "Owner decision: (a) reply 'START VALIDATION' to open Phase 2B backtest gate, and/or (b) re-supply MISSING batch-7 units (grimes_aasta PDF, ICT transcripts, Wyckoff course) for delta learning; backtest gate per owner message opens only on owner confirmation",
+ "next_expected": "Owner decision: reply 'CONNECT MT5' to open Phase 2C demo bring-up (requires MT5 demo login/server/password re-supply) — OR re-supply MISSING batch-7 units (grimes_aasta PDF, ICT transcripts, Wyckoff course) anytime for anchors 43+",
  "batch3": {
   "intake": {
    "units": {
@@ -1025,5 +1025,71 @@
   "push_bookkeeping": "v6.1 bookkeeping commit pushed on top (see remote HEAD after this commit)",
   "remote_ledger_verified": "anonymous raw fetch HTTP 200: 42 anchors contiguous 1..42 + banner 'Learned4BookBeforeBackTest.md COMPLETE — 7 batches, 42 anchors'",
   "credentials": "restored 2026-12-10 (owner-tested): GH /user login==Dani-Devlop; getMe ok:true; .env chmod 600 gitignored"
+ },
+ "phase2b": {
+  "date": "2026-12-10/11",
+  "trigger": "owner word START VALIDATION (exact)",
+  "prereq": "remote ledger 42 anchors + COMPLETE banner anonymous-verified (raw HTTP 200, 63,171 B); local ledger sha256_12 f0c9bc9a7bfd byte-identical; duplicate archived; state.json complete",
+  "recovery": {
+   "recycle": "#5 (~2026-12-10 17:16 UTC, pre-B8-commit)",
+   "git_restored_from": "remote main 1514b21 (v6.1 closeout, 108 commits, fsck clean)",
+   "env_restored": "owner-supplied v6.1 credentials (chmod 600, gitignored); GH /user + TG getMe pings PASS",
+   "mixed_generation_quarantine": "data/battery/quarantine_mixed_20261211/ + data/universe/quarantine_mixed_20261211/ + docs/reports/quarantine_mixed_20261211/ (README_QUARANTINE.md); verbatim preserved, never cited",
+   "resolution": "deterministic full pipeline re-run (B1->B8)"
+  },
+  "b1_registry": {
+   "scenarios_total": 451,
+   "ledger_candidate_lines": 409,
+   "curriculum_cards": 20,
+   "agent_derived": 22,
+   "executable": 211,
+   "primitives": 37,
+   "non_executable_disclosed": 240,
+   "internal_sha256_12": "13a351ea9f9f",
+   "deterministic": "byte-identical regeneration",
+   "banner_discrepancy": "banner 398 vs per-book lines 409 disclosed, nothing absorbed"
+  },
+  "b2_universe": {
+   "files": 204,
+   "total_rows": 20498910,
+   "sources": "Binance klines (crypto T1/T2/T3 M1..D1) + Yahoo (FX 1d/1h/1wk + 15m 60d probes; metals COMEX proxy disclosed)",
+   "manifest": "sha256 per file, committed",
+   "coverage_rows": 260,
+   "broker_dependent_untested": 56,
+   "ge_24mo_cells": 160,
+   "rate_limit_recovered_cells": 15,
+   "blocked_routes": "fetch_failures.json verbatim"
+  },
+  "b3_battery": {
+   "stage1_cells": 2321,
+   "real_replay_trades": 4272580,
+   "scale_bar": "SATISFIED (>=1,000,000)",
+   "stage2_cells": 0,
+   "survivors": 0,
+   "prune_criteria": "pooled cost-adj expectancy_R>0 AND n>=100 AND >=3/4 quarters exp_R>0 (n>=20)",
+   "expected_max_factor": 3.937,
+   "independent_recompute": "zero-survivor verdict confirmed from cells1.jsonl"
+  },
+  "b4_gates": "DSR/PBO-CSCV/MinBTL/expected-max/shock/±20% perturbation/4-quarter stability wired; exercised on 0 scenarios this round (0 survivors); MC paths 0 (separate counter)",
+  "b5_after_file": "Learned4BookAfterBackTest.md regenerated from artifacts only (115 lines); flaw loop v1->v2 with quarantined evidence; honest zero",
+  "b6_promotion": {
+   "verdict": "HONEST ZERO",
+   "promoted_set": "EMPTY",
+   "rules_registry": "19 retired + 1 candidate-untested-no-data",
+   "test_validated": "promoted-only on empty set GREEN (209 passed)",
+   "bar": "UNCHANGED, never reached, never lowered"
+  },
+  "b7_safety": {
+   "result": "10/10 PASS",
+   "report": "docs/reports/phase2b_safety.md",
+   "fresh_install": "BOOTSTRAP_OK",
+   "offline_tests": "green"
+  },
+  "b8": {
+   "pushed": "yes — 1514b21..7a0779e main -> main (7d6e6c1 recovery+B1+B2, ca9b19f B3-B5, 7a0779e B6-B7); remote HEAD 7a0779e author.login==committer.login==Dani-Devlop API-verified; secret scan clean (968 tracked files); bookkeeping commit follows on top",
+   "final_report": "§2 format via Telegram + chat",
+   "status": "DONE-2B; STOP; awaiting owner words CONNECT MT5 (2C locked until then)",
+   "mt5_credentials": "NOT in .env (lost with recycle #5) — will be requested ONCE at 2C-C1"
+  }
  }
 }
