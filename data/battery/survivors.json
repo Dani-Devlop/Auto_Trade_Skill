@@ -1,0 +1,11 @@
+{
+  "stage": 1,
+  "n_trials_cells": 2321,
+  "n_scenarios": 211,
+  "survivor_ids": [],
+  "criteria": "expectancy_R>0 pooled; n>=100; >=3/4 quarters exp_R>0 (n>=20)",
+  "trial_disclosure": {
+    "cells_tried": 2321,
+    "expected_max_factor_sr": 3.937
+  }
+}

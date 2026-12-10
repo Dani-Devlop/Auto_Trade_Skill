@@ -1,0 +1,10 @@
+{
+ "stage1_cells": 2321,
+ "stage2_cells": 0,
+ "real_replay_trades": 4272580,
+ "scenarios": {},
+ "total_real_replays": 4272580,
+ "monte_carlo_paths": 0,
+ "zero_survivors_note": "zero scenarios passed the stage-1 screen on the repaired full-data universe; stage-2 matrix, perturbation battery and Monte-Carlo paths therefore ran on zero scenarios",
+ "note": "MC paths counted SEPARATELY from real replays; never summed"
+}
