@@ -16,7 +16,7 @@ Done ✅:
 - bailey_pseudo_math LEARNED: 32pp, 79 entries, 8 figure notes (Fig 3 render-verified), drift=0 audit (22 summaries), anchor Book 42, 9 playbook candidates
 - Duplicates VERIFIED (not re-learned): Wyckoff SITR Book 12, PBO main Book 19/20, Thorp Kelly Book 28 (learned shas byte-matched vs ledger)
 - Learned4BookBeforeBackTest.md CLOSED: "COMPLETE — 7 batches, 42 anchors" (B1 7, B2 5, B3 12, B4 5, B5 6, B6 6, B7 1 new + 3 verified)
-- state.json + task.md updated; batch report + Phase-2A summary delivered via chat; secret scan clean; 16 local commits awaiting push
+- state.json + task.md updated; batch report + Phase-2A summary delivered via chat; secret scan clean; 17 local commits awaiting push
 Undone:
 - grimes_aasta MISSING (owner unit was README stub; free PDF unobtainable: source domains dead/bot-walled; archive.org rate-limited; pirate mirrors refused)
 - ICT mentorship transcripts (2016/2017/2022) MISSING: playlists enumerated (51-video 2022 manifest committed) but YouTube blocks datacenter IP (bot-check, no cookies); mirrors Cloudflare-walled
