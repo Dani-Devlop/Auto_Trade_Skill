@@ -235,7 +235,42 @@ A separate candidate with a **$0.30 target** and **$0.70 total costs** is **REFU
 
 Full specification: [docs/money.md](docs/money.md).
 
-## Validated strategies (R6 — evidence, updated 2026-12-06)
+## Validated strategies (Phase-2B — evidence, updated 2026-12-11)
+
+Outcome of Phase-2B full-scale validation (owner word `START VALIDATION`):
+**no strategy is promoted. Honest zero, documented.**
+
+Scale this round: 451 scenarios (409 enumerated playbook candidates across the
+42 learned books + 20 curriculum cards + 22 agent_derived), 211 executable
+specs across 37 primitives, universe of FX majors+crosses+metals (Yahoo
+H1/D1/W1; metals via COMEX proxy) + crypto T1/T2/T3 (Binance M1..D1) with
+sha256 manifest (204 files) and coverage table (260 rows; 56 broker-dependent
+rows UNTESTED-MT5-ONLY until 2C). **4,272,580 real replay trades** executed
+across 2,321 stage-1 screen cells with session-weighted assumed costs
+(2C-C4 recalibration pending), full anti-overfit battery armed (DSR /
+PBO-CSCV / MinBTL / trial disclosure / shock audit / ±20% perturbation /
+4-quarter stability; expected-max factor 3.94 at N=2321 trials).
+
+**Zero survivors at the stage-1 screen** (prune: pooled cost-adjusted
+expectancy_R>0 AND n>=100 AND >=3/4 quarters positive). The stage-2 matrix,
+perturbation battery and Monte-Carlo paths therefore ran on zero scenarios —
+nothing reached the §B6 promotion bar (WR>=55%, PF>=1.5, DD<=15% costs incl,
+>=200 occ, >=2 symbols AND >=2 regimes), and nothing was lowered to
+manufacture a promotion. The pre-repair generation of this phase (truncated
+crypto series; 4 screen survivors SITR-dull-market-breakout / TY-04 /
+LIE-channel-break / OP-breakout-momentum) is preserved VERBATIM under
+`data/battery/quarantine_mixed_20261211/` — on the repaired full 24-month
+series all four fail the same screen (pooled cost-adjusted expectancy <= 0),
+an overfit-to-truncated-data artifact, retired at the screen stage.
+
+Evidence: `data/battery/battery_report.json`, `data/battery/cells1.jsonl`
+(2,321 committed cell records with per-cell trades sha256_12),
+`data/battery/survivors.json`, `docs/reports/phase2b_*.md`,
+`Learned4BookAfterBackTest.md`. The prior R6 round (below) remains retired
+with its own evidence. `tests/test_validated.py` enforces that only promoted
+rules ever vote or execute — the promoted set is currently EMPTY.
+
+### Prior round — R6 (2026-12-06)
 
 Outcome of the R1–R5 research execution: **no strategy is promoted yet.**
 All 20 candidate rules extracted from the curriculum sources were backtested
