@@ -1,0 +1,261 @@
+== B2 universe acquisition ==
+/home/z/my-project/Auto_Trade_Skill/scripts/p2b_universe.py:82: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  first = datetime.datetime.utcfromtimestamp(rows[0]["ts"]).isoformat() if rows else ""
+/home/z/my-project/Auto_Trade_Skill/scripts/p2b_universe.py:83: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  last = datetime.datetime.utcfromtimestamp(rows[-1]["ts"]).isoformat() if rows else ""
+/home/z/my-project/Auto_Trade_Skill/scripts/p2b_universe.py:158: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "fetched_utc": datetime.datetime.utcnow().isoformat() + "Z"}
+OK   yahoo EURUSD   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo EURUSD   1h   rows=12350   2024-12-10..2026-12-10
+OK   yahoo EURUSD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo EURUSD   15m  rows=4142    2026-10-11..2026-12-10
+OK   yahoo GBPUSD   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo GBPUSD   1h   rows=12352   2024-12-10..2026-12-10
+OK   yahoo GBPUSD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo GBPUSD   15m  rows=4152    2026-10-11..2026-12-10
+OK   yahoo USDJPY   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo USDJPY   1h   rows=12265   2024-12-10..2026-12-10
+OK   yahoo USDJPY   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo USDJPY   15m  rows=4137    2026-10-11..2026-12-10
+OK   yahoo USDCHF   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo USDCHF   1h   rows=12290   2024-12-10..2026-12-10
+OK   yahoo USDCHF   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo USDCHF   15m  rows=4142    2026-10-11..2026-12-10
+OK   yahoo AUDUSD   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo AUDUSD   1h   rows=12416   2024-12-10..2026-12-10
+OK   yahoo AUDUSD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo AUDUSD   15m  rows=4159    2026-10-11..2026-12-10
+OK   yahoo USDCAD   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo USDCAD   1h   rows=12420   2024-12-10..2026-12-10
+OK   yahoo USDCAD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo USDCAD   15m  rows=4143    2026-10-11..2026-12-10
+OK   yahoo NZDUSD   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo NZDUSD   1h   rows=12417   2024-12-10..2026-12-10
+OK   yahoo NZDUSD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo NZDUSD   15m  rows=4150    2026-10-11..2026-12-10
+OK   yahoo EURJPY   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo EURJPY   1h   rows=12357   2024-12-10..2026-12-10
+OK   yahoo EURJPY   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo EURJPY   15m  rows=4149    2026-10-11..2026-12-10
+OK   yahoo GBPJPY   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo GBPJPY   1h   rows=12358   2024-12-10..2026-12-10
+OK   yahoo GBPJPY   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo GBPJPY   15m  rows=4142    2026-10-11..2026-12-10
+OK   yahoo EURGBP   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo EURGBP   1h   rows=12372   2024-12-10..2026-12-10
+OK   yahoo EURGBP   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo EURGBP   15m  rows=4151    2026-10-11..2026-12-10
+OK   yahoo EURAUD   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo EURAUD   1h   rows=12365   2024-12-10..2026-12-10
+OK   yahoo EURAUD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo EURAUD   15m  rows=4144    2026-10-11..2026-12-10
+OK   yahoo AUDJPY   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo AUDJPY   1h   rows=12361   2024-12-10..2026-12-10
+OK   yahoo AUDJPY   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo AUDJPY   15m  rows=4151    2026-10-11..2026-12-10
+OK   yahoo CHFJPY   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo CHFJPY   1h   rows=12350   2024-12-10..2026-12-10
+OK   yahoo CHFJPY   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo CHFJPY   15m  rows=4142    2026-10-11..2026-12-10
+OK   yahoo EURCHF   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo EURCHF   1h   rows=12355   2024-12-10..2026-12-10
+OK   yahoo EURCHF   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo EURCHF   15m  rows=4151    2026-10-11..2026-12-10
+OK   yahoo GBPCHF   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo GBPCHF   1h   rows=12357   2024-12-10..2026-12-10
+OK   yahoo GBPCHF   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo GBPCHF   15m  rows=4158    2026-10-11..2026-12-10
+OK   yahoo CADJPY   1d   rows=1068    2022-11-01..2026-12-10
+OK   yahoo CADJPY   1h   rows=12361   2024-12-10..2026-12-10
+OK   yahoo CADJPY   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo CADJPY   15m  rows=4151    2026-10-11..2026-12-10
+OK   yahoo XAUUSD   1d   rows=1034    2022-11-01..2026-12-10
+OK   yahoo XAUUSD   1h   rows=11496   2024-12-10..2026-12-10
+OK   yahoo XAUUSD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo XAUUSD   15m  rows=3895    2026-10-11..2026-12-10
+OK   yahoo XAGUSD   1d   rows=1033    2022-11-01..2026-12-10
+OK   yahoo XAGUSD   1h   rows=11492   2024-12-10..2026-12-10
+OK   yahoo XAGUSD   1wk  rows=216     2022-10-31..2026-12-10
+OK   yahoo XAGUSD   15m  rows=3892    2026-10-11..2026-12-10
+/home/z/my-project/Auto_Trade_Skill/scripts/p2b_universe.py:132: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "fetched_utc": datetime.datetime.utcnow().isoformat() + "Z"}}
+OK   binance BTCUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance BTCUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance ETHUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance BTCUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance ETHUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance ETHUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance ETHUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance BTCUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance SOLUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance SOLUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance SOLUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance SOLUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance BTCUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance ETHUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance BNBUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance BNBUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance BNBUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance SOLUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance BNBUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance BNBUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance XRPUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance XRPUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance XRPUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance XRPUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance XRPUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance ADAUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance ADAUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance ADAUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance ADAUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance ADAUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance DOGEUSDT   5m   rows=218880   2024-11-10..2026-12-10
+OK   binance DOGEUSDT   15m  rows=72960    2024-11-10..2026-12-10
+OK   binance DOGEUSDT   1h   rows=18240    2024-11-10..2026-12-10
+OK   binance DOGEUSDT   4h   rows=4560     2024-11-11..2026-12-10
+OK   binance DOGEUSDT   1d   rows=760      2024-11-11..2026-12-10
+/home/z/my-project/Auto_Trade_Skill/scripts/p2b_universe.py:59: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  failures.append({"ts": datetime.datetime.utcnow().isoformat() + "Z",
+FAIL binance ETHUSDT 1m @1790369460000 : HTTP 429 
+FAIL binance BTCUSDT 1m @1790489460000 : HTTP 429 
+FAIL binance ADAUSDT 1m @1767809520000 : HTTP 429 
+FAIL binance LINKUSDT 1m @1733969580000 : HTTP 429 
+FAIL binance XRPUSDT 1m @1774169520000 : HTTP 429 
+FAIL binance BNBUSDT 1m @1784249520000 : HTTP 429 
+FAIL binance DOGEUSDT 1m @1754309580000 : HTTP 429 
+FAIL binance SOLUSDT 1m @1787909460000 : HTTP 429 
+OK   binance LINKUSDT   1m   rows=45000    2024-11-10..2024-12-12
+FAIL binance LINKUSDT 5m @1731269573103 : HTTP 429 
+FAIL binance LINKUSDT 5m : no rows
+FAIL binance LINKUSDT 15m @1732169700000 : HTTP 429 
+OK   binance LINKUSDT   15m  rows=1000     2024-11-10..2024-11-21
+FAIL binance LINKUSDT 1h @1745672400000 : HTTP 429 
+OK   binance LINKUSDT   1h   rows=4000     2024-11-10..2025-04-26
+FAIL binance LINKUSDT 4h @1731269574304 : HTTP 429 
+FAIL binance LINKUSDT 4h : no rows
+OK   binance LINKUSDT   1d   rows=760      2024-11-11..2026-12-10
+FAIL binance AVAXUSDT 1m @1731329580000 : HTTP 429 
+OK   binance AVAXUSDT   1m   rows=1000     2024-11-10..2024-11-11
+FAIL binance AVAXUSDT 5m @1731569700000 : HTTP 429 
+OK   binance AVAXUSDT   5m   rows=1000     2024-11-10..2024-11-14
+FAIL binance AVAXUSDT 15m @1731269574935 : HTTP 429 
+FAIL binance AVAXUSDT 15m : no rows
+FAIL binance AVAXUSDT 1h @1742072400000 : HTTP 429 
+OK   binance AVAXUSDT   1h   rows=3000     2024-11-10..2025-03-15
+FAIL binance AVAXUSDT 4h @1731269575485 : HTTP 429 
+FAIL binance AVAXUSDT 4h : no rows
+OK   binance AVAXUSDT   1d   rows=760      2024-11-11..2026-12-10
+FAIL binance DOTUSDT 1m @1731269575675 : HTTP 429 
+FAIL binance DOTUSDT 1m : no rows
+FAIL binance DOTUSDT 5m @1731869700000 : HTTP 429 
+OK   binance DOTUSDT    5m   rows=2000     2024-11-10..2024-11-17
+FAIL binance DOTUSDT 15m @1731269576066 : HTTP 429 
+FAIL binance DOTUSDT 15m : no rows
+FAIL binance DOTUSDT 1h @1734872400000 : HTTP 429 
+OK   binance DOTUSDT    1h   rows=1000     2024-11-10..2024-12-22
+FAIL binance DOTUSDT 4h @1731269576334 : HTTP 429 
+FAIL binance DOTUSDT 4h : no rows
+OK   binance DOTUSDT    1d   rows=760      2024-11-11..2026-12-10
+FAIL binance LTCUSDT 1m @1731269576550 : HTTP 429 
+FAIL binance LTCUSDT 1m : no rows
+FAIL binance LTCUSDT 5m @1731269576633 : HTTP 429 
+FAIL binance LTCUSDT 5m : no rows
+FAIL binance LTCUSDT 15m @1731269576729 : HTTP 429 
+FAIL binance LTCUSDT 15m : no rows
+FAIL binance LTCUSDT 1h @1731269576828 : HTTP 429 
+FAIL binance LTCUSDT 1h : no rows
+OK   binance LTCUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance LTCUSDT    1d   rows=760      2024-11-11..2026-12-10
+FAIL binance BCHUSDT 1m @1731389580000 : HTTP 429 
+OK   binance BCHUSDT    1m   rows=2000     2024-11-10..2024-11-12
+FAIL binance BCHUSDT 5m @1731269578170 : HTTP 429 
+FAIL binance BCHUSDT 5m : no rows
+FAIL binance BCHUSDT 15m @1731269578253 : HTTP 429 
+FAIL binance BCHUSDT 15m : no rows
+FAIL binance BCHUSDT 1h @1731269578331 : HTTP 429 
+FAIL binance BCHUSDT 1h : no rows
+FAIL binance BCHUSDT 4h @1774483200000 : HTTP 429 
+OK   binance BCHUSDT    4h   rows=3000     2024-11-11..2026-03-25
+OK   binance BCHUSDT    1d   rows=760      2024-11-11..2026-12-10
+FAIL binance TRXUSDT 1m @1731269579049 : HTTP 429 
+FAIL binance TRXUSDT 1m : no rows
+FAIL binance TRXUSDT 5m @1731569700000 : HTTP 429 
+OK   binance TRXUSDT    5m   rows=1000     2024-11-10..2024-11-14
+FAIL binance TRXUSDT 15m @1733969700000 : HTTP 429 
+OK   binance TRXUSDT    15m  rows=3000     2024-11-10..2024-12-12
+FAIL binance TRXUSDT 1h @1734872400000 : HTTP 429 
+OK   binance TRXUSDT    1h   rows=1000     2024-11-10..2024-12-22
+OK   binance TRXUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance TRXUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance DOGEUSDT   1m   rows=384000   2024-11-10..2025-08-04
+OK   binance ADAUSDT    1m   rows=609000   2024-11-10..2026-01-07
+OK   binance XRPUSDT    1m   rows=715000   2024-11-10..2026-03-22
+OK   binance TONUSDT    1h   rows=14310    2024-11-10..2026-06-30
+OK   binance TONUSDT    4h   rows=3577     2024-11-11..2026-06-30
+OK   binance BNBUSDT    1m   rows=883000   2024-11-10..2026-07-17
+OK   binance TONUSDT    1d   rows=597      2024-11-11..2026-06-30
+OK   binance SOLUSDT    1m   rows=944000   2024-11-10..2026-08-28
+OK   binance ETHUSDT    1m   rows=985000   2024-11-10..2026-09-25
+OK   binance BTCUSDT    1m   rows=987000   2024-11-10..2026-09-27
+OK   binance TONUSDT    15m  rows=57243    2024-11-10..2026-06-30
+OK   binance NEARUSDT   1d   rows=760      2024-11-11..2026-12-10
+OK   binance NEARUSDT   4h   rows=4560     2024-11-11..2026-12-10
+OK   binance NEARUSDT   1h   rows=18240    2024-11-10..2026-12-10
+OK   binance NEARUSDT   15m  rows=72960    2024-11-10..2026-12-10
+OK   binance APTUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance APTUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance TONUSDT    5m   rows=171729   2024-11-10..2026-06-30
+OK   binance APTUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance APTUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance SUIUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance SUIUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance SUIUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance SUIUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance NEARUSDT   5m   rows=218880   2024-11-10..2026-12-10
+OK   binance APTUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance PEPEUSDT   15m  rows=72960    2024-11-10..2026-12-10
+OK   binance PEPEUSDT   1h   rows=18240    2024-11-10..2026-12-10
+OK   binance SUIUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance PEPEUSDT   1d   rows=760      2024-11-11..2026-12-10
+OK   binance PEPEUSDT   4h   rows=4560     2024-11-11..2026-12-10
+OK   binance PEPEUSDT   5m   rows=218880   2024-11-10..2026-12-10
+OK   binance WIFUSDT    15m  rows=72960    2024-11-10..2026-12-10
+OK   binance WIFUSDT    1h   rows=18240    2024-11-10..2026-12-10
+OK   binance WIFUSDT    5m   rows=218880   2024-11-10..2026-12-10
+OK   binance WIFUSDT    4h   rows=4560     2024-11-11..2026-12-10
+OK   binance WIFUSDT    1d   rows=760      2024-11-11..2026-12-10
+OK   binance SHIBUSDT   5m   rows=218880   2024-11-10..2026-12-10
+OK   binance TONUSDT    1m   rows=858646   2024-11-10..2026-06-30
+OK   binance SHIBUSDT   1h   rows=18240    2024-11-10..2026-12-10
+OK   binance SHIBUSDT   4h   rows=4560     2024-11-11..2026-12-10
+OK   binance SHIBUSDT   1d   rows=760      2024-11-11..2026-12-10
+OK   binance SHIBUSDT   15m  rows=72960    2024-11-10..2026-12-10
+OK   binance BONKUSDT   5m   rows=218880   2024-11-10..2026-12-10
+OK   binance NEARUSDT   1m   rows=1094400  2024-11-10..2026-12-10
+OK   binance APTUSDT    1m   rows=1094400  2024-11-10..2026-12-10
+OK   binance BONKUSDT   1h   rows=18240    2024-11-10..2026-12-10
+OK   binance BONKUSDT   4h   rows=4560     2024-11-11..2026-12-10
+OK   binance BONKUSDT   1d   rows=760      2024-11-11..2026-12-10
+OK   binance BONKUSDT   15m  rows=72960    2024-11-10..2026-12-10
+OK   binance FLOKIUSDT  15m  rows=72960    2024-11-10..2026-12-10
+OK   binance SUIUSDT    1m   rows=1094400  2024-11-10..2026-12-10
+OK   binance FLOKIUSDT  4h   rows=4560     2024-11-11..2026-12-10
+OK   binance FLOKIUSDT  1d   rows=760      2024-11-11..2026-12-10
+OK   binance FLOKIUSDT  1h   rows=18240    2024-11-10..2026-12-10
+OK   binance PEPEUSDT   1m   rows=1094400  2024-11-10..2026-12-10
+OK   binance FLOKIUSDT  5m   rows=218880   2024-11-10..2026-12-10
+OK   binance WIFUSDT    1m   rows=1094400  2024-11-10..2026-12-10
+OK   binance SHIBUSDT   1m   rows=1094400  2024-11-10..2026-12-10
+OK   binance BONKUSDT   1m   rows=1094400  2024-11-10..2026-12-10
+OK   binance FLOKIUSDT  1m   rows=1094400  2024-11-10..2026-12-10
+FAIL dukascopy M1 probe (attempt 1) : HTTP 503
+FAIL stooq daily probe : HTTP 0 URLError: <urlopen error timed out>
+FAIL histdata page probe : HTTP 200 <!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta na
+FAIL frankfurter-ECB probe : HTTP 200
+/home/z/my-project/Auto_Trade_Skill/scripts/p2b_universe.py:225: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.datetime.utcnow()
+== DONE: 189 files, 20498910 rows; failures: 54 ==
