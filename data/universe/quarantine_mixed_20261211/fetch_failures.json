@@ -1,0 +1,312 @@
+[
+ {
+  "ts": "2026-12-10T15:17:49.468082Z",
+  "route": "binance NEARUSDT 5m @1776252000000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:49.469818Z",
+  "route": "binance NEARUSDT 15m @1766352600000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:49.472273Z",
+  "route": "binance TRXUSDT 1m @1767971820000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:49.473946Z",
+  "route": "binance BCHUSDT 1m @1776851820000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:49.509065Z",
+  "route": "binance DOTUSDT 1m @1793531760000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:49.564314Z",
+  "route": "binance NEARUSDT 1m @1745231880000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:49.622285Z",
+  "route": "binance TONUSDT 1m @1756631820000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:50.070610Z",
+  "route": "binance LTCUSDT 1m @1786211760000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:50.759973Z",
+  "route": "binance NEARUSDT 1h @1738454400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:50.881369Z",
+  "route": "binance NEARUSDT 4h @1731251870795",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:50.882347Z",
+  "route": "binance NEARUSDT 4h",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:51.383067Z",
+  "route": "binance APTUSDT 1m @1731431880000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:51.661442Z",
+  "route": "binance APTUSDT 5m @1731552000000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:51.763674Z",
+  "route": "binance APTUSDT 15m @1731251871676",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:51.763915Z",
+  "route": "binance APTUSDT 15m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:52.580134Z",
+  "route": "binance APTUSDT 4h @1731251872490",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:52.580895Z",
+  "route": "binance APTUSDT 4h",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:52.670784Z",
+  "route": "binance APTUSDT 1h @1756454400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:53.163445Z",
+  "route": "binance SUIUSDT 1m @1731371880000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:53.259514Z",
+  "route": "binance SUIUSDT 5m @1731852000000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:53.480897Z",
+  "route": "binance SUIUSDT 15m @1733052600000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:54.377017Z",
+  "route": "binance PEPEUSDT 1m @1731251874292",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:54.377355Z",
+  "route": "binance PEPEUSDT 1m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:54.461056Z",
+  "route": "binance PEPEUSDT 15m @1731251874377",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:54.462314Z",
+  "route": "binance SUIUSDT 1h @1763654400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:54.462887Z",
+  "route": "binance PEPEUSDT 15m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:54.559755Z",
+  "route": "binance PEPEUSDT 1h @1731251874461",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:54.560011Z",
+  "route": "binance PEPEUSDT 1h",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:54.560059Z",
+  "route": "binance PEPEUSDT 5m @1731552000000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:54.718795Z",
+  "route": "binance WIFUSDT 1m @1731251874611",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:54.719097Z",
+  "route": "binance WIFUSDT 1m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:54.924185Z",
+  "route": "binance PEPEUSDT 4h @1760054400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.060065Z",
+  "route": "binance WIFUSDT 5m @1731852000000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.259456Z",
+  "route": "binance WIFUSDT 15m @1733052600000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.285407Z",
+  "route": "binance WIFUSDT 1h @1738454400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.373942Z",
+  "route": "binance WIFUSDT 4h @1760054400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.394398Z",
+  "route": "binance SHIBUSDT 1m @1731251875314",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.395150Z",
+  "route": "binance SHIBUSDT 1m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:55.471357Z",
+  "route": "binance SHIBUSDT 5m @1731251875387",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.472208Z",
+  "route": "binance SHIBUSDT 5m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:55.767270Z",
+  "route": "binance SHIBUSDT 15m @1733052600000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:55.959969Z",
+  "route": "binance SHIBUSDT 1h @1742054400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.066963Z",
+  "route": "binance SHIBUSDT 4h @1788854400000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.172289Z",
+  "route": "binance BONKUSDT 1m @1731371880000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.292304Z",
+  "route": "binance BONKUSDT 5m @1731852000000",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.317510Z",
+  "route": "binance BONKUSDT 1h @1731251876216",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.317876Z",
+  "route": "binance BONKUSDT 1h",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:56.530681Z",
+  "route": "binance FLOKIUSDT 1m @1731251876423",
+  "detail": "HTTP 429 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.530971Z",
+  "route": "binance FLOKIUSDT 1m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:56.629102Z",
+  "route": "binance FLOKIUSDT 5m @1731251876530",
+  "detail": "HTTP 418 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.629411Z",
+  "route": "binance FLOKIUSDT 5m",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:56.759675Z",
+  "route": "binance BONKUSDT 15m @1734852600000",
+  "detail": "HTTP 418 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.760245Z",
+  "route": "binance BONKUSDT 4h @1774454400000",
+  "detail": "HTTP 418 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.924803Z",
+  "route": "binance FLOKIUSDT 1h @1731251876811",
+  "detail": "HTTP 418 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.925079Z",
+  "route": "binance FLOKIUSDT 1h",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:56.960084Z",
+  "route": "binance FLOKIUSDT 4h @1731251876822",
+  "detail": "HTTP 418 "
+ },
+ {
+  "ts": "2026-12-10T15:17:56.960339Z",
+  "route": "binance FLOKIUSDT 4h",
+  "detail": "no rows"
+ },
+ {
+  "ts": "2026-12-10T15:17:56.960393Z",
+  "route": "binance FLOKIUSDT 15m @1733052600000",
+  "detail": "HTTP 418 "
+ },
+ {
+  "ts": "2026-12-10T15:18:02.576670Z",
+  "route": "dukascopy M1 probe (attempt 1)",
+  "detail": "HTTP 503"
+ },
+ {
+  "ts": "2026-12-10T15:18:26.591135Z",
+  "route": "stooq daily probe",
+  "detail": "HTTP 0 URLError: <urlopen error timed out>"
+ },
+ {
+  "ts": "2026-12-10T15:18:27.963064Z",
+  "route": "histdata page probe",
+  "detail": "HTTP 200 <!doctype html>\r\n<html lang=\"en-US\">\r\n<head>\r\n\t<meta charset=\"UTF-8\">\r\n\t<meta na"
+ },
+ {
+  "ts": "2026-12-10T15:18:28.009144Z",
+  "route": "frankfurter-ECB probe",
+  "detail": "HTTP 200"
+ }
+]

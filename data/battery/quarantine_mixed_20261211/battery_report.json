@@ -1,0 +1,458 @@
+{
+ "stage1_cells": 2321,
+ "stage2_cells": 724,
+ "real_replay_trades": 725565,
+ "scenarios": {
+  "SITR-dull-market-breakout": {
+   "n_real_pooled": 74608,
+   "win_rate": 0.3021,
+   "profit_factor": 0.6575,
+   "max_dd_pct": 100.0,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.19868,
+    "skew": 0.901,
+    "ex_kurtosis": -0.963,
+    "expected_max_sr": 4.02099,
+    "n": 74608
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "monte_carlo": {
+    "paths": 500,
+    "p5_final": 0.0,
+    "p50_final": 0.0,
+    "p95_final": 0.0,
+    "median_max_dd_pct": 100.0
+   },
+   "ar1_memory": 0.0265,
+   "pf_ex_shock_days": 0.5813,
+   "perturbation": {
+    "variants": 9,
+    "runs": [
+     {
+      "variant": 0,
+      "params_delta": {},
+      "n": 65073,
+      "median_pf": 0.8704
+     },
+     {
+      "variant": 1,
+      "params_delta": {
+       "range_n": 16
+      },
+      "n": 75226,
+      "median_pf": 0.846
+     },
+     {
+      "variant": 2,
+      "params_delta": {
+       "range_n": 24
+      },
+      "n": 57081,
+      "median_pf": 0.8335
+     },
+     {
+      "variant": 3,
+      "params_delta": {
+       "vol_pctile": 24
+      },
+      "n": 62864,
+      "median_pf": 0.8657
+     },
+     {
+      "variant": 4,
+      "params_delta": {
+       "vol_pctile": 36
+      },
+      "n": 67056,
+      "median_pf": 0.8799
+     },
+     {
+      "variant": 5,
+      "params_delta": {
+       "tp_r": 2.0
+      },
+      "n": 71747,
+      "median_pf": 0.8433
+     },
+     {
+      "variant": 6,
+      "params_delta": {
+       "tp_r": 3.0
+      },
+      "n": 60831,
+      "median_pf": 0.8869
+     },
+     {
+      "variant": 7,
+      "params_delta": {},
+      "n": 65073,
+      "median_pf": 0.8704
+     },
+     {
+      "variant": 8,
+      "params_delta": {},
+      "n": 65073,
+      "median_pf": 0.8704
+     }
+    ],
+    "stable": true,
+    "n_real_perturbation_trades": 590024
+   },
+   "pbo": {
+    "pbo": 0.7626,
+    "splits": 12870,
+    "median_oos_rank": 0.333
+   },
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true
+   },
+   "verdict": "RETIRED"
+  },
+  "TY-04": {
+   "n_real_pooled": 74608,
+   "win_rate": 0.3021,
+   "profit_factor": 0.6575,
+   "max_dd_pct": 100.0,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.19868,
+    "skew": 0.901,
+    "ex_kurtosis": -0.963,
+    "expected_max_sr": 4.02099,
+    "n": 74608
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "monte_carlo": {
+    "paths": 500,
+    "p5_final": 0.0,
+    "p50_final": 0.0,
+    "p95_final": 0.0,
+    "median_max_dd_pct": 100.0
+   },
+   "ar1_memory": 0.0261,
+   "pf_ex_shock_days": 0.5813,
+   "perturbation": {
+    "variants": 9,
+    "runs": [
+     {
+      "variant": 0,
+      "params_delta": {},
+      "n": 65073,
+      "median_pf": 0.8704
+     },
+     {
+      "variant": 1,
+      "params_delta": {
+       "range_n": 16
+      },
+      "n": 75226,
+      "median_pf": 0.846
+     },
+     {
+      "variant": 2,
+      "params_delta": {
+       "range_n": 24
+      },
+      "n": 57081,
+      "median_pf": 0.8335
+     },
+     {
+      "variant": 3,
+      "params_delta": {
+       "vol_pctile": 24
+      },
+      "n": 62864,
+      "median_pf": 0.8657
+     },
+     {
+      "variant": 4,
+      "params_delta": {
+       "vol_pctile": 36
+      },
+      "n": 67056,
+      "median_pf": 0.8799
+     },
+     {
+      "variant": 5,
+      "params_delta": {
+       "tp_r": 2.0
+      },
+      "n": 71747,
+      "median_pf": 0.8433
+     },
+     {
+      "variant": 6,
+      "params_delta": {
+       "tp_r": 3.0
+      },
+      "n": 60831,
+      "median_pf": 0.8869
+     },
+     {
+      "variant": 7,
+      "params_delta": {},
+      "n": 65073,
+      "median_pf": 0.8704
+     },
+     {
+      "variant": 8,
+      "params_delta": {},
+      "n": 65073,
+      "median_pf": 0.8704
+     }
+    ],
+    "stable": true,
+    "n_real_perturbation_trades": 590024
+   },
+   "pbo": {
+    "pbo": 0.7626,
+    "splits": 12870,
+    "median_oos_rank": 0.333
+   },
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true
+   },
+   "verdict": "RETIRED"
+  },
+  "LIE-channel-break": {
+   "n_real_pooled": 133762,
+   "win_rate": 0.3337,
+   "profit_factor": 0.5899,
+   "max_dd_pct": 100.0,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.2578,
+    "skew": 0.665,
+    "ex_kurtosis": -1.315,
+    "expected_max_sr": 3.98655,
+    "n": 133762
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "monte_carlo": {
+    "paths": 500,
+    "p5_final": 0.0,
+    "p50_final": 0.0,
+    "p95_final": 0.0,
+    "median_max_dd_pct": 100.0
+   },
+   "ar1_memory": 0.0471,
+   "pf_ex_shock_days": 0.5368,
+   "perturbation": {
+    "variants": 9,
+    "runs": [
+     {
+      "variant": 0,
+      "params_delta": {},
+      "n": 117446,
+      "median_pf": 0.8485
+     },
+     {
+      "variant": 1,
+      "params_delta": {
+       "n_break": 8
+      },
+      "n": 137870,
+      "median_pf": 0.8656
+     },
+     {
+      "variant": 2,
+      "params_delta": {
+       "n_break": 12
+      },
+      "n": 103631,
+      "median_pf": 0.8402
+     },
+     {
+      "variant": 3,
+      "params_delta": {
+       "trend_ema": 40
+      },
+      "n": 117446,
+      "median_pf": 0.8485
+     },
+     {
+      "variant": 4,
+      "params_delta": {
+       "trend_ema": 60
+      },
+      "n": 117446,
+      "median_pf": 0.8485
+     },
+     {
+      "variant": 5,
+      "params_delta": {
+       "tp_r": 1.6
+      },
+      "n": 135897,
+      "median_pf": 0.8522
+     },
+     {
+      "variant": 6,
+      "params_delta": {
+       "tp_r": 2.4
+      },
+      "n": 104734,
+      "median_pf": 0.8635
+     },
+     {
+      "variant": 7,
+      "params_delta": {},
+      "n": 117446,
+      "median_pf": 0.8485
+     },
+     {
+      "variant": 8,
+      "params_delta": {},
+      "n": 117446,
+      "median_pf": 0.8485
+     }
+    ],
+    "stable": true,
+    "n_real_perturbation_trades": 1069362
+   },
+   "pbo": {
+    "pbo": 0.001,
+    "splits": 12870,
+    "median_oos_rank": 1.0
+   },
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true
+   },
+   "verdict": "RETIRED"
+  },
+  "OP-breakout-momentum": {
+   "n_real_pooled": 77054,
+   "win_rate": 0.3383,
+   "profit_factor": 0.6351,
+   "max_dd_pct": 100.0,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.21951,
+    "skew": 0.689,
+    "ex_kurtosis": -1.303,
+    "expected_max_sr": 3.96213,
+    "n": 77054
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "monte_carlo": {
+    "paths": 500,
+    "p5_final": 0.0,
+    "p50_final": 0.0,
+    "p95_final": 0.0,
+    "median_max_dd_pct": 100.0
+   },
+   "ar1_memory": 0.0341,
+   "pf_ex_shock_days": 0.5814,
+   "perturbation": {
+    "variants": 9,
+    "runs": [
+     {
+      "variant": 0,
+      "params_delta": {},
+      "n": 67615,
+      "median_pf": 0.8206
+     },
+     {
+      "variant": 1,
+      "params_delta": {
+       "n_break": 16
+      },
+      "n": 77219,
+      "median_pf": 0.7841
+     },
+     {
+      "variant": 2,
+      "params_delta": {
+       "n_break": 24
+      },
+      "n": 60538,
+      "median_pf": 0.7965
+     },
+     {
+      "variant": 3,
+      "params_delta": {
+       "trend_ema": 40
+      },
+      "n": 67615,
+      "median_pf": 0.8206
+     },
+     {
+      "variant": 4,
+      "params_delta": {
+       "trend_ema": 60
+      },
+      "n": 67615,
+      "median_pf": 0.8206
+     },
+     {
+      "variant": 5,
+      "params_delta": {
+       "tp_r": 1.6
+      },
+      "n": 75397,
+      "median_pf": 0.8126
+     },
+     {
+      "variant": 6,
+      "params_delta": {
+       "tp_r": 2.4
+      },
+      "n": 62587,
+      "median_pf": 0.8006
+     },
+     {
+      "variant": 7,
+      "params_delta": {},
+      "n": 67615,
+      "median_pf": 0.8206
+     },
+     {
+      "variant": 8,
+      "params_delta": {},
+      "n": 67615,
+      "median_pf": 0.8206
+     }
+    ],
+    "stable": false,
+    "n_real_perturbation_trades": 613816
+   },
+   "pbo": {
+    "pbo": 0.3837,
+    "splits": 12870,
+    "median_oos_rank": 0.889
+   },
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true
+   },
+   "verdict": "RETIRED"
+  }
+ },
+ "total_real_replays": 3588791,
+ "monte_carlo_paths": 2000,
+ "note": "MC paths counted SEPARATELY from real replays; never summed"
+}

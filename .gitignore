@@ -33,3 +33,6 @@ inbox/figures/
 inbox/extracted/
 inbox/distilled/
 *.zip.docx
+# phase2b raw data (evidence = manifest sha256 + coverage tables + cells jsonl)
+data/universe/**/*.csv.gz
+data/battery/trades/*.npy
