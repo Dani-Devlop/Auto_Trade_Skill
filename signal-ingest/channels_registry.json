@@ -1,0 +1,22 @@
+{
+  "_doc": "Phase 2D-INTEL+ (v9 F2) signal-channel registry. The OWNER lists 20-100 channels (Telegram/YouTube/IG/X/web) per v9 F2; this file stays EMPTY (status=awaiting_owner_list) until then. Every registered channel is a CANDIDATE source only: ingest -> parse -> dedupe -> G12 own-backtest validation (signal_ingest.backtest_source_score, insufficient-history halving) -> gate G12 threshold (config.source_min_g12_score, default 0.6) BEFORE any candidate can vote. Track-record scores DECAY toward neutral 0.5 with a 30-day half-life since the last own-backtest refresh (see signal_ingest.decay_scores) and GROW only via fresh own-backtest marks — never from claimed performance.",
+  "status": "awaiting_owner_list",
+  "awaiting_owner_note": "v9 F2: 'signal-channel registry: owner lists 20-100 channels (Telegram/YouTube/IG/X/web)' — no channel list was supplied with v9. Registered channels: 0. This is an honest zero, not a silent skip.",
+  "created_utc": "2026-12-11T01:30:00+00:00",
+  "supported_types": ["telegram", "youtube", "instagram", "x", "web"],
+  "max_sources": 100,
+  "g12_validation": {
+    "score_formula": "0.6*win_rate + 0.4*min(pf/2,1) - min(avg_cost/expectancy,0.2); halved when evaluated_trades < 20",
+    "min_score_config_key": "source_min_g12_score",
+    "min_score_default": 0.6,
+    "own_backtest_required": true,
+    "claimed_performance_trusted": false
+  },
+  "track_record": {
+    "decay_model": "effective = 0.5 + (g12_score - 0.5) * 0.5 ** (days_since_scored / 30)",
+    "half_life_days": 30,
+    "neutral_prior": 0.5,
+    "grow_path": "fresh own-backtest mark_score() after each channel history re-pull"
+  },
+  "channels": {}
+}

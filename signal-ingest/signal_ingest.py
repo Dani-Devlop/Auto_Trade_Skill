@@ -15,6 +15,7 @@ import hashlib
 import json
 import pathlib
 import re
+import time
 from typing import Dict, List, Optional, Set
 
 from models import Candle, SourceRecord
@@ -124,13 +125,43 @@ class SourceRegistry:
         self.sources[sid] = rec
         return rec
 
-    def mark_score(self, sid: str, score: float, n: int) -> SourceRecord:
+    def mark_score(self, sid: str, score: float, n: int, now_ts: Optional[float] = None) -> SourceRecord:
         """Store our own-backtest G12 score (0..1) and sample count for a
-        source. Raises KeyError for an unknown sid."""
+        source. Raises KeyError for an unknown sid. Records scoring time so
+        track-record decay (see decay_scores) can age the score."""
         rec = self.sources[sid]
         rec.g12_score = float(score)
         rec.history_n = int(n)
+        rec.live_track["last_scored_ts"] = float(now_ts if now_ts is not None else time.time())
         return rec
+
+    def decay_scores(self, now_ts: float, half_life_days: float = 30.0,
+                     neutral: float = 0.5) -> Dict[str, dict]:
+        """v9 F2: track-record scores DECAY toward the neutral prior with a
+        half-life since the last own-backtest refresh; they GROW only via a
+        fresh mark_score(). Sources never scored (no timestamp) are left
+        untouched and reported as never_scored. Returns per-source detail —
+        the DECAYED value is what the candidate builder must feed gate G12.
+
+        effective = neutral + (g12_score - neutral) * 0.5 ** (age_days / half_life)
+        """
+        if half_life_days <= 0:
+            raise ValueError("half_life_days must be > 0")
+        out: Dict[str, dict] = {}
+        for sid, rec in self.sources.items():
+            ts = rec.live_track.get("last_scored_ts")
+            before = rec.g12_score
+            if ts is None:
+                out[sid] = {"before": before, "after": before,
+                            "age_days": None, "state": "never_scored"}
+                continue
+            age_days = max(0.0, (float(now_ts) - float(ts)) / 86400.0)
+            eff = neutral + (before - neutral) * (0.5 ** (age_days / float(half_life_days)))
+            eff = max(0.0, min(1.0, eff))
+            rec.g12_score = eff  # stored score ages; mark_score() refreshes it
+            out[sid] = {"before": round(before, 6), "after": round(eff, 6),
+                        "age_days": round(age_days, 2), "state": "decayed"}
+        return out
 
     def to_dict(self) -> dict:
         return {
