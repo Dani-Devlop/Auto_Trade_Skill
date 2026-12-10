@@ -1,0 +1,276 @@
+{
+  "_doc": "Phase 2D-INTEL+ (v9 F1) feed registry. tier: live=free public live-tested 2026-12-11 probe (reconcile/net_probe_20261211.json); key_off=works but owner key not supplied (OFF default, honest WAIT); blocked=probe evidence verbatim (403/401/DNS/timeout) => WAIT or cached+staleness. fallbacks ordered. NEVER fabricate.",
+  "probed_at_utc": "2026-12-11T00:20:00+00:00",
+  "feeds": {
+    "ff_calendar_thisweek": {
+      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+      "category": "forex_calendar", "tier": "live", "ttl_s": 900, "backoff": 2,
+      "retries": 2, "ext": "json",
+      "note": "ForexFactory weekly calendar JSON (200 OK, 36ms probe). G6 news-window source.",
+      "fallbacks": []
+    },
+    "cftc_financial_2026": {
+      "url": "https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip",
+      "category": "cot", "tier": "live", "ttl_s": 604800, "backoff": 3, "retries": 2,
+      "ext": "zip",
+      "note": "CFTC Traders-in-Financial-Futures weekly (200 OK probe). Speculator class = Leveraged Money. LEGACY fut_txt_YYYY.zip -> HTTP 404 verbatim (2025+2026 probes) so legacy noncommercial unavailable.",
+      "fallbacks": ["cftc_financial_2025"]
+    },
+    "cftc_financial_2025": {
+      "url": "https://www.cftc.gov/files/dea/history/fut_fin_txt_2025.zip",
+      "category": "cot", "tier": "live", "ttl_s": 604800, "backoff": 3, "retries": 2,
+      "ext": "zip",
+      "note": "Prior-year TFF zip (200 OK probe).",
+      "fallbacks": []
+    },
+    "cftc_disaggregated_2026": {
+      "url": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip",
+      "category": "cot", "tier": "live", "ttl_s": 604800, "backoff": 3, "retries": 2,
+      "ext": "zip",
+      "note": "Disaggregated futures-only (200 OK probe): GOLD/SILVER Money-Manager positioning (TFF fin lacks COMEX metals).",
+      "fallbacks": ["cftc_disaggregated_2025"]
+    },
+    "cftc_disaggregated_2025": {
+      "url": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2025.zip",
+      "category": "cot", "tier": "live", "ttl_s": 604800, "backoff": 3, "retries": 2,
+      "ext": "zip",
+      "note": "Prior-year disaggregated zip.",
+      "fallbacks": []
+    },
+    "fred_series": {
+      "url": "https://api.stlouisfed.org/fred/series/observations",
+      "category": "macro", "tier": "key_off", "ttl_s": 86400, "backoff": 2, "retries": 1,
+      "ext": "json", "config_key": "FRED_API_KEY",
+      "note": "Probe without key -> HTTP 400 (verbatim). Key OFF default per v9; owner may add FRED_API_KEY.",
+      "fallbacks": []
+    },
+    "binance_funding_latest": {
+      "url": "https://fapi.binance.com/fapi/v1/premiumIndex?symbol={SYMBOL}",
+      "category": "sentiment", "tier": "blocked", "ttl_s": 300, "backoff": 2, "retries": 1,
+      "ext": "json",
+      "note": "Probe 2026-12-11 -> HTTP 418 'Way too many requests; IP banned' (verbatim; weight-10 endpoint under shared-IP WAF). FALLBACK: latest funding from funding-history feed (last completed interval) — no invented prediction of next funding.",
+      "fallbacks": ["binance_funding_history"]
+    },
+    "binance_funding_history": {
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol={SYMBOL}&startTime={START_MS}&endTime={END_MS}&limit=1000",
+      "category": "sentiment", "tier": "live", "ttl_s": 86400, "backoff": 2, "retries": 3,
+      "ext": "json", "paged": true, "page_limit": 1000,
+      "note": "Full funding-rate history since 2019 (200 OK probe). MEASURED funding cost source for F5 battery + G11 crypto positioning.",
+      "fallbacks": []
+    },
+    "binance_open_interest": {
+      "url": "https://fapi.binance.com/fapi/v1/openInterest?symbol={SYMBOL}",
+      "category": "sentiment", "tier": "blocked", "ttl_s": 300, "backoff": 2, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> HTTP 418 (verbatim; WAF). OI history endpoint limited to 30d anyway => live-only if unblocked; never fabricated.",
+      "fallbacks": ["binance_funding_history"]
+    },
+    "myfxbook_outlook": {
+      "url": "https://www.myfxbook.com/community/outlook",
+      "category": "sentiment", "tier": "blocked", "ttl_s": 1800, "backoff": 3, "retries": 1,
+      "ext": "html",
+      "note": "Probe -> HTTP 403 (verbatim). FX retail sentiment DEGRADED; no free replacement; G11 FX falls back to COT.",
+      "fallbacks": ["cftc_financial_2026"]
+    },
+    "oanda_position_ratios": {
+      "url": "https://fx-trade.oanda.com/fxTradeClientIndices/v1/position-ratios",
+      "category": "sentiment", "tier": "blocked", "ttl_s": 1800, "backoff": 3, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> DNS 'No address associated with host' (verbatim). DEGRADED.",
+      "fallbacks": ["cftc_financial_2026"]
+    },
+    "dukascopy_swfx": {
+      "url": "https://swfx.dukascopy.com/jsonp/wavemaphore?format=json",
+      "category": "sentiment", "tier": "blocked", "ttl_s": 1800, "backoff": 3, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> DNS 'Name or service not known' (verbatim). DEGRADED.",
+      "fallbacks": ["cftc_financial_2026"]
+    },
+    "cointelegraph_rss": {
+      "url": "https://cointelegraph.com/rss",
+      "category": "crypto_news", "tier": "live", "ttl_s": 900, "backoff": 2, "retries": 2,
+      "ext": "xml",
+      "note": "RSS 2.0 (200 OK probe). Primary crypto-news feed (stdlib xml.etree parser).",
+      "fallbacks": ["binance_announcements"]
+    },
+    "coindesk_rss": {
+      "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+      "category": "crypto_news", "tier": "blocked", "ttl_s": 900, "backoff": 3, "retries": 1,
+      "ext": "xml",
+      "note": "Probe -> HTTP 403 (verbatim). Documented MISSING per v9 F0.",
+      "fallbacks": ["cointelegraph_rss"]
+    },
+    "theblock_rss": {
+      "url": "https://www.theblock.co/rss.xml",
+      "category": "crypto_news", "tier": "blocked", "ttl_s": 900, "backoff": 3, "retries": 1,
+      "ext": "xml",
+      "note": "Probe -> HTTP 403 (verbatim). Documented MISSING per v9 F0.",
+      "fallbacks": ["cointelegraph_rss"]
+    },
+    "cryptopanic": {
+      "url": "https://cryptopanic.com/api/free/v1/posts/?auth_token={CRYPTOPANIC_KEY}&public=true",
+      "category": "crypto_news", "tier": "key_off", "ttl_s": 600, "backoff": 2, "retries": 1,
+      "ext": "json", "config_key": "CRYPTOPANIC_KEY",
+      "note": "Free tier is key-gated; probe with placeholder -> HTTP 403 (verbatim). OFF default.",
+      "fallbacks": ["cointelegraph_rss"]
+    },
+    "coingecko_news": {
+      "url": "https://api.coingecko.com/api/v3/news",
+      "category": "crypto_news", "tier": "blocked", "ttl_s": 900, "backoff": 3, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> HTTP 401 (verbatim; now key-gated). Documented MISSING per v9 F0.",
+      "fallbacks": ["cointelegraph_rss"]
+    },
+    "binance_announcements": {
+      "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=20&catalogId=48",
+      "category": "crypto_news", "tier": "live", "ttl_s": 900, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Binance CMS public announcements (200 OK probe). Listings/delisting/maintenance intel.",
+      "fallbacks": []
+    },
+    "defillama_protocols": {
+      "url": "https://api.llama.fi/protocols",
+      "category": "onchain", "tier": "live", "ttl_s": 3600, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "DeFiLlama full protocol registry (200 OK probe). TVL/treasury/raises.",
+      "fallbacks": []
+    },
+    "defillama_chain_tvl": {
+      "url": "https://api.llama.fi/v2/historicalChainTvl/{CHAIN}",
+      "category": "onchain", "tier": "live", "ttl_s": 3600, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Historical chain TVL (200 OK probe on base endpoint). Flow context for G11.",
+      "fallbacks": []
+    },
+    "mempool_space_fees": {
+      "url": "https://mempool.space/api/fees/recommended",
+      "category": "onchain", "tier": "blocked", "ttl_s": 300, "backoff": 3, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> 'Network is unreachable' after 96s (verbatim). BTC fee pressure DEGRADED.",
+      "fallbacks": []
+    },
+    "blockchair_stats": {
+      "url": "https://api.blockchair.com/bitcoin/stats",
+      "category": "onchain", "tier": "blocked", "ttl_s": 900, "backoff": 3, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> HTTP 430 (verbatim). DEGRADED.",
+      "fallbacks": []
+    },
+    "etherscan_stats": {
+      "url": "https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply",
+      "category": "onchain", "tier": "live", "ttl_s": 3600, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Etherscan v2 keyless basic stats (200 OK probe). Labelled-whale watchlist needs free key => separate key_off feed.",
+      "fallbacks": []
+    },
+    "etherscan_whale_watchlist": {
+      "url": "https://api.etherscan.io/v2/api?chainid=1&module=account&action=balanceaccount&address={ADDRESS}&apikey={ETHERSCAN_KEY}",
+      "category": "whale", "tier": "key_off", "ttl_s": 3600, "backoff": 2, "retries": 1,
+      "ext": "json", "config_key": "ETHERSCAN_KEY",
+      "note": "Labelled-whale balance watchlist behind free key (OFF default per v9).",
+      "fallbacks": []
+    },
+    "whale_alert": {
+      "url": "https://api.whale-alert.com/v1/transactions?api_key={WHALEALERT_KEY}&min_value=10000000",
+      "category": "whale", "tier": "key_off", "ttl_s": 600, "backoff": 2, "retries": 1,
+      "ext": "json", "config_key": "WHALEALERT_KEY",
+      "note": "Free tier key-gated; probe DNS failed too (verbatim: 'Temporary failure in name resolution'). OFF default.",
+      "fallbacks": []
+    },
+    "lookonchain_public": {
+      "url": "https://www.lookonchain.com/feed",
+      "category": "whale", "tier": "blocked", "ttl_s": 1800, "backoff": 3, "retries": 1,
+      "ext": "html",
+      "note": "Public whale-feed route UNVERIFIED in 2026-12-11 probe (no stable API route from sandbox); treated blocked until owner supplies route (honest WAIT).",
+      "fallbacks": []
+    },
+    "polymarket_gamma": {
+      "url": "https://gamma-api.polymarket.com/markets?limit=50&closed=false&order=volume24hr&ascending=false",
+      "category": "prediction", "tier": "live", "ttl_s": 900, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Gamma markets API (200 OK probe). Crowd probabilities incl. Fed-rate/CPI events.",
+      "fallbacks": ["manifold_markets"]
+    },
+    "polymarket_clob": {
+      "url": "https://clob.polymarket.com/markets?next_cursor=",
+      "category": "prediction", "tier": "live", "ttl_s": 900, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "CLOB market listing (200 OK probe). Cross-check vs Gamma.",
+      "fallbacks": ["polymarket_gamma"]
+    },
+    "kalshi_markets": {
+      "url": "https://api.elections.kalshi.com/trade-api/v2/markets?limit=50&status=open",
+      "category": "prediction", "tier": "live", "ttl_s": 900, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Kalshi public market data (200 OK probe).",
+      "fallbacks": ["manifold_markets"]
+    },
+    "metaculus_forecasts": {
+      "url": "https://www.metaculus.com/api2/questions/?limit=20&status=open",
+      "category": "prediction", "tier": "live", "ttl_s": 3600, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Metaculus aggregate forecasts (200 OK probe).",
+      "fallbacks": []
+    },
+    "manifold_markets": {
+      "url": "https://api.manifold.markets/v0/markets?limit=50&sort=last-bets-time&filter=open",
+      "category": "prediction", "tier": "live", "ttl_s": 900, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Manifold public API (200 OK probe).",
+      "fallbacks": []
+    },
+    "predictit_all": {
+      "url": "https://www.predictit.org/api/marketdata/all/",
+      "category": "prediction", "tier": "blocked", "ttl_s": 900, "backoff": 3, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> HTTP 403 (verbatim). Documented MISSING per v9 F0.",
+      "fallbacks": ["polymarket_gamma"]
+    },
+    "deribit_dvol": {
+      "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency={CURRENCY}&start_timestamp={START_MS}&end_timestamp={END_MS}&resolution=1D",
+      "category": "prediction", "tier": "blocked", "ttl_s": 900, "backoff": 2, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> HTTP 403 on this route (verbatim; ticker route 200 OK). Retry variants in fetcher; else WAIT.",
+      "fallbacks": ["deribit_ticker"]
+    },
+    "deribit_ticker": {
+      "url": "https://www.deribit.com/api/v2/public/ticker?instrument_name={INSTRUMENT}",
+      "category": "prediction", "tier": "live", "ttl_s": 300, "backoff": 2, "retries": 2,
+      "ext": "json",
+      "note": "Deribit public ticker (200 OK probe): mark IV on BTC-PERPETUAL + index price. Crypto tail-prob context.",
+      "fallbacks": []
+    },
+    "cme_fedwatch": {
+      "url": "https://www.cmegroup.com/CmeWS/mvc/Quotes/8462/G",
+      "category": "prediction", "tier": "blocked", "ttl_s": 1800, "backoff": 3, "retries": 1,
+      "ext": "json",
+      "note": "Probe -> HTTP 403 (verbatim). Fed-rate implied probs via Polymarket/Kalshi Fed markets instead (documented).",
+      "fallbacks": ["polymarket_gamma", "kalshi_markets"]
+    },
+    "histdata_download": {
+      "url": "https://www.histdata.com/download-free-data/{ROUTE}",
+      "category": "data_fx", "tier": "blocked", "ttl_s": 86400, "backoff": 3, "retries": 1,
+      "ext": "zip",
+      "note": "Probe base route -> HTTP 404 (verbatim). F3 retries dat_download form flow; honest UNTESTED if unreachable.",
+      "fallbacks": ["dukascopy_datafeed"]
+    },
+    "dukascopy_datafeed": {
+      "url": "https://datafeed.dukascopy.com/datafeed/{PAIR}/{YYYY}/{M0}/{DD}/{HH}h_ticks.bi5",
+      "category": "data_fx", "tier": "blocked", "ttl_s": 86400, "backoff": 3, "retries": 1,
+      "ext": "bi5",
+      "note": "Probe -> timeout 12s (verbatim). B7 precedent: backoff attempts documented; else UNTESTED.",
+      "fallbacks": []
+    }
+  },
+  "evidence_needs": {
+    "news_window": ["ff_calendar_thisweek"],
+    "fx_positioning": ["cftc_financial_2026", "cftc_financial_2025", "myfxbook_outlook", "oanda_position_ratios", "dukascopy_swfx"],
+    "crypto_positioning": ["binance_funding_latest", "binance_funding_history", "binance_open_interest"],
+    "crypto_news": ["cointelegraph_rss", "binance_announcements", "coindesk_rss", "theblock_rss", "cryptopanic", "coingecko_news"],
+    "onchain_flows": ["defillama_protocols", "defillama_chain_tvl", "etherscan_stats", "mempool_space_fees", "blockchair_stats"],
+    "whales": ["whale_alert", "etherscan_whale_watchlist", "lookonchain_public"],
+    "crowd_odds": ["polymarket_gamma", "polymarket_clob", "kalshi_markets", "metaculus_forecasts", "manifold_markets", "predictit_all", "cme_fedwatch"],
+    "crypto_vol": ["deribit_dvol", "deribit_ticker"],
+    "fx_m1_data": ["histdata_download", "dukascopy_datafeed"]
+  }
+}

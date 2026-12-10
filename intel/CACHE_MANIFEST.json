@@ -1,0 +1,165 @@
+{
+ "entries": {
+  "binance_announcements": {
+   "bytes": 4234,
+   "fetched_at": "2026-12-10T22:43:34.213460+00:00",
+   "fetched_at_ts": 1796942614.1924314,
+   "sha256_12": "80fc2a9dbb45",
+   "status": 200,
+   "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=20&catalogId=48"
+  },
+  "binance_funding_hist_BTCUSDT_0": {
+   "bytes": 63038,
+   "fetched_at": "2026-12-10T22:30:44.059424+00:00",
+   "fetched_at_ts": 1796941843.9794385,
+   "sha256_12": "4cee8c9643db",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=0&endTime=1796941843979&limit=1000"
+  },
+  "binance_funding_hist_BTCUSDT_1727822715808": {
+   "bytes": 126517,
+   "fetched_at": "2026-12-10T22:45:15.894204+00:00",
+   "fetched_at_ts": 1796942715.8091044,
+   "sha256_12": "025026c85db3",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1727822715808&endTime=1796942715808&limit=1000"
+  },
+  "binance_funding_hist_BTCUSDT_1727823210013": {
+   "bytes": 126517,
+   "fetched_at": "2026-12-10T22:53:30.103822+00:00",
+   "fetched_at_ts": 1796943210.0130868,
+   "sha256_12": "025026c85db3",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1727823210013&endTime=1796943210013&limit=1000"
+  },
+  "binance_funding_hist_BTCUSDT_1756598400017": {
+   "bytes": 126485,
+   "fetched_at": "2026-12-10T22:45:16.384614+00:00",
+   "fetched_at_ts": 1796942716.2957196,
+   "sha256_12": "ff18d02a2ac3",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1756598400017&endTime=1796942715808&limit=1000"
+  },
+  "binance_funding_hist_BTCUSDT_1785398400001": {
+   "bytes": 50437,
+   "fetched_at": "2026-12-10T22:45:16.868935+00:00",
+   "fetched_at_ts": 1796942716.785963,
+   "sha256_12": "c87c7b8bd4c4",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1785398400001&endTime=1796942715808&limit=1000"
+  },
+  "cftc_disagg_2025": {
+   "bytes": 2420076,
+   "fetched_at": "2026-12-10T22:53:20.509488+00:00",
+   "fetched_at_ts": 1796943200.418143,
+   "sha256_12": "17ac2fef1b53",
+   "status": 200,
+   "url": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2025.zip"
+  },
+  "cftc_disagg_2026": {
+   "bytes": 2322289,
+   "fetched_at": "2026-12-10T22:53:25.425245+00:00",
+   "fetched_at_ts": 1796943205.357483,
+   "sha256_12": "01ba61f3ed63",
+   "status": 200,
+   "url": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip"
+  },
+  "cftc_financial_2025": {
+   "bytes": 627068,
+   "fetched_at": "2026-12-10T22:43:22.291074+00:00",
+   "fetched_at_ts": 1796942602.2306318,
+   "sha256_12": "2ea0cda6395f",
+   "status": 200,
+   "url": "https://www.cftc.gov/files/dea/history/fut_fin_txt_2025.zip"
+  },
+  "cftc_financial_2026": {
+   "bytes": 693624,
+   "fetched_at": "2026-12-10T22:43:22.919981+00:00",
+   "fetched_at_ts": 1796942602.8669674,
+   "sha256_12": "a22e9a82ecad",
+   "status": 200,
+   "url": "https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip"
+  },
+  "cointelegraph_rss": {
+   "bytes": 53238,
+   "fetched_at": "2026-12-10T22:43:34.190813+00:00",
+   "fetched_at_ts": 1796942614.153044,
+   "sha256_12": "8a5533ed689e",
+   "status": 200,
+   "url": "https://cointelegraph.com/rss"
+  },
+  "defillama_protocols": {
+   "bytes": 9849331,
+   "fetched_at": "2026-12-10T22:43:34.573440+00:00",
+   "fetched_at_ts": 1796942614.2864206,
+   "sha256_12": "a3fe6fb9ed19",
+   "status": 200,
+   "url": "https://api.llama.fi/protocols"
+  },
+  "defillama_tvl_ethereum": {
+   "bytes": 124181,
+   "fetched_at": "2026-12-10T22:43:34.720673+00:00",
+   "fetched_at_ts": 1796942614.672665,
+   "sha256_12": "f1e537e92308",
+   "status": 200,
+   "url": "https://api.llama.fi/v2/historicalChainTvl/Ethereum"
+  },
+  "deribit_ticker_BTC_PERPETUAL": {
+   "bytes": 892,
+   "fetched_at": "2026-12-10T22:44:30.808342+00:00",
+   "fetched_at_ts": 1796942670.5903707,
+   "sha256_12": "4183621a9b5a",
+   "status": 200,
+   "url": "https://www.deribit.com/api/v2/public/ticker?instrument_name=BTC-PERPETUAL"
+  },
+  "etherscan_stats_1": {
+   "bytes": 496,
+   "fetched_at": "2026-12-10T22:43:35.355323+00:00",
+   "fetched_at_ts": 1796942614.7223794,
+   "sha256_12": "a2f25b0f59a4",
+   "status": 200,
+   "url": "https://api.etherscan.io/v2/api?chainid=1&module=stats&action=ethsupply"
+  },
+  "ff_calendar_thisweek": {
+   "bytes": 14184,
+   "fetched_at": "2026-12-10T22:43:22.229559+00:00",
+   "fetched_at_ts": 1796942602.1922338,
+   "sha256_12": "8c9aee0e9534",
+   "status": 200,
+   "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+  },
+  "kalshi_markets": {
+   "bytes": 234577,
+   "fetched_at": "2026-12-10T22:44:26.938154+00:00",
+   "fetched_at_ts": 1796942666.0353677,
+   "sha256_12": "819280abf5c2",
+   "status": 200,
+   "url": "https://api.elections.kalshi.com/trade-api/v2/markets?limit=50&status=open"
+  },
+  "metaculus_forecasts": {
+   "bytes": 137067,
+   "fetched_at": "2026-12-10T22:44:30.588816+00:00",
+   "fetched_at_ts": 1796942668.859515,
+   "sha256_12": "5d5b6e901045",
+   "status": 200,
+   "url": "https://www.metaculus.com/api2/questions/?limit=20&status=open"
+  },
+  "polymarket_clob": {
+   "bytes": 1838355,
+   "fetched_at": "2026-12-10T22:44:26.024315+00:00",
+   "fetched_at_ts": 1796942665.7372155,
+   "sha256_12": "ec52cee16ab5",
+   "status": 200,
+   "url": "https://clob.polymarket.com/markets?next_cursor="
+  },
+  "polymarket_gamma": {
+   "bytes": 405331,
+   "fetched_at": "2026-12-10T22:44:25.733869+00:00",
+   "fetched_at_ts": 1796942664.5973797,
+   "sha256_12": "bbc4d12f8545",
+   "status": 200,
+   "url": "https://gamma-api.polymarket.com/markets?limit=50&closed=false&order=volume24hr&ascending=false"
+  }
+ },
+ "updated_at_utc": "2026-12-10T22:53:30.103849+00:00"
+}

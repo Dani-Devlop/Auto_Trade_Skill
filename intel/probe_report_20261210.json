@@ -1,0 +1,228 @@
+{
+ "probed_at_utc": "2026-12-10T22:43:22.192115+00:00",
+ "results": [
+  {
+   "feed": "ff_calendar_thisweek",
+   "elapsed_ms": 38,
+   "status": "ok",
+   "n": 105,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "cftc_financial_2025",
+   "elapsed_ms": 636,
+   "status": "ok",
+   "n": 3686,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "cftc_financial_2026",
+   "elapsed_ms": 744,
+   "status": "ok",
+   "n": 4304,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "myfxbook_outlook",
+   "elapsed_ms": 25,
+   "status": "wait",
+   "n": null,
+   "detail": "HTTPError 403 \u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdX{o\ufffd8\u0012\ufffd?\ufffd\ufffd\ufffd-\"\u001bg\u024f\u0131c[^\ufffdi\ufffd\ufffd\ufffd\ufffdqM\ufffd\ufffdW\u0014\u0001%R6cI\ufffdR\ufffd\u0015#\ufffdw\ufffd\ufffd(\ufffd\ufffd#\ufffd\ufffd\ufffd\n\ufffd\u0016\ufffd\ufffdp\ufffd7\u000f\ufffdpt\ufffd\ufffd\ufffd\ufffd\ufffd\u05cf\u0017h*\ufffd`|0:\ufffd\ufffdo\ufffdG\ufffdD\ufffd\u0017\ufffd\ufffd}\ufffdFj\u0001y\u0001N\u0012\u01c8\ufffdu\ufffd FO\u0011\u000f\b\ufffd\u0006\np4q\f\u001aY\ufffd\ufffd\u0006\ufffd\u001e~\ufffd\u0011a\ufffdw\ufffdZ\ufffd*\ufffd\ufffd\ufffd\ufffd\ufffdz?\u01ea\ufffd\u0002\ufffd\ufffdO\ufffd\ufffd",
+   "dead_note": null
+  },
+  {
+   "feed": "oanda_position_ratios",
+   "elapsed_ms": 5365,
+   "status": "wait",
+   "n": null,
+   "detail": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "dead_note": null
+  },
+  {
+   "feed": "dukascopy_swfx",
+   "elapsed_ms": 5066,
+   "status": "wait",
+   "n": null,
+   "detail": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "dead_note": null
+  },
+  {
+   "feed": "cointelegraph_rss",
+   "elapsed_ms": 64,
+   "status": "ok",
+   "n": 30,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "binance_announcements",
+   "elapsed_ms": 22,
+   "status": "ok",
+   "n": 1,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "coindesk_rss",
+   "elapsed_ms": 0,
+   "status": "wait",
+   "n": null,
+   "detail": "HTTPError 403 Forbidden\n\nForbidden\nhkg1::lh2v8-1796942614250-50f0340fdf4f",
+   "dead_note": null
+  },
+  {
+   "feed": "theblock_rss",
+   "elapsed_ms": 0,
+   "status": "wait",
+   "n": null,
+   "detail": "HTTPError 403 \u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdXmo\ufffd8\u0012\ufffd\ufffd_\ufffd\ufffd\u0016\ufffd\rX\ufffd\ufffdm\ufffd\ufffd\ufffdr\ufffdM\ufffd\ufffd\u0000i\ufffd\u06e6\ufffd+\ufffd\"\ufffdD\ufffdbB\ufffd:\ufffd\ufffdb$\ufffd\ufffd;$%Y~K\ufffd\ufffd+\ufffdX\u0014\ufffd\u03fc\u000fg4=~\ufffd\ufffd\ufffd\u0357\u000f\ufffd(Q)\ufffd\u001dM\ufffd=\ufffd+\ufffd\u0011W\ufffd\ufffd\u0012\ufffd\ufffd6CS\ufffd\ufffd\"\ufffd\ufffd\"p2\ufffd\ufffd\u0015\ufffd\ufffd_\ufffd\ufffd\ufffdQ\u0007q\ufffd\ufffd\u0003\ufffdf\ufffd\ufffdO\u000e\ufffd\u001e\u007f\ufffd\u0019a\ufffd7\ufffd[C\ufffd8\ufffdo/\u052b\u001f\ufffd:{\u0006\ufffd\ufffd\u0007\ufffd\ufffd",
+   "dead_note": null
+  },
+  {
+   "feed": "defillama_protocols",
+   "elapsed_ms": 386,
+   "status": "ok",
+   "n": 9222,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "defillama_chain_tvl_ethereum",
+   "elapsed_ms": 50,
+   "status": "ok",
+   "n": 3362,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "etherscan_stats",
+   "elapsed_ms": 633,
+   "status": "ok",
+   "n": null,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "mempool_space_fees",
+   "elapsed_ms": 48044,
+   "status": "wait",
+   "n": null,
+   "detail": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+   "dead_note": null
+  },
+  {
+   "feed": "blockchair_stats",
+   "elapsed_ms": 1197,
+   "status": "wait",
+   "n": null,
+   "detail": "HTTPError 430 {\"data\":null,\"context\":{\"code\":430,\"error\":\"Your IP address is temporary blacklisted due to exceeding usage of API resources. Please apply for an API key by con",
+   "dead_note": null
+  },
+  {
+   "feed": "polymarket_gamma",
+   "elapsed_ms": 1140,
+   "status": "ok",
+   "n": 50,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "polymarket_clob",
+   "elapsed_ms": 298,
+   "status": "ok",
+   "n": 50,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "kalshi_markets",
+   "elapsed_ms": 905,
+   "status": "ok",
+   "n": 50,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "manifold_markets",
+   "elapsed_ms": 1919,
+   "status": "wait",
+   "n": null,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "metaculus_forecasts",
+   "elapsed_ms": 1731,
+   "status": "ok",
+   "n": 20,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "deribit_ticker_BTC-PERP",
+   "elapsed_ms": 218,
+   "status": "ok",
+   "n": null,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "deribit_dvol",
+   "elapsed_ms": 0,
+   "status": "wait",
+   "n": null,
+   "detail": "get_volatility_index_data probe -> HTTP 403 (verbatim 2026-12-11); tail-prob context unavailable until route unblocks",
+   "dead_note": null
+  },
+  {
+   "feed": "predictit_all",
+   "elapsed_ms": 0,
+   "status": "wait",
+   "n": null,
+   "detail": "predictit.org probe -> HTTP 403 (verbatim 2026-12-11)",
+   "dead_note": null
+  },
+  {
+   "feed": "cme_fedwatch",
+   "elapsed_ms": 0,
+   "status": "wait",
+   "n": null,
+   "detail": "CME FedWatch CmeWS probe -> HTTP 403 (verbatim 2026-12-11); use polymarket/kalshi Fed markets (documented fallback)",
+   "dead_note": null
+  },
+  {
+   "feed": "binance_funding_history_BTCUSDT",
+   "elapsed_ms": 1062,
+   "status": "ok",
+   "n": 2400,
+   "detail": null,
+   "dead_note": null
+  },
+  {
+   "feed": "binance_premium_BTCUSDT",
+   "elapsed_ms": 75,
+   "status": "wait",
+   "n": null,
+   "detail": "HTTPError 418 {\"code\":-1003,\"msg\":\"Way too many requests; IP(47.57.232.232) banned until 1797054478219. Please use the websocket for live updates to avoid bans.\"}",
+   "dead_note": null
+  },
+  {
+   "feed": "binance_open_interest_BTCUSDT",
+   "elapsed_ms": 79,
+   "status": "wait",
+   "n": null,
+   "detail": "blocked per probe (HTTP 418 verbatim): HTTPError 418 {\"code\":-1003,\"msg\":\"Way too many requests; IP(47.57.242.119) banned until 1797069178961. Please use the websocket for live updates to avoid bans.\"}",
+   "dead_note": null
+  }
+ ],
+ "total_ms": 120833,
+ "summary": {
+  "ok": 14,
+  "stale": 0,
+  "wait": 13,
+  "total": 27
+ }
+}
