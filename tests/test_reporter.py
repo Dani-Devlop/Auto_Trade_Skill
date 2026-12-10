@@ -84,7 +84,7 @@ class TestTaskMd(unittest.TestCase):
         self.assertGreaterEqual(total, 20)
         for task in done + undone:
             self.assertRegex(task.split()[0],
-                             r"^(?:[PR]\d+\.\d|[A-Z]{1,2}\d+(?:\.[A-Z0-9]+)+)$")  # P=build, R=research, Phase-2 scheme
+                             r"^(?:(?:\d{1,2}[A-Z]|[A-Z]{1,2})\.)?[A-Z]{1,2}\d+[A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*$")  # P=build, R=research, B=batch, 2B/2C=phase, F=intel+ scheme
 
     def test_report_from_task_md_shape(self):
         msg = report_from_task_md(now_utc=NOW)

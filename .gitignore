@@ -36,3 +36,5 @@ inbox/distilled/
 # phase2b raw data (evidence = manifest sha256 + coverage tables + cells jsonl)
 data/universe/**/*.csv.gz
 data/battery/trades/*.npy
+# ---- phase2d intel (v9 F1): cache payloads local-only; CACHE_MANIFEST + probe reports committed ----
+intel/cache/

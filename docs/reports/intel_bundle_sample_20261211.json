@@ -1,0 +1,1382 @@
+{
+ "generated_at_utc": "2026-12-10T22:53:18+00:00",
+ "symbols": {
+  "EURUSD": {
+   "news_window": {
+    "blocked": false,
+    "status": "ok",
+    "detail": "no 3+ event for EUR/USD within window",
+    "fetched_at": "2026-12-10T22:43:22.229559+00:00",
+    "sha256_12": "8c9aee0e9534"
+   },
+   "positioning": {
+    "score_long": 0.3415010859220855,
+    "detail": "tff_fin EURO FX net=+1117 z=0.66 (2026-12-01, 263 weekly obs, tff_leveraged_money); retail feeds blocked per probe (MyFXBook 403/OANDA DNS/SWFX DNS) \u2014 COT fallback",
+    "source": "cot",
+    "status": "ok"
+   }
+  },
+  "XAUUSD": {
+   "news_window": {
+    "blocked": false,
+    "status": "ok",
+    "detail": "no 3+ event for USD within window",
+    "fetched_at": "2026-12-10T22:43:22.229559+00:00",
+    "sha256_12": "8c9aee0e9534"
+   },
+   "positioning": {
+    "score_long": 0.72403214625866,
+    "detail": "disagg GOLD net=-610 z=-0.96 (2026-12-01, 204 weekly obs, disagg_money_manager); retail feeds blocked per probe (MyFXBook 403/OANDA DNS/SWFX DNS) \u2014 COT fallback",
+    "source": "cot",
+    "status": "ok"
+   }
+  },
+  "BTCUSDT": {
+   "news_window": {
+    "blocked": false,
+    "status": "ok",
+    "detail": "no 3+ event for USD within window",
+    "fetched_at": "2026-12-10T22:43:22.229559+00:00",
+    "sha256_12": "8c9aee0e9534"
+   },
+   "positioning": {
+    "score_long": 0.7971107450295389,
+    "detail": "binance funding -0.00000 (pctile 0.16 of 2400 measured)",
+    "source": "binance_funding",
+    "status": "ok"
+   }
+  }
+ },
+ "crowd_odds": {
+  "polymarket_gamma": {
+   "status": "ok",
+   "markets": [
+    {
+     "question": "Dota 2: Natus Vincere vs Team Liquid (BO3) - DreamLeague Playoffs",
+     "prob_yes": 0.0005,
+     "volume24hr": 1639769.4963959989,
+     "end_date": "2026-12-11T00:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/dota2-navi-liquid-2026-12-10"
+    },
+    {
+     "question": "Dota 2: Natus Vincere vs Team Liquid - Game 2 Winner",
+     "prob_yes": 0.0005,
+     "volume24hr": 1378686.3874230003,
+     "end_date": "2026-12-11T00:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/dota2-navi-liquid-2026-12-10-game2"
+    },
+    {
+     "question": "Dota 2: Natus Vincere vs Team Liquid - Game 1 Winner",
+     "prob_yes": 0.9995,
+     "volume24hr": 1307921.3579019988,
+     "end_date": "2026-12-11T00:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/dota2-navi-liquid-2026-12-10-game1"
+    },
+    {
+     "question": "Next Gen ATP Finals, Group A: Martin Landaluce vs Darwin Blanch",
+     "prob_yes": 0.9995,
+     "volume24hr": 893152.0905299999,
+     "end_date": "2026-12-17T13:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/atp-landalu-blanc-2026-12-10"
+    },
+    {
+     "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+     "prob_yes": 0.345,
+     "volume24hr": 806453.2023990001,
+     "end_date": "2027-01-28T04:59:00Z",
+     "is_fed_macro": true,
+     "url": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
+    },
+    {
+     "question": "Will Real Sociedad de F\u00fatbol win on 2026-12-10?",
+     "prob_yes": 0.9995,
+     "volume24hr": 680574.9155549998,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-rso-ut-2026-12-10-rso"
+    },
+    {
+     "question": "Will David Lisnard win the 2027 French presidential election?",
+     "prob_yes": 0.3565,
+     "volume24hr": 645127.8897400002,
+     "end_date": "2027-04-19T03:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-david-lisnard-win-the-2027-french-presidential-election"
+    },
+    {
+     "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
+     "prob_yes": 0.0005,
+     "volume24hr": 618794.486198,
+     "end_date": "2026-10-28T03:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-benjamin-netanyahu-be-the-next-prime-minister-of-israel"
+    },
+    {
+     "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+     "prob_yes": 0.635,
+     "volume24hr": 605582.122248,
+     "end_date": "2027-01-28T04:59:00Z",
+     "is_fed_macro": true,
+     "url": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+    },
+    {
+     "question": "Will Bayer 04 Leverkusen win on 2026-12-10?",
+     "prob_yes": 0.9995,
+     "volume24hr": 586268.8240610001,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-lev-bes-2026-12-10-lev"
+    },
+    {
+     "question": "Will Gadi Eizenkot be the next Prime Minister of Israel?",
+     "prob_yes": 0.9995,
+     "volume24hr": 558018.689453,
+     "end_date": "2026-10-28T03:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-gadi-eizenkot-be-the-next-prime-minister-of-israel"
+    },
+    {
+     "question": "Will SC Uni\u00e3o Torreense win on 2026-12-10?",
+     "prob_yes": 0.0005,
+     "volume24hr": 447050.44749700004,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-rso-ut-2026-12-10-ut"
+    },
+    {
+     "question": "Will AC Milan win on 2026-12-10?",
+     "prob_yes": 0.9995,
+     "volume24hr": 445896.468943,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-mil1-sun-2026-12-10-mil1"
+    },
+    {
+     "question": "Will the Iranian regime fall before 2027?",
+     "prob_yes": 0.0115,
+     "volume24hr": 438392.8178229999,
+     "end_date": "2027-01-01T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-the-iranian-regime-fall-by-the-end-of-2026"
+    },
+    {
+     "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+     "prob_yes": 0.0085,
+     "volume24hr": 405484.719904,
+     "end_date": "2027-01-28T04:59:00Z",
+     "is_fed_macro": true,
+     "url": "https://polymarket.com/market/will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
+    },
+    {
+     "question": "Will Michelle Obama win the 2028 US Presidential Election?",
+     "prob_yes": 0.0055,
+     "volume24hr": 360606.615467,
+     "end_date": "2028-11-08T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-michelle-obama-win-the-2028-us-presidential-election"
+    },
+    {
+     "question": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
+     "prob_yes": 0.0065,
+     "volume24hr": 343796.07046699995,
+     "end_date": "2027-01-28T04:59:00Z",
+     "is_fed_macro": true,
+     "url": "https://polymarket.com/market/will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
+    },
+    {
+     "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+     "prob_yes": 0.0115,
+     "volume24hr": 326998.82245400007,
+     "end_date": "2027-01-28T04:59:00Z",
+     "is_fed_macro": true,
+     "url": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
+    },
+    {
+     "question": "Will Sunderland AFC win on 2026-12-10?",
+     "prob_yes": 0.0005,
+     "volume24hr": 320347.82590000005,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-mil1-sun-2026-12-10-sun"
+    },
+    {
+     "question": "Will Satoshi move any Bitcoin in 2026?",
+     "prob_yes": 0.0215,
+     "volume24hr": 318348.382603,
+     "end_date": "2027-01-01T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-satoshi-move-any-bitcoin-in-2026"
+    },
+    {
+     "question": "Will FC Viktoria Plze\u0148 win on 2026-12-10?",
+     "prob_yes": 0.9995,
+     "volume24hr": 285986.688775,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-bou-plz-2026-12-10-plz"
+    },
+    {
+     "question": "Will Avigdor Lieberman be the next Prime Minister of Israel?",
+     "prob_yes": 0.0005,
+     "volume24hr": 277740.78557700006,
+     "end_date": "2026-10-28T03:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-avigdor-lieberman-be-the-next-prime-minister-of-israel"
+    },
+    {
+     "question": "Will Gabriel Attal win the 2027 French presidential election?",
+     "prob_yes": 0.0025,
+     "volume24hr": 271474.182834,
+     "end_date": "2027-04-19T03:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-gabriel-attal-win-the-2027-french-presidential-election"
+    },
+    {
+     "question": "Nuggets vs. Warriors",
+     "prob_yes": 0.545,
+     "volume24hr": 252054.31992499996,
+     "end_date": "2026-12-11T03:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/nba-den-gsw-2026-12-10"
+    },
+    {
+     "question": "Spread: KF Egnatia Rrogozhin\u00eb (-1.5)",
+     "prob_yes": 0.9995,
+     "volume24hr": 246960.471468,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/col-egn-kau-2026-12-10-spread-home-1pt5"
+    },
+    {
+     "question": "Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playoffs",
+     "prob_yes": 0.145,
+     "volume24hr": 236110.36265099997,
+     "end_date": "2026-12-11T15:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/cs2-one6-vit-2026-12-11"
+    },
+    {
+     "question": "Jensen Huang announced resignation or removal again by December 31, 2026?",
+     "prob_yes": 0.0585,
+     "volume24hr": 235236.97504299998,
+     "end_date": "2027-01-01T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/jensen-huang-announced-resignation-or-removal-again-by-december-31-2026"
+    },
+    {
+     "question": "Will AFC Bournemouth win on 2026-12-10?",
+     "prob_yes": 0.0005,
+     "volume24hr": 222360.44557099993,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-bou-plz-2026-12-10-bou"
+    },
+    {
+     "question": "Will the U.S. invade Iran before 2027?",
+     "prob_yes": 0.028,
+     "volume24hr": 221368.17603099998,
+     "end_date": "2027-01-01T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-the-us-invade-iran-before-2027"
+    },
+    {
+     "question": "Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
+     "prob_yes": 0.595,
+     "volume24hr": 215750.184614,
+     "end_date": "2026-12-12T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/zuffa-fury-joshu-2026-12-11"
+    },
+    {
+     "question": "Will Olympique Lyonnais win on 2026-12-10?",
+     "prob_yes": 0.0005,
+     "volume24hr": 214354.15543299995,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-lyo-usg-2026-12-10-lyo"
+    },
+    {
+     "question": "Bulls vs. Magic: O/U 219.5",
+     "prob_yes": 0.555,
+     "volume24hr": 201046.17784200003,
+     "end_date": "2026-12-11T00:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/nba-chi-orl-2026-12-10-total-219pt5"
+    },
+    {
+     "question": "Will Sara Nelson win the 2028 Democratic presidential nomination?",
+     "prob_yes": 0.0065,
+     "volume24hr": 198344.30000000002,
+     "end_date": "2028-11-07T00:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-sara-nelson-win-the-2028-democratic-presidential-nomination"
+    },
+    {
+     "question": "Zalgiris Kaunas vs. Kosner Baskonia",
+     "prob_yes": 0.0005,
+     "volume24hr": 180309.73921200004,
+     "end_date": "2026-12-10T18:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/euroleague-kaunas-baskonia-2026-12-10"
+    },
+    {
+     "question": "Will FC Red Bull Salzburg win on 2026-12-10?",
+     "prob_yes": 0.9995,
+     "volume24hr": 175255.24504799998,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-rbs-spp-2026-12-10-rbs"
+    },
+    {
+     "question": "AC Milan vs. Sunderland AFC: O/U 2.5",
+     "prob_yes": 0.9995,
+     "volume24hr": 174750.68507300003,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-mil1-sun-2026-12-10-total-2pt5"
+    },
+    {
+     "question": "Will PFK Levski Sofia win on 2026-12-10?",
+     "prob_yes": 0.0005,
+     "volume24hr": 171203.2567390001,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/uel-lev2-lil1-2026-12-10-lev2"
+    },
+    {
+     "question": "M15 San Diego, CA: Ryan Seggerman vs Hugo Hashimoto",
+     "prob_yes": 0.895,
+     "volume24hr": 169411.901416,
+     "end_date": "2026-12-17T19:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/itf-segger1-hashim1-2026-12-10"
+    },
+    {
+     "question": "Spread: Rockets (-9.5)",
+     "prob_yes": 0.485,
+     "volume24hr": 167567.34737299997,
+     "end_date": "2026-12-11T03:30:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/nba-hou-lac-2026-12-10-spread-away-9pt5"
+    },
+    {
+     "question": "Will Spider-Man: Brand New Day be the top grossing movie of 2026?",
+     "prob_yes": 0.635,
+     "volume24hr": 164971.771049,
+     "end_date": "2027-01-08T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-spider-man-brand-new-day-be-the-top-grossing-movie-of-2026"
+    },
+    {
+     "question": "Israel x Iran ceasefire continues through December 15?",
+     "prob_yes": 0.9675,
+     "volume24hr": 157819.04029200002,
+     "end_date": "2026-12-16T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/israel-x-iran-ceasefire-continues-through-december-15"
+    },
+    {
+     "question": "Xi Jinping out before 2027?",
+     "prob_yes": 0.0045,
+     "volume24hr": 155876.957633,
+     "end_date": "2027-01-01T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/xi-jinping-out-before-2027"
+    },
+    {
+     "question": "Will Brighton & Hove Albion FC win on 2026-12-10?",
+     "prob_yes": 0.0005,
+     "volume24hr": 152002.033579,
+     "end_date": "2026-12-10T20:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/col-bha-asm-2026-12-10-bha"
+    },
+    {
+     "question": "Will John Thune win the 2028 Republican presidential nomination?",
+     "prob_yes": 0.0005,
+     "volume24hr": 150000,
+     "end_date": "2028-11-08T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-john-thune-win-the-2028-republican-presidential-nomination"
+    },
+    {
+     "question": "Jensen Huang announced resignation or removal again by March 31, 2027?",
+     "prob_yes": 0.255,
+     "volume24hr": 145711.101215,
+     "end_date": "2027-04-01T03:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/jensen-huang-announced-resignation-or-removal-again-by-march-31-2027"
+    },
+    {
+     "question": "Will Alexandria Ocasio-Cortez win the 2028 Democratic presidential nomination?",
+     "prob_yes": 0.007,
+     "volume24hr": 145265.65,
+     "end_date": "2028-11-08T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-alexandria-ocasio-cortez-win-the-2028-democratic-presidential-nomination-653"
+    },
+    {
+     "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+     "prob_yes": 0.1545,
+     "volume24hr": 144883.723492,
+     "end_date": "2027-01-01T05:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
+    },
+    {
+     "question": "Counter-Strike: Betclic Apogee Esports vs ex-ASTRAL (BO3) - CCT Europe Playoffs",
+     "prob_yes": 0.9995,
+     "volume24hr": 142178.31450200002,
+     "end_date": "2026-12-11T00:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/cs2-bca-astral1-2026-12-10"
+    },
+    {
+     "question": "Golden Knights vs. Senators",
+     "prob_yes": 0.445,
+     "volume24hr": 136833.61931399998,
+     "end_date": "2026-12-11T00:00:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/nhl-las-ott-2026-12-10"
+    },
+    {
+     "question": "Will Grand Theft Auto VI win Game of the Year at the 2026 Game Awards?",
+     "prob_yes": 0.964,
+     "volume24hr": 136396.35900000003,
+     "end_date": "2027-01-01T04:59:00Z",
+     "is_fed_macro": false,
+     "url": "https://polymarket.com/market/will-grand-theft-auto-vi-win-game-of-the-year-at-the-2026-game-awards-20260804145651075"
+    }
+   ],
+   "stale": false,
+   "fetched_at": "2026-12-10T22:44:25.733869+00:00",
+   "sha256_12": "bbc4d12f8545",
+   "n": 50,
+   "dead_note": null
+  },
+  "polymarket_clob": {
+   "status": "ok",
+   "markets": [
+    {
+     "question": "Will Benjamin Netanyahu remain prime minister of Israel through June 30, 2021?",
+     "condition_id": "0xb62f71aef4c9972ddb75ec977b48156e1cc72e30f0e36b0f12c14de7fd94c777",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "dodgers",
+     "condition_id": "0x2bda19aa7231cefc6b5d7e0b2bf4a785e243d255986aedac0f13fb12433ac3a9",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will it snow in New York's Central Park on New Year's Eve (Dec 31)?",
+     "condition_id": "0x97ff49f9ad7222f4dede0476269cdadfadb4004eb4644a908bc44bc11ddf4f81",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Ron DeSantis win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0x12a0cb60174abc437bf1178367c72d11f069e1a3add20b148fb0ab4279b772b2",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Donald J. Trump win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0x41190eb9336ae73949c04f4900f9865092e69a57cf9c942a6157abf6ae8d16c6",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Nikki Haley win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0x768603866bc5ce73836ccae47d72ee47cdd605d41320d3894ca41412f784d775",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Joe Biden win the U.S. 2024 Democratic presidential nomination?",
+     "condition_id": "0xf5875410202b3545491774ab5e712a6e05a0ffe780c52270cc8d70cc95164411",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Kamala Harris win the U.S. 2024 Democratic presidential nomination?",
+     "condition_id": "0x3c1b76f77f93f19371d3df801047c0fba2e6ca4c4bd489dbabea990ea68f8941",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Pete Buttigieg win the U.S. 2024 Democratic presidential nomination?",
+     "condition_id": "0x84dfb8b5cac6356d4ac7bb1da55bb167d0ef65d06afc2546389630098cc467e9",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Hillary Clinton win the U.S. 2024 Democratic presidential nomination?",
+     "condition_id": "0x08fbe3be22b176f9fd7a915ccd5b23470d6671747a05a4500346897f2834113e",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Which party wins 2024 US Presidential Election?",
+     "condition_id": "0x26ee82bee2493a302d21283cb578f7e2fff2dd15743854f53034d12420863b55",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Tucker Carlson win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0xd93cb2d70e5e00e804ff2115f59aaed64cffe4af275264e9a629e1e4ad3dab80",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Ben Shapiro win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0xb03b50581d3ed24f8d40c3bc3ca235fc82ba86eaafc2aed2a9fb85a47402a96c",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Joe Rogan win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0x7e912d337aec54d321a4d415bd05e5a6676c3f04617f07def1281be7e0af3e91",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Kanye West win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0x49c2bb91bcb33296f486c92a553c2fca81cfe79f4e9ba00cca68b5ca274e914f",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Peter Thiel win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0x311198b7194c8eb1890df4d3a2e5171a313066bba76b0bdb431af757eeaf4e51",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Donald Trump Jr. win the U.S. 2024 Republican presidential nomination?",
+     "condition_id": "0x6898b869f0bb1f31d309897956fab3437a7e82408cb91d4bfc888dbf52e259a8",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will the Ethereum Merge (EIP-3675) occur by September 1, 2022?",
+     "condition_id": "0x98c01e1f5053e57fcb59add64b9c0f74ac784609b80ab1a8754e934878468310",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will the clob strapi integration work?",
+     "condition_id": "0x5374183ab5a2925fda4e7ac2db4848499458224ce2d73c16d3f248951c80746e",
+     "is_fed_macro": false,
+     "closed": false
+    },
+    {
+     "question": "Who will win the $1M bet on LUNA's price being over $92.40: Do Kwon or Sensei Algod?",
+     "condition_id": "0x0ea37da314e0fd0b6abb8068db294c49ffa81774904e7758e9f2c933d1d29090",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will the Ethereum Merge (EIP-3675) occur by October 1, 2022?",
+     "condition_id": "0xf6024bc223ad8abf050aace07fd3a69328f1bba63c3ffc98062d2420a2030a1e",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will Kevin McCarthy be elected Speaker of the House in the 118th Congress?",
+     "condition_id": "0xc06f6a5aab8993800921cc56ce8cd6e2ab5cadd2393038b5ea2d9416eb9d69f8",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will @realDonaldTrump tweet in 2022?",
+     "condition_id": "0xc27fc10fe7d24c1fb22607a15b90f26c116dd08a2e96ef7becdad894cfd9ee89",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 NBA Finals: Who will win Celtics vs. Warriors Game 1?",
+     "condition_id": "0x9bea26c852102a50ed736d54504de4683481bc89e2285ee7a52c890ec2e38e07",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 NBA Finals: Who will win Celtics vs. Warriors Game 2?",
+     "condition_id": "0x069e4a36a50972cfb19800b373ff6013eb311c5db70ac18ce9970a5f9ffd617f",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 NBA Finals: Who will win Celtics vs. Warriors Game 3?",
+     "condition_id": "0x8416006eded5102881349c5ab1e15d81de7496527915db59cc76a8df7f271d69",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 NBA Finals: Who will win Celtics vs. Warriors Game 4?",
+     "condition_id": "0x0de4ed9c811667ff9485e0f7aa3788a8db7c2147050f33defef2e2a302665433",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 NBA Finals: Who will win Celtics vs. Warriors Game 5?",
+     "condition_id": "0xe17a0a6cf7ba8037e7ff4d21aa52dad1225ceb688e5d7634581a33d470231b8a",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will $ETH be above $1,700 on June 17?",
+     "condition_id": "0x0c74513ab61479c191f59762a22c878a13f2c98959bac858260ef708d133c649",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 NBA Finals: Who will win Celtics vs. Warriors Game 6?",
+     "condition_id": "0x77d10d87c7cbe2f4df4705f51880b7ed71fa2778792679290e3cda7a1d9ada07",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will $ETH be above $1,200 on July 1?",
+     "condition_id": "0x031182ee7bb83283b23f575feb615845cc96026492c5732bbd053145f24237c8",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 Wimbledon Championships: Maxime Cressy vs Jack Sock",
+     "condition_id": "0xd9bf55423aef6e2cc59bd14c5e30e69dfd33803b498b42aed2c434431029ee92",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 Wimbledon Championships: Who will win Djokovic vs. Sinner?",
+     "condition_id": "0xee36ec69318aee06a6cc5d1287c5bbbd8b533926ae4b284623114d5071fdd717",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 Wimbledon Championships: Who will win Fritz vs. Nadal?",
+     "condition_id": "0x3f969c5f52a01224b1d7903952f90f3ca453d15b919ee16dbdb86eb297cb8d89",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 Wimbledon Championships: Who will win Djokovic vs. Norrie?",
+     "condition_id": "0x6617fba8404d05fc408345d8831e6f9e5b006f103dc6f37d4774336106aa045e",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "[Single Market] Will Gavin Newsom win the U.S. 2024 Democratic presidential nomination?",
+     "condition_id": "0x951cc014c30d4d9f18f4738905e44c8613356379da583fb76e08b60855037a03",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "2022 Wimbledon Championships: Who will win Djokovic vs. Kyrgios?",
+     "condition_id": "0x0efcd5dd54ba77c43d4017474c6f36873336e142d508cd65ef74c68267815aad",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win Boston Red Sox vs. Tampa Bay Rays, scheduled for July 11, 7:10 PM ET?",
+     "condition_id": "0x386750dd12e6803962406465e845dd4ab2e910725a3a35e8fb74bb75032481ae",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win New York Mets vs. Atlanta Braves, scheduled for July 12, 7:20 PM ET?",
+     "condition_id": "0x9ea0c01255e588cc416ae45e0f9a5693ff4841cadb9c497ff26a509b6229442b",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win New York Mets v. Chicago Cubs, scheduled for July 14, 8:05 PM ET?",
+     "condition_id": "0x5e2d7783eb70c34b0de72882bb310fa1f07c52d6feabbd395af85ac43ceec6cd",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win Dodgers vs. Cardinals, scheduled for July 13, 7:45 PM ET?",
+     "condition_id": "0x15c0504f370a50cfb0524441563096393198b8959d760c0347949e689a655576",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win San Francisco Giants v. Los Angeles Dodgers, scheduled for July 22, 10:10 PM ET?",
+     "condition_id": "0x6507e330b9094f9893423cab7a8d60dab4cf0e7802d5d887895daf4728b0ff66",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "Will the price of a barrel of crude oil be $100 or more on July 22, 2022?",
+     "condition_id": "0xf0bba7de36096bc1aa410653b66ad6ff30ca0409454bebb055b09f3c3915a86c",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win Atlanta Braves v. Philadelphia Phillies, scheduled for July 25, 7:05 PM ET?",
+     "condition_id": "0xa8287c322d4cfe704b04c5367662cc884b1c75ee4651fbbf51e7f720ea53bbce",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win New York Yankees v. New York Mets, scheduled for July 26, 7:10 PM ET?",
+     "condition_id": "0x9be4915ed263c3cefe52e999cdbf2ada9aa3f576bdd6d0f55369b59b43e9e381",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win Chicago Cubs v. San Francisco Giants, scheduled for July 28, 9:45 PM ET?",
+     "condition_id": "0xd2db839bff0e5451bd9e918be44d51e7ff0156925532536f3e72f583bf691365",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win Cleveland Guardians v. Boston Red Sox, scheduled for July 27, 7:10 PM ET?",
+     "condition_id": "0x23b56720dacd8c59907beba9b3a5e6a1db04903a9d4168c25c6c7c200e99bcb5",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win Toronto Blue Jays v. Tampa Bay Rays, scheduled for August 2, 7:10 PM ET?",
+     "condition_id": "0xf931c37bc0d186095d0d06066f9a8372bccd82ccf12361809b631d9ddaeeee04",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "NFL Preseason: Who will win Jacksonville Jaguars v. Las Vegas Raiders, scheduled for August 4, 8:00 PM ET?",
+     "condition_id": "0x1c6ed01028195fc0ffcbb0fb4a0f57132fedb65456376819c104f886cff9b167",
+     "is_fed_macro": false,
+     "closed": true
+    },
+    {
+     "question": "MLB: Who will win Atlanta Braves v. Boston Red Sox, scheduled for August 9, 7:10 PM ET?",
+     "condition_id": "0x177cda40ffe00e6d89c1af8c2cc280581361a4350ac8766d16eaebf8c02167ad",
+     "is_fed_macro": false,
+     "closed": true
+    }
+   ],
+   "n": 50,
+   "fetched_at": "2026-12-10T22:44:26.024315+00:00",
+   "dead_note": null
+  },
+  "kalshi": {
+   "status": "ok",
+   "markets": [
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026NRBRKLVGIFYS6WH3-PQK3SFCCK",
+     "title": "yes LeBron James: 4+,yes Orlando,yes Miami,yes Denver,yes Houston,yes Indiana,yes Minnesota,yes Brooklyn,yes New York,yes Oklahoma City,yes Dallas,yes Toronto,yes Utah,yes Tyrese Maxey: 15+,yes Jalen Brunson: 20+,yes Minnesota,yes Kirk Cousins: 150+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20265MK7M4N3H7BCRQGQ-KZZWAS2BS",
+     "title": "yes Josh Giddey: 4+,yes LeBron James: 2+,yes Jalen Brunson: 2+,yes Tyrese Maxey: 15+,yes Karl-Anthony Towns: 10+,yes Wendell Carter Jr.: 4+,yes Karl-Anthony Towns: 8+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026Q7UTSNNXCAWXNB34-2E3IH3PFS",
+     "title": "no Guadalajara,no Charlotte wins by over 4.5 points,yes Orlando,yes Philadelphia,no Detroit wins by over 4.5 points,no Washington over 126.5 points,yes New York over 97.5 points,yes Edmonton,yes Vegas",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T02:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026YUAFWFMGAWE76BGV-FQAFIYXU2",
+     "title": "yes Kirk Cousins: 275+,yes Justin Jefferson: 80+,yes Hunter Henry: 25+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026FDMK2TGSLSGWAGWB-BEDDC5WUO",
+     "title": "yes New England,yes Kirk Cousins: 200+,yes Justin Jefferson: 4+,yes Justin Jefferson: 60+,yes Aaron Jones Sr.: 7+,yes Rhamondre Stevenson: 12+,yes Rhamondre Stevenson: 30+,yes Over 36.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20263N6MI6WW224NIGKZ-KBCQHYF65",
+     "title": "yes Tristan da Silva: 1+,yes Donovan Mitchell: 1+,yes James Harden: 1+,yes Mikel Brown Jr.: 1+,yes Michael Porter Jr.: 2+,yes Kyrie Irving: 2+,yes Toumani Camara: 1+,yes Tyler Herro: 1+,yes Immanuel Quickley: 1+,yes Donovan Mitchell: 2+,yes James Harden: 4+,yes Davion Mitchell: 4+,yes Andrew Nembhard: 2+,yes Tyrese Haliburton: 4+,yes Trae Young: 4+,yes Day'Ron Sharpe: 2+,yes Jeremiah Fears: 2+,yes Zion Williamson: 2+,yes Devin Booker: 2+,yes Cooper Flagg: 2+,yes Immanuel Quickley: 4+,yes Norman Powell: 10+,yes Franz Wagner: 20+,yes Donovan Mitchell: 20+,yes James Harden: 10+,yes Bam Adebayo: 10+,yes Giannis Antetokounmpo: 20+,yes Joel Embiid: 15+,yes LeBron James: 10+,yes Tyrese Maxey: 15+,yes Pascal Siakam: 15+,yes Tyrese Haliburton: 10+,yes Anthony Davis: 15+,yes AJ Dybantsa: 10+,yes Kyshawn George: 10+,yes Trae Young: 10+,yes Julius Randle: 15+,yes Michael Porter Jr.: 15+,yes Trey Murphy III: 10+,yes Zion Williamson: 15+,yes Brandon Miller: 10+,yes Karl-Anthony Towns: 10+,yes Ajay Mitchell: 10+,yes Shai Gilgeous-Alexander: 25+,yes Devin Booker: 15+,yes Cooper Flagg: 15+,yes Kyrie Irving: 15+,yes Deni Avdija: 15+,yes Ja Morant: 10+,yes Tyler Herro: 15+,yes RJ Barrett: 10+,yes Scottie Barnes: 20+,yes Jalen Smith: 4+,yes Franz Wagner: 4+,yes Wendell Carter Jr.: 6+,yes Jarrett Allen: 4+,yes Bam Adebayo: 6+,yes Giannis Antetokounmpo: 8+,yes Anthony Davis: 6+,yes Yves Missi: 2+,yes Donovan Clingan: 8+,yes Kel'el Ware: 6+,yes Jakob Poeltl: 4+,yes Scottie Barnes: 4+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T02:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026VIOBJE3KUPB5MD7J-7MWBXQ4X7",
+     "title": "yes Matas Buzelis: 10+,yes Norman Powell: 10+,yes Desmond Bane: 10+,yes Franz Wagner: 20+,yes Daniss Jenkins: 10+,yes Duncan Robinson: 10+,yes Isaiah Joe: 10+,yes Joel Embiid: 15+,yes LeBron James: 10+,yes Tyrese Maxey: 15+,yes VJ Edgecombe: 10+,yes Pascal Siakam: 15+,yes Tyrese Haliburton: 10+,yes Anthony Davis: 15+,yes AJ Dybantsa: 10+,yes Kyshawn George: 10+,yes Trae Young: 10+,yes Brandon Miller: 15+,yes Jalen Brunson: 25+,yes Karl-Anthony Towns: 15+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026JWTRNQTAKXNUI67Z-3ULDEXWAT",
+     "title": "yes Norman Powell: 10+,yes Franz Wagner: 20+,yes Tyrese Maxey: 15+,yes Pascal Siakam: 15+,yes Anthony Davis: 15+,yes Michael Porter Jr.: 15+,yes Zion Williamson: 15+,yes Naz Reid: 10+,yes Karl-Anthony Towns: 15+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026AE7LTB2KYWRWZWVQ-33CLXEAO5",
+     "title": "yes Austin Peay wins by over 6.5 points,yes Minnesota wins by over 2.5 points,no Over 41.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20262N7MGBIHIVIDWGRT-OIV6VR7R7",
+     "title": "yes Toronto,yes Los Angeles L,yes Tyrese Maxey: 15+,yes Jarrett Allen: 4+,yes Bam Adebayo: 6+,yes Giannis Antetokounmpo: 8+,yes Joel Embiid: 6+,yes Minnesota",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026WNYYMI7QWHOPZZFZ-K7NRU35S7",
+     "title": "yes Austin Peay,yes VMI,yes Fordham,yes Cal State Fullerton,yes Portland,yes Illinois St.,yes Rice,yes California,yes Virginia Tech,yes St. Thomas,yes McNeese,yes Merrimack,yes William & Mary,yes Army,yes Texas,yes Detroit Mercy,yes Butler,yes St. Thomas,yes St. John's,yes Gonzaga,yes Louisiana Tech,yes Illinois,yes Kansas,yes Washington,yes North Alabama,yes Tennessee-Martin,yes TCU,yes Villanova,yes Siena,yes Wisconsin,yes Monmouth,yes South Carolina St.",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T23:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026DGN7FYN6IN7AFWQZ-AIYLBXJF5",
+     "title": "yes Duncan Robinson: 1+,yes Brandon Miller: 1+,yes Grayson Allen: 1+,yes Jalen Brunson: 1+,yes Josh Giddey: 4+,yes Ausar Thompson: 2+,yes Tyrese Maxey: 2+,yes Jalen Brunson: 2+,yes Karl-Anthony Towns: 2+,yes Tyrese Maxey: 15+,yes Karl-Anthony Towns: 10+,yes Ausar Thompson: 4+,yes Joel Embiid: 6+,yes Moussa Diabat\u00e9: 6+,yes Naz Reid: 4+,yes Karl-Anthony Towns: 8+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20262EBEXA54BSQWTANO-R2WF6B7DT",
+     "title": "yes Houston,yes Minnesota,yes Kevin Durant: 15+,yes Anthony Davis: 15+,yes Jalen Brunson: 20+,yes Rui Hachimura: 4+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026QRIJH5XBA47ND7R3-XPGSLY2R3",
+     "title": "yes Franz Wagner: 6+,yes Deni Avdija: 6+,yes Julius Randle: 15+,yes Michael Porter Jr.: 15+,yes Trey Murphy III: 10+,yes Zion Williamson: 15+,yes Shai Gilgeous-Alexander: 25+,yes Devin Booker: 20+,yes Dillon Brooks: 10+,yes Franz Wagner: 6+,yes Isaiah Hartenstein: 8+,yes Khaman Maluach: 6+,yes Deni Avdija: 6+,yes Kirk Cousins: 200+,yes Justin Jefferson: 50+,yes T.J. Hockenson: 20+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T02:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026MTAVEUWQKTEBND7Z-JQ2SXBGVO",
+     "title": "yes Duncan Robinson: 1+,yes Tyrese Maxey: 1+,yes Ausar Thompson: 4+,yes Dominick Barlow: 2+,yes VJ Edgecombe: 2+,yes Kirk Cousins: 150+,yes T.J. Hockenson: 2+,no DeMario Douglas: 90+,yes Jordan Addison: 20+,yes T.J. Hockenson: 20+,no Aaron Jones Sr.: 100+,no Jordan Mason: 110+,no Kirk Cousins: 20+,yes Tommy DeVito: 10+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026QFUSTWR23OMZLUDY-C3FXYOS3R",
+     "title": "yes Josh Giddey: 4+,yes Tre Jones: 2+,yes Anthony Black: 2+,yes Franz Wagner: 4+,yes Andrew Nembhard: 2+,yes Tyrese Haliburton: 4+,yes Kyshawn George: 2+,yes Trae Young: 4+,yes Coby White: 2+,yes Dennis Schr\u00f6der: 2+,yes Jalen Brunson: 2+,yes Josh Hart: 2+,yes Karl-Anthony Towns: 2+,yes Jalen Smith: 4+,yes Matas Buzelis: 2+,yes Nic Claxton: 2+,yes Anthony Black: 2+,yes Franz Wagner: 4+,yes Jalen Suggs: 2+,yes Wendell Carter Jr.: 4+,yes Ivica Zubac: 6+,yes Obi Toppin: 2+,yes Pascal Siakam: 2+,yes Tyrese Haliburton: 2+,yes Anthony Davis: 6+,yes AJ Dybantsa: 4+,yes Alex Sarr: 2+,yes Bilal Coulibaly: 2+,yes Kyshawn George: 2+,yes Brandon Miller: 2+,yes Moussa Diabat\u00e9: 6+,yes Naz Reid: 4+,yes Josh Hart: 4+,yes Karl-Anthony Towns: 8+,yes Mikal Bridges: 2+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026NOC4CYBZWQPVON4M-GIIOWMUQL",
+     "title": "yes Minnesota,yes Los Angeles L,yes Over 202.5 points,yes Virginia Tech,yes Rice,yes VMI wins by over 11.5 points,yes Kansas,yes Texas wins by over 17.5 points,yes Washington wins by over 20.5 points,yes TCU wins by over 17.5 points,yes Siena wins by over 19.5 points,yes Wisconsin wins by over 20.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026ABZS4KMFLPSZOBBZ-SM2HEQIKK",
+     "title": "yes Guadalajara,yes Orlando,yes New York,yes Minnesota,yes Kansas City",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-15T21:25:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026E75UOAD5O2FIDG34-3NOZBJ6LC",
+     "title": "yes Josh Giddey: 4+,yes Franz Wagner: 4+,yes LeBron James: 2+,yes Tyrese Maxey: 2+,yes Norman Powell: 10+,yes Desmond Bane: 10+,yes Franz Wagner: 20+,yes LeBron James: 10+,yes Ausar Thompson: 4+,yes Joel Embiid: 6+,yes LeBron James: 4+,yes VJ Edgecombe: 2+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026IOJ36PE5DT7WRU3Y-IX4ASVEC5",
+     "title": "yes Cleveland,yes Philadelphia,yes Indiana,yes Utah,yes Minnesota,yes Florida,yes Ottawa",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026QWPEYTBX3WXFYSXH-VQR7ENCSD",
+     "title": "no Tyrese Haliburton: 25+,no Anthony Davis: 35+,no Kyshawn George: 25+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026NC3AOPZABSEZL7Z4-FIX2DIOYK",
+     "title": "yes Jordan Mason: 1+,yes Hunter Henry: 20+,yes Aaron Jones Sr.: 30+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-1MISS-S202636QPJUZZE2ILFMZI-OHGNFFQ4J",
+     "title": "yes Nikolas Baker,yes Jacob Bradshaw,yes Jack Loutit,yes New York",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-17T21:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026Z3LWOWNULLXRAS7H-3SJQBSXSF",
+     "title": "yes Norman Powell: 10+,yes Desmond Bane: 10+,yes LeBron James: 10+,yes Tyrese Maxey: 20+,yes Pascal Siakam: 15+,yes Tyrese Haliburton: 10+,yes Anthony Davis: 20+,yes Jalen Brunson: 20+,yes Karl-Anthony Towns: 15+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026C53TDBOTE3FNWGRF-GBLIX7BW6",
+     "title": "yes Yves Missi: 2+,yes Karl-Anthony Towns: 8+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026PQEPITPPND2MBQ4S-FVHL5IDMD",
+     "title": "yes Orlando,yes Miami,yes Philadelphia,yes Orlando,yes Cleveland,yes Philadelphia,yes Orlando,yes Miami,yes Philadelphia,yes New York,yes New York over 107.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026F7RVSBEL2MJAFMID-Q6I4QZS2D",
+     "title": "yes Golden State,yes Philadelphia,yes Houston,yes Indiana,yes Ottawa",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026D2OI55KNJ3T54TSV-2W642422O",
+     "title": "yes Deni Avdija: 35+,yes Ivica Zubac: 10+,yes Toumani Camara: 4+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20263BKODOE4XHGCBS3E-6FS2QQDCR",
+     "title": "yes Jalen Smith: 20+,yes Moussa Diabat\u00e9: 20+,yes LeBron James: 15+,yes Tyrese Haliburton: 15+,yes Kyshawn George: 15+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026EL7LVUDLCE5AC62S-H32PDUBBK",
+     "title": "yes LeBron James: 4+,yes Desmond Bane: 15+,yes Franz Wagner: 20+,yes Tyrese Maxey: 15+,yes Pascal Siakam: 15+,yes Tyrese Haliburton: 15+,yes Coby White: 15+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026RAB7H3OADR5PATRE-KQN2ZGGBB",
+     "title": "yes New York wins by over 4.5 points,yes Justin Jefferson: 7+,yes Minnesota wins by over 4.5 points,yes Over 39.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20264QZN3BKP67A7GXHR-YD4RVOVHQ",
+     "title": "no Austin Reaves: 5+,yes Keyonte George: 4+,yes Houston,no Austin Reaves: 40+,yes Alperen Sengun: 15+,yes Amen Thompson: 10+,yes Kevin Durant: 20+,yes Darius Garland: 10+,yes Ayo Dosunmu: 15+,yes Jonathan Kuminga: 10+,yes Jaden McDaniels: 15+,yes Rudy Gobert: 5+,yes Walker Kessler: 10+,yes Darryn Peterson: 15+,yes Keyonte George: 15+,yes Walker Kessler: 8+,no Chicago wins by over 11.5 points,no Cleveland wins by over 10.5 points,no Golden State wins by over 12.5 points,no Detroit wins by over 6.5 points,no Sacramento wins by over 10.5 points,yes New York wins by over 4.5 points,no Phoenix wins by over 9.5 points,no Dallas wins by over 9.5 points,no Milwaukee wins by over 9.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S202653UGSWP35DRPMFCN-BPXRURBLX",
+     "title": "yes Jalen Smith: 2+,yes LeBron James: 2+,yes Pascal Siakam: 2+,yes Tyrese Haliburton: 3+,yes Jalen Green: 2+,yes Karl-Anthony Towns: 2+,yes Kenrich Williams: 2+,yes Devin Booker: 2+,yes Ryan Rollins: 2+,yes Jalen Smith: 2+,yes Saddiq Bey: 2+,yes Landry Shamet: 2+,yes Tyler Herro: 15+,yes Philadelphia over 106.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T02:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026EICYTOOH3HLKWEKB-MQGBHKWDL",
+     "title": "yes Iowa,yes Southeastern Louisiana,yes McNeese",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026ZKEIJLYKS6I3XUTJ-KUDCKWIMO",
+     "title": "yes Rhamondre Stevenson: 4+,yes Aaron Jones Sr.: 10+,yes Rhamondre Stevenson: 20+,yes Aaron Jones Sr.: 1+,yes Justin Jefferson: 1+,yes Mack Hollins: 1+,yes Rhamondre Stevenson: 1+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20263K2FLYDWXG44ZT7M-GC4OM2JSV",
+     "title": "yes Norman Powell: 1+,yes Desmond Bane: 2+,yes Duncan Robinson: 1+,yes Tyrese Maxey: 1+,yes Darius Garland: 1+,yes Kyshawn George: 1+,yes Brandon Miller: 1+,yes Coby White: 1+,yes Tyler Herro: 1+,yes Immanuel Quickley: 1+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026MH3G7IZBPQ33AXF2-PWOTLPP6B",
+     "title": "yes Montreal,yes Edmonton,yes Minnesota,yes Nashville,yes Florida,yes St. Louis,no Tampa Bay wins by over 2.5 goals,yes Over 4.5 goals scored",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T02:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20267Z34YSMXGYERNJQI-JMBR5EXMB",
+     "title": "yes Bayern Munich,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 1.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 1.5 goals scored,yes Over 1.5 goals scored,yes Houston,yes Minnesota,yes Denver,yes Kansas City,yes Over 1.5 goals scored,yes Over 0.5 goals scored,yes Over 1.5 goals scored,yes Over 0.5 goals scored,yes Over 0.5 goals scored,yes Over 1.5 goals scored,yes Over 0.5 goals scored,yes Over 1.5 goals scored,yes Over 0.5 goals scored",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-16T20:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026ZRVYN5IDZITP5YPU-DET4JANLB",
+     "title": "yes Kirk Cousins: 225+,yes Tommy DeVito: 175+,yes Justin Jefferson: 100+,yes Aaron Jones Sr.: 1+,yes Rhamondre Stevenson: 1+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026W5IENNLPJBGWC2QE-DBU4IIKA5",
+     "title": "yes Cooper Flagg: 4+,yes Orlando,yes New York,yes Jalen Brunson: 20+,yes Cooper Flagg: 20+,yes Minnesota,yes Kirk Cousins: 200+,yes Jordan Addison: 20+,yes Justin Jefferson: 50+,yes T.J. Hockenson: 20+,yes Mack Hollins: 15+,yes Jordan Mason: 25+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026AX53ULUS56YES6KM-F6GDJFM75",
+     "title": "no Minnesota wins by over 14.5 points,no Anaheim wins by over 2.5 goals,no Buffalo wins by over 2.5 goals,no Columbus wins by over 2.5 goals,no Pittsburgh wins by over 2.5 goals",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026GSPWF7GOICJ2FZJB-3TR36NOSH",
+     "title": "yes Nikolas Matinpalo,yes Drake Batherson: 1+,yes Dylan Cozens: 1+,yes Brett Howden: 1+,yes Nic Dowd: 1+,yes Shea Theodore: 1+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026CJYEGMV5PVJ7SVRA-UBA7F4DQT",
+     "title": "yes Stephen Curry: 2+,yes Franz Wagner: 4+,yes Ausar Thompson: 2+,yes Trae Young: 4+,yes Jalen Brunson: 2+,yes Ajay Mitchell: 2+,yes Cooper Flagg: 2+,yes Immanuel Quickley: 4+,yes Matas Buzelis: 10+,yes Desmond Bane: 10+,yes Giannis Antetokounmpo: 20+,yes Nikola Joki\u0107: 15+,yes Stephen Curry: 15+,yes LeBron James: 10+,yes Tyrese Maxey: 15+,yes Jabari Smith Jr.: 10+,yes Kevin Durant: 10+,yes Tyrese Haliburton: 10+,yes Anthony Davis: 15+,yes AJ Dybantsa: 10+,yes Jonathan Kuminga: 10+,yes Darius Acuff Jr.: 15+,yes Julius Randle: 15+,yes Zion Williamson: 15+,yes Karl-Anthony Towns: 10+,yes Cooper Flagg: 15+,yes Deni Avdija: 15+,yes Scottie Barnes: 20+,yes Keyonte George: 10+,yes Jarrett Allen: 4+,yes Yaxel Lendeborg: 4+,yes Brook Lopez: 2+,yes Anthony Davis: 6+,yes AJ Dybantsa: 4+,yes Josh Hart: 4+,yes Karl-Anthony Towns: 8+,yes Isaiah Hartenstein: 6+,yes Cooper Flagg: 4+,yes Deni Avdija: 4+,yes Kirk Cousins: 150+,yes T.J. Hockenson: 2+,yes Jordan Addison: 10+,yes Justin Jefferson: 40+,yes T.J. Hockenson: 20+,yes Rhamondre Stevenson: 10+,yes Jordan Mason: 25+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20267LMKCHRH2RYKSU5B-EAVD5FU42",
+     "title": "no Miami wins by over 1.5 points,yes Houston,yes New York,yes Los Angeles L,yes Iowa St.,yes Over 128.5 points,yes Minnesota wins by over 4.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:30:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026NYDPPE4ULWDVZAG4-FGERPS26N",
+     "title": "yes Kirk Cousins: 200+,yes Tommy DeVito: 150+,yes Justin Jefferson: 4+,yes T.J. Hockenson: 3+,yes Mack Hollins: 2+,yes Rhamondre Stevenson: 2+,yes Justin Jefferson: 50+,yes T.J. Hockenson: 40+,yes Rhamondre Stevenson: 80+,yes Aaron Jones Sr.: 30+,yes Jordan Mason: 25+,yes Corey Kiner: 10+,yes Aaron Jones Sr.: 1+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026SYTXYKJUVAG5C3XA-TUTL3FOZL",
+     "title": "yes Kirk Cousins: 1+,yes Kirk Cousins: 200+,yes Tommy DeVito: 150+,yes Justin Jefferson: 5+,yes T.J. Hockenson: 3+,yes Rhamondre Stevenson: 2+,yes Justin Jefferson: 50+,yes T.J. Hockenson: 20+,yes Rhamondre Stevenson: 10+,yes Aaron Jones Sr.: 30+,yes Rhamondre Stevenson: 30+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026UPUJFQ7THR4ZX3JC-VYTX7LYKR",
+     "title": "yes Tyrese Haliburton: 20+,yes Minnesota,yes Kirk Cousins: 2+,yes Kirk Cousins: 225+,yes Minnesota wins by over 3.5 points",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026TTYKBS376C64H5QB-6VYBBI3LY",
+     "title": "yes Moussa Diabat\u00e9: 5+,yes Karl-Anthony Towns: 10+,yes Moussa Diabat\u00e9: 6+,yes Karl-Anthony Towns: 8+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T00:00:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S2026HRMUTLPQESPUQOQV-GKQ5GZQRP",
+     "title": "yes Tristan da Silva: 2+,yes Tyrese Haliburton: 2+,yes Tyrese Haliburton: 15+,yes T.J. Hockenson: 25+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T01:15:00Z"
+    },
+    {
+     "ticker": "KXMVECROSSCATEGORY-S20262QO5MRTCE25Y67LU-ZCXEOJ3NA",
+     "title": "yes Giannis Antetokounmpo: 30+,yes Jalen Brunson: 25+,yes Scottie Barnes: 25+,yes Austin Reaves: 20+,yes Giannis Antetokounmpo: 10+,yes Karl-Anthony Towns: 12+",
+     "prob_yes": null,
+     "volume": null,
+     "is_fed_macro": false,
+     "close_time": "2026-12-13T03:00:00Z"
+    }
+   ],
+   "n": 50,
+   "fetched_at": "2026-12-10T22:44:26.938154+00:00",
+   "sha256_12": "819280abf5c2",
+   "dead_note": null
+  },
+  "manifold": {
+   "status": "wait",
+   "markets": [],
+   "detail": "HTTPError 400 {\"message\":\"Error validating request.\",\"details\":[{\"field\":\"sort\",\"error\":\"Invalid enum value. Expected 'created-time' | 'updated-time' | 'last-bet-time' | 'las"
+  },
+  "metaculus": {
+   "status": "ok",
+   "questions": [
+    {
+     "id": 46932,
+     "title": "Will Tesla deliver a production Cybercab to an external retail customer before January 1, 2027?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46799,
+     "title": "Will Gadi Eisenkot be serving as Prime Minister of Israel on December 31, 2026?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46734,
+     "title": "Will VVD withdraw from the Dutch government before January 1, 2027?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46720,
+     "title": "Will Avengers: Doomsday set the all-time domestic gross opening weekend record?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46660,
+     "title": "Will any of these high-ranking U.S. officials leave office before January 1, 2027?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46550,
+     "title": "Will the National Popular Vote Interstate Compact govern the 2028 US presidential election?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46508,
+     "title": "Will the National People's Power (NPP) win a majority of seats in the next Sri Lankan parliamentary election?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46464,
+     "title": "Will Ukraine have de facto control of Dobropillia, Donetsk on December 31, 2026?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46455,
+     "title": "Will Congress override a veto by President Trump before January 20, 2029?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46454,
+     "title": "Will the US House of Representatives impeach Pete Hegseth before January 3, 2029?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46453,
+     "title": "Will the US federal government enter a shutdown before February 1, 2027?",
+     "prob_yes": null,
+     "is_fed_macro": true,
+     "close_time": null
+    },
+    {
+     "id": 46452,
+     "title": "Will criminal or civil immigration charges be brought against Ilhan Omar before 2027?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46442,
+     "title": "Will Vladimir Putin visit the United States in December 2026?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46440,
+     "title": "Will the European Commission publicly confirm that, before 2028, it has started an evaluation of a general-purpose AI model under Article 92 of the AI Act?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46328,
+     "title": "Will a Pr\u00e9fecture de Police curfew be in effect anywhere in Paris on the night of New Year's Eve 2026?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46327,
+     "title": "Will a cyberattack disrupt power or water service for 10,000 Americans before 2028?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46315,
+     "title": "Will Elon Musk give a SpaceX share to every child in the US in 2027?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46314,
+     "title": "Will US and Iranian negotiators meet in person in November or December 2026?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46309,
+     "title": "Will the 58th ROK-U.S. Security Consultative Meeting joint communiqu\u00e9 commit to keeping USFK at the \"current level\" or at 28,500 troops?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    },
+    {
+     "id": 46276,
+     "title": "Will France enter a sovereign financial assistance program with binding fiscal conditions before January 1, 2033?",
+     "prob_yes": null,
+     "is_fed_macro": false,
+     "close_time": null
+    }
+   ],
+   "n": 20,
+   "fetched_at": "2026-12-10T22:44:30.588816+00:00",
+   "dead_note": null
+  },
+  "deribit_ticker_btc": {
+   "status": "stale",
+   "instrument": "BTC-PERPETUAL",
+   "mark_price": 47024.87,
+   "index_price": 47047.95,
+   "funding_8h": -4.696e-05,
+   "open_interest": 778725200,
+   "fetched_at": "2026-12-10T22:44:30.808342+00:00",
+   "dead_note": "HTTPError 403 \u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdXmo\ufffd6\u0010\ufffd\ufffd_q\u0440\ufffd\u0006B\ufffdN\ufffd&\ufffdm\r[\ufffd\u0001\u0001:\ufffdkSl\ufffd0\u0004\ufffdHY\\(Q\ufffd(+F\ufffd\ufffd\ufffd#)\ufffd\ufffdK\ufffd\u0015[\ufffd\u05a4x|x\ufffd\ufffd\u000b\ufffd\ufffd\u001d\ufffd\ufffd\ufffd\ufffd\ufffdo\ufffd!3\ufffd\ufffd\ufffdf\u01c4\ufffd.R\ufffd\u0006n\ufffd\ufffd\ufffd\bfv\u0001\u0012I\ufffdj\u001e\u0014\ufffd\ufffdY\ufffd\ufffd@I&x\u0000\ufffd\u0016\ufffdy\ufffd\u000b\ufffd\ufffdC\ufffd\ufffd\u01ff\ufffd\ufffd\u000fB6P-\u000e\ufffd9\bu\ufffdeP\ufffd\ufffd@]~\u0001\ufffd\u00b4h\ufffd\ufffd!+\ufffd"
+  },
+  "deribit_dvol": {
+   "status": "wait",
+   "currency": "BTC",
+   "detail": "get_volatility_index_data probe -> HTTP 403 (verbatim 2026-12-11); tail-prob context unavailable until route unblocks"
+  },
+  "predictit": {
+   "status": "wait",
+   "detail": "predictit.org probe -> HTTP 403 (verbatim 2026-12-11)"
+  },
+  "cme_fedwatch": {
+   "status": "wait",
+   "detail": "CME FedWatch CmeWS probe -> HTTP 403 (verbatim 2026-12-11); use polymarket/kalshi Fed markets (documented fallback)"
+  },
+  "fed_macro_odds": [
+   {
+    "source": "polymarket",
+    "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+    "prob_yes": 0.345
+   },
+   {
+    "source": "polymarket",
+    "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+    "prob_yes": 0.635
+   },
+   {
+    "source": "polymarket",
+    "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+    "prob_yes": 0.0085
+   },
+   {
+    "source": "polymarket",
+    "question": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
+    "prob_yes": 0.0065
+   },
+   {
+    "source": "polymarket",
+    "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+    "prob_yes": 0.0115
+   }
+  ]
+ }
+}
