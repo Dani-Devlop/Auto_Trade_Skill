@@ -1,0 +1,176 @@
+{
+  "chunk": 1,
+  "book": "lien_day_swing_currency",
+  "pages": [
+    1,
+    98
+  ],
+  "actionable": [
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    84,
+    85,
+    87,
+    88,
+    90,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+  ],
+  "skipped": [
+    {
+      "page": 1,
+      "reason": "title page"
+    },
+    {
+      "page": 2,
+      "reason": "blank page"
+    },
+    {
+      "page": 3,
+      "reason": "half-title page"
+    },
+    {
+      "page": 4,
+      "reason": "publisher/series blurb"
+    },
+    {
+      "page": 5,
+      "reason": "repeated title page"
+    },
+    {
+      "page": 6,
+      "reason": "copyright page"
+    },
+    {
+      "page": 7,
+      "reason": "dedication"
+    },
+    {
+      "page": 8,
+      "reason": "blank page"
+    },
+    {
+      "page": 12,
+      "reason": "blank page"
+    },
+    {
+      "page": 24,
+      "reason": "chart-only (Figure 1.1 USDJPY, garbled scan)"
+    },
+    {
+      "page": 38,
+      "reason": "chart-only (GBP/DEM chart)"
+    },
+    {
+      "page": 43,
+      "reason": "chart-only (euro chart, garbled)"
+    },
+    {
+      "page": 54,
+      "reason": "chart-only (Figure 3.4 USDJPY, garbled)"
+    },
+    {
+      "page": 66,
+      "reason": "garbled scan, no recoverable text"
+    },
+    {
+      "page": 74,
+      "reason": "blank page"
+    },
+    {
+      "page": 80,
+      "reason": "chart-only (garbled chart)"
+    },
+    {
+      "page": 86,
+      "reason": "garbled scan"
+    },
+    {
+      "page": 89,
+      "reason": "garbled figure (market overview sheet; content described on p.90)"
+    },
+    {
+      "page": 91,
+      "reason": "garbled figure (journal spreadsheet; content described on pp.90/92)"
+    }
+  ],
+  "entries": 163,
+  "figures": 22,
+  "needs_ocr": [
+    2,
+    3,
+    8,
+    12,
+    74
+  ]
+}

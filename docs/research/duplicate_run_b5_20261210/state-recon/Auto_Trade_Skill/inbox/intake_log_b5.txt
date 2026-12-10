@@ -1,0 +1,34 @@
+B5 INTAKE — state reconciliation continuation (fresh clone of remote 9e63cea; B4 verified COMPLETE, 29 anchors)
+MANIFEST upload/manifest.txt lines=['321 batch7_1.zip'] batch5_lines=[] -> MANIFEST_ABSENT for folder 5 (integrity via PK+CRC self-check; size+sha256 recorded for owner reconciliation)
+UNIT batch5_1.zip.docx bytes=39955376 pk_header=True (transport wrapper, byte-exact zip after .docx name-strip)
+SHA256 batch5_1.zip 681652a9219bf7e772a10dbd05c352fbd35083c763ab10711741bb3c7f10afe0
+CRC self-check: OK (all entries pass CRC)
+EXTRACT batch5_1.zip -> /home/z/my-project/state-recon/Auto_Trade_Skill/inbox/raw/batch5 members=6 uncompressed_total=39952910
+BOOK 5/Currency Momentum Strategies (Menkhoff, Lukas Sarno, Lucio Schmeling etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=681178 sha256_12=dc204925f1ec pages=89
+BOOK 5/Currency Trading and Intermarket Analysis How to Profit from the Shifting Currents in Global Markets (Ashraf Laïdi) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=7544819 sha256_12=9ab2824c167c pages=305
+BOOK 5/Day trading and swing trading the currency market technical and fundamental strategies to profit from market moves (Lien, Kathy, 1980-, Lien, Kathy etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=15872896 sha256_12=ef81cef64b7e pages=292
+BOOK 5/Market intraday momentum (Gao, Lei Han, Yufeng Zhengzi Li etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=3305484 sha256_12=c4dfaef5c274 pages=57
+BOOK 5/The Obstinate Passion of Foreign Exchange Professionals Technical Analysis (Menkhoff, Lukas Taylor, Mark P) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=496799 sha256_12=f66fc2c189f5 pages=37
+BOOK 5/Trading and Exchanges Market Microstructure for Practitioners - FULL - (Larry Harris) (z-library.sk, 1lib.sk, z-lib.sk).pdf bytes=12051734 sha256_12=f222769f84db pages=657
+
+--- §T batch report (would-be send; Telegram DOWN, no token; delivered via chat) ---
+📊 Skill Trade Report — Batch 5 (+ state reconciliation)
+🕒 UTC 2026-12-10 (session end)
+[████████████████████] 100.0%
+State check: 🔍 B4 already complete? YES — fresh clone 9e63cea: anchors Book 25-29 present (Tharp TYW 49df4711c4c2 / Tharp PS 47fb22f4b6c0 / Vince d1cf8857f86e / Thorp Kelly 923bb15a486e / Elder 59ca8c56abcf, 5/5 byte-verified); task.md B4 checked. ✅ B4 confirmed, resumed from correct state.
+Done ✅:
+ - Harris — Trading and Exchanges (657pp, 1366 entries, 16 playbooks, drift=0/30)
+ - Lien — Day Trading & Swing Trading the Currency Market 3rd ed (292pp, 466 entries, 16 playbooks, drift=0/24)
+ - Laïdi — Currency Trading and Intermarket Analysis (305pp, 523 entries, 14 playbooks, drift=0/24)
+ - Menkhoff/Sarno/Schmeling/Schrimpf — Currency Momentum Strategies BIS WP 366 (89pp, 208 entries, 9 playbooks, drift=0/14; audit canary corrected)
+ - Gao/Han/Li/Zhou — Market Intraday Momentum (57pp, 149 entries, 12 playbooks, drift=0/14)
+ - Menkhoff & Taylor — The Obstinate Passion (JEL 2007) (37pp, 122 entries, 8 playbooks, drift=0/12)
+ - Anchors Book 30-35 appended (35 total); batch-5 playbooks 75 (cumulative 297)
+Undone:
+ - none (6/6 learned at 100% coverage each)
+Broke (verbatim scrubbed):
+ - Sandbox overlay-visibility lag mid-session: subagent writes appeared/vanished across process views; 2 laidi agent runs empty; menkhoff first-run writes never landed (false ls claims) — recovered via git object store + download/b5_chunks_backup/; all 15 chunks md-recount verified (actionable+skipped == pages)
+ - Push BLOCKED (no GH_TOKEN): `fatal: could not read Username for 'https://github.com'` (GIT_TERMINAL_PROMPT=0); commits local under verified identity, awaiting token
+ - MANIFEST_ABSENT for folder 5: upload/manifest.txt holds only later batch-7 stub ('321 batch7_1.zip'); unit verified via PK+CRC self-check (sha256 681652a9219bf7e7…)
+Backtest gate: CLOSED (all 7 batches must be learned + ledger complete; awaiting Folder 6)
+STOP: awaiting Folder 6 (Batch 6). Note: batch6_1.zip.docx present in durable upload area; no B6 trigger instruction this session — owner message authorized B5 only.

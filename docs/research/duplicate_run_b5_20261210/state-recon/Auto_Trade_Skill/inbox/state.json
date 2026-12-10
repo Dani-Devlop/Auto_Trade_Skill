@@ -1,0 +1,801 @@
+{
+ "phase": "2",
+ "batch": 2,
+ "note": "Sandbox wiped workspace twice (extracted pages + distilled chunks lost; raw PDFs restorable from upload/). Distillation restarts with self-extracting chunk agents writing into docs/research/learned/_chunks/<book>/; every batch is committed+pushed immediately for durability.",
+ "books": {
+  "brooks_trends": {
+   "status": "learned",
+   "pages_total": 479,
+   "chunks_total": 6,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "coverage": "100%",
+   "entries": 1363,
+   "figures": 130,
+   "learned_sha256_12": "e2c14a9a4ca0",
+   "audit": "drift=0 after 3 page-cite corrections over 26 summaries"
+  },
+  "brooks_ranges": {
+   "status": "learned",
+   "pages_total": 617,
+   "chunks_total": 7,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "coverage": "100%",
+   "entries": 1788,
+   "figures": 160,
+   "learned_sha256_12": "3d0337c8513e",
+   "audit": "drift=0 after 2 page-cite corrections over 28 summaries"
+  },
+  "brooks_reversals": {
+   "status": "learned",
+   "pages_total": 578,
+   "chunks_total": 7,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "coverage": "100%",
+   "entries": 1752,
+   "figures": 180,
+   "learned_sha256_12": "920b9dd7134c",
+   "audit": "drift=0 after 2 corrections over 26 summaries"
+  },
+  "volman_upa": {
+   "status": "learned",
+   "pages_total": 438,
+   "chunks_total": 5,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "coverage": "100%",
+   "entries": 825,
+   "figures": 142,
+   "learned_sha256_12": "89e191175b46",
+   "audit": "drift=0 after 6 corrections over 24 summaries"
+  },
+  "volman_fpas": {
+   "status": "learned",
+   "pages_total": 359,
+   "chunks_total": 4,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "coverage": "100%",
+   "entries": 776,
+   "figures": 75,
+   "learned_sha256_12": "9381564af45d",
+   "audit": "drift=0 over 30 summaries"
+  },
+  "beggs_ytc": {
+   "status": "learned",
+   "pages_total": 624,
+   "chunks_total": 7,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "coverage": "100%",
+   "entries": 1185,
+   "figures": 309,
+   "learned_sha256_12": "5dfebc88f9bd",
+   "audit": "drift=0 over 28 summaries"
+  },
+  "naked_forex": {
+   "status": "learned",
+   "pages_total": 290,
+   "chunks_total": 4,
+   "chunks_done": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "coverage": "100%",
+   "entries": 473,
+   "figures": 134,
+   "learned_sha256_12": "aa04e19e8979",
+   "audit": "drift=0 over 30 summaries"
+  }
+ },
+ "batch1_status": "all 7 books learned 100% coverage; closeout in progress",
+ "batch2": {
+  "intake": {
+   "unit": "batch2_1.zip",
+   "bytes": 36435403,
+   "sha256_12": "92bb8f458d90",
+   "manifest_ok": true,
+   "unwrap": "inbox/unwrapped/batch2_1.zip",
+   "intake_log": "inbox/intake_log_b2.txt",
+   "items": {
+    "dalton_mom": {
+     "pdf_bytes": 17474053,
+     "sha256_12": "abffd067b20a",
+     "pages": 370
+    },
+    "dalton_mip": {
+     "pdf_bytes": 3711506,
+     "sha256_12": "e1776497e9bf",
+     "pages": 225
+    },
+    "coulling_vpa": {
+     "pdf_bytes": 8065743,
+     "sha256_12": "24a10a3999d1",
+     "pages": 273
+    },
+    "livermore_rso": {
+     "pdf_bytes": 7182333,
+     "sha256_12": "096dd1f1a5c6",
+     "pages": 438
+    }
+   },
+   "agent_fetched": {
+    "wyckoff_sitr": {
+     "source_url": "https://archive.org/details/studiesintaperea00wyckrich",
+     "file_url": "https://dn720702.ca.archive.org/0/items/studiesintaperea00wyckrich/studiesintaperea00wyckrich.pdf",
+     "pd_evidence": "item metadata possible copyright status NOT_IN_COPYRIGHT; 1910 publication",
+     "pdf_sha256": "210912f514644256371f3cdd1c2f284d7d56b58468a143fabce024828c3b15f6",
+     "pages": 204
+    }
+   }
+  },
+  "wyckoff_course": {
+   "status": "MISSING",
+   "reason": "no public-domain-verifiable source: archive.org course compilations are community uploads without copyright evidence; primary SITR fetched instead; owner notified once in batch report"
+  },
+  "books": {
+   "dalton_mom": {
+    "status": "learned",
+    "pages_total": 370,
+    "chunks_total": 4,
+    "chunks_done": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "coverage": "100%",
+    "entries": 772,
+    "figures": 173,
+    "needs_ocr": 1,
+    "learned_sha256_12": "39ac58f5a323",
+    "audit": "drift=0 over 25 summaries"
+   },
+   "dalton_mip": {
+    "status": "learned",
+    "pages_total": 225,
+    "chunks_total": 3,
+    "chunks_done": [
+     1,
+     2,
+     3
+    ],
+    "coverage": "100%",
+    "entries": 625,
+    "figures": 82,
+    "needs_ocr": 0,
+    "learned_sha256_12": "32be0a8d3d5d",
+    "audit": "drift=0 over 25 summaries"
+   },
+   "coulling_vpa": {
+    "status": "learned",
+    "pages_total": 273,
+    "chunks_total": 3,
+    "chunks_done": [
+     1,
+     2,
+     3
+    ],
+    "coverage": "100%",
+    "entries": 480,
+    "figures": 82,
+    "needs_ocr": 0,
+    "learned_sha256_12": "d70319d33fc5",
+    "audit": "drift=0 over 25 summaries"
+   },
+   "livermore_rso": {
+    "status": "learned",
+    "pages_total": 438,
+    "chunks_total": 5,
+    "chunks_done": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "coverage": "100%",
+    "entries": 1017,
+    "figures": 116,
+    "needs_ocr": 0,
+    "learned_sha256_12": "f370447d44e8",
+    "audit": "drift=0 over 30 summaries"
+   },
+   "wyckoff_sitr": {
+    "status": "learned",
+    "pages_total": 204,
+    "chunks_total": 3,
+    "chunks_done": [
+     1,
+     2,
+     3
+    ],
+    "coverage": "100%",
+    "entries": 440,
+    "figures": 21,
+    "needs_ocr": 1,
+    "learned_sha256_12": "484699efa83a",
+    "audit": "drift=0 over 30 summaries",
+    "source": "archive.org studiesintaperea00wyckrich (PD)"
+   }
+  },
+  "batch2_status": "all 5 books learned 100% coverage (4 owner + 1 PD-fetched); wyckoff course MISSING (no PD source); batch report sent; STOP awaiting folder 3"
+ },
+ "pages_extracted": {
+  "dalton_mom": 499588,
+  "dalton_mip": 417833,
+  "coulling_vpa": 415571,
+  "livermore_rso": 1176191,
+  "wyckoff_sitr": 223631
+ },
+ "next_expected": "Folder 6 (Batch 6) from owner - batch6_1.zip.docx present in durable upload area but no B6 trigger instruction this session (state-reconciliation message authorized B5 only); backtest gate remains CLOSED",
+ "batch3": {
+  "intake": {
+   "units": {
+    "batch3_1.zip": {
+     "bytes": 15297992,
+     "sha256_12": "a8d8143897fc",
+     "manifest_ok": true
+    },
+    "batch3_2.zip": {
+     "bytes": 28423126,
+     "sha256_12": "61cc8bb44ad9",
+     "manifest_ok": true
+    },
+    "batch3_x0_p0.zip": {
+     "bytes": 47186382,
+     "sha256_12": "5057b3ed5161",
+     "manifest_ok": true
+    },
+    "batch3_x0_p1.zip": {
+     "bytes": 25056350,
+     "sha256_12": "72ad72d037b3",
+     "manifest_ok": true
+    }
+   },
+   "intake_log": "inbox/intake_log_b3.txt",
+   "reassembled": {
+    "kaufman_systems": {
+     "bytes": 72241808,
+     "ok": true,
+     "sha256_12": "d76ce853aa8a",
+     "parts": 2
+    }
+   },
+   "files": {
+    "chan_quantitative": {
+     "bytes": 9504562,
+     "sha256_12": "f7dbdf28d1f6",
+     "pages": 256
+    },
+    "chan_machine": {
+     "bytes": 1463189,
+     "sha256_12": "012e1fe8e728",
+     "pages": 267
+    },
+    "carver_systematic": {
+     "bytes": 12164624,
+     "sha256_12": "380736f086b0",
+     "pages": 326
+    },
+    "carver_leveraged": {
+     "bytes": 832758,
+     "sha256_12": "066409454da8",
+     "format": "epub"
+    },
+    "kaufman_systems": {
+     "bytes": 72241808,
+     "sha256_12": "d76ce853aa8a",
+     "pages": 1208
+    },
+    "aronson_ebta": {
+     "bytes": 3130487,
+     "sha256_12": "8896ace097b7",
+     "pages": 528
+    },
+    "ldp_afml": {
+     "bytes": 8898479,
+     "sha256_12": "6a8aa2742bae",
+     "pages": 393
+    },
+    "morke_afml": {
+     "bytes": 424972,
+     "sha256_12": "690499d55819",
+     "pages": 3,
+     "flag": "summary-only companion; logged, not primary"
+    },
+    "bailey_dsr": {
+     "bytes": 5080476,
+     "sha256_12": "459483da1ec3",
+     "pages": 14
+    },
+    "bailey_pbo_appx": {
+     "bytes": 545643,
+     "sha256_12": "912871c9f431",
+     "pages": 8
+    },
+    "bailey_pbo_main": {
+     "bytes": 1145522,
+     "sha256_12": "d8bfbadaaedb430d",
+     "pages": 34,
+     "source_url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf"
+    },
+    "moskowitz_tsmom": {
+     "bytes": 1027574,
+     "sha256_12": "5115fb0a810d",
+     "pages": 23
+    },
+    "moreira_vol": {
+     "bytes": 644008,
+     "sha256_12": "8fa2dfb7b7cb",
+     "pages": 55
+    }
+   },
+   "missing": {
+    "chan_algorithmic": "not in folder 3 units; \u00a75.7 marked MISSING once, owner notified in unit Telegram + will appear in batch report; NOT counted as learned"
+   }
+  },
+  "batch3_status": "COMPLETE: 12/13 items learned @100% coverage (chan_algorithmic MISSING, \u00a75.7, owner notified once); morke logged summary-only; batch report sent; STOP awaiting folder 4",
+  "books": {
+   "chan_quantitative": {
+    "status": "learned",
+    "pages_total": 256,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 335,
+    "figures": 8,
+    "needs_ocr": 9,
+    "learned_sha256_12": "2aa64ee2d1bb",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "bailey_dsr": {
+    "status": "learned",
+    "pages_total": 14,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 54,
+    "figures": 8,
+    "needs_ocr": 0,
+    "learned_sha256_12": "cbf526b38edf",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "moskowitz_tsmom": {
+    "status": "learned",
+    "pages_total": 23,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 115,
+    "figures": 7,
+    "needs_ocr": 0,
+    "learned_sha256_12": "6adf47b2f117",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "moreira_vol": {
+    "status": "learned",
+    "pages_total": 55,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 96,
+    "figures": 14,
+    "needs_ocr": 0,
+    "learned_sha256_12": "32da206c7ac1",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "chan_machine": {
+    "status": "learned",
+    "pages_total": 267,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 407,
+    "figures": 43,
+    "needs_ocr": 11,
+    "learned_sha256_12": "8989dcf1664a",
+    "audit": "drift=0 over 20 summaries",
+    "format": "pdf"
+   },
+   "carver_leveraged": {
+    "status": "learned",
+    "pages_total": 6273,
+    "chunks_total": 3,
+    "coverage": "100%",
+    "entries": 256,
+    "figures": 18,
+    "needs_ocr": 0,
+    "learned_sha256_12": "441c2239a129",
+    "sha_note": "corrected 2026-12-09: prior bookkeeping value 89a15a5a123b matched no artifact on disk or remote; learned file byte-verified 441c2239a129 (identical local vs remote 315e163)",
+    "audit": "drift=0 over 30 summaries",
+    "format": "epub"
+   },
+   "bailey_pbo_main": {
+    "status": "learned",
+    "pages_total": 34,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 95,
+    "figures": 13,
+    "needs_ocr": 0,
+    "learned_sha256_12": "46ef5542e844",
+    "audit": "drift=0 over 20 summaries",
+    "format": "pdf"
+   },
+   "bailey_pbo_appx": {
+    "status": "learned",
+    "pages_total": 8,
+    "chunks_total": 1,
+    "coverage": "100%",
+    "entries": 24,
+    "figures": 3,
+    "needs_ocr": 0,
+    "learned_sha256_12": "85a00ef26080",
+    "audit": "drift=0 over 10 summaries",
+    "format": "pdf"
+   },
+   "carver_systematic": {
+    "status": "learned",
+    "pages_total": 326,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 340,
+    "figures": 24,
+    "needs_ocr": 21,
+    "learned_sha256_12": "20c5fd7c711b",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "ldp_afml": {
+    "status": "learned",
+    "pages_total": 393,
+    "chunks_total": 2,
+    "coverage": "100%",
+    "entries": 569,
+    "figures": 153,
+    "needs_ocr": 27,
+    "learned_sha256_12": "c6d8a2ac700b",
+    "audit": "drift=0 over 20 summaries"
+   },
+   "aronson_ebta": {
+    "status": "learned",
+    "pages_total": 528,
+    "chunks_total": 3,
+    "coverage": "100%",
+    "entries": 709,
+    "figures": 179,
+    "needs_ocr": 0,
+    "learned_sha256_12": "d7b14d3d06d3",
+    "audit": "drift=0 over 30 summaries"
+   },
+   "kaufman_systems": {
+    "status": "learned",
+    "pages_total": 1208,
+    "chunks_total": 8,
+    "coverage": "100%",
+    "entries": 1756,
+    "figures": 327,
+    "needs_ocr": 58,
+    "learned_sha256_12": "e02fa87c6ebf",
+    "audit": "drift=0 over 80 summaries"
+   }
+  }
+ },
+ "batch4": {
+  "intake": {
+   "date": "2026-12-09",
+   "manifest_units": 2,
+   "units_ok": 2,
+   "units": [
+    {
+     "unit": "batch4_1.zip",
+     "bytes": 34131253,
+     "sha256_12": "b18703d0fa59",
+     "zip_slip_safe": true,
+     "books": [
+      "thorp_kelly",
+      "vince_portfolio_math",
+      "elder_new_trading",
+      "tharp_trade_your_way"
+     ]
+    },
+    {
+     "unit": "batch4_2.zip",
+     "bytes": 28576864,
+     "sha256_12": "2ff586127462",
+     "zip_slip_safe": true,
+     "books": [
+      "tharp_position_sizing"
+     ]
+    }
+   ],
+   "extract_dir": "inbox/raw/batch4/",
+   "raw_bytes_never_committed": true
+  },
+  "books": {
+   "tharp_trade_your_way": {
+    "reading_order": 1,
+    "pdf_pages": 181,
+    "format": "2-up scan; book-page cites via calibrated mapping",
+    "ocr": "full 181pp (noisy text layer)",
+    "sha256_12": "6ee3290e0548",
+    "status": "learned",
+    "pages_total": 181,
+    "pages_actionable": 176,
+    "chunks": 3,
+    "entries": 661,
+    "figures": 38,
+    "needs_ocr": 10,
+    "learned_sha256_12": "49df4711c4c2",
+    "audit": "drift=0 over 45 summaries (6 corrections)",
+    "playbooks": 14,
+    "coverage": "100%"
+   },
+   "tharp_position_sizing": {
+    "reading_order": 2,
+    "pdf_pages": 399,
+    "format": "scanned, full OCR; appendix tables best-reading (ocr?)",
+    "ocr": "full 399pp",
+    "sha256_12": "6264df4a1bb1",
+    "status": "learned",
+    "pages_total": 399,
+    "pages_actionable": 352,
+    "chunks": 4,
+    "entries": 821,
+    "figures": 59,
+    "needs_ocr": 70,
+    "learned_sha256_12": "47fb22f4b6c0",
+    "audit": "drift=0 over 40 summaries (7 corrections)",
+    "playbooks": 15,
+    "coverage": "100%"
+   },
+   "vince_portfolio_math": {
+    "reading_order": 3,
+    "pdf_pages": 445,
+    "ocr": "12 chart pages",
+    "sha256_12": "c1af6f615f19",
+    "status": "learned",
+    "pages_total": 445,
+    "pages_actionable": 414,
+    "chunks": 4,
+    "entries": 1036,
+    "figures": 83,
+    "needs_ocr": 7,
+    "learned_sha256_12": "d1cf8857f86e",
+    "audit": "drift=0 over 64 summaries (8 corrections)",
+    "format": "text layer (radicals reconstructed, flagged)",
+    "playbooks": 13,
+    "coverage": "100%"
+   },
+   "thorp_kelly": {
+    "reading_order": 4,
+    "pdf_pages": 44,
+    "ocr": "0 needed",
+    "sha256_12": "785fc9b66be3",
+    "status": "learned",
+    "verification": "uploaded 2,407,121B (~2.4MB) file VERIFIED as Thorp 'The Kelly Criterion in Blackjack Sports Betting, and the Stock Market' (Handbook of Asset and Liability Management ch.9); official-fetch branch NOT triggered",
+    "pages_total": 44,
+    "pages_actionable": 42,
+    "chunks": 1,
+    "entries": 139,
+    "figures": 14,
+    "needs_ocr": 0,
+    "learned_sha256_12": "923bb15a486e",
+    "audit": "drift=0 over 24 summaries (5 corrections)",
+    "format": "Handbook of A&LM ch.9; pdf p = book p - 384",
+    "playbooks": 10,
+    "coverage": "100%"
+   },
+   "elder_new_trading": {
+    "reading_order": 5,
+    "pdf_pages": 312,
+    "ocr": "17 chart pages (13 chart-only, OCR empty by nature)",
+    "sha256_12": "4737b541cff6",
+    "status": "learned",
+    "pages_total": 312,
+    "pages_actionable": 257,
+    "chunks": 3,
+    "entries": 698,
+    "figures": 71,
+    "needs_ocr": 6,
+    "learned_sha256_12": "59ca8c56abcf",
+    "audit": "drift=0 over 43 summaries (4 corrections)",
+    "format": "text layer; book = pdf - 18",
+    "playbooks": 15,
+    "coverage": "100%"
+   }
+  },
+  "backfill": "no batch4_3.zip in folder-4 manifest/uploads; chan_algorithmic remains MISSING (B3)",
+  "extraction": {
+   "pages_total": 1581,
+   "ocr_pages": 609,
+   "figure_renders_png_150dpi": 609,
+   "digests": "workspace/digests/<id>_digest.txt (5 files, gitignored sidecar)"
+  },
+  "batch4_status": "COMPLETE: 5/5 books learned @100% coverage; anchors Book 25-29 (29 total); 67 batch-4 playbook candidates (cumulative 222); batch report logged; STOP awaiting folder 5; backtest gate CLOSED",
+  "reconciliation": "2026-12-09: original unpushed B4 commits were held only in the recycled ats_remote clone (path gone); B4 closeout content re-committed onto a fresh anonymous SHA-256 clone of remote 315e163. Verification: 24/24 remote-tracked learned files byte-identical local-remote; 5/5 B4 learned shas match; re-attached batch3 units 4/4 byte-exact vs manifest+intake log; batch4 units 2/2; carver_leveraged sha corrected (see books.carver_leveraged.sha_note); push pending GH_TOKEN",
+  "batch_report_sha256_12": ""
+ },
+ "batch5": {
+  "intake": {
+   "date": "2026-12-10",
+   "note": "state-reconciliation continuation: fresh clone of remote main 9e63cea verified B4 complete (29 anchors); owner authorized B5 on confirmation; raw books re-processed from upload/ \u2014 prior-session local B5-era copies and snapshot tarballs NOT used per owner prohibition",
+   "manifest_status": "MANIFEST_ABSENT: upload/manifest.txt contains only a later batch-7 stub line ('321 batch7_1.zip'); no folder-5 manifest line exists on disk; unit integrity verified via PK header + full-CRC zipfile self-check; size + sha256 recorded for owner reconciliation",
+   "units": [
+    {
+     "unit": "batch5_1.zip",
+     "transport_wrapper": "batch5_1.zip.docx (byte-exact zip after name-strip, PK@0x00 + EOCD verified)",
+     "bytes": 39955376,
+     "sha256": "681652a9219bf7e772a10dbd05c352fbd35083c763ab10711741bb3c7f10afe0",
+     "crc_self_check": "OK (all entries pass)",
+     "zip_slip_safe": true,
+     "books": [
+      "harris_trading_exchanges",
+      "lien_day_swing_currency",
+      "laidi_intermarket",
+      "menkhoff_currency_momentum",
+      "gao_intraday_momentum",
+      "menkhoff_taylor_obstinate"
+     ]
+    }
+   ],
+   "extract_dir": "inbox/raw/batch5/",
+   "raw_bytes_never_committed": true,
+   "intake_log": "inbox/intake_log_b5.txt"
+  },
+  "extraction": {
+   "pages_total": 1437,
+   "ocr_pages": 32,
+   "figure_renders_png_150dpi": 32,
+   "digests": "workspace/digests/<id>_digest.txt (6 files, gitignored sidecar) + per-chunk slices"
+  },
+  "books": {
+   "harris_trading_exchanges": {
+    "reading_order": 1,
+    "pdf_pages": 657,
+    "format": "text layer; book p. = pdf p. - 13 (running heads)",
+    "ocr": "12 pages (front matter, blank versos)",
+    "sha256_12": "f222769f84db",
+    "status": "learned",
+    "pages_total": 657,
+    "pages_actionable": 590,
+    "chunks": 6,
+    "entries": 1366,
+    "figures": 96,
+    "needs_ocr": 12,
+    "learned_sha256_12": "d854b3dc8060",
+    "audit": "drift=0 over 30 summaries (3 corrections)",
+    "playbooks": 16,
+    "coverage": "100%"
+   },
+   "lien_day_swing_currency": {
+    "reading_order": 2,
+    "pdf_pages": 292,
+    "format": "text layer; book p. = pdf p. - 14; Wiley 3rd ed. (c) 2016 (copyright page verified)",
+    "ocr": "8 pages (front matter, chart-only, index)",
+    "sha256_12": "ef81cef64b7e",
+    "status": "learned",
+    "pages_total": 292,
+    "pages_actionable": 217,
+    "chunks": 3,
+    "entries": 466,
+    "figures": 42,
+    "needs_ocr": 8,
+    "learned_sha256_12": "09be607b993f",
+    "audit": "drift=0 over 24 summaries (2 corrections)",
+    "playbooks": 16,
+    "coverage": "100%"
+   },
+   "laidi_intermarket": {
+    "reading_order": 3,
+    "pdf_pages": 305,
+    "format": "text layer; book p. = pdf p. - 24 (verified at chapter breaks)",
+    "ocr": "11 pages (front matter, blanks, index)",
+    "sha256_12": "9ab2824c167c",
+    "status": "learned",
+    "pages_total": 305,
+    "pages_actionable": 255,
+    "chunks": 3,
+    "entries": 523,
+    "figures": 95,
+    "needs_ocr": 11,
+    "learned_sha256_12": "33cea5dc2e9e",
+    "audit": "drift=0 over 24 summaries (1 correction)",
+    "playbooks": 14,
+    "coverage": "100%"
+   },
+   "menkhoff_currency_momentum": {
+    "reading_order": 4,
+    "pdf_pages": 89,
+    "format": "BIS WP 366 (Dec 2011) working-paper version of the JFE paper; printed p. = pdf p. - 3",
+    "ocr": "1 page (appendix divider, empty by nature)",
+    "sha256_12": "dc204925f1ec",
+    "status": "learned",
+    "pages_total": 89,
+    "pages_actionable": 81,
+    "chunks": 1,
+    "entries": 208,
+    "figures": 113,
+    "needs_ocr": 1,
+    "learned_sha256_12": "723bd37ea9f6",
+    "audit": "drift=0 over 14 summaries (14 corrections; audit canary: no calendar-seasonality test in slice - learned file corrected to time-robustness evidence)",
+    "playbooks": 9,
+    "coverage": "100%"
+   },
+   "gao_intraday_momentum": {
+    "reading_order": 5,
+    "pdf_pages": 57,
+    "format": "journal reprint, pdf p. = journal p. 1:1",
+    "ocr": "0 needed",
+    "sha256_12": "c4dfaef5c274",
+    "status": "learned",
+    "pages_total": 57,
+    "pages_actionable": 51,
+    "chunks": 1,
+    "entries": 149,
+    "figures": 43,
+    "needs_ocr": 0,
+    "learned_sha256_12": "cb91c2580e80",
+    "audit": "drift=0 over 14 summaries (0 corrections)",
+    "playbooks": 12,
+    "coverage": "100%"
+   },
+   "menkhoff_taylor_obstinate": {
+    "reading_order": 6,
+    "pdf_pages": 37,
+    "format": "JEL XLV Dec 2007 pp.936-972 reprint; pdf p.1 = journal p.936",
+    "ocr": "0 needed",
+    "sha256_12": "f66fc2c189f5",
+    "status": "learned",
+    "pages_total": 37,
+    "pages_actionable": 32,
+    "chunks": 1,
+    "entries": 122,
+    "figures": 20,
+    "needs_ocr": 0,
+    "learned_sha256_12": "e1f35b2fe4bd",
+    "audit": "drift=0 over 12 summaries (4 corrections)",
+    "playbooks": 8,
+    "coverage": "100%"
+   }
+  },
+  "environment_incident": "sandbox overlay-visibility lag mid-session: files written by Task subagents appeared/vanished across process views intermittently; all 15 chunk files verified by md-recount + coverage invariants and recovered durably (git object store + download/b5_chunks_backup/); menkhoff chunk jsons corrected to md recount (cm 208/113, ob 122/20); two agent runs for laidi chunk_1 returned empty (third run succeeded); menkhoff agents' first-run writes never landed (re-run committed)",
+  "batch5_status": "COMPLETE: 6/6 books learned @100% coverage; anchors Book 30-35 (35 total); 75 batch-5 playbook candidates (cumulative 297); batch report logged; STOP awaiting folder 6; backtest gate CLOSED",
+  "batch_report_sha256_12": ""
+ }
+}

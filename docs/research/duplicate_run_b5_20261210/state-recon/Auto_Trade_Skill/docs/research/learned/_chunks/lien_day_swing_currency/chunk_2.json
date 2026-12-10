@@ -1,0 +1,214 @@
+{
+ "chunk": 2,
+ "book": "lien_day_swing_currency",
+ "pages": [
+  99,
+  196
+ ],
+ "actionable": [
+  99,
+  100,
+  101,
+  102,
+  103,
+  105,
+  107,
+  113,
+  115,
+  117,
+  121,
+  123,
+  124,
+  125,
+  126,
+  127,
+  129,
+  130,
+  131,
+  132,
+  133,
+  135,
+  137,
+  138,
+  139,
+  141,
+  143,
+  144,
+  147,
+  149,
+  150,
+  151,
+  153,
+  154,
+  156,
+  157,
+  158,
+  162,
+  163,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  178,
+  179,
+  180,
+  181,
+  182,
+  183,
+  184,
+  189,
+  191,
+  192,
+  193,
+  194,
+  195,
+  196
+ ],
+ "skipped": [
+  {
+   "page": 104,
+   "reason": "chart-only page; OCR noise text, no extractable content"
+  },
+  {
+   "page": 106,
+   "reason": "Figure 8.1 USDJPY monthly chart only (eSignal)"
+  },
+  {
+   "page": 108,
+   "reason": "chart-only, mirrored OCR (USDCAD monthly figure)"
+  },
+  {
+   "page": 109,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 110,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 111,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 112,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 114,
+   "reason": "blank page; raw text and OCR variant both empty"
+  },
+  {
+   "page": 116,
+   "reason": "Figure 9.2 EURUSD double-Bollinger-Bands chart only"
+  },
+  {
+   "page": 118,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 119,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 120,
+   "reason": "chart-only USDJPY figure (eSignal)"
+  },
+  {
+   "page": 122,
+   "reason": "Figure 9.6 chart only"
+  },
+  {
+   "page": 128,
+   "reason": "Figure 10.1 USDJPY 15-minute chart only"
+  },
+  {
+   "page": 134,
+   "reason": "Figure 11.1 GBPUSD 5-minute chart only"
+  },
+  {
+   "page": 136,
+   "reason": "Figure 11.2 chart only"
+  },
+  {
+   "page": 140,
+   "reason": "Figure 12.1 EURGBP inside-day chart only"
+  },
+  {
+   "page": 142,
+   "reason": "chart-only"
+  },
+  {
+   "page": 145,
+   "reason": "Figure 13.1/13.2 USDJPY fader charts only"
+  },
+  {
+   "page": 146,
+   "reason": "Figure 13.3/13.4 chart only"
+  },
+  {
+   "page": 148,
+   "reason": "chart-only"
+  },
+  {
+   "page": 152,
+   "reason": "chart-only"
+  },
+  {
+   "page": 155,
+   "reason": "Figure 15.2 EURGBP channel chart only"
+  },
+  {
+   "page": 159,
+   "reason": "Figure 16.1 EURUSD perfect-order chart only"
+  },
+  {
+   "page": 160,
+   "reason": "Figure 16.2 USDSGD chart only"
+  },
+  {
+   "page": 161,
+   "reason": "Figure 16.3 USDJPY chart only"
+  },
+  {
+   "page": 164,
+   "reason": "Figure 17.1 EURGBP chart only"
+  },
+  {
+   "page": 177,
+   "reason": "Figure 19.1 EURUSD chart only"
+  },
+  {
+   "page": 185,
+   "reason": "Figure 20.1 EURUSD QE chart only"
+  },
+  {
+   "page": 186,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 187,
+   "reason": "Figure 20.2 GBPUSD QE chart only"
+  },
+  {
+   "page": 188,
+   "reason": "chart-only, mirrored OCR"
+  },
+  {
+   "page": 190,
+   "reason": "Figure 20.3/20.4 USDJPY/EURUSD QE charts only"
+  }
+ ],
+ "entries": 150,
+ "figures": 14,
+ "needs_ocr": [
+  114
+ ]
+}
