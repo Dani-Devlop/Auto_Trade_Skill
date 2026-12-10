@@ -1019,8 +1019,11 @@
   "remote_main": "9e63cea (B4 closeout, 29 anchors)",
   "ledger": "42 anchors + COMPLETE banner verified; 36/36 learned shas byte-match",
   "duplicate_b5_20261210": "archived docs/research/duplicate_run_b5_20261210/ (DUPLICATE, excluded from counts)",
-  "push": "BLOCKED — v6 config GH_TOKEN placeholder; verbatim in task.md Broke",
-  "telegram": "BLOCKED — v6 config TG_BOT_TOKEN placeholder; report queued inbox/queued_tg_reconcile_20261210.txt",
-  "next_expected": "fresh GH_TOKEN + TG_BOT_TOKEN from owner; then START VALIDATION and/or MISSING delta files"
+  "push": "PUSHED 2026-12-10 v6.1 — 9e63cea..5642343 main -> main (20 commits); remote HEAD author.login==Dani-Devlop verified via API",
+  "telegram": "DELIVERED 2026-12-10 v6.1 — 6 queued messages sent (message ids 1178-1183; log inbox/tg_delivery_log_20261210.txt); bot @mystationZworkbot ok:true",
+  "next_expected": "Owner decision: (a) reply 'START VALIDATION' to open Phase 2B backtest gate, and/or (b) re-supply MISSING batch-7 units (grimes_aasta PDF, ICT transcripts, Wyckoff course) for delta learning; NO re-learning of completed books",
+  "push_bookkeeping": "v6.1 bookkeeping commit pushed on top (see remote HEAD after this commit)",
+  "remote_ledger_verified": "anonymous raw fetch HTTP 200: 42 anchors contiguous 1..42 + banner 'Learned4BookBeforeBackTest.md COMPLETE — 7 batches, 42 anchors'",
+  "credentials": "restored 2026-12-10 (owner-tested): GH /user login==Dani-Devlop; getMe ok:true; .env chmod 600 gitignored"
  }
 }
