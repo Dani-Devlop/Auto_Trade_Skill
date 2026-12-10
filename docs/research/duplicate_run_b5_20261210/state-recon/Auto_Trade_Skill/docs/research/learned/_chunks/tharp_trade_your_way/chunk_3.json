@@ -1,0 +1,93 @@
+{
+  "chunk": 3,
+  "book": "tharp_trade_your_way",
+  "pages": [
+    121,
+    181
+  ],
+  "actionable": [
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177
+  ],
+  "skipped": [
+    {
+      "page": 178,
+      "reason": "back-of-book INDEX page (book p.336-337); alphabetical references only, no tradeable content"
+    },
+    {
+      "page": 179,
+      "reason": "back-of-book INDEX page (book p.338-339); alphabetical references only, no tradeable content"
+    },
+    {
+      "page": 180,
+      "reason": "back-of-book INDEX page (book p.340-341); alphabetical references only, no tradeable content"
+    },
+    {
+      "page": 181,
+      "reason": "back-of-book INDEX page (book p.342-343); alphabetical references only, no tradeable content"
+    }
+  ],
+  "entries": 220,
+  "figures": 14,
+  "needs_ocr": [
+    121,
+    130,
+    157,
+    158
+  ]
+}

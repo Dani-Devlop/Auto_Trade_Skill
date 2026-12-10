@@ -1,0 +1,263 @@
+[
+ {
+  "page": 271,
+  "kind": "principle",
+  "area": "psychology",
+  "statement": "Accept losing trades and losing streaks as normal; once a loss amount feels insignificant, focus shifts to trade execution, which is where profit is made.",
+  "conditions": "Applies after risk is sized so losses are tolerable.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.271"
+ },
+ {
+  "page": 271,
+  "kind": "principle",
+  "area": "risk",
+  "statement": "Protecting the trading account is the number-one trading skill: survival through playing defense outranks every other goal and defines professional traders.",
+  "conditions": "Applies always, from the first trade onward; a companion video ('Tale of Three Trades') shows a live-market example.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.271"
+ },
+ {
+  "page": 271,
+  "kind": "rule",
+  "area": "psychology",
+  "statement": "Traders who fail to protect money hold disempowering beliefs (e.g., feeling unworthy of large amounts of money) and mistake those beliefs for facts.",
+  "conditions": "Applies when diagnosing why losses or discipline failures persist.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.271"
+ },
+ {
+  "page": 271,
+  "kind": "definition",
+  "area": "analysis",
+  "statement": "A price-action signal (example: daily bearish kangaroo tail on USD/CAD) is a directional belief, not a fact; only later market movement can turn the belief into market fact.",
+  "conditions": "Applies to any signal used to justify entering a trade.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.271"
+ },
+ {
+  "page": 271,
+  "kind": "definition",
+  "area": "psychology",
+  "statement": "'Risky money traps' are the recurring reasons most traders fail, introduced as a list to be overcome before entering the market.",
+  "conditions": "Framing for the trap sections that follow on pp.271-276.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.271"
+ },
+ {
+  "page": 272,
+  "kind": "rule",
+  "area": "risk",
+  "statement": "When price moves against a belief-based position there are three reactions: close the trade because the belief looks wrong (acceptable); move the stop loss to give breathing room (detrimental - it rewrites the plan and increases risk beyond what was planned); or walk away and let the original stop or target decide (acceptable).",
+  "conditions": "Applies whenever an open trade contradicts the original idea.",
+  "parameters": "none",
+  "exceptions": "Only reactions 1 and 3 are acceptable; reaction 2 is forbidden.",
+  "confidence": "high",
+  "cite": "naked_forex p.272"
+ },
+ {
+  "page": 272,
+  "kind": "principle",
+  "area": "psychology",
+  "statement": "No belief is worth more than the entire trading account; throw away beliefs when the market proves them wrong and keep the money instead.",
+  "conditions": "Applies to any directional opinion held while in a trade.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.272"
+ },
+ {
+  "page": 272,
+  "kind": "rule",
+  "area": "psychology",
+  "statement": "'I-need-more-screen-time' trap: assuming more computer time or shorter-timeframe charts will multiply opportunities and accelerate the equity curve.",
+  "conditions": "Applies to traders with work/family commitments; valid only if more screen time can actually be scheduled.",
+  "parameters": "none",
+  "exceptions": "Shorter timeframes can offer more opportunities if the time truly exists.",
+  "confidence": "high",
+  "cite": "naked_forex p.272"
+ },
+ {
+  "page": 273,
+  "kind": "rule",
+  "area": "psychology",
+  "statement": "Lack of screen time is not an excuse for avoiding vetting: every system must be validated with back-testing results, forward-testing results, and a smaller live-trading account.",
+  "conditions": "Applies to any trading system before it is trusted with real capital.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.273"
+ },
+ {
+  "page": 273,
+  "kind": "rule",
+  "area": "psychology",
+  "statement": "'I-gotta-dump-my-job' trap: needing consistent income from trading before learning to trade consistently is a bad idea; the proper sequence is back-testing, then forward-testing, then small-account trading, before trading for a living.",
+  "conditions": "Applies to part-time traders considering quitting employment to trade full-time.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.273"
+ },
+ {
+  "page": 273,
+  "kind": "parameter",
+  "area": "risk",
+  "statement": "Backward-engineered profit example: a $15,000/month goal requires 500 pips at $30/pip; on a $35,000 account with a 100-pip stop loss (plausible for a daily-chart trade) each loss is $3,000, i.e. 8.5% of the account, and three such losses take the account down over 30%.",
+  "conditions": "Illustrates danger of reverse-engineering income targets from account size.",
+  "parameters": "goal $15,000/month; 500 pips; $30/pip; account $35,000; stop 100 pips; risk $3,000 = 8.5%; 3 losses > 30% drawdown",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.273"
+ },
+ {
+  "page": 274,
+  "kind": "principle",
+  "area": "psychology",
+  "statement": "When trading profits turn from nice-to-have into must-have, focus shifts from trading results to money; concentrate on executing each trade as well as possible and the money follows.",
+  "conditions": "Applies especially once trading must cover living costs.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.274"
+ },
+ {
+  "page": 274,
+  "kind": "rule",
+  "area": "psychology",
+  "statement": "'You-need-a-bigger-account' trap: the opposite is true - the great majority of traders do better in very small accounts; larger accounts lead to thinking about money instead of managing trades per system rules.",
+  "conditions": "Applies to traders who believe account size is what blocks success.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.274"
+ },
+ {
+  "page": 274,
+  "kind": "principle",
+  "area": "psychology",
+  "statement": "Effort belongs on executing and managing trades as closely as possible to system rules; focusing on dollar amounts (or having unresolved attitudes about money and wealthy people) degrades performance.",
+  "conditions": "Applies at any account size.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.274"
+ },
+ {
+  "page": 274,
+  "kind": "definition",
+  "area": "psychology",
+  "statement": "'Large' account is relative: one trader sees $10,000 as large while another sees $150,000 as small; the same account viewed differently shows that money beliefs, not account size, drive trading decisions.",
+  "conditions": "Applies when judging readiness for a bigger account.",
+  "parameters": "example sizes: $10,000; $150,000",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.274"
+ },
+ {
+  "page": 275,
+  "kind": "rule",
+  "area": "sizing",
+  "statement": "Make serious money on smaller accounts first; a larger account may simply make trading more difficult if you are not prepared for the challenge.",
+  "conditions": "Applies before upgrading account size.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.275"
+ },
+ {
+  "page": 275,
+  "kind": "rule",
+  "area": "psychology",
+  "statement": "'Thinking-trading-is-easy' trap: overconfidence from scrolling back charts and seeing obvious kangaroo tails and big shadows at market turning points; trading successfully can be simple but is not easy.",
+  "conditions": "Applies after early exposure to historical setups.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.275"
+ },
+ {
+  "page": 275,
+  "kind": "checklist",
+  "area": "psychology",
+  "statement": "Long-term success requires: time spent back-testing the system, a trading plan covering all what-if scenarios, a method for enduring inevitable drawdowns, and a healthy dose of determination (illustrated by Walt Disney, Abraham Lincoln, and Oprah Winfrey overcoming adversity).",
+  "conditions": "Applies to anyone seeking consistent profitability over the long term.",
+  "parameters": "none",
+  "exceptions": "Planning alone is not the only ingredient; determination is also required.",
+  "confidence": "high",
+  "cite": "naked_forex p.275"
+ },
+ {
+  "page": 276,
+  "kind": "principle",
+  "area": "psychology",
+  "statement": "Determination is the single trait all successful people share; it drives the back-testing hours toward expertise, yields resourcefulness during drawdowns and shaken confidence, and lets you see success before it appears.",
+  "conditions": "Closing principle of the Managing Risk chapter; applies to the whole trading journey.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.276"
+ },
+ {
+  "page": 276,
+  "kind": "principle",
+  "area": "psychology",
+  "statement": "Chapter ends with a self-check: knowing what to do, the remaining question is whether the reader is determined to succeed as a naked trader.",
+  "conditions": "Motivational close of Ch.16 'Managing Risk'.",
+  "parameters": "none",
+  "exceptions": "none",
+  "confidence": "high",
+  "cite": "naked_forex p.276"
+ },
+ {
+  "chunk": 4,
+  "book": "naked_forex",
+  "pages": [
+   271,
+   290
+  ],
+  "actionable": [
+   271,
+   272,
+   273,
+   274,
+   275,
+   276
+  ],
+  "skipped": [
+   {
+    "pages": "277",
+    "reason": "back-matter appendix: promotional description of companion-website video tutorials and S&R software, no trading technique"
+   },
+   {
+    "pages": "278",
+    "reason": "blank page"
+   },
+   {
+    "pages": "279",
+    "reason": "author biographies (About the Authors), no trading content"
+   },
+   {
+    "pages": "280",
+    "reason": "blank page"
+   },
+   {
+    "pages": "281-290",
+    "reason": "book index (book pp.265-274), alphabetical back-reference list"
+   }
+  ],
+  "entries": 20,
+  "figures": 0,
+  "needs_ocr": []
+ }
+]

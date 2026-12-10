@@ -1,0 +1,51 @@
+{
+ "unit": "batch5_1.zip",
+ "bytes": 39955376,
+ "sha256": "681652a9219bf7e772a10dbd05c352fbd35083c763ab10711741bb3c7f10afe0",
+ "manifest_ok": null,
+ "manifest_note": "no folder-5 manifest line on disk; PK+CRC self-check",
+ "books": [
+  {
+   "file": "5/Currency Momentum Strategies (Menkhoff, Lukas Sarno, Lucio Schmeling etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 681178,
+   "sha256_12": "dc204925f1ec",
+   "sha256_full": "dc204925f1ec7097438cd26a8b28719006d7014cbd9b4474bdef77350163b74e",
+   "pages": 89
+  },
+  {
+   "file": "5/Currency Trading and Intermarket Analysis How to Profit from the Shifting Currents in Global Markets (Ashraf La\u00efdi) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 7544819,
+   "sha256_12": "9ab2824c167c",
+   "sha256_full": "9ab2824c167c667a24b46d1158884d8a5c4b2b5c4da3e3e46f8bf571edd4ec30",
+   "pages": 305
+  },
+  {
+   "file": "5/Day trading and swing trading the currency market technical and fundamental strategies to profit from market moves (Lien, Kathy, 1980-, Lien, Kathy etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 15872896,
+   "sha256_12": "ef81cef64b7e",
+   "sha256_full": "ef81cef64b7e05baa4c81e79f470813b0f7208a6fd417c9d8769cb1b6b39347e",
+   "pages": 292
+  },
+  {
+   "file": "5/Market intraday momentum (Gao, Lei Han, Yufeng Zhengzi Li etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 3305484,
+   "sha256_12": "c4dfaef5c274",
+   "sha256_full": "c4dfaef5c27451d713f0e25de6f59fd2ca043ccd95b26d2ac32659268f183525",
+   "pages": 57
+  },
+  {
+   "file": "5/The Obstinate Passion of Foreign Exchange Professionals Technical Analysis (Menkhoff, Lukas Taylor, Mark P) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 496799,
+   "sha256_12": "f66fc2c189f5",
+   "sha256_full": "f66fc2c189f512b2d8a51ad65f2ce3afa1db1c923f25268bb37d106c9714a817",
+   "pages": 37
+  },
+  {
+   "file": "5/Trading and Exchanges Market Microstructure for Practitioners - FULL - (Larry Harris) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+   "bytes": 12051734,
+   "sha256_12": "f222769f84db",
+   "sha256_full": "f222769f84db515cb154a678517f3d585b30c7a1dea22be360e847d4ed69f437",
+   "pages": 657
+  }
+ ]
+}

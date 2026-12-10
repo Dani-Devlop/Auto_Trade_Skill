@@ -1,0 +1,182 @@
+{
+ "chunk": 1,
+ "book": "harris_trading_exchanges",
+ "pages": [
+  1,
+  110
+ ],
+ "actionable": [
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110
+ ],
+ "skipped": [
+  {
+   "page": 1,
+   "reason": "title page (OCR garbled)"
+  },
+  {
+   "page": 2,
+   "reason": "blank half-title page (watermark only)"
+  },
+  {
+   "page": 3,
+   "reason": "FMA Survey and Synthesis series title list"
+  },
+  {
+   "page": 4,
+   "reason": "title page"
+  },
+  {
+   "page": 5,
+   "reason": "copyright/publication notice"
+  },
+  {
+   "page": 6,
+   "reason": "dedication page"
+  },
+  {
+   "page": 7,
+   "reason": "blank page"
+  },
+  {
+   "page": 8,
+   "reason": "acknowledgments (front matter)"
+  },
+  {
+   "page": 9,
+   "reason": "acknowledgments contributor name list"
+  },
+  {
+   "page": 10,
+   "reason": "acknowledgments (front matter)"
+  },
+  {
+   "page": 11,
+   "reason": "acknowledgments (front matter)"
+  },
+  {
+   "page": 12,
+   "reason": "table of contents"
+  },
+  {
+   "page": 13,
+   "reason": "table of contents"
+  },
+  {
+   "page": 14,
+   "reason": "blank chapter divider"
+  },
+  {
+   "page": 15,
+   "reason": "blank page"
+  },
+  {
+   "page": 68,
+   "reason": "table-only page (Table 3-9, U.S. futures exchanges); OCR illegible"
+  },
+  {
+   "page": 69,
+   "reason": "table-only page (Table 3-9 continued); OCR illegible"
+  }
+ ],
+ "entries": 214,
+ "figures": 21,
+ "needs_ocr": [
+  1,
+  2,
+  7,
+  14,
+  15
+ ]
+}
