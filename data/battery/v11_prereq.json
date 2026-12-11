@@ -1,0 +1,44 @@
+{
+ "phase": "2F (v11) prereq verification",
+ "verified_utc": "2026-12-11 14:54 UTC",
+ "remote_head_7b3c388_ancestor_of_origin_main": true,
+ "v10_artifacts_present": [
+  "registry_v10.json",
+  "v10_cells.jsonl(29,586)",
+  "v10_stage0/1/2_ids.json",
+  "v10_stage3.json",
+  "v10_funnel_report.json",
+  "v10_cost_sensitivity.json"
+ ],
+ "v10_funnel_counts_matched": {
+  "registry_total": 29586,
+  "registry_base": 19324,
+  "cells_run": 29586,
+  "real_replay_trades_this_run": 5506988,
+  "stage0_candidates_n30": 3996,
+  "stage0_bh_tested_m": 3996,
+  "stage0_passed": 471,
+  "stage1_quarter_stable": 136,
+  "stage1_perturbation_stable": 136,
+  "stage2_oos_confirmed": 99,
+  "stage3_candidates": 38,
+  "stage3_promoted": 0
+ },
+ "raw_data_reacquired_byte_identical": {
+  "histdata_pair_years": 44,
+  "tf_hashes_verified": 264,
+  "binance_monthly_files": 240,
+  "binance_full_tf_hashes": 40,
+  "mismatches": 0
+ },
+ "replay_determinism": {
+  "ids": 471,
+  "missing_in_v10_cells": 0,
+  "missing_in_v11_rerun": 0,
+  "cells_compared": 471,
+  "field_mismatch_counts": {},
+  "mismatch_detail_limit": {},
+  "verdict": "PASS"
+ },
+ "note": "v10 trades npz + raw bars were lost with a sandbox recycle; re-acquired via the same committed scripts and verified sha256-12 identical to the committed manifests BEFORE replay; 471/471 re-run cells reproduce v10 metrics exactly."
+}

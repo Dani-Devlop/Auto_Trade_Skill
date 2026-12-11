@@ -1,0 +1,522 @@
+{
+ "phase": "2F v11 H2 \u2014 DSR/PSR granularity fix",
+ "method": "DSR/PSR on OUT-OF-SAMPLE per-trade net R (A[:,13]==1); deflation counts disclosed at 3 granularities; MinBTL method unchanged; PBO-CSCV unchanged (s=8)",
+ "granularity": {
+  "N_confirm": 99,
+  "N_cell": 19324,
+  "N_global": 29586
+ },
+ "promotion_leg": "OOS-DSR>0 at N_confirm=99 (never a silent granularity swap)",
+ "families": [
+  {
+   "family_id": "atr_trail_trend__p0__R3__long",
+   "n_oos": 164,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.7771,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 3,
+   "sr_oos_per_trade": 0.05796
+  },
+  {
+   "family_id": "atr_trail_trend__p0__R3__long__D1BIAS",
+   "n_oos": 658,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 59,
+   "sr_oos_per_trade": 0.1654
+  },
+  {
+   "family_id": "atr_trail_trend__p0__R3__short__D1BIAS",
+   "n_oos": 296,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 74,
+   "sr_oos_per_trade": 0.24571
+  },
+  {
+   "family_id": "atr_trail_trend__p1__R3__long__D1BIAS",
+   "n_oos": 550,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9992,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 52,
+   "sr_oos_per_trade": 0.1278
+  },
+  {
+   "family_id": "breakout_donchian__p0__mm__long",
+   "n_oos": 46,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.7156,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 168,
+   "sr_oos_per_trade": 0.08233
+  },
+  {
+   "family_id": "breakout_donchian__p1__R3__short",
+   "n_oos": 51,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.8677,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 45,
+   "sr_oos_per_trade": 0.14827
+  },
+  {
+   "family_id": "breakout_donchian__p1__mm__long",
+   "n_oos": 166,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9949,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 191,
+   "sr_oos_per_trade": 0.19266
+  },
+  {
+   "family_id": "breakout_pullback__p0__R2__long",
+   "n_oos": 144,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9949,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 184,
+   "sr_oos_per_trade": 0.20757
+  },
+  {
+   "family_id": "donchian_adapt__p0__R3__long",
+   "n_oos": 199,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9996,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 50,
+   "sr_oos_per_trade": 0.22054
+  },
+  {
+   "family_id": "donchian_adapt__p0__R3__long__D1BIAS",
+   "n_oos": 27,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9878,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 71,
+   "sr_oos_per_trade": 0.41487
+  },
+  {
+   "family_id": "donchian_adapt__p0__R3__short__D1BIAS",
+   "n_oos": 93,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.999,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 49,
+   "sr_oos_per_trade": 0.29377
+  },
+  {
+   "family_id": "double_bb__p1__be1r_t__long",
+   "n_oos": 388,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 3,
+   "sr_oos_per_trade": 0.18819
+  },
+  {
+   "family_id": "ewmac_set__p0__R3__long",
+   "n_oos": 814,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 57,
+   "sr_oos_per_trade": 0.2533
+  },
+  {
+   "family_id": "ewmac_set__p0__R3__long__D1BIAS",
+   "n_oos": 2231,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 49,
+   "sr_oos_per_trade": 0.17619
+  },
+  {
+   "family_id": "ewmac_set__p0__R3__short__D1BIAS",
+   "n_oos": 62,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9995,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 89,
+   "sr_oos_per_trade": 0.41131
+  },
+  {
+   "family_id": "ewmac_set__p1__R3__long",
+   "n_oos": 55,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.997,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 59,
+   "sr_oos_per_trade": 0.34177
+  },
+  {
+   "family_id": "ewmac_set__p1__R3__long__D1BIAS",
+   "n_oos": 1889,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 51,
+   "sr_oos_per_trade": 0.13599
+  },
+  {
+   "family_id": "ewmac_set__p1__R3__short__D1BIAS",
+   "n_oos": 122,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.6315,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 23,
+   "sr_oos_per_trade": 0.03004
+  },
+  {
+   "family_id": "ewmac_set__p1__atr_trail__long",
+   "n_oos": 235,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 661,
+   "sr_oos_per_trade": 0.20961
+  },
+  {
+   "family_id": "kama_er__p0__R3__long",
+   "n_oos": 2205,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 57,
+   "sr_oos_per_trade": 0.26197
+  },
+  {
+   "family_id": "kama_er__p0__R3__long__D1BIAS",
+   "n_oos": 2396,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 46,
+   "sr_oos_per_trade": 0.07803
+  },
+  {
+   "family_id": "kama_er__p0__R3__short",
+   "n_oos": 123,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9587,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 47,
+   "sr_oos_per_trade": 0.14774
+  },
+  {
+   "family_id": "kama_er__p0__R3__short__D1BIAS",
+   "n_oos": 1145,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 110,
+   "sr_oos_per_trade": 0.15812
+  },
+  {
+   "family_id": "ma_cross__p1__R3__long",
+   "n_oos": 134,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9963,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 53,
+   "sr_oos_per_trade": 0.21483
+  },
+  {
+   "family_id": "ma_gap_test__p0__atr_trail__long",
+   "n_oos": 20,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9086,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 67,
+   "sr_oos_per_trade": 0.24606
+  },
+  {
+   "family_id": "orb_session__p0__partial__long",
+   "n_oos": 31,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.6965,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 27,
+   "sr_oos_per_trade": 0.09002
+  },
+  {
+   "family_id": "orb_session__p1__partial__long",
+   "n_oos": 42,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9426,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 50,
+   "sr_oos_per_trade": 0.22663
+  },
+  {
+   "family_id": "perfect_order__p0__R3__long__D1BIAS",
+   "n_oos": 49,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.7772,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 32,
+   "sr_oos_per_trade": 0.10491
+  },
+  {
+   "family_id": "perfect_order__p1__R3__long",
+   "n_oos": 281,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9998,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 50,
+   "sr_oos_per_trade": 0.19645
+  },
+  {
+   "family_id": "perfect_order__p1__R3__short",
+   "n_oos": 56,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.8552,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 43,
+   "sr_oos_per_trade": 0.13476
+  },
+  {
+   "family_id": "profile_balance_break__p0__R3__long",
+   "n_oos": 49,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 45,
+   "sr_oos_per_trade": 0.70486
+  },
+  {
+   "family_id": "profile_balance_break__p1__R3__long",
+   "n_oos": 49,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 45,
+   "sr_oos_per_trade": 0.70486
+  },
+  {
+   "family_id": "profile_extreme_fade__p1__be1r_t__long",
+   "n_oos": 70,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9861,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 297,
+   "sr_oos_per_trade": 0.28369
+  },
+  {
+   "family_id": "pullback_ma__p0__be1r_t__long",
+   "n_oos": 190,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 35,
+   "sr_oos_per_trade": 0.29689
+  },
+  {
+   "family_id": "pullback_ma__p0__be1r_t__short",
+   "n_oos": 93,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.6366,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 49926,
+   "sr_oos_per_trade": 0.03744
+  },
+  {
+   "family_id": "pullback_ma__p1__be1r_t__long",
+   "n_oos": 334,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 29,
+   "sr_oos_per_trade": 0.30042
+  },
+  {
+   "family_id": "pullback_ma__p1__be1r_t__short",
+   "n_oos": 69,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.5489,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 447206,
+   "sr_oos_per_trade": 0.01512
+  },
+  {
+   "family_id": "round_number_fade__p0__be1r_t__long",
+   "n_oos": 85,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9487,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 547,
+   "sr_oos_per_trade": 0.18222
+  },
+  {
+   "family_id": "squeeze_break__p0__mm__long",
+   "n_oos": 318,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.8646,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 624,
+   "sr_oos_per_trade": 0.06071
+  },
+  {
+   "family_id": "squeeze_break__p1__mm__long",
+   "n_oos": 83,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 72,
+   "sr_oos_per_trade": 0.55237
+  },
+  {
+   "family_id": "sr_test_hold__p0__be1r_t__long",
+   "n_oos": 53,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9258,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 1,
+   "sr_oos_per_trade": 0.18411
+  },
+  {
+   "family_id": "sr_test_hold__p0__be1r_t__short",
+   "n_oos": 33,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.843,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 227,
+   "sr_oos_per_trade": 0.17665
+  },
+  {
+   "family_id": "sr_test_hold__p1__be1r_t__long",
+   "n_oos": 196,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9992,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 272,
+   "sr_oos_per_trade": 0.2317
+  },
+  {
+   "family_id": "value_zone__p0__R2__long",
+   "n_oos": 716,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.9992,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 329,
+   "sr_oos_per_trade": 0.11449
+  },
+  {
+   "family_id": "value_zone__p0__R2__short",
+   "n_oos": 193,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.8943,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 708,
+   "sr_oos_per_trade": 0.08865
+  },
+  {
+   "family_id": "vol_breakout_lowvol__p0__R3__long",
+   "n_oos": 93,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 1.0,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 56,
+   "sr_oos_per_trade": 0.50727
+  },
+  {
+   "family_id": "vol_breakout_lowvol__p0__R3__short",
+   "n_oos": 93,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.844,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 24,
+   "sr_oos_per_trade": 0.10063
+  },
+  {
+   "family_id": "vol_breakout_lowvol__p0__mm__long",
+   "n_oos": 38,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.8266,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 234,
+   "sr_oos_per_trade": 0.14953
+  },
+  {
+   "family_id": "vol_regime_hold__p1__R3__long__D1BIAS",
+   "n_oos": 222,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.8706,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 25,
+   "sr_oos_per_trade": 0.07336
+  },
+  {
+   "family_id": "zscore_mr__p0__be1r_t__long",
+   "n_oos": 28,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.5441,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 103201,
+   "sr_oos_per_trade": 0.02153
+  },
+  {
+   "family_id": "zscore_mr__p1__R2__long",
+   "n_oos": 27,
+   "dsr_N_confirm_99": 0.0,
+   "psr_no_deflation": 0.5846,
+   "dsr_N_cell_19324": 0.0,
+   "dsr_N_global_29586": 0.0,
+   "min_btl_N_confirm": 2431,
+   "sr_oos_per_trade": 0.04151
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+PHASE 2F v11 §2 STAGE REPORT (H1-H4 complete) 2026-12-11 14:54 UTC
+
+PREREQ: remote 7b3c388 verified; v10 artifacts matched (29,586/19,324/5,506,988 real replays; 471/136/99/38).
+DATA: raw bars lost in recycle -> re-acquired byte-identical (44 histdata pair-years = 264 TF hashes; 240 Binance files; 0 mismatches); 471/471 re-run cells reproduce v10 metrics EXACTLY (determinism PASS).
+H1 SIZING LADDER [1.0/0.75/0.5/0.25%]: 51 families (38 candidates + 13 n<200 leftovers) + 471-cell ladder. DD EXACT per rung; WR/PF/n invariant asserted; DD monotone-in-risk 51/51.
+H1 RESULT: 0/38 have a promote-eligible rung. Ladder fixed DD for 25/38, but rung-invariant legs still eliminate: WR 30/38, syms 28/38, PF 16/38, DD-at-every-rung 13/38. Only rung-invariant-leg candidate pullback_ma__p1__be1r_t__long (WR .576/PF 1.92/n 1361/3syms/3regs) fails DD at every rung (64.8->22.1% @0.25%; headroom 0.16% < 0.25% rung).
+H2 DSR GRANULARITY: OOS returns, N_confirm=99 disclosed WITH cell N=19,324 and global N=29,586. OOS-DSR = 0.0 for 51/51 at ALL granularities; PSR(no-deflation) median 0.995 (OOS profitability real — deflation count is the eliminating leg); MinBTL method unchanged; PBO-CSCV recomputed = 0.1143 (== v10).
+H3 CROSS-SYMBOL/REGIME: per-symbol + per-regime cells recorded per family; >=2 syms AND >=2 regs at chosen rung -> 0 candidates (breadth is structural, not a sizing artifact).
+H4 FULL BAR: 0 passers (4th consecutive honest zero). 2x-cost exact re-pricing: 38/38 keep exp_R>0 (funding never swept). MC paths 0 (passers-only, SEPARATE counter).
+H6 OWNER MENU published verbatim (KEEP BAR / RELAX WR40 / RELAX RR15) + 38-candidate proposal table (metrics at each rung) in docs/reports/phase2f_sizing.md.
+Registry: no promotion -> no sizing rung recorded (sizing rule attaches to promotions only).
+STOP — awaiting owner review. Demo FORBIDDEN until pass-set>0 AND owner words CONNECT MT5.

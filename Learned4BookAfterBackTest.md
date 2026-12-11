@@ -211,3 +211,47 @@ All bars and locks UNCHANGED.
 5. parent_scenario dropped from perturb cell rows -> stage-1 join matched 0;
    fixed in writer + resume-safe id-suffix fallback; 926+20 perturbation runs
    joined and re-verified (136/136 stable).
+
+### Flaw loop v4 -> v5 (PHASE 2F v11 — sizing artifact + DSR granularity + cross-symbol lessons)
+
+1. **DD binding at 1.0% risk was partly a SIZING artifact, not a strategy
+   property.** v10 rejected all 38 candidates with DD<=15% failing 38/38 —
+   measured at a single fixed rung (1.0%). The v11 exact ladder shows 25/38
+   candidates have DD<=15% at some rung within the user's 1% cap. Sizing is
+   part of the strategy definition and must be optimized BEFORE a DD verdict
+   (chosen rung recorded per promotion). BUT: the ladder did NOT resurrect the
+   funnel — the legs that failed at 1.0% for non-DD reasons (WR 30/38,
+   >=2-symbols 28/38, PF 16/38) are rung-invariant and still eliminate.
+2. **Linear DD scaling lies.** DD does NOT scale linearly with risk under the
+   compounding equity model: for pullback_ma__p1__be1r_t__long, naive scaling
+   gives 64.79%x0.25 = 16.2% at the 0.25% rung, while the exact equity walk
+   gives 22.15% (drawdown compounds convexly in log space). Any DD leg decided
+   from scaled approximations can pass candidates that the true walk rejects.
+   v11 computes DD by exact walk at every rung (100-point grid for the
+   headroom diagnostic); monotone-in-risk verified 51/51 families.
+3. **DSR granularity must be disclosed at every level, never swapped
+   silently.** v10 pooled IS+OOS returns and deflated at N=19,324 (all DSR
+   0.0). v11 recomputes DSR/PSR on OUT-OF-SAMPLE returns at N_confirm=99 and
+   ALSO discloses cell N=19,324 and global N=29,586 — OOS-DSR is 0.0 at ALL
+   three granularities for all 51 families, while PSR with no deflation has
+   median 0.995 (max 1.0). The eliminating leg is the multiple-testing count
+   (how many cells were tried), not OOS performance; any future bar change on
+   the count is an OWNER decision (menu published, no self-relax).
+4. **Cross-symbol breadth is structural.** 28/38 candidates pool a single
+   symbol (the stage-3 dedupe keeps the best niche per (symbol, tf), and most
+   families only ever traded one). The >=2-symbols leg cannot be fixed by
+   sizing, by DSR granularity, or by more of the same data — it needs
+   genuinely multi-symbol primitives. Per-symbol and per-regime pooled cells
+   are now recorded per family for owner inspection.
+5. **Costs are NOT the eliminating leg at family level.** Exact 2x re-pricing
+   of the same saved trades (v10 sensitivity semantics, funding never swept)
+   keeps exp_R>0 for 38/38 candidates — the v10 per-symbol documented cost
+   model is robust at the family level; the eliminations are WR, breadth, DD
+   and deflation.
+6. **The sha256 manifest discipline survived a data-loss recycle.** v10's
+   trades npz + raw bars were lost; because the manifests (per-file sha256-12)
+   and the engine were committed, the data could be re-acquired byte-identical
+   (264 histdata TF hashes + 240 Binance files + 40 full-span hashes, 0
+   mismatches) and replay determinism proven (471/471 cell metrics exact)
+   BEFORE any new metric was computed. This is the honesty chain working as
+   designed; keep committing manifests + engines, never only results.
