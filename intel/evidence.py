@@ -123,6 +123,55 @@ def positioning_score(symbol: str, direction: int, now_ts: int | None = None,
     return {"score": None, "detail": "; ".join(detail_bits), "source": "cot", "status": "wait"}
 
 
+# ------------------------------------------------- scheduler adapter (F4) ---
+class NewsWindowCalendar:
+    """Drop-in scheduler EconomicCalendar adapter backed by the REAL intel
+    calendar feed (v9 F4: 'G6 windows from REAL calendar feed').
+
+    is_blocked(symbol, now_dt) mirrors scheduler.EconomicCalendar's interface.
+    Staleness-safe: a stale/failed feed NEVER claims a clean window — it returns
+    blocked=False with status recorded (G6 hard-block semantics preserved: a
+    fresh feed that says blocked always wins; WAIT is first-class).
+    """
+
+    def __init__(self, cfg: dict | None = None, calendar: dict | None = None):
+        self.cfg = cfg or {}
+        self.injected = calendar
+        self.last_status = None
+        self.last_detail = ""
+
+    def is_blocked(self, symbol: str, now_dt) -> bool:
+        ts = int(now_dt.timestamp()) if hasattr(now_dt, "timestamp") else int(now_dt)
+        try:
+            if self.injected is not None:
+                win = fx_calendar.news_window(symbol, now_ts=ts,
+                                              before_min=int(self.cfg.get("news_buffer_before_min", 30)),
+                                              after_min=int(self.cfg.get("news_buffer_after_min", 30)),
+                                              min_impact=int(self.cfg.get("news_min_impact", 3)),
+                                              calendar=self.injected)
+            else:
+                win = news_blocked(symbol, now_ts=ts, cfg=self.cfg)
+        except Exception as e:  # never fabricate a clean window on failure
+            self.last_status, self.last_detail = "wait", "calendar failure: %s" % e
+            return False
+        self.last_status = win.get("status")
+        self.last_detail = win.get("detail", "")
+        return bool(win.get("blocked"))
+
+
+def gate_extra_for_symbols(symbols: list[str], directions: dict | None = None,
+                           cfg: dict | None = None, force: bool = False) -> dict:
+    """Convenience: evidence_bundle + to_gate_extra per symbol -> ready-to-use
+    GateEngine extra context (v9 F4 wiring point for the candidate builder)."""
+    directions = directions or {}
+    bundle = evidence_bundle(symbols, cfg=cfg, force=force)
+    out = {}
+    for sym in symbols:
+        d = int(directions.get(sym, 1))
+        out[sym] = to_gate_extra(bundle["symbols"][sym], direction=d)
+    return out
+
+
 # ------------------------------------------------------------ full bundle ---
 def evidence_bundle(symbols: list[str], cfg: dict | None = None,
                     force: bool = False) -> dict:

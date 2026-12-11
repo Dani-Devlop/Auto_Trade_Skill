@@ -318,3 +318,55 @@ import sentiment as sent_mod  # noqa: E402  (imported after bootstrap paths set)
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestGateWiringF4(unittest.TestCase):
+    """v9 F4: intel evidence -> GateEngine G6/G11 with per-gate provenance."""
+
+    def _decision(self, extra):
+        from common.models import Account
+        import gate_engine
+        cfg = {"gate_strictness": "standard", "min_rr": 3.0,
+               "risk_per_trade_pct": 1.0, "max_effective_leverage": 10.0}
+        cand = {"symbol": "EURUSD", "direction": "long", "entry": 1.1000,
+                "stop": 1.0950, "target": 1.1200, "hit_prob": 0.6,
+                "zones": [{"kind": "demand", "top": 1.1005, "bottom": 1.0950}],
+                "confluence_evidence": ["fvg"], "zone_tf": "H1", "trigger_tf": "M15",
+                "costs": {"total": 0.0002}}
+        acct = Account(balance=3000.0, equity=3000.0, min_balance=5.0,
+                       broker_min_notional=5.0)
+        return gate_engine.GateEngine(cfg).evaluate(cand, acct, extra=extra)
+
+    def test_g6_blocks_with_calendar_detail(self):
+        d = self._decision({"news_blocked": True,
+                            "news_detail": "USD CPI (High, T-12min) [ff_calendar]"})
+        g6 = next(g for g in d.gates if g.gate_id == "G6")
+        self.assertFalse(g6.passed)
+        self.assertIn("USD CPI", g6.reason)
+        self.assertEqual(d.status, "BLOCK")  # news window is a HARD block
+
+    def test_g11_reason_carries_provenance(self):
+        d = self._decision({"sentiment_score": 0.34,
+                            "sentiment_detail": "tff_fin EURO FX net=+1117 z=0.66"})
+        g11 = next(g for g in d.gates if g.gate_id == "G11")
+        self.assertFalse(g11.passed)
+        self.assertIn("z=0.66", g11.reason)
+        self.assertEqual(d.status, "WAIT")  # soft gate -> WAIT, never auto-block
+
+    def test_news_window_calendar_adapter_blocked_and_stale(self):
+        import datetime as dt
+        cal = evidence.NewsWindowCalendar(calendar={"stale": False, "status": "ok", "events": [
+            {"title": "CPI y/y", "currency": "USD", "impact": 3, "impact_label": "High",
+             "ts_utc": 1_700_000_000, "forecast": "", "previous": "", "actual": ""}]})
+        self.assertTrue(cal.is_blocked("EURUSD", dt.datetime.fromtimestamp(1_700_000_000, dt.timezone.utc)))
+        self.assertEqual(cal.last_status, "ok")
+        stale = evidence.NewsWindowCalendar(calendar={"stale": True, "status": "stale", "events": []})
+        self.assertFalse(stale.is_blocked("EURUSD", dt.datetime.fromtimestamp(1_700_000_000, dt.timezone.utc)))
+        self.assertIn("stale", stale.last_detail.lower())
+
+    def test_adapter_failure_never_claims_clean_window(self):
+        import datetime as dt
+        cal = evidence.NewsWindowCalendar(cfg=None)
+        with mock.patch.object(evidence, "news_blocked", side_effect=RuntimeError("boom")):
+            self.assertFalse(cal.is_blocked("EURUSD", dt.datetime.fromtimestamp(1, dt.timezone.utc)))
+        self.assertEqual(cal.last_status, "wait")

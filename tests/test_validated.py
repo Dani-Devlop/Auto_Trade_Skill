@@ -38,3 +38,19 @@ class TestValidated(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPassRegistryConsistency(unittest.TestCase):
+    """v9 F6: StrategyAfterPassedBackTest.md is the executable registry; the
+    in-code promoted set must match its declared PASS SET exactly."""
+
+    def test_declared_count_matches_loader(self):
+        import re
+        text = (pathlib.Path(validated.ROOT) / "StrategyAfterPassedBackTest.md").read_text()
+        m = re.search(r"PASS SET:\s*\*\*(\d+) STRATEG", text)
+        self.assertIsNotNone(m, "registry must declare its PASS SET banner")
+        self.assertEqual(validated.load_passed_ids(), [])
+        self.assertEqual(len(validated.load_promoted()), int(m.group(1)))
+
+    def test_honest_zero_means_no_voters(self):
+        self.assertEqual(validated.default_validated_strategies(), [])

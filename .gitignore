@@ -38,3 +38,6 @@ data/universe/**/*.csv.gz
 data/battery/trades/*.npy
 # ---- phase2d intel (v9 F1): cache payloads local-only; CACHE_MANIFEST + probe reports committed ----
 intel/cache/
+# ---- phase2d histdata raw (v9 F3): manifest + coverage committed, csv.gz + zips local ----
+data/universe/histdata/_zips/
+data/universe/histdata/*.csv.gz

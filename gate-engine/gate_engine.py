@@ -77,6 +77,8 @@ class GateEngine:
             "session_quality": e.get("session_quality"),
             "sentiment_score": e.get("sentiment_score"),
             "news_blocked": bool(e.get("news_blocked", False)),
+            "news_detail": e.get("news_detail", ""),
+            "sentiment_detail": e.get("sentiment_detail", ""),
             "open_symbols": list(e.get("open_symbols", [])),
             "open_risk_amount": float(e.get("open_risk_amount", 0.0)),
             "correlated_symbols": list(e.get("correlated_symbols", [])),
@@ -189,12 +191,14 @@ class GateEngine:
             reasons.append("funding cost missing for crypto candidate")
         g.append(GateResult("G5", "Cost feasibility", ok, int(ok), "; ".join(reasons)))
 
-        # G6 news filter
+        # G6 news filter (v9 F4: reason carries calendar provenance detail)
         blocked = ctx["news_blocked"]
         news_mode = bool(self.cfg.get("news_mode", False))
         ok = (not blocked) or news_mode
-        g.append(GateResult("G6", "News/event filter", ok, int(ok),
-                            "news_mode=%s blocked=%s" % (news_mode, blocked)))
+        reason = "news_mode=%s blocked=%s" % (news_mode, blocked)
+        if ctx.get("news_detail"):
+            reason += " — %s" % ctx["news_detail"]
+        g.append(GateResult("G6", "News/event filter", ok, int(ok), reason))
 
         # G7 session & liquidity quality
         sq = ctx["session_quality"]
@@ -235,13 +239,15 @@ class GateEngine:
                             "risk $%.4f <= allowed $%.4f; margin $%.4f <= free $%.4f"
                             % (sizing["risk_amount"], allowed, sizing["margin_needed"], sizing["free_margin"])))
 
-        # G11 sentiment/positioning
+        # G11 sentiment/positioning (v9 F4: reason carries feed provenance)
         sent = ctx["sentiment_score"]
         if sent is None:
             ok, reason = True, "no positioning data -> neutral pass (AD-006)"
         else:
             ok = float(sent) >= 0.5
             reason = "positioning score %.2f" % float(sent)
+        if ctx.get("sentiment_detail"):
+            reason += " — %s" % ctx["sentiment_detail"]
         g.append(GateResult("G11", "Sentiment/positioning alignment", ok, int(ok), reason))
 
         # G12 external source validation

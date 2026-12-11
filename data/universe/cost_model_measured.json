@@ -1,0 +1,129 @@
+{
+ "generated_at_utc": "2026-12-10T23:00:59.297986+00:00",
+ "contract": "crypto funding = MEASURED (Binance fapi fundingRate history); FX/metal/CFD spread-comm-slip-swap = ASSUMED (p2b_battery table) because histdata ASCII M1 is bid-only (spread not measurable) and MT5 calibration is blocked pending owner Windows VPS at 2C-C4; broker symbol_info specs = UNTESTED-MT5-ONLY.",
+ "assumed_tables_verbatim_from_p2b_battery": {
+  "fx_major": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06
+  },
+  "fx_cross": {
+   "spread": 0.00015,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 8e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 2e-06
+  },
+  "metal": {
+   "spread": 0.00035,
+   "comm": 6e-05,
+   "slip": 5e-05,
+   "asia_extra": 0.0001,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 3e-06
+  },
+  "crypto_t1": {
+   "spread": 0.0004,
+   "comm": 0.001,
+   "slip": 0.00015,
+   "asia_extra": 0.0,
+   "rollover_extra": 0.0,
+   "swap_per_bar": 1.25e-05
+  },
+  "crypto_t2": {
+   "spread": 0.00055,
+   "comm": 0.001,
+   "slip": 0.0002,
+   "asia_extra": 0.0,
+   "rollover_extra": 0.0,
+   "swap_per_bar": 1.25e-05
+  },
+  "crypto_t3": {
+   "spread": 0.0012,
+   "comm": 0.001,
+   "slip": 0.0004,
+   "asia_extra": 0.0,
+   "rollover_extra": 0.0,
+   "swap_per_bar": 1.25e-05
+  }
+ },
+ "measured_crypto_funding": {
+  "BTCUSDT": {
+   "status": "measured",
+   "n": 2400,
+   "first": "2024-10-02T00:00:00+00:00",
+   "last": "2026-12-10T16:00:00.001000+00:00",
+   "mean_rate_8h": 4.771e-05,
+   "median_rate_8h": 4.815e-05,
+   "p90_abs_rate_8h": 0.0001,
+   "annualized_pct": 5.224,
+   "source": "https://fapi.binance.com/fapi/v1/fundingRate (MEASURED)"
+  },
+  "ETHUSDT": {
+   "status": "measured",
+   "n": 2400,
+   "first": "2024-10-02T00:00:00+00:00",
+   "last": "2026-12-10T16:00:00.001000+00:00",
+   "mean_rate_8h": 4.383e-05,
+   "median_rate_8h": 4.537e-05,
+   "p90_abs_rate_8h": 0.0001,
+   "annualized_pct": 4.799,
+   "source": "https://fapi.binance.com/fapi/v1/fundingRate (MEASURED)"
+  },
+  "SOLUSDT": {
+   "status": "measured",
+   "n": 2400,
+   "first": "2024-10-02T00:00:00+00:00",
+   "last": "2026-12-10T16:00:00.001000+00:00",
+   "mean_rate_8h": 1.266e-05,
+   "median_rate_8h": 2.491e-05,
+   "p90_abs_rate_8h": 0.00011027,
+   "annualized_pct": 1.386,
+   "source": "https://fapi.binance.com/fapi/v1/fundingRate (MEASURED)"
+  },
+  "BNBUSDT": {
+   "status": "measured",
+   "n": 2400,
+   "first": "2024-10-02T00:00:00+00:00",
+   "last": "2026-12-10T16:00:00.001000+00:00",
+   "mean_rate_8h": 1.005e-05,
+   "median_rate_8h": 0.0,
+   "p90_abs_rate_8h": 0.00012457,
+   "annualized_pct": 1.101,
+   "source": "https://fapi.binance.com/fapi/v1/fundingRate (MEASURED)"
+  },
+  "XRPUSDT": {
+   "status": "measured",
+   "n": 2400,
+   "first": "2024-10-02T00:00:00+00:00",
+   "last": "2026-12-10T16:00:00.001000+00:00",
+   "mean_rate_8h": 3.101e-05,
+   "median_rate_8h": 4.05e-05,
+   "p90_abs_rate_8h": 0.0001,
+   "annualized_pct": 3.396,
+   "source": "https://fapi.binance.com/fapi/v1/fundingRate (MEASURED)"
+  },
+  "ADAUSDT": {
+   "status": "measured",
+   "n": 2400,
+   "first": "2024-10-02T00:00:00+00:00",
+   "last": "2026-12-10T16:00:00.001000+00:00",
+   "mean_rate_8h": 3.581e-05,
+   "median_rate_8h": 6.487e-05,
+   "p90_abs_rate_8h": 0.0001152,
+   "annualized_pct": 3.921,
+   "source": "https://fapi.binance.com/fapi/v1/fundingRate (MEASURED)"
+  }
+ },
+ "mt5_calibration_status": {
+  "wine_in_sandbox": "NOT INSTALLED (which wine/wine64 -> none; dpkg -> none)",
+  "sudo": "passwordless sudo unavailable -> cannot install wine",
+  "python_MetaTrader5_pkg": "not installable headless here (Windows-only)",
+  "verdict": "MT5 terminal bring-up BLOCKED-PENDING-OWNER-WINDOWS-VPS (v9 C1/F7); no fake connections; investor creds also re-request needed (recycle #5 lost them; only MT5_LOGIN placeholder on file)"
+ },
+ "histdata_bid_only_note": "data/universe/histdata/* = bid-only M1 bars; used for price replay + TF aggregation only."
+}

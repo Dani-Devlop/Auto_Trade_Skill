@@ -336,3 +336,41 @@ Telegram / YouTube / Instagram / X / web parsers feed a 20–100 source registry
 ## License
 
 MIT. Author: Dani-Devlop.
+
+## 8. Intel + prediction feeds (Phase 2D-INTEL+, v9 F1)
+`intel/` is stdlib-first (no third-party deps) and offline-testable:
+```bash
+python3 intel/intelprobe.py               # live probe all feeds -> probe_report_*.json
+python3 -m pytest tests/test_intel.py -q  # offline parser/gating tests (fixtures)
+python3 -c "import bootstrap; import evidence; print(evidence.evidence_bundle(['EURUSD']))"
+```
+- Registry `intel/feeds.json`: 33 feeds, tiers `live` / `key_off` / `blocked`
+  with verbatim probe evidence for every blocked route. Dead feed => WAIT or
+  cached+staleness-flag; nothing is ever fabricated.
+- Live-tested (2026-12-11 probe, 200 OK): ForexFactory weekly calendar,
+  CFTC TFF + disaggregated COT zips, Binance funding-rate history (measured
+  8h funding), Cointelegraph RSS, Binance announcements, DeFiLlama (protocols +
+  chain TVL), Etherscan keyless stats, Polymarket Gamma + CLOB, Kalshi public
+  markets, Metaculus, Manifold, Deribit ticker. Blocked verbatim: MyFXBook 403,
+  OANDA/SWFX DNS, CoinDesk/TheBlock/CryptoPanic 403, CoinGecko 401, mempool
+  unreachable, Blockchair 430, PredictIt/CME-FedWatch/DVOL 403, premiumIndex 418
+  (WAF; fallback = funding-history last record).
+- Gate wiring (F4): `evidence.to_gate_extra()` feeds G6 (`news_blocked` from the
+  REAL calendar; stale calendar never claims a clean window) and G11
+  (positioning: FX = TFF leveraged-money weekly z / metals = disagg
+  money-manager z / crypto = measured funding percentile). Per-gate reasons
+  carry provenance. Hard blocks unchanged; WAIT/NO-TRADE stays first-class.
+- Paid intel keys (FRED/CryptoPanic/WhaleAlert/Etherscan-watchlist) default OFF
+  behind `config.intel.paid_keys_enabled`; absent key => honest WAIT.
+
+## 9. 2B-EXT battery (v9 F5) — intel-gated re-run
+```bash
+python3 scripts/p2bext_battery.py --build-registry   # 422 intel-gated r2 variants
+python3 scripts/p2bext_battery.py --stage 1          # screen w/ intel gates ACTIVE
+python3 scripts/p2bext_battery.py --stage 2 --survivors data/battery/survivors_ext.json
+```
+r2 variants (`<id>__FGATE` crypto funding gate, `<id>__CGATE` FX/metals COT
+gate) carry origin `agent_derived_intel` and cite the parent scenario + intel
+artifacts. Crypto trades are cost-adjusted with MEASURED funding history
+(positive-funding-only, conservative). Promotion bar UNCHANGED; honest zero
+allowed; Monte Carlo counted separately, never summed with real replays.
