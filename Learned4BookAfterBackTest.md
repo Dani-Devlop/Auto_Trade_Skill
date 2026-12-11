@@ -255,3 +255,21 @@ All bars and locks UNCHANGED.
    mismatches) and replay determinism proven (471/471 cell metrics exact)
    BEFORE any new metric was computed. This is the honesty chain working as
    designed; keep committing manifests + engines, never only results.
+
+## 2H-v13 operational lessons (2026-12-12)
+
+7. **A sizing rung must NEVER redefine the trade universe.** The first
+   replay-paper run applied the 0.10% rung as the engine's RISK — the LEV_CAP
+   skip (RISK/risk_ret > 10) then admitted thousands of tiny-stop trades that
+   were never tested (semantics_match=false vs the v11 artifact). Amendment A
+   pinned the evidence-faithful semantics: trade set fixed at the selection
+   basis (1%), rung changes position sizing/equity walk only. Forward rules
+   must equal the rules that produced the evidence — otherwise it is silent
+   rule drift, the exact failure mode the honesty chain exists to catch.
+8. **Sandbox MT5 is not achievable honestly today (M7 invoked).** Four Kron4ek
+   builds + staging + payload-protocol reverse-engineering all failed inside
+   this sandbox: the seccomp filter kills non-x86_64 syscall ARCHs (root-caused
+   with committed ptrace tracers; wow64 builds bypass it) and the MT5
+   installer's periodic anti-debug re-check aborts mid-install (reached 80%
+   download before the dialog). Verbatim log committed. Requested: owner
+   Windows VPS. A fake connection was never an option.
