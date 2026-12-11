@@ -101,3 +101,39 @@ def test_runner_keeps_evidence_faithful_trade_set():
     # the rung must appear ONLY in the equity walk, never as vb.RISK override
     assert "vb.RISK = RUNG_FRAC" not in src
     assert "RUNG_FRAC * pnl" in src
+
+
+def test_2h_referenced_artifacts_exist():
+    """2H.X (2026-12-12): every artifact referenced by the committed 2H
+    records must exist in the repo. At remote HEAD d757a9f four referenced
+    files were missing (prereg .md, mt5 evidence doc, track_c log, AD-017)
+    because the prior session ended mid-bookkeeping; this test pins the
+    repair so the claim-vs-repo gap cannot recur silently."""
+    d = _load(PR)
+    # paths referenced by committed records
+    referenced = [
+        ROOT / "docs" / "preregistration_2H_v13.md",
+        ROOT / d["mt5_route"]["verbatim_log"],          # docs/reports/phase2h_mt5_install.md
+        ROOT / d["track_c"]["log_file"],                # docs/research/track_c_log.md
+        ROOT / "docs" / "decisions.md",
+    ]
+    for p in referenced:
+        assert p.exists(), f"referenced artifact missing: {p}"
+    # the M-track doc must be an honest evidence-status reconstruction,
+    # carrying the BLOCKED-M7 verdict and the downgraded lost-tracers claim
+    mt5 = (ROOT / d["mt5_route"]["verbatim_log"]).read_text()
+    assert "BLOCKED-M7" in mt5
+    assert "EVIDENCE-STATUS RECONSTRUCTION" in mt5
+    assert "syseetrace" in mt5 and "wineguard" in mt5
+    assert "UNAVAILABLE-LOST" in mt5
+    # track_c log must carry the research-only contract and committed metrics
+    tc = (ROOT / d["track_c"]["log_file"]).read_text()
+    assert "never" in tc.lower() and "REPLAY-PAPER" in tc
+    for fam in d["track_c"]["universe"]:
+        assert fam in tc
+    # prereg doc must match the JSON of record (sha + tracks)
+    pr_md = (ROOT / "docs" / "preregistration_2H_v13.md").read_text()
+    assert d["content_sha256_12"] in pr_md
+    assert d["track_a"]["family_id"] in pr_md
+    assert "AWAITING-OWNER-NAMES" in pr_md
+    assert "never_enters_pass_set" in pr_md or "NEVER live-reachable" in pr_md
