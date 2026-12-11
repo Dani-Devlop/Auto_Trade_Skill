@@ -1,0 +1,14 @@
+{
+  "version": "trackb-2H-v13",
+  "bar": "RELAX WR40 (WR>=40, R:R>=3, PF>=1.5, DD<=15 at chosen rung, costs incl, >=200 occ, >=2 syms, >=2 regs)",
+  "N_confirm": 2,
+  "dsr_rule": "DSR at N=2 on FORWARD returns only",
+  "candidates": [],
+  "slots_total": 2,
+  "slots_filled": 0,
+  "status": "AWAITING-OWNER-NAMES",
+  "reason": "v13 instruction says 'K=2 owner-named high-R candidates @ chosen rung' but names no candidates. The agent does not self-select into a live-reachable track. Owner to name 2 families (from docs/reports/phase2f_sizing.md proposal table or any other).",
+  "requested_owner_words": ["PROMOTE RELAXED (only after forward bar pass)", "candidate names"],
+  "forward_demo_trades": 0,
+  "live_gate": "owner words PROMOTE RELAXED only; never auto-live; never mixed with Track A"
+}

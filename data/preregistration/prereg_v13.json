@@ -1,0 +1,101 @@
+{
+  "version": "2H-v13",
+  "preregistered_utc": "2026-12-11T17:27:44Z",
+  "committed_before_any_forward_trade": true,
+  "ad_ref": "AD-017",
+  "mt5_route": {
+    "status": "BLOCKED-M7",
+    "verbatim_log": "docs/reports/phase2h_mt5_install.md",
+    "consequence": "A/B/C continue on REPLAY-PAPER; forward counters stay 0; >=10,000 forward demo trades start only after a real demo connection; NEVER faked"
+  },
+  "track_a": {
+    "K": 1,
+    "family_id": "pullback_ma__p1__be1r_t__long",
+    "rung_frac": 0.001,
+    "user_cap_frac": 0.01,
+    "rung_provenance": "owner words v13 '@0.10% rung'; validity: below v11 maxDDok 0.0016 exact-walk headroom (data/battery/v11_sizing_ladder.json), DD<=15% at rung by exact-walk monotonicity (AD-016)",
+    "cells": [
+      {
+        "id": "V10-017850",
+        "symbol": "XAGUSD",
+        "tf": "h4",
+        "session": "all",
+        "regime": "all",
+        "intel_gate": "CGATE",
+        "cot_currency": "XAG"
+      },
+      {
+        "id": "V10-017900",
+        "symbol": "CHFJPY",
+        "tf": "h4",
+        "session": "kill_ny",
+        "regime": "all",
+        "intel_gate": "CGATE",
+        "cot_currency": "JPY"
+      },
+      {
+        "id": "V10-017853",
+        "symbol": "XAUUSD",
+        "tf": "m15",
+        "session": "kill_ny",
+        "regime": "all",
+        "intel_gate": "none"
+      }
+    ],
+    "evidence_pool": {
+      "n": 1361,
+      "wr": 0.576,
+      "pf": 1.9216,
+      "exp_R": 1.1193,
+      "source": "data/battery/v11_sizing_ladder.json"
+    },
+    "rules_disclosures": [
+      "engine builds EMA20/50/200; primitive reads ind['ema20'] -> effective trend filter is EMA20 despite registry label trend_ema=25; p1 = flip:false",
+      "be1r_t: breakeven at +1R MFE, 24-bar time stop, 400-bar cap, NO TP (registry tp_r inert for be1r_t)",
+      "stop = signal_bar_extreme (signal-bar low - 0.1*ATR14), fallback 1.5*ATR, LEV_CAP 10.0 skip",
+      "session kill_ny = entry-bar UTC hour in [12,15)",
+      "CGATE: side*z>0 on trailing-52w TFF leveraged-money z (+4d release lag); absent currency = no-op for that trade"
+    ],
+    "bar": "FULL B6 bar UNCHANGED (WR>=0.55, PF>=1.5, DD<=15 at rung, costs incl + 2x, >=200 occ, >=2 syms, >=2 regs)",
+    "N_confirm": 1,
+    "dsr_rule": "PSR at N=1 on FORWARD returns only; historical DSR at N=1 forbidden (AD-017)",
+    "retirement_conditions": [
+      "R1: fwd>=200 AND PF<1.0",
+      "R2: fwd>=200 AND WR<0.45",
+      "R3: forward DD (exact walk at rung) > 15%",
+      "R4: PF at 2x measured costs < 1.2 on >=200 fwd trades",
+      "R5: cell fwd n>=100 AND WR<0.40 retires cell; family retires at 2/3 cells",
+      "R6: rule-violation loss -> trade invalidated, runner fixed before further trades"
+    ],
+    "live_gate": "owner words CONNECT LIVE / AUTONOMOUS LIVE per ladder; Track A pass-set only"
+  },
+  "track_b": {
+    "K": 2,
+    "candidate_slots": "AWAITING-OWNER-NAMES",
+    "reason": "v13 says 'owner-named high-R candidates' but names none; agent must not self-select into a live-reachable track",
+    "bar": "RELAX WR40 (WR>=40, R:R>=3, PF>=1.5, DD<=15 at chosen rung, costs incl, >=200 occ, >=2 syms, >=2 regs)",
+    "N_confirm": 2,
+    "dsr_rule": "DSR at N=2 on FORWARD returns only",
+    "registry_file": "data/preregistration/trackb_registry.json",
+    "live_gate": "owner words PROMOTE RELAXED only; never auto-live; never mixed with Track A"
+  },
+  "track_c": {
+    "type": "research-only",
+    "universe": [
+      "squeeze_break__p1__mm__long",
+      "vol_breakout_lowvol__p0__R3__long",
+      "sr_test_hold__p1__be1r_t__long",
+      "profile_extreme_fade__p1__be1r_t__long",
+      "round_number_fade__p0__be1r_t__long"
+    ],
+    "selection_rule": "top proposal families by PF among n>=200 (docs/reports/phase2f_sizing.md)",
+    "log_file": "docs/research/track_c_log.md",
+    "never_enters_pass_set": true
+  },
+  "counters": {
+    "forward_demo_trades": 0,
+    "replay_paper_trades": 0,
+    "forward_and_replay_never_summed": true
+  },
+  "content_sha256_12": "8b93a301425c"
+}
