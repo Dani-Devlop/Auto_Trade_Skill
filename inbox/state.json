@@ -268,7 +268,7 @@
   "livermore_rso": 1176191,
   "wyckoff_sitr": 223631
  },
- "next_expected": "Owner decision: reply 'CONNECT MT5' to open Phase 2C demo bring-up (requires MT5 demo login/server/password re-supply) \u2014 OR re-supply MISSING batch-7 units (grimes_aasta PDF, ICT transcripts, Wyckoff course) anytime for anchors 43+",
+ "next_expected": "Owner decision: reply 'CONNECT MT5' to open Phase 2C demo bring-up (requires MT5 demo login/server/password re-supply) — OR re-supply MISSING batch-7 units (grimes_aasta PDF, ICT transcripts, Wyckoff course) anytime for anchors 43+",
  "batch3": {
   "intake": {
    "units": {
@@ -372,10 +372,10 @@
     }
    },
    "missing": {
-    "chan_algorithmic": "not in folder 3 units; \u00a75.7 marked MISSING once, owner notified in unit Telegram + will appear in batch report; NOT counted as learned"
+    "chan_algorithmic": "not in folder 3 units; §5.7 marked MISSING once, owner notified in unit Telegram + will appear in batch report; NOT counted as learned"
    }
   },
-  "batch3_status": "COMPLETE: 12/13 items learned @100% coverage (chan_algorithmic MISSING, \u00a75.7, owner notified once); morke logged summary-only; batch report sent; STOP awaiting folder 4",
+  "batch3_status": "COMPLETE: 12/13 items learned @100% coverage (chan_algorithmic MISSING, §5.7, owner notified once); morke logged summary-only; batch report sent; STOP awaiting folder 4",
   "books": {
    "chan_quantitative": {
     "status": "learned",
@@ -813,7 +813,7 @@
    ],
    "extract_dir": "inbox/raw/batch6/6/",
    "raw_bytes_never_committed": true,
-   "reintake_note": "raws + ledger wiped by recycles #3 (14:47) and #4 (16:35); re-intake run 3x \u2014 unit sha256_12 f3af04006d96 and all 6 file shas byte-identical every time (deterministic); intake_log_b6.txt carries RE-INTAKE lines"
+   "reintake_note": "raws + ledger wiped by recycles #3 (14:47) and #4 (16:35); re-intake run 3x — unit sha256_12 f3af04006d96 and all 6 file shas byte-identical every time (deterministic); intake_log_b6.txt carries RE-INTAKE lines"
   },
   "books": {
    "douglas_zone": {
@@ -838,7 +838,7 @@
     "status": "learned",
     "reading_order": 2,
     "pdf_pages": 808,
-    "format": "SPANISH EDITION (owner-flagged) \u2014 distilled to English; cite pdf pages",
+    "format": "SPANISH EDITION (owner-flagged) — distilled to English; cite pdf pages",
     "ocr": "none needed (digital Spanish text layer)",
     "sha256_12": "290321079e70",
     "pages_total": 808,
@@ -886,7 +886,7 @@
     "figures_verified": "22 chart/slide pages rendered @150dpi (described from captions/context per sub-agent sandbox rule)",
     "needs_ocr": 0,
     "learned_sha256_12": "26c6c434280e",
-    "audit": "drift=0 over 26 summaries (26 page re-anchors; unverified recalls flagged, not invented; no formal A/B/C rubric in book \u2014 actual: A+ setups -> 30% intraday-stop sizing, 1-10 level scores, Radar >=6)",
+    "audit": "drift=0 over 26 summaries (26 page re-anchors; unverified recalls flagged, not invented; no formal A/B/C rubric in book — actual: A+ setups -> 30% intraday-stop sizing, 1-10 level scores, Radar >=6)",
     "playbooks": 15,
     "coverage": "100%",
     "gate_focus": "G2 setup-quality scoring source (PB-setup-grading-ABC) + review cadence"
@@ -895,7 +895,7 @@
     "status": "learned",
     "reading_order": 5,
     "pdf_pages": 111,
-    "format": "2-up scan, NO text layer \u2014 full OCR (tesseract eng 150dpi)",
+    "format": "2-up scan, NO text layer — full OCR (tesseract eng 150dpi)",
     "ocr": "full 111pp",
     "sha256_12": "fcbd09f0d062",
     "pages_total": 111,
@@ -913,7 +913,7 @@
     "status": "learned",
     "reading_order": 6,
     "pdf_pages": 614,
-    "format": "INDONESIAN EDITION (discovered at intake; owner message flagged only Steenbarger as non-English) \u2014 distilled to English; book = pdf - 38; full OCR (tesseract ind 150dpi, eng fallback)",
+    "format": "INDONESIAN EDITION (discovered at intake; owner message flagged only Steenbarger as non-English) — distilled to English; book = pdf - 38; full OCR (tesseract ind 150dpi, eng fallback)",
     "ocr": "full 614pp (294 empty-output pages re-OCR'd after tessdata restore)",
     "sha256_12": "deb0e9c26662",
     "pages_total": 614,
@@ -931,7 +931,7 @@
     "postscript": "9-chapter Postscript essay present in edition and distilled; no glossary/index in range"
    }
   },
-  "batch6_status": "COMPLETE: 6/6 LEARNED @100% coverage each; anchors Book 36-41 (41 total); 3,428 entries; 86 batch playbook candidates (389 cumulative); 2 non-English editions (Spanish/Indonesian) distilled with 239 translation-risk flags; batch report delivered via chat (Telegram STOPPED \u2014 no token); push BLOCKED (no GH_TOKEN) after secret scan; STOP awaiting Folder 7 (fetch-only batch); backtest gate remains CLOSED"
+  "batch6_status": "COMPLETE: 6/6 LEARNED @100% coverage each; anchors Book 36-41 (41 total); 3,428 entries; 86 batch playbook candidates (389 cumulative); 2 non-English editions (Spanish/Indonesian) distilled with 239 translation-risk flags; batch report delivered via chat (Telegram STOPPED — no token); push BLOCKED (no GH_TOKEN) after secret scan; STOP awaiting Folder 7 (fetch-only batch); backtest gate remains CLOSED"
  },
  "recycles_b6": "recycle #3 (~14:47 UTC: 11/12 chunk notes + pages + scripts + .git lost; tarball restore) and recycle #4 (~16:35 UTC: 8 more chunk notes + pages/digests/scripts/.git lost; tarball restore + deterministic re-run); all B6 raws/artifacts re-verified byte-exact post-recovery; per-book commits + download/ tarballs (incl. .git) thereafter",
  "batch7": {
@@ -1019,11 +1019,11 @@
   "remote_main": "9e63cea (B4 closeout, 29 anchors)",
   "ledger": "42 anchors + COMPLETE banner verified; 36/36 learned shas byte-match",
   "duplicate_b5_20261210": "archived docs/research/duplicate_run_b5_20261210/ (DUPLICATE, excluded from counts)",
-  "push": "PUSHED 2026-12-10 v6.1 \u2014 9e63cea..5642343 main -> main (20 commits); remote HEAD author.login==Dani-Devlop verified via API",
-  "telegram": "DELIVERED 2026-12-10 v6.1 \u2014 6 queued messages sent (message ids 1178-1183; log inbox/tg_delivery_log_20261210.txt); bot @mystationZworkbot ok:true",
+  "push": "PUSHED 2026-12-10 v6.1 — 9e63cea..5642343 main -> main (20 commits); remote HEAD author.login==Dani-Devlop verified via API",
+  "telegram": "DELIVERED 2026-12-10 v6.1 — 6 queued messages sent (message ids 1178-1183; log inbox/tg_delivery_log_20261210.txt); bot @mystationZworkbot ok:true",
   "next_expected": "Owner decision: (a) reply 'START VALIDATION' to open Phase 2B backtest gate, and/or (b) re-supply MISSING batch-7 units (grimes_aasta PDF, ICT transcripts, Wyckoff course) for delta learning; NO re-learning of completed books",
   "push_bookkeeping": "v6.1 bookkeeping commit pushed on top (see remote HEAD after this commit)",
-  "remote_ledger_verified": "anonymous raw fetch HTTP 200: 42 anchors contiguous 1..42 + banner 'Learned4BookBeforeBackTest.md COMPLETE \u2014 7 batches, 42 anchors'",
+  "remote_ledger_verified": "anonymous raw fetch HTTP 200: 42 anchors contiguous 1..42 + banner 'Learned4BookBeforeBackTest.md COMPLETE — 7 batches, 42 anchors'",
   "credentials": "restored 2026-12-10 (owner-tested): GH /user login==Dani-Devlop; getMe ok:true; .env chmod 600 gitignored"
  },
  "phase2b": {
@@ -1070,7 +1070,7 @@
    "expected_max_factor": 3.937,
    "independent_recompute": "zero-survivor verdict confirmed from cells1.jsonl"
   },
-  "b4_gates": "DSR/PBO-CSCV/MinBTL/expected-max/shock/\u00b120% perturbation/4-quarter stability wired; exercised on 0 scenarios this round (0 survivors); MC paths 0 (separate counter)",
+  "b4_gates": "DSR/PBO-CSCV/MinBTL/expected-max/shock/±20% perturbation/4-quarter stability wired; exercised on 0 scenarios this round (0 survivors); MC paths 0 (separate counter)",
   "b5_after_file": "Learned4BookAfterBackTest.md regenerated from artifacts only (115 lines); flaw loop v1->v2 with quarantined evidence; honest zero",
   "b6_promotion": {
    "verdict": "HONEST ZERO",
@@ -1086,10 +1086,10 @@
    "offline_tests": "green"
   },
   "b8": {
-   "pushed": "yes \u2014 1514b21..7a0779e main -> main (7d6e6c1 recovery+B1+B2, ca9b19f B3-B5, 7a0779e B6-B7); remote HEAD 7a0779e author.login==committer.login==Dani-Devlop API-verified; secret scan clean (968 tracked files); bookkeeping commit follows on top",
-   "final_report": "\u00a72 format via Telegram + chat",
+   "pushed": "yes — 1514b21..7a0779e main -> main (7d6e6c1 recovery+B1+B2, ca9b19f B3-B5, 7a0779e B6-B7); remote HEAD 7a0779e author.login==committer.login==Dani-Devlop API-verified; secret scan clean (968 tracked files); bookkeeping commit follows on top",
+   "final_report": "§2 format via Telegram + chat",
    "status": "DONE-2B; STOP; awaiting owner words CONNECT MT5 (2C locked until then)",
-   "mt5_credentials": "NOT in .env (lost with recycle #5) \u2014 will be requested ONCE at 2C-C1"
+   "mt5_credentials": "NOT in .env (lost with recycle #5) — will be requested ONCE at 2C-C1"
   }
  },
  "phase2d_intel": {
@@ -1146,5 +1146,49 @@
   "pass_set": 0,
   "push_status": "PENDING",
   "stop": "awaiting owner review; demo forbidden until pass-set>0 AND owner words CONNECT MT5"
+ },
+ "phase2f_sizing": {
+  "status": "DONE",
+  "date": "2026-12-11",
+  "result": "0 promote-eligible rungs across 38 candidates (bar UNCHANGED, honest zero #4); rung-invariant legs WR 30/38, syms 28/38, PF 16/38, DD-at-every-rung 13/38; OOS-DSR 0.0 all granularities",
+  "artifacts": [
+   "data/battery/v11_sizing_ladder.json",
+   "data/battery/v11_dsr.json",
+   "data/battery/v11_rerun_cells.jsonl",
+   "docs/reports/phase2f_sizing.md"
+  ],
+  "decision_ref": "AD-016 (docs/decisions.md)",
+  "reports": "TG ids 1247 stage + 1248 final (inbox/tg_delivery_log_v11.txt)",
+  "recorded_by": "2H.X state-repair pass 2026-12-12 — task.md 2F.H0-H7 remains the of-record log; this record restores the state.json convention"
+ },
+ "phase2h_forward": {
+  "status": "STAGE-COMPLETE-AWAITING-OWNER",
+  "date": "2026-12-12",
+  "preregistration": {
+   "json": "data/preregistration/prereg_v13.json",
+   "content_sha256_12": "8b93a301425c",
+   "ad_ref": "AD-017",
+   "committed_before_any_forward_trade": true,
+   "commit": "b96eca3 (2026-12-11T17:27:44Z)",
+   "doc": "docs/preregistration_2H_v13.md (rendered from JSON, 2H.X repair)"
+  },
+  "m_track": "BLOCKED-M7 — sandbox infeasible (docs/reports/phase2h_mt5_install.md, evidence-status reconstruction); Windows VPS requested; cost_model_broker.json does NOT exist, costs stay v10 ASSUMED-TYPICAL",
+  "counters": {
+   "forward_demo_trades": 0,
+   "replay_paper_trades": 18626,
+   "forward_and_replay_never_summed": true
+  },
+  "f_batch_1": "REPLAY-PAPER 2024-2025 histdata, selection-overlap DISCLOSED: Track A reproduces v11 artifact EXACTLY (semantics_match=true; n 1361 / WR 0.576 / PF 1.9216; DD 9.45% at 0.10% rung on $3,000); Track C top-5 research metrics in docs/research/track_c_log.md; artifact data/battery/v13_replay_paper_report.json",
+  "tracks": {
+   "track_a": "K=1 pullback_ma__p1__be1r_t__long @0.10% rung, FULL B6 bar UNCHANGED, live only via owner CONNECT LIVE/AUTONOMOUS LIVE",
+   "track_b": "K=2 AWAITING-OWNER-NAMES (data/preregistration/trackb_registry.json); live only via owner PROMOTE RELAXED",
+   "track_c": "research-only, never enters pass-set (docs/research/track_c_log.md)"
+  },
+  "awaiting_owner": [
+   "Track B: 2 owner-named candidate families",
+   "Windows VPS for MT5 M-track (then >=10,000 demo forward loop)"
+  ],
+  "repair_note": "2H.X 2026-12-12: claim-vs-repo gaps at d757a9f repaired from committed sources only (AD-017 append, prereg .md render, mt5 evidence-status doc with tracers claim downgraded UNAVAILABLE-LOST, track_c log render, contract test added); suite re-verified",
+  "recorded_by": "2H.X state-repair pass 2026-12-12 — task.md 2H.R0-R is the of-record log"
  }
 }
