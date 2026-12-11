@@ -1102,7 +1102,7 @@
   "F4": "gate wiring: G6 real-calendar windows (stale-safe) + G11 provenance reasons + NewsWindowCalendar adapter; hard blocks unchanged",
   "F5": "2B-EXT: universe re-downloaded after recycle #6 (204 files/31,029,762 rows, 15 rate-limit cells recovered); registry_r2 422 intel-gated variants; stage-1 2321 cells/3,853,075 trades -> 20 CGATE survivors; stage-2 2060 cells -> ALL RETIRED (bar UNCHANGED); cumulative REAL 8,125,655; MC 10,000 separate; honest zero reaffirmed",
   "F6": "StrategyAfterPassedBackTest.md EXECUTABLE registry created, PASS SET=0 enforced (validated.py loader + tests/test_validated.py)",
-  "push_status": "pending this commit batch",
+  "push_status": "PUSHED d980ae7..fb744d4 main->main (2026-12-11); remote HEAD author.login==committer.login==Dani-Devlop API-verified; download/ clone ff-synced",
   "next": "STOP awaiting owner words CONNECT MT5 (2C/F7: trading password must be re-supplied once; investor creds lost with recycle #5/#6)"
  }
 }
