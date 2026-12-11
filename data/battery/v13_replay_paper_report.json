@@ -1,0 +1,118 @@
+{
+  "phase": "2H-v13",
+  "mode": "REPLAY-PAPER",
+  "label_rules": [
+    "never counted toward >=10,000 forward demo trades",
+    "never populates forward evidence or pass logic (AD-017)",
+    "forward_and_replay_never_summed"
+  ],
+  "window": "2024-2025 histdata published years (selection-overlap DISCLOSED; batch doubles as engine-semantics verification)",
+  "rung_frac": 0.001,
+  "demo_equity_usd": 3000.0,
+  "engine": "v10_battery UNCHANGED (RISK overridden to rung); primitives p2b_primitives UNCHANGED",
+  "cost_model": "v10 ASSUMED-TYPICAL (cost_model_broker.json NOT available without M6)",
+  "forward_demo_trades": 0,
+  "replay_paper_trades": 18626,
+  "track_a": {
+    "n": 1361,
+    "wr": 0.576,
+    "pf": 1.9216,
+    "exp_R": 1.1193,
+    "dd_pct_at_rung_3k": 9.45,
+    "symbols": 3,
+    "regimes": 3,
+    "final_equity_3k": 13483.1,
+    "artifact_v11": {
+      "n": 1361,
+      "wr": 0.576,
+      "pf": 1.9216
+    },
+    "semantics_match": true,
+    "cells": [
+      {
+        "scenario": "V10-017850",
+        "symbol": "XAGUSD",
+        "tf": "h4",
+        "session": "all",
+        "n": 545,
+        "win_rate": 0.6239,
+        "profit_factor": 2.3112,
+        "max_dd_pct": 68.51
+      },
+      {
+        "scenario": "V10-017853",
+        "symbol": "XAUUSD",
+        "tf": "m15",
+        "session": "kill_ny",
+        "n": 713,
+        "win_rate": 0.5358,
+        "profit_factor": 1.4872,
+        "max_dd_pct": 54.35
+      },
+      {
+        "scenario": "V10-017900",
+        "symbol": "CHFJPY",
+        "tf": "h4",
+        "session": "kill_ny",
+        "n": 103,
+        "win_rate": 0.6019,
+        "profit_factor": 1.7797,
+        "max_dd_pct": 26.43
+      }
+    ]
+  },
+  "track_c": {
+    "squeeze_break__p1__mm__long": {
+      "n": 1626,
+      "wr": 0.3487,
+      "pf": 0.9904,
+      "exp_R": -0.0069,
+      "dd_pct_at_rung_3k": 13.59,
+      "symbols": 3,
+      "regimes": 3,
+      "final_equity_3k": 2960.71
+    },
+    "vol_breakout_lowvol__p0__R3__long": {
+      "n": 466,
+      "wr": 0.5,
+      "pf": 2.4858,
+      "exp_R": 0.7513,
+      "dd_pct_at_rung_3k": 3.36,
+      "symbols": 2,
+      "regimes": 3,
+      "final_equity_3k": 4253.73
+    },
+    "sr_test_hold__p1__be1r_t__long": {
+      "n": 5015,
+      "wr": 0.5292,
+      "pf": 1.1188,
+      "exp_R": 0.2052,
+      "dd_pct_at_rung_3k": 35.89,
+      "symbols": 3,
+      "regimes": 3,
+      "final_equity_3k": 7806.82
+    },
+    "profile_extreme_fade__p1__be1r_t__long": {
+      "n": 586,
+      "wr": 0.5717,
+      "pf": 1.7278,
+      "exp_R": 0.3948,
+      "dd_pct_at_rung_3k": 2.06,
+      "symbols": 2,
+      "regimes": 3,
+      "final_equity_3k": 3776.42
+    },
+    "round_number_fade__p0__be1r_t__long": {
+      "n": 9443,
+      "wr": 0.5306,
+      "pf": 1.2338,
+      "exp_R": 0.2731,
+      "dd_pct_at_rung_3k": 44.48,
+      "symbols": 2,
+      "regimes": 3,
+      "final_equity_3k": 37124.2
+    }
+  },
+  "generated_utc": "2026-12-11T17:46:25Z",
+  "elapsed_s": 4.2
+}

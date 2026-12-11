@@ -1,0 +1,15 @@
+XAGUSD 2024: FETCH FAIL The read operation timed out
+XAGUSD 2024: downloaded 3416789B
+XAGUSD 2024: 353379 rows, 364 days, derived m5..d1
+XAGUSD 2025: downloaded 3587872B
+XAGUSD 2025: 353701 rows, 363 days, derived m5..d1
+CHFJPY 2024: downloaded 3886671B
+CHFJPY 2024: 370331 rows, 364 days, derived m5..d1
+CHFJPY 2025: downloaded 3916597B
+CHFJPY 2025: 370729 rows, 363 days, derived m5..d1
+XAUUSD 2024: downloaded 4358732B
+XAUUSD 2024: 355652 rows, 364 days, derived m5..d1
+XAUUSD 2025: downloaded 4561311B
+XAUUSD 2025: 354011 rows, 363 days, derived m5..d1
+coverage -> coverage_histdata.csv (6 rows)
+NOTE: bid-only data -> spreads NOT measurable here; FX costs stay ASSUMED pending MT5 2C-C4; CFD proxies are generic (not broker feed).

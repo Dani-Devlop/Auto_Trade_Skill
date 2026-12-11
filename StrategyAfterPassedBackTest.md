@@ -44,6 +44,17 @@ G9 consensus cannot include validated strategies while this table is empty.
   v11_leftovers.json (471-cell tier ladder with failed-leg attribution) +
   v11_determinism.json; report docs/reports/phase2f_sizing.md (owner menu
   verbatim + 38-candidate proposal table at each rung).
+- 2H-v13 pre-registration: three-track pre-registration committed BEFORE any
+  forward trade (docs/preregistration_2H_v13.md + data/preregistration/prereg_v13.json,
+  sha 8b93a301425c -> amended a671abf74ae3, AD-017): Track A K=1
+  pullback_ma__p1__be1r_t__long @0.10% rung (owner words; below v11 maxDDok 0.0016
+  exact-walk headroom; DD at rung 9.45% on the evidence pool), Track B K=2 slots
+  AWAITING-OWNER-NAMES (no self-selection), Track C top-5 PF research universe.
+  MT5 self-install M7 BLOCKED (verbatim docs/reports/phase2h_mt5_install.md) ->
+  A/B/C on REPLAY-PAPER; forward counters 0. Replay-paper semantics verification:
+  evidence-faithful trade set reproduces the v11 artifact EXACTLY
+  (data/battery/v13_replay_paper_report.json, semantics_match=true; rung-native
+  selection discarded after mismatch — Amendment A). PASS SET remains 0.
 - 2B-EXT r2 intel gates: `__FGATE` (measured Binance funding p90-contra, crypto)
   produced 0 stage-1 survivors; `__CGATE` (COT TFF leveraged-money z-align,
   FX/metals) produced 20 stage-1 survivors, every one of which FAILED the full
