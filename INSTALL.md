@@ -59,3 +59,18 @@ fabricated. Monte Carlo paths are counted separately from real replays.
 2B validation -> (owner word `CONNECT MT5`) -> 2C demo bring-up ->
 (owner word `CONNECT LIVE`) -> 2D 25%-risk ladder. Live is never
 auto-enabled; kill-switch is always armed.
+
+## Intel module (v9)
+No extra installs — stdlib only. Live probe: `python3 intel/intelprobe.py`
+(one polite pass; blocked feeds are answered from registry evidence without
+network unless forced). Cache lives in `intel/cache/` (gitignored) with
+`intel/CACHE_MANIFEST.json` (committed) carrying sha256_12 + fetch timestamps.
+G6/G11 wiring is automatic through `evidence.to_gate_extra()`; paid keys are
+optional and OFF by default in `trader/config.json` (`intel.paid_keys_enabled`).
+
+## FX intraday data (v9 F3)
+`python3 scripts/p2d_histdata.py` — histdata.com free ASCII M1 (bid-only),
+verified token+POST flow, 2024+2025 per symbol (2026 not yet published for
+download), M5/M15/M30/H1/H4/D1 derived by resampling. Manifest +
+coverage committed; raw csv.gz gitignored. Spreads are NOT measurable from
+bid-only data — cost calibration still requires MT5 (2C-C4, owner Windows VPS).

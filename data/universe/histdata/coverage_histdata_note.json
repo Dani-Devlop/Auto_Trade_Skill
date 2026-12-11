@@ -1,0 +1,31 @@
+{
+ "status_counts": {
+  "ok": 44,
+  "fetch_fail": 25
+ },
+ "year_note": "ALL 2026 cells -> get.php returned 0B on 2 passes (2026-12-11): the in-progress year is not yet published for download on histdata; 2024+2025 provide the full >=24 months per symbol.",
+ "symbols": [
+  "AUDJPY",
+  "AUDUSD",
+  "BCOUSD",
+  "CADJPY",
+  "CHFJPY",
+  "EURAUD",
+  "EURCHF",
+  "EURGBP",
+  "EURJPY",
+  "EURUSD",
+  "GBPCHF",
+  "GBPJPY",
+  "GBPUSD",
+  "JPXJPY",
+  "NSXUSD",
+  "NZDUSD",
+  "SPXUSD",
+  "USDCAD",
+  "USDCHF",
+  "USDJPY",
+  "XAGUSD",
+  "XAUUSD"
+ ]
+}

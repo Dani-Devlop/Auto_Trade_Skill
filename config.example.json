@@ -37,6 +37,24 @@
   "signal_sources": [],
   "source_min_g12_score": 0.6,
   "news_mode": false,
+  "intel": {
+    "news_buffer_before_min": 30,
+    "news_buffer_after_min": 30,
+    "news_min_impact": 3,
+    "calendar_feed": "ff_calendar_thisweek",
+    "positioning": {
+      "fx_source": "cot_tff_leveraged_money",
+      "metals_source": "cot_disagg_money_manager",
+      "crypto_source": "binance_measured_funding",
+      "neutral_pass_when_unavailable": true
+    },
+    "paid_keys_enabled": {
+      "FRED_API_KEY": false,
+      "CRYPTOPANIC_KEY": false,
+      "WHALEALERT_KEY": false,
+      "ETHERSCAN_KEY": false
+    }
+  },
   "live_mode": false,
   "per_order_approval": true,
   "runtime_mode": "paper",

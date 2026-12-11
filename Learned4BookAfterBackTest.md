@@ -113,3 +113,37 @@ rules are issued this phase.
   this round (no survivors); the harness is wired and proven on the quarantined
   pre-repair generation and will exercise on any future survivor set.
 
+
+---
+
+## 2B-EXT (v9 F5) — intel-gated re-run, 2026-12-11
+
+- Trigger: owner v9 (PHASE 2D-INTEL+). Intel gates ACTIVE for the first time:
+  r2 variants `__FGATE` (crypto: measured Binance funding p90-contra) and
+  `__CGATE` (FX/metals: COT TFF leveraged-money z-align; metals = disagg
+  money-manager; release lag +4d anti-lookahead). 422 variants, 2,321 stage-1
+  cells, 3,853,075 additional REAL replay trades; cumulative 8,125,655 (MC
+  paths 10,000 — separate counter, never summed).
+- Flaw loop v2 -> v3 (evidence cells from this run):
+  1. Stage-1 screen cells remain the weak link: 20 CGATE scenarios passed the
+     screen (FX/metals trend-breakout family) but ALL failed the full matrix
+     (WR 0.255-0.381, PF 0.819-0.948, DD 57.8-99.8%). Fix verified: the
+     UNCHANGED stage-2 bar caught every screen survivor — screen cannot
+     promote, only propose (v3 rule: screen survivors are CANDIDATES-BY-
+     SCREEN only, never registry entries).
+  2. Funding gate (crypto): 0 survivors with measured costs applied — assumed
+     0.01%/8h funding was NOT the blocker; the edge itself is absent at this
+     cost level. Keep measured-funding cost model as default for all future
+     crypto replays (artifact: cost_model_measured.json, n=2400 per symbol).
+  3. COT z-align gate increases stage-1 passage (20/422 vs 0/451 ungated) but
+     NOT final quality: gating selects the same trend-breakout family that
+     dies on sub-period stability. COT gates stay wired for LIVE G11 evidence
+     (real-time context), not as a standalone edge source.
+  4. histdata 2026 in-progress year is not published for download (get.php 0B
+     on 2 passes); coverage = 2024+2025 (24mo complete). No fabrication.
+- Verdict: promotion bar UNCHANGED and still **honest zero** —
+  StrategyAfterPassedBackTest.md PASS SET = 0 (enforced by
+  tests/test_validated.py + strategy-library/validated.py loader).
+- Money/risk policy verdicts (unchanged from 2B, reaffirmed at 8.1M replays):
+  paper ON / live OFF, per-order typed approval, leverage cap 10x, DD ladder,
+  3/7 limits, kill-switch armed, small-caps research-only with liquidity gate.

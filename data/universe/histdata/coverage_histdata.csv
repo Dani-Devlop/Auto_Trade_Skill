@@ -1,0 +1,70 @@
+symbol,tf,year,status,rows,span_days,derived,error
+EURUSD,*,2024,ok,372379.0,364.0,"m5,m15,m30,h1,h4,d1",
+EURUSD,*,2025,ok,372084.0,363.0,"m5,m15,m30,h1,h4,d1",
+EURUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+GBPUSD,*,2024,ok,372107.0,364.0,"m5,m15,m30,h1,h4,d1",
+GBPUSD,*,2025,ok,371091.0,363.0,"m5,m15,m30,h1,h4,d1",
+GBPUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+USDJPY,*,2024,ok,372083.0,364.0,"m5,m15,m30,h1,h4,d1",
+USDJPY,*,2025,ok,371703.0,363.0,"m5,m15,m30,h1,h4,d1",
+USDJPY,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+USDCHF,*,2024,ok,371034.0,364.0,"m5,m15,m30,h1,h4,d1",
+USDCHF,*,2025,ok,371265.0,363.0,"m5,m15,m30,h1,h4,d1",
+USDCHF,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+AUDUSD,*,2024,ok,370750.0,364.0,"m5,m15,m30,h1,h4,d1",
+AUDUSD,*,2025,ok,371221.0,363.0,"m5,m15,m30,h1,h4,d1",
+AUDUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+USDCAD,*,2024,ok,370944.0,364.0,"m5,m15,m30,h1,h4,d1",
+USDCAD,*,2025,ok,372052.0,363.0,"m5,m15,m30,h1,h4,d1",
+USDCAD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+NZDUSD,*,2024,ok,370386.0,364.0,"m5,m15,m30,h1,h4,d1",
+NZDUSD,*,2025,ok,371135.0,363.0,"m5,m15,m30,h1,h4,d1",
+NZDUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+EURJPY,*,2024,ok,371531.0,364.0,"m5,m15,m30,h1,h4,d1",
+EURJPY,*,2025,ok,371983.0,363.0,"m5,m15,m30,h1,h4,d1",
+EURJPY,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+GBPJPY,*,2024,ok,372642.0,364.0,"m5,m15,m30,h1,h4,d1",
+GBPJPY,*,2025,ok,371076.0,363.0,"m5,m15,m30,h1,h4,d1",
+GBPJPY,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+EURGBP,*,2024,ok,370320.0,364.0,"m5,m15,m30,h1,h4,d1",
+EURGBP,*,2025,ok,371285.0,363.0,"m5,m15,m30,h1,h4,d1",
+EURGBP,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+EURAUD,*,2024,ok,371312.0,364.0,"m5,m15,m30,h1,h4,d1",
+EURAUD,*,2025,ok,371729.0,363.0,"m5,m15,m30,h1,h4,d1",
+EURAUD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+AUDJPY,*,2024,ok,372437.0,364.0,"m5,m15,m30,h1,h4,d1",
+AUDJPY,*,2025,ok,371877.0,363.0,"m5,m15,m30,h1,h4,d1",
+AUDJPY,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+CHFJPY,*,2024,ok,370331.0,364.0,"m5,m15,m30,h1,h4,d1",
+CHFJPY,*,2025,ok,370729.0,363.0,"m5,m15,m30,h1,h4,d1",
+CHFJPY,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+EURCHF,*,2024,ok,370611.0,364.0,"m5,m15,m30,h1,h4,d1",
+EURCHF,*,2025,ok,371289.0,363.0,"m5,m15,m30,h1,h4,d1",
+EURCHF,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+GBPCHF,*,2024,ok,371281.0,364.0,"m5,m15,m30,h1,h4,d1",
+GBPCHF,*,2025,ok,370929.0,363.0,"m5,m15,m30,h1,h4,d1",
+GBPCHF,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+CADJPY,*,2024,ok,372684.0,364.0,"m5,m15,m30,h1,h4,d1",
+CADJPY,*,2025,ok,371847.0,363.0,"m5,m15,m30,h1,h4,d1",
+CADJPY,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+XAUUSD,*,2024,ok,355652.0,364.0,"m5,m15,m30,h1,h4,d1",
+XAUUSD,*,2025,ok,354011.0,363.0,"m5,m15,m30,h1,h4,d1",
+XAUUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+XAGUSD,*,2024,ok,353379.0,364.0,"m5,m15,m30,h1,h4,d1",
+XAGUSD,*,2025,ok,353701.0,363.0,"m5,m15,m30,h1,h4,d1",
+XAGUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+NSXUSD,*,2024,ok,340986.0,364.0,"m5,m15,m30,h1,h4,d1",
+NSXUSD,*,2025,ok,340553.0,363.0,"m5,m15,m30,h1,h4,d1",
+NSXUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+SPXUSD,*,2024,ok,334398.0,364.0,"m5,m15,m30,h1,h4,d1",
+SPXUSD,*,2025,ok,339136.0,363.0,"m5,m15,m30,h1,h4,d1",
+SPXUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+JPXJPY,*,2024,ok,333516.0,364.0,"m5,m15,m30,h1,h4,d1",
+JPXJPY,*,2025,ok,335998.0,363.0,"m5,m15,m30,h1,h4,d1",
+JPXJPY,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+WTIUSD,*,2024,fetch_fail,,,,get.php non-zip response (0B): b''
+WTIUSD,*,2025,fetch_fail,,,,get.php non-zip response (0B): b''
+WTIUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''
+BCOUSD,*,2024,ok,318193.0,364.0,"m5,m15,m30,h1,h4,d1",
+BCOUSD,*,2025,ok,317017.0,363.0,"m5,m15,m30,h1,h4,d1",
+BCOUSD,*,2026,fetch_fail,,,,get.php non-zip response (0B): b''

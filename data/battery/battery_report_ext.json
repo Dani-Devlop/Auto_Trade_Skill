@@ -1,0 +1,760 @@
+{
+ "generated_utc": "2026-12-11T00:18:37.808898+00:00",
+ "stage1_cells": 2321,
+ "stage2_cells": 2060,
+ "ext_real_replay_trades": 3853075,
+ "cumulative_real_replays_2b_plus_ext": 8125655,
+ "monte_carlo_paths": 10000,
+ "mc_note": "MC paths counted SEPARATELY from real replays, never summed",
+ "promotion_bar_verbatim": "WR>=55%, PF>=1.5, DD<=15%, costs incl, >=200 occ, >=2 symbols AND >=2 regimes",
+ "regime_definition": ">=2 calendar quarters of pooled stage-2 trades with n>=20 each; symbols_ok = >=2 symbols with n>=20",
+ "scenarios": {
+  "BR-spike-measured-move__CGATE": {
+   "id": "BR-spike-measured-move__CGATE",
+   "n": 948,
+   "win_rate": 0.3091,
+   "profit_factor": 0.9063,
+   "max_dd_pct": 57.76,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.04503,
+    "skew": 0.92,
+    "ex_kurtosis": -1.074,
+    "expected_max_sr": 3.89164,
+    "n": 948
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.835,
+   "ar1_memory": -0.073,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 4662.0,
+    "p50_final": 4662.0,
+    "p95_final": 4662.0
+   },
+   "verdict": "RETIRED"
+  },
+  "BT-wedge-flag-continuation__CGATE": {
+   "id": "BT-wedge-flag-continuation__CGATE",
+   "n": 948,
+   "win_rate": 0.3091,
+   "profit_factor": 0.9063,
+   "max_dd_pct": 63.65,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.04503,
+    "skew": 0.92,
+    "ex_kurtosis": -1.074,
+    "expected_max_sr": 3.89164,
+    "n": 948
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.835,
+   "ar1_memory": -0.0497,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 4662.0,
+    "p50_final": 4662.0,
+    "p95_final": 4662.0
+   },
+   "verdict": "RETIRED"
+  },
+  "EL-impulse-pullback__CGATE": {
+   "id": "EL-impulse-pullback__CGATE",
+   "n": 948,
+   "win_rate": 0.3091,
+   "profit_factor": 0.9063,
+   "max_dd_pct": 59.76,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.04503,
+    "skew": 0.92,
+    "ex_kurtosis": -1.074,
+    "expected_max_sr": 3.89164,
+    "n": 948
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.835,
+   "ar1_memory": -0.0683,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 4662.0,
+    "p50_final": 4662.0,
+    "p95_final": 4662.0
+   },
+   "verdict": "RETIRED"
+  },
+  "LIE-20d-breakout__CGATE": {
+   "id": "LIE-20d-breakout__CGATE",
+   "n": 2200,
+   "win_rate": 0.3459,
+   "profit_factor": 0.8491,
+   "max_dd_pct": 94.2,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.07722,
+    "skew": 0.732,
+    "ex_kurtosis": -1.362,
+    "expected_max_sr": 3.91694,
+    "n": 2200
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.7782,
+   "ar1_memory": -0.0331,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 842.0,
+    "p50_final": 842.0,
+    "p95_final": 842.0
+   },
+   "verdict": "RETIRED"
+  },
+  "LIE-channel-break__CGATE": {
+   "id": "LIE-channel-break__CGATE",
+   "n": 3229,
+   "win_rate": 0.3537,
+   "profit_factor": 0.9022,
+   "max_dd_pct": 92.22,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.04914,
+    "skew": 0.657,
+    "ex_kurtosis": -1.517,
+    "expected_max_sr": 3.87376,
+    "n": 3229
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.8402,
+   "ar1_memory": -0.0519,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 11,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 805.0,
+    "p50_final": 805.0,
+    "p95_final": 805.0
+   },
+   "verdict": "RETIRED"
+  },
+  "LIE-mt-breakout__CGATE": {
+   "id": "LIE-mt-breakout__CGATE",
+   "n": 1287,
+   "win_rate": 0.3807,
+   "profit_factor": 0.8554,
+   "max_dd_pct": 80.87,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.07122,
+    "skew": 0.716,
+    "ex_kurtosis": -1.196,
+    "expected_max_sr": 3.90759,
+    "n": 1287
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.7777,
+   "ar1_memory": 0.045,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 2939.0,
+    "p50_final": 2939.0,
+    "p95_final": 2939.0
+   },
+   "verdict": "RETIRED"
+  },
+  "LIE-mt-trend__CGATE": {
+   "id": "LIE-mt-trend__CGATE",
+   "n": 2005,
+   "win_rate": 0.3202,
+   "profit_factor": 0.8971,
+   "max_dd_pct": 92.15,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.04963,
+    "skew": 0.912,
+    "ex_kurtosis": -1.044,
+    "expected_max_sr": 3.89853,
+    "n": 2005
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.827,
+   "ar1_memory": -0.0301,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 1802.0,
+    "p50_final": 1802.0,
+    "p95_final": 1802.0
+   },
+   "verdict": "RETIRED"
+  },
+  "LIE-trend-3rules__CGATE": {
+   "id": "LIE-trend-3rules__CGATE",
+   "n": 2005,
+   "win_rate": 0.3202,
+   "profit_factor": 0.8971,
+   "max_dd_pct": 83.85,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.04963,
+    "skew": 0.912,
+    "ex_kurtosis": -1.044,
+    "expected_max_sr": 3.89853,
+    "n": 2005
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.827,
+   "ar1_memory": -0.0308,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 1802.0,
+    "p50_final": 1802.0,
+    "p95_final": 1802.0
+   },
+   "verdict": "RETIRED"
+  },
+  "MIP-balance-breakout__CGATE": {
+   "id": "MIP-balance-breakout__CGATE",
+   "n": 1595,
+   "win_rate": 0.3517,
+   "profit_factor": 0.8965,
+   "max_dd_pct": 77.23,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.05204,
+    "skew": 0.675,
+    "ex_kurtosis": -1.489,
+    "expected_max_sr": 3.8789,
+    "n": 1595
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.8308,
+   "ar1_memory": -0.0057,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 2728.0,
+    "p50_final": 2728.0,
+    "p95_final": 2728.0
+   },
+   "verdict": "RETIRED"
+  },
+  "MIP-shape-continuation__CGATE": {
+   "id": "MIP-shape-continuation__CGATE",
+   "n": 1595,
+   "win_rate": 0.3517,
+   "profit_factor": 0.8965,
+   "max_dd_pct": 79.76,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.05204,
+    "skew": 0.675,
+    "ex_kurtosis": -1.489,
+    "expected_max_sr": 3.8789,
+    "n": 1595
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.8308,
+   "ar1_memory": 0.0028,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 2728.0,
+    "p50_final": 2728.0,
+    "p95_final": 2728.0
+   },
+   "verdict": "RETIRED"
+  },
+  "MP-balance-breakout__CGATE": {
+   "id": "MP-balance-breakout__CGATE",
+   "n": 1595,
+   "win_rate": 0.3517,
+   "profit_factor": 0.8965,
+   "max_dd_pct": 76.27,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.05204,
+    "skew": 0.675,
+    "ex_kurtosis": -1.489,
+    "expected_max_sr": 3.8789,
+    "n": 1595
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.8308,
+   "ar1_memory": -0.0034,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 2728.0,
+    "p50_final": 2728.0,
+    "p95_final": 2728.0
+   },
+   "verdict": "RETIRED"
+  },
+  "MURPHY-MA-SLOPE__CGATE": {
+   "id": "MURPHY-MA-SLOPE__CGATE",
+   "n": 1677,
+   "win_rate": 0.3238,
+   "profit_factor": 0.8663,
+   "max_dd_pct": 89.94,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.06504,
+    "skew": 0.948,
+    "ex_kurtosis": -0.917,
+    "expected_max_sr": 3.92846,
+    "n": 1677
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.7824,
+   "ar1_memory": 0.013,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 1717.0,
+    "p50_final": 1717.0,
+    "p95_final": 1717.0
+   },
+   "verdict": "RETIRED"
+  },
+  "OP-ma-band-510-150__CGATE": {
+   "id": "OP-ma-band-510-150__CGATE",
+   "n": 3535,
+   "win_rate": 0.2552,
+   "profit_factor": 0.8187,
+   "max_dd_pct": 99.84,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.08994,
+    "skew": 1.174,
+    "ex_kurtosis": -0.568,
+    "expected_max_sr": 4.00866,
+    "n": 3535
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.7331,
+   "ar1_memory": -0.0,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 28.0,
+    "p50_final": 28.0,
+    "p95_final": 28.0
+   },
+   "verdict": "RETIRED"
+  },
+  "OP-round-figure-exits__CGATE": {
+   "id": "OP-round-figure-exits__CGATE",
+   "n": 1517,
+   "win_rate": 0.3019,
+   "profit_factor": 0.9136,
+   "max_dd_pct": 82.21,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.02923,
+    "skew": 7.264,
+    "ex_kurtosis": 103.814,
+    "expected_max_sr": 4.23814,
+    "n": 1517
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.7213,
+   "ar1_memory": -0.008,
+   "symbols_n20": 11,
+   "regime_quarters_n20": 10,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 2320.0,
+    "p50_final": 2320.0,
+    "p95_final": 2320.0
+   },
+   "verdict": "RETIRED"
+  },
+  "RSO-round-number-breakout__CGATE": {
+   "id": "RSO-round-number-breakout__CGATE",
+   "n": 1517,
+   "win_rate": 0.3019,
+   "profit_factor": 0.9136,
+   "max_dd_pct": 88.35,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.02923,
+    "skew": 7.264,
+    "ex_kurtosis": 103.814,
+    "expected_max_sr": 4.23814,
+    "n": 1517
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.7213,
+   "ar1_memory": 0.003,
+   "symbols_n20": 11,
+   "regime_quarters_n20": 10,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 2320.0,
+    "p50_final": 2320.0,
+    "p95_final": 2320.0
+   },
+   "verdict": "RETIRED"
+  },
+  "SITR-composite-trend-filter__CGATE": {
+   "id": "SITR-composite-trend-filter__CGATE",
+   "n": 2005,
+   "win_rate": 0.3202,
+   "profit_factor": 0.8971,
+   "max_dd_pct": 86.32,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.04963,
+    "skew": 0.912,
+    "ex_kurtosis": -1.044,
+    "expected_max_sr": 3.89853,
+    "n": 2005
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.827,
+   "ar1_memory": -0.0345,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 1802.0,
+    "p50_final": 1802.0,
+    "p95_final": 1802.0
+   },
+   "verdict": "RETIRED"
+  },
+  "SITR-dull-market-breakout__CGATE": {
+   "id": "SITR-dull-market-breakout__CGATE",
+   "n": 1911,
+   "win_rate": 0.3208,
+   "profit_factor": 0.9479,
+   "max_dd_pct": 73.34,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.02462,
+    "skew": 0.845,
+    "ex_kurtosis": -1.215,
+    "expected_max_sr": 3.85354,
+    "n": 1911
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.854,
+   "ar1_memory": -0.0442,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 3823.0,
+    "p50_final": 3823.0,
+    "p95_final": 3823.0
+   },
+   "verdict": "RETIRED"
+  },
+  "SITR-least-resistance-break__CGATE": {
+   "id": "SITR-least-resistance-break__CGATE",
+   "n": 2200,
+   "win_rate": 0.3459,
+   "profit_factor": 0.8491,
+   "max_dd_pct": 94.61,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.07722,
+    "skew": 0.732,
+    "ex_kurtosis": -1.362,
+    "expected_max_sr": 3.91694,
+    "n": 2200
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.7782,
+   "ar1_memory": -0.0261,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 842.0,
+    "p50_final": 842.0,
+    "p95_final": 842.0
+   },
+   "verdict": "RETIRED"
+  },
+  "SMB-RANGEBREAK__CGATE": {
+   "id": "SMB-RANGEBREAK__CGATE",
+   "n": 2596,
+   "win_rate": 0.3544,
+   "profit_factor": 0.8926,
+   "max_dd_pct": 89.02,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.05394,
+    "skew": 0.676,
+    "ex_kurtosis": -1.47,
+    "expected_max_sr": 3.88129,
+    "n": 2596
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.8275,
+   "ar1_memory": -0.0286,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 10,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 1150.0,
+    "p50_final": 1150.0,
+    "p95_final": 1150.0
+   },
+   "verdict": "RETIRED"
+  },
+  "TY-04__CGATE": {
+   "id": "TY-04__CGATE",
+   "n": 1911,
+   "win_rate": 0.3208,
+   "profit_factor": 0.9479,
+   "max_dd_pct": 67.68,
+   "dsr": {
+    "dsr": 0.0,
+    "sr_per_trade": -0.02462,
+    "skew": 0.845,
+    "ex_kurtosis": -1.215,
+    "expected_max_sr": 3.85354,
+    "n": 1911
+   },
+   "min_btl": {
+    "min_btl": null,
+    "note": "non-positive SR: no track length suffices"
+   },
+   "pf_ex_shock_days": 0.854,
+   "ar1_memory": -0.0463,
+   "symbols_n20": 16,
+   "regime_quarters_n20": 9,
+   "promotion_checks": {
+    "wr_ok": false,
+    "pf_ok": false,
+    "dd_ok": false,
+    "n_ok": true,
+    "symbols_ok": true,
+    "regimes_ok": true
+   },
+   "monte_carlo": {
+    "p5_final": 3823.0,
+    "p50_final": 3823.0,
+    "p95_final": 3823.0
+   },
+   "verdict": "RETIRED"
+  }
+ },
+ "candidates": [],
+ "trial_disclosure": {
+  "stage1_plus_stage2_cells": 4381,
+  "expected_max_factor_at_2b_stage1_N2321": 3.937,
+  "dsr_n_trials_used": 4381,
+  "note": "multiple-testing disclosure carried from 2B; DSR/MinBTL recomputed at this trial count"
+ }
+}

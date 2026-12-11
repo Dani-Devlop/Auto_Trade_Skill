@@ -25,9 +25,51 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "learning" / "rules_registry.json"
 
 
+
+
+PASS_REGISTRY = ROOT / "StrategyAfterPassedBackTest.md"
+
+
+def load_passed_ids(path: Optional[pathlib.Path] = None) -> List[str]:
+    """Parse the executable passed-strategy registry (v9 F6).
+
+    The registry carries a banner line 'PASS SET: <N> STRATEGIES' and a table
+    whose data rows list passed strategy ids (first column, except the
+    '(none ...)' honest-zero marker). Only these ids may vote/execute.
+    """
+    p = pathlib.Path(path or PASS_REGISTRY)
+    try:
+        text = p.read_text()
+    except FileNotFoundError:
+        return []
+    import re as _re
+    declared = _re.search(r"PASS SET:\s*\*\*(\d+) STRATEG", text)
+    rows = []
+    in_table = False
+    for line in text.splitlines():
+        if line.startswith("| id |"):
+            in_table = True
+            continue
+        if in_table:
+            if line.startswith("| ---"):
+                continue
+            if not line.startswith("|"):
+                in_table = False
+                continue
+            first = line.split("|")[1].strip()
+            if first and not first.startswith("(none"):
+                rows.append(first)
+    if declared and int(declared.group(1)) != len(rows):
+        # inconsistent registry: fail safe to EMPTY (never over-trust)
+        return []
+    return rows
+
 def load_promoted(registry_path: Optional[pathlib.Path] = None) -> List[dict]:
     reg = json.loads((registry_path or REGISTRY).read_text())
-    return [r for r in reg.get("rules", []) if r.get("status") == "promoted"]
+    reg = json.loads((registry_path or REGISTRY).read_text())
+    passed = set(load_passed_ids())
+    return [r for r in reg.get("rules", [])
+            if r.get("status") == "promoted" and (not passed or r.get("id") in passed)]
 
 
 def _series_from_candles(candles: List[Candle]) -> re_eng.Series:

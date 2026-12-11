@@ -8,6 +8,54 @@
    "status": 200,
    "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=20&catalogId=48"
   },
+  "binance_funding_hist_ADAUSDT_1727823664807": {
+   "bytes": 122198,
+   "fetched_at": "2026-12-10T23:01:04.892868+00:00",
+   "fetched_at_ts": 1796943664.8081932,
+   "sha256_12": "88e048c047c9",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ADAUSDT&startTime=1727823664807&endTime=1796943664807&limit=1000"
+  },
+  "binance_funding_hist_ADAUSDT_1756598400017": {
+   "bytes": 122370,
+   "fetched_at": "2026-12-10T23:01:05.381084+00:00",
+   "fetched_at_ts": 1796943665.294378,
+   "sha256_12": "b1721ab673e6",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ADAUSDT&startTime=1756598400017&endTime=1796943664807&limit=1000"
+  },
+  "binance_funding_hist_ADAUSDT_1785398400001": {
+   "bytes": 48922,
+   "fetched_at": "2026-12-10T23:01:05.864694+00:00",
+   "fetched_at_ts": 1796943665.7826452,
+   "sha256_12": "b7e7987be5dc",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ADAUSDT&startTime=1785398400001&endTime=1796943664807&limit=1000"
+  },
+  "binance_funding_hist_BNBUSDT_1727823662331": {
+   "bytes": 124184,
+   "fetched_at": "2026-12-10T23:01:02.420044+00:00",
+   "fetched_at_ts": 1796943662.3321016,
+   "sha256_12": "f24750717734",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BNBUSDT&startTime=1727823662331&endTime=1796943662331&limit=1000"
+  },
+  "binance_funding_hist_BNBUSDT_1756598400017": {
+   "bytes": 124162,
+   "fetched_at": "2026-12-10T23:01:02.908964+00:00",
+   "fetched_at_ts": 1796943662.821651,
+   "sha256_12": "4605a6cbafaa",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BNBUSDT&startTime=1756598400017&endTime=1796943662331&limit=1000"
+  },
+  "binance_funding_hist_BNBUSDT_1785398400001": {
+   "bytes": 49601,
+   "fetched_at": "2026-12-10T23:01:03.395393+00:00",
+   "fetched_at_ts": 1796943663.3104784,
+   "sha256_12": "a78fda7cd876",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BNBUSDT&startTime=1785398400001&endTime=1796943662331&limit=1000"
+  },
   "binance_funding_hist_BTCUSDT_0": {
    "bytes": 63038,
    "fetched_at": "2026-12-10T22:30:44.059424+00:00",
@@ -32,6 +80,22 @@
    "status": 200,
    "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1727823210013&endTime=1796943210013&limit=1000"
   },
+  "binance_funding_hist_BTCUSDT_1727823659298": {
+   "bytes": 126517,
+   "fetched_at": "2026-12-10T23:00:59.397720+00:00",
+   "fetched_at_ts": 1796943659.2981882,
+   "sha256_12": "025026c85db3",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1727823659298&endTime=1796943659298&limit=1000"
+  },
+  "binance_funding_hist_BTCUSDT_1727826986941": {
+   "bytes": 126517,
+   "fetched_at": "2026-12-10T23:56:27.034457+00:00",
+   "fetched_at_ts": 1796946986.9426072,
+   "sha256_12": "025026c85db3",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1727826986941&endTime=1796946986941&limit=1000"
+  },
   "binance_funding_hist_BTCUSDT_1756598400017": {
    "bytes": 126485,
    "fetched_at": "2026-12-10T22:45:16.384614+00:00",
@@ -47,6 +111,86 @@
    "sha256_12": "c87c7b8bd4c4",
    "status": 200,
    "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1785398400001&endTime=1796942715808&limit=1000"
+  },
+  "binance_funding_hist_ETHUSDT_1727823660203": {
+   "bytes": 125114,
+   "fetched_at": "2026-12-10T23:01:00.294881+00:00",
+   "fetched_at_ts": 1796943660.2037735,
+   "sha256_12": "14247e920b9c",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1727823660203&endTime=1796943660203&limit=1000"
+  },
+  "binance_funding_hist_ETHUSDT_1727826993639": {
+   "bytes": 125114,
+   "fetched_at": "2026-12-10T23:56:33.723371+00:00",
+   "fetched_at_ts": 1796946993.6395657,
+   "sha256_12": "14247e920b9c",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1727826993639&endTime=1796946993639&limit=1000"
+  },
+  "binance_funding_hist_ETHUSDT_1756598400017": {
+   "bytes": 125298,
+   "fetched_at": "2026-12-10T23:01:00.784008+00:00",
+   "fetched_at_ts": 1796943660.696366,
+   "sha256_12": "304e101f1980",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1756598400017&endTime=1796943660203&limit=1000"
+  },
+  "binance_funding_hist_ETHUSDT_1785398400001": {
+   "bytes": 50067,
+   "fetched_at": "2026-12-10T23:01:01.268070+00:00",
+   "fetched_at_ts": 1796943661.1855671,
+   "sha256_12": "ed3d4b7de9f5",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1785398400001&endTime=1796943660203&limit=1000"
+  },
+  "binance_funding_hist_SOLUSDT_1727823661270": {
+   "bytes": 124322,
+   "fetched_at": "2026-12-10T23:01:01.362070+00:00",
+   "fetched_at_ts": 1796943661.2711337,
+   "sha256_12": "2ca3da062d4f",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=SOLUSDT&startTime=1727823661270&endTime=1796943661270&limit=1000"
+  },
+  "binance_funding_hist_SOLUSDT_1756598400017": {
+   "bytes": 123953,
+   "fetched_at": "2026-12-10T23:01:01.850974+00:00",
+   "fetched_at_ts": 1796943661.763543,
+   "sha256_12": "96c0b39f830f",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=SOLUSDT&startTime=1756598400017&endTime=1796943661270&limit=1000"
+  },
+  "binance_funding_hist_SOLUSDT_1785398400001": {
+   "bytes": 49493,
+   "fetched_at": "2026-12-10T23:01:02.329449+00:00",
+   "fetched_at_ts": 1796943662.2524428,
+   "sha256_12": "c6cd9f6d7074",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=SOLUSDT&startTime=1785398400001&endTime=1796943661270&limit=1000"
+  },
+  "binance_funding_hist_XRPUSDT_1727823663397": {
+   "bytes": 122215,
+   "fetched_at": "2026-12-10T23:01:03.485097+00:00",
+   "fetched_at_ts": 1796943663.3977613,
+   "sha256_12": "75a33be13248",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=XRPUSDT&startTime=1727823663397&endTime=1796943663397&limit=1000"
+  },
+  "binance_funding_hist_XRPUSDT_1756598400017": {
+   "bytes": 122471,
+   "fetched_at": "2026-12-10T23:01:04.313316+00:00",
+   "fetched_at_ts": 1796943663.8871136,
+   "sha256_12": "b48b3e8547d0",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=XRPUSDT&startTime=1756598400017&endTime=1796943663397&limit=1000"
+  },
+  "binance_funding_hist_XRPUSDT_1785398400001": {
+   "bytes": 48899,
+   "fetched_at": "2026-12-10T23:01:04.802242+00:00",
+   "fetched_at_ts": 1796943664.715367,
+   "sha256_12": "fb4fb38f1e2d",
+   "status": 200,
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=XRPUSDT&startTime=1785398400001&endTime=1796943663397&limit=1000"
   },
   "cftc_disagg_2025": {
    "bytes": 2420076,
@@ -161,5 +305,5 @@
    "url": "https://gamma-api.polymarket.com/markets?limit=50&closed=false&order=volume24hr&ascending=false"
   }
  },
- "updated_at_utc": "2026-12-10T22:53:30.103849+00:00"
+ "updated_at_utc": "2026-12-10T23:56:33.723393+00:00"
 }
