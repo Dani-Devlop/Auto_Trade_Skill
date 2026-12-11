@@ -1,0 +1,459 @@
+diff --git a/.env.example b/.env.example
+old mode 100644
+new mode 100755
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+old mode 100644
+new mode 100755
+diff --git a/.gitignore b/.gitignore
+old mode 100644
+new mode 100755
+diff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml
+old mode 100644
+new mode 100755
+diff --git a/LICENSE b/LICENSE
+old mode 100644
+new mode 100755
+diff --git a/README.md b/README.md
+old mode 100644
+new mode 100755
+diff --git a/SKILL.md b/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/alerts/reporter.py b/alerts/reporter.py
+old mode 100644
+new mode 100755
+diff --git a/backtest-engine/SKILL.md b/backtest-engine/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/backtest-engine/backtest_engine.py b/backtest-engine/backtest_engine.py
+old mode 100644
+new mode 100755
+diff --git a/bootstrap.py b/bootstrap.py
+old mode 100644
+new mode 100755
+diff --git a/chart-surgery/SKILL.md b/chart-surgery/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/chart-surgery/chart_surgery.py b/chart-surgery/chart_surgery.py
+old mode 100644
+new mode 100755
+diff --git a/common/costs.py b/common/costs.py
+old mode 100644
+new mode 100755
+diff --git a/common/models.py b/common/models.py
+old mode 100644
+new mode 100755
+diff --git a/config.example.json b/config.example.json
+old mode 100644
+new mode 100755
+diff --git a/data/battery_state.json b/data/battery_state.json
+old mode 100644
+new mode 100755
+diff --git a/data/fetch_results.json b/data/fetch_results.json
+old mode 100644
+new mode 100755
+diff --git a/data/manifest.json b/data/manifest.json
+old mode 100644
+new mode 100755
+diff --git a/docs/curriculum.md b/docs/curriculum.md
+old mode 100644
+new mode 100755
+diff --git a/docs/decisions.md b/docs/decisions.md
+old mode 100644
+new mode 100755
+diff --git a/docs/demo_output.txt b/docs/demo_output.txt
+old mode 100644
+new mode 100755
+diff --git a/docs/gates.md b/docs/gates.md
+old mode 100644
+new mode 100755
+diff --git a/docs/index.html b/docs/index.html
+old mode 100644
+new mode 100755
+diff --git a/docs/money.md b/docs/money.md
+old mode 100644
+new mode 100755
+diff --git a/docs/promotion.md b/docs/promotion.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/battery.md b/docs/research/battery.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/BP-MA-CROSS-10-20.json b/docs/research/cards/BP-MA-CROSS-10-20.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/BP-MA-CROSS-10-20.md b/docs/research/cards/BP-MA-CROSS-10-20.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/BP-MA-RIBBON-10-20-50.json b/docs/research/cards/BP-MA-RIBBON-10-20-50.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/BP-MA-RIBBON-10-20-50.md b/docs/research/cards/BP-MA-RIBBON-10-20-50.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/BROOKS-2ND-ENTRY.json b/docs/research/cards/BROOKS-2ND-ENTRY.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/BROOKS-2ND-ENTRY.md b/docs/research/cards/BROOKS-2ND-ENTRY.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ELDER-TRIPLE-SCREEN.json b/docs/research/cards/ELDER-TRIPLE-SCREEN.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ELDER-TRIPLE-SCREEN.md b/docs/research/cards/ELDER-TRIPLE-SCREEN.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ICT-FVG-RETRACE.json b/docs/research/cards/ICT-FVG-RETRACE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ICT-FVG-RETRACE.md b/docs/research/cards/ICT-FVG-RETRACE.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ICT-OB-RETEST.json b/docs/research/cards/ICT-OB-RETEST.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ICT-OB-RETEST.md b/docs/research/cards/ICT-OB-RETEST.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ICT-SWEEP-RECLAIM.json b/docs/research/cards/ICT-SWEEP-RECLAIM.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ICT-SWEEP-RECLAIM.md b/docs/research/cards/ICT-SWEEP-RECLAIM.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/MURPHY-ADX25.json b/docs/research/cards/MURPHY-ADX25.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/MURPHY-ADX25.md b/docs/research/cards/MURPHY-ADX25.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/MURPHY-MA-SLOPE.json b/docs/research/cards/MURPHY-MA-SLOPE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/MURPHY-MA-SLOPE.md b/docs/research/cards/MURPHY-MA-SLOPE.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ORB-S-30M.json b/docs/research/cards/ORB-S-30M.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/ORB-S-30M.md b/docs/research/cards/ORB-S-30M.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/QP-CARRY.json b/docs/research/cards/QP-CARRY.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/QP-CARRY.md b/docs/research/cards/QP-CARRY.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/QP-FX-MOM-12M.json b/docs/research/cards/QP-FX-MOM-12M.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/QP-FX-MOM-12M.md b/docs/research/cards/QP-FX-MOM-12M.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-INSIDEBAR-BREAK.json b/docs/research/cards/RY-INSIDEBAR-BREAK.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-INSIDEBAR-BREAK.md b/docs/research/cards/RY-INSIDEBAR-BREAK.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-MA-CROSS-50-200-STAGE.json b/docs/research/cards/RY-MA-CROSS-50-200-STAGE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-MA-CROSS-50-200-STAGE.md b/docs/research/cards/RY-MA-CROSS-50-200-STAGE.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-MA-CROSS-50-200.json b/docs/research/cards/RY-MA-CROSS-50-200.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-MA-CROSS-50-200.md b/docs/research/cards/RY-MA-CROSS-50-200.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-MAE-20MA-CANDLE.json b/docs/research/cards/RY-MAE-20MA-CANDLE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/RY-MAE-20MA-CANDLE.md b/docs/research/cards/RY-MAE-20MA-CANDLE.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/SMB-FAILED-BREAK.json b/docs/research/cards/SMB-FAILED-BREAK.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/SMB-FAILED-BREAK.md b/docs/research/cards/SMB-FAILED-BREAK.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/SMB-RANGEBREAK.json b/docs/research/cards/SMB-RANGEBREAK.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/SMB-RANGEBREAK.md b/docs/research/cards/SMB-RANGEBREAK.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/SMB-RETEST-RECLAIM.json b/docs/research/cards/SMB-RETEST-RECLAIM.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/SMB-RETEST-RECLAIM.md b/docs/research/cards/SMB-RETEST-RECLAIM.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/TV-SUPERTREND-10-3.json b/docs/research/cards/TV-SUPERTREND-10-3.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/cards/TV-SUPERTREND-10-3.md b/docs/research/cards/TV-SUPERTREND-10-3.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/consensus.md b/docs/research/consensus.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/curriculum_extractions.md b/docs/research/curriculum_extractions.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/paper_campaign.md b/docs/research/paper_campaign.md
+old mode 100644
+new mode 100755
+diff --git a/docs/research/paper_journal/campaign_summary.json b/docs/research/paper_journal/campaign_summary.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/paper_journal/candidates.jsonl b/docs/research/paper_journal/candidates.jsonl
+old mode 100644
+new mode 100755
+diff --git a/docs/research/paper_journal/decisions.jsonl b/docs/research/paper_journal/decisions.jsonl
+old mode 100644
+new mode 100755
+diff --git a/docs/research/paper_journal/events.jsonl b/docs/research/paper_journal/events.jsonl
+old mode 100644
+new mode 100755
+diff --git a/docs/research/paper_journal/trades.jsonl b/docs/research/paper_journal/trades.jsonl
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/BP-MA-CROSS-10-20.json b/docs/research/trades/BP-MA-CROSS-10-20.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/BP-MA-RIBBON-10-20-50.json b/docs/research/trades/BP-MA-RIBBON-10-20-50.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/BROOKS-2ND-ENTRY.json b/docs/research/trades/BROOKS-2ND-ENTRY.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/ELDER-TRIPLE-SCREEN.json b/docs/research/trades/ELDER-TRIPLE-SCREEN.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/ICT-FVG-RETRACE.json b/docs/research/trades/ICT-FVG-RETRACE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/ICT-OB-RETEST.json b/docs/research/trades/ICT-OB-RETEST.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/ICT-SWEEP-RECLAIM.json b/docs/research/trades/ICT-SWEEP-RECLAIM.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/MURPHY-ADX25.json b/docs/research/trades/MURPHY-ADX25.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/MURPHY-MA-SLOPE.json b/docs/research/trades/MURPHY-MA-SLOPE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/ORB-S-30M.json b/docs/research/trades/ORB-S-30M.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/RY-INSIDEBAR-BREAK.json b/docs/research/trades/RY-INSIDEBAR-BREAK.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/RY-MA-CROSS-50-200-STAGE.json b/docs/research/trades/RY-MA-CROSS-50-200-STAGE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/RY-MA-CROSS-50-200.json b/docs/research/trades/RY-MA-CROSS-50-200.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/RY-MAE-20MA-CANDLE.json b/docs/research/trades/RY-MAE-20MA-CANDLE.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/SMB-FAILED-BREAK.json b/docs/research/trades/SMB-FAILED-BREAK.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/SMB-RANGEBREAK.json b/docs/research/trades/SMB-RANGEBREAK.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/SMB-RETEST-RECLAIM.json b/docs/research/trades/SMB-RETEST-RECLAIM.json
+old mode 100644
+new mode 100755
+diff --git a/docs/research/trades/TV-SUPERTREND-10-3.json b/docs/research/trades/TV-SUPERTREND-10-3.json
+old mode 100644
+new mode 100755
+diff --git a/execution/SKILL.md b/execution/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/execution/exchange_adapter.py b/execution/exchange_adapter.py
+old mode 100644
+new mode 100755
+diff --git a/execution/mt5_bridge.py b/execution/mt5_bridge.py
+old mode 100644
+new mode 100755
+diff --git a/execution/paper_broker.py b/execution/paper_broker.py
+old mode 100644
+new mode 100755
+diff --git a/gate-engine/SKILL.md b/gate-engine/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/gate-engine/gate_engine.py b/gate-engine/gate_engine.py
+old mode 100644
+new mode 100755
+diff --git a/journal/SKILL.md b/journal/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/journal/journal.py b/journal/journal.py
+old mode 100644
+new mode 100755
+diff --git a/learning/SKILL.md b/learning/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/learning/candidate_rules.py b/learning/candidate_rules.py
+old mode 100644
+new mode 100755
+diff --git a/learning/data_sources.py b/learning/data_sources.py
+old mode 100644
+new mode 100755
+diff --git a/learning/learning.py b/learning/learning.py
+old mode 100644
+new mode 100755
+diff --git a/learning/research_engine.py b/learning/research_engine.py
+old mode 100644
+new mode 100755
+diff --git a/learning/rules_registry.json b/learning/rules_registry.json
+old mode 100644
+new mode 100755
+diff --git a/learning/seed_sources.json b/learning/seed_sources.json
+old mode 100644
+new mode 100755
+diff --git a/market-regime/SKILL.md b/market-regime/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/market-regime/market_regime.py b/market-regime/market_regime.py
+old mode 100644
+new mode 100755
+diff --git a/money-manager/SKILL.md b/money-manager/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/money-manager/money_manager.py b/money-manager/money_manager.py
+old mode 100644
+new mode 100755
+diff --git a/onboarding/SKILL.md b/onboarding/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/onboarding/onboarding.py b/onboarding/onboarding.py
+old mode 100644
+new mode 100755
+diff --git a/risk-manager/SKILL.md b/risk-manager/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/risk-manager/risk_manager.py b/risk-manager/risk_manager.py
+old mode 100644
+new mode 100755
+diff --git a/scheduler/SKILL.md b/scheduler/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/scheduler/scheduler.py b/scheduler/scheduler.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/demo_run.py b/scripts/demo_run.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/research_backtests.py b/scripts/research_backtests.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/research_battery.py b/scripts/research_battery.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/research_battery_report.py b/scripts/research_battery_report.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/research_data.py b/scripts/research_data.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/research_paper_campaign.py b/scripts/research_paper_campaign.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/research_portfolio.py b/scripts/research_portfolio.py
+old mode 100644
+new mode 100755
+diff --git a/scripts/secret_scan.py b/scripts/secret_scan.py
+old mode 100644
+new mode 100755
+diff --git a/signal-ingest/SKILL.md b/signal-ingest/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/signal-ingest/signal_ingest.py b/signal-ingest/signal_ingest.py
+old mode 100644
+new mode 100755
+diff --git a/strategy-library/SKILL.md b/strategy-library/SKILL.md
+old mode 100644
+new mode 100755
+diff --git a/strategy-library/strategies.py b/strategy-library/strategies.py
+old mode 100644
+new mode 100755
+diff --git a/strategy-library/validated.py b/strategy-library/validated.py
+old mode 100644
+new mode 100755
+diff --git a/task.md b/task.md
+old mode 100644
+new mode 100755
+diff --git a/tests/__init__.py b/tests/__init__.py
+old mode 100644
+new mode 100755
+diff --git a/tests/helpers.py b/tests/helpers.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_backtest.py b/tests/test_backtest.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_chart_surgery.py b/tests/test_chart_surgery.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_examples_a_b_c.py b/tests/test_examples_a_b_c.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_g12_synthetic.py b/tests/test_g12_synthetic.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_gate_engine.py b/tests/test_gate_engine.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_journal.py b/tests/test_journal.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_learning.py b/tests/test_learning.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_market_regime.py b/tests/test_market_regime.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_money_manager.py b/tests/test_money_manager.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_mt5_bridge.py b/tests/test_mt5_bridge.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_onboarding.py b/tests/test_onboarding.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_paper_broker.py b/tests/test_paper_broker.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_reporter.py b/tests/test_reporter.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_risk_manager.py b/tests/test_risk_manager.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_scheduler.py b/tests/test_scheduler.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_secrets.py b/tests/test_secrets.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_signal_ingest.py b/tests/test_signal_ingest.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_strategies.py b/tests/test_strategies.py
+old mode 100644
+new mode 100755
+diff --git a/tests/test_validated.py b/tests/test_validated.py
+old mode 100644
+new mode 100755
