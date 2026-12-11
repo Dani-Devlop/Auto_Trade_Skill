@@ -23,7 +23,8 @@ Learned4BookBeforeBackTest.md — COMPLETE, 7 batches, 42 anchors (sha-verified)
 - Stage-1 screen cells: 2321 · Stage-2 matrix cells: 0
 - real replay trades (stage1+stage2): **4,272,580**
 - perturbation-battery real replays: **0**
-- **TOTAL real replays: 4,272,580**
+- **TOTAL real replays (2B): 4,272,580** · cumulative all phases incl 2B-EXT
+  3,853,075 + v10 5,506,988 = **13,632,643** (see §2B-EXT and §2E-GENERATIVE below)
 - Monte Carlo equity paths: 0 (separate counter)
 - trial disclosure: N = 2321 cells + 0 perturbation runs (BD-TRIAL-LOG / BPM-TRIAL-LOG)
 
@@ -147,3 +148,66 @@ rules are issued this phase.
 - Money/risk policy verdicts (unchanged from 2B, reaffirmed at 8.1M replays):
   paper ON / live OFF, per-order typed approval, leverage cap 10x, DD ladder,
   3/7 limits, kill-switch armed, small-caps research-only with liquidity gate.
+
+## 2E-GENERATIVE (v10) — niche funnel over 29,586 generated scenarios, 2026-12-11
+
+Owner directive v10 superseded v9 F5: replace the pooled screen with a per-niche
+funnel, fix the assumed FX/CFD cost error, generate >=10,000 executable scenarios.
+All bars and locks UNCHANGED.
+
+- G1 costs: per-symbol documented typical RT (cost_model_v10.json; EURUSD 0.9
+  pips, XAU $0.27/oz, crypto 2x taker + slip + MEASURED funding; 10 cited
+  sources; ASSUMED-TYPICAL until MT5 2C-C4). Median realized RT on this run:
+  1.45bps FX/metals/CFD, 16.0bps crypto T1 (incl funding). Old 2B class table
+  quantified on the same passer trades: median exp_R 0.3122 (old) vs 0.3683
+  (v10) — old ~1.18x more punitive at the median; per-table RT ratios 2.1x
+  (EURUSD) to 4.4x (XAG); worst-hour stacking reached the ~10x the owner cited.
+- G2 registry: 29,586 executable scenarios (19,324 base + 10,262 FGATE/CGATE
+  variants) = 428 families (55 primitives, all parent-cited to B1 anchors,
+  origin agent_derived_v10) x params x exit families (R2/R3/R4, atr_trail,
+  be1r_t, partial ladder, measured-move mm) x long/short x D1-bias x niche
+  (symbol x TF x session x regime). Dedupe verified. N=19,324 disclosed for
+  DSR/PBO/MinBTL/BH-FDR.
+- G3 funnel (IS=first 75%, OOS=last 25% held out; selection IS-only):
+  3,996 stage-0 candidates (n_is>=30, exp_R_is>0) -> BH-FDR q=0.05 -> 471
+  -> stage-1 (>=5/6 IS quarters + +/-20% perturbation both positive) -> 136
+  -> stage-2 OOS (exp>0, n>=10, PF_oos>1) -> 99 -> stage-3 family pools ->
+  38 candidates -> **0 PROMOTED**. 5,506,988 REAL replays, 0 error cells.
+- Binding constraints (leg failures across 38 candidates): DD<=15% **38/38**,
+  >=2 symbols 28/38, WR>=55 30/38, PF>=1.5 16/38; n>=200 and >=2 regimes
+  passed for all. DSR 0.0 at N=19,324 (expected-max floor); PBO-CSCV 0.1143
+  (low overfit probability across candidates); closest near-miss
+  squeeze_break mm long PF 2.45 / WR 0.544 / DD 15.3% / 1 symbol.
+- G5 tracks: high-WR 8 families reached WR>=0.55 (all meanrev be1r_t; still
+  fail DD + breadth); high-R OWNER-PROPOSAL track (never self-applied): 26
+  families WR 0.32-0.54 with PF up to 2.45. G6 owner choice published
+  (KEEP BAR default / RELAX WR40 / RELAX RR15): either relaxation alone still
+  promotes 0 today — DD and breadth are the eliminating legs; no self-relaxation.
+- G4 coverage: 54/55 primitives traded; newly executable = real M1-derived
+  FX/CFD intraday niches, mm/be1r/partial exits, killzone sessions, D1-bias,
+  FGATE/CGATE historical variants. Non-executable remains: US30/GER40/WTIUSD
+  (no free data route), MT5 specs (BLOCKED-PENDING-OWNER-WINDOWS-VPS), L2
+  order-book history (none free), Grimes/ICT delta (MISSING verbatim), news
+  gate backtests (no free archive; live-time only).
+- Cost robustness: 456/471 stage-0 passers stay positive at 2x costs; 470/471
+  at 0.5x and 1x (v10_cost_sensitivity.json; funding measured, never swept).
+- Verdict: PASS SET = 0 (third consecutive honest zero at higher bar+scale);
+  demo stays FORBIDDEN until pass-set>0 AND owner words CONNECT MT5.
+
+### Flaw loop v3 -> v4 (all fixed + verified this round)
+
+1. orb_session units bug: range_min treated as 30 HOURS of bars -> opening
+   range exceeded its own 14h session window -> ZERO trades in ALL 22 2B cells
+   (silent degenerate, verified in cells1/cells_ext1 artifacts before fixing);
+   now 30 MINUTES -> real signals. Old artifacts keep their (zero) numbers.
+2. Binance Vision 2025+ dumps use microsecond epochs -> OutOfBoundsDatetime;
+   auto-detect s/ms/us added (v10_binance_m1.py).
+3. .CHECKSUM parser took the filename token instead of the hash -> false
+   mismatch logs; manual sha256 verified match (be166ebb...); parser fixed.
+4. Crypto m15 had no full-span derived file (Vision base = monthly zips) ->
+   1,529 missing_data cells; rebuilt m15_full.csv.gz from monthlies, resume
+   re-ran them (0 errors). WTIUSD confirmed absent from histdata (0B on 2
+   passes, same no-free-route class as US30/GER40).
+5. parent_scenario dropped from perturb cell rows -> stage-1 join matched 0;
+   fixed in writer + resume-safe id-suffix fallback; 926+20 perturbation runs
+   joined and re-verified (136/136 stable).

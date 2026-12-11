@@ -1,0 +1,1477 @@
+{
+ "files": {
+  "ADAUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "77dbe0ea6881",
+   "zip_sha256_12": "0cc0814c6f00"
+  },
+  "ADAUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "df47df04a331",
+   "zip_sha256_12": "c993c07388e9"
+  },
+  "ADAUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "e1c93bc48922",
+   "zip_sha256_12": "a0c37abe2618"
+  },
+  "ADAUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "616a97362cf1",
+   "zip_sha256_12": "aae274fb3db8"
+  },
+  "ADAUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "a188cad1bc4e",
+   "zip_sha256_12": "9f82fed2d576"
+  },
+  "ADAUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "da7e380ebac1",
+   "zip_sha256_12": "304fabfe629e"
+  },
+  "ADAUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "3fd866484216",
+   "zip_sha256_12": "6c4fd4fcb61c"
+  },
+  "ADAUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "9ba64aca1314",
+   "zip_sha256_12": "83686c22e5da"
+  },
+  "ADAUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "be71166c2cfb",
+   "zip_sha256_12": "aa93b8f22bda"
+  },
+  "ADAUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "7a8f060e9702",
+   "zip_sha256_12": "85b3c4aeff59"
+  },
+  "ADAUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "051ca0a5df2e",
+   "zip_sha256_12": "a42ae54ad73a"
+  },
+  "ADAUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "1d710fb2a1b1",
+   "zip_sha256_12": "a7f05f45b8fe"
+  },
+  "ADAUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "de14a7dda2a5",
+   "zip_sha256_12": "7190d4247055"
+  },
+  "ADAUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "f62e8c2b0cb6",
+   "zip_sha256_12": "cafc609d6ae5"
+  },
+  "ADAUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "eba9759ee162",
+   "zip_sha256_12": "9fcdfbd80658"
+  },
+  "ADAUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "468142648fa6",
+   "zip_sha256_12": "31af9ad89efe"
+  },
+  "ADAUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "422f3993d349",
+   "zip_sha256_12": "bfe2eda5c0b6"
+  },
+  "ADAUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "a6514c46f32f",
+   "zip_sha256_12": "01f2a3fc5878"
+  },
+  "ADAUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "c9e1156e4db2",
+   "zip_sha256_12": "81d058727732"
+  },
+  "ADAUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "e3251db93a0e",
+   "zip_sha256_12": "9b67ad2c62a1"
+  },
+  "ADAUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "e6c3e0774df6",
+   "zip_sha256_12": "89ee1e50e920"
+  },
+  "ADAUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "dd91f5f0a543",
+   "zip_sha256_12": "10715ea8fd38"
+  },
+  "ADAUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "658fa4e6b567",
+   "zip_sha256_12": "242ccde6eb58"
+  },
+  "ADAUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "1eb291f7bad1",
+   "zip_sha256_12": "e3f8fe5e0a70"
+  },
+  "AVAXUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "cad93cf354c9",
+   "zip_sha256_12": "7c9a3f9b606b"
+  },
+  "AVAXUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "12c73c3ee799",
+   "zip_sha256_12": "9b0ea37af9e8"
+  },
+  "AVAXUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "e57a25626555",
+   "zip_sha256_12": "954020dfaf6d"
+  },
+  "AVAXUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "9b56ff12009e",
+   "zip_sha256_12": "ad907a4d91bd"
+  },
+  "AVAXUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "850f4039d7f8",
+   "zip_sha256_12": "3edc8fa183a0"
+  },
+  "AVAXUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "498899c0e205",
+   "zip_sha256_12": "4925c7e67f08"
+  },
+  "AVAXUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "5259ef8cf025",
+   "zip_sha256_12": "e3eb64114184"
+  },
+  "AVAXUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "fde11613d071",
+   "zip_sha256_12": "8d33a46c6c48"
+  },
+  "AVAXUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "d86e94e0cdfa",
+   "zip_sha256_12": "dd8f52bcb572"
+  },
+  "AVAXUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "c7d112c3ff58",
+   "zip_sha256_12": "6218c00fffa0"
+  },
+  "AVAXUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "599e1e20aeb0",
+   "zip_sha256_12": "5001d1880695"
+  },
+  "AVAXUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "9d025c8a6797",
+   "zip_sha256_12": "56c7f05be609"
+  },
+  "AVAXUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "3ab2d916b6ef",
+   "zip_sha256_12": "1a777574924b"
+  },
+  "AVAXUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "c483e16a78ea",
+   "zip_sha256_12": "bdcbb60d99cb"
+  },
+  "AVAXUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "e1cceb3c3e1d",
+   "zip_sha256_12": "74e4b442c984"
+  },
+  "AVAXUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "9a4d54aaaceb",
+   "zip_sha256_12": "fd4ce040a2b8"
+  },
+  "AVAXUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "5266617a9797",
+   "zip_sha256_12": "70dd5f12c41f"
+  },
+  "AVAXUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "6b944184a277",
+   "zip_sha256_12": "a4eccfb49340"
+  },
+  "AVAXUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "11293aedf806",
+   "zip_sha256_12": "123eab8c06ce"
+  },
+  "AVAXUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "aabe7cea029b",
+   "zip_sha256_12": "495ee764ab8b"
+  },
+  "AVAXUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "d134505b3d85",
+   "zip_sha256_12": "cb32dc815063"
+  },
+  "AVAXUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "d5d00123a589",
+   "zip_sha256_12": "a46db716ce10"
+  },
+  "AVAXUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "0bd3c84c3b8a",
+   "zip_sha256_12": "aad1d47515b6"
+  },
+  "AVAXUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "ac22aebe2e8d",
+   "zip_sha256_12": "1034699da941"
+  },
+  "BNBUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "249fafe97b47",
+   "zip_sha256_12": "8bd0222a2c47"
+  },
+  "BNBUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "0d12c37816e4",
+   "zip_sha256_12": "b431591584de"
+  },
+  "BNBUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "517cf56cbc88",
+   "zip_sha256_12": "41f34166e01e"
+  },
+  "BNBUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "d652fcaf0fb5",
+   "zip_sha256_12": "958dc65c3fde"
+  },
+  "BNBUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "88e2dff9b762",
+   "zip_sha256_12": "389d660eb169"
+  },
+  "BNBUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "f9679f3283e8",
+   "zip_sha256_12": "54c98c175e09"
+  },
+  "BNBUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "452faa182871",
+   "zip_sha256_12": "60bba117bded"
+  },
+  "BNBUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "6602871f3a36",
+   "zip_sha256_12": "c353750e3f86"
+  },
+  "BNBUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "242e4989251e",
+   "zip_sha256_12": "cac19d690380"
+  },
+  "BNBUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "94c1c3eae8b4",
+   "zip_sha256_12": "85d115768601"
+  },
+  "BNBUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "b1d27871d2c4",
+   "zip_sha256_12": "5a0301d80f2d"
+  },
+  "BNBUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "688319e54176",
+   "zip_sha256_12": "60966a57729d"
+  },
+  "BNBUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "eddf83ea0d57",
+   "zip_sha256_12": "12b0c1f828b3"
+  },
+  "BNBUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "046ecd5de57a",
+   "zip_sha256_12": "9aad22195c31"
+  },
+  "BNBUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "ec145e29b2b1",
+   "zip_sha256_12": "c622e2c5c6e4"
+  },
+  "BNBUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "020de306c1ab",
+   "zip_sha256_12": "894962289603"
+  },
+  "BNBUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "752a68a69884",
+   "zip_sha256_12": "e3db298ba544"
+  },
+  "BNBUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "67b844edfefa",
+   "zip_sha256_12": "1bc73c02fc81"
+  },
+  "BNBUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "d620efa527f8",
+   "zip_sha256_12": "9ec7ce53c301"
+  },
+  "BNBUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "6aa06c59cc19",
+   "zip_sha256_12": "33b1abfcd92b"
+  },
+  "BNBUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "ea9cac61b104",
+   "zip_sha256_12": "b77ac05dd548"
+  },
+  "BNBUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "41b8f9710a0d",
+   "zip_sha256_12": "c53a64858da4"
+  },
+  "BNBUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "2ddfee925505",
+   "zip_sha256_12": "fa219ab357f2"
+  },
+  "BNBUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "46a2e3e88deb",
+   "zip_sha256_12": "8fbdbc508d08"
+  },
+  "BTCUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "64001f1b60f4",
+   "zip_sha256_12": "f7df52b68d68"
+  },
+  "BTCUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "43948cfcf94a",
+   "zip_sha256_12": "e2070d7dfd1a"
+  },
+  "BTCUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "cdc06d4ba000",
+   "zip_sha256_12": "75b92f4005f4"
+  },
+  "BTCUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "69b632edb4e7",
+   "zip_sha256_12": "ae17d51ad99c"
+  },
+  "BTCUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "6e62bfac5f68",
+   "zip_sha256_12": "4c5e24448a99"
+  },
+  "BTCUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "bf845f170656",
+   "zip_sha256_12": "3f281b71006c"
+  },
+  "BTCUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "9b804ba49788",
+   "zip_sha256_12": "38e4a053cd45"
+  },
+  "BTCUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "9ba4ecd255fb",
+   "zip_sha256_12": "fde0f6909920"
+  },
+  "BTCUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "73cbdf49c4d2",
+   "zip_sha256_12": "be96bc6cc5a7"
+  },
+  "BTCUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "1c1606dbe5d7",
+   "zip_sha256_12": "b8c6bddf3268"
+  },
+  "BTCUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "a892d625261c",
+   "zip_sha256_12": "e70fe6171cc6"
+  },
+  "BTCUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "f5b6c4beeea0",
+   "zip_sha256_12": "23040caa8960"
+  },
+  "BTCUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "a0d8a9263d40",
+   "zip_sha256_12": "a263be5b80c4"
+  },
+  "BTCUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "1d2ce89c95d3",
+   "zip_sha256_12": "545a4a8f7ed9"
+  },
+  "BTCUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "b4eb7a90c77d",
+   "zip_sha256_12": "d09bac6fc336"
+  },
+  "BTCUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "006531f62e6a",
+   "zip_sha256_12": "1ecf7fcaffea"
+  },
+  "BTCUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "ec537171ce95",
+   "zip_sha256_12": "ba9adf37ba8d"
+  },
+  "BTCUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "e1b177e4da93",
+   "zip_sha256_12": "1df53032797d"
+  },
+  "BTCUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "06e7f3e1ae6b",
+   "zip_sha256_12": "1380a9c33e10"
+  },
+  "BTCUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "5cc8208a2ff9",
+   "zip_sha256_12": "b043676622c6"
+  },
+  "BTCUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "b766f22d6ad6",
+   "zip_sha256_12": "c46dee1dac14"
+  },
+  "BTCUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "22bc5f07af8d",
+   "zip_sha256_12": "0d452e884c1b"
+  },
+  "BTCUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "0f96000de3d2",
+   "zip_sha256_12": "c361adf2edd0"
+  },
+  "BTCUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "edbb8fe45900",
+   "zip_sha256_12": "627eae597041"
+  },
+  "DOGEUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "ec3a5e3a2e13",
+   "zip_sha256_12": "e34f37270e94"
+  },
+  "DOGEUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "da6f4f0d0961",
+   "zip_sha256_12": "124efcec4fd9"
+  },
+  "DOGEUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "b80e93ab00c4",
+   "zip_sha256_12": "0b23340d7a5c"
+  },
+  "DOGEUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "aa212af2479d",
+   "zip_sha256_12": "21d8caaa67cc"
+  },
+  "DOGEUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "514c9fab1b93",
+   "zip_sha256_12": "4bc2ed1598b2"
+  },
+  "DOGEUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "d2c7af3e0019",
+   "zip_sha256_12": "df64940db388"
+  },
+  "DOGEUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "94d82fc79100",
+   "zip_sha256_12": "21658a556a0d"
+  },
+  "DOGEUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "5c80ad36c55d",
+   "zip_sha256_12": "110e6895d618"
+  },
+  "DOGEUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "88bd7fc74370",
+   "zip_sha256_12": "3addcd0cb9f9"
+  },
+  "DOGEUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "55780e5614f4",
+   "zip_sha256_12": "618c6b69cd02"
+  },
+  "DOGEUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "53e02b28d7df",
+   "zip_sha256_12": "a93b3ba007a8"
+  },
+  "DOGEUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "2e4a9969e5e6",
+   "zip_sha256_12": "3fbaa6a29321"
+  },
+  "DOGEUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "81423e77ed83",
+   "zip_sha256_12": "7940394f4dc9"
+  },
+  "DOGEUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "64401714cf1e",
+   "zip_sha256_12": "d4d669359b5c"
+  },
+  "DOGEUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "efb2cec69051",
+   "zip_sha256_12": "476d6dbe2ec1"
+  },
+  "DOGEUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "d3f35b787ad9",
+   "zip_sha256_12": "6ac8ba3b2495"
+  },
+  "DOGEUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "09357d6dd28b",
+   "zip_sha256_12": "aa00c634261b"
+  },
+  "DOGEUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "2e6883f960a7",
+   "zip_sha256_12": "0399f3370638"
+  },
+  "DOGEUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "06b3c774a2b6",
+   "zip_sha256_12": "3aec654ee9f4"
+  },
+  "DOGEUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "b8dc5bbf9481",
+   "zip_sha256_12": "ac2788b2b21f"
+  },
+  "DOGEUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "2f340a5a82cf",
+   "zip_sha256_12": "b821ded1dae0"
+  },
+  "DOGEUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "e4aef913702e",
+   "zip_sha256_12": "cf25d4eb07a0"
+  },
+  "DOGEUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "a6bdc28ff512",
+   "zip_sha256_12": "586cdacd2f4a"
+  },
+  "DOGEUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "a29f2437ba12",
+   "zip_sha256_12": "597963981bca"
+  },
+  "DOTUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "9514a93bc0c9",
+   "zip_sha256_12": "a0c05b3d4ec0"
+  },
+  "DOTUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "b030264e6654",
+   "zip_sha256_12": "ec94d4bf0f6d"
+  },
+  "DOTUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "b85fcf52b74a",
+   "zip_sha256_12": "825debbfbf0c"
+  },
+  "DOTUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "700ceb8195b7",
+   "zip_sha256_12": "db0683e97954"
+  },
+  "DOTUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "fcb1ae7c27b7",
+   "zip_sha256_12": "4c1e3c19f725"
+  },
+  "DOTUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "9d82fd97c642",
+   "zip_sha256_12": "15fa8df2a1f1"
+  },
+  "DOTUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "54291557ecf7",
+   "zip_sha256_12": "e0124a0d013c"
+  },
+  "DOTUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "179b51a47144",
+   "zip_sha256_12": "3616fc4cf1e4"
+  },
+  "DOTUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "30bf42490c74",
+   "zip_sha256_12": "219ad91ecece"
+  },
+  "DOTUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "e5a141a5a696",
+   "zip_sha256_12": "2476d751cb63"
+  },
+  "DOTUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "6d68702dedbd",
+   "zip_sha256_12": "4d538cab46d0"
+  },
+  "DOTUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "0e910844a156",
+   "zip_sha256_12": "6f4bbe7c1606"
+  },
+  "DOTUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "3ad2ee9316d5",
+   "zip_sha256_12": "3d2b344ba508"
+  },
+  "DOTUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "0d3101ff2342",
+   "zip_sha256_12": "853a89880a53"
+  },
+  "DOTUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "eba2f0eea575",
+   "zip_sha256_12": "3a5f660aded2"
+  },
+  "DOTUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "bb0068de70d7",
+   "zip_sha256_12": "0c6ae063f457"
+  },
+  "DOTUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "d6abe9f5ac9b",
+   "zip_sha256_12": "0054af4dbf5e"
+  },
+  "DOTUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "ad3a7a349774",
+   "zip_sha256_12": "8ef4a0cce485"
+  },
+  "DOTUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "a361a39f75eb",
+   "zip_sha256_12": "d7246ec1fc6f"
+  },
+  "DOTUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "435ecc7bf945",
+   "zip_sha256_12": "d0cf0ae541f6"
+  },
+  "DOTUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "007198c35a83",
+   "zip_sha256_12": "d691b559a036"
+  },
+  "DOTUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "55f81c964e62",
+   "zip_sha256_12": "81e46f64b3e6"
+  },
+  "DOTUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "a1ea9bc6a7de",
+   "zip_sha256_12": "389b1f45c4b1"
+  },
+  "DOTUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "3c1ff7c3c5d9",
+   "zip_sha256_12": "cc311beac36e"
+  },
+  "ETHUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "e34c7a10b177",
+   "zip_sha256_12": "740ceb801c52"
+  },
+  "ETHUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "515ffb85613a",
+   "zip_sha256_12": "84bad6498172"
+  },
+  "ETHUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "56f698bfb079",
+   "zip_sha256_12": "34f7721028e6"
+  },
+  "ETHUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "e939c09d7184",
+   "zip_sha256_12": "d92f5ce9a31b"
+  },
+  "ETHUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "49d7eecbae36",
+   "zip_sha256_12": "106eefead6ee"
+  },
+  "ETHUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "465513fd3eda",
+   "zip_sha256_12": "cc6d10fe84ce"
+  },
+  "ETHUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "0121ceb06161",
+   "zip_sha256_12": "7b9b239a5a49"
+  },
+  "ETHUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "6f881ff08a3c",
+   "zip_sha256_12": "53df30052489"
+  },
+  "ETHUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "1ae82b9ad3af",
+   "zip_sha256_12": "f44311feba03"
+  },
+  "ETHUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "fa577f1f3672",
+   "zip_sha256_12": "d9246e092957"
+  },
+  "ETHUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "ce9a17eed98f",
+   "zip_sha256_12": "ddb2b2851af4"
+  },
+  "ETHUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "bea9f29bdac0",
+   "zip_sha256_12": "288889103766"
+  },
+  "ETHUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "2c595bfdedee",
+   "zip_sha256_12": "b4270c918a02"
+  },
+  "ETHUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "78229d334501",
+   "zip_sha256_12": "f9b69306bb83"
+  },
+  "ETHUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "809a3338b615",
+   "zip_sha256_12": "88c42f0ae1ce"
+  },
+  "ETHUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "2d6bc912d7d8",
+   "zip_sha256_12": "4db1d336066d"
+  },
+  "ETHUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "15a53b3520b3",
+   "zip_sha256_12": "c86b7752f8eb"
+  },
+  "ETHUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "530d7b6b691c",
+   "zip_sha256_12": "487c08d03a03"
+  },
+  "ETHUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "3c1df2875cd6",
+   "zip_sha256_12": "be1199a81d80"
+  },
+  "ETHUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "1fe9aeb15cdf",
+   "zip_sha256_12": "d4742ef1a072"
+  },
+  "ETHUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "4c1631d6ba61",
+   "zip_sha256_12": "9fee5627c59a"
+  },
+  "ETHUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "658606f241ce",
+   "zip_sha256_12": "88bb25ae0989"
+  },
+  "ETHUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "a9731d1648f9",
+   "zip_sha256_12": "d7998e6cb9c3"
+  },
+  "ETHUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "f200546fa14b",
+   "zip_sha256_12": "ee8fc4948ddc"
+  },
+  "LINKUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "46aa299ba20e",
+   "zip_sha256_12": "26f84eb2b839"
+  },
+  "LINKUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "730ae4656858",
+   "zip_sha256_12": "e46ba0fd00f8"
+  },
+  "LINKUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "0121aa2093ef",
+   "zip_sha256_12": "342968ce638e"
+  },
+  "LINKUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "41a48969139f",
+   "zip_sha256_12": "41e542415de9"
+  },
+  "LINKUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "204332312385",
+   "zip_sha256_12": "b798312387ad"
+  },
+  "LINKUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "3a6e28a03de5",
+   "zip_sha256_12": "4f19a28a42de"
+  },
+  "LINKUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "cabd7d2b0f0f",
+   "zip_sha256_12": "4e3ae6c8f59a"
+  },
+  "LINKUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "572f79f77bbe",
+   "zip_sha256_12": "6fdd0676f393"
+  },
+  "LINKUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "f8b7af901530",
+   "zip_sha256_12": "b9c1522b96ed"
+  },
+  "LINKUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "984d8642d221",
+   "zip_sha256_12": "bc96c0386476"
+  },
+  "LINKUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "39a184a8e395",
+   "zip_sha256_12": "bb4712d6b8c9"
+  },
+  "LINKUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "786569c49e90",
+   "zip_sha256_12": "58940edc239e"
+  },
+  "LINKUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "7c8d304e43f1",
+   "zip_sha256_12": "e903d6b03edf"
+  },
+  "LINKUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "8b789dd081da",
+   "zip_sha256_12": "b0ba064552b7"
+  },
+  "LINKUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "4400339feb97",
+   "zip_sha256_12": "5ae26a64cbed"
+  },
+  "LINKUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "4641fa1a8f9d",
+   "zip_sha256_12": "3134f79a68f6"
+  },
+  "LINKUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "1c7dae32896d",
+   "zip_sha256_12": "0a4701d00862"
+  },
+  "LINKUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "45f507aeac28",
+   "zip_sha256_12": "26f76663f14d"
+  },
+  "LINKUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "daea3c9a8f08",
+   "zip_sha256_12": "e8e5d66a264f"
+  },
+  "LINKUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "70808cc7b1c7",
+   "zip_sha256_12": "69b2708e48bf"
+  },
+  "LINKUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "d1a311809e2f",
+   "zip_sha256_12": "eddf390061a1"
+  },
+  "LINKUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "48a3c006fd5d",
+   "zip_sha256_12": "8a6c0a46361c"
+  },
+  "LINKUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "37fc2861c308",
+   "zip_sha256_12": "be526dab8ca7"
+  },
+  "LINKUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "b8ccd4f34c82",
+   "zip_sha256_12": "a894ae360b1a"
+  },
+  "SOLUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "5fb9b8ddd3d2",
+   "zip_sha256_12": "9611468e1add"
+  },
+  "SOLUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "19980ce195a5",
+   "zip_sha256_12": "de5540631402"
+  },
+  "SOLUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "f5b5847f0cde",
+   "zip_sha256_12": "ea2610be97a0"
+  },
+  "SOLUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "7b571918a279",
+   "zip_sha256_12": "adbfe3829420"
+  },
+  "SOLUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "8cd71c27d4b0",
+   "zip_sha256_12": "d6d37ee58092"
+  },
+  "SOLUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "b64d2a28e264",
+   "zip_sha256_12": "a011f09b37b8"
+  },
+  "SOLUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "209468e3324f",
+   "zip_sha256_12": "50bf080b05a5"
+  },
+  "SOLUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "55c4c9ebbed1",
+   "zip_sha256_12": "c3e9c2b7907a"
+  },
+  "SOLUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "0872b4b32afb",
+   "zip_sha256_12": "1b29f0f5491b"
+  },
+  "SOLUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "017a4af6b0f9",
+   "zip_sha256_12": "5b01aec430ca"
+  },
+  "SOLUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "8dc4bc2d05f8",
+   "zip_sha256_12": "645e92a6adad"
+  },
+  "SOLUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "3e00f05a56b4",
+   "zip_sha256_12": "942e26aef131"
+  },
+  "SOLUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "60b9dc1f316f",
+   "zip_sha256_12": "be166ebb5b0e"
+  },
+  "SOLUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "300e0b419503",
+   "zip_sha256_12": "5709dc75fb58"
+  },
+  "SOLUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "4c389a2af12e",
+   "zip_sha256_12": "a6ce8287142b"
+  },
+  "SOLUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "6ee40088b307",
+   "zip_sha256_12": "96fd9e1cc295"
+  },
+  "SOLUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "4a99b15ba25a",
+   "zip_sha256_12": "e0fe3ab8e8dc"
+  },
+  "SOLUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "2dfb5eaaffa2",
+   "zip_sha256_12": "79da15d4858b"
+  },
+  "SOLUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "7ee358804f55",
+   "zip_sha256_12": "81e7d6cb78e8"
+  },
+  "SOLUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "89e965f841fe",
+   "zip_sha256_12": "180483fe021e"
+  },
+  "SOLUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "494ea49e1984",
+   "zip_sha256_12": "2afcd57a077f"
+  },
+  "SOLUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "034cc491ef28",
+   "zip_sha256_12": "6cab6dc48b59"
+  },
+  "SOLUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "056e15c1d4c4",
+   "zip_sha256_12": "0545f51a1118"
+  },
+  "SOLUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "4c2ea9838c9d",
+   "zip_sha256_12": "2123e07fd0e4"
+  },
+  "XRPUSDT_15m_2024-12": {
+   "rows": 2976,
+   "sha256_12": "fa200a8f5b5d",
+   "zip_sha256_12": "81984a9d1bd2"
+  },
+  "XRPUSDT_15m_2025-01": {
+   "rows": 2976,
+   "sha256_12": "fc1ffe80d9e7",
+   "zip_sha256_12": "327cc306cab3"
+  },
+  "XRPUSDT_15m_2025-02": {
+   "rows": 2688,
+   "sha256_12": "41e7d1de63e6",
+   "zip_sha256_12": "71648f3f30c4"
+  },
+  "XRPUSDT_15m_2025-03": {
+   "rows": 2976,
+   "sha256_12": "d79c2b3a5b96",
+   "zip_sha256_12": "fa1e2d9f39d4"
+  },
+  "XRPUSDT_15m_2025-04": {
+   "rows": 2880,
+   "sha256_12": "8faadeb325a6",
+   "zip_sha256_12": "5d3bedc10db4"
+  },
+  "XRPUSDT_15m_2025-05": {
+   "rows": 2976,
+   "sha256_12": "f3156655bf4b",
+   "zip_sha256_12": "72ef14a6712c"
+  },
+  "XRPUSDT_15m_2025-06": {
+   "rows": 2880,
+   "sha256_12": "23e2b32c12d5",
+   "zip_sha256_12": "003776b7d732"
+  },
+  "XRPUSDT_15m_2025-07": {
+   "rows": 2976,
+   "sha256_12": "2d59a2f2daca",
+   "zip_sha256_12": "85bd09d5d32a"
+  },
+  "XRPUSDT_15m_2025-08": {
+   "rows": 2976,
+   "sha256_12": "ab3b38d985be",
+   "zip_sha256_12": "446d06ef390f"
+  },
+  "XRPUSDT_15m_2025-09": {
+   "rows": 2880,
+   "sha256_12": "78f55e3cc95e",
+   "zip_sha256_12": "2f7ac6fb500a"
+  },
+  "XRPUSDT_15m_2025-10": {
+   "rows": 2976,
+   "sha256_12": "68920579bcb4",
+   "zip_sha256_12": "4fe1f1462d33"
+  },
+  "XRPUSDT_15m_2025-11": {
+   "rows": 2880,
+   "sha256_12": "f727f02cc2f4",
+   "zip_sha256_12": "2ec0708037a8"
+  },
+  "XRPUSDT_15m_2025-12": {
+   "rows": 2976,
+   "sha256_12": "f14f79de5bd1",
+   "zip_sha256_12": "99dae53efb7d"
+  },
+  "XRPUSDT_15m_2026-01": {
+   "rows": 2976,
+   "sha256_12": "48111bcce192",
+   "zip_sha256_12": "e44d632908ca"
+  },
+  "XRPUSDT_15m_2026-02": {
+   "rows": 2688,
+   "sha256_12": "2fe6291f107b",
+   "zip_sha256_12": "f6f4c12154c6"
+  },
+  "XRPUSDT_15m_2026-03": {
+   "rows": 2976,
+   "sha256_12": "12cf994a4b54",
+   "zip_sha256_12": "1429ff075c12"
+  },
+  "XRPUSDT_15m_2026-04": {
+   "rows": 2880,
+   "sha256_12": "bc54faf070cc",
+   "zip_sha256_12": "769cc260db9e"
+  },
+  "XRPUSDT_15m_2026-05": {
+   "rows": 2976,
+   "sha256_12": "ba73ad067fc5",
+   "zip_sha256_12": "0435ba8114a6"
+  },
+  "XRPUSDT_15m_2026-06": {
+   "rows": 2880,
+   "sha256_12": "3dca0d7e1a23",
+   "zip_sha256_12": "947b075b0936"
+  },
+  "XRPUSDT_15m_2026-07": {
+   "rows": 2976,
+   "sha256_12": "c8bf2734bd94",
+   "zip_sha256_12": "52e64466c6f0"
+  },
+  "XRPUSDT_15m_2026-08": {
+   "rows": 2976,
+   "sha256_12": "d7d5f68830ce",
+   "zip_sha256_12": "8166a0f5a59e"
+  },
+  "XRPUSDT_15m_2026-09": {
+   "rows": 2880,
+   "sha256_12": "a5c6b162986f",
+   "zip_sha256_12": "d54464b71887"
+  },
+  "XRPUSDT_15m_2026-10": {
+   "rows": 2976,
+   "sha256_12": "8b1bc97363e3",
+   "zip_sha256_12": "a9f0041d5ae6"
+  },
+  "XRPUSDT_15m_2026-11": {
+   "rows": 2880,
+   "sha256_12": "a74bc0eec9ab",
+   "zip_sha256_12": "632778f923b2"
+  }
+ },
+ "symbols": {
+  "ADAUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "1f9c729559c3"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "534bea4d477d"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "5415e7861543"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "3a0e2a3bed76"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "dd573758cd40"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "AVAXUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "9a3b5ff30935"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "6424911a519d"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "f4b6c6e11585"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "342180d0cef8"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "04b9c95069d7"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "BNBUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "c968f87dec8e"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "4825cad58d27"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "d50b52ba4f1b"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "39dd1705d560"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "1cf69b873aff"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "BTCUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "6a2306604bc0"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "bd227a922e18"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "322076b20350"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "d60b7abf6bd8"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "3df7b362833e"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "DOGEUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "7edafa3f38df"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "69c4aee3dc7c"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "f4b36d6ac287"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "573bf4c59dd2"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "f937a0294d5e"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "DOTUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "5b6addc76460"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "8ad18ca430b0"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "13ebc518cede"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "6e9907ccdbdc"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "87a9ef6b4683"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "ETHUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "2e34e4aca388"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "b70ba57b933a"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "6d4f5f0ea49a"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "d7d289f1fde3"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "8381a76c6d7f"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "LINKUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "deddab1391a5"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "3ff61895a58a"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "fd100cbf81bf"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "ec2e7a8efd9b"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "691a522f5812"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "SOLUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "8cd5d8ccc08c"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "d9c9e649732c"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "6ac54aec6cd0"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "e58db5cfbf03"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "bfd6c6f96709"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  },
+  "XRPUSDT": {
+   "d1": {
+    "rows": 730,
+    "sha256_12": "c8869b9e3234"
+   },
+   "first": 1733011200,
+   "h1": {
+    "rows": 17520,
+    "sha256_12": "1fa4f96b77b3"
+   },
+   "h4": {
+    "rows": 4380,
+    "sha256_12": "7adbbd83458b"
+   },
+   "last": 1796082300,
+   "m15": {
+    "rows": 70080,
+    "sha256_12": "28f32172e9a0"
+   },
+   "m15_rows": 70080,
+   "m30": {
+    "rows": 35040,
+    "sha256_12": "c739c2780c3a"
+   },
+   "months_ok": 24,
+   "months_total": 24
+  }
+ },
+ "updated_at_utc": "2026-12-11T08:52:58.953619+00:00"
+}

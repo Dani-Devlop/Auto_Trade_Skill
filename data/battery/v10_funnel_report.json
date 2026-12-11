@@ -1,0 +1,147 @@
+{
+ "funnel_counts": {
+  "registry_total": 29586,
+  "registry_base": 19324,
+  "cells_run": 29586,
+  "real_replay_trades_this_run": 5506988,
+  "stage0_candidates_n30": 3996,
+  "stage0_bh_tested_m": 3996,
+  "stage0_passed": 471,
+  "stage1_quarter_stable": 136,
+  "stage1_perturbation_stable": 136,
+  "stage2_oos_confirmed": 99,
+  "stage3_candidates": 38,
+  "stage3_promoted": 0
+ },
+ "tracks": {
+  "high_WR": {
+   "s0": 80,
+   "s1": 0
+  },
+  "high_R": {
+   "s0": 391,
+   "s1": 99
+  }
+ },
+ "stage_details": {
+  "stage0": {
+   "candidates_n30": 3996,
+   "tested_bh": 3996,
+   "m": 3996,
+   "bh_k_rejected": 471,
+   "q": 0.05,
+   "max_p_at_k": 0.005881,
+   "passed": 471
+  },
+  "stage1": {
+   "stage0_passed": 471,
+   "quarter_stable": 136,
+   "perturbation_stable": 136,
+   "detail_sample": {
+    "V10-005303": {
+     "quarters_pass": 6,
+     "pert_runs": 2,
+     "pert_ok": 2
+    },
+    "V10-009444": {
+     "quarters_pass": 5,
+     "pert_runs": 2,
+     "pert_ok": 2
+    },
+    "V10-005742": {
+     "quarters_pass": 6,
+     "pert_runs": 2,
+     "pert_ok": 2
+    },
+    "V10-005330": {
+     "quarters_pass": 6,
+     "pert_runs": 2,
+     "pert_ok": 2
+    },
+    "V10-005305": {
+     "quarters_pass": 5,
+     "pert_runs": 2,
+     "pert_ok": 2
+    }
+   }
+  },
+  "stage2": {
+   "stage1": 136,
+   "oos_confirmed": 99
+  },
+  "stage3": {
+   "stage2": 99,
+   "families_grouped": 51,
+   "candidates": 38,
+   "promoted": 0,
+   "pbo_cscv": {
+    "pbo": 0.1143,
+    "splits": 70,
+    "median_oos_rank": 0.882
+   },
+   "mc": {
+    "paths": 0
+   },
+   "pool_meta_sample": [
+    {
+     "family_id": "atr_trail_trend__p0__R3__long",
+     "n_pool": 696,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "atr_trail_trend__p0__R3__long__D1BIAS",
+     "n_pool": 2530,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "atr_trail_trend__p0__R3__short__D1BIAS",
+     "n_pool": 2411,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "atr_trail_trend__p1__R3__long__D1BIAS",
+     "n_pool": 1891,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "breakout_donchian__p0__mm__long",
+     "n_pool": 193,
+     "verdict": "n<200"
+    },
+    {
+     "family_id": "breakout_donchian__p1__R3__short",
+     "n_pool": 209,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "breakout_donchian__p1__mm__long",
+     "n_pool": 725,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "breakout_pullback__p0__R2__long",
+     "n_pool": 509,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "donchian_adapt__p0__R3__long",
+     "n_pool": 633,
+     "verdict": "fail_bar"
+    },
+    {
+     "family_id": "donchian_adapt__p0__R3__long__D1BIAS",
+     "n_pool": 183,
+     "verdict": "n<200"
+    }
+   ]
+  }
+ },
+ "mc_separate": {
+  "paths": 0,
+  "note": "Monte-Carlo equity paths counted SEPARATELY, never summed with real replay trades"
+ },
+ "discipline": {
+  "is_oos": "IS = first 75% of each symbol span; OOS = last 25%; selection used IS only; stage-2 confirms OOS",
+  "bh_fdr_q": 0.05
+ }
+}

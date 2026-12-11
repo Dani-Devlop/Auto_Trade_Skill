@@ -41,3 +41,8 @@ intel/cache/
 # ---- phase2d histdata raw (v9 F3): manifest + coverage committed, csv.gz + zips local ----
 data/universe/histdata/_zips/
 data/universe/histdata/*.csv.gz
+
+# ---- v10 (PHASE 2E-GENERATIVE): raw trades npz + binance vision csv/zips local-only ----
+data/battery/v10_trades/
+data/universe/binance_vision/_zips/
+data/universe/binance_vision/*.csv.gz

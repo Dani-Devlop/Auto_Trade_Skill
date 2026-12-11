@@ -1104,5 +1104,47 @@
   "F6": "StrategyAfterPassedBackTest.md EXECUTABLE registry created, PASS SET=0 enforced (validated.py loader + tests/test_validated.py)",
   "push_status": "PUSHED d980ae7..fb744d4 main->main (2026-12-11); remote HEAD author.login==committer.login==Dani-Devlop API-verified; download/ clone ff-synced",
   "next": "STOP awaiting owner words CONNECT MT5 (2C/F7: trading password must be re-supplied once; investor creds lost with recycle #5/#6)"
+ },
+ "phase2e_generative": {
+  "status": "DONE",
+  "date": "2026-12-11",
+  "directive": "v10 supersedes v9 F5 funnel; bars/locks UNCHANGED",
+  "remote_head_verified": "5c1e166d1671",
+  "registry": {
+   "file": "data/scenarios/registry_v10.json",
+   "scenarios_total": 29586,
+   "base": 19324,
+   "gate_variants": 10262,
+   "families": 428,
+   "primitives": 55
+  },
+  "replays": {
+   "real_this_run": 5506988,
+   "cumulative_all_phases": 13632643,
+   "mc_paths": 0,
+   "mc_note": "separate counter, never summed"
+  },
+  "funnel": {
+   "stage0_candidates": 3996,
+   "stage0_bh_passed": 471,
+   "stage1_stable": 136,
+   "stage2_oos": 99,
+   "stage3_candidates": 38,
+   "promoted": 0
+  },
+  "costs": {
+   "file": "data/universe/cost_model_v10.json",
+   "median_rt_bps_fx": 1.45,
+   "median_rt_bps_crypto_incl_funding": 16.0,
+   "sensitivity_2x_positive": "456/471"
+  },
+  "disclosures": {
+   "dsr_at_N": 0.0,
+   "pbo_cscv": 0.1143,
+   "binding_leg": "DD<=15 failed 38/38; >=2 symbols failed 28/38"
+  },
+  "pass_set": 0,
+  "push_status": "PENDING",
+  "stop": "awaiting owner review; demo forbidden until pass-set>0 AND owner words CONNECT MT5"
  }
 }

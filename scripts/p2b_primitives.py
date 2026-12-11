@@ -497,12 +497,20 @@ def _day_keys(ts, session_start_hour):
 
 def p_orb_session(o, h, l, c, v, ts, P, ind):
     a = ind["atr"]; n = len(c)
+    # v10 fix (disclosed in Learned4BookAfterBackTest.md flaw loop v3->v4):
+    # range_min is now MINUTES of the opening range (was silently treated as
+    # 30 *hours* of bars -> rb exceeded the 14h session window -> ZERO trades
+    # on every TF in 2B (22/22 cells n=0). Old behavior kept no semantics to
+    # preserve (degenerate); standard ORB = 30-minute opening range.
     rmin = int(P.get("range_min", 30))
     dir = np.zeros(n); stop = np.zeros(n); tp = np.zeros(n)
     tod = (ts % 86400)
     start_h = 0 if "crypto" in P.get("asset_class", "crypto") else 7 * 3600
-    bars_per_min = 60 if "1m" in P.get("_tf", "1m") else (12 if P.get("_tf") == "5m" else (4 if P.get("_tf") == "15m" else 1))
-    rb = max(1, int(rmin * bars_per_min / 1))
+    tf = str(P.get("_tf", "m15"))
+    bar_min = {"1m": 1, "m1": 1, "5m": 5, "m5": 5, "15m": 15, "m15": 15,
+               "m30": 30, "1h": 60, "h1": 60, "4h": 240, "h4": 240,
+               "1d": 1440, "d1": 1440}.get(tf, 15)
+    rb = max(1, int(round(rmin / bar_min)))
     days = _day_keys(ts, start_h)
     uniq_days = np.unique(days)
     open_i = {}
