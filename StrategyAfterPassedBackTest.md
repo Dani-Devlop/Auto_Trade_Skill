@@ -9,7 +9,7 @@ loads its pass-set at runtime. Learned4BookAfterBackTest.md remains the
 research ledger; this file is the executable registry. Update on every
 promotion / retirement / adaptation-repass.
 
-## PASS SET: **0 STRATEGIES** (honest zero — 2B + 2B-EXT + 2E-GENERATIVE v10, 2026-12-11)
+## PASS SET: **0 STRATEGIES** (honest zero — 2B + 2B-EXT + 2E-GENERATIVE v10 + 2F-SIZING v11, 2026-12-11)
 
 No strategy has ever passed the promotion bar:
 
@@ -28,10 +28,22 @@ G9 consensus cannot include validated strategies while this table is empty.
 | 2B-EXT stage-1 (intel-gated r2) | 2026-12-11 | 3,853,075 | 2,321 cells -> **20 CGATE survivors** |
 | 2B-EXT stage-2 full matrix | 2026-12-11 | (incl. above) | 2,060 cells -> **0 CANDIDATES: all 20 RETIRED** (WR 0.255-0.381, PF 0.819-0.948, DD 57.8-99.8%) |
 | 2E-GENERATIVE v10 niche funnel | 2026-12-11 | 5,506,988 | 29,586 scenarios -> stage-0 BH-FDR 471 -> stage-1 136 -> stage-2 OOS 99 -> **38 family candidates -> 0 PROMOTED** (binding legs: DD<=15 38/38 fail, >=2 symbols 28/38 fail; DSR 0.0 at N=19,324; PBO 0.1143) |
+| 2F-SIZING v11 ladder | 2026-12-11 | 471 cells re-verified (determinism re-run of v10 trades — no new real trades counted) | 38 candidates re-evaluated at sizing rungs [1.0%, 0.75%, 0.5%, 0.25%] -> **0 promote-eligible rungs, 0 PROMOTED** (rung-invariant legs still eliminate: WR 30/38, syms 28/38, PF 16/38, DD>15% at every rung 13/38; OOS-DSR 0.0 at N_confirm=99 AND N=19,324 AND N=29,586; PSR no-deflation median 0.995; PBO 0.1143 == v10; 2x costs: 38/38 exp_R>0) |
 
 - Cumulative REAL replay trades: **13,632,643** (2B 4,272,580 + EXT 3,853,075 +
-  v10 5,506,988). Monte-Carlo equity paths: 10,000 (2B) + 0 (v10: promoted set
-  empty) — counted SEPARATELY, never summed.
+  v10 5,506,988). Monte-Carlo equity paths: 10,000 (2B) + 0 (v10/v11: promoted
+  set empty) — counted SEPARATELY, never summed. 2F-v11 re-ran 471 cells for
+  the sizing ladder AFTER proving replay determinism (471/471 metrics exact vs
+  v10 artifacts) on raw bars verified sha256-identical to the committed
+  manifests — these are the SAME v10 trades, not new ones; the cumulative
+  counter is unchanged and no double-counting occurs.
+- v11 evidence: data/battery/v11_prereq.json (byte-identity + determinism
+  PASS) + v11_sizing_ladder.json (51 families x 4 rungs exact DD, per-symbol
+  and per-regime cells, 2x re-pricing, 471-cell ladder) + v11_dsr.json
+  (OOS DSR/PSR at N_confirm=99 / 19,324 / 29,586 per family) +
+  v11_leftovers.json (471-cell tier ladder with failed-leg attribution) +
+  v11_determinism.json; report docs/reports/phase2f_sizing.md (owner menu
+  verbatim + 38-candidate proposal table at each rung).
 - 2B-EXT r2 intel gates: `__FGATE` (measured Binance funding p90-contra, crypto)
   produced 0 stage-1 survivors; `__CGATE` (COT TFF leveraged-money z-align,
   FX/metals) produced 20 stage-1 survivors, every one of which FAILED the full
