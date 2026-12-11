@@ -1,0 +1,92 @@
+EURUSD 2024: downloaded 3229550B
+EURUSD 2024: 372379 rows, 364 days, derived m5..d1
+EURUSD 2025: downloaded 3441226B
+EURUSD 2025: 372084 rows, 363 days, derived m5..d1
+GBPUSD 2024: downloaded 3375781B
+GBPUSD 2024: 372107 rows, 364 days, derived m5..d1
+GBPUSD 2025: downloaded 3496823B
+GBPUSD 2025: 371091 rows, 363 days, derived m5..d1
+USDJPY 2024: downloaded 3792736B
+USDJPY 2024: 372083 rows, 364 days, derived m5..d1
+USDJPY 2025: downloaded 3857070B
+USDJPY 2025: 371703 rows, 363 days, derived m5..d1
+USDCHF 2024: downloaded 3253840B
+USDCHF 2024: 371034 rows, 364 days, derived m5..d1
+USDCHF 2025: downloaded 3311663B
+USDCHF 2025: 371265 rows, 363 days, derived m5..d1
+AUDUSD 2024: downloaded 3251072B
+AUDUSD 2024: 370750 rows, 364 days, derived m5..d1
+AUDUSD 2025: downloaded 3273066B
+AUDUSD 2025: 371221 rows, 363 days, derived m5..d1
+USDCAD 2024: downloaded 3279072B
+USDCAD 2024: 370944 rows, 364 days, derived m5..d1
+USDCAD 2025: downloaded 3345427B
+USDCAD 2025: 372052 rows, 363 days, derived m5..d1
+NZDUSD 2024: downloaded 3214072B
+NZDUSD 2024: 370386 rows, 364 days, derived m5..d1
+NZDUSD 2025: downloaded 3240795B
+NZDUSD 2025: 371135 rows, 363 days, derived m5..d1
+EURJPY 2024: downloaded 3888366B
+EURJPY 2024: 371531 rows, 364 days, derived m5..d1
+EURJPY 2025: downloaded 3893431B
+EURJPY 2025: 371983 rows, 363 days, derived m5..d1
+GBPJPY 2024: downloaded 4011954B
+GBPJPY 2024: 372642 rows, 364 days, derived m5..d1
+GBPJPY 2025: downloaded 4010118B
+GBPJPY 2025: 371076 rows, 363 days, derived m5..d1
+EURGBP 2024: downloaded 3010752B
+EURGBP 2024: 370320 rows, 364 days, derived m5..d1
+EURGBP 2025: downloaded 3121955B
+EURGBP 2025: 371285 rows, 363 days, derived m5..d1
+EURAUD 2024: downloaded 3622418B
+EURAUD 2024: 371312 rows, 364 days, derived m5..d1
+EURAUD 2025: downloaded 3718043B
+EURAUD 2025: 371729 rows, 363 days, derived m5..d1
+AUDJPY 2024: downloaded 3722335B
+AUDJPY 2024: 372437 rows, 364 days, derived m5..d1
+AUDJPY 2025: downloaded 3724635B
+AUDJPY 2025: 371877 rows, 363 days, derived m5..d1
+CHFJPY 2024: downloaded 3886671B
+CHFJPY 2024: 370331 rows, 364 days, derived m5..d1
+CHFJPY 2025: downloaded 3916597B
+CHFJPY 2025: 370729 rows, 363 days, derived m5..d1
+EURCHF 2024: downloaded 3179974B
+EURCHF 2024: 370611 rows, 364 days, derived m5..d1
+EURCHF 2025: downloaded 3164637B
+EURCHF 2025: 371289 rows, 363 days, derived m5..d1
+GBPCHF 2024: downloaded 3388093B
+GBPCHF 2024: 371281 rows, 364 days, derived m5..d1
+GBPCHF 2025: downloaded 3408835B
+GBPCHF 2025: 370929 rows, 363 days, derived m5..d1
+CADJPY 2024: downloaded 3718055B
+CADJPY 2024: 372684 rows, 364 days, derived m5..d1
+CADJPY 2025: downloaded 3733008B
+CADJPY 2025: 371847 rows, 363 days, derived m5..d1
+XAUUSD 2024: downloaded 4358732B
+XAUUSD 2024: 355652 rows, 364 days, derived m5..d1
+XAUUSD 2025: downloaded 4561311B
+XAUUSD 2025: 354011 rows, 363 days, derived m5..d1
+XAGUSD 2024: downloaded 3416789B
+XAGUSD 2024: 353379 rows, 364 days, derived m5..d1
+XAGUSD 2025: downloaded 3587872B
+XAGUSD 2025: 353701 rows, 363 days, derived m5..d1
+NSXUSD 2024: downloaded 5195055B
+NSXUSD 2024: 340986 rows, 364 days, derived m5..d1
+NSXUSD 2025: downloaded 5327460B
+NSXUSD 2025: 340553 rows, 363 days, derived m5..d1
+SPXUSD 2024: downloaded 4570331B
+SPXUSD 2024: 334398 rows, 364 days, derived m5..d1
+SPXUSD 2025: downloaded 4477585B
+SPXUSD 2025: 339136 rows, 363 days, derived m5..d1
+JPXJPY 2024: downloaded 3873314B
+JPXJPY 2024: 333516 rows, 364 days, derived m5..d1
+JPXJPY 2025: downloaded 3901347B
+JPXJPY 2025: 335998 rows, 363 days, derived m5..d1
+WTIUSD 2024: FETCH FAIL get.php non-zip response (0B): b''
+WTIUSD 2025: FETCH FAIL get.php non-zip response (0B): b''
+BCOUSD 2024: downloaded 2801485B
+BCOUSD 2024: 318193 rows, 364 days, derived m5..d1
+BCOUSD 2025: downloaded 2817320B
+BCOUSD 2025: 317017 rows, 363 days, derived m5..d1
+coverage -> coverage_histdata.csv (46 rows)
+NOTE: bid-only data -> spreads NOT measurable here; FX costs stay ASSUMED pending MT5 2C-C4; CFD proxies are generic (not broker feed).

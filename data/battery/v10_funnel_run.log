@@ -1,0 +1,15 @@
+{
+ "registry_total": 29586,
+ "registry_base": 19324,
+ "cells_run": 29586,
+ "real_replay_trades_this_run": 4118218,
+ "stage0_candidates_n30": 3855,
+ "stage0_bh_tested_m": 3855,
+ "stage0_passed": 463,
+ "stage1_quarter_stable": null,
+ "stage1_perturbation_stable": 0,
+ "stage2_oos_confirmed": 0,
+ "stage3_candidates": 0,
+ "stage3_promoted": 0
+}
+TRACKS: {"high_WR": {"s0": 80, "s1": 0}, "high_R": {"s0": 383, "s1": 0}}

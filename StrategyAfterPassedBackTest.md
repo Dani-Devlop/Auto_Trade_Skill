@@ -9,7 +9,7 @@ loads its pass-set at runtime. Learned4BookAfterBackTest.md remains the
 research ledger; this file is the executable registry. Update on every
 promotion / retirement / adaptation-repass.
 
-## PASS SET: **0 STRATEGIES** (honest zero — 2B + 2B-EXT, 2026-12-11)
+## PASS SET: **0 STRATEGIES** (honest zero — 2B + 2B-EXT + 2E-GENERATIVE v10, 2026-12-11)
 
 No strategy has ever passed the promotion bar:
 
@@ -27,9 +27,11 @@ G9 consensus cannot include validated strategies while this table is empty.
 | 2B stage-1 screen | 2026-12-10/11 | 4,272,580 | 2,321 cells -> **0 survivors** (expected-max factor 3.937 disclosed at N=2321 trials) |
 | 2B-EXT stage-1 (intel-gated r2) | 2026-12-11 | 3,853,075 | 2,321 cells -> **20 CGATE survivors** |
 | 2B-EXT stage-2 full matrix | 2026-12-11 | (incl. above) | 2,060 cells -> **0 CANDIDATES: all 20 RETIRED** (WR 0.255-0.381, PF 0.819-0.948, DD 57.8-99.8%) |
+| 2E-GENERATIVE v10 niche funnel | 2026-12-11 | 5,506,988 | 29,586 scenarios -> stage-0 BH-FDR 471 -> stage-1 136 -> stage-2 OOS 99 -> **38 family candidates -> 0 PROMOTED** (binding legs: DD<=15 38/38 fail, >=2 symbols 28/38 fail; DSR 0.0 at N=19,324; PBO 0.1143) |
 
-- Cumulative REAL replay trades: **8,125,655** (2B 4,272,580 + EXT 3,853,075).
-  Monte-Carlo equity paths: 10,000 — counted SEPARATELY, never summed.
+- Cumulative REAL replay trades: **13,632,643** (2B 4,272,580 + EXT 3,853,075 +
+  v10 5,506,988). Monte-Carlo equity paths: 10,000 (2B) + 0 (v10: promoted set
+  empty) — counted SEPARATELY, never summed.
 - 2B-EXT r2 intel gates: `__FGATE` (measured Binance funding p90-contra, crypto)
   produced 0 stage-1 survivors; `__CGATE` (COT TFF leveraged-money z-align,
   FX/metals) produced 20 stage-1 survivors, every one of which FAILED the full
@@ -38,8 +40,21 @@ G9 consensus cannot include validated strategies while this table is empty.
   `battery_report_ext.json` (DSR/MinBTL/shock/AR1 per scenario),
   `survivors_ext.json` (prune bar verbatim).
 - Cost basis: crypto = MEASURED Binance funding history (positive-funding-only,
-  conservative) + assumed spread/comm/slip; FX/metals/CFD = assumed session
-  table (histdata bid-only; MT5 broker calibration pending 2C-C4).
+  conservative) + documented taker/slippage; FX/metals/CFD = **v10 per-symbol
+  documented typical RT** (cost_model_v10.json, ASSUMED-TYPICAL, 10 cited
+  sources; e.g. EURUSD 0.9 pips RT, XAU $0.27/oz) — replaced the 2B class
+  table which overstated RT ~2.1x (EURUSD) to ~4.4x (XAG); 0.5x/1x/2x sweep:
+  456/471 stage-0 passers stay positive at 2x.
+- v10 evidence: data/battery/v10_cells.jsonl + v10_perturb.jsonl +
+  v10_funnel_report.json + v10_stage3.json (38 candidates with DSR/MinBTL/
+  AR1 + PBO-CSCV 0.1143) + v10_cost_sensitivity.json; registry
+  data/scenarios/registry_v10.json (29,586 scenarios, 428 parent-cited
+  families, dedupe verified); report docs/reports/v10_funnel_report.md.
+- G5 OWNER-PROPOSAL track (NOT in pass-set, never self-applied): 26 high-R
+  low-WR families (WR 0.32-0.54, PF up to 2.45) + 8 high-WR families
+  (WR>=0.55, meanrev be1r_t) — all fail DD<=15 and/or >=2-symbols legs;
+  owner choice offered in v10_funnel_report.md §G6 (KEEP BAR default /
+  RELAX WR40 / RELAX RR15 — no self-relaxation).
 
 ## Registry table (populate ONLY on promotion; one row per passed strategy)
 

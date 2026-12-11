@@ -1,0 +1,558 @@
+{
+ "contract": "Per-symbol documented typical ROUND-TRIP cost in NATIVE units; converted per-trade at replay: cost_frac = rt_native * mult / entry_price (pip symbols: rt_pips * pip_size / entry_price). mult in {0.5,1.0,2.0} = sensitivity sweep (G1). Crypto: (2*taker + 2*slip) * mult + MEASURED funding (never swept). FX/metal/CFD: rt * mult + swap_night_frac * nights_held * mult. Label ASSUMED-TYPICAL everywhere until MT5 symbol_info calibration at 2C-C4 overrides per symbol.",
+ "crypto_tiers": {
+  "funding_measured": {
+   "annualized_pct": {
+    "ADAUSDT": 3.921,
+    "BNBUSDT": 1.101,
+    "BTCUSDT": 5.224,
+    "ETHUSDT": 4.799,
+    "SOLUSDT": 1.386,
+    "XRPUSDT": 3.396
+   },
+   "note": "MEASURED history; applied signed/conservative as in 2B-EXT (positive funding adds cost, receipt clamped to 0); NEVER swept",
+   "source": "https://fapi.binance.com/fapi/v1/fundingRate (n=2400 each, 800d)"
+  },
+  "provenance": "taker/slip ASSUMED-TYPICAL (documented public fee schedule); funding MEASURED",
+  "t1_alt": {
+   "basis": "same taker; 3bps/side slippage for alts",
+   "slip_per_side": 0.0003,
+   "sources": [
+    "binance_fees_usdsm",
+    "binance_fees_bitsgap"
+   ],
+   "symbols": [
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "DOGEUSDT",
+    "LINKUSDT",
+    "AVAXUSDT",
+    "DOTUSDT"
+   ],
+   "taker_per_side": 0.0005
+  },
+  "t1_core": {
+   "basis": "Binance USDT-M futures VIP0 taker 0.04-0.05% (upper documented 0.05% used) x2 legs + 2bps/side slippage",
+   "slip_per_side": 0.0002,
+   "sources": [
+    "binance_fees_usdsm",
+    "binance_fees_bitsgap"
+   ],
+   "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "taker_per_side": 0.0005
+  }
+ },
+ "generated_at_utc": "2026-12-11T08:05:06.403581+00:00",
+ "override_pending": "MT5 symbol_info + real spread/commission/swap at 2C-C4 (investor read-only first, trading creds only at F7)",
+ "per_symbol": {
+  "AUDJPY": {
+   "class": "fx_cross",
+   "pip_size": 0.01,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    1.12,
+    2.24
+   ],
+   "rt_typical_pips": 1.6,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "AUDUSD": {
+   "class": "fx_major",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.77,
+    1.54
+   ],
+   "rt_typical_pips": 1.1,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 3e-06,
+   "unit": "pip"
+  },
+  "BCOUSD": {
+   "class": "cfd_proxy",
+   "note": "Brent CFD RT $/bbl; same tick basis as WTI; generic histdata proxy, NOT broker feed",
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band": [
+    0.04,
+    0.07
+   ],
+   "rt_typical": 0.05,
+   "sources": [
+    "wti_cfd_tick"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL financing ~SOFR+100-150bps annualized, charged per night held; MT5 override at 2C",
+   "swap_night_frac": 2.2e-05,
+   "unit": "usd_bbl"
+  },
+  "CADJPY": {
+   "class": "fx_cross",
+   "pip_size": 0.01,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    1.19,
+    2.38
+   ],
+   "rt_typical_pips": 1.7,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "CHFJPY": {
+   "class": "fx_cross",
+   "pip_size": 0.01,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    1.19,
+    2.38
+   ],
+   "rt_typical_pips": 1.7,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "EURAUD": {
+   "class": "fx_cross",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    1.26,
+    2.52
+   ],
+   "rt_typical_pips": 1.8,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "EURCHF": {
+   "class": "fx_cross",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.98,
+    1.96
+   ],
+   "rt_typical_pips": 1.4,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "EURGBP": {
+   "class": "fx_cross",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.84,
+    1.68
+   ],
+   "rt_typical_pips": 1.2,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "EURJPY": {
+   "class": "fx_cross",
+   "pip_size": 0.01,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.91,
+    1.82
+   ],
+   "rt_typical_pips": 1.3,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "EURUSD": {
+   "class": "fx_major",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.63,
+    1.26
+   ],
+   "rt_typical_pips": 0.9,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 3e-06,
+   "unit": "pip"
+  },
+  "GBPCHF": {
+   "class": "fx_cross",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    1.33,
+    2.66
+   ],
+   "rt_typical_pips": 1.9,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "GBPJPY": {
+   "class": "fx_cross",
+   "pip_size": 0.01,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    1.4,
+    2.8
+   ],
+   "rt_typical_pips": 2.0,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 5e-06,
+   "unit": "pip"
+  },
+  "GBPUSD": {
+   "class": "fx_major",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.84,
+    1.68
+   ],
+   "rt_typical_pips": 1.2,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 3e-06,
+   "unit": "pip"
+  },
+  "GER40": {
+   "class": "cfd_broker",
+   "note": "NO free histdata route (documented in F3); cost from public index-CFD pages; data + specs via MT5 at 2C",
+   "provenance": "UNTESTED-MT5-ONLY",
+   "rt_band": [
+    0.8,
+    2.5
+   ],
+   "rt_typical": 1.8,
+   "sources": [
+    "us30_spreads",
+    "bbcorp_indices"
+   ],
+   "unit": "point"
+  },
+  "JPXJPY": {
+   "class": "cfd_proxy",
+   "note": "Nikkei CFD RT points; market avg 8.5, target 8.50, band to 10; generic histdata proxy, NOT broker feed",
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band": [
+    8.0,
+    10.0
+   ],
+   "rt_typical": 9.0,
+   "sources": [
+    "jp225_spread_avg",
+    "jp225_activtrades"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL financing ~SOFR+100-150bps annualized, charged per night held; MT5 override at 2C",
+   "swap_night_frac": 2.2e-05,
+   "unit": "point"
+  },
+  "NSXUSD": {
+   "class": "cfd_proxy",
+   "note": "NSXUSD (Nasdaq100 proxy) RT points; band from US-tech index CFD pages; generic histdata proxy, NOT broker feed",
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band": [
+    1.0,
+    2.5
+   ],
+   "rt_typical": 1.5,
+   "sources": [
+    "us30_spreads",
+    "bbcorp_indices"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL financing ~SOFR+100-150bps annualized, charged per night held; MT5 override at 2C",
+   "swap_night_frac": 2.2e-05,
+   "unit": "point"
+  },
+  "NZDUSD": {
+   "class": "fx_major",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    1.05,
+    2.1
+   ],
+   "rt_typical_pips": 1.5,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 3e-06,
+   "unit": "pip"
+  },
+  "SPXUSD": {
+   "class": "cfd_proxy",
+   "note": "S&P500 cash CFD RT points; IC E-mini S&P from 0.4 points; generic histdata proxy, NOT broker feed",
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band": [
+    0.4,
+    1.2
+   ],
+   "rt_typical": 0.7,
+   "sources": [
+    "bbcorp_indices",
+    "ic_markets_raw"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL financing ~SOFR+100-150bps annualized, charged per night held; MT5 override at 2C",
+   "swap_night_frac": 2.2e-05,
+   "unit": "point"
+  },
+  "US30": {
+   "class": "cfd_broker",
+   "note": "NO free histdata route (documented in F3); cost from public index-CFD pages; data + specs via MT5 at 2C",
+   "provenance": "UNTESTED-MT5-ONLY",
+   "rt_band": [
+    0.8,
+    2.5
+   ],
+   "rt_typical": 1.8,
+   "sources": [
+    "us30_spreads",
+    "bbcorp_indices"
+   ],
+   "unit": "point"
+  },
+  "USDCAD": {
+   "class": "fx_major",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.98,
+    1.96
+   ],
+   "rt_typical_pips": 1.4,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 3e-06,
+   "unit": "pip"
+  },
+  "USDCHF": {
+   "class": "fx_major",
+   "pip_size": 0.0001,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.84,
+    1.68
+   ],
+   "rt_typical_pips": 1.2,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 3e-06,
+   "unit": "pip"
+  },
+  "USDJPY": {
+   "class": "fx_major",
+   "pip_size": 0.01,
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band_pips": [
+    0.7,
+    1.4
+   ],
+   "rt_typical_pips": 1.0,
+   "sources": [
+    "ic_markets_raw",
+    "ic_markets_raw_myt4",
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge (direction-agnostic); MT5 swap_long/short override at 2C",
+   "swap_night_frac": 3e-06,
+   "unit": "pip"
+  },
+  "WTIUSD": {
+   "class": "cfd_proxy",
+   "note": "WTI CFD RT $/bbl; NYMEX tick 1c, retail spread a few cents; generic histdata proxy, NOT broker feed",
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band": [
+    0.03,
+    0.06
+   ],
+   "rt_typical": 0.04,
+   "sources": [
+    "wti_cfd_tick"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL financing ~SOFR+100-150bps annualized, charged per night held; MT5 override at 2C",
+   "swap_night_frac": 2.2e-05,
+   "unit": "usd_bbl"
+  },
+  "XAGUSD": {
+   "class": "metal",
+   "note": "raw spread $0.020-0.040/oz + commission ~$0.0006/oz (=$3/side per 5000oz)",
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band": [
+    0.02,
+    0.045
+   ],
+   "rt_typical": 0.026,
+   "sources": [
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge; MT5 override at 2C",
+   "swap_night_frac": 8e-06,
+   "unit": "usd_oz"
+  },
+  "XAUUSD": {
+   "class": "metal",
+   "note": "raw ECN $0.12-0.25/oz + commission ~$0.03/oz (=$3/side per 100oz); owner bar 0.20-0.35 -> mid 0.27; Standard STP 35-55c not used (raw assumed)",
+   "provenance": "ASSUMED-TYPICAL",
+   "rt_band": [
+    0.15,
+    0.35
+   ],
+   "rt_typical": 0.27,
+   "sources": [
+    "vantage_cost_guide_2026"
+   ],
+   "swap_basis": "ASSUMED-TYPICAL conservative overnight charge; MT5 override at 2C",
+   "swap_night_frac": 6e-06,
+   "unit": "usd_oz"
+  }
+ },
+ "sensitivity": {
+  "applies_to": "rt components + swap/financing; NOT measured funding",
+  "artifact": "data/battery/v10_cost_sensitivity.json",
+  "multipliers": [
+   0.5,
+   1.0,
+   2.0
+  ]
+ },
+ "sources": {
+  "bbcorp_indices": {
+   "claim": "US30/NAS100/GER40 CFD spreads from 0.8 points.",
+   "retrieved": "2026-12-11",
+   "url": "https://www.bbcorp.trade/markets/indices"
+  },
+  "binance_fees_bitsgap": {
+   "claim": "USDT-M futures 0.02% maker / 0.05% taker at Tier 0.",
+   "retrieved": "2026-12-11",
+   "url": "https://bitsgap.com/blog/binance-trading-fees-explained-what-it-costs"
+  },
+  "binance_fees_usdsm": {
+   "claim": "USDS-M futures VIP0 base rate: 0.02% maker / 0.04% taker (BNB discount 10%).",
+   "retrieved": "2026-12-11",
+   "url": "https://www.binance.com/en/square/post/21585262587618"
+  },
+  "ic_markets_raw": {
+   "claim": "Raw Spread account: EURUSD average 0.1 pips + $3.5/lot/side commission ($7 RT); Standard account 0.8 pips no commission.",
+   "retrieved": "2026-12-11",
+   "url": "https://www.icmarkets.eu/en/trading-accounts/overview"
+  },
+  "ic_markets_raw_myt4": {
+   "claim": "Average EUR/USD spread 0.1 pips, commission $3.50 per lot per side.",
+   "retrieved": "2026-12-11",
+   "url": "https://www.ic.com/en/trading-accounts/raw-spread-account"
+  },
+  "jp225_activtrades": {
+   "claim": "JP225 target spread 8.50 points.",
+   "retrieved": "2026-12-11",
+   "url": "https://www.activtrades.com/en/instrument/Jp225"
+  },
+  "jp225_spread_avg": {
+   "claim": "Japan 225 CFD spread 8.0 points at FBS vs market average 8.5 points.",
+   "retrieved": "2026-12-11",
+   "url": "https://brokerchooser.com/broker-reviews/fbs-review/japan225-spread"
+  },
+  "us30_spreads": {
+   "claim": "US30 spread typically 1.5-2.0 points (liquid hours).",
+   "retrieved": "2026-12-11",
+   "url": "https://fxnx.com/en/blog/nas100-vs-us30-choosing-index-cfd-account-size"
+  },
+  "vantage_cost_guide_2026": {
+   "claim": "RAW ECN: EURUSD 0.0-0.2 pips + $3/side (~0.6 pips effective RT); GBPUSD 0.1-0.4; USDJPY 0.1-0.3; AUDUSD 0.1-0.4; EURGBP (minor) 0.4-0.8; XAUUSD raw 0.12-0.25 (USD/oz) + $3/side (~$12-25 RT per 100 oz lot = ~$0.15-0.28/oz); XAGUSD 0.020-0.040 (USD/oz) + $3/side (~$23-43 RT per 5000 oz lot = ~$0.005-0.009/oz comm); Standard STP EURUSD 1.0-1.4 pips; XAUUSD Standard 35-55 cents.",
+   "retrieved": "2026-12-11",
+   "url": "https://takeprofitapp.com/en/learn/vantage-spreads-commissions-fees"
+  },
+  "wti_cfd_tick": {
+   "claim": "WTI minimum price fluctuation 1 cent per barrel (NYMEX); retail WTI CFD typical spread a few cents per barrel.",
+   "retrieved": "2026-12-11",
+   "url": "https://www.fxpro.com/help-section/education/beginners/articles/how-to-trade-crude-oil-cfds-lot-sizes-sessions-and-proven-strategies"
+  }
+ },
+ "supersedes": "data/universe/cost_model_measured.json assumed_tables (p2b_battery COSTS dict) for backtest use",
+ "version": "v10",
+ "vs_old_model": {
+  "note": "old_effective values computed from the committed COSTS dict (ex asia/rollover extras which add up to +3.6 pips more at worst hours). New table cuts EURUSD RT ~2.1x, XAU ~3.9x, XAG ~4.4x vs the old class assumptions; remaining gap to the owner-quoted ~10x is absorbed by asia_extra/rollover stacking in the old model at off-hours. All ratios re-derived per trade in the funnel artifacts (v10_cost_sensitivity.json).",
+  "old": "p2b_battery.COSTS class tables applied once per trade (spread+comm+slip as fraction of notional) + asia/rollover extras + per-bar swap/funding",
+  "old_effective_rt_bps_xag": 4.6,
+  "old_effective_rt_frac_t3_crypto": 0.0026,
+  "old_effective_rt_pips_eurusd": 1.9,
+  "old_effective_rt_usd_oz_xau": 1.05
+ }
+}
