@@ -1192,8 +1192,8 @@
   "recorded_by": "2H.X state-repair pass 2026-12-12 — task.md 2H.R0-R is the of-record log"
  },
  "phase2i_v14": {
-  "status": "STAGE-COMPLETE-AWAITING-OWNER-BOOTSTRAP",
-  "date": "2026-12-12",
+  "status": "PERSIST-BUILD-COMPLETE-AWAITING-PUSH-AND-BOOTSTRAP",
+  "date": "2026-12-13",
   "directive": "PHASE 2I v14 — VPS forward campaign (owner chose PATH A); bars/locks UNCHANGED",
   "preregistration": {
    "json": "data/preregistration/prereg_v14.json",
@@ -1222,9 +1222,26 @@
   "track_c": "5 families on XAUUSD/XAGUSD/CHFJPY, research-only, target >=10,000",
   "tests": "tests/test_v14.py 14 passed; full suite 290 GREEN; secret scan clean (1,080)",
   "awaiting_owner": [
-   "run OWNER-BOOTSTRAP once per VPS session",
-   "Track B words (USE DEFAULTS or two names)"
+   "push new commits to GitHub (paste fresh GH_TOKEN in chat, or push from a credentialed machine)",
+   "run scripts/v14_vps_bootstrap.sh on the VPS once commits land",
+   "Track B words (USE DEFAULTS or two named families)",
+   "optional: ENABLE_BRIDGE=1 / INSTALL_MT5_DEPS=1 for the V4 bounded MT5 attempt"
   ],
-  "recorded_by": "2I build pass 2026-12-12"
+  "recorded_by": "2I-PERSIST build pass 2026-12-13",
+  "persist_build": {
+   "trigger": "owner message PHASE 2I — MT5 CONNECTION + LIVE FORWARD EXECUTION (STEP 1 Option A)",
+   "scripts_added": [
+    "scripts/forward_execution.py",
+    "scripts/v14_mt5_bridge.py",
+    "scripts/v14_vps_bootstrap.sh"
+   ],
+   "scripts_changed": [
+    "scripts/v14_pusher.py (whitelist += service heartbeat, bridge status, bridge ingest log)"
+   ],
+   "v8_interpretation": "LIVE FORWARD EXECUTION = PAPER execution on LIVE FORWARD DATA; no order code in build; demo locked until pass-set>0 AND CONNECT MT5; CONNECT LIVE absent",
+   "bridge": "DATA-ONLY broker M1 into data/forward/broker/ (isolated from executor series); WAITING_FOR_EA until EA attaches; M7 fallback stands",
+   "erratum": "prereg MD render epoch fixed 1765560834 -> 1797094434 with inline ERRATUM (binding JSON always correct); AD-019 appended",
+   "push": "sandbox push FAILED verbatim (no credentials after recycle) — commits staged locally; PUSH BLOCKING for VPS bootstrap"
+  }
  }
 }

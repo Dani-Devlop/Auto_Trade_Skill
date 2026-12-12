@@ -51,5 +51,10 @@ data/universe/binance_vision/*.csv.gz
 data/forward/bars/
 data/forward/context/
 data/forward/trades/
+# 2I-PERSIST: broker-M1 stores + EA file-IPC dir stay VPS-local (status/log/manifest committed)
+data/forward/broker/
+data/forward/mt5/
 collector.log
 pusher.log
+forward_service.log
+bridge.log
