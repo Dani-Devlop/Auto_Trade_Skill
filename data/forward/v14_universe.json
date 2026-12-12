@@ -1,0 +1,92 @@
+{
+  "version": "2I-v14-forward-universe",
+  "note": "Forward collector universe. Symbol lists copied verbatim from scripts/p2b_universe.py constants (CRYPTO_T1/T2/T3, METALS proxy) \u2014 stdlib collector does not import pandas modules. Metals via COMEX futures proxy (Yahoo has no XAUUSD=X) \u2014 disclosed since 2B.",
+  "forward_start_source": "data/preregistration/prereg_v14.json:forward_start_utc",
+  "binance_1m": {
+    "t1_always": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "DOGEUSDT",
+      "LINKUSDT",
+      "AVAXUSDT",
+      "DOTUSDT"
+    ],
+    "t2_always": [
+      "LTCUSDT",
+      "BCHUSDT",
+      "TRXUSDT",
+      "TONUSDT",
+      "NEARUSDT",
+      "APTUSDT",
+      "SUIUSDT"
+    ],
+    "t3_liquidity_gated": [
+      "PEPEUSDT",
+      "WIFUSDT",
+      "SHIBUSDT",
+      "BONKUSDT",
+      "FLOKIUSDT"
+    ],
+    "t3_gate": {
+      "metric": "quoteVolume_24h_usdt",
+      "min": 5000000
+    }
+  },
+  "yahoo": {
+    "mapping": {
+      "CHFJPY=X": {
+        "engine_symbol": "CHFJPY",
+        "tfs": [
+          "1h",
+          "1d"
+        ]
+      },
+      "GC=F": {
+        "engine_symbol": "XAUUSD",
+        "tfs": [
+          "15m",
+          "1h",
+          "1d"
+        ],
+        "disclosure": "COMEX gold futures proxy for XAUUSD (p2b_universe METALS)"
+      },
+      "SI=F": {
+        "engine_symbol": "XAGUSD",
+        "tfs": [
+          "1h",
+          "1d"
+        ],
+        "disclosure": "COMEX silver futures proxy for XAGUSD (p2b_universe METALS)"
+      }
+    }
+  },
+  "cot_weekly": {
+    "engine_symbols": [
+      "XAUUSD",
+      "XAGUSD",
+      "CHFJPY"
+    ],
+    "via": "intel.fetchers.cot.fetch_symbol (TFF fin for FX, disaggregated for metals; years 2025,2026)",
+    "output": "data/forward/cot/cot_forward.json"
+  },
+  "poll": {
+    "binance_1m_every_s": 300,
+    "yahoo_15m_every_s": 900,
+    "yahoo_1h_every_s": 3600,
+    "yahoo_1d_every_s": 21600,
+    "cot_every_s": 21600,
+    "inter_call_sleep_s": 0.3,
+    "rate_limit": "honor HTTP 429/418 Retry-After; exponential backoff x2 capped 15min; failures logged verbatim"
+  },
+  "warmup_context": {
+    "bars": 600,
+    "per_tf_note": "pre-forward context bars for indicator warmup ONLY (EMA200 residual weight <= ~0.3% at 600 bars); context trades are NEVER counted (entry filter ts >= forward_start)",
+    "d1_warmup_days": 600,
+    "h1_multiplier": 4,
+    "h1_note": "h4 cells derive from h1 stores: 600 h4 warmup buckets need 2400 h1 context bars (collector fetches wu*h1_multiplier for h1 stores)"
+  }
+}

@@ -1190,5 +1190,41 @@
   ],
   "repair_note": "2H.X 2026-12-12: claim-vs-repo gaps at d757a9f repaired from committed sources only (AD-017 append, prereg .md render, mt5 evidence-status doc with tracers claim downgraded UNAVAILABLE-LOST, track_c log render, contract test added); suite re-verified",
   "recorded_by": "2H.X state-repair pass 2026-12-12 — task.md 2H.R0-R is the of-record log"
+ },
+ "phase2i_v14": {
+  "status": "STAGE-COMPLETE-AWAITING-OWNER-BOOTSTRAP",
+  "date": "2026-12-12",
+  "directive": "PHASE 2I v14 — VPS forward campaign (owner chose PATH A); bars/locks UNCHANGED",
+  "preregistration": {
+   "json": "data/preregistration/prereg_v14.json",
+   "forward_start_utc": "2026-12-12T16:53:54Z",
+   "forward_start_epoch_s": 1797094434,
+   "ad_ref": "AD-018",
+   "doc": "docs/preregistration_2I_v14.md",
+   "erratum": "epoch mis-stated 1765560834 in working file; caught by contract test; corrected BEFORE commit; no bar ever collected against wrong value"
+  },
+  "v0_connectivity": "OWNER-BOOTSTRAP (SSH blocked at auth layer: no ssh client; paramiko -> server demands publickey vs owner token-as-username NO key; raw TCP 2222 OK) — verbatim in task.md 2I.V0",
+  "scripts": [
+   "scripts/v14_collector.py",
+   "scripts/v14_pusher.py",
+   "scripts/v14_executor.py",
+   "scripts/v14_mt5_attempt.py"
+  ],
+  "counters": {
+   "forward_demo_trades": 0,
+   "forward_paper_trades": 0,
+   "research_trades": 0,
+   "historical_replays_total_all_phases": 8125655,
+   "forward_and_historical_never_summed": true
+  },
+  "track_a": "K=1 pullback_ma__p1__be1r_t__long @0.10% reaffirmed UNCHANGED; FORWARD data only",
+  "track_b": "AWAITING-OWNER-WORDS; owner v14 rule pre-registered verbatim (USE DEFAULTS = top-2 by PF among 38 v11 candidates) or two named families",
+  "track_c": "5 families on XAUUSD/XAGUSD/CHFJPY, research-only, target >=10,000",
+  "tests": "tests/test_v14.py 14 passed; full suite 290 GREEN; secret scan clean (1,080)",
+  "awaiting_owner": [
+   "run OWNER-BOOTSTRAP once per VPS session",
+   "Track B words (USE DEFAULTS or two names)"
+  ],
+  "recorded_by": "2I build pass 2026-12-12"
  }
 }
