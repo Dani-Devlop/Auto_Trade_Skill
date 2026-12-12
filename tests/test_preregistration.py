@@ -50,14 +50,29 @@ def test_track_a_contract():
     assert ids <= reg_ids
 
 
-def test_track_b_awaiting_owner_names():
+def test_track_b_active_on_owner_word_defaults():
+    # v13 prereg keeps its HISTORICAL awaiting state verbatim (never edited)
     d = _load(PR)
     assert d["track_b"]["candidate_slots"] == "AWAITING-OWNER-NAMES"
+    # registry ACTIVATED only by the owner word 'USE DEFAULTS' (v15 §0.2,
+    # effective 2026-12-13); selection mechanical from the committed table
     tb = _load(TB)
-    assert tb["status"] == "AWAITING-OWNER-NAMES"
-    assert len(tb["candidates"]) == 0
+    assert tb["version"] == "trackb-2I-v14-defaults"
+    assert tb["status"] == "ACTIVE"
     assert tb["slots_total"] == 2
+    assert tb["slots_filled"] == 2
+    assert tb["candidates"] == ["squeeze_break__p1__mm__long",
+                                "vol_breakout_lowvol__p0__R3__long"]
+    assert tb["forward_demo_trades"] == 0
     assert "PROMOTE RELAXED" in tb["live_gate"]
+    act = _load(ROOT / "data" / "preregistration" / "prereg_v14_trackb_defaults.json")
+    assert "USE DEFAULTS" in act["owner_words_verbatim"]["effective_now"]["words"]
+    assert "top-2 families by PF" in act["owner_words_verbatim"]["effective_now"]["words"]
+    assert act["forward_start_unchanged"]["epoch_s"] == 1797094434
+    assert act["registry"]["slots_filled"] == 2
+    assert act["counters_at_activation"]["forward_demo_trades"] == 0
+    assert act["counters_at_activation"]["historical_replays_total_all_phases"] == 8125655
+    assert "Strictest-governs" in act["bar_resolution"]["resolution"]
 
 
 def test_track_c_never_enters_pass_set():
