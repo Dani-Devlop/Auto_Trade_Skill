@@ -8,6 +8,10 @@ history), push, and deliver §2 reports via alerts.reporter (§T contract):
 every 2h of runtime, daily, per-1k forward/research trades, and a final
 report on graceful stop. Secrets never echoed; .env never staged.
 
+2I-PERSIST: the whitelist also carries the persistent-service heartbeat
+(scripts/forward_execution.py, systemd ats-forward.service) and the
+DATA-ONLY MT5-bridge status (scripts/v14_mt5_bridge.py).
+
 Usage:
   python3 scripts/v14_pusher.py --every 300 --resume
   python3 scripts/v14_pusher.py --every 300 --once   (tests / dry-run with --dry-run)
@@ -37,6 +41,11 @@ WHITELIST = [
     "data/forward/cot/cot_forward.json",
     "data/forward/cot/cot_merged_v10.json",
     "data/forward/reports/",
+    # 2I-PERSIST: service + MT5-bridge status reach GitHub so the agent can
+    # orchestrate via artifacts (raw broker/bars stores stay VPS-local per V1)
+    "data/forward/forward_service_heartbeat.json",
+    "data/forward/mt5_bridge_status.json",
+    "data/forward/mt5_ingest_log.jsonl",
 ]
 
 

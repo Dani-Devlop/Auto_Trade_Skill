@@ -5,7 +5,13 @@
 > Enforced by `tests/test_v14.py`. Bars/locks UNCHANGED; no self-relaxation;
 > no book re-learning; AD-017 (no retroactive pre-registration) applies.
 
-- **forward_start (binding):** `2026-12-12T16:53:54Z` (epoch 1765560834)
+- **forward_start (binding):** `2026-12-12T16:53:54Z` (epoch 1797094434)
+  > ERRATUM (2026-12-13, recorded at 2I-PERSIST): this render line was committed
+  > at 1736cc2 still showing the stale digit string `1765560834` (2025-dated
+  > transcription typo). The BINDING artifact `data/preregistration/prereg_v14.json`
+  > always carried `1797094434` (verified every run by `tests/test_v14.py
+  > :: test_prereg_v14_structure` epoch==timegm). Render corrected; prereg
+  > semantics, window and bars/locks UNCHANGED (AD-017 intact).
 - **rule:** any bar with `ts >= forward_start` is FORWARD. Historical 8,125,655 real replays are NEVER summed with forward counters (separate counters).
 
 ## V0 connectivity (recorded verbatim, masked)
