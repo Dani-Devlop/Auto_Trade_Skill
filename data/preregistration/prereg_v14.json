@@ -1,0 +1,90 @@
+{
+  "version": "2I-v14",
+  "phase": "2I \u2014 VPS FORWARD CAMPAIGN (owner chose PATH A)",
+  "preregistered_utc": "2026-12-12T16:53:54Z",
+  "committed_before_any_forward_bar_used": true,
+  "ad_ref": "AD-017 (no retroactive pre-registration), AD-016 (exact-walk DD, rung semantics), AD-018 (this record, appended to docs/decisions.md)",
+  "forward_start_rule": "forward_start = forward_start_utc in THIS file, committed BEFORE any forward bar is used. Any bar with ts >= forward_start_utc is FORWARD. Historical 8,125,655 real replays are NEVER summed with forward counters (separate counters, AD-017).",
+  "forward_start_utc": "2026-12-12T16:53:54Z",
+  "forward_start_epoch_s": 1797094434,
+  "mt5_route": {
+    "v0_mode": "OWNER-BOOTSTRAP",
+    "v0_evidence": "sandbox SSH blocked at auth layer, verbatim: try 1 'ssh: No such file or directory' (no client in sandbox); try 2 paramiko 5.1.0 'BadAuthenticationType; allowed types: [publickey]' vs owner config 'token-as-username, NO password/SSH key'. Raw TCP to ssh.instabox.sh:2222 SUCCEEDED (egress open). Bounded 2 tries exhausted; never faked.",
+    "v4_on_vps": "scripts/v14_mt5_attempt.py runs ON the VPS after owner bootstrap: bounded 3 wine variants -> Xvfb -> mt5setup /auto -> login demo -> AgentBridge EA -> assertions (demo mode, balance 3000, leverage 100, hedging) -> cost_model_broker.json. If protector aborts (known sandbox-class behavior): M7 verbatim log; campaign continues via V3 collector with crypto measured costs + FX v10 ASSUMED-TYPICAL + 2x sensitivity disclosed.",
+    "demo_credentials": "in owner .env (MT5_*), never committed; demo server MetaQuotes-Demo only; real-demo orders forbidden until pass-set>0 AND owner words CONNECT MT5 (V8)"
+  },
+  "track_a": {
+    "source_of_record": "data/preregistration/prereg_v13.json (track_a block reaffirmed UNCHANGED)",
+    "K": 1,
+    "family_id": "pullback_ma__p1__be1r_t__long",
+    "rung_frac": 0.001,
+    "user_cap_frac": 0.01,
+    "trade_selection_basis": "engine RISK stays 0.01 for LEV_CAP selection (AD-016/lesson #7, Amendment A); rung 0.10% applies to SIZING/equity walk only",
+    "cells": [
+      "V10-017850",
+      "V10-017900",
+      "V10-017853"
+    ],
+    "bar": "FULL B6 bar UNCHANGED (WR>=0.55, PF>=1.5, DD<=15 at rung, costs incl + 2x, >=200 occ, >=2 syms, >=2 regs) \u2014 evaluated on FORWARD data only (V6)",
+    "N_confirm": 1,
+    "dsr_rule": "PSR at N=1 on FORWARD returns only; historical DSR at N=1 forbidden (AD-017)",
+    "live_gate": "owner words CONNECT LIVE / AUTONOMOUS LIVE per ladder; Track A pass-set only",
+    "retirement_conditions_source": "prereg_v13.json track_a.retirement_conditions (R1-R6) UNCHANGED"
+  },
+  "track_b": {
+    "status": "AWAITING-OWNER-WORDS",
+    "K": 2,
+    "owner_preauthorized_rule_verbatim": "USE DEFAULTS = top-2 by PF among the 38 v11 candidates, disclosed",
+    "owner_alternative": "owner names two families explicitly",
+    "selection_activation": "ONLY on owner words USE DEFAULTS or two named families (V9 accepted words). The selection RULE (not the candidates) is pre-registered HERE, before the forward window starts; activation is mechanical from the committed v11 artifact (docs/reports/phase2f_sizing.md proposal table), zero agent judgment, fully disclosed at activation.",
+    "window_note": "AD-017 is satisfied: the selection rule + window are committed BEFORE any forward bar is used for Track B; no retroactive pre-registration (the rule existed before the bars; no historical trade can be re-labeled forward).",
+    "bar": "RELAX WR40 (WR>=40, R:R>=3, PF>=1.5, DD<=15 at chosen rung, costs incl, >=200 occ, >=2 syms, >=2 regs) at owner-chosen rung; N_confirm=2; DSR at N=2 on FORWARD returns only",
+    "live_gate": "owner words PROMOTE RELAXED only; separate relaxed registry; never mixed with Track A",
+    "candidates": [],
+    "registry_file": "data/preregistration/trackb_registry.json (slots_total 2, slots_filled 0)"
+  },
+  "track_c": {
+    "type": "research-only",
+    "universe_families": [
+      "squeeze_break__p1__mm__long",
+      "vol_breakout_lowvol__p0__R3__long",
+      "sr_test_hold__p1__be1r_t__long",
+      "profile_extreme_fade__p1__be1r_t__long",
+      "round_number_fade__p0__be1r_t__long"
+    ],
+    "symbols": [
+      "XAUUSD",
+      "XAGUSD",
+      "CHFJPY"
+    ],
+    "never_enters_pass_set": true,
+    "target": ">=10,000 forward research trades (learning loop; zero execution rights)",
+    "log_file": "docs/research/track_c_log.md"
+  },
+  "semantics": {
+    "engine": "v10_battery UNCHANGED (primitives, indicators, session/regime masks, replay, gate_filter, cost application) \u2014 forward series assembled from collector stores with the SAME column contract; WARMUP=600 pre-forward context bars (per TF; d1 600 days) for indicator convergence, disclosed BEFORE forward start; counted trades require entry ts_in >= forward_start_epoch_s",
+    "h4_derivation": "UTC left-closed 14400s buckets OHLCV first/max/min/last/sum \u2014 byte-identical rule to historical scripts/p2d_histdata.py resample('4h', label='left', closed='left')",
+    "cgate_cot": "historical cot_history_v10.json merged with collector's forward COT store (data/forward/cot/) before CostEngine construction \u2014 same cot_z code; absent/stale currency carries last known z (identical bisect semantics, disclosed)",
+    "dd": "exact equity walk at rung on $3,000 (AD-016); linear scaling forbidden for DD legs",
+    "portfolio_sim": "limits 3/7 (max 3 concurrent symbol-level positions, max 7 new entries per UTC day), pause after 3 consecutive losses (resume next UTC day), kill-switch at DD>15% at rung (halt + flag), post-mortem record for EVERY loss"
+  },
+  "sources": {
+    "crypto": "Binance REST /api/v3/klines 1m, T1/T2 always + T3 gated quoteVolume>=5e6 USDT/24h",
+    "fx_metals": "Yahoo chart API 15m/1h/1d (CHFJPY=X, GC=F, SI=F; COMEX proxy disclosed)",
+    "cot": "CFTC TFF fin (FX) + disaggregated (metals) weekly via intel fetcher; legacy fut_txt 404 documented"
+  },
+  "costs": "v10 ASSUMED-TYPICAL model (data/universe/cost_model_v10.json) + 2x-cost sensitivity on every evaluation until cost_model_broker.json exists (only via successful V4/M6); crypto funding measured where available",
+  "counters": {
+    "forward_demo_trades": 0,
+    "forward_paper_trades": 0,
+    "historical_replays_total_all_phases": 8125655,
+    "forward_and_historical_never_summed": true,
+    "note": "forward_demo_trades increments ONLY on real demo orders via MT5 (forbidden until pass-set>0 AND owner words CONNECT MT5); forward_paper_trades = VPS paper execution on forward bars (research mode, V8)"
+  },
+  "honesty": [
+    "pause gaps logged verbatim and backfilled via Binance REST / Yahoo after resume (still forward); backfill ranges never fabricated",
+    "no bar lowering; no self-relaxation; adaptations only within user locks, else proposals to owner",
+    "every number traces to artifact (path + run id + sha256)",
+    "owner words accepted: USE DEFAULTS / Track B names / CONNECT MT5 / CONNECT LIVE / PROMOTE RELAXED / STOP CAMPAIGN"
+  ]
+}

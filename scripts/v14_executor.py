@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""2I-v14 FORWARD EXECUTOR (V5) — paper engine on VPS, research mode.
+
+Runs the PRE-REGISTERED Track A cells (+ Track B when owner words arrive,
+Track C research universe) through the UNCHANGED v10 engine pipeline over
+FORWARD bars only (ts >= prereg_v14.json:forward_start_utc), with a
+pre-forward warmup context (600 bars) for indicator convergence. Counted
+trades require entry ts_in >= forward_start (warmup trades NEVER counted —
+AD-017). Engine RISK stays 0.01 (trade-selection basis, Amendment A);
+the 0.10% rung applies to SIZING/equity walk only.
+
+Deterministic + idempotent: the whole forward window is recomputed each run
+(same code path as v10/v11/v13 evidence); checkpoints track ingestion, not
+trade state, so re-runs cannot drift. Counters are recomputed from the full
+accepted set each run (never incremented across runs).
+
+Counters: forward_paper_trades (Track A+B, VPS paper = research, V8) and
+research_trades (Track C) — NEVER summed with the historical 8,125,655
+replays; forward_demo_trades stays 0 (no MT5 demo connection).
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import pathlib
+import sys
+import time
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+_SCRIPT_ROOT = ROOT  # historical engine data always read from the script's repo
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import v10_battery as vb  # noqa: E402
+import p2b_primitives as prim  # noqa: E402
+
+FWD = ROOT / "data" / "forward"
+DEMO_EQUITY = 3000.0
+DAY = 86400
+LIMITS = {"max_concurrent_symbols": 3, "max_entries_per_utc_day": 7,
+          "pause_after_consecutive_losses": 3,
+          "kill_switch_dd_pct_at_rung": 15.0}
+TRACK_A_IDS = ["V10-017850", "V10-017900", "V10-017853"]
+TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
+                "sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
+                "round_number_fade__p0__be1r_t__long"]
+TRACK_C_SYMS = ["XAUUSD", "XAGUSD", "CHFJPY"]
+
+
+def log(m):
+    print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), m, flush=True)
+
+
+def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int) -> dict | None:
+    """Assemble warmup + forward bars from collector stores (same column
+    contract as vb.load_series; h4 derived from h1 with the historical
+    UTC left-closed 14400s rule; strictly increasing ts)."""
+    ctx_dir, bars_dir = FWD / "context", FWD / "bars"
+    raw: list[list[float]] = []
+    if tf == "h4":  # derived from h1 stores (historical resample rule)
+        src_tf, bucket = "h1", 14400
+        files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, src_tf))) +
+                 sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, src_tf))))
+    else:
+        files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, tf))) +
+                 sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, tf))))
+    if not files:
+        return None
+    for p in files:
+        try:
+            with gzip.open(p, "rt") as fh:
+                next(fh)
+                for line in fh:
+                    a = line.strip().split(",")
+                    if len(a) >= 6:
+                        raw.append([float(x) for x in a[:6]])
+        except Exception as e:  # noqa: BLE001
+            log("store read FAIL %s: %s (verbatim)" % (p.name, e))
+    if tf == "h4":
+        agg: dict[int, list] = {}
+        for r in raw:
+            b = int(r[0]) // bucket * bucket
+            e = agg.get(b)
+            if e is None:
+                agg[b] = [r[1], r[2], r[3], r[4], r[5]]
+            else:
+                e[1] = max(e[1], r[2]); e[2] = min(e[2], r[3]); e[3] = r[4]; e[4] += r[5]
+        raw = [[b] + v for b, v in sorted(agg.items())]
+    arr = np.array(raw, dtype=np.float64) if raw else np.zeros((0, 6))
+    if arr.size:
+        arr = arr[np.argsort(arr[:, 0], kind="stable")]
+        keep = np.ones(len(arr), dtype=bool)
+        keep[1:] = np.diff(arr[:, 0]) > 0
+        arr = arr[keep]
+    if len(arr) <= warmup:
+        return None
+    ctx = arr[arr[:, 0] < fwd_start][-warmup:]
+    fwd = arr[arr[:, 0] >= fwd_start]
+    if len(fwd) < 2:
+        return None
+    use = np.vstack([ctx, fwd]) if len(ctx) else fwd
+    o, h, l, c, v, ts = use[:, 1], use[:, 2], use[:, 3], use[:, 4], use[:, 5], use[:, 0]
+    return {"ts": ts.astype(np.int64), "o": o, "h": h, "l": l, "c": c,
+            "v": np.maximum(v, 0.0), "n": int(len(ts)), "symbol": symbol, "tf": tf,
+            "n_forward": int(len(fwd))}
+
+
+def merged_cot_file() -> pathlib.Path:
+    """historical cot_history_v10.json + collector forward COT (raw net series,
+    engine cot_z recomputes z identically) -> data/forward/cot/cot_merged_v10.json
+    (historical side always read from the SCRIPT repo, not --root)"""
+    hist = json.loads((_SCRIPT_ROOT / "data" / "universe" / "cot_history_v10.json").read_text())
+    series = {k: list(v) for k, v in hist.get("series", {}).items()}
+    fpath = FWD / "cot" / "cot_forward.json"
+    added = 0
+    if fpath.exists():
+        fwd = json.loads(fpath.read_text())
+        contract_of = {v: k for k, v in vb.PAIR2COT.items()}
+        for sym, rec in fwd.items():
+            cur = contract_of.get(sym.upper())
+            if not cur or rec.get("status") != "ok":
+                continue
+            seen = {r["d"] for r in series.get(cur, [])}
+            for r in rec.get("series", []):
+                d = r.get("date")
+                if d and d not in seen and r.get("net") is not None:
+                    series.setdefault(cur, []).append({"d": d, "net": r["net"]})
+                    added += 1
+    for cur in series:
+        series[cur] = sorted(series[cur], key=lambda r: r["d"])
+    out = FWD / "cot" / "cot_merged_v10.json"
+    out.write_text(json.dumps({"series": series}, indent=1) + "\n")
+    log("COT merge: +%d forward weeks -> %s" % (added, out.relative_to(ROOT)))
+    return out
+
+
+def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
+    scens, meta = [], {"track_a": [], "track_b": [], "track_c": []}
+    reg = {s["id"]: s for s in vb.load_registry()}
+    for sid in TRACK_A_IDS:
+        if sid in reg:
+            scens.append(reg[sid]); meta["track_a"].append(sid)
+    if trackb.get("status") == "ACTIVE" and trackb.get("candidates"):
+        for fam in trackb["candidates"]:
+            for s in reg.values():
+                if s.get("family_id") == fam and s.get("symbol") in TRACK_C_SYMS:
+                    scens.append(s); meta["track_b"].append(s["id"])
+    for fam in TRACK_C_FAMS:
+        for s in reg.values():
+            if s.get("family_id") == fam and s.get("symbol") in TRACK_C_SYMS:
+                scens.append(s); meta["track_c"].append(s["id"])
+    return scens, meta
+
+
+def pool_metrics(A: np.ndarray, rung: float) -> dict:
+    pnl = A[:, 7]
+    n = len(pnl)
+    wr = float((pnl > 0).mean()) if n else 0.0
+    gw = pnl[pnl > 0].sum()
+    gl = abs(pnl[pnl <= 0].sum())
+    pf = float(gw / gl) if gl > 0 else (999.0 if gw > 0 else 0.0)
+    eq = np.empty(n + 1); eq[0] = DEMO_EQUITY
+    for i in range(n):
+        eq[i + 1] = eq[i] * (1 + rung * pnl[i])
+    peak = np.maximum.accumulate(eq)
+    dd = float(((peak - eq) / peak).max()) * 100 if n else 0.0
+    return {"n": n, "wr": round(wr, 4), "pf": round(min(pf, 999), 4),
+            "exp_R": round(float(pnl.mean()), 4) if n else 0.0,
+            "dd_pct_at_rung_3k": round(dd, 2),
+            "final_equity_3k": round(float(eq[-1]), 2)}
+
+
+def portfolio_sim(A: np.ndarray, symbols_by_sid: dict, sids: list, rung: float) -> dict:
+    """V5 execution constraints on the pooled forward trade set (paper sim).
+    Input rows: metrics_and_save schema (ts_in c0, net_r c7, ts_out c10)."""
+    order = np.argsort(A[:, 0], kind="stable")
+    acc, rej, losses_streak, pause_until = [], [], 0, -1
+    open_pos: dict[str, int] = {}
+    day_counts: dict[int, int] = {}
+    eq, kill, kill_ts = DEMO_EQUITY, False, None
+    peak = DEMO_EQUITY
+    for i in order:
+        ts_in = int(A[i, 0]); ts_out = int(A[i, 10]); net_r = float(A[i, 7])
+        sid = sids[i]
+        sym = symbols_by_sid.get(sid, sid)
+        day = ts_in // DAY
+        if kill:
+            rej.append({"ts_in": ts_in, "sid": sid, "reason": "kill_switch"}); continue
+        if ts_in < pause_until:
+            rej.append({"ts_in": ts_in, "sid": sid, "reason": "pause_3loss"}); continue
+        if len(open_pos) >= LIMITS["max_concurrent_symbols"]:
+            rej.append({"ts_in": ts_in, "sid": sid, "reason": "concurrent_cap"}); continue
+        if day_counts.get(day, 0) >= LIMITS["max_entries_per_utc_day"]:
+            rej.append({"ts_in": ts_in, "sid": sid, "reason": "daily_cap"}); continue
+        acc.append(i)
+        day_counts[day] = day_counts.get(day, 0) + 1
+        open_pos = {s: t for s, t in open_pos.items() if t > ts_in}
+        open_pos[sym] = max(open_pos.get(sym, 0), ts_out)
+        eq *= (1 + rung * net_r)
+        peak = max(peak, eq)
+        dd = (peak - eq) / peak * 100
+        if net_r <= 0:
+            losses_streak += 1
+            if losses_streak >= LIMITS["pause_after_consecutive_losses"]:
+                pause_until = (day + 1) * DAY
+                losses_streak = 0
+        else:
+            losses_streak = 0
+        if dd > LIMITS["kill_switch_dd_pct_at_rung"]:
+            kill, kill_ts = True, ts_in
+    idx = np.array(sorted(acc), dtype=int)
+    Aacc = A[idx] if len(idx) else A[:0]
+    pm = pool_metrics(Aacc, rung)
+    pm.update({"rejected": len(rej), "kill_switch": kill, "kill_switch_ts": kill_ts,
+               "limits": LIMITS,
+               "rejection_reasons": {r: sum(1 for x in rej if x["reason"] == r)
+                                     for r in {x["reason"] for x in rej}}})
+    postmortems = [{"ts_in": int(A[i, 0]), "ts_out": int(A[i, 10]), "sid": sids[i],
+                    "net_r": round(float(A[i, 7]), 4), "hold": int(A[i, 8]),
+                    "cost_frac": round(float(A[i, 5]), 8)}
+                   for i in idx if A[i, 7] <= 0]
+    return {"portfolio": pm, "accepted_idx": idx.tolist(), "postmortems": postmortems}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true")
+    ap.add_argument("--root", default=None)
+    a = ap.parse_args()
+    if a.root:
+        global ROOT, FWD
+        ROOT = pathlib.Path(a.root); FWD = ROOT / "data" / "forward"
+    prereg = json.loads((ROOT / "data" / "preregistration" / "prereg_v14.json").read_text())
+    fwd_start = int(prereg["forward_start_epoch_s"])
+    rung = float(prereg["track_a"]["rung_frac"])
+    warmup = int(json.loads((ROOT / "data" / "forward" / "v14_universe.json")
+                            .read_text())["warmup_context"]["bars"])
+    uni = json.loads((ROOT / "data" / "forward" / "v14_universe.json").read_text())
+    warmup_d1 = int(uni["warmup_context"]["d1_warmup_days"])
+    trackb = json.loads((ROOT / "data" / "preregistration" / "trackb_registry.json").read_text())
+
+    # forward COT merged BEFORE CostEngine construction (same cot_z code)
+    vb.COT = merged_cot_file()
+    vb.TRADES = FWD / "trades"
+    vb.TRADES.mkdir(parents=True, exist_ok=True)
+    ce = vb.CostEngine()
+    vb.FUND_P90.clear()
+    for sym, d in ce.funding.items():
+        rates = d[1]
+        vb.FUND_P90[sym] = float(np.percentile(np.abs(rates), 90)) if rates else 0.0
+    f = json.loads(vb.FUND.read_text())
+    ce.funding = {}
+    for sym, d in f.get("symbols", {}).items():
+        ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
+
+    scens, meta = select_scenarios(trackb)
+    log("v14 executor: %d scenarios (A %d / B %d / C %d), forward_start=%s, warmup=%d"
+        % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_c"]),
+           prereg["forward_start_utc"], warmup))
+    cells_fh = open(FWD / "cells_v14.jsonl", "a")
+    pools = {"track_a": [], "track_b": [], "track_c": []}  # track -> list of (sid, sym, A)
+    pool_row = []  # (track, sid, sym, row)
+    series_cache: dict = {}
+    done_sigs = set()
+    for scen in scens:
+        sym, tf = scen["symbol"], scen["tf"]
+        s = load_forward_series(sym, tf, fwd_start, warmup)
+        row = {"scenario": scen["id"], "symbol": sym, "tf": tf,
+               "family_id": scen["family_id"], "forward_bars": (s or {}).get("n_forward", 0)}
+        if s is None:
+            row.update({"n": 0, "note": "insufficient forward/context bars yet"})
+            cells_fh.write(json.dumps(row) + "\n"); continue
+        ind = vb.indicators(s)
+        d1 = None
+        if scen.get("bias") == "d1":
+            d1 = load_forward_series(sym, "d1", fwd_start, min(warmup_d1, 2000))
+        bias = vb.d1_bias_map(s, d1)
+        P = dict(scen["params"]); P["_tf"] = tf
+        fn = prim.PRIMITIVES.get(scen["primitive"])
+        if fn is None:
+            row.update({"n": 0, "error": "unknown_primitive"})
+            cells_fh.write(json.dumps(row) + "\n"); continue
+        try:
+            sig = fn(s["o"], s["h"], s["l"], s["c"], s["v"], s["ts"], P, ind)
+        except Exception as exc:  # noqa: BLE001
+            row.update({"n": 0, "error": "%s: %s" % (type(exc).__name__, exc)})
+            cells_fh.write(json.dumps(row) + "\n"); continue
+        sig.setdefault("flags", {})["primitive"] = scen["primitive"]
+        dirr = vb.apply_masks(s, scen, sig, ind, ce, bias)
+        mm = vb.measured_move_target(s) if scen["exit_family"] == "mm" else None
+        trades = vb.replay_fast(s, dirr, sig.get("stop", np.zeros(s["n"])),
+                                sig.get("flags", {}), scen["exit_family"], ind, mm)
+        trades = vb.gate_filter(ce, scen, trades)
+        # FORWARD FILTER (AD-017): warmup-entry trades are NEVER counted
+        n_raw = len(trades)
+        trades = [t for t in trades if t[0] >= fwd_start]
+        m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=len(trades) >= 30)
+        m["trades_raw_window"] = n_raw
+        m["trades_forward"] = len(trades)
+        m["forward_start_utc"] = prereg["forward_start_utc"]
+        row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
+                                          "expectancy_R", "max_dd_pct", "trades_file")})
+        row["trades_forward"] = len(trades)
+        cells_fh.write(json.dumps(row) + "\n")
+        if m.get("n") and m.get("trades_file") and len(trades):
+            A = np.load(vb.TRADES / m["trades_file"])["trades"]
+            track = ("track_a" if scen["id"] in TRACK_A_IDS else
+                     "track_b" if scen["id"] in meta["track_b"] else "track_c")
+            pools[track].append((scen["id"], sym, A))
+    cells_fh.close()
+
+    counters_path = FWD / "counters.json"
+    prev = json.loads(counters_path.read_text()) if counters_path.exists() else {}
+    out = {"version": "2I-v14", "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "forward_start_utc": prereg["forward_start_utc"],
+           "forward_demo_trades": 0,
+           "historical_replays_total_all_phases": 8125655,
+           "forward_and_historical_never_summed": True,
+           "track_b_status": trackb.get("status"),
+           "scenarios_meta": meta,
+           "postmortems_path": "data/forward/postmortems_v14.jsonl"}
+    # Track A+B pooled portfolio sim (execution constraints, paper)
+    exec_rows = pools["track_a"] + pools["track_b"]
+    A_exec = np.vstack([A for _, _, A in exec_rows]) if exec_rows else np.zeros((0, 14))
+    sids_exec = [sid for _, sid, A in exec_rows for _ in A]
+    pool_sym = {sid: sym for sid, sym, _ in exec_rows}
+    sim = portfolio_sim(A_exec, pool_sym, sids_exec, rung) if len(A_exec) else {
+        "portfolio": {"n": 0}, "accepted_idx": [], "postmortems": []}
+    out["forward_paper_trades"] = int(sim["portfolio"].get("n", 0))
+    out["forward_execution"] = {"mode": "PAPER (research, V8)",
+                                "rung_frac": rung, "trade_selection_basis": "RISK 0.01 (Amendment A)",
+                                **sim["portfolio"]}
+    # Track C research pool
+    A_c = (np.vstack([A for _, _, A in pools["track_c"]])
+           if pools["track_c"] else np.zeros((0, 14)))
+    cmet = pool_metrics(A_c, rung) if len(A_c) else {"n": 0}
+    out["research_trades"] = int(cmet.get("n", 0))
+    out["track_c_metrics"] = cmet
+    out["target_research_trades"] = 10000
+    with open(FWD / "postmortems_v14.jsonl", "a") as fh:
+        for p in sim.get("postmortems", []):
+            fh.write(json.dumps(p, sort_keys=True) + "\n")
+    counters_path.write_text(json.dumps(out, indent=1) + "\n")
+    log("counters: forward_paper_trades=%d research_trades=%d (demo 0; historical 8,125,655 never summed)"
+        % (out["forward_paper_trades"], out["research_trades"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
