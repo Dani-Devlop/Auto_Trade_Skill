@@ -1192,7 +1192,7 @@
   "recorded_by": "2H.X state-repair pass 2026-12-12 — task.md 2H.R0-R is the of-record log"
  },
  "phase2i_v14": {
-  "status": "PERSIST-BUILD-COMPLETE-AWAITING-PUSH-AND-BOOTSTRAP",
+  "status": "TRACKB-ACTIVE-EA-COMMITTED-AWAITING-PUSH-AND-BOOTSTRAP",
   "date": "2026-12-13",
   "directive": "PHASE 2I v14 — VPS forward campaign (owner chose PATH A); bars/locks UNCHANGED",
   "preregistration": {
@@ -1242,6 +1242,26 @@
    "bridge": "DATA-ONLY broker M1 into data/forward/broker/ (isolated from executor series); WAITING_FOR_EA until EA attaches; M7 fallback stands",
    "erratum": "prereg MD render epoch fixed 1765560834 -> 1797094434 with inline ERRATUM (binding JSON always correct); AD-019 appended",
    "push": "sandbox push FAILED verbatim (no credentials after recycle) — commits staged locally; PUSH BLOCKING for VPS bootstrap"
-  }
+  },
+  "track_b_defaults": {
+   "owner_word": "USE DEFAULTS (v15 §0.2, effective 2026-12-13)",
+   "registry": "data/preregistration/trackb_registry.json (trackb-2I-v14-defaults, ACTIVE 2/2)",
+   "activation_record": "data/preregistration/prereg_v14_trackb_defaults.json",
+   "selector": "scripts/v14_trackb_defaults_select.py (committed mechanical selector)",
+   "candidates": [
+    "squeeze_break__p1__mm__long (PF 2.4536, scen V10-022226, min_btl 187)",
+    "vol_breakout_lowvol__p0__R3__long (PF 2.2706, scen V10-026133, min_btl 119)"
+   ],
+   "evaluation": "strictest-governs: full B6 bar on FORWARD data only, DSR/PSR at N_confirm=3 (owner v14 Track B DECISION + v15 §6.1); pre-registered RELAX WR40/N=2 text stays attached to the RELAXED registry path only (PROMOTE RELAXED); prereg_v14.json never edited (AD-017)",
+   "executor_cells": "3 track_a + 14 track_b + 18 track_c, one attribution per scenario (B>C precedence, seen-guard fix prevents double-count)",
+   "forward_stores_at_activation": "empty (bars/context/trades/cot/broker 0 files; counters 0/0/0; VPS not bootstrapped)"
+  },
+  "ea": {
+   "file": "mt5/AgentBridge.mq5",
+   "contract": "v14_mt5_bridge.py file-IPC: M1_<BROKERSYM>.csv (ts,o,h,l,c,v closed bars append-only) + bridge_alive.json + commands -> results+sha256",
+   "status": "AUTHORED-UNTESTED (never compiled/attached; compile on VPS under wine, bounded <=3 variants; M7 fallback stands; bridge verdict WAITING_FOR_EA until attach)",
+   "no_order_code": "verified by tests/test_v14_trackb_defaults.py (comments stripped before scan)"
+  },
+  "push_note": "owner supplied fresh GH_TOKEN 2026-12-13; push e674671 + this commit pending; author==committer==Dani-Devlop API-verified after push"
  }
 }

@@ -217,4 +217,6 @@ def test_state_counters_untouched():
     assert c["research_trades"] == 0
     assert c["historical_replays_total_all_phases"] == 8125655
     assert c["forward_and_historical_never_summed"] is True
-    assert rec["status"].startswith("PERSIST-BUILD-COMPLETE")
+    # status progressed 2026-12-13: Track B activated on owner word +
+    # EA authored; counters block above is the binding pin, unchanged
+    assert rec["status"].startswith(("PERSIST-BUILD-COMPLETE", "TRACKB-ACTIVE-EA-COMMITTED"))

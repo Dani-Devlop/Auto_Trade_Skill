@@ -137,20 +137,30 @@ def merged_cot_file() -> pathlib.Path:
 
 
 def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
+    """One attribution per scenario, precedence A > B > C (no double-count).
+    The two DEFAULTS families are also TRACK_C_FAMS members, so the seen-guard
+    is REQUIRED once the registry is ACTIVE (14 overlapping cells at
+    activation): without it the same scenario object entered `scens` twice
+    and its trades would land in both the track_b and track_c pools."""
     scens, meta = [], {"track_a": [], "track_b": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
+    seen: set[str] = set()
     for sid in TRACK_A_IDS:
         if sid in reg:
-            scens.append(reg[sid]); meta["track_a"].append(sid)
+            scens.append(reg[sid]); meta["track_a"].append(sid); seen.add(sid)
     if trackb.get("status") == "ACTIVE" and trackb.get("candidates"):
         for fam in trackb["candidates"]:
             for s in reg.values():
+                if s["id"] in seen:
+                    continue
                 if s.get("family_id") == fam and s.get("symbol") in TRACK_C_SYMS:
-                    scens.append(s); meta["track_b"].append(s["id"])
+                    scens.append(s); meta["track_b"].append(s["id"]); seen.add(s["id"])
     for fam in TRACK_C_FAMS:
         for s in reg.values():
+            if s["id"] in seen:
+                continue
             if s.get("family_id") == fam and s.get("symbol") in TRACK_C_SYMS:
-                scens.append(s); meta["track_c"].append(s["id"])
+                scens.append(s); meta["track_c"].append(s["id"]); seen.add(s["id"])
     return scens, meta
 
 

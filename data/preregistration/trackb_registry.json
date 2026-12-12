@@ -1,14 +1,28 @@
 {
-  "version": "trackb-2H-v13",
-  "bar": "RELAX WR40 (WR>=40, R:R>=3, PF>=1.5, DD<=15 at chosen rung, costs incl, >=200 occ, >=2 syms, >=2 regs)",
-  "N_confirm": 2,
-  "dsr_rule": "DSR at N=2 on FORWARD returns only",
-  "candidates": [],
-  "slots_total": 2,
-  "slots_filled": 0,
-  "status": "AWAITING-OWNER-NAMES",
-  "reason": "v13 instruction says 'K=2 owner-named high-R candidates @ chosen rung' but names no candidates. The agent does not self-select into a live-reachable track. Owner to name 2 families (from docs/reports/phase2f_sizing.md proposal table or any other).",
-  "requested_owner_words": ["PROMOTE RELAXED (only after forward bar pass)", "candidate names"],
-  "forward_demo_trades": 0,
-  "live_gate": "owner words PROMOTE RELAXED only; never auto-live; never mixed with Track A"
+ "version": "trackb-2I-v14-defaults",
+ "bar": "RELAX WR40 (WR>=40, R:R>=3, PF>=1.5, DD<=15 at chosen rung, costs incl, >=200 occ, >=2 syms, >=2 regs)",
+ "N_confirm": 2,
+ "dsr_rule": "DSR at N=2 on FORWARD returns only",
+ "candidates": [
+  "squeeze_break__p1__mm__long",
+  "vol_breakout_lowvol__p0__R3__long"
+ ],
+ "slots_total": 2,
+ "slots_filled": 2,
+ "status": "ACTIVE",
+ "reason": "owner word 'USE DEFAULTS' effective 2026-12-13 (v15 §0.2, quoted verbatim in prereg_v14_trackb_defaults.json owner_words_verbatim.effective_now); mechanical top-2-by-PF selection from the COMMITTED 38-row table via scripts/v14_trackb_defaults_select.py, zero agent judgment; activated BEFORE any forward bar exists (forward stores empty at activation).",
+ "requested_owner_words": [
+  "PROMOTE RELAXED (only after forward bar pass)",
+  "candidate names"
+ ],
+ "forward_demo_trades": 0,
+ "live_gate": "owner words PROMOTE RELAXED only; never auto-live; never mixed with Track A",
+ "selection_rule_history": "v13 instruction says 'K=2 owner-named high-R candidates @ chosen rung' but names no candidates. The agent does not self-select into a live-reachable track. Owner to name 2 families (from docs/reports/phase2f_sizing.md proposal table or any other).",
+ "activation_record": "data/preregistration/prereg_v14_trackb_defaults.json",
+ "activated_utc": "2026-12-12T19:52:05Z",
+ "evaluation_bar_strictest_governs": {
+  "effective": "full B6 bar cost-inclusive on FORWARD data only, DSR/PSR at N_confirm=3 (owner v14 Track B DECISION + v15 §6.1, quoted verbatim in the activation record)",
+  "prereg_v14_bar_attached_to_relaxed_path_only": "RELAX WR40 (WR>=40, R:R>=3, PF>=1.5, DD<=15 at chosen rung, costs incl, >=200 occ, >=2 syms, >=2 regs) at owner-chosen rung; N_confirm=2; DSR at N=2 on FORWARD returns only",
+  "not_self_relaxation": "B6 WR>=0.55 stricter than RELAX WR>=0.40; N=3 deflates more than N=2; pre-registered text never edited (AD-017)"
+ }
 }

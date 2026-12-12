@@ -1,0 +1,198 @@
+{
+ "version": "2I-v14-trackb-defaults-activation",
+ "phase": "2I — VPS FORWARD CAMPAIGN (v14/v15; owner word USE DEFAULTS arrived 2026-12-13)",
+ "ad_ref": "AD-019 (docs/decisions.md); AD-017 (no retroactive pre-registration) UNTOUCHED",
+ "activated_utc": "2026-12-12T19:52:05Z",
+ "supersedes_note": "v7 line 'BEGIN 2A BATCH 5' remains SUPERSEDED (B5-B7 CLOSED at 42 anchors, never re-run); nothing in this record touches learning or historical counters",
+ "owner_words_verbatim": {
+  "effective_now": {
+   "words": "USE DEFAULTS => activate Track B mechanically = top-2 families by PF from the COMMITTED 38-row table (docs/reports/phase2f_sizing.md / v10_stage3.json), zero judgment, disclosed verbatim; registry trackb-2I-v14-defaults -> ACTIVE before any forward bar use.",
+   "source": "owner message 'MASTER PROMPT v15 - PHASE 2I-PERSIST FULL EXECUTION (self-contained; supersedes v14/v13/v9 fragments; bars & user locks UNCHANGED)' section 0.2, header line 'OWNER WORDS EFFECTIVE THIS MESSAGE: USE DEFAULTS', delivered 2026-12-13"
+  },
+  "lineage_preauthorization": {
+   "words": "USE DEFAULTS — agent selects the top-2 families by PF among the 38 v11 stage-3 candidates from the COMMITTED table (docs/reports/phase2f_sizing.md / v11_stage3.json), disclosed verbatim in the new pre-registration doc; no self-selection beyond this owner authorization. Track A remains pullback_ma__p1__be1r_t__long @0.10% (K=1). N_confirm = 3 total.",
+   "source": "owner message 'PHASE 2I — VPS FORWARD CAMPAIGN (v14; PATH A)' — TRACK B DECISION section + V6, delivered 2026-12-13 (pre-registered the selection rule in prereg_v14.json BEFORE any forward bar)"
+  },
+  "v15_evaluation_61": {
+   "words": "Per candidate: n>=200 forward occurrences; full B6 bar cost-inclusive (WR>=55, PF>=1.5, DD<=15, >=2 symbols AND >=2 regimes within forward window); DSR/PSR at N_confirm=3 on forward returns; PBO/MinBTL/shock/AR1 disclosed; ±20% perturbation stability.",
+   "source": "owner message v15 section 6.1"
+  }
+ },
+ "forward_start_unchanged": {
+  "utc": "2026-12-12T16:53:54Z",
+  "epoch_s": 1797094434,
+  "note": "NEVER moved (prereg_v14.json in-file binding, AD-018). This activation commit lands BEFORE the existence of any forward bar: at commit time forward stores are empty (store_scan below; counters 0/0/0; VPS not yet bootstrapped), satisfying V2 'committed BEFORE any forward bar use'. No retroactive pre-registration (AD-017): no historical trade is re-labeled forward.",
+  "store_scan_at_activation": {
+   "bars": null,
+   "context": null,
+   "trades": null,
+   "cot": null,
+   "broker": null,
+   "mt5": null
+  },
+  "counters_file_at_activation": "absent"
+ },
+ "source_filename_honesty": "the v14 owner message referenced 'v11_stage3.json'; no file with that exact name exists in the repo. The committed sources actually used: docs/reports/phase2f_sizing.md (38-row proposal table, first column literally 'family') + data/battery/v10_stage3.json (candidates_all = 38 stage-3 cells incl. scen_ids). The v15 message cites 'v10_stage3.json' correctly. Both sha256-12 pinned in the selector record below.",
+ "selection": {
+  "rule_verbatim": "USE DEFAULTS => activate Track B mechanically = top-2 families by PF from the COMMITTED 38-row table (docs/reports/phase2f_sizing.md / v10_stage3.json), zero judgment, disclosed verbatim; registry trackb-2I-v14-defaults -> ACTIVE before any forward bar use",
+  "selected_at_utc": "2026-12-12T19:52:05Z",
+  "sources": {
+   "stage3_json": {
+    "path": "data/battery/v10_stage3.json",
+    "sha256_12": "4b819788e7fb",
+    "rows": 38
+   },
+   "sizing_md": {
+    "path": "docs/reports/phase2f_sizing.md",
+    "sha256_12": "39aa7777114f",
+    "proposal_table_rows": 38,
+    "leftover_table_excluded": "13 pooled-n<200 families are NOT candidates under the owner rule ('among the 38')"
+   }
+  },
+  "crosscheck": "md-table n/pf/wr/dd vs stage3 json: 38/38 within rounding tolerance (pf/wr round-3, dd json-2dp vs md-4dp envelope +/-0.006)",
+  "tie_note": "all 38 PF values distinct — cut is unambiguous",
+  "next3_disclosed": [
+   {
+    "family_id": "sr_test_hold__p1__be1r_t__long",
+    "pf": 2.0521
+   },
+   {
+    "family_id": "ewmac_set__p0__R3__short__D1BIAS",
+    "pf": 1.9784
+   },
+   {
+    "family_id": "pullback_ma__p1__be1r_t__long",
+    "pf": 1.9216
+   }
+  ],
+  "top2_row_ranking": [
+   {
+    "family_id": "squeeze_break__p1__mm__long",
+    "pf": 2.4536,
+    "n": 292,
+    "wr": 0.5445,
+    "dd_pct": 15.27,
+    "symbols": 1,
+    "regimes": 3,
+    "exp_R": 0.668,
+    "scen_ids": [
+     "V10-022226"
+    ],
+    "min_btl": {
+     "min_btl": 187
+    },
+    "ar1": 0.565,
+    "pass_bar": false,
+    "klass": "breakout",
+    "primitive": "squeeze_break",
+    "exit_family": "mm"
+   },
+   {
+    "family_id": "vol_breakout_lowvol__p0__R3__long",
+    "pf": 2.2706,
+    "n": 388,
+    "wr": 0.4742,
+    "dd_pct": 28.52,
+    "symbols": 1,
+    "regimes": 3,
+    "exp_R": 0.6755,
+    "scen_ids": [
+     "V10-026133"
+    ],
+    "min_btl": {
+     "min_btl": 119
+    },
+    "ar1": 0.639,
+    "pass_bar": false,
+    "klass": "breakout",
+    "primitive": "vol_breakout_lowvol",
+    "exit_family": "R3"
+   }
+  ]
+ },
+ "representative_cells": {
+  "squeeze_break__p1__mm__long": {
+   "scen_id": "V10-022226",
+   "symbol": "XAUUSD",
+   "tf": "h4",
+   "stage3_metrics_verbatim": {
+    "n": 292,
+    "wr": 0.5445,
+    "pf": 2.4536,
+    "dd_pct_at_1.0pct": 15.27,
+    "symbols": 1,
+    "regimes": 3,
+    "exp_R": 0.668,
+    "min_btl": 187,
+    "pass_bar_historical": false
+   }
+  },
+  "vol_breakout_lowvol__p0__R3__long": {
+   "scen_id": "V10-026133",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "stage3_metrics_verbatim": {
+    "n": 388,
+    "wr": 0.4742,
+    "pf": 2.2706,
+    "dd_pct_at_1.0pct": 28.52,
+    "symbols": 1,
+    "regimes": 3,
+    "exp_R": 0.6755,
+    "min_btl": 119,
+    "pass_bar_historical": false
+   }
+  },
+  "note": "representative cells = the stage-3 scen_ids behind the ranked PF values (v10_stage3.json candidates_all.scen_ids); both are inside the executor's committed forward scenario sets"
+ },
+ "bar_resolution": {
+  "prereg_v14_trackb_bar_verbatim": "RELAX WR40 (WR>=40, R:R>=3, PF>=1.5, DD<=15 at chosen rung, costs incl, >=200 occ, >=2 syms, >=2 regs) at owner-chosen rung; N_confirm=2; DSR at N=2 on FORWARD returns only",
+  "owner_current_v15_61_verbatim": "Per candidate: n>=200 forward occurrences; full B6 bar cost-inclusive (WR>=55, PF>=1.5, DD<=15, >=2 symbols AND >=2 regimes within forward window); DSR/PSR at N_confirm=3 on forward returns; PBO/MinBTL/shock/AR1 disclosed; ±20% perturbation stability.",
+  "resolution": "The owner's CURRENT words (v14 message Track B DECISION 'N_confirm = 3 total'; v15 §6.1 same) restate the evaluation gate for the whole campaign ('per candidate', full B6 bar, DSR/PSR at N_confirm=3). Track B DEFAULTS are therefore evaluated on the FULL B6 bar on FORWARD data only, DSR/PSR at N=3 total. The pre-registered RELAX WR40 / N_confirm=2 rule remains attached ONLY to the separate RELAXED registry path (V8: 'PROMOTE RELAXED only for relaxed registry'; requires pass-set>0 AND owner words). Strictest-governs: this is NOT self-relaxation (B6 WR>=0.55 is stricter than RELAX WR>=0.40; N=3 deflates more than N=2). Both texts quoted verbatim; nothing edited retroactively in prereg_v14.json (AD-017).",
+  "per_candidate_evaluation": {
+   "unit": "family pool = the candidate's forward scenario set (executor: all committed scenario-registry cells of the family with symbol in TRACK_C_SYMS), mirroring the Track A precedent (pullback_ma__p1__be1r_t__long = 3-cell family pool)",
+   "n": ">=200 forward occurrences per candidate (counted trades only; warmup-entry trades never counted)",
+   "wr_pf": "cost-inclusive v10 engine metrics on forward trades (gate_filter + measured costs + 2x sensitivity disclosed)",
+   "dd": "exact equity walk at the pre-registered pooled rung 0.001 on $3,000 (AD-016; executor committed behavior), <=15%",
+   "syms_regs": ">=2 distinct symbols AND >=2 distinct regimes among the candidate's forward trades",
+   "dsr_psr": "DSR/PSR at N_confirm=3 total on FORWARD returns only (method = committed v11 DSR: sr_per_trade, skew, ex_kurtosis, expected_max_sr at N=3); historical DSR forbidden (AD-017)",
+   "pbo_minbtl": "PBO (CSCV, committed method) recomputed on forward returns when n allows; MinBTL disclosed from the stage-3 artifact (187 / 119) and recomputed on forward data at evaluation time",
+   "stability": "±20% parameter perturbation + AR1/shock disclosures per owner v15 §6.1"
+  }
+ },
+ "rung_semantics": {
+  "pooled_walk_rung_frac": 0.001,
+  "note": "executor committed behavior: Track A+B pooled portfolio walk at prereg track_a rung 0.10% (RISK stays 0.01 trade-selection basis, Amendment A). Per-candidate committed ladder rungs (maxDDok 0.0098 / 0.0048 exact-walk headroom) are DISCLOSED for reference only; rung elevation requires owner words (never self-relaxed)."
+ },
+ "track_c_overlap_disclosure": {
+  "fact": "both DEFAULTS families are members of prereg_v14 track_c.universe_families (5-family research universe)",
+  "resolution": "executor committed B-precedence (v14_executor.py select_scenarios: each scenario attributes to exactly one track; Track B wins): cells of the two families move to Track B (paper execution rights per V8), Track C continues with the remaining families (sr_test_hold__p1__be1r_t__long, profile_extreme_fade__p1__be1r_t__long, round_number_fade__p0__be1r_t__long)",
+  "counters": "forward_paper_trades (A+B pooled) and research_trades (Track C) stay SEPARATE; no trade ever counted twice; historical 8,125,655 never summed"
+ },
+ "registry": {
+  "file": "data/preregistration/trackb_registry.json",
+  "version": "trackb-2I-v14-defaults",
+  "status": "ACTIVE",
+  "slots_total": 2,
+  "slots_filled": 2,
+  "candidates": [
+   "squeeze_break__p1__mm__long",
+   "vol_breakout_lowvol__p0__R3__long"
+  ]
+ },
+ "counters_at_activation": {
+  "forward_demo_trades": 0,
+  "forward_paper_trades": 0,
+  "research_trades": 0,
+  "historical_replays_total_all_phases": 8125655,
+  "forward_and_historical_never_summed": true,
+  "vps_bootstrapped": false
+ },
+ "honesty": [
+  ">=200 forward occurrences per candidate ≈ weeks at current signal rates (stage-3 rates: squeeze 292/8.1M-window, vol 388; forward rate disclosed per cycle once collector+executor run)",
+  "both DEFAULTS candidates historically fired on 1 symbol (XAUUSD); the >=2-symbols leg is evaluated on the FORWARD window per owner v15 §6.1 — if forward data does not produce >=2 symbols per candidate, the leg FAILS honestly (no bar lowering, no universe widening without owner words)",
+  "owner replacement words (two named families) override DEFAULTS at any time (V9; v15 §0.3 dictionary)",
+  "every number traces to artifact (path + sha256-12); selector is committed code (scripts/v14_trackb_defaults_select.py), tests pin registry/activation against live recomputation",
+  "until the owner runs OWNER-BOOTSTRAP on the VPS, Track B trades 0 (no data, no execution)"
+ ]
+}

@@ -71,6 +71,23 @@ for d in data/forward/bars data/forward/context data/forward/trades \
   grep -qxF "$d" .gitignore 2>/dev/null || echo "$d" >> .gitignore
 done
 
+# ENABLE_BRIDGE=1: map the MT5 wine COMMON Files bridge folder into the
+# repo (AgentBridge.mq5 writes there via FILE_COMMON). Idempotent; the
+# repo dir is replaced by a symlink ONLY if it exists and is empty.
+if [ "${ENABLE_BRIDGE:-0}" = "1" ]; then
+  WINEPREFIX="${WINEPREFIX:-$HOME/.wine}"
+  WINE_COMMON="$WINEPREFIX/drive_c/ProgramData/MetaQuotes/Terminal/Common/Files/bridge"
+  if [ -d "$WINE_COMMON" ]; then
+    if [ -d data/forward/mt5/bridge ] && [ -z "$(ls -A data/forward/mt5/bridge 2>/dev/null)" ]; then
+      rmdir data/forward/mt5/bridge
+    fi
+    [ -e data/forward/mt5/bridge ] || ln -s "$WINE_COMMON" data/forward/mt5/bridge
+    echo "  bridge dir mapped: data/forward/mt5/bridge -> $WINE_COMMON"
+  else
+    echo "  wine common bridge dir not found yet ($WINE_COMMON) — keeping plain dir; re-run after MT5 install"
+  fi
+fi
+
 if [ "${FALLBACK_NO_SYSTEMD:-0}" = "1" ]; then
   echo "[5/6] NO-SYSTEMD fallback (session VPS): starting with nohup"
   nohup python3 scripts/forward_execution.py --cycle-seconds "$ATS_CYCLE" \
@@ -152,6 +169,8 @@ if [ "${INSTALL_MT5_DEPS:-0}" = "1" ]; then
   $SUDO apt-get update -qq && $SUDO apt-get install -y -qq wine64 xvfb xdotool screen || \
     echo "  apt install failed — V4 stays BLOCKED-M7, campaign continues via collector"
   echo "  then run (one-shot, bounded): python3 scripts/v14_mt5_attempt.py --go"
+  echo "  EA (v15 §5.1, DATA-only bridge, no order code): cp mt5/AgentBridge.mq5 \"\$WINEPREFIX/drive_c/Program Files/MetaTrader 5/MQL5/Experts/\""
+  echo "  compile (bounded): WINEPREFIX=\"\$WINEPREFIX\" wine \"drive_c/Program Files/MetaTrader 5/MetaEditor64.exe\" /compile:'MQL5\\Experts\\AgentBridge.mq5' /log   (see mt5/README.md; UNTESTED until compiled; M7 fallback stands)"
 fi
 
 echo "[6/6] status"

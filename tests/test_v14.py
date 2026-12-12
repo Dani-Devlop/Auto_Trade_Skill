@@ -61,7 +61,14 @@ def test_track_b_awaits_owner_words_with_preauthorized_rule():
     assert "no retroactive pre-registration" in tb["window_note"]
     assert "BEFORE any forward bar is used" in tb["window_note"]
     tbr = json.loads((ROOT / "data" / "preregistration" / "trackb_registry.json").read_text())
-    assert tbr["slots_filled"] == 0
+    # owner word 'USE DEFAULTS' arrived 2026-12-13 (v15 §0.2): registry
+    # activated MECHANICALLY; prereg text above never edited (AD-017).
+    assert tbr["version"] == "trackb-2I-v14-defaults"
+    assert tbr["status"] == "ACTIVE"
+    assert tbr["slots_filled"] == 2
+    assert tbr["candidates"] == ["squeeze_break__p1__mm__long",
+                                 "vol_breakout_lowvol__p0__R3__long"]
+    assert tbr["forward_demo_trades"] == 0
 
 
 def test_track_c_and_counter_separation():
