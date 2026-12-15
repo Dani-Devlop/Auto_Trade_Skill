@@ -36,6 +36,16 @@ DAY = 86400
 TF_SEC = {"m1": 60, "m15": 900, "h1": 3600, "h4": 14400, "d1": DAY}
 BN_TF = {"m1": "1m", "m15": "15m", "h1": "1h", "h4": "4h", "d1": "1d"}
 YH_TF = {"m15": "15m", "h1": "1h", "d1": "1d"}
+# AUTHORIZED BUGFIX (owner PHASE 2L C3, 2026-12-15): normalize Yahoo-style tf keys
+# found in v14_universe.json mapping (1h->h1, 15m->m15, 1d->d1, 4h->h4) at load.
+# Without it: YH_TF['1h'] KeyError crashed fetch_yahoo and the tf=='1h' poll
+# interval fell through to yahoo_1d_every_s. Disclosed as bugfix commit; no
+# strategy/pre-registration change.
+TF_NORM = {"1h": "h1", "15m": "m15", "1d": "d1", "4h": "h4", "60m": "h1"}
+
+
+def norm_tf(tf: str) -> str:
+    return TF_NORM.get(tf, tf)
 
 FWD = ROOT / "data" / "forward"
 BARS = FWD / "bars"
@@ -187,6 +197,10 @@ def fetch_binance(sym: str, tf: str, start_s: int, end_s: int | None) -> list[tu
 
 
 def fetch_yahoo(ticker: str, tf: str, start_s: int, end_s: int | None) -> list[tuple]:
+    if tf not in YH_TF:
+        log("yahoo fetch SKIP %s tf='%s': no Yahoo interval (h4 derives from h1 stores) - logged, not fabricated"
+            % (ticker, tf))
+        return []
     p1, p2 = start_s, end_s or int(time.time())
     q = urllib.parse.urlencode({"interval": YH_TF[tf], "period1": p1, "period2": p2,
                                 "includePrePost": "false"})
@@ -336,7 +350,11 @@ def main() -> int:
     bn_syms = list(uni["binance_1m"]["t1_always"]) + list(uni["binance_1m"]["t2_always"])
     t3 = uni["binance_1m"]["t3_liquidity_gated"]
     t3_gate = uni["binance_1m"]["t3_gate"]
-    yh = uni["yahoo"]["mapping"]
+    yh = {}
+    for _tick, _spec in uni["yahoo"]["mapping"].items():
+        _s2 = dict(_spec)
+        _s2["tfs"] = [norm_tf(t) for t in _spec["tfs"]]
+        yh[_tick] = _s2
     cot_syms = uni["cot_weekly"]["engine_symbols"]
     poll = uni["poll"]
 
