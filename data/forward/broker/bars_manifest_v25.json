@@ -1,0 +1,26 @@
+{
+ "version": "v25-broker-bars-manifest",
+ "note": "raw M1_*_live.csv stores stay sandbox-local per v14 convention (raw stores local, manifest committed); sha256+rows recorded here; ts_utc = ts_server + server_gmt_offset_s (offset -7200 => server=UTC+2)",
+ "files": {
+  "M1_CHFJPY_live.csv": {
+   "sha256": "c78162884f16d465",
+   "bytes": 248,
+   "rows": 5
+  },
+  "M1_EURUSD_live.csv": {
+   "sha256": "86875e9cdb59ac2e",
+   "bytes": 433,
+   "rows": 9
+  },
+  "M1_XAGUSD_live.csv": {
+   "sha256": "c8c0956d79a44c88",
+   "bytes": 228,
+   "rows": 5
+  },
+  "M1_XAUUSD_live.csv": {
+   "sha256": "f432a3acc92a71cf",
+   "bytes": 248,
+   "rows": 5
+  }
+ }
+}

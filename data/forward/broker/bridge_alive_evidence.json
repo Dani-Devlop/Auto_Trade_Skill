@@ -1,1 +1,34 @@
-{"utc":"2026-12-16T12:04:27Z","utc_epoch":1797422667,"server":"MetaQuotes-Demo","demo":true,"server_gmt_offset_s":-7199,"ea_version":"1.00","mode":"DATA-ONLY (no order code)","symbols":["EURUSD"],"m1_last_open":{"EURUSD":1797429780},"account_info":{"login":10013976002,"name":"TestSkill TestSkill","server":"MetaQuotes-Demo","company":"MetaQuotes Ltd.","currency":"USD","leverage":100,"trade_mode":0,"trade_mode_name":"demo","margin_mode":2,"balance":3000.00,"equity":3000.00,"margin_free":3000.00,"trade_allowed":true,"trade_expert":true}}
+{
+ "utc": "2026-12-16T17:04:00Z",
+ "utc_epoch": 1797440640,
+ "server": "MetaQuotes-Demo",
+ "demo": true,
+ "server_gmt_offset_s": -7200,
+ "ea_version": "1.00",
+ "mode": "DATA-ONLY (no order code)",
+ "symbols": [
+  "EURUSD,XAUUSD,XAGUSD,CHFJPY"
+ ],
+ "m1_last_open": {
+  "EURUSD": 1797447720,
+  "XAUUSD": 1797447780,
+  "XAGUSD": 1797447780,
+  "CHFJPY": 1797447780
+ },
+ "account_info": {
+  "server": "MetaQuotes-Demo",
+  "company": "MetaQuotes Ltd.",
+  "currency": "USD",
+  "leverage": 100,
+  "trade_mode": 0,
+  "trade_mode_name": "demo",
+  "margin_mode": 2,
+  "balance": 3000.0,
+  "equity": 3000.0,
+  "margin_free": 3000.0,
+  "trade_allowed": true,
+  "trade_expert": true
+ },
+ "pii_note": "login/name stripped before commit (demo metadata only)",
+ "ts_conversion_note": "server-shifted epoch: ts_utc = ts_server + server_gmt_offset_s (offset -7199 => server = UTC+2; verified: m1_last_open 1797429780 - 7199 = 12:03:01Z, 1min before heartbeat 12:04:27Z)"
+}
