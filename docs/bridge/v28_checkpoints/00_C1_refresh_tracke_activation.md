@@ -45,7 +45,15 @@ At 2026-12-16T21:36Z the device SSH endpoint stopped returning banners (TCP acce
 instant close, no banner; 6+ consecutive failures). R5 advisory sent to owner
 (Telegram message_id 1292) with last-known state + one-liner `sh /root/boot_restore.sh`.
 Pipeline runs ON DEVICE independent of auditor SSH; state on persistent /root/forward_state.
-C7 fetch + C6 device-side checks deferred until recovery; retry loop continues. NOT
-resolved as of this checkpoint's writing; will be updated by the fetch checkpoint.
+C7 fetch + C6 device-side checks deferred until recovery; retry loop continued all cycle
+(never recovered as of cycle close ~22:45Z).
+
+**Timeline correlation (disclosed for honesty, causation NOT established)**: the outage
+began ~1 minute after the auditor's bounded relaunch (boot_restore 21:35:31Z, which
+restarted wine instances — MT5 load causes a memory spike; accept-then-instant-close fits
+a fork-failure/OOM-pressure signature). Alternative causes (Railway proxy layer, sshd
+MaxStartups churn from frequent short auditor connections) cannot be ruled out without
+device access. The device selfcheck daemon (independent) monitors sshd and will alert on
+its own schedule; owner has the one-liner. No redeploy requested (R2).
 
 Status: C1 COMPLETE (with disclosed integrity fix + open SSH outage). PASS SET=0. No orders.
