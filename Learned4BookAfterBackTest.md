@@ -418,3 +418,21 @@ All bars and locks UNCHANGED.
     optimistic reframing. Pre-commit: any Track E expansion recomputes set-level PBO and
     purged-WF (>=5/6 folds positive) before enqueue.
 
+
+25. **The be1r_t edge IS the drawdown-riding — exit-side tail fixes destroy the edge.** v28.1 D1
+    (engine-exact harness, battery-verified base 4/4): executing be1r_t's nominal BE intent
+    (SL=1R pre-BE, SL=entry post-BE) bounds the tail perfectly (worst -1.09..-1.58R) but turns
+    expectancy NEGATIVE on 3/4 cells (PF<1 on 4/4); cost caps (1.0-1.5R pre-BE) cut p5 by ~3-5R
+    yet collapse expR to <0.6x base everywhere; time-decay keeps expR but fails the material-tail
+    bar. 24/24 variant legs failed the pre-committed dual bar -> family retired verbatim. The
+    same trades that produce the deep time-stop tails produce the winners that recover through
+    them; tails must be handled by SIZING (C4: worst measured -16.60R = 1.66% equity at 0.10%
+    rung), never by exit modification.
+
+26. **"Own forward_start" must be a mechanical bound, not a label.** Track E's counters honored
+    the global v14 forward_start while the pre-reg doc said "first executor cycle after refresh;
+    nothing before that counts" — ~4 pre-reg-window trades were counted for ~2 cycles before the
+    auditor caught it (counters snapshot corrected on restart by recompute semantics; no
+    append-only contamination). Rule: every track's forward_start must exist as a code constant
+    compared against trade entry ts, verified by the auditor each fetch; a pre-reg whose
+    mechanics disagree with its text is an A3-class defect to surface verbatim.
