@@ -217,8 +217,8 @@ string SymbolInfoJson(const string sym)
       SymbolInfoDouble(sym, SYMBOL_VOLUME_STEP),
       SymbolInfoDouble(sym, SYMBOL_SWAP_LONG),
       SymbolInfoDouble(sym, SYMBOL_SWAP_SHORT),
-      SymbolInfoDouble(sym, SYMBOL_TICK_VALUE),
-      SymbolInfoDouble(sym, SYMBOL_TICK_SIZE));
+      SymbolInfoDouble(sym, SYMBOL_TRADE_TICK_VALUE),
+      SymbolInfoDouble(sym, SYMBOL_TRADE_TICK_SIZE));
   }
 //+------------------------------------------------------------------+
 string TicksJson(const string sym, const int count)
