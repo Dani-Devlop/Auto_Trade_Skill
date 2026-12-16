@@ -31,6 +31,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+CODE_ROOT = pathlib.Path(__file__).resolve().parents[1]  # v26.1: script repo root (immune to --root DATA redirect)
 UA = "Mozilla/5.0 (ats-v14-collector; research)"
 DAY = 86400
 TF_SEC = {"m1": 60, "m15": 900, "h1": 3600, "h4": 14400, "d1": DAY}
@@ -320,10 +321,10 @@ def fetch_context(source: str, sym: str, tf: str, fwd_start: int, n_bars: int,
 
 def refresh_cot(symbols: list[str]) -> None:
     """Weekly COT via intel fetcher -> forward COT store (merged at executor)."""
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(CODE_ROOT))  # v26.1 fix: intel lives in the CODE repo, not the --root DATA tree
     # operational fix (disclosed): intel/fetchers/cot.py does top-level 'import httpc';
     # httpc.py lives in intel/ -> add intel/ to sys.path for the import
-    sys.path.insert(0, str(ROOT / "intel"))
+    sys.path.insert(0, str(CODE_ROOT / "intel"))
     try:
         from intel.fetchers import cot as cot_f  # noqa: E402
     except Exception as e:  # noqa: BLE001
