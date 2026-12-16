@@ -1,0 +1,334 @@
+{
+ "done": {
+  "BTCUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "BTCUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "BTCUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "ETHUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "ETHUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "ETHUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "SOLUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "SOLUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "SOLUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "BNBUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "BNBUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "BNBUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "XRPUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "XRPUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "XRPUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "ADAUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "ADAUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "ADAUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "DOGEUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "DOGEUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "DOGEUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "LINKUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "LINKUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "LINKUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "AVAXUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "AVAXUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "AVAXUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "DOTUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "DOTUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "DOTUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "LTCUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "LTCUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "LTCUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "BCHUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "BCHUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "BCHUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "TRXUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "TRXUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "TRXUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "TONUSDT_m5": {
+   "status": "ok",
+   "rows": 8473,
+   "reqs": 57
+  },
+  "TONUSDT_m15": {
+   "status": "ok",
+   "rows": 52744,
+   "reqs": 69
+  },
+  "TONUSDT_h1": {
+   "status": "ok",
+   "rows": 13186,
+   "reqs": 18
+  },
+  "NEARUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "NEARUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "NEARUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "APTUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "APTUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "APTUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "SUIUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "SUIUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "SUIUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "PEPEUSDT_m5": {
+   "status": "ok",
+   "rows": 56160,
+   "reqs": 57
+  },
+  "PEPEUSDT_m15": {
+   "status": "ok",
+   "rows": 68640,
+   "reqs": 69
+  },
+  "PEPEUSDT_h1": {
+   "status": "ok",
+   "rows": 17160,
+   "reqs": 18
+  },
+  "XAUUSD_1h": {
+   "status": "ok",
+   "rows": 11058,
+   "reqs": 1
+  },
+  "XAUUSD_1d": {
+   "status": "ok",
+   "rows": 757,
+   "reqs": 1
+  },
+  "XAGUSD_1h": {
+   "status": "ok",
+   "rows": 11054,
+   "reqs": 1
+  },
+  "XAGUSD_1d": {
+   "status": "ok",
+   "rows": 757,
+   "reqs": 1
+  },
+  "CHFJPY_1h": {
+   "status": "ok",
+   "rows": 11852,
+   "reqs": 1
+  },
+  "CHFJPY_1d": {
+   "status": "ok",
+   "rows": 781,
+   "reqs": 1
+  },
+  "EURUSD_1h": {
+   "status": "ok",
+   "rows": 11855,
+   "reqs": 1
+  },
+  "EURUSD_1d": {
+   "status": "ok",
+   "rows": 781,
+   "reqs": 1
+  },
+  "XAUUSD_15m": {
+   "status": "ok",
+   "rows": 2721,
+   "reqs": 5
+  },
+  "XAGUSD_15m": {
+   "status": "ok",
+   "rows": 2719,
+   "reqs": 5
+  },
+  "CHFJPY_15m": {
+   "status": "ok",
+   "rows": 2944,
+   "reqs": 5
+  },
+  "EURUSD_15m": {
+   "status": "ok",
+   "rows": 2944,
+   "reqs": 5
+  }
+ }
+}

@@ -307,3 +307,37 @@ All bars and locks UNCHANGED.
    skip) but BLOCKED-BACKTEST-DATA: no historical bars in this environment,
    and no EA HISTORY action — honest state is "variants defined, untested".
    Per-loss post-mortems continue every forward loss.
+
+## 2P v25 cycle-1 lessons (2026-12-16)
+
+13. **Under-power diagnosis (Z1) confirmed verbatim, with two data starvations on top.**
+    Track A/B pre-registered on H4/H1 accrue 0-0.25 signals/day in forward (t200 = 400-800d
+    or NEVER); only the XAUUSD m15 cell accrues (2.75/day, t200≈73d). Root causes beyond
+    slow TF: (a) v14 universe never wired 15m for SI=F/CHFJPY=X — 10 of 35 cells
+    DATA-BLOCKED (forward_bars=0 forever); (b) h1 context stores hold ~1600 rows < 2400
+    required by the h4-derivation warmup rule — all 6 h4 cells blocked. Proposals P-1..P-3
+    (data-mechanics revisions) listed for owner; nothing changed silently.
+
+14. **Historical backfill (Z2) unblocked variant backtests: 66/66 stores.** Binance klines
+    m5 195d / m15 715d / h1 715d for 18 crypto symbols + Yahoo GC=F, SI=F, CHFJPY=X,
+    EURUSD=X 15m 43d / 1h 697d / 1d 1099d — all strictly PRE-forward_start, sha manifest,
+    resume-safe, gaps logged verbatim (Yahoo 15m caps: 422 on 58d range -> 14d chunks;
+    actual depth 43d). Sandbox-side re-fetch was REQUIRED: the battery's 8.1M-replay bars
+    were VPS-local and absent in this environment (v25 root cause (b) confirmed).
+
+15. **Track D cycle-1: 20/20 variants FAIL — the family edge does NOT transfer to crypto
+    fast TFs.** Pre-registered grid (3 families x {m15,m5} x {none, asia_skip, sunfri_skip}
+    on crypto T1 + 2 XAUUSD m15 cells), params verbatim from parents. OOS verdicts:
+    pullback_ma WR 40.5% exp −0.75R; squeeze_break 34.2% −0.20R; vol_breakout 25.5% −0.18R;
+    m5 uniformly worse (−0.44..−1.12R); BH-FDR rejects all 18 crypto variants (p≈0);
+    PBO 0.8825. Lessons: edge is TF+asset-class specific; m5 dead at this cost structure;
+    session filters cannot rescue a negative strategy; grids must start from a transfer
+    hypothesis, not a TF sweep. NONE enqueued to forward; PASS SET = 0.
+
+16. **Broker source activation (Z4) done owner-worded and isolated.** instance-3
+    (Metatrader3 /portable + AgentBridge.ex5 sha aac51b05, InpSymbols=EURUSD,XAUUSD,
+    XAGUSD,CHFJPY) streams closed-M1 via file-IPC from 17:01Z; ts conversion verified
+    (server = UTC+2; UTC = server_epoch + offset). Re-subscription loop (900s) +
+    boot_restore extension persistent on-device. Broker series remains ADDITIONAL
+    (cross-check/calibration) — counted-trade source unchanged for ACTIVE pre-regs;
+    FX/metals fast-TF via broker M1 is a cycle-2+ candidate ONLY after parity evidence.

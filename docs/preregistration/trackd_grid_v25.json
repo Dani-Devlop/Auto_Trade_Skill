@@ -1,0 +1,86 @@
+{
+ "version": "v25-trackd-grid-1",
+ "authority": "PHASE 2P v25 owner word: AUTHORIZE TRACK D FAST-TF PREREG",
+ "written_utc": "2026-12-16T17:12:00Z",
+ "discipline": "Grid FIXED before any Z2-data backtest result was seen (pre-registration). Discovery evidence = v10 battery cells (N_battery disclosed separately); this cycle trial budget N=20 (cap <=20/cycle respected).",
+ "families_params_verbatim_from_parents": {
+  "pullback_ma__p1__be1r_t__long": {
+   "primitive": "pullback_ma",
+   "params": {"trend_ema": 25, "pullback_atr": 1.0, "stop": "signal_bar_extreme", "tp_r": 2.0, "layers": 1},
+   "exit_family": "be1r_t", "dir": "long", "klass": "meanrev",
+   "parent_cells": ["V10-017850 (XAGUSD h4)", "V10-017900 (CHFJPY h4)", "V10-017853 (XAUUSD m15)"]
+  },
+  "squeeze_break__p1__mm__long": {
+   "primitive": "squeeze_break",
+   "params": {"bb_n": 20, "bb_k": 2.0, "pctile": 25, "stop": "opposite_bb", "tp_r": 2.5, "layers": 1, "require_pattern": true},
+   "exit_family": "mm", "dir": "long", "klass": "breakout",
+   "parent_cells": ["V10-022226 (XAUUSD h4)", "V10-026133 (XAUUSD h1)"]
+  },
+  "vol_breakout_lowvol__p0__R3__long": {
+   "primitive": "vol_breakout_lowvol",
+   "params": {"range_n": 20, "vol_pctile": 30, "stop": "range_edge", "tp_r": 2.5, "layers": 1},
+   "exit_family": "R3", "dir": "long", "klass": "breakout",
+   "parent_cells": ["V10-026133 (XAUUSD h1)", "V10-026129 (XAUUSD h4)"]
+  }
+ },
+ "universe": {
+  "crypto_t1": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "LINKUSDT", "AVAXUSDT", "DOTUSDT"],
+  "xauusd_m15_separate": true,
+  "excluded_disclosed": "T2/T3/PEPE excluded (no v10 cost-model tier entries; adding tiers = new cost artifact, not done this cycle). XAUUSD m5 not fetched (Yahoo 5m not planned)."
+ },
+ "data": {
+  "source": "data/historical/ (Z2 backfill, pre-forward_start only, sha manifest committed)",
+  "crypto_depth": {"m15_days": 715, "m5_days": 195, "h1_days": 715},
+  "xauusd_m15_days": 43,
+  "is_oos_rule": "per-series 75/25 by time (same convention as engine metrics_and_save is_end = ts0 + 0.75*(tsN-ts0)); gate basis = OOS"
+ },
+ "session_filters": {
+  "none": "no filter (crypto 24/7)",
+  "asia_skip": "zero entries with UTC hour in [0,8)",
+  "sunfri_skip": "zero entries with UTC weekday Fri(4) or Sun(6) (crypto weekend liquidity); no-op for metals beyond Fri"
+ },
+ "intel_gate": "none for all Track D variants (disclosed: intel gates not part of Track D; parent CGATE not carried)",
+ "costs": {
+  "model": "v10 cost_model_v10.json (t1_core/t1_alt crypto tiers + XAUUSD per_symbol; funding pay-side for USDT)",
+  "sensitivity": [0.5, 1.0, 2.0],
+  "broker_note": "crypto broker spreads NOT measurable via MT5 safe-action subset queried (FX/metals only); broker cost model covers FX/metals only - disclosed"
+ },
+ "variants": [
+  {"id": "TD-01", "tf": "m15", "family": "pullback_ma__p1__be1r_t__long", "filter": "none", "universe": "crypto_t1"},
+  {"id": "TD-02", "tf": "m15", "family": "pullback_ma__p1__be1r_t__long", "filter": "asia_skip", "universe": "crypto_t1"},
+  {"id": "TD-03", "tf": "m15", "family": "pullback_ma__p1__be1r_t__long", "filter": "sunfri_skip", "universe": "crypto_t1"},
+  {"id": "TD-04", "tf": "m15", "family": "squeeze_break__p1__mm__long", "filter": "none", "universe": "crypto_t1"},
+  {"id": "TD-05", "tf": "m15", "family": "squeeze_break__p1__mm__long", "filter": "asia_skip", "universe": "crypto_t1"},
+  {"id": "TD-06", "tf": "m15", "family": "squeeze_break__p1__mm__long", "filter": "sunfri_skip", "universe": "crypto_t1"},
+  {"id": "TD-07", "tf": "m15", "family": "vol_breakout_lowvol__p0__R3__long", "filter": "none", "universe": "crypto_t1"},
+  {"id": "TD-08", "tf": "m15", "family": "vol_breakout_lowvol__p0__R3__long", "filter": "asia_skip", "universe": "crypto_t1"},
+  {"id": "TD-09", "tf": "m15", "family": "vol_breakout_lowvol__p0__R3__long", "filter": "sunfri_skip", "universe": "crypto_t1"},
+  {"id": "TD-10", "tf": "m5", "family": "pullback_ma__p1__be1r_t__long", "filter": "none", "universe": "crypto_t1"},
+  {"id": "TD-11", "tf": "m5", "family": "pullback_ma__p1__be1r_t__long", "filter": "asia_skip", "universe": "crypto_t1"},
+  {"id": "TD-12", "tf": "m5", "family": "pullback_ma__p1__be1r_t__long", "filter": "sunfri_skip", "universe": "crypto_t1"},
+  {"id": "TD-13", "tf": "m5", "family": "squeeze_break__p1__mm__long", "filter": "none", "universe": "crypto_t1"},
+  {"id": "TD-14", "tf": "m5", "family": "squeeze_break__p1__mm__long", "filter": "asia_skip", "universe": "crypto_t1"},
+  {"id": "TD-15", "tf": "m5", "family": "squeeze_break__p1__mm__long", "filter": "sunfri_skip", "universe": "crypto_t1"},
+  {"id": "TD-16", "tf": "m5", "family": "vol_breakout_lowvol__p0__R3__long", "filter": "none", "universe": "crypto_t1"},
+  {"id": "TD-17", "tf": "m5", "family": "vol_breakout_lowvol__p0__R3__long", "filter": "asia_skip", "universe": "crypto_t1"},
+  {"id": "TD-18", "tf": "m5", "family": "vol_breakout_lowvol__p0__R3__long", "filter": "sunfri_skip", "universe": "crypto_t1"},
+  {"id": "TD-19", "tf": "m15", "family": "pullback_ma__p1__be1r_t__long", "filter": "none", "universe": "xauusd_m15", "note": "43d depth; small-n expected; gate decides honestly"},
+  {"id": "TD-20", "tf": "m15", "family": "vol_breakout_lowvol__p0__R3__long", "filter": "none", "universe": "xauusd_m15", "note": "43d depth; small-n expected; gate decides honestly"}
+ ],
+ "gate": {
+  "oos_min_n": 100,
+  "oos_wr_min": 0.55,
+  "oos_pf_min": 1.5,
+  "oos_expR_min": 0.0,
+  "dd_rung_full_max_pct": 15.0,
+  "rung_frac": 0.001,
+  "P2_costs": "exp_R_oos > 0 at 0.5x, 1x, 2x cost multipliers",
+  "P3_bias": "+1bar shift collapse; shuffle collapse; +/-20% params stability (wr>=0.52, pf>=1.2); sub-period halves exp_R_oos > 0",
+  "P4_coverage": "oos >= 2 regimes present (ADX trend>=25 / range<20) AND >= 2 session buckets present (n>=10 each)",
+  "P5": "DSR/PSR at N_confirm=3 AND N_trials=20 disclosed; BH-FDR q=0.10 across 20 variants; PBO via 16-split CSCV (disclosed if skipped)",
+  "on_pass": "enqueue forward confirmation (trackd_registry.json ACTIVE, own forward_start = commit time)",
+  "on_fail": "retire verbatim + lesson to Learned4BookAfterBackTest.md"
+ },
+ "forward_source_declaration": "Track D counted-trade source = exchange-feed stores (data/forward/bars), NOT broker series (broker = cross-check per activation revision).",
+ "warmup_bars": 600
+}
