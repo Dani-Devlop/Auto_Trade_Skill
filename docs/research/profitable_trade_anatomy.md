@@ -100,3 +100,29 @@ Rows: 29586 scenarios (historical replays behind them; aggregates only).
   historical VPS data (owner decision) or forward accrual.
 - Track A/B forward trades = 0 today; their anatomy accrues as forward occurrences build.
 - no counters changed; nothing summed for promotion; PASS SET=0 unchanged.
+
+## v25 cycle-1 refresh (2026-12-16, Z1+Z3 evidence)
+
+Session/regime lifts (forward Track C, n=50 — selection-biased extremes, LOW POWER,
+no inference): asia-session entries and sun/fri entries carry the most negative lifts;
+consistent with the pre-registered Track D session-filter rationale tested this cycle.
+
+New v25 evidence integrated:
+- Z1 under-power diagnosis: Track A/B H4/H1 accrual 0-0.25 signals/day (t200 400-800d or
+  NEVER); 10/35 cells data-blocked (no 15m wired for SI=F/CHFJPY=X); 6 h4 cells blocked
+  (h1 ctx ~1600 < 2400); pool mechanic (<30-signal cells unpooled) disclosed. Only
+  XAUUSD m15 cells accrue (Track A V10-017853: 2.75/day; Track C round_number_fade:
+  12.5/day — WR 36% PF 0.58 exp −0.71 at n=50, losing).
+- Z3 Track D cycle-1 (n per variant 2.4k-40k OOS, deep evidence): NO anatomy of winners
+  because there are none — crypto fast-TF variants are uniformly negative (WR 19.5-41.3%,
+  exp −0.17..−1.12R; BH-FDR rejects all 18 crypto; PBO 0.88). Feature-wise: the only
+  cell with expR>0 was XAUUSD m15 vol_breakout (n=18, insufficient) — consistent with the
+  battery's metals-biased edge map; crypto needs its own strategy species, not a TF transfer.
+- Broker M1 (ACTIVATED, instance-3) now accrues 4-symbol closed-M1 (EURUSD/XAUUSD/XAGUSD/
+  CHFJPY) — future anatomy gains spread-at-entry (real, per-minute) once cross-check
+  coverage builds; not yet computed (disclosed).
+
+Anatomy conclusion unchanged: profitable anatomy so far points to metals/FX h4/h1
+mean-reversion-with-trend pullbacks in specific sessions; fast-TF crypto is a confirmed
+negative space at current cost structure. Winners-vs-losers distribution updates only on
+real forward occurrences (Track A/B at 0 counted; Track C n=50).
