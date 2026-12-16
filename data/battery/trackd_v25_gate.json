@@ -1,0 +1,790 @@
+{
+ "generated_utc": "2026-12-16T17:25:55Z",
+ "grid_sha256": "9103248d0e1e2a95927ec22bc9504221501cf5b0b14579cdaf48333b9b165b2f",
+ "n_trials": 20,
+ "n_pass": 0,
+ "n_fail": 20,
+ "decision_summary": "ALL 20 variants FAIL the pre-registered gate -> Track D cycle-1 = HONEST ZERO, none enqueued to forward confirmation (per grid on_fail: retire verbatim + lesson). PASS SET remains 0.",
+ "variants": {
+  "TD-01": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.405)",
+    "oos_pf<1.50 (0.664)",
+    "oos_expR<=0.00 (-0.752)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.4689)",
+    "P2_cost_1.0x_expR<=0 (-0.7517)",
+    "P2_cost_2.0x_expR<=0 (-1.3173)",
+    "P3_params_lo (wr=0.405 pf=0.666)",
+    "P3_params_hi (wr=0.403 pf=0.661)",
+    "P3_oos_h1_expR<=0 (-0.499)",
+    "P3_oos_h2_expR<=0 (-1.005)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 40058,
+    "wr": 0.4045,
+    "pf": 0.6641,
+    "exp_R": -0.7517,
+    "dd_pct_at_rung": 100.0,
+    "sr_per_trade": -0.1319
+   },
+   "full": {
+    "n": 165741,
+    "wr": 0.4304,
+    "pf": 0.7253,
+    "exp_R": -0.5959,
+    "dd_pct_at_rung": 100.0
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-02": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.413)",
+    "oos_pf<1.50 (0.702)",
+    "oos_expR<=0.00 (-0.672)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.3925)",
+    "P2_cost_1.0x_expR<=0 (-0.6724)",
+    "P2_cost_2.0x_expR<=0 (-1.2321)",
+    "P3_params_lo (wr=0.414 pf=0.703)",
+    "P3_params_hi (wr=0.411 pf=0.699)",
+    "P3_oos_h1_expR<=0 (-0.271)",
+    "P3_oos_h2_expR<=0 (-1.074)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 26827,
+    "wr": 0.4132,
+    "pf": 0.7018,
+    "exp_R": -0.6724,
+    "dd_pct_at_rung": 100.0,
+    "sr_per_trade": -0.1132
+   },
+   "full": {
+    "n": 109179,
+    "wr": 0.4302,
+    "pf": 0.7364,
+    "exp_R": -0.5958,
+    "dd_pct_at_rung": 100.0
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-03": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.405)",
+    "oos_pf<1.50 (0.676)",
+    "oos_expR<=0.00 (-0.698)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.4236)",
+    "P2_cost_1.0x_expR<=0 (-0.6979)",
+    "P2_cost_2.0x_expR<=0 (-1.2464)",
+    "P3_params_lo (wr=0.407 pf=0.683)",
+    "P3_params_hi (wr=0.404 pf=0.672)",
+    "P3_oos_h1_expR<=0 (-0.637)",
+    "P3_oos_h2_expR<=0 (-0.759)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 29017,
+    "wr": 0.4049,
+    "pf": 0.6759,
+    "exp_R": -0.6979,
+    "dd_pct_at_rung": 100.0,
+    "sr_per_trade": -0.1298
+   },
+   "full": {
+    "n": 118997,
+    "wr": 0.4368,
+    "pf": 0.7481,
+    "exp_R": -0.5439,
+    "dd_pct_at_rung": 100.0
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-04": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.342)",
+    "oos_pf<1.50 (0.753)",
+    "oos_expR<=0.00 (-0.198)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.0884)",
+    "P2_cost_1.0x_expR<=0 (-0.1975)",
+    "P2_cost_2.0x_expR<=0 (-0.4155)",
+    "P3_params_lo (wr=0.324 pf=0.639)",
+    "P3_params_hi (wr=0.352 pf=0.833)",
+    "P3_oos_h1_expR<=0 (-0.127)",
+    "P3_oos_h2_expR<=0 (-0.268)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 9790,
+    "wr": 0.3424,
+    "pf": 0.7526,
+    "exp_R": -0.1975,
+    "dd_pct_at_rung": 86.37,
+    "sr_per_trade": -0.1387
+   },
+   "full": {
+    "n": 39659,
+    "wr": 0.3305,
+    "pf": 0.7445,
+    "exp_R": -0.2025,
+    "dd_pct_at_rung": 99.97
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-05": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.348)",
+    "oos_pf<1.50 (0.783)",
+    "oos_expR<=0.00 (-0.170)",
+    "dd_rung>15.0% (99.6)",
+    "P2_cost_0.5x_expR<=0 (-0.0661)",
+    "P2_cost_1.0x_expR<=0 (-0.1702)",
+    "P2_cost_2.0x_expR<=0 (-0.3785)",
+    "P3_params_lo (wr=0.331 pf=0.669)",
+    "P3_params_hi (wr=0.358 pf=0.867)",
+    "P3_oos_h1_expR<=0 (-0.091)",
+    "P3_oos_h2_expR<=0 (-0.249)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 6701,
+    "wr": 0.3479,
+    "pf": 0.7831,
+    "exp_R": -0.1702,
+    "dd_pct_at_rung": 68.26,
+    "sr_per_trade": -0.1191
+   },
+   "full": {
+    "n": 27328,
+    "wr": 0.3305,
+    "pf": 0.7491,
+    "exp_R": -0.1979,
+    "dd_pct_at_rung": 99.6
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-06": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.339)",
+    "oos_pf<1.50 (0.754)",
+    "oos_expR<=0.00 (-0.196)",
+    "dd_rung>15.0% (99.8)",
+    "P2_cost_0.5x_expR<=0 (-0.0921)",
+    "P2_cost_1.0x_expR<=0 (-0.1957)",
+    "P2_cost_2.0x_expR<=0 (-0.403)",
+    "P3_params_lo (wr=0.321 pf=0.641)",
+    "P3_params_hi (wr=0.345 pf=0.818)",
+    "P3_oos_h1_expR<=0 (-0.191)",
+    "P3_oos_h2_expR<=0 (-0.201)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 7098,
+    "wr": 0.3391,
+    "pf": 0.7541,
+    "exp_R": -0.1957,
+    "dd_pct_at_rung": 76.82,
+    "sr_per_trade": -0.1379
+   },
+   "full": {
+    "n": 29050,
+    "wr": 0.3262,
+    "pf": 0.7411,
+    "exp_R": -0.2044,
+    "dd_pct_at_rung": 99.78
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-07": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.255)",
+    "oos_pf<1.50 (0.783)",
+    "oos_expR<=0.00 (-0.177)",
+    "dd_rung>15.0% (86.0)",
+    "P2_cost_0.5x_expR<=0 (-0.1179)",
+    "P2_cost_1.0x_expR<=0 (-0.1769)",
+    "P2_cost_2.0x_expR<=0 (-0.2949)",
+    "P3_params_lo (wr=0.252 pf=0.771)",
+    "P3_params_hi (wr=0.256 pf=0.785)",
+    "P3_oos_h1_expR<=0 (-0.017)",
+    "P3_oos_h2_expR<=0 (-0.337)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 4015,
+    "wr": 0.2553,
+    "pf": 0.7828,
+    "exp_R": -0.1769,
+    "dd_pct_at_rung": 58.74,
+    "sr_per_trade": -0.1086
+   },
+   "full": {
+    "n": 16196,
+    "wr": 0.2712,
+    "pf": 0.8699,
+    "exp_R": -0.1029,
+    "dd_pct_at_rung": 86.01
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-08": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.258)",
+    "oos_pf<1.50 (0.788)",
+    "oos_expR<=0.00 (-0.172)",
+    "dd_rung>15.0% (70.3)",
+    "P2_cost_0.5x_expR<=0 (-0.115)",
+    "P2_cost_1.0x_expR<=0 (-0.1718)",
+    "P2_cost_2.0x_expR<=0 (-0.2854)",
+    "P3_params_lo (wr=0.256 pf=0.788)",
+    "P3_params_hi (wr=0.255 pf=0.772)",
+    "P3_oos_h1_expR<=0 (-0.059)",
+    "P3_oos_h2_expR<=0 (-0.285)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 2573,
+    "wr": 0.2577,
+    "pf": 0.788,
+    "exp_R": -0.1718,
+    "dd_pct_at_rung": 41.3,
+    "sr_per_trade": -0.1055
+   },
+   "full": {
+    "n": 10180,
+    "wr": 0.2729,
+    "pf": 0.8834,
+    "exp_R": -0.0915,
+    "dd_pct_at_rung": 70.35
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-09": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.252)",
+    "oos_pf<1.50 (0.775)",
+    "oos_expR<=0.00 (-0.182)",
+    "dd_rung>15.0% (79.1)",
+    "P2_cost_0.5x_expR<=0 (-0.129)",
+    "P2_cost_1.0x_expR<=0 (-0.1824)",
+    "P2_cost_2.0x_expR<=0 (-0.2891)",
+    "P3_params_lo (wr=0.245 pf=0.752)",
+    "P3_params_hi (wr=0.256 pf=0.788)",
+    "P3_oos_h1_expR<=0 (-0.102)",
+    "P3_oos_h2_expR<=0 (-0.263)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 2653,
+    "wr": 0.2522,
+    "pf": 0.7752,
+    "exp_R": -0.1824,
+    "dd_pct_at_rung": 48.72,
+    "sr_per_trade": -0.1127
+   },
+   "full": {
+    "n": 10567,
+    "wr": 0.2659,
+    "pf": 0.8426,
+    "exp_R": -0.124,
+    "dd_pct_at_rung": 79.12
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-10": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.376)",
+    "oos_pf<1.50 (0.496)",
+    "oos_expR<=0.00 (-1.125)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.7656)",
+    "P2_cost_1.0x_expR<=0 (-1.1246)",
+    "P2_cost_2.0x_expR<=0 (-1.8426)",
+    "P3_params_lo (wr=0.380 pf=0.503)",
+    "P3_params_hi (wr=0.375 pf=0.494)",
+    "P3_oos_h1_expR<=0 (-1.290)",
+    "P3_oos_h2_expR<=0 (-0.959)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 27594,
+    "wr": 0.3762,
+    "pf": 0.4959,
+    "exp_R": -1.1246,
+    "dd_pct_at_rung": 100.0,
+    "sr_per_trade": -0.2286
+   },
+   "full": {
+    "n": 103124,
+    "wr": 0.3788,
+    "pf": 0.5653,
+    "exp_R": -0.9207,
+    "dd_pct_at_rung": 100.0
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-11": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.373)",
+    "oos_pf<1.50 (0.502)",
+    "oos_expR<=0.00 (-1.116)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.7606)",
+    "P2_cost_1.0x_expR<=0 (-1.1156)",
+    "P2_cost_2.0x_expR<=0 (-1.8257)",
+    "P3_params_lo (wr=0.378 pf=0.512)",
+    "P3_params_hi (wr=0.371 pf=0.498)",
+    "P3_oos_h1_expR<=0 (-1.183)",
+    "P3_oos_h2_expR<=0 (-1.048)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 18413,
+    "wr": 0.3727,
+    "pf": 0.5024,
+    "exp_R": -1.1156,
+    "dd_pct_at_rung": 100.0,
+    "sr_per_trade": -0.2237
+   },
+   "full": {
+    "n": 69514,
+    "wr": 0.3787,
+    "pf": 0.5783,
+    "exp_R": -0.894,
+    "dd_pct_at_rung": 100.0
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-12": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.384)",
+    "oos_pf<1.50 (0.556)",
+    "oos_expR<=0.00 (-0.936)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.5795)",
+    "P2_cost_1.0x_expR<=0 (-0.9356)",
+    "P2_cost_2.0x_expR<=0 (-1.6477)",
+    "P3_params_lo (wr=0.387 pf=0.563)",
+    "P3_params_hi (wr=0.384 pf=0.553)",
+    "P3_oos_h1_expR<=0 (-1.046)",
+    "P3_oos_h2_expR<=0 (-0.825)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 20468,
+    "wr": 0.3841,
+    "pf": 0.556,
+    "exp_R": -0.9356,
+    "dd_pct_at_rung": 100.0,
+    "sr_per_trade": -0.1977
+   },
+   "full": {
+    "n": 75568,
+    "wr": 0.3821,
+    "pf": 0.5803,
+    "exp_R": -0.8732,
+    "dd_pct_at_rung": 100.0
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-13": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.274)",
+    "oos_pf<1.50 (0.477)",
+    "oos_expR<=0.00 (-0.495)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.3426)",
+    "P2_cost_1.0x_expR<=0 (-0.4954)",
+    "P2_cost_2.0x_expR<=0 (-0.8009)",
+    "P3_params_lo (wr=0.292 pf=0.471)",
+    "P3_params_hi (wr=0.258 pf=0.472)",
+    "P3_oos_h1_expR<=0 (-0.646)",
+    "P3_oos_h2_expR<=0 (-0.345)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 7405,
+    "wr": 0.2737,
+    "pf": 0.4771,
+    "exp_R": -0.4954,
+    "dd_pct_at_rung": 97.49,
+    "sr_per_trade": -0.3699
+   },
+   "full": {
+    "n": 31307,
+    "wr": 0.3156,
+    "pf": 0.5453,
+    "exp_R": -0.4213,
+    "dd_pct_at_rung": 100.0
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-14": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.264)",
+    "oos_pf<1.50 (0.462)",
+    "oos_expR<=0.00 (-0.511)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.3634)",
+    "P2_cost_1.0x_expR<=0 (-0.5109)",
+    "P2_cost_2.0x_expR<=0 (-0.806)",
+    "P3_params_lo (wr=0.284 pf=0.460)",
+    "P3_params_hi (wr=0.248 pf=0.455)",
+    "P3_oos_h1_expR<=0 (-0.626)",
+    "P3_oos_h2_expR<=0 (-0.396)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 5036,
+    "wr": 0.2641,
+    "pf": 0.4624,
+    "exp_R": -0.5109,
+    "dd_pct_at_rung": 92.47,
+    "sr_per_trade": -0.386
+   },
+   "full": {
+    "n": 21034,
+    "wr": 0.3193,
+    "pf": 0.5622,
+    "exp_R": -0.3992,
+    "dd_pct_at_rung": 99.98
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-15": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.286)",
+    "oos_pf<1.50 (0.518)",
+    "oos_expR<=0.00 (-0.442)",
+    "dd_rung>15.0% (100.0)",
+    "P2_cost_0.5x_expR<=0 (-0.2975)",
+    "P2_cost_1.0x_expR<=0 (-0.4424)",
+    "P2_cost_2.0x_expR<=0 (-0.7321)",
+    "P3_params_lo (wr=0.304 pf=0.514)",
+    "P3_params_hi (wr=0.256 pf=0.479)",
+    "P3_oos_h1_expR<=0 (-0.579)",
+    "P3_oos_h2_expR<=0 (-0.306)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 5570,
+    "wr": 0.2856,
+    "pf": 0.5179,
+    "exp_R": -0.4424,
+    "dd_pct_at_rung": 91.6,
+    "sr_per_trade": -0.3277
+   },
+   "full": {
+    "n": 22529,
+    "wr": 0.308,
+    "pf": 0.5389,
+    "exp_R": -0.4262,
+    "dd_pct_at_rung": 99.99
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-16": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.204)",
+    "oos_pf<1.50 (0.450)",
+    "oos_expR<=0.00 (-0.500)",
+    "dd_rung>15.0% (98.0)",
+    "P2_cost_0.5x_expR<=0 (-0.4173)",
+    "P2_cost_1.0x_expR<=0 (-0.5005)",
+    "P2_cost_2.0x_expR<=0 (-0.6668)",
+    "P3_params_lo (wr=0.204 pf=0.476)",
+    "P3_params_hi (wr=0.208 pf=0.438)",
+    "P3_oos_h1_expR<=0 (-0.730)",
+    "P3_oos_h2_expR<=0 (-0.271)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 3641,
+    "wr": 0.2041,
+    "pf": 0.4499,
+    "exp_R": -0.5005,
+    "dd_pct_at_rung": 85.67,
+    "sr_per_trade": -0.3672
+   },
+   "full": {
+    "n": 14687,
+    "wr": 0.2669,
+    "pf": 0.7055,
+    "exp_R": -0.2556,
+    "dd_pct_at_rung": 97.95
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-17": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.198)",
+    "oos_pf<1.50 (0.422)",
+    "oos_expR<=0.00 (-0.530)",
+    "dd_rung>15.0% (89.3)",
+    "P2_cost_0.5x_expR<=0 (-0.4488)",
+    "P2_cost_1.0x_expR<=0 (-0.5297)",
+    "P2_cost_2.0x_expR<=0 (-0.6914)",
+    "P3_params_lo (wr=0.198 pf=0.454)",
+    "P3_params_hi (wr=0.202 pf=0.408)",
+    "P3_oos_h1_expR<=0 (-0.764)",
+    "P3_oos_h2_expR<=0 (-0.295)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 2436,
+    "wr": 0.1979,
+    "pf": 0.4222,
+    "exp_R": -0.5297,
+    "dd_pct_at_rung": 74.57,
+    "sr_per_trade": -0.3997
+   },
+   "full": {
+    "n": 9421,
+    "wr": 0.2759,
+    "pf": 0.7332,
+    "exp_R": -0.2274,
+    "dd_pct_at_rung": 89.26
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-18": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.195)",
+    "oos_pf<1.50 (0.439)",
+    "oos_expR<=0.00 (-0.509)",
+    "dd_rung>15.0% (94.7)",
+    "P2_cost_0.5x_expR<=0 (-0.432)",
+    "P2_cost_1.0x_expR<=0 (-0.5088)",
+    "P2_cost_2.0x_expR<=0 (-0.6623)",
+    "P3_params_lo (wr=0.205 pf=0.500)",
+    "P3_params_hi (wr=0.198 pf=0.419)",
+    "P3_oos_h1_expR<=0 (-0.778)",
+    "P3_oos_h2_expR<=0 (-0.240)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 2552,
+    "wr": 0.1951,
+    "pf": 0.4393,
+    "exp_R": -0.5088,
+    "dd_pct_at_rung": 74.03,
+    "sr_per_trade": -0.3771
+   },
+   "full": {
+    "n": 9879,
+    "wr": 0.2537,
+    "pf": 0.6655,
+    "exp_R": -0.2914,
+    "dd_pct_at_rung": 94.71
+   },
+   "dsr": 0.0,
+   "psr": 0.0,
+   "pvalue_t": 0.0
+  },
+  "TD-19": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_wr<0.55 (0.472)",
+    "oos_pf<1.50 (1.001)",
+    "dd_rung>15.0% (19.5)",
+    "P2_cost_2.0x_expR<=0 (-0.0324)",
+    "P3_shuffle_no_collapse (0.423)",
+    "P3_params_lo (wr=0.463 pf=0.994)",
+    "P3_params_hi (wr=0.486 pf=1.067)",
+    "P3_oos_h2_expR<=0 (-0.476)",
+    "P5_DSR<0.95 (0.0)"
+   ],
+   "oos": {
+    "n": 176,
+    "wr": 0.4716,
+    "pf": 1.0013,
+    "exp_R": 0.0023,
+    "dd_pct_at_rung": 9.51,
+    "sr_per_trade": 0.0004
+   },
+   "full": {
+    "n": 461,
+    "wr": 0.4469,
+    "pf": 0.9525,
+    "exp_R": -0.0853,
+    "dd_pct_at_rung": 19.48
+   },
+   "dsr": 0.0,
+   "psr": 0.5023,
+   "pvalue_t": 0.497718
+  },
+  "TD-20": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "oos_n<100 (n=18)",
+    "oos_wr<0.55 (0.500)",
+    "P3_shuffle_no_collapse (0.094)",
+    "P3_params_lo (wr=0.389 pf=1.736)",
+    "P3_params_hi (wr=0.500 pf=1.926)",
+    "P4_regimes<2 ({'0': 6, '1': 10, '2': 2})",
+    "P4_sessions<2 ({'0': 0, '1': 11, '2': 5, '3': 2})",
+    "P5_DSR<0.95 (0.3589)"
+   ],
+   "oos": {
+    "n": 18,
+    "wr": 0.5,
+    "pf": 2.0641,
+    "exp_R": 0.5361,
+    "dd_pct_at_rung": 0.5,
+    "sr_per_trade": 0.3131
+   },
+   "full": {
+    "n": 42,
+    "wr": 0.2619,
+    "pf": 0.7904,
+    "exp_R": -0.156,
+    "dd_pct_at_rung": 2.59
+   },
+   "dsr": 0.3589,
+   "psr": 0.9003,
+   "pvalue_t": 0.092004
+  }
+ },
+ "multiple_testing": {
+  "bh_fdr_q010": {
+   "TD-01": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-02": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-03": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-04": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-05": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-06": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-07": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-08": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-09": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-10": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-11": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-12": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-13": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-14": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-15": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-16": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-17": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-18": {
+    "p": 0.0,
+    "rej_fdr": true
+   },
+   "TD-19": {
+    "p": 0.497718,
+    "rej_fdr": false
+   }
+  },
+  "cscv_pbo": {
+   "pbo": 0.8825,
+   "n_splits": 16,
+   "n_sample": 800,
+   "note": "coarse CSCV approximation (random 800 of C(16,8)); disclosed as approximate"
+  },
+  "n_trials_disclosed": 20
+ }
+}

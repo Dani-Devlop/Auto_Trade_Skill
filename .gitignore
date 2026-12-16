@@ -65,3 +65,6 @@ data/forward/context
 data/forward/trades
 data/forward/broker
 data/forward/mt5
+
+# v25 Z2: raw historical bar stores stay sandbox-local (re-fetchable via committed resume-safe script); manifest+coverage+log committed
+data/historical/*.csv.gz
