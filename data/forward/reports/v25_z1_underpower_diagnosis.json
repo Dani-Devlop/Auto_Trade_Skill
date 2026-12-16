@@ -1,0 +1,464 @@
+{
+ "generated_utc": "2026-12-16T16:52:17Z",
+ "forward_elapsed_hours": 95.97,
+ "forward_start_utc": "2026-12-12T16:53:54Z",
+ "tracks": {
+  "track_a": [
+   {
+    "scenario": "V10-017850",
+    "symbol": "XAGUSD",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-017900",
+    "symbol": "CHFJPY",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-017853",
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "forward_bars": 254,
+    "forward_trades": 11,
+    "wr": 0.4545,
+    "pf": 0.3298,
+    "exp_R": -1.96,
+    "rate_per_day": 2.751,
+    "days_to_200_at_rate": 72.7
+   }
+  ],
+  "track_b": [
+   {
+    "scenario": "V10-022206",
+    "symbol": "CHFJPY",
+    "tf": "m15",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022208",
+    "symbol": "XAGUSD",
+    "tf": "m15",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022211",
+    "symbol": "CHFJPY",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022212",
+    "symbol": "CHFJPY",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022223",
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "forward_bars": 254,
+    "forward_trades": 2,
+    "wr": 0.0,
+    "pf": 0.0,
+    "exp_R": -1.0245,
+    "rate_per_day": 0.5,
+    "days_to_200_at_rate": 399.9
+   },
+   {
+    "scenario": "V10-022226",
+    "symbol": "XAUUSD",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022227",
+    "symbol": "XAUUSD",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-026129",
+    "symbol": "XAUUSD",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-026130",
+    "symbol": "XAUUSD",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-026133",
+    "symbol": "XAUUSD",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 1,
+    "wr": 0.0,
+    "pf": 0.0,
+    "exp_R": -1.004,
+    "rate_per_day": 0.25,
+    "days_to_200_at_rate": 799.8
+   },
+   {
+    "scenario": "V10-026134",
+    "symbol": "XAUUSD",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-026168",
+    "symbol": "XAUUSD",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-026169",
+    "symbol": "XAUUSD",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-026179",
+    "symbol": "XAGUSD",
+    "tf": "m15",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   }
+  ],
+  "track_c": [
+   {
+    "scenario": "V10-022762",
+    "symbol": "XAGUSD",
+    "tf": "m15",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022771",
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "forward_bars": 254,
+    "forward_trades": 6,
+    "wr": 0.1667,
+    "pf": 0.0234,
+    "exp_R": -3.418,
+    "rate_per_day": 1.5,
+    "days_to_200_at_rate": 133.3
+   },
+   {
+    "scenario": "V10-022775",
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "forward_bars": 254,
+    "forward_trades": 5,
+    "wr": 0.2,
+    "pf": 0.1369,
+    "exp_R": -1.287,
+    "rate_per_day": 1.25,
+    "days_to_200_at_rate": 160.0
+   },
+   {
+    "scenario": "V10-022785",
+    "symbol": "XAUUSD",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 1,
+    "wr": 0.0,
+    "pf": 0.0,
+    "exp_R": -2.8707,
+    "rate_per_day": 0.25,
+    "days_to_200_at_rate": 799.8
+   },
+   {
+    "scenario": "V10-022786",
+    "symbol": "XAUUSD",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022790",
+    "symbol": "CHFJPY",
+    "tf": "m15",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-022791",
+    "symbol": "XAGUSD",
+    "tf": "m30",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-017311",
+    "symbol": "CHFJPY",
+    "tf": "m15",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-017315",
+    "symbol": "CHFJPY",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-017316",
+    "symbol": "CHFJPY",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-017320",
+    "symbol": "XAGUSD",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-017321",
+    "symbol": "XAGUSD",
+    "tf": "h4",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-019282",
+    "symbol": "CHFJPY",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-019283",
+    "symbol": "CHFJPY",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-019296",
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "forward_bars": 254,
+    "forward_trades": 50,
+    "wr": 0.36,
+    "pf": 0.4874,
+    "exp_R": -1.0435,
+    "rate_per_day": 12.504,
+    "days_to_200_at_rate": 16.0
+   },
+   {
+    "scenario": "V10-019305",
+    "symbol": "CHFJPY",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-019306",
+    "symbol": "CHFJPY",
+    "tf": "h1",
+    "forward_bars": 66,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   },
+   {
+    "scenario": "V10-019311",
+    "symbol": "CHFJPY",
+    "tf": "m30",
+    "forward_bars": 0,
+    "forward_trades": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "rate_per_day": 0.0,
+    "days_to_200_at_rate": null
+   }
+  ]
+ },
+ "portfolio": {
+  "n": null,
+  "rejected": null,
+  "rejection_reasons": null,
+  "kill_switch": null,
+  "limits": null,
+  "forward_execution_block": {
+   "mode": "PAPER (research, V8)",
+   "rung_frac": 0.001,
+   "trade_selection_basis": "RISK 0.01 (Amendment A)",
+   "n": 0
+  }
+ },
+ "pool_note": "counters.json forward_execution = POOLED Track A+B sim; per-cell raw forward signals live in cells_v14.jsonl; metrics_and_save(save_trades=n>=30) means cells with <30 forward signals carry no trades_file and contribute 0 rows to the pooled sim (mechanic disclosed verbatim in Z1; NOT silently changed)",
+ "diagnosis_verbatim": {
+  "track_a": {
+   "raw_forward_signals_all_cells": 11,
+   "portfolio_accepted_after_gates": 0,
+   "gate_rejections": {}
+  },
+  "track_b": {
+   "raw_forward_signals_all_cells": 3,
+   "portfolio_accepted_after_gates": 0,
+   "gate_rejections": {}
+  },
+  "track_c": {
+   "raw_forward_signals_all_cells": 62,
+   "portfolio_accepted_after_gates": 0,
+   "gate_rejections": {}
+  }
+ }
+}
