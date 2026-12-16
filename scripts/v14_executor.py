@@ -21,6 +21,7 @@ replays; forward_demo_trades stays 0 (no MT5 demo connection).
 from __future__ import annotations
 
 import argparse
+import calendar
 import gzip
 import json
 import pathlib
@@ -49,6 +50,15 @@ TRACK_A_IDS = ["V10-017850", "V10-017900", "V10-017853"]
 # accruing at their OWN forward_start (first executor cycle after device tarball refresh
 # containing these ids); never retroactive; never summed with historical 8,125,655.
 TRACK_E_IDS = ["V10-023912", "V10-024378", "V10-005713", "V10-016567", "V10-002209"]
+# v28.1 INTEGRITY FIX (disclosed, verbatim in checkpoint + TG): trackE_v27.md registers
+# Track E forward_start = "first executor cycle after the next device tarball refresh;
+# nothing before that counts". Mechanics previously reused the GLOBAL v14 forward_start
+# (2026-12-12T16:53:54Z) for Track E trades -> ~4 trades with entries PRE-dating the Track E
+# pre-registration commit (2026-12-16T20:50:08Z) were counted for ~2 cycles. Fix bounds
+# Track E trades to the refresh cycle below. Rules/params/costs UNCHANGED (counting
+# integrity only; counters recomputed from accepted set each run by design).
+TRACK_E_FORWARD_START_UTC = "2026-12-16T21:29:11Z"  # first executor cycle after v28.1 refresh
+TRACK_E_FWD_START = __import__("calendar").timegm(time.strptime(TRACK_E_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
                 "sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
                 "round_number_fade__p0__be1r_t__long"]
@@ -320,10 +330,16 @@ def main() -> int:
         # FORWARD FILTER (AD-017): warmup-entry trades are NEVER counted
         n_raw = len(trades)
         trades = [t for t in trades if t[0] >= fwd_start]
+        if scen["id"] in meta["track_e"]:  # v28.1: bound Track E to OWN registered forward_start
+            trades = [t for t in trades if t[0] >= TRACK_E_FWD_START]
+            e_fwd_trades = len(trades)
         m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=len(trades) >= 30)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
         m["forward_start_utc"] = prereg["forward_start_utc"]
+        if scen["id"] in meta["track_e"]:
+            m["track_e_forward_start_utc"] = TRACK_E_FORWARD_START_UTC
+            m["trades_forward_since_refresh"] = e_fwd_trades
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
