@@ -88,8 +88,8 @@ def project_n200(n_total: float, age_s: float) -> str:
         return "n/a"
     days = 200.0 / rate_per_day
     eta = time.time() + days * DAY
-    return "%.2f/day -> ~%s (%.0f days, honest linear extrapolation, regime-dependent)"
-    % (rate_per_day, time.strftime("%Y-%m-%d", time.gmtime(eta)), days)
+    return ("%.2f/day -> ~%s (%.0f days, honest linear extrapolation, regime-dependent)"
+            % (rate_per_day, time.strftime("%Y-%m-%d", time.gmtime(eta)), days))
 
 
 def main() -> int:
