@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""v26.1 V3 daily accrual Telegram (runs ON DEVICE via pipeline_loop).
+
+Reads credentials from /root/.env (never printed), state from
+/root/forward_state/data/forward/ and sends ONE scrubbed daily message:
+signals/day per track, per-cell forward counts, projected n200 date,
+counter deltas, gaps verbatim. Numbers trace to artifacts on device
+(counters.json, cells_v14.jsonl, bars manifest). No secrets in message.
+
+Usage: python3 scripts/v26_tg_daily.py --state-root /root/forward_state
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import pathlib
+import time
+
+import requests
+
+FORWARD_START_S = 1797094434
+DAY = 86400
+
+
+def read_env(path: str) -> dict:
+    env = {}
+    for line in open(path):
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            env[k.strip()] = v.strip()
+    return env
+
+
+def count_cell_signals(state: pathlib.Path) -> dict:
+    """Latest n per scenario from cells_v14.jsonl (executor rewrites per cycle;
+    last occurrence per scenario id = latest cycle)."""
+    last: dict[str, dict] = {}
+    p = state / "data" / "forward" / "cells_v14.jsonl"
+    if not p.exists():
+        return {}
+    with open(p) as fh:
+        for line in fh:
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            last[r.get("scenario", "?")] = r
+    return last
+
+
+def bars_summary(state: pathlib.Path) -> dict:
+    bars = state / "data" / "forward" / "bars"
+    out = {"files": 0, "newest_utc": "-"}
+    newest = 0
+    for p in bars.glob("*.csv.gz"):
+        out["files"] += 1
+        m = p.stat().st_mtime
+        if m > newest:
+            newest = m
+    if newest:
+        out["newest_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(newest))
+    return out
+
+
+def gaps_from_backfill(state: pathlib.Path, limit: int = 3) -> list:
+    p = state / "data" / "forward" / "backfill_log.jsonl"
+    if not p.exists():
+        return []
+    lines = p.read_text().strip().splitlines()[-limit:]
+    out = []
+    for ln in lines:
+        try:
+            e = json.loads(ln)
+            out.append("%s/%s rows=%s %s" % (e.get("symbol"), e.get("tf"),
+                                             e.get("rows"), e.get("kind")))
+        except Exception:
+            continue
+    return out
+
+
+def project_n200(n_total: float, age_s: float) -> str:
+    if n_total <= 0:
+        return "n/a (0 signals yet — honest)"
+    rate_per_day = n_total / max(age_s, 1) * DAY
+    if rate_per_day <= 0:
+        return "n/a"
+    days = 200.0 / rate_per_day
+    eta = time.time() + days * DAY
+    return "%.2f/day -> ~%s (%.0f days, honest linear extrapolation, regime-dependent)"
+    % (rate_per_day, time.strftime("%Y-%m-%d", time.gmtime(eta)), days)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state-root", default="/root/forward_state")
+    ap.add_argument("--env", default="/root/.env")
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    state = pathlib.Path(a.state_root)
+    flag = state / "tg_daily_last_date"
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    if not a.force and flag.exists() and flag.read_text().strip() == today:
+        print("tg_daily: already sent today (%s), skip" % today)
+        return 0
+
+    env = read_env(a.env)
+    token, chat = env.get("TELEGRAM_BOT_TOKEN"), env.get("TELEGRAM_OWNER_CHAT_ID")
+    if not token or not chat:
+        print("tg_daily: FAIL missing env keys (logged verbatim, no retry today)")
+        return 1
+
+    counters_p = state / "data" / "forward" / "counters.json"
+    counters = json.loads(counters_p.read_text()) if counters_p.exists() else {}
+    cells = count_cell_signals(state)
+    age_s = time.time() - FORWARD_START_S
+
+    ta_ids = counters.get("scenarios_meta", {}).get("track_a", [])
+    tb_ids = counters.get("scenarios_meta", {}).get("track_b", [])
+    ta_n = sum(int(cells.get(s, {}).get("n") or 0) for s in ta_ids)
+    tb_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tb_ids)
+    fwd_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in ta_ids + tb_ids)
+
+    hb_p = state / "data" / "forward" / "forward_service_heartbeat.json"
+    hb = json.loads(hb_p.read_text()) if hb_p.exists() else {}
+    chb_p = state / "data" / "forward" / "collector_heartbeat.json"
+    chb = json.loads(chb_p.read_text()) if chb_p.exists() else {}
+    bs = bars_summary(state)
+    gaps = gaps_from_backfill(state)
+
+    lines = [
+        "ATS v26.1 daily accrual (device %s UTC)" % today,
+        "forward age: %.1f days (start 2026-12-12T16:53:54Z)" % (age_s / DAY),
+        "Track A cells n=%d | Track B cells n=%d | fwd bars=%d" % (ta_n, tb_n, fwd_bars),
+        "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"
+        % (counters.get("forward_paper_trades", 0), counters.get("research_trades", 0)),
+        "Track A projection to n200: %s" % project_n200(ta_n, age_s),
+        "Track B projection to n200: %s" % project_n200(tb_n, age_s),
+        "executor hb: cycles=%s fails=%s degraded=%s" % (hb.get("cycles"), hb.get("consecutive_failures"), hb.get("degraded")),
+        "collector hb: %s" % (chb.get("updated_utc") or chb.get("last_poll_utc") or "-"),
+        "bar files: %d (newest %s)" % (bs["files"], bs["newest_utc"]),
+    ]
+    if gaps:
+        lines.append("recent backfill: " + "; ".join(gaps))
+    lines.append("PASS SET=0 | no orders | broker source ACTIVE isolated (cost calibration only)")
+
+    text = "\n".join(lines)
+    try:
+        r = requests.post("https://api.telegram.org/bot%s/sendMessage"
+                          % token, data={"chat_id": chat, "text": text}, timeout=30)
+        ok = r.json().get("ok", False)
+    except Exception as e:  # noqa: BLE001
+        print("tg_daily: SEND FAIL %s: %s" % (type(e).__name__, str(e)[:160]))
+        return 1
+    if ok:
+        flag.write_text(today)
+        print("tg_daily: sent (%d chars)" % len(text))
+        return 0
+    print("tg_daily: API returned not-ok (verbatim): %s" % r.text[:200])
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

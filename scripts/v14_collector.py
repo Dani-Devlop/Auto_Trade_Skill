@@ -196,12 +196,32 @@ def fetch_binance(sym: str, tf: str, start_s: int, end_s: int | None) -> list[tu
         time.sleep(0.3)
 
 
+# v26.1 DATA FIX P1 (owner-authorized, operational only): Yahoo caps bars per
+# request per interval (15m ~60d, 1h ~730d, 1d large). Chunk long windows into
+# bounded sub-requests so resume-safe backfills never silently truncate.
+# Strategy/pre-registration semantics UNCHANGED (R10).
+YH_MAX_SPAN_S = {"15m": 45 * DAY, "1h": 600 * DAY, "1d": 7000 * DAY}
+
+
 def fetch_yahoo(ticker: str, tf: str, start_s: int, end_s: int | None) -> list[tuple]:
     if tf not in YH_TF:
         log("yahoo fetch SKIP %s tf='%s': no Yahoo interval (h4 derives from h1 stores) - logged, not fabricated"
             % (ticker, tf))
         return []
-    p1, p2 = start_s, end_s or int(time.time())
+    p2 = end_s or int(time.time())
+    span = YH_MAX_SPAN_S.get(YH_TF[tf], 45 * DAY)
+    out: list[tuple] = []
+    cur = start_s
+    while cur < p2:
+        wend = min(cur + span, p2)
+        out.extend(_fetch_yahoo_window(ticker, tf, cur, wend))
+        if wend < p2:
+            time.sleep(0.3)
+        cur = wend
+    return out
+
+
+def _fetch_yahoo_window(ticker: str, tf: str, p1: int, p2: int) -> list[tuple]:
     q = urllib.parse.urlencode({"interval": YH_TF[tf], "period1": p1, "period2": p2,
                                 "includePrePost": "false"})
     st, body = http_backoff("https://query1.finance.yahoo.com/v8/finance/chart/%s?%s"
@@ -271,8 +291,16 @@ def collect_pair(source: str, sym: str, tf: str, fwd_start: int, now: int,
 def fetch_context(source: str, sym: str, tf: str, fwd_start: int, n_bars: int,
                   ticker: str | None = None) -> None:
     """Pre-forward warmup context (never counted as forward).
-    ticker = feed-side symbol (yahoo ticker); sym = engine store symbol."""
+    ticker = feed-side symbol (yahoo ticker); sym = engine store symbol.
+    v26.1 DATA FIX P2 (owner-authorized): Yahoo FX/metals trade ~24/5 plus a
+    ~1h/day COMEX maintenance gap, so a calendar window of n_bars*TF_sec yields
+    fewer bars than requested (measured: 2400-bar h1 request over 100d returned
+    1711-1986; 1.45x still ~60 short). Inflate the calendar window 1.75x for
+    yahoo sources and trim to the last n_bars bars.
+    Counting semantics UNCHANGED: context is warmup-only, never counted (AD-017)."""
     need = n_bars * TF_SEC[tf]
+    if source != "bnc":
+        need = int(need * 1.75)  # 24/5 + COMEX maintenance gap (measured; see v26_context_backfill.py)
     if source == "bnc":
         rows = fetch_binance(sym, tf, fwd_start - need, fwd_start)
     else:
