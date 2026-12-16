@@ -236,8 +236,9 @@ def t3_admitted(sym: str, min_qv: float) -> bool:
 
 
 def collect_pair(source: str, sym: str, tf: str, fwd_start: int, now: int,
-                 last_ts: int | None, backfills: list) -> None:
-    """Fetch [max(last_ts+1, fwd_start), now) and append day files."""
+                 last_ts: int | None, backfills: list, ticker: str | None = None) -> None:
+    """Fetch [max(last_ts+1, fwd_start), now) and append day files.
+    ticker = feed-side symbol (yahoo ticker like 'CHFJPY=X'); sym = engine store symbol."""
     lo = fwd_start if last_ts is None else max(last_ts + TF_SEC[tf], fwd_start)
     if lo >= now:
         return
@@ -245,7 +246,7 @@ def collect_pair(source: str, sym: str, tf: str, fwd_start: int, now: int,
     if source == "bnc":
         rows = fetch_binance(sym, tf, lo, now)
     else:
-        rows = fetch_yahoo(sym, tf, lo, now)
+        rows = fetch_yahoo(ticker or sym, tf, lo, now)
     rows = [r for r in rows if r[0] >= fwd_start]
     if gap and rows:
         backfill_log({"symbol": sym, "tf": tf, "kind": "pause_gap_backfill",
@@ -267,13 +268,15 @@ def collect_pair(source: str, sym: str, tf: str, fwd_start: int, now: int,
                "last_poll_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
 
 
-def fetch_context(source: str, sym: str, tf: str, fwd_start: int, n_bars: int) -> None:
-    """Pre-forward warmup context (never counted as forward)."""
+def fetch_context(source: str, sym: str, tf: str, fwd_start: int, n_bars: int,
+                  ticker: str | None = None) -> None:
+    """Pre-forward warmup context (never counted as forward).
+    ticker = feed-side symbol (yahoo ticker); sym = engine store symbol."""
     need = n_bars * TF_SEC[tf]
     if source == "bnc":
         rows = fetch_binance(sym, tf, fwd_start - need, fwd_start)
     else:
-        rows = fetch_yahoo(sym, tf, fwd_start - need, fwd_start)
+        rows = fetch_yahoo(ticker or sym, tf, fwd_start - need, fwd_start)
     rows = [r for r in rows if r[0] < fwd_start][-n_bars:]
     p = store_path(source, sym, tf, 0, ctx=True)
     if rows:
@@ -374,7 +377,7 @@ def main() -> int:
                 for tf in spec["tfs"]:
                     # h1 stores feed h4 derivation: wu*h1_multiplier context bars
                     need = wu * uni["warmup_context"].get("h1_multiplier", 4) if tf == "h1" else wu
-                    fetch_context("yah", es, tf, fwd_start, need)
+                    fetch_context("yah", es, tf, fwd_start, need, ticker=tick)
                     time.sleep(poll["inter_call_sleep_s"])
             log("context fetch complete")
             if a.once:
@@ -402,7 +405,8 @@ def main() -> int:
                 if now - (lt or 0) < every:
                     continue
                 collect_pair("yah", spec["engine_symbol"], tf, fwd_start, now,
-                             cp_get("yah:%s:%s" % (spec["engine_symbol"], tf), "last_ts"), backfills)
+                             cp_get("yah:%s:%s" % (spec["engine_symbol"], tf), "last_ts"), backfills,
+                             ticker=tick)
                 cp_update("yah:%s:%s" % (spec["engine_symbol"], tf),
                           {"last_poll_epoch": now})
                 time.sleep(poll["inter_call_sleep_s"])
