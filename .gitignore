@@ -52,7 +52,9 @@ data/forward/bars/
 data/forward/context/
 data/forward/trades/
 # 2I-PERSIST: broker-M1 stores + EA file-IPC dir stay VPS-local (status/log/manifest committed)
-data/forward/broker/
+data/forward/broker/*
+# 2N-v23 W6: the namespace CONTRACT doc is committed (raw broker series stay local)
+!data/forward/broker/NAMESPACE.md
 data/forward/mt5/
 collector.log
 pusher.log
