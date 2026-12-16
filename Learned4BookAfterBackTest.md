@@ -273,3 +273,37 @@ All bars and locks UNCHANGED.
    installer's periodic anti-debug re-check aborts mid-install (reached 80%
    download before the dialog). Verbatim log committed. Requested: owner
    Windows VPS. A fake connection was never an option.
+
+## 2O-EXT v24.1 cycle-1 lessons (2026-12-16)
+
+9. **Broker quote availability is a subscription problem, not an action
+   problem.** SYMBOLINFO returned bid=0/spread=0 for unsubscribed symbols
+   (XAUUSD/XAGUSD/CHFJPY) while EURUSD (chart symbol) streamed live. The
+   EA's CONFIG action (symbol+chartTF registration) unlocks Market-Watch
+   quotes within one connection; subscriptions are SESSION-SCOPED — any
+   terminal restart silently re-zeroes quotes. Operational rule: re-run
+   CONFIG probe after every restart before trusting sweeps.
+
+10. **Wine FILE_COMMON is under users/root/Application Data, not
+   ProgramData.** The v20 bootstrap mapping path was wrong; AgentBridge.ex5
+   writes to drive_c/users/root/Application Data/MetaQuotes/Terminal/Common/
+   Files/bridge. Wrong-path assumptions look identical to "EA did nothing" —
+   locate by artifact search, not by assumed path.
+
+11. **Cost calibration flipped one assumption and confirmed the rest.**
+   Measured demo spreads: EURUSD 0.6-0.7x of the v10 assumed RT (cheaper),
+   XAUUSD 1.11x, XAGUSD 0.46x, CHFJPY 1.06x. Linear re-price (committed
+   sensitivity artifact slopes) moves Track A exp_R by <±0.09R at the 2x
+   band — cost risk is NOT the binding constraint for Track A; swap on
+   overnight gold longs (−12.6 pts/night ≈ −3.4e-05 notional frac) is 5.7x
+   the v10 assumption and binds only on multi-day holds. Commission remains
+   unmeasurable on EA v3.04 (disclosed band used).
+
+12. **Forward regression is visible early if you look per-family.**
+   round_number_fade XAUUSD m15: historical n=5126 WR 53.6% exp +0.287 vs
+   first 50 forward trades WR 36% exp −0.706. Anatomy lifts point at
+   asia-session entries and sun/fri entries (LOW POWER n=50, selection-
+   biased extremes). Two rule-exact variants drafted (asia-skip, sun/fri-
+   skip) but BLOCKED-BACKTEST-DATA: no historical bars in this environment,
+   and no EA HISTORY action — honest state is "variants defined, untested".
+   Per-loss post-mortems continue every forward loss.
