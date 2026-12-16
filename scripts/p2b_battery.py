@@ -134,7 +134,7 @@ def indicators(s: dict) -> dict:
     ind["vol_ma20"] = prim.ema(v, 20) if s["v"].std() > 0 else None
     vol_log = prim.realized_vol(np.log(np.maximum(c, 1e-12)), 20)
     ind["vol_pct_rank"] = prim.pct_rank(np.nan_to_num(vol_log, nan=0.5), 250)
-    from numpy.lib.stride_tricks import sliding_window_view
+    from p2b_primitives import sliding_window_view  # v26.1 device-compat shim (math-identical)
     mid, up, dn = prim.bollinger(c, 20, 2.0)
     width = (up - dn) / np.maximum(mid, 1e-12)
     ind["bb_width_pct"] = prim.pct_rank(np.nan_to_num(width, nan=0.5), 100)

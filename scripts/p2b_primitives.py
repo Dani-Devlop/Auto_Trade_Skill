@@ -18,6 +18,22 @@ import numpy as np
 
 EPS = 1e-12
 
+# v26.1 device-compat (operational, math-identical, disclosed): the on-device
+# Alpine/musl python3.8 binary numpy is 1.19.5 which predates
+# numpy.lib.stride_tricks.sliding_window_view (1.20+). Prefer the native
+# implementation when present; fall back to an as_strided equivalent with
+# IDENTICAL 1-D semantics (shape (len-n+1, n), window i = x[i:i+n]).
+# No strategy/semantics change; validated A/B against the native function.
+try:  # numpy >= 1.20
+    from numpy.lib.stride_tricks import sliding_window_view  # noqa: F401
+except ImportError:  # numpy < 1.20 (device py3.8 musl)
+    def sliding_window_view(x, n):  # type: ignore[misc]
+        x = np.asarray(x)
+        if x.ndim != 1 or len(x) < n:
+            raise ValueError("compat sliding_window_view: need 1-D array with len >= window")
+        return np.lib.stride_tricks.as_strided(
+            x, shape=(len(x) - n + 1, n), strides=(x.strides[0], x.strides[0]))
+
 
 # ------------------------------------------------------------ indicators ---
 def ema(x: np.ndarray, n: int) -> np.ndarray:
@@ -63,7 +79,6 @@ def roll_max_fast(x: np.ndarray, n: int) -> np.ndarray:
     """strided rolling max (shifted by 1: excludes current bar)."""
     if len(x) <= n:
         return np.full(len(x), np.nan)
-    from numpy.lib.stride_tricks import sliding_window_view
     w = sliding_window_view(x, n)[:-1]          # windows ending at i-1
     out = np.full(len(x), np.nan)
     out[n:] = w.max(axis=1)
@@ -73,7 +88,6 @@ def roll_max_fast(x: np.ndarray, n: int) -> np.ndarray:
 def roll_min_fast(x: np.ndarray, n: int) -> np.ndarray:
     if len(x) <= n:
         return np.full(len(x), np.nan)
-    from numpy.lib.stride_tricks import sliding_window_view
     w = sliding_window_view(x, n)[:-1]
     out = np.full(len(x), np.nan)
     out[n:] = w.min(axis=1)
@@ -126,7 +140,6 @@ def adx(h: np.ndarray, l: np.ndarray, c: np.ndarray, n: int = 14) -> np.ndarray:
 
 
 def bollinger(c: np.ndarray, n: int = 20, k: float = 2.0):
-    from numpy.lib.stride_tricks import sliding_window_view
     w = sliding_window_view(c, n)
     mid = np.full(len(c), np.nan); sd = np.full(len(c), np.nan)
     mid[n - 1:] = w.mean(axis=1)
@@ -148,7 +161,6 @@ def kama(c: np.ndarray, n: int = 10, fast: int = 2, slow: int = 30) -> np.ndarra
     change[:n] = np.nan
     vol = np.full(len(c), np.nan)
     d = np.abs(np.diff(c, prepend=c[0]))
-    from numpy.lib.stride_tricks import sliding_window_view
     if len(c) > n:
         vol[n:] = sliding_window_view(d, n)[:-1].sum(axis=1)
     er = np.nan_to_num(change / np.maximum(vol, EPS))
@@ -162,7 +174,6 @@ def kama(c: np.ndarray, n: int = 10, fast: int = 2, slow: int = 30) -> np.ndarra
 def realized_vol(c: np.ndarray, n: int) -> np.ndarray:
     r = np.diff(np.log(np.maximum(c, EPS)), prepend=0.0)
     r[0] = 0.0
-    from numpy.lib.stride_tricks import sliding_window_view
     out = np.full(len(c), np.nan)
     if len(c) > n:
         w = sliding_window_view(r, n)[:-1]      # windows ending at i-1 -> len(c)-n
@@ -745,7 +756,6 @@ def p_vol_regime_hold(o, h, l, c, v, ts, P, ind):
 
 def p_zscore_mr(o, h, l, c, v, ts, P, ind):
     zn = int(P.get("z_n", 30))
-    from numpy.lib.stride_tricks import sliding_window_view
     n = len(c)
     z = np.full(n, np.nan)
     if n > zn:
