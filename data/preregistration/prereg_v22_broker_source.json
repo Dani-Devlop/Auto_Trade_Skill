@@ -1,0 +1,52 @@
+{
+  "version": "v22-broker-source-1",
+  "phase": "2N-v23 (committed after W5 B4 PASS; executed in v23)",
+  "ad_ref": "AD-017-STRICT",
+  "created_utc": "2026-12-16T10:30:00Z",
+  "title": "Broker (MetaQuotes-Demo via ejtraderMT EA) as ADDITIONAL forward data source, isolated namespace",
+  "forward_start_unchanged": {
+    "utc": "2026-12-12T16:53:54Z",
+    "epoch_s": 1797094434,
+    "note": "Forward program start date is NOT modified by this prereg. Exchange-feeds series (data/forward/bars/) continue under prereg_v13/prereg_v14 unchanged."
+  },
+  "scope": {
+    "source": "ejtraderMT EA v3.04 ZMQ REP bridge (tcp://15557) on MetaQuotes-Demo demo account",
+    "actions_used_read_only": ["ACCOUNT", "BALANCE", "LISTSYMBOLS", "SYMBOLINFO"],
+    "actions_never_used": ["TRADE", "ORDERS", "POSITIONS", "HISTORY (params not archived - never guessed)"],
+    "r1_note": "No order code path; pass-set=0; nothing votes/executes."
+  },
+  "namespace_isolation": {
+    "broker_dir": "data/forward/broker/",
+    "executor_glob_contract": "executor globs data/forward/bars/ + data/forward/context/ ONLY; data/forward/broker/ is invisible to candidate evaluation until a FUTURE prereg revision explicitly activates it for scoring",
+    "ad017": "Broker data is calibration/evidence ONLY until this file is committed (done at creation) AND a later activation revision wires it into evaluation. No silent mixing. No retroactive inclusion. Broker series accrues FORWARD-only from activation time; NO history backfill (EA v3.04 exposes no RATES/history pull for bars; HISTORY params not archived -> never guessed)."
+  },
+  "b4_evidence": {
+    "result_file": "docs/bridge/v23_checkpoints/b4_result_local.json",
+    "checkpoint": "docs/bridge/v23_checkpoints/W5_b4.md",
+    "local_route": "PASS (127.0.0.1:15557 on device, 2026-12-16T10:22:54Z): server=MetaQuotes-Demo, balance=3000.0, demo asserted, bot_trading=1, LISTSYMBOLS=13135, EURUSD spread=3 points",
+    "public_route": "FAIL x2 (bounded): ConnectionResetError during ZMTP greeting via tramway.proxy.rlwy.net:15557; Railway proxy fronts TCP but resets data; EA proven bound on-device. Classification: bridge=UP-LOCAL / PUBLIC-UNREACHABLE (owner-side mapping inspection; no rebuild this phase).",
+    "journal_evidence": "docs/bridge/v23_checkpoints/W4_verify.md (Bound 'System' socket on port 15557; authorized MetaQuotes-Demo; demo - hedging mode)"
+  },
+  "cost_calibration_plan": {
+    "spread": "REAL spread from SYMBOLINFO snapshots (first evidence: EURUSD bid=1.07186 ask=1.07189 spread=3 points @2026-12-16T12:22:54Z terminal time)",
+    "commission_swap": "UNAVAILABLE from EA v3.04 safe actions (not exposed) -> recorded as UNAVAILABLE, never guessed; conservative floor retained from existing cost model until measurable",
+    "repricing": "Any candidate evaluated on broker series is re-priced at 1x and 2x calibrated costs (FULL B6 cost-inclusive bar), reported both ways",
+    "replacement_rule": "real spread/comm/swap replaces assumed FX cost per candidate ONLY for broker-namespace series; exchange-feeds Track A/B costing (0.10% etc.) unchanged"
+  },
+  "promotion_rules_unchanged": {
+    "per_candidate_n_forward": 200,
+    "bar": "FULL B6 bar on FORWARD data only (WR/PF/DD/costs/occ/symbols/regimes per active pre-registration)",
+    "dsr_psr": "N_confirm=3, forward returns only",
+    "pbo_minbtl": "disclosed",
+    "perturbation": "plus/minus 20 percent",
+    "diversity": ">=2 symbols AND >=2 regimes",
+    "counters": "forward counters increment ONLY on real forward occurrences; historical 8,125,655 real replays NEVER summed; MC 10,000 separate; Track C never counts toward promotion",
+    "pass_set": "PASS SET = 0 today; nothing votes/executes until a future promotion row is committed"
+  },
+  "known_blockers_honest": [
+    "EA v3.04 has NO RATES action -> broker M1 BARS not pullable in this phase; broker namespace starts with SYMBOLINFO quote-snapshot evidence only; RATES needs an EA upgrade (out of scope under R6/R7; owner decision later)",
+    "public ZMQ route tramway:15557 resets ZMTP data (Railway proxy) -> sandbox-side broker collection needs either the public mapping fixed (owner) or an on-device collector (new device process; owner words required)",
+    "commission/swap not exposed by v3.04 safe actions -> cost calibration covers spread only until upgraded"
+  ],
+  "activation_state": "PREREGISTERED-NOT-ACTIVE (broker series accrual starts only per a future activation revision; nothing in this commit feeds candidate evaluation)"
+}
