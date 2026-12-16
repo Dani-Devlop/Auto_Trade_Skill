@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "track": "TRACK_E",
+  "created_utc": "2026-12-17T00:00:00Z",
+  "created_note": "Timestamps authoritative in git commit; this file states structure.",
+  "authorization": "OWNER WORDS v27.1: AUTHORIZE TRACK E PREREG ; AUTHORIZE REGIME VARIANTS (R13 gate applied; gate artifacts committed before this pre-reg)",
+  "source_gate": {
+    "mining": "v11 battery 29,586 rows / 5.5M trades; 51 families; pass_full_bar=0 (honest zero at family level); marginal-family gated cells mined per B2 (46 gated cells, top 8 by PF@1x tested)",
+    "gate_basis": "P1 structural (unchanged v10 engine path, battery-faithful: fresh runs reproduce battery cells EXACTLY 8/8 on sha-verified data) / P2 costs 0.5-1-2x (expR>0 and PF>=1.5 @2x) / P3 shift1+shuffle+params±20%+sub-period halves / P4 >=2 regimes & >=2 sessions at SET level (per-cell structural single-regime disclosed) / P5 PSR_no_deflation>=0.90 + MinBTL_N1 + BH-FDR q=0.05 across N=8 (7 rejected; 2 of those fail shuffle)",
+    "artifacts": ["data/battery/tracke_b2_sweep.json", "data/battery/tracke_b2_oos_pnl.npz", "data/battery/tracke_v27_gate.json", "data/battery/tracke_v27_results.json"],
+    "bh_fdr": {"q": 0.05, "N_tested": 8, "rejected": 7},
+    "b1_outcome": "B1 near-bar candidates 0/5 eligible (ALL fail shuffle-attribution: random-entry pf 1.3-2.0 = exit+gold-beta) — none enqueued; lesson committed",
+    "duplicate_disclosure": "V10-016321 and V10-016567 produce IDENTICAL trade streams (n=174/OOS n=49/PF=4.570 to 4dp); registered V10-016567 only to avoid double-counting; V10-016321 excluded verbatim"
+  },
+  "cells": [
+    {"cell": "V10-023912", "family_id": "trend_3rules__p0__R3__long", "symbol": "XAGUSD", "tf": "m30", "session": "ny", "regime": "trend", "intel_gate": "none", "bias": "any", "hist_oos": {"n": 117, "pf": 8.646, "exp_R": 1.801, "shuffle_pf": 0.883, "shuffle_exp_R": -0.098}},
+    {"cell": "V10-024378", "family_id": "trend_3rules__p1__R3__long", "symbol": "XAGUSD", "tf": "m30", "session": "all", "regime": "trend", "intel_gate": "none", "bias": "any", "hist_oos": {"n": 301, "pf": 4.459, "exp_R": 1.235, "shuffle_pf": 1.344, "shuffle_exp_R": 0.252}},
+    {"cell": "V10-005713", "family_id": "ewmac_set__p1__R3__long__D1BIAS", "symbol": "XAUUSD", "tf": "h4", "session": "all", "regime": "range", "intel_gate": "none", "bias": "d1", "hist_oos": {"n": 102, "pf": 6.763, "exp_R": 1.772, "shuffle_pf": 2.221, "shuffle_exp_R": 0.704}},
+    {"cell": "V10-016567", "family_id": "profile_balance_break__p1__R3__long", "symbol": "XAUUSD", "tf": "m15", "session": "all", "regime": "trend", "intel_gate": "none", "bias": "any", "hist_oos": {"n": 49, "pf": 4.570, "exp_R": 1.327, "shuffle_pf": 1.160, "shuffle_exp_R": 0.118}},
+    {"cell": "V10-002209", "family_id": "breakout_pullback__p1__be1r_t__long", "symbol": "XAUUSD", "tf": "m30", "session": "all", "regime": "range", "intel_gate": "none", "bias": "any", "hist_oos": {"n": 63, "pf": 2.355, "exp_R": 0.928, "shuffle_pf": 0.980, "shuffle_exp_R": -0.019}}
+  ],
+  "bar": {
+    "definition": "FULL B6 bar UNCHANGED: WR>=0.55, PF>=1.5, DD<=15% at rung, costs incl + 2x, >=200 occ, >=2 symbols, >=2 regimes — evaluated on FORWARD returns per cell, then track-level",
+    "per_cell_gate": "n>=30/cell before any per-cell verdict; n<30 = VARIANCE (no verdict, no claim)",
+    "N_confirm": 1,
+    "dsr_rule": "PSR at N=1 on FORWARD returns only; historical DSR forbidden at admission (AD-017); battery DSR=0.0 at N in {99,19324,29586} disclosed verbatim in gate artifacts",
+    "rung_frac": 0.001,
+    "user_cap_frac": 0.01,
+    "rung_provenance": "Track A convention (owner words v13 '@0.10% rung'); B2 fresh dd_pct_at_rung at 0.001: 0.8-2.9% (well under 15%)"
+  },
+  "forward_start_rule": "Track E forward_start = timestamp of the FIRST executor cycle on device that contains Track E scenarios (i.e., first cycle after next device tarball refresh via boot_restore one-liner). Trades executed before that cycle belong to NO track E counter (no retroactive counting). Historical 8,125,655 NEVER summed. Track E counters separate from Track A/B/C; Track C never counts; Track D retired.",
+  "retirement_conditions": {
+    "R1": "cell fwd>=200 AND PF<1.0 -> retire cell",
+    "R2": "cell fwd>=200 AND WR<0.45 -> retire cell",
+    "R3": "forward DD (exact walk at rung) > 15% -> retire cell",
+    "R4": "PF at 2x measured costs < 1.2 on >=200 fwd trades -> retire cell",
+    "R5": "cell fwd n>=100 AND WR<0.40 -> retire cell; track retires at 3/5 cells",
+    "R6": "rule-violation loss -> trade invalidated, runner fixed before further trades"
+  },
+  "compliance": {
+    "R10": "no bar lowering; no retroactive pre-reg edit; gate artifacts committed BEFORE pre-reg",
+    "R13": "pre-reg + PRE-TEST gate + BH-FDR applied; cap 10/cycle respected (5 registered of 8 tested)",
+    "R12": "no fabrication; all numbers trace to committed artifacts",
+    "demo_ladder": "Stage0 paper only; Stage1 demo requires FULL forward bar pass AND owner CONNECT MT5 (R11)"
+  }
+}

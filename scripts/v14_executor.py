@@ -43,6 +43,12 @@ LIMITS = {"max_concurrent_symbols": 3, "max_entries_per_utc_day": 7,
           "pause_after_consecutive_losses": 3,
           "kill_switch_dd_pct_at_rung": 15.0}
 TRACK_A_IDS = ["V10-017850", "V10-017900", "V10-017853"]
+# v27.1 Track E (regime/session-gated variants) — pre-registered AFTER full P1-P5 gate
+# (docs/preregistration/trackE_v27.md; gate artifacts data/battery/tracke_b2_sweep.json;
+# shuffle-attribution leg PASSED for these 5, unlike B1 near-bar candidates). Cells start
+# accruing at their OWN forward_start (first executor cycle after device tarball refresh
+# containing these ids); never retroactive; never summed with historical 8,125,655.
+TRACK_E_IDS = ["V10-023912", "V10-024378", "V10-005713", "V10-016567", "V10-002209"]
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
                 "sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
                 "round_number_fade__p0__be1r_t__long"]
@@ -63,6 +69,10 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int) -> di
         src_tf, bucket = "h1", 14400
         files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, src_tf))) +
                  sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, src_tf))))
+    elif tf == "m30":  # v27.1 Track E: derived from m15 stores (1800s left-closed, same rule)
+        src_tf, bucket = "m15", 1800
+        files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, src_tf))) +
+                 sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, src_tf))))
     else:
         files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, tf))) +
                  sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, tf))))
@@ -78,7 +88,7 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int) -> di
                         raw.append([float(x) for x in a[:6]])
         except Exception as e:  # noqa: BLE001
             log("store read FAIL %s: %s (verbatim)" % (p.name, e))
-    if tf == "h4":
+    if tf in ("h4", "m30"):
         agg: dict[int, list] = {}
         for r in raw:
             b = int(r[0]) // bucket * bucket
@@ -142,7 +152,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     is REQUIRED once the registry is ACTIVE (14 overlapping cells at
     activation): without it the same scenario object entered `scens` twice
     and its trades would land in both the track_b and track_c pools."""
-    scens, meta = [], {"track_a": [], "track_b": [], "track_c": []}
+    scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     for sid in TRACK_A_IDS:
@@ -155,6 +165,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
                     continue
                 if s.get("family_id") == fam and s.get("symbol") in TRACK_C_SYMS:
                     scens.append(s); meta["track_b"].append(s["id"]); seen.add(s["id"])
+    for sid in TRACK_E_IDS:  # v27.1 Track E (own forward_start; own counters namespace)
+        if sid in reg and sid not in seen:
+            scens.append(reg[sid]); meta["track_e"].append(sid); seen.add(sid)
     for fam in TRACK_C_FAMS:
         for s in reg.values():
             if s["id"] in seen:
@@ -266,12 +279,13 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / C %d), forward_start=%s, warmup=%d"
-        % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_c"]),
-           prereg["forward_start_utc"], warmup))
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / C %d), forward_start=%s, warmup=%d"
+        % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
+           len(meta["track_c"]), prereg["forward_start_utc"], warmup))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
-    pools = {"track_a": [], "track_b": [], "track_c": []}  # track -> list of (sid, sym, A)
+    pools = {"track_a": [], "track_b": [], "track_e": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
+    track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
     series_cache: dict = {}
     done_sigs = set()
     for scen in scens:
@@ -313,11 +327,14 @@ def main() -> int:
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
+        if scen["id"] in meta["track_e"]:
+            track_e_fwd[scen["id"]] = len(trades)
         cells_fh.write(json.dumps(row) + "\n")
         if m.get("n") and m.get("trades_file") and len(trades):
             A = np.load(vb.TRADES / m["trades_file"])["trades"]
             track = ("track_a" if scen["id"] in TRACK_A_IDS else
-                     "track_b" if scen["id"] in meta["track_b"] else "track_c")
+                     "track_b" if scen["id"] in meta["track_b"] else
+                     "track_e" if scen["id"] in meta["track_e"] else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -342,7 +359,13 @@ def main() -> int:
     out["forward_execution"] = {"mode": "PAPER (research, V8)",
                                 "rung_frac": rung, "trade_selection_basis": "RISK 0.01 (Amendment A)",
                                 **sim["portfolio"]}
-    # Track C research pool
+    # Track E per-cell ledger total (cells rows above carry per-scenario stats;
+    # E cells are NOT part of the A+B fwd_paper portfolio sim — own bar + N_confirm=1)
+    out["track_e_trades_forward"] = int(sum(track_e_fwd.values()))
+    out["track_e_cells_forward"] = dict(track_e_fwd)
+    out["track_e_note"] = ("Track E cells: own forward_start (first cycle after device refresh "
+                           "with these ids); n>=30/cell gate before any per-cell verdict; "
+                           "FULL B6 bar unchanged; N_confirm=1 PSR on forward returns (AD-017)")
     A_c = (np.vstack([A for _, _, A in pools["track_c"]])
            if pools["track_c"] else np.zeros((0, 14)))
     cmet = pool_metrics(A_c, rung) if len(A_c) else {"n": 0}
