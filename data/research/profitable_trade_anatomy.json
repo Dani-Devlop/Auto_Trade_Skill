@@ -1,0 +1,253 @@
+{
+ "scenario_level": {
+  "groups": {
+   "asset": {
+    "crypto": {
+     "trades": 2279176,
+     "wexp_R": -0.2541
+    },
+    "fx_metal": {
+     "trades": 3227812,
+     "wexp_R": -0.1025
+    }
+   },
+   "exit_family": {
+    "R2": {
+     "trades": 865394,
+     "wexp_R": -0.2095
+    },
+    "R3": {
+     "trades": 2252066,
+     "wexp_R": -0.0749
+    },
+    "R4": {
+     "trades": 13566,
+     "wexp_R": 0.2764
+    },
+    "atr_trail": {
+     "trades": 1210649,
+     "wexp_R": -0.2527
+    },
+    "be1r_t": {
+     "trades": 937810,
+     "wexp_R": -0.252
+    },
+    "mm": {
+     "trades": 208285,
+     "wexp_R": -0.0973
+    },
+    "partial": {
+     "trades": 19218,
+     "wexp_R": -0.0653
+    }
+   },
+   "klass": {
+    "breakout": {
+     "trades": 430658,
+     "wexp_R": -0.095
+    },
+    "daily": {
+     "trades": 26362,
+     "wexp_R": 0.1682
+    },
+    "meanrev": {
+     "trades": 1786620,
+     "wexp_R": -0.2329
+    },
+    "session": {
+     "trades": 35802,
+     "wexp_R": -0.0785
+    },
+    "trend": {
+     "trades": 3227546,
+     "wexp_R": -0.1409
+    }
+   },
+   "regime": {
+    "all": {
+     "trades": 2967975,
+     "wexp_R": -0.1621
+    },
+    "range": {
+     "trades": 1106773,
+     "wexp_R": -0.1864
+    },
+    "trend": {
+     "trades": 1432240,
+     "wexp_R": -0.1555
+    }
+   },
+   "session": {
+    "all": {
+     "trades": 2108622,
+     "wexp_R": -0.1666
+    },
+    "asia": {
+     "trades": 845587,
+     "wexp_R": -0.1549
+    },
+    "kill_london": {
+     "trades": 319194,
+     "wexp_R": -0.1498
+    },
+    "kill_ny": {
+     "trades": 270070,
+     "wexp_R": -0.1743
+    },
+    "london": {
+     "trades": 841262,
+     "wexp_R": -0.1692
+    },
+    "ny": {
+     "trades": 721098,
+     "wexp_R": -0.162
+    },
+    "overlap": {
+     "trades": 401155,
+     "wexp_R": -0.1836
+    }
+   },
+   "tf": {
+    "d1": {
+     "trades": 26362,
+     "wexp_R": 0.1682
+    },
+    "h1": {
+     "trades": 1459196,
+     "wexp_R": -0.1243
+    },
+    "h4": {
+     "trades": 506481,
+     "wexp_R": -0.0589
+    },
+    "m15": {
+     "trades": 2671732,
+     "wexp_R": -0.2272
+    },
+    "m30": {
+     "trades": 843217,
+     "wexp_R": -0.114
+    }
+   }
+  },
+  "rows": 29586
+ },
+ "trade_level": {
+  "base_exp_R": -0.7063836081671347,
+  "exp_R": -0.7064,
+  "features": {
+   "hold_quartile": {
+    "q0": {
+     "exp_R": -0.7064,
+     "lift": 0.0,
+     "n": 50,
+     "wr": 0.36
+    }
+   },
+   "hour_bucket_6h": {
+    "h0": {
+     "exp_R": -1.2714,
+     "lift": -0.565,
+     "n": 19,
+     "wr": 0.211
+    },
+    "h12": {
+     "exp_R": 0.7172,
+     "lift": 1.4236,
+     "n": 14,
+     "wr": 0.714
+    },
+    "h6": {
+     "exp_R": -1.1521,
+     "lift": -0.4457,
+     "n": 16,
+     "wr": 0.25
+    }
+   },
+   "regime_adx": {
+    "range(<20)": {
+     "exp_R": -0.8842,
+     "lift": -0.1778,
+     "n": 47,
+     "wr": 0.34
+    }
+   },
+   "risk_frac_quartile": {
+    "q0": {
+     "exp_R": -0.8623,
+     "lift": -0.1559,
+     "n": 13,
+     "wr": 0.385
+    },
+    "q1": {
+     "exp_R": -0.1374,
+     "lift": 0.569,
+     "n": 12,
+     "wr": 0.5
+    },
+    "q2": {
+     "exp_R": -0.857,
+     "lift": -0.1506,
+     "n": 12,
+     "wr": 0.25
+    },
+    "q3": {
+     "exp_R": -0.9367,
+     "lift": -0.2303,
+     "n": 13,
+     "wr": 0.308
+    }
+   },
+   "session_utc": {
+    "asia": {
+     "exp_R": -1.4209,
+     "lift": -0.7145,
+     "n": 27,
+     "wr": 0.222
+    },
+    "london": {
+     "exp_R": 0.3599,
+     "lift": 1.0662,
+     "n": 11,
+     "wr": 0.455
+    },
+    "overlap": {
+     "exp_R": 0.2251,
+     "lift": 0.9315,
+     "n": 10,
+     "wr": 0.7
+    }
+   },
+   "weekday": {
+    "fri": {
+     "exp_R": -2.4043,
+     "lift": -1.6979,
+     "n": 14,
+     "wr": 0.214
+    },
+    "sat": {
+     "exp_R": 2.1364,
+     "lift": 2.8427,
+     "n": 20,
+     "wr": 0.75
+    },
+    "sun": {
+     "exp_R": -2.7741,
+     "lift": -2.0677,
+     "n": 16,
+     "wr": 0.0
+    }
+   }
+  },
+  "hold_bars_mean": 21.9,
+  "hold_bars_p50": 24.0,
+  "loss_R_p50": -2.3045379376266846,
+  "n": 50,
+  "pf": 0.5842,
+  "scenarios": [
+   "V10-019296"
+  ],
+  "win_R_p50": 1.7551055929427615,
+  "wr": 0.36
+ }
+}
