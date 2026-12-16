@@ -341,3 +341,36 @@ All bars and locks UNCHANGED.
     boot_restore extension persistent on-device. Broker series remains ADDITIONAL
     (cross-check/calibration) — counted-trade source unchanged for ACTIVE pre-regs;
     FX/metals fast-TF via broker M1 is a cycle-2+ candidate ONLY after parity evidence.
+
+17. **Slow-TF starvation was a DATA-pipeline defect, not a strategy verdict — quantify
+    per-cell before concluding "no edge".** Mechanism (v26.1, owner-worded data fixes
+    P1-P3): (a) h4 cells derive from h1 stores; engine loads a series only if total
+    bars > warmup (600), so h1 context 1575-1692 (<2400) left h4 cells at ~443 buckets
+    -> 6 of 17 Track A/B cells returned "insufficient forward/context bars yet" for the
+    entire forward window; (b) SI=F / CHFJPY=X had NO 15m feed -> 3 more cells dead;
+    (c) fetch_context sized the calendar window as n_bars*TF_sec, but Yahoo FX/metals
+    trade ~24/5 with a ~1h/day COMEX maintenance gap (measured yield 1711-1986 h1 bars
+    per 100 calendar days). Fix was operational only (chunked Yahoo fetch + 1.75x
+    calendar-inflated context windows + 15m wiring; contexts rewritten to 2400/1200/700
+    with sha manifest; counting semantics untouched). Result: STARVED_CELLS 9/17 -> 0/17;
+    Track A rate 2.71 fwd trades/day -> n200 ~74d; Track B 2.46/day -> ~81d. Lesson:
+    an under-powered forward track can look like a flat strategy — diagnose the pipeline
+    cell-by-cell before judging the edge.
+
+18. **A 3-month forward campaign must run on the persistent device, not a recycling
+    cloud sandbox.** v26.1 moved the whole pipeline on-device (Railway /root volume):
+    code via codeload tarball (device git 2.30.6 can't do SHA-256 repos), state in
+    /root/forward_state, restart-on-crash supervisor, sandbox demoted to auditor
+    (SFTP-fetch -> commit -> TG). Verified 2+ cycles rc0 + boot_restore one-liner now
+    restores sshd + both MT5 instances + resub loop + pipeline. Sandbox-era pauses show
+    up as pause_gap_backfill entries (backfilled bars are still FORWARD, logged verbatim).
+
+19. **Device-compat layers need A/B proof before deploy, and untested files crash
+    silently until a bounded supervisor contains them.** Alpine musl py3.8 has no
+    musllinux numpy wheels (musllinux starts numpy 1.26/py3.9); musl-native numpy
+    1.19.5 lacks sliding_window_view (1.20+) -> executor rc=1 on first device cycle;
+    as_strided shim validated byte-identical (incl. NaN + error parity) before commit.
+    Separately, a string-literal + % tuple split across lines crashed tg_daily 8x
+    (SyntaxError never seen in the sandbox because that file was never imported there).
+    Rules adopted: py_compile EVERY device-side script in CI step; keep bounded
+    restart backoff so a crashing child cannot wedge the campaign.
