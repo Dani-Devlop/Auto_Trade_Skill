@@ -374,3 +374,47 @@ All bars and locks UNCHANGED.
     (SyntaxError never seen in the sandbox because that file was never imported there).
     Rules adopted: py_compile EVERY device-side script in CI step; keep bounded
     restart backoff so a crashing child cannot wedge the campaign.
+20. **Entry-signal attribution must be proven by a shuffle leg, not assumed from PF.** v27.1 B1:
+    all 5 mined near-bar families (6/7 and 5/7 FULL-bar legs, PF 1.65-2.05 @1x, PF 1.56-1.98 @2x)
+    FAILED the shuffle-attribution test — random entries at the same frequency with the same be1r_t
+    exits keep PF 1.3-2.0 on 2024-25 long-only metals (gold bull beta). The battery's own
+    regime/session-GATED variants of the same primitive families DID show entry attribution
+    (shuffle pf -> 0.88-1.34). Rules adopted: (a) any new candidate passes a shuffle leg
+    (shuffle pf < base pf AND shuffle expR < 0.5x base) before forward enqueue; (b) prefer
+    gated variants over ungated pools; (c) ungated historical PF on strongly trending assets is
+    treated as exit+beta until proven otherwise.
+
+21. **The battery's be1r_t exit has NO stop-loss: the stop only defines the R unit.** Code-verified
+    (v10_battery.replay_fast): the generic SL branch EXCLUDES (atr_trail, be1r_t, partial), so a
+    be1r_t trade that never reaches +1R MFE rides to the 24-bar time stop with unbounded downside
+    (Track C n=51 forward research trades: 59% of losses beyond -1.01R, median -1.73R, p5 -6.32R).
+    This is a PRE-REGISTERED semantic (Track A disclosure listed the time stop) but its loss-tail
+    consequence was under-weighted: sizing math must use the MEASURED tail (p5), not the nominal
+    1R. Any SL-restoring exit variant = NEW hypothesis through the full gate (an attempt this cycle
+    was discarded for a harness count discrepancy — see 22).
+
+22. **A validation harness must prove itself on a known case before its results are evidence.**
+    The be1r_sl experiment produced base-vs-variant OOS counts that cannot both be true (187 vs 388;
+    85 vs 237) given identical signal arrays; 3 bounded debug attempts failed to isolate it, so the
+    comparison was discarded per R12 and the harness rebuild deferred. Corollary of 22-in-21: never
+    commit a variant comparison whose reproduction sanity check (identical entry ts_in sets) was
+    not explicitly asserted. The battery-faithful gate itself passed this bar first: fresh runs
+    reproduced battery cells EXACTLY (n/WR/PF identical 4/4) on sha-verified restored data before
+    any gate verdict was used.
+
+23. **Substitute series are not evidence.** The first gate attempt ran on data/historical stores
+    (43-day windows; XAUUSD h1 pf 1.437 vs battery 2.0521 on ~698d) — discarded before any decision.
+    Original battery data (histdata m1 2024-25) was re-fetched and sha256-12-verified BYTE-IDENTICAL
+    to the committed manifest before re-running. Same root discipline as lesson 9 (sha manifests):
+    a gate verdict is only as good as the series sha it ran on. Corollary: a truncated
+    coverage/manifest rewrite by a re-download tool must be git-checked out to HEAD immediately
+    (caught and fixed same session).
+
+24. **Selection sets carry their own deflation risk — measure PBO at the SET level.** CSCV PBO
+    across the 8 tested B2 variants = 0.705 (IS=complement roles; v11's 0.114 used different
+    roles — both disclosed): the top-5 selection has substantial set-level overfitting risk even
+    though each member passed per-candidate gates. The protections are structural (forward-only
+    counting, n>=30 verdict gates, fixed retirement conditions, FULL bar unchanged) — not
+    optimistic reframing. Pre-commit: any Track E expansion recomputes set-level PBO and
+    purged-WF (>=5/6 folds positive) before enqueue.
+
