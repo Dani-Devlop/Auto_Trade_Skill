@@ -293,6 +293,9 @@ def fetch_context(source: str, sym: str, tf: str, fwd_start: int, n_bars: int,
 def refresh_cot(symbols: list[str]) -> None:
     """Weekly COT via intel fetcher -> forward COT store (merged at executor)."""
     sys.path.insert(0, str(ROOT))
+    # operational fix (disclosed): intel/fetchers/cot.py does top-level 'import httpc';
+    # httpc.py lives in intel/ -> add intel/ to sys.path for the import
+    sys.path.insert(0, str(ROOT / "intel"))
     try:
         from intel.fetchers import cot as cot_f  # noqa: E402
     except Exception as e:  # noqa: BLE001
