@@ -126,3 +126,27 @@ Anatomy conclusion unchanged: profitable anatomy so far points to metals/FX h4/h
 mean-reversion-with-trend pullbacks in specific sessions; fast-TF crypto is a confirmed
 negative space at current cost structure. Winners-vs-losers distribution updates only on
 real forward occurrences (Track A/B at 0 counted; Track C n=50).
+
+## v26.1 refresh (2026-12-16, cycle-1 after data fixes)
+
+Forward anatomy now has real signal flow (data-starvation fixed; STARVED_CELLS 9/17 -> 0/17):
+
+- Track A (pullback_ma long, XAUUSD m15 cell V10-017853): 11 cell-level forward trades in 4.06d,
+  WR 45.45%, PF 0.33 — small n, losing so far; h4 Track A cells (XAGUSD/CHFJPY) load and replay
+  with 0 signals yet (honest). Rate 2.71/day -> n200 ~2027-02-28 (linear, regime-dependent).
+- Track B (squeeze_break + vol_breakout_lowvol, 14 cells): 10 forward trades (7 arrived within
+  the first hour after the 15m unblock: XAGUSD m15 n=5, CHFJPY m15 n=2, XAUUSD m15 n=2,
+  XAUUSD h1 n=1) — rate 2.46/day -> n200 ~2027-03-07.
+- Portfolio counter semantics: forward_paper_trades stays 0 until a cell reaches the
+  pre-registered n>=30 trades-save threshold (pool assembly prerequisite) — cell-level n is the
+  honest flow; engine semantics untouched.
+- Session/regime lift measurement resumes once the m15 cells accumulate; h4 contribution starts
+  from ~zero by construction (low per-bar signal frequency) — that was the slow-TF under-power
+  cause, now documented (ledger lessons 17-19).
+- Broker M1 (ACTIVE, isolated) keeps accruing 4-symbol closed-M1 for cost calibration and
+  cross-check; counted source remains exchange feeds (R9/AD-017).
+
+Anatomy conclusion unchanged: profitable anatomy points to metals/FX mean-reversion-with-trend
+pullbacks in specific sessions; crypto fast-TF is a confirmed negative space at current cost
+structure (Track D retired, not revived). Winner-vs-loser distribution updates only on real
+forward occurrences; PASS SET = 0.
