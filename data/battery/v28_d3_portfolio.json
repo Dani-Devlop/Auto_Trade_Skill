@@ -1,0 +1,145 @@
+{
+ "generated_utc": "2026-12-16T22:43:10Z",
+ "cells": {
+  "V10-017850": {
+   "n": 121
+  },
+  "V10-017900": {
+   "n": 26
+  },
+  "V10-017853": {
+   "n": 187
+  },
+  "V10-023912": {
+   "n": 117
+  },
+  "V10-024378": {
+   "n": 301
+  },
+  "V10-005713": {
+   "n": 102
+  },
+  "V10-016567": {
+   "n": 49
+  },
+  "V10-002209": {
+   "n": 63
+  },
+  "ewmac_set|EURJPY": {
+   "n": 90
+  },
+  "profile_extreme_fade|AUDJPY": {
+   "n": 79
+  },
+  "profile_extreme_fade|CHFJPY": {
+   "n": 42
+  },
+  "profile_extreme_fade|GBPCHF": {
+   "n": 60
+  },
+  "profile_extreme_fade|USDJPY": {
+   "n": 45
+  }
+ },
+ "pairwise_rho": {
+  "V10-002209<->V10-005713": 0.316,
+  "V10-002209<->V10-016567": -0.295,
+  "V10-002209<->V10-017850": 0.084,
+  "V10-002209<->V10-017853": -0.027,
+  "V10-002209<->V10-017900": -0.071,
+  "V10-002209<->V10-023912": 0.29,
+  "V10-002209<->V10-024378": -0.128,
+  "V10-002209<->ewmac_set|EURJPY": 0.273,
+  "V10-002209<->profile_extreme_fade|AUDJPY": 0.055,
+  "V10-002209<->profile_extreme_fade|CHFJPY": -0.265,
+  "V10-002209<->profile_extreme_fade|GBPCHF": -0.011,
+  "V10-002209<->profile_extreme_fade|USDJPY": -0.103,
+  "V10-005713<->V10-016567": -0.01,
+  "V10-005713<->V10-017850": -0.132,
+  "V10-005713<->V10-017853": 0.03,
+  "V10-005713<->V10-017900": 0.068,
+  "V10-005713<->V10-023912": 0.136,
+  "V10-005713<->V10-024378": 0.084,
+  "V10-005713<->ewmac_set|EURJPY": 0.498,
+  "V10-005713<->profile_extreme_fade|AUDJPY": 0.041,
+  "V10-005713<->profile_extreme_fade|CHFJPY": -0.203,
+  "V10-005713<->profile_extreme_fade|GBPCHF": 0.123,
+  "V10-005713<->profile_extreme_fade|USDJPY": -0.042,
+  "V10-016567<->V10-017850": -0.139,
+  "V10-016567<->V10-017853": 0.224,
+  "V10-016567<->V10-017900": 0.309,
+  "V10-016567<->V10-023912": -0.422,
+  "V10-016567<->V10-024378": 0.166,
+  "V10-016567<->ewmac_set|EURJPY": -0.021,
+  "V10-016567<->profile_extreme_fade|AUDJPY": -0.172,
+  "V10-016567<->profile_extreme_fade|CHFJPY": 0.159,
+  "V10-016567<->profile_extreme_fade|GBPCHF": 0.009,
+  "V10-016567<->profile_extreme_fade|USDJPY": -0.024,
+  "V10-017850<->V10-017853": -0.115,
+  "V10-017850<->V10-017900": 0.53,
+  "V10-017850<->V10-023912": 0.14,
+  "V10-017850<->V10-024378": -0.086,
+  "V10-017850<->ewmac_set|EURJPY": -0.081,
+  "V10-017850<->profile_extreme_fade|AUDJPY": -0.101,
+  "V10-017850<->profile_extreme_fade|CHFJPY": 0.059,
+  "V10-017850<->profile_extreme_fade|GBPCHF": -0.018,
+  "V10-017850<->profile_extreme_fade|USDJPY": 0.044,
+  "V10-017853<->V10-017900": -0.003,
+  "V10-017853<->V10-023912": -0.207,
+  "V10-017853<->V10-024378": -0.099,
+  "V10-017853<->ewmac_set|EURJPY": 0.397,
+  "V10-017853<->profile_extreme_fade|AUDJPY": 0.062,
+  "V10-017853<->profile_extreme_fade|CHFJPY": -0.261,
+  "V10-017853<->profile_extreme_fade|GBPCHF": 0.042,
+  "V10-017853<->profile_extreme_fade|USDJPY": 0.039,
+  "V10-017900<->V10-023912": -0.083,
+  "V10-017900<->V10-024378": 0.101,
+  "V10-017900<->ewmac_set|EURJPY": 0.22,
+  "V10-017900<->profile_extreme_fade|AUDJPY": -0.03,
+  "V10-017900<->profile_extreme_fade|CHFJPY": 0.143,
+  "V10-017900<->profile_extreme_fade|GBPCHF": -0.089,
+  "V10-017900<->profile_extreme_fade|USDJPY": -0.128,
+  "V10-023912<->V10-024378": -0.264,
+  "V10-023912<->ewmac_set|EURJPY": 0.122,
+  "V10-023912<->profile_extreme_fade|AUDJPY": 0.129,
+  "V10-023912<->profile_extreme_fade|CHFJPY": -0.073,
+  "V10-023912<->profile_extreme_fade|GBPCHF": -0.041,
+  "V10-023912<->profile_extreme_fade|USDJPY": -0.037,
+  "V10-024378<->ewmac_set|EURJPY": 0.215,
+  "V10-024378<->profile_extreme_fade|AUDJPY": 0.032,
+  "V10-024378<->profile_extreme_fade|CHFJPY": 0.045,
+  "V10-024378<->profile_extreme_fade|GBPCHF": -0.043,
+  "V10-024378<->profile_extreme_fade|USDJPY": -0.036,
+  "ewmac_set|EURJPY<->profile_extreme_fade|AUDJPY": 0.047,
+  "ewmac_set|EURJPY<->profile_extreme_fade|CHFJPY": -0.215,
+  "ewmac_set|EURJPY<->profile_extreme_fade|GBPCHF": -0.076,
+  "ewmac_set|EURJPY<->profile_extreme_fade|USDJPY": 0.006,
+  "profile_extreme_fade|AUDJPY<->profile_extreme_fade|CHFJPY": 0.11,
+  "profile_extreme_fade|AUDJPY<->profile_extreme_fade|GBPCHF": -0.34,
+  "profile_extreme_fade|AUDJPY<->profile_extreme_fade|USDJPY": -0.37,
+  "profile_extreme_fade|CHFJPY<->profile_extreme_fade|GBPCHF": -0.001,
+  "profile_extreme_fade|CHFJPY<->profile_extreme_fade|USDJPY": 0.143,
+  "profile_extreme_fade|GBPCHF<->profile_extreme_fade|USDJPY": 0.107
+ },
+ "hi_correlation_pairs(|rho|>=0.5)": {
+  "V10-017850<->V10-017900": 0.53
+ },
+ "portfolio_oos": {
+  "n": 1282,
+  "pf": 3.3212,
+  "exp_R": 1.2403,
+  "dd_pct": 11.26,
+  "final_eq": 14613.06
+ },
+ "mean_single_pf": 3.66,
+ "portfolio_gate": {
+  "aggregate_pf>=1.5": true,
+  "aggregate_dd<=15": true,
+  "materiality (agg_pf >= 1.2x mean_single_pf)": false
+ },
+ "gate_pass": false,
+ "disclosure": {
+  "convention": "merged trade stream sorted by ts, equity walk at rung 0.10% (B6); correlation on min-length aligned pnl arrays (approximate; disclosed); fresh OOS = last 25%; NOT a forward count; portfolio RULE pre-reg only if gate passes + owner words",
+  "note": "registered-cell OOS from 2024+2025 engine-faithful replay; Track F cells are m5 survivors (pre-reg pending activation)"
+ }
+}
