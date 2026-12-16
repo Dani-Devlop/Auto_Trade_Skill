@@ -83,6 +83,20 @@ def main():
     d6 = {}
     if (ROOT / "data/battery/v28_d6_stress.json").exists():
         d6 = json.loads((ROOT / "data/battery/v28_d6_stress.json").read_text())
+
+    d3 = {}
+    if (ROOT / "data/battery/v28_d3_portfolio.json").exists():
+        d3 = json.loads((ROOT / "data/battery/v28_d3_portfolio.json").read_text())
+    d2m = {}
+    if (ROOT / "data/battery/v28_d2_mining.json").exists():
+        d2m = json.loads((ROOT / "data/battery/v28_d2_mining.json").read_text())
+    surv_rows = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            html.escape(x["family"]), html.escape(x["symbol"]), x["oos"].get("n"),
+            x["oos"].get("pf"), x["oos"].get("exp_R"))
+        for x in d2m.get("survivors", [])) or "<tr><td colspan=5>none</td></tr>"
+    port = d3.get("portfolio_oos", {})
+
     cells = cell_last()
     e_trades = counters.get("track_e_trades_forward", 0)
     e_cells = counters.get("track_e_cells_forward", {})
@@ -149,6 +163,11 @@ Open A3 question (owner fork pending): registered 017853 is m15 vs historical H1
 <p class="small"><b>be1r_t edge = drawdown-riding</b>: BE-stop variants → expR negative on 3/4 cells (PF&lt;1 4/4);
 cost caps → tail cut but expR collapses; decay keeps expR but fails material-tail bar. 0/24 legs passed →
 family retired verbatim; tail handled by SIZING (C4: worst measured −16.60R = 1.66% equity at 0.10% rung).</p>
+
+<h2>D2 wider-universe mining (836 m5 trials, BH-FDR) — 5 Track F survivors (pre-reg; enqueue gated)</h2>
+<table><tr><th>family</th><th>symbol</th><th>OOS n</th><th>PF</th><th>expR</th></tr>{surv_rows}</table>
+<h2>D3 portfolio evaluation (13 cells merged fresh-OOS)</h2>
+<p class="small">aggregate PF {port.get("pf")} / expR {port.get("exp_R")} / DD {port.get("dd_pct")}% — PF+DD legs pass, materiality leg FAILS (agg 3.32 &lt; 1.2x mean-single 3.66) → no portfolio rule pre-reg; 1/78 pairs |rho|&gt;=0.5 — structure healthy.</p>
 
 <h2>Health &amp; integrity</h2>
 <div class="grid">
