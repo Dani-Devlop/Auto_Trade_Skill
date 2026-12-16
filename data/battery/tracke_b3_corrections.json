@@ -1,0 +1,539 @@
+{
+ "generated_utc": "2026-12-16T20:55:27Z",
+ "parts": {
+  "v10_024456_gate": {
+   "scenario": "V10-024456",
+   "symbol": "XAUUSD",
+   "tf": "h4",
+   "session": "all",
+   "regime": "all",
+   "battery_cell": {
+    "n": 341,
+    "pf": 3.707,
+    "wr": 0.604
+   },
+   "fresh_full": {
+    "n": 341,
+    "wr": 0.6041,
+    "pf": 3.7071,
+    "exp_R": 0.9716,
+    "dd_pct_at_rung": 3.89,
+    "sr_per_trade": 0.5533,
+    "regime_counts": {
+     "0": 70,
+     "1": 231,
+     "2": 40
+    },
+    "session_counts": {
+     "0": 114,
+     "1": 53,
+     "2": 174,
+     "3": 0
+    }
+   },
+   "fresh_oos": {
+    "n": 108,
+    "wr": 0.7315,
+    "pf": 7.0802,
+    "exp_R": 1.3943,
+    "dd_pct_at_rung": 0.9,
+    "sr_per_trade": 0.8518,
+    "regime_counts": {
+     "0": 21,
+     "1": 78,
+     "2": 9
+    },
+    "session_counts": {
+     "0": 37,
+     "1": 14,
+     "2": 57,
+     "3": 0
+    }
+   },
+   "cost_sensitivity_oos": {
+    "0.5": {
+     "n": 108,
+     "wr": 0.7315,
+     "pf": 7.113,
+     "exp_R": 1.3986,
+     "dd_pct_at_rung": 0.9,
+     "sr_per_trade": 0.8539,
+     "regime_counts": {
+      "0": 21,
+      "1": 78,
+      "2": 9
+     },
+     "session_counts": {
+      "0": 37,
+      "1": 14,
+      "2": 57,
+      "3": 0
+     }
+    },
+    "1.0": {
+     "n": 108,
+     "wr": 0.7315,
+     "pf": 7.0802,
+     "exp_R": 1.3943,
+     "dd_pct_at_rung": 0.9,
+     "sr_per_trade": 0.8518,
+     "regime_counts": {
+      "0": 21,
+      "1": 78,
+      "2": 9
+     },
+     "session_counts": {
+      "0": 37,
+      "1": 14,
+      "2": 57,
+      "3": 0
+     }
+    },
+    "2.0": {
+     "n": 108,
+     "wr": 0.7315,
+     "pf": 6.9727,
+     "exp_R": 1.3793,
+     "dd_pct_at_rung": 0.91,
+     "sr_per_trade": 0.8445,
+     "regime_counts": {
+      "0": 21,
+      "1": 78,
+      "2": 9
+     },
+     "session_counts": {
+      "0": 37,
+      "1": 14,
+      "2": 57,
+      "3": 0
+     }
+    }
+   },
+   "bias_tests": {
+    "shift1_oos": {
+     "n": 108,
+     "wr": 0.6296,
+     "pf": 4.3172,
+     "exp_R": 1.1754,
+     "dd_pct_at_rung": 0.99,
+     "sr_per_trade": 0.6509,
+     "regime_counts": {
+      "0": 19,
+      "1": 81,
+      "2": 8
+     },
+     "session_counts": {
+      "0": 37,
+      "1": 15,
+      "2": 56,
+      "3": 0
+     }
+    },
+    "shuffle_oos": {
+     "n": 82,
+     "wr": 0.4756,
+     "pf": 2.6108,
+     "exp_R": 0.8532,
+     "dd_pct_at_rung": 1.61,
+     "sr_per_trade": 0.4327,
+     "regime_counts": {
+      "0": 17,
+      "1": 47,
+      "2": 18
+     },
+     "session_counts": {
+      "0": 24,
+      "1": 14,
+      "2": 44,
+      "3": 0
+     }
+    },
+    "params_lo_oos": {
+     "n": 107,
+     "wr": 0.7103,
+     "pf": 6.4275,
+     "exp_R": 1.3987,
+     "dd_pct_at_rung": 0.96,
+     "sr_per_trade": 0.8305,
+     "regime_counts": {
+      "0": 21,
+      "1": 78,
+      "2": 8
+     },
+     "session_counts": {
+      "0": 37,
+      "1": 14,
+      "2": 56,
+      "3": 0
+     }
+    },
+    "params_hi_oos": {
+     "n": 109,
+     "wr": 0.7615,
+     "pf": 7.9529,
+     "exp_R": 1.355,
+     "dd_pct_at_rung": 0.9,
+     "sr_per_trade": 0.8725,
+     "regime_counts": {
+      "0": 21,
+      "1": 79,
+      "2": 9
+     },
+     "session_counts": {
+      "0": 37,
+      "1": 14,
+      "2": 58,
+      "3": 0
+     }
+    },
+    "oos_h1": {
+     "n": 54,
+     "wr": 0.8333,
+     "pf": 14.8745,
+     "exp_R": 2.3267,
+     "dd_pct_at_rung": 0.9,
+     "sr_per_trade": 1.561,
+     "regime_counts": {
+      "0": 14,
+      "1": 36,
+      "2": 4
+     },
+     "session_counts": {
+      "0": 17,
+      "1": 8,
+      "2": 29,
+      "3": 0
+     }
+    },
+    "oos_h2": {
+     "n": 54,
+     "wr": 0.6296,
+     "pf": 2.5877,
+     "exp_R": 0.462,
+     "dd_pct_at_rung": 0.76,
+     "sr_per_trade": 0.3906,
+     "regime_counts": {
+      "0": 7,
+      "1": 42,
+      "2": 5
+     },
+     "session_counts": {
+      "0": 20,
+      "1": 6,
+      "2": 28,
+      "3": 0
+     }
+    }
+   },
+   "p5_N9": {
+    "psr": 1.0,
+    "dsr": 1.0,
+    "sr_hat": 0.8518,
+    "sr_benchmark": 0.1453,
+    "n_trials": 9,
+    "g3": -0.3154,
+    "g4": 1.4586,
+    "min_btl_n1_alpha5_power50": 5.0,
+    "n_oos": 108,
+    "pvalue_t": 0.0
+   },
+   "gate_status": "FAIL",
+   "fail_reasons": [
+    "P3_shuffle(2.611/0.853)"
+   ],
+   "note": "BH-FDR for next-cycle Track E expansion must be recomputed with the full future candidate set N"
+  },
+  "be1r_cap_experiment": {
+   "V10-017853": {
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "be1r_t_base_oos": {
+     "n": 187,
+     "wr": 0.5134,
+     "pf": 1.454,
+     "exp_R": 0.4696,
+     "dd_pct_at_rung": 6.75,
+     "sr_per_trade": 0.1354,
+     "regime_counts": {
+      "0": 37,
+      "1": 53,
+      "2": 97
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 187,
+      "3": 0
+     }
+    },
+    "be1r_sl_oos": {
+     "n": 388,
+     "wr": 0.2345,
+     "pf": 1.0736,
+     "exp_R": 0.0658,
+     "dd_pct_at_rung": 8.75,
+     "sr_per_trade": 0.0229,
+     "regime_counts": {
+      "0": 75,
+      "1": 123,
+      "2": 190
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 388,
+      "3": 0
+     }
+    },
+    "shuffle_sl_oos": {
+     "n": 372,
+     "wr": 0.3306,
+     "pf": 1.194,
+     "exp_R": 0.1418,
+     "dd_pct_at_rung": 3.09,
+     "sr_per_trade": 0.0596,
+     "regime_counts": {
+      "0": 86,
+      "1": 163,
+      "2": 123
+     },
+     "session_counts": {
+      "0": 111,
+      "1": 81,
+      "2": 119,
+      "3": 61
+     }
+    },
+    "loss_tail_base": {
+     "p5": -4.89,
+     "med": 0.07
+    },
+    "loss_tail_cap": {
+     "p5": -1.37,
+     "med": -1.1
+    }
+   },
+   "V10-017850": {
+    "symbol": "XAGUSD",
+    "tf": "h4",
+    "be1r_t_base_oos": {
+     "n": 121,
+     "wr": 0.8099,
+     "pf": 4.999,
+     "exp_R": 3.3507,
+     "dd_pct_at_rung": 7.99,
+     "sr_per_trade": 0.5543,
+     "regime_counts": {
+      "0": 45,
+      "1": 39,
+      "2": 37
+     },
+     "session_counts": {
+      "0": 44,
+      "1": 18,
+      "2": 59,
+      "3": 0
+     }
+    },
+    "be1r_sl_oos": {
+     "n": 121,
+     "wr": 0.3306,
+     "pf": 1.7254,
+     "exp_R": 0.5935,
+     "dd_pct_at_rung": 2.53,
+     "sr_per_trade": 0.178,
+     "regime_counts": {
+      "0": 45,
+      "1": 39,
+      "2": 37
+     },
+     "session_counts": {
+      "0": 44,
+      "1": 18,
+      "2": 59,
+      "3": 0
+     }
+    },
+    "shuffle_sl_oos": {
+     "n": 86,
+     "wr": 0.3372,
+     "pf": 1.2945,
+     "exp_R": 0.23,
+     "dd_pct_at_rung": 1.65,
+     "sr_per_trade": 0.1072,
+     "regime_counts": {
+      "0": 24,
+      "1": 48,
+      "2": 14
+     },
+     "session_counts": {
+      "0": 27,
+      "1": 15,
+      "2": 44,
+      "3": 0
+     }
+    },
+    "loss_tail_base": {
+     "p5": -6.84,
+     "med": 3.25
+    },
+    "loss_tail_cap": {
+     "p5": -1.45,
+     "med": -1.09
+    }
+   },
+   "V10-017900": {
+    "symbol": "CHFJPY",
+    "tf": "h4",
+    "be1r_t_base_oos": {
+     "n": 26,
+     "wr": 0.5,
+     "pf": 1.0651,
+     "exp_R": 0.1291,
+     "dd_pct_at_rung": 2.85,
+     "sr_per_trade": 0.0229,
+     "regime_counts": {
+      "0": 3,
+      "1": 7,
+      "2": 16
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 26,
+      "3": 0
+     }
+    },
+    "be1r_sl_oos": {
+     "n": 32,
+     "wr": 0.0625,
+     "pf": 1.2976,
+     "exp_R": 0.3273,
+     "dd_pct_at_rung": 1.56,
+     "sr_per_trade": 0.0532,
+     "regime_counts": {
+      "0": 4,
+      "1": 8,
+      "2": 20
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 32,
+      "3": 0
+     }
+    },
+    "shuffle_sl_oos": {
+     "n": 27,
+     "wr": 0.3704,
+     "pf": 2.4705,
+     "exp_R": 0.9303,
+     "dd_pct_at_rung": 0.76,
+     "sr_per_trade": 0.3062,
+     "regime_counts": {
+      "0": 3,
+      "1": 8,
+      "2": 16
+     },
+     "session_counts": {
+      "0": 6,
+      "1": 4,
+      "2": 17,
+      "3": 0
+     }
+    },
+    "loss_tail_base": {
+     "p5": -10.44,
+     "med": -0.05
+    },
+    "loss_tail_cap": {
+     "p5": -1.3,
+     "med": -1.25
+    }
+   },
+   "V10-019306": {
+    "symbol": "CHFJPY",
+    "tf": "h1",
+    "be1r_t_base_oos": {
+     "n": 85,
+     "wr": 0.6118,
+     "pf": 1.5864,
+     "exp_R": 0.4909,
+     "dd_pct_at_rung": 2.68,
+     "sr_per_trade": 0.1833,
+     "regime_counts": {
+      "0": 2,
+      "1": 0,
+      "2": 83
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 74,
+      "3": 11
+     }
+    },
+    "be1r_sl_oos": {
+     "n": 237,
+     "wr": 0.1814,
+     "pf": 1.173,
+     "exp_R": 0.1761,
+     "dd_pct_at_rung": 6.8,
+     "sr_per_trade": 0.031,
+     "regime_counts": {
+      "0": 8,
+      "1": 0,
+      "2": 229
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 214,
+      "3": 23
+     }
+    },
+    "shuffle_sl_oos": {
+     "n": 291,
+     "wr": 0.1787,
+     "pf": 0.8771,
+     "exp_R": -0.1223,
+     "dd_pct_at_rung": 5.37,
+     "sr_per_trade": -0.0377,
+     "regime_counts": {
+      "0": 63,
+      "1": 118,
+      "2": 110
+     },
+     "session_counts": {
+      "0": 97,
+      "1": 54,
+      "2": 99,
+      "3": 41
+     }
+    },
+    "loss_tail_base": {
+     "p5": -3.69,
+     "med": 0.51
+    },
+    "loss_tail_cap": {
+     "p5": -1.41,
+     "med": -1.22
+    }
+   },
+   "status": "UNRELIABLE_DEFERRED",
+   "disclosure_verbatim": "OOS row counts differ between base be1r_t (vb.replay_fast) and the SL-variant replay (e.g. V10-017853: 187 vs 388; V10-019306: 85 vs 237) although both replays enter at the same signal bars and ts_in sets must be identical; 3 debugging attempts (R8 bounded) did not isolate the cause (entry-count debug on V10-017850 matched: engine 917 vs mine 918 raw). Per R12 the base-vs-SL comparison is NOT usable as evidence. DEFERRED to next cycle with a rebuilt harness. WHAT STANDS: (1) engine-semantics discovery \u2014 code-verified: replay_fast's generic SL exit EXCLUDES be1r_t (v10_battery.py: 'exit_family not in (atr_trail, be1r_t, partial)'), so be1r_t trades that never reach +1R MFE ride to the 24-bar time stop with unbounded downside (Track C n=51: 59% of losses beyond -1.01R, median -1.73R, p5 -6.32R); (2) V10-024456 (trend_3rules XAUUSD h4) FAILS the shuffle-attribution leg (shuffle keeps pf 2.611/expR +0.853 = 61% of base) -> retired verbatim this cycle, NOT added to Track E; (3) Track C post-mortem summary above. The 5 registered Track E cells are UNAFFECTED (their gate used the verified battery-faithful path)."
+  },
+  "trackc_postmortem_summary": {
+   "n": 51,
+   "wr": 0.353,
+   "pf": 0.455,
+   "exp_R": -1.164,
+   "losses_beyond_1R": "30/51 (59%)",
+   "R_p5": -6.32,
+   "R_median": -1.73,
+   "hold_p90_bars": 24,
+   "regime_2_share": "47/51",
+   "finding": "time-stop exits in range regimes breach nominal 1R risk massively; motivates be1r_cap variant (results above); ANY adoption = NEW pre-reg + full gate next cycle (R13)"
+  }
+ }
+}
