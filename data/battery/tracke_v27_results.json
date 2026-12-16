@@ -1,0 +1,1127 @@
+{
+ "generated_utc": "2026-12-16T20:42:41Z",
+ "results": {
+  "V10-004543": {
+   "scenario": "V10-004543",
+   "symbol": "XAUUSD",
+   "tf": "m30",
+   "family_id": "double_bb__p1__be1r_t__long",
+   "session": "all",
+   "regime": "all",
+   "intel_gate": "none",
+   "battery_cell": {
+    "n": 1567,
+    "win_rate": 0.5654,
+    "profit_factor": 1.6511,
+    "expectancy_R": 0.3182,
+    "n_oos": 388,
+    "exp_R_oos": 0.2916,
+    "pf_oos": 1.712
+   },
+   "fresh_full": {
+    "n": 1567,
+    "wr": 0.5654,
+    "pf": 1.6511,
+    "exp_R": 0.3182,
+    "dd_pct_at_rung": 4.67,
+    "sr_per_trade": 0.1667,
+    "regime_counts": {
+     "0": 376,
+     "1": 721,
+     "2": 470
+    },
+    "session_counts": {
+     "0": 525,
+     "1": 492,
+     "2": 276,
+     "3": 274
+    }
+   },
+   "fresh_oos": {
+    "n": 388,
+    "wr": 0.5541,
+    "pf": 1.712,
+    "exp_R": 0.2916,
+    "dd_pct_at_rung": 2.12,
+    "sr_per_trade": 0.1884,
+    "regime_counts": {
+     "0": 89,
+     "1": 185,
+     "2": 114
+    },
+    "session_counts": {
+     "0": 108,
+     "1": 125,
+     "2": 88,
+     "3": 67
+    }
+   },
+   "cost_sensitivity_oos": {
+    "0.5": {
+     "n": 388,
+     "wr": 0.5593,
+     "pf": 1.7384,
+     "exp_R": 0.2997,
+     "dd_pct_at_rung": 2.11,
+     "sr_per_trade": 0.1936,
+     "regime_counts": {
+      "0": 89,
+      "1": 185,
+      "2": 114
+     },
+     "session_counts": {
+      "0": 108,
+      "1": 125,
+      "2": 88,
+      "3": 67
+     }
+    },
+    "1.0": {
+     "n": 388,
+     "wr": 0.5541,
+     "pf": 1.712,
+     "exp_R": 0.2916,
+     "dd_pct_at_rung": 2.12,
+     "sr_per_trade": 0.1884,
+     "regime_counts": {
+      "0": 89,
+      "1": 185,
+      "2": 114
+     },
+     "session_counts": {
+      "0": 108,
+      "1": 125,
+      "2": 88,
+      "3": 67
+     }
+    },
+    "2.0": {
+     "n": 388,
+     "wr": 0.549,
+     "pf": 1.6586,
+     "exp_R": 0.2748,
+     "dd_pct_at_rung": 2.15,
+     "sr_per_trade": 0.1778,
+     "regime_counts": {
+      "0": 89,
+      "1": 185,
+      "2": 114
+     },
+     "session_counts": {
+      "0": 108,
+      "1": 125,
+      "2": 88,
+      "3": 67
+     }
+    }
+   },
+   "bias_tests": {
+    "shift1_oos": {
+     "n": 388,
+     "wr": 0.5619,
+     "pf": 1.7028,
+     "exp_R": 0.36,
+     "dd_pct_at_rung": 2.3,
+     "sr_per_trade": 0.1926,
+     "regime_counts": {
+      "0": 86,
+      "1": 200,
+      "2": 102
+     },
+     "session_counts": {
+      "0": 111,
+      "1": 110,
+      "2": 97,
+      "3": 70
+     }
+    },
+    "shuffle_oos": {
+     "n": 392,
+     "wr": 0.5663,
+     "pf": 1.3187,
+     "exp_R": 0.2491,
+     "dd_pct_at_rung": 6.8,
+     "sr_per_trade": 0.1027,
+     "regime_counts": {
+      "0": 81,
+      "1": 194,
+      "2": 117
+     },
+     "session_counts": {
+      "0": 129,
+      "1": 82,
+      "2": 124,
+      "3": 57
+     }
+    },
+    "params_lo_oos": {
+     "n": 387,
+     "wr": 0.5556,
+     "pf": 1.7147,
+     "exp_R": 0.3374,
+     "dd_pct_at_rung": 2.41,
+     "sr_per_trade": 0.1904,
+     "regime_counts": {
+      "0": 93,
+      "1": 184,
+      "2": 110
+     },
+     "session_counts": {
+      "0": 103,
+      "1": 138,
+      "2": 88,
+      "3": 58
+     }
+    },
+    "params_hi_oos": {
+     "n": 437,
+     "wr": 0.5515,
+     "pf": 1.6944,
+     "exp_R": 0.2637,
+     "dd_pct_at_rung": 2.21,
+     "sr_per_trade": 0.1738,
+     "regime_counts": {
+      "0": 87,
+      "1": 226,
+      "2": 124
+     },
+     "session_counts": {
+      "0": 143,
+      "1": 131,
+      "2": 101,
+      "3": 62
+     }
+    },
+    "oos_h1": {
+     "n": 194,
+     "wr": 0.5515,
+     "pf": 1.9019,
+     "exp_R": 0.3455,
+     "dd_pct_at_rung": 1.98,
+     "sr_per_trade": 0.2103,
+     "regime_counts": {
+      "0": 42,
+      "1": 104,
+      "2": 48
+     },
+     "session_counts": {
+      "0": 63,
+      "1": 67,
+      "2": 36,
+      "3": 28
+     }
+    },
+    "oos_h2": {
+     "n": 194,
+     "wr": 0.5567,
+     "pf": 1.5451,
+     "exp_R": 0.2377,
+     "dd_pct_at_rung": 1.75,
+     "sr_per_trade": 0.1646,
+     "regime_counts": {
+      "0": 47,
+      "1": 81,
+      "2": 66
+     },
+     "session_counts": {
+      "0": 45,
+      "1": 58,
+      "2": 52,
+      "3": 39
+     }
+    }
+   },
+   "p5_N5": {
+    "psr": 1.0,
+    "dsr": 0.8523,
+    "sr_hat": 0.1884,
+    "sr_benchmark": 0.1387,
+    "n_trials": 5,
+    "g3": 0.9161,
+    "g4": 6.16,
+    "min_btl_n1_alpha5_power50": 66.5,
+    "n_oos": 388,
+    "pvalue_t": 0.000103
+   },
+   "p5_disclosure": {
+    "N=99": {
+     "psr": 1.0,
+     "dsr": 0.0131,
+     "sr_hat": 0.1884,
+     "sr_benchmark": 0.294,
+     "n_trials": 99,
+     "g3": 0.9161,
+     "g4": 6.16,
+     "min_btl_n1_alpha5_power50": 66.5,
+     "n_oos": 388
+    },
+    "N=19324": {
+     "psr": 1.0,
+     "dsr": 0.0,
+     "sr_hat": 0.1884,
+     "sr_benchmark": 0.4675,
+     "n_trials": 19324,
+     "g3": 0.9161,
+     "g4": 6.16,
+     "min_btl_n1_alpha5_power50": 66.5,
+     "n_oos": 388
+    },
+    "N=29586": {
+     "psr": 1.0,
+     "dsr": 0.0,
+     "sr_hat": 0.1884,
+     "sr_benchmark": 0.4791,
+     "n_trials": 29586,
+     "g3": 0.9161,
+     "g4": 6.16,
+     "min_btl_n1_alpha5_power50": 66.5,
+     "n_oos": 388
+    }
+   },
+   "runtime_s": 0.8
+  },
+  "V10-022785": {
+   "scenario": "V10-022785",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "family_id": "sr_test_hold__p1__be1r_t__long",
+   "session": "all",
+   "regime": "trend",
+   "intel_gate": "none",
+   "battery_cell": {
+    "n": 776,
+    "win_rate": 0.6018,
+    "profit_factor": 2.0521,
+    "expectancy_R": 1.1752,
+    "n_oos": 196,
+    "exp_R_oos": 1.0442,
+    "pf_oos": 1.8946
+   },
+   "fresh_full": {
+    "n": 776,
+    "wr": 0.6018,
+    "pf": 2.0521,
+    "exp_R": 1.1752,
+    "dd_pct_at_rung": 6.92,
+    "sr_per_trade": 0.2546,
+    "regime_counts": {
+     "0": 30,
+     "1": 746,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 256,
+     "1": 197,
+     "2": 218,
+     "3": 105
+    }
+   },
+   "fresh_oos": {
+    "n": 196,
+    "wr": 0.5867,
+    "pf": 1.8946,
+    "exp_R": 1.0442,
+    "dd_pct_at_rung": 5.26,
+    "sr_per_trade": 0.2323,
+    "regime_counts": {
+     "0": 10,
+     "1": 186,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 65,
+     "1": 46,
+     "2": 53,
+     "3": 32
+    }
+   },
+   "cost_sensitivity_oos": {
+    "0.5": {
+     "n": 196,
+     "wr": 0.5867,
+     "pf": 1.9161,
+     "exp_R": 1.0625,
+     "dd_pct_at_rung": 5.23,
+     "sr_per_trade": 0.2363,
+     "regime_counts": {
+      "0": 10,
+      "1": 186,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 65,
+      "1": 46,
+      "2": 53,
+      "3": 32
+     }
+    },
+    "1.0": {
+     "n": 196,
+     "wr": 0.5867,
+     "pf": 1.8946,
+     "exp_R": 1.0442,
+     "dd_pct_at_rung": 5.26,
+     "sr_per_trade": 0.2323,
+     "regime_counts": {
+      "0": 10,
+      "1": 186,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 65,
+      "1": 46,
+      "2": 53,
+      "3": 32
+     }
+    },
+    "2.0": {
+     "n": 196,
+     "wr": 0.5867,
+     "pf": 1.8476,
+     "exp_R": 1.0034,
+     "dd_pct_at_rung": 5.34,
+     "sr_per_trade": 0.2233,
+     "regime_counts": {
+      "0": 10,
+      "1": 186,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 65,
+      "1": 46,
+      "2": 53,
+      "3": 32
+     }
+    }
+   },
+   "bias_tests": {
+    "shift1_oos": {
+     "n": 212,
+     "wr": 0.5991,
+     "pf": 1.8437,
+     "exp_R": 0.6582,
+     "dd_pct_at_rung": 4.96,
+     "sr_per_trade": 0.229,
+     "regime_counts": {
+      "0": 18,
+      "1": 194,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 79,
+      "1": 49,
+      "2": 58,
+      "3": 26
+     }
+    },
+    "shuffle_oos": {
+     "n": 227,
+     "wr": 0.5683,
+     "pf": 1.9564,
+     "exp_R": 0.6715,
+     "dd_pct_at_rung": 2.81,
+     "sr_per_trade": 0.2336,
+     "regime_counts": {
+      "0": 43,
+      "1": 119,
+      "2": 65
+     },
+     "session_counts": {
+      "0": 68,
+      "1": 37,
+      "2": 95,
+      "3": 27
+     }
+    },
+    "params_lo_oos": {
+     "n": 232,
+     "wr": 0.6034,
+     "pf": 2.1295,
+     "exp_R": 1.2297,
+     "dd_pct_at_rung": 5.66,
+     "sr_per_trade": 0.2729,
+     "regime_counts": {
+      "0": 10,
+      "1": 222,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 73,
+      "1": 57,
+      "2": 57,
+      "3": 45
+     }
+    },
+    "params_hi_oos": {
+     "n": 175,
+     "wr": 0.5771,
+     "pf": 1.8379,
+     "exp_R": 1.0133,
+     "dd_pct_at_rung": 4.91,
+     "sr_per_trade": 0.2221,
+     "regime_counts": {
+      "0": 9,
+      "1": 166,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 55,
+      "1": 45,
+      "2": 51,
+      "3": 24
+     }
+    },
+    "oos_h1": {
+     "n": 98,
+     "wr": 0.602,
+     "pf": 2.039,
+     "exp_R": 1.0172,
+     "dd_pct_at_rung": 5.26,
+     "sr_per_trade": 0.2571,
+     "regime_counts": {
+      "0": 6,
+      "1": 92,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 34,
+      "1": 27,
+      "2": 20,
+      "3": 17
+     }
+    },
+    "oos_h2": {
+     "n": 98,
+     "wr": 0.5714,
+     "pf": 1.7904,
+     "exp_R": 1.0713,
+     "dd_pct_at_rung": 4.92,
+     "sr_per_trade": 0.2153,
+     "regime_counts": {
+      "0": 4,
+      "1": 94,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 31,
+      "1": 19,
+      "2": 33,
+      "3": 15
+     }
+    }
+   },
+   "p5_N5": {
+    "psr": 0.9991,
+    "dsr": 0.7485,
+    "sr_hat": 0.2323,
+    "sr_benchmark": 0.1824,
+    "n_trials": 5,
+    "g3": -0.1122,
+    "g4": 5.2834,
+    "min_btl_n1_alpha5_power50": 54.3,
+    "n_oos": 196,
+    "pvalue_t": 0.000573
+   },
+   "p5_disclosure": {
+    "N=99": {
+     "psr": 0.9991,
+     "dsr": 0.0194,
+     "sr_hat": 0.2323,
+     "sr_benchmark": 0.3864,
+     "n_trials": 99,
+     "g3": -0.1122,
+     "g4": 5.2834,
+     "min_btl_n1_alpha5_power50": 54.3,
+     "n_oos": 196
+    },
+    "N=19324": {
+     "psr": 0.9991,
+     "dsr": 0.0,
+     "sr_hat": 0.2323,
+     "sr_benchmark": 0.6145,
+     "n_trials": 19324,
+     "g3": -0.1122,
+     "g4": 5.2834,
+     "min_btl_n1_alpha5_power50": 54.3,
+     "n_oos": 196
+    },
+    "N=29586": {
+     "psr": 0.9991,
+     "dsr": 0.0,
+     "sr_hat": 0.2323,
+     "sr_benchmark": 0.6297,
+     "n_trials": 29586,
+     "g3": -0.1122,
+     "g4": 5.2834,
+     "min_btl_n1_alpha5_power50": 54.3,
+     "n_oos": 196
+    }
+   },
+   "runtime_s": 1.1
+  },
+  "V10-017311": {
+   "scenario": "V10-017311",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "family_id": "profile_extreme_fade__p1__be1r_t__long",
+   "session": "all",
+   "regime": "all",
+   "intel_gate": "none",
+   "battery_cell": {
+    "n": 586,
+    "win_rate": 0.5717,
+    "profit_factor": 1.7278,
+    "expectancy_R": 0.3948,
+    "n_oos": 70,
+    "exp_R_oos": 0.4719,
+    "pf_oos": 2.0972
+   },
+   "fresh_full": {
+    "n": 586,
+    "wr": 0.5717,
+    "pf": 1.7278,
+    "exp_R": 0.3948,
+    "dd_pct_at_rung": 2.06,
+    "sr_per_trade": 0.2,
+    "regime_counts": {
+     "0": 110,
+     "1": 312,
+     "2": 164
+    },
+    "session_counts": {
+     "0": 147,
+     "1": 177,
+     "2": 235,
+     "3": 27
+    }
+   },
+   "fresh_oos": {
+    "n": 70,
+    "wr": 0.6286,
+    "pf": 2.0972,
+    "exp_R": 0.4719,
+    "dd_pct_at_rung": 1.05,
+    "sr_per_trade": 0.2857,
+    "regime_counts": {
+     "0": 12,
+     "1": 40,
+     "2": 18
+    },
+    "session_counts": {
+     "0": 12,
+     "1": 18,
+     "2": 38,
+     "3": 2
+    }
+   },
+   "cost_sensitivity_oos": {
+    "0.5": {
+     "n": 70,
+     "wr": 0.6286,
+     "pf": 2.2098,
+     "exp_R": 0.5054,
+     "dd_pct_at_rung": 1.01,
+     "sr_per_trade": 0.3058,
+     "regime_counts": {
+      "0": 12,
+      "1": 40,
+      "2": 18
+     },
+     "session_counts": {
+      "0": 12,
+      "1": 18,
+      "2": 38,
+      "3": 2
+     }
+    },
+    "1.0": {
+     "n": 70,
+     "wr": 0.6286,
+     "pf": 2.0972,
+     "exp_R": 0.4719,
+     "dd_pct_at_rung": 1.05,
+     "sr_per_trade": 0.2857,
+     "regime_counts": {
+      "0": 12,
+      "1": 40,
+      "2": 18
+     },
+     "session_counts": {
+      "0": 12,
+      "1": 18,
+      "2": 38,
+      "3": 2
+     }
+    },
+    "2.0": {
+     "n": 70,
+     "wr": 0.6,
+     "pf": 1.8861,
+     "exp_R": 0.4039,
+     "dd_pct_at_rung": 1.13,
+     "sr_per_trade": 0.2451,
+     "regime_counts": {
+      "0": 12,
+      "1": 40,
+      "2": 18
+     },
+     "session_counts": {
+      "0": 12,
+      "1": 18,
+      "2": 38,
+      "3": 2
+     }
+    }
+   },
+   "bias_tests": {
+    "shift1_oos": {
+     "n": 194,
+     "wr": 0.5825,
+     "pf": 1.1467,
+     "exp_R": 0.1017,
+     "dd_pct_at_rung": 5.37,
+     "sr_per_trade": 0.0516,
+     "regime_counts": {
+      "0": 31,
+      "1": 126,
+      "2": 37
+     },
+     "session_counts": {
+      "0": 48,
+      "1": 66,
+      "2": 67,
+      "3": 13
+     }
+    },
+    "shuffle_oos": {
+     "n": 177,
+     "wr": 0.5706,
+     "pf": 1.6716,
+     "exp_R": 0.3894,
+     "dd_pct_at_rung": 2.09,
+     "sr_per_trade": 0.1899,
+     "regime_counts": {
+      "0": 35,
+      "1": 86,
+      "2": 56
+     },
+     "session_counts": {
+      "0": 41,
+      "1": 57,
+      "2": 60,
+      "3": 19
+     }
+    },
+    "params_lo_oos": {
+     "n": 66,
+     "wr": 0.6364,
+     "pf": 1.8175,
+     "exp_R": 0.4081,
+     "dd_pct_at_rung": 1.01,
+     "sr_per_trade": 0.2327,
+     "regime_counts": {
+      "0": 12,
+      "1": 38,
+      "2": 16
+     },
+     "session_counts": {
+      "0": 12,
+      "1": 20,
+      "2": 31,
+      "3": 3
+     }
+    },
+    "params_hi_oos": {
+     "n": 73,
+     "wr": 0.6164,
+     "pf": 2.0744,
+     "exp_R": 0.4408,
+     "dd_pct_at_rung": 1.08,
+     "sr_per_trade": 0.2738,
+     "regime_counts": {
+      "0": 11,
+      "1": 41,
+      "2": 21
+     },
+     "session_counts": {
+      "0": 12,
+      "1": 19,
+      "2": 40,
+      "3": 2
+     }
+    },
+    "oos_h1": {
+     "n": 35,
+     "wr": 0.6857,
+     "pf": 2.9302,
+     "exp_R": 0.6985,
+     "dd_pct_at_rung": 0.79,
+     "sr_per_trade": 0.4049,
+     "regime_counts": {
+      "0": 7,
+      "1": 19,
+      "2": 9
+     },
+     "session_counts": {
+      "0": 5,
+      "1": 11,
+      "2": 19,
+      "3": 0
+     }
+    },
+    "oos_h2": {
+     "n": 35,
+     "wr": 0.5714,
+     "pf": 1.4922,
+     "exp_R": 0.2452,
+     "dd_pct_at_rung": 1.05,
+     "sr_per_trade": 0.1591,
+     "regime_counts": {
+      "0": 5,
+      "1": 21,
+      "2": 9
+     },
+     "session_counts": {
+      "0": 7,
+      "1": 7,
+      "2": 19,
+      "3": 2
+     }
+    }
+   },
+   "p5_N5": {
+    "psr": 0.9852,
+    "dsr": 0.6239,
+    "sr_hat": 0.2857,
+    "sr_benchmark": 0.2443,
+    "n_trials": 5,
+    "g3": -0.4834,
+    "g4": 3.5074,
+    "min_btl_n1_alpha5_power50": 39.4,
+    "n_oos": 70,
+    "pvalue_t": 0.008408
+   },
+   "p5_disclosure": {
+    "N=99": {
+     "psr": 0.9852,
+     "dsr": 0.0386,
+     "sr_hat": 0.2857,
+     "sr_benchmark": 0.5177,
+     "n_trials": 99,
+     "g3": -0.4834,
+     "g4": 3.5074,
+     "min_btl_n1_alpha5_power50": 39.4,
+     "n_oos": 70
+    },
+    "N=19324": {
+     "psr": 0.9852,
+     "dsr": 0.0,
+     "sr_hat": 0.2857,
+     "sr_benchmark": 0.8233,
+     "n_trials": 19324,
+     "g3": -0.4834,
+     "g4": 3.5074,
+     "min_btl_n1_alpha5_power50": 39.4,
+     "n_oos": 70
+    },
+    "N=29586": {
+     "psr": 0.9852,
+     "dsr": 0.0,
+     "sr_hat": 0.2857,
+     "sr_benchmark": 0.8436,
+     "n_trials": 29586,
+     "g3": -0.4834,
+     "g4": 3.5074,
+     "min_btl_n1_alpha5_power50": 39.4,
+     "n_oos": 70
+    }
+   },
+   "runtime_s": 1.9
+  },
+  "V10-019306": {
+   "scenario": "V10-019306",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "family_id": "round_number_fade__p0__be1r_t__long",
+   "session": "ny",
+   "regime": "range",
+   "intel_gate": "CGATE",
+   "battery_cell": {
+    "n": 531,
+    "win_rate": 0.5725,
+    "profit_factor": 1.6712,
+    "expectancy_R": 0.63,
+    "n_oos": 85,
+    "exp_R_oos": 0.4909,
+    "pf_oos": 1.5864
+   },
+   "fresh_full": {
+    "n": 531,
+    "wr": 0.5725,
+    "pf": 1.6712,
+    "exp_R": 0.63,
+    "dd_pct_at_rung": 5.75,
+    "sr_per_trade": 0.1807,
+    "regime_counts": {
+     "0": 21,
+     "1": 0,
+     "2": 510
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 477,
+     "3": 54
+    }
+   },
+   "fresh_oos": {
+    "n": 85,
+    "wr": 0.6118,
+    "pf": 1.5864,
+    "exp_R": 0.4909,
+    "dd_pct_at_rung": 2.68,
+    "sr_per_trade": 0.1833,
+    "regime_counts": {
+     "0": 2,
+     "1": 0,
+     "2": 83
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 74,
+     "3": 11
+    }
+   },
+   "cost_sensitivity_oos": {
+    "0.5": {
+     "n": 85,
+     "wr": 0.6118,
+     "pf": 1.6335,
+     "exp_R": 0.5224,
+     "dd_pct_at_rung": 2.63,
+     "sr_per_trade": 0.1951,
+     "regime_counts": {
+      "0": 2,
+      "1": 0,
+      "2": 83
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 74,
+      "3": 11
+     }
+    },
+    "1.0": {
+     "n": 85,
+     "wr": 0.6118,
+     "pf": 1.5864,
+     "exp_R": 0.4909,
+     "dd_pct_at_rung": 2.68,
+     "sr_per_trade": 0.1833,
+     "regime_counts": {
+      "0": 2,
+      "1": 0,
+      "2": 83
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 74,
+      "3": 11
+     }
+    },
+    "2.0": {
+     "n": 85,
+     "wr": 0.5882,
+     "pf": 1.4884,
+     "exp_R": 0.4227,
+     "dd_pct_at_rung": 2.8,
+     "sr_per_trade": 0.1577,
+     "regime_counts": {
+      "0": 2,
+      "1": 0,
+      "2": 83
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 74,
+      "3": 11
+     }
+    }
+   },
+   "bias_tests": {
+    "shift1_oos": {
+     "n": 112,
+     "wr": 0.6161,
+     "pf": 1.7629,
+     "exp_R": 0.532,
+     "dd_pct_at_rung": 1.99,
+     "sr_per_trade": 0.2296,
+     "regime_counts": {
+      "0": 7,
+      "1": 0,
+      "2": 105
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 83,
+      "3": 29
+     }
+    },
+    "shuffle_oos": {
+     "n": 132,
+     "wr": 0.5455,
+     "pf": 1.3854,
+     "exp_R": 0.341,
+     "dd_pct_at_rung": 2.94,
+     "sr_per_trade": 0.1167,
+     "regime_counts": {
+      "0": 35,
+      "1": 52,
+      "2": 45
+     },
+     "session_counts": {
+      "0": 50,
+      "1": 24,
+      "2": 37,
+      "3": 21
+     }
+    },
+    "params_lo_oos": {
+     "n": 83,
+     "wr": 0.5663,
+     "pf": 1.3158,
+     "exp_R": 0.2914,
+     "dd_pct_at_rung": 2.84,
+     "sr_per_trade": 0.1064,
+     "regime_counts": {
+      "0": 3,
+      "1": 0,
+      "2": 80
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 72,
+      "3": 11
+     }
+    },
+    "params_hi_oos": {
+     "n": 85,
+     "wr": 0.5882,
+     "pf": 1.4259,
+     "exp_R": 0.3783,
+     "dd_pct_at_rung": 2.98,
+     "sr_per_trade": 0.1373,
+     "regime_counts": {
+      "0": 3,
+      "1": 0,
+      "2": 82
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 73,
+      "3": 12
+     }
+    },
+    "oos_h1": {
+     "n": 42,
+     "wr": 0.5952,
+     "pf": 1.61,
+     "exp_R": 0.4433,
+     "dd_pct_at_rung": 1.26,
+     "sr_per_trade": 0.1982,
+     "regime_counts": {
+      "0": 2,
+      "1": 0,
+      "2": 40
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 36,
+      "3": 6
+     }
+    },
+    "oos_h2": {
+     "n": 43,
+     "wr": 0.6279,
+     "pf": 1.5686,
+     "exp_R": 0.5375,
+     "dd_pct_at_rung": 2.68,
+     "sr_per_trade": 0.1764,
+     "regime_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 43
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 38,
+      "3": 5
+     }
+    }
+   },
+   "p5_N5": {
+    "psr": 0.9483,
+    "dsr": 0.3824,
+    "sr_hat": 0.1833,
+    "sr_benchmark": 0.217,
+    "n_trials": 5,
+    "g3": -0.2356,
+    "g4": 3.4876,
+    "min_btl_n1_alpha5_power50": 85.7,
+    "n_oos": 85,
+    "pvalue_t": 0.045514
+   },
+   "p5_disclosure": {
+    "N=99": {
+     "psr": 0.9483,
+     "dsr": 0.007,
+     "sr_hat": 0.1833,
+     "sr_benchmark": 0.4598,
+     "n_trials": 99,
+     "g3": -0.2356,
+     "g4": 3.4876,
+     "min_btl_n1_alpha5_power50": 85.7,
+     "n_oos": 85
+    },
+    "N=19324": {
+     "psr": 0.9483,
+     "dsr": 0.0,
+     "sr_hat": 0.1833,
+     "sr_benchmark": 0.7312,
+     "n_trials": 19324,
+     "g3": -0.2356,
+     "g4": 3.4876,
+     "min_btl_n1_alpha5_power50": 85.7,
+     "n_oos": 85
+    },
+    "N=29586": {
+     "psr": 0.9483,
+     "dsr": 0.0,
+     "sr_hat": 0.1833,
+     "sr_benchmark": 0.7493,
+     "n_trials": 29586,
+     "g3": -0.2356,
+     "g4": 3.4876,
+     "min_btl_n1_alpha5_power50": 85.7,
+     "n_oos": 85
+    }
+   },
+   "runtime_s": 2.2
+  },
+  "V10-022475": {
+   "status": "SERIES_MISSING_LOCAL",
+   "symbol": "SPXUSD",
+   "tf": "h4",
+   "note": "no data/historical store; battery v11 stats used for BH-FDR (disclosed)"
+  }
+ }
+}

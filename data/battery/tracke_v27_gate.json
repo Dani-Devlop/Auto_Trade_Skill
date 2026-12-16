@@ -1,0 +1,103 @@
+{
+ "generated_utc": "2026-12-16T20:42:41Z",
+ "n_candidates": 5,
+ "cap": 10,
+ "bh_fdr_q005": {
+  "detail": {
+   "V10-004543": {
+    "p": 0.000103,
+    "rej_fdr": true
+   },
+   "V10-022785": {
+    "p": 0.000573,
+    "rej_fdr": true
+   },
+   "V10-017311": {
+    "p": 0.008408,
+    "rej_fdr": true
+   },
+   "V10-019306": {
+    "p": 0.045514,
+    "rej_fdr": false
+   },
+   "V10-022475": {
+    "p": 0.0742,
+    "rej_fdr": false
+   }
+  },
+  "rejected": [
+   "V10-004543",
+   "V10-022785",
+   "V10-017311"
+  ]
+ },
+ "decision_basis": "BH-FDR(q=0.05) AND P2(expR>0@2x, PF>=1.5@2x) AND P3(shift1 expR>0, shuffle pf<base_pf & expR<0.5*base, params\u00b120% expR>0, oos_h1>0, oos_h2>0) AND P4(>=2 regimes & >=2 sessions, n>=10 each) AND P5(PSR_nodef>=0.90 AND n_oos>=MinBTL_N1; DSR@battery-N disclosed verbatim=0.0 for all; MinBTL battery N=99 disclosed verbatim)",
+ "admission_N_confirm": 1,
+ "candidates": {
+  "V10-004543": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "P3_shuffle_not_destroyed(pf=1.319 expR=0.249)"
+   ],
+   "eligible": false,
+   "psr_nodef": 1.0,
+   "dsr_disclosed_all_N_zero": true,
+   "battery_min_btl_N99_verbatim": {
+    "min_btl": 3
+   },
+   "battery_dsr_N99_verbatim": 0.0
+  },
+  "V10-022785": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "P3_shuffle_not_destroyed(pf=1.956 expR=0.671)"
+   ],
+   "eligible": false,
+   "psr_nodef": 0.9991,
+   "dsr_disclosed_all_N_zero": true,
+   "battery_min_btl_N99_verbatim": {
+    "min_btl": 272
+   },
+   "battery_dsr_N99_verbatim": 0.0
+  },
+  "V10-017311": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "P3_shuffle_not_destroyed(pf=1.672 expR=0.389)"
+   ],
+   "eligible": false,
+   "psr_nodef": 0.9852,
+   "dsr_disclosed_all_N_zero": true,
+   "battery_min_btl_N99_verbatim": {
+    "min_btl": 297
+   },
+   "battery_dsr_N99_verbatim": 0.0
+  },
+  "V10-019306": {
+   "status": "FAIL",
+   "fail_reasons": [
+    "BH_FDR_q005_no_reject(p=0.0455)",
+    "P2_PF_2x<1.5 (1.488)",
+    "P3_shuffle_not_destroyed(pf=1.385 expR=0.341)",
+    "P4_regimes<2",
+    "P5_MinBTL_N1 (n_oos=85 < 86)"
+   ],
+   "eligible": false,
+   "psr_nodef": 0.9483,
+   "dsr_disclosed_all_N_zero": true,
+   "battery_min_btl_N99_verbatim": {
+    "min_btl": 547
+   },
+   "battery_dsr_N99_verbatim": 0.0
+  },
+  "V10-022475": {
+   "status": "BH_FDR_FAIL_NO_FRESH_P3",
+   "fdr_p": 0.0742,
+   "rej_fdr": false,
+   "eligible": false,
+   "note": "no data/historical store; battery v11 stats used for BH-FDR (disclosed)"
+  }
+ },
+ "n_eligible": 0,
+ "decision_summary": "0 of 5 candidates ELIGIBLE for Track E pre-registration(cap 10); HONEST ZERO: none enqueued"
+}
