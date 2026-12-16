@@ -1,0 +1,925 @@
+{
+ "generated_utc": "2026-12-16T21:46:05Z",
+ "root_cause_resolution": {
+  "finding": "v27.1 B3 discrepancy 187vs388/85vs237 ROOT-CAUSED: variant replay missed the engine's LEV_CAP entry skip (RISK/risk_ret>10 -> skip; risk_ret<0.1%) and the BE stop-move (st=entry at MFE>=1R). Verification leg: engine base fresh OOS n == battery v10_cells OOS n on all 4 cells (187/121/26/85).",
+  "verification": {
+   "V10-017853": {
+    "fresh_full_n": 713,
+    "battery_full_n": 713,
+    "fresh_oos_n": 187,
+    "battery_oos_n": 187,
+    "match": true
+   },
+   "V10-017850": {
+    "fresh_full_n": 545,
+    "battery_full_n": 545,
+    "fresh_oos_n": 121,
+    "battery_oos_n": 121,
+    "match": true
+   },
+   "V10-017900": {
+    "fresh_full_n": 103,
+    "battery_full_n": 103,
+    "fresh_oos_n": 26,
+    "battery_oos_n": 26,
+    "match": true
+   },
+   "V10-019306": {
+    "fresh_full_n": 531,
+    "battery_full_n": 531,
+    "fresh_oos_n": 85,
+    "battery_oos_n": 85,
+    "match": true
+   }
+  }
+ },
+ "cells": {
+  "V10-017853": {
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "verification": {
+    "fresh_full_n": 713,
+    "battery_full_n": 713,
+    "fresh_oos_n": 187,
+    "battery_oos_n": 187,
+    "match": true
+   },
+   "variants": {
+    "base": {
+     "oos": {
+      "n": 187,
+      "wr": 0.5134,
+      "pf": 1.454,
+      "exp_R": 0.4696,
+      "dd_pct_at_rung": 6.75,
+      "sr_per_trade": 0.1354,
+      "regime_counts": {
+       "0": 37,
+       "1": 53,
+       "2": 97
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 187,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 187,
+      "p5": -4.89,
+      "worst": -10.238
+     }
+    },
+    "cap10": {
+     "oos": {
+      "n": 187,
+      "wr": 0.2995,
+      "pf": 1.0465,
+      "exp_R": 0.0398,
+      "dd_pct_at_rung": 4.36,
+      "sr_per_trade": 0.0154,
+      "regime_counts": {
+       "0": 37,
+       "1": 53,
+       "2": 97
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 187,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 187,
+      "p5": -1.948,
+      "worst": -8.51
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.4298,
+     "p5_improvement": 2.942
+    },
+    "cap12": {
+     "oos": {
+      "n": 187,
+      "wr": 0.3529,
+      "pf": 1.235,
+      "exp_R": 0.2095,
+      "dd_pct_at_rung": 4.49,
+      "sr_per_trade": 0.074,
+      "regime_counts": {
+       "0": 37,
+       "1": 53,
+       "2": 97
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 187,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 187,
+      "p5": -1.983,
+      "worst": -8.51
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.2601,
+     "p5_improvement": 2.907
+    },
+    "cap15": {
+     "oos": {
+      "n": 187,
+      "wr": 0.385,
+      "pf": 1.1915,
+      "exp_R": 0.1838,
+      "dd_pct_at_rung": 5.1,
+      "sr_per_trade": 0.0635,
+      "regime_counts": {
+       "0": 37,
+       "1": 53,
+       "2": 97
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 187,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 187,
+      "p5": -2.181,
+      "worst": -8.51
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.2858,
+     "p5_improvement": 2.709
+    },
+    "be_sl": {
+     "oos": {
+      "n": 187,
+      "wr": 0.1337,
+      "pf": 0.5252,
+      "exp_R": -0.2832,
+      "dd_pct_at_rung": 5.93,
+      "sr_per_trade": -0.218,
+      "regime_counts": {
+       "0": 37,
+       "1": 53,
+       "2": 97
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 187,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 187,
+      "p5": -1.064,
+      "worst": -1.076
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.7528,
+     "p5_improvement": 3.826
+    },
+    "be_cap12": {
+     "oos": {
+      "n": 187,
+      "wr": 0.1337,
+      "pf": 0.4757,
+      "exp_R": -0.3452,
+      "dd_pct_at_rung": 6.91,
+      "sr_per_trade": -0.258,
+      "regime_counts": {
+       "0": 37,
+       "1": 53,
+       "2": 97
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 187,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 187,
+      "p5": -1.259,
+      "worst": -1.275
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.8148,
+     "p5_improvement": 3.631
+    },
+    "decay": {
+     "oos": {
+      "n": 187,
+      "wr": 0.4171,
+      "pf": 1.4009,
+      "exp_R": 0.3593,
+      "dd_pct_at_rung": 5.26,
+      "sr_per_trade": 0.1146,
+      "regime_counts": {
+       "0": 37,
+       "1": 53,
+       "2": 97
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 187,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 187,
+      "p5": -3.853,
+      "worst": -8.723
+     },
+     "material_tail": false,
+     "edge_retained": true,
+     "expR_delta": -0.1103,
+     "p5_improvement": 1.037
+    }
+   }
+  },
+  "V10-017850": {
+   "symbol": "XAGUSD",
+   "tf": "h4",
+   "verification": {
+    "fresh_full_n": 545,
+    "battery_full_n": 545,
+    "fresh_oos_n": 121,
+    "battery_oos_n": 121,
+    "match": true
+   },
+   "variants": {
+    "base": {
+     "oos": {
+      "n": 121,
+      "wr": 0.8099,
+      "pf": 4.999,
+      "exp_R": 3.3507,
+      "dd_pct_at_rung": 7.99,
+      "sr_per_trade": 0.5543,
+      "regime_counts": {
+       "0": 45,
+       "1": 39,
+       "2": 37
+      },
+      "session_counts": {
+       "0": 44,
+       "1": 18,
+       "2": 59,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 121,
+      "p5": -6.843,
+      "worst": -16.6
+     }
+    },
+    "cap10": {
+     "oos": {
+      "n": 121,
+      "wr": 0.5289,
+      "pf": 3.806,
+      "exp_R": 1.6675,
+      "dd_pct_at_rung": 1.79,
+      "sr_per_trade": 0.4177,
+      "regime_counts": {
+       "0": 45,
+       "1": 39,
+       "2": 37
+      },
+      "session_counts": {
+       "0": 44,
+       "1": 18,
+       "2": 59,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 121,
+      "p5": -1.377,
+      "worst": -6.843
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -1.6832,
+     "p5_improvement": 5.466
+    },
+    "cap12": {
+     "oos": {
+      "n": 121,
+      "wr": 0.562,
+      "pf": 3.8051,
+      "exp_R": 1.7692,
+      "dd_pct_at_rung": 1.9,
+      "sr_per_trade": 0.4371,
+      "regime_counts": {
+       "0": 45,
+       "1": 39,
+       "2": 37
+      },
+      "session_counts": {
+       "0": 44,
+       "1": 18,
+       "2": 59,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 121,
+      "p5": -1.479,
+      "worst": -6.843
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -1.5815,
+     "p5_improvement": 5.364
+    },
+    "cap15": {
+     "oos": {
+      "n": 121,
+      "wr": 0.595,
+      "pf": 4.0285,
+      "exp_R": 2.0261,
+      "dd_pct_at_rung": 2.08,
+      "sr_per_trade": 0.4472,
+      "regime_counts": {
+       "0": 45,
+       "1": 39,
+       "2": 37
+      },
+      "session_counts": {
+       "0": 44,
+       "1": 18,
+       "2": 59,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 121,
+      "p5": -1.774,
+      "worst": -6.843
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -1.3246,
+     "p5_improvement": 5.069
+    },
+    "be_sl": {
+     "oos": {
+      "n": 121,
+      "wr": 0.124,
+      "pf": 0.7056,
+      "exp_R": -0.1496,
+      "dd_pct_at_rung": 2.39,
+      "sr_per_trade": -0.1145,
+      "regime_counts": {
+       "0": 45,
+       "1": 39,
+       "2": 37
+      },
+      "session_counts": {
+       "0": 44,
+       "1": 18,
+       "2": 59,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 121,
+      "p5": -1.215,
+      "worst": -1.384
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -3.5003,
+     "p5_improvement": 5.628
+    },
+    "be_cap12": {
+     "oos": {
+      "n": 121,
+      "wr": 0.124,
+      "pf": 0.6261,
+      "exp_R": -0.2141,
+      "dd_pct_at_rung": 2.87,
+      "sr_per_trade": -0.1576,
+      "regime_counts": {
+       "0": 45,
+       "1": 39,
+       "2": 37
+      },
+      "session_counts": {
+       "0": 44,
+       "1": 18,
+       "2": 59,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 121,
+      "p5": -1.415,
+      "worst": -1.584
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -3.5648,
+     "p5_improvement": 5.428
+    },
+    "decay": {
+     "oos": {
+      "n": 121,
+      "wr": 0.6364,
+      "pf": 3.0996,
+      "exp_R": 2.2187,
+      "dd_pct_at_rung": 4.85,
+      "sr_per_trade": 0.4097,
+      "regime_counts": {
+       "0": 45,
+       "1": 39,
+       "2": 37
+      },
+      "session_counts": {
+       "0": 44,
+       "1": 18,
+       "2": 59,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 121,
+      "p5": -5.54,
+      "worst": -12.314
+     },
+     "material_tail": false,
+     "edge_retained": false,
+     "expR_delta": -1.132,
+     "p5_improvement": 1.303
+    }
+   }
+  },
+  "V10-017900": {
+   "symbol": "CHFJPY",
+   "tf": "h4",
+   "verification": {
+    "fresh_full_n": 103,
+    "battery_full_n": 103,
+    "fresh_oos_n": 26,
+    "battery_oos_n": 26,
+    "match": true
+   },
+   "variants": {
+    "base": {
+     "oos": {
+      "n": 26,
+      "wr": 0.5,
+      "pf": 1.0651,
+      "exp_R": 0.1291,
+      "dd_pct_at_rung": 2.85,
+      "sr_per_trade": 0.0229,
+      "regime_counts": {
+       "0": 3,
+       "1": 7,
+       "2": 16
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 26,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 26,
+      "p5": -10.442,
+      "worst": -11.637
+     }
+    },
+    "cap10": {
+     "oos": {
+      "n": 26,
+      "wr": 0.0769,
+      "pf": 0.6248,
+      "exp_R": -0.3547,
+      "dd_pct_at_rung": 1.2,
+      "sr_per_trade": -0.1167,
+      "regime_counts": {
+       "0": 3,
+       "1": 7,
+       "2": 16
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 26,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 26,
+      "p5": -1.082,
+      "worst": -1.087
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.4838,
+     "p5_improvement": 9.36
+    },
+    "cap12": {
+     "oos": {
+      "n": 26,
+      "wr": 0.1923,
+      "pf": 1.1921,
+      "exp_R": 0.1882,
+      "dd_pct_at_rung": 1.14,
+      "sr_per_trade": 0.0521,
+      "regime_counts": {
+       "0": 3,
+       "1": 7,
+       "2": 16
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 26,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 26,
+      "p5": -1.282,
+      "worst": -1.287
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": 0.0591,
+     "p5_improvement": 9.16
+    },
+    "cap15": {
+     "oos": {
+      "n": 26,
+      "wr": 0.2308,
+      "pf": 1.0587,
+      "exp_R": 0.0699,
+      "dd_pct_at_rung": 1.44,
+      "sr_per_trade": 0.0185,
+      "regime_counts": {
+       "0": 3,
+       "1": 7,
+       "2": 16
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 26,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 26,
+      "p5": -1.586,
+      "worst": -4.34
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.0592,
+     "p5_improvement": 8.856
+    },
+    "be_sl": {
+     "oos": {
+      "n": 26,
+      "wr": 0.0385,
+      "pf": 0.5984,
+      "exp_R": -0.3806,
+      "dd_pct_at_rung": 1.27,
+      "sr_per_trade": -0.1254,
+      "regime_counts": {
+       "0": 3,
+       "1": 7,
+       "2": 16
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 26,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 26,
+      "p5": -1.082,
+      "worst": -1.087
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.5097,
+     "p5_improvement": 9.36
+    },
+    "be_cap12": {
+     "oos": {
+      "n": 26,
+      "wr": 0.0385,
+      "pf": 0.5259,
+      "exp_R": -0.5114,
+      "dd_pct_at_rung": 1.47,
+      "sr_per_trade": -0.1668,
+      "regime_counts": {
+       "0": 3,
+       "1": 7,
+       "2": 16
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 26,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 26,
+      "p5": -1.282,
+      "worst": -1.287
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.6405,
+     "p5_improvement": 9.16
+    },
+    "decay": {
+     "oos": {
+      "n": 26,
+      "wr": 0.3846,
+      "pf": 1.0556,
+      "exp_R": 0.1,
+      "dd_pct_at_rung": 1.79,
+      "sr_per_trade": 0.0195,
+      "regime_counts": {
+       "0": 3,
+       "1": 7,
+       "2": 16
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 26,
+       "3": 0
+      }
+     },
+     "tail": {
+      "n": 26,
+      "p5": -7.442,
+      "worst": -8.753
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.0291,
+     "p5_improvement": 3.0
+    }
+   }
+  },
+  "V10-019306": {
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "verification": {
+    "fresh_full_n": 531,
+    "battery_full_n": 531,
+    "fresh_oos_n": 85,
+    "battery_oos_n": 85,
+    "match": true
+   },
+   "variants": {
+    "base": {
+     "oos": {
+      "n": 85,
+      "wr": 0.6118,
+      "pf": 1.5864,
+      "exp_R": 0.4909,
+      "dd_pct_at_rung": 2.68,
+      "sr_per_trade": 0.1833,
+      "regime_counts": {
+       "0": 2,
+       "1": 0,
+       "2": 83
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 74,
+       "3": 11
+      }
+     },
+     "tail": {
+      "n": 85,
+      "p5": -3.692,
+      "worst": -8.512
+     }
+    },
+    "cap10": {
+     "oos": {
+      "n": 85,
+      "wr": 0.4235,
+      "pf": 1.3725,
+      "exp_R": 0.2573,
+      "dd_pct_at_rung": 1.44,
+      "sr_per_trade": 0.1267,
+      "regime_counts": {
+       "0": 2,
+       "1": 0,
+       "2": 83
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 74,
+       "3": 11
+      }
+     },
+     "tail": {
+      "n": 85,
+      "p5": -1.449,
+      "worst": -4.534
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.2336,
+     "p5_improvement": 2.243
+    },
+    "cap12": {
+     "oos": {
+      "n": 85,
+      "wr": 0.4471,
+      "pf": 1.2652,
+      "exp_R": 0.1992,
+      "dd_pct_at_rung": 1.5,
+      "sr_per_trade": 0.0958,
+      "regime_counts": {
+       "0": 2,
+       "1": 0,
+       "2": 83
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 74,
+       "3": 11
+      }
+     },
+     "tail": {
+      "n": 85,
+      "p5": -1.449,
+      "worst": -4.534
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.2917,
+     "p5_improvement": 2.243
+    },
+    "cap15": {
+     "oos": {
+      "n": 85,
+      "wr": 0.4941,
+      "pf": 1.2877,
+      "exp_R": 0.2315,
+      "dd_pct_at_rung": 1.35,
+      "sr_per_trade": 0.1061,
+      "regime_counts": {
+       "0": 2,
+       "1": 0,
+       "2": 83
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 74,
+       "3": 11
+      }
+     },
+     "tail": {
+      "n": 85,
+      "p5": -1.591,
+      "worst": -4.534
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.2594,
+     "p5_improvement": 2.101
+    },
+    "be_sl": {
+     "oos": {
+      "n": 85,
+      "wr": 0.1412,
+      "pf": 0.5619,
+      "exp_R": -0.2183,
+      "dd_pct_at_rung": 2.37,
+      "sr_per_trade": -0.2065,
+      "regime_counts": {
+       "0": 2,
+       "1": 0,
+       "2": 83
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 74,
+       "3": 11
+      }
+     },
+     "tail": {
+      "n": 85,
+      "p5": -1.086,
+      "worst": -1.093
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.7092,
+     "p5_improvement": 2.606
+    },
+    "be_cap12": {
+     "oos": {
+      "n": 85,
+      "wr": 0.1412,
+      "pf": 0.4922,
+      "exp_R": -0.2889,
+      "dd_pct_at_rung": 2.9,
+      "sr_per_trade": -0.2588,
+      "regime_counts": {
+       "0": 2,
+       "1": 0,
+       "2": 83
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 74,
+       "3": 11
+      }
+     },
+     "tail": {
+      "n": 85,
+      "p5": -1.282,
+      "worst": -1.293
+     },
+     "material_tail": true,
+     "edge_retained": false,
+     "expR_delta": -0.7798,
+     "p5_improvement": 2.41
+    },
+    "decay": {
+     "oos": {
+      "n": 85,
+      "wr": 0.5176,
+      "pf": 1.7747,
+      "exp_R": 0.503,
+      "dd_pct_at_rung": 1.93,
+      "sr_per_trade": 0.2134,
+      "regime_counts": {
+       "0": 2,
+       "1": 0,
+       "2": 83
+      },
+      "session_counts": {
+       "0": 0,
+       "1": 0,
+       "2": 74,
+       "3": 11
+      }
+     },
+     "tail": {
+      "n": 85,
+      "p5": -2.882,
+      "worst": -5.384
+     },
+     "material_tail": false,
+     "edge_retained": true,
+     "expR_delta": 0.0121,
+     "p5_improvement": 0.81
+    }
+   }
+  }
+ },
+ "bh_fdr": null,
+ "pre_reg_proposals": [],
+ "disclosure": {
+  "conventions": "cap fills at cap price, no gap modeling (same disclosed convention as engine sl fills); decay exits at bar close; OOS = last 25% of window (battery convention); costs = CostEngine real (mult 1.0)",
+  "pre_committed_thresholds": {
+   "material_tail": "p5_R >= base p5_R + 2.0 AND worst_R > base worst_R",
+   "edge_retained": "expR >= 0.6*base AND PF >= 1.0 AND WR >= base-0.10"
+  },
+  "bounded": "R8: 4 cells x 4 variants, single run",
+  "R15": "PROPOSAL ONLY \u2014 no engine change, no silent adoption; adoption requires owner word + NEW pre-reg + forward enqueue behind n>=30/cell gate"
+ }
+}
