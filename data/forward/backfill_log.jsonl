@@ -74,3 +74,50 @@
 {"from_ts": 1797412500, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T16:50:57Z", "rows": 31, "still_forward": true, "symbol": "XAUUSD", "tf": "m15", "to_ts": 1797439252}
 {"from_ts": 1797426000, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T16:50:58Z", "rows": 5, "still_forward": true, "symbol": "XAUUSD", "tf": "h1", "to_ts": 1797439252}
 {"from_ts": 1797426000, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T16:50:58Z", "rows": 5, "still_forward": true, "symbol": "XAGUSD", "tf": "h1", "to_ts": 1797439254}
+{"from_ts": 1795591800, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:11:56Z", "never_counted": true, "rows": 1200, "source": "yah", "symbol": "CHFJPY", "target": 1200, "tf": "m15", "to_ts": 1797027300}
+{"from_ts": 1784851200, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:11:56Z", "never_counted": true, "rows": 2400, "source": "yah", "symbol": "CHFJPY", "target": 2400, "tf": "h1", "to_ts": 1797026400}
+{"from_ts": 1711926000, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:11:57Z", "never_counted": true, "rows": 700, "source": "yah", "symbol": "CHFJPY", "target": 700, "tf": "d1", "to_ts": 1796947200}
+{"from_ts": 1795419900, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:11:57Z", "never_counted": true, "rows": 1200, "source": "yah", "symbol": "XAUUSD", "target": 1200, "tf": "m15", "to_ts": 1797025500}
+{"from_ts": 1784167200, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:11:58Z", "never_counted": true, "rows": 2400, "source": "yah", "symbol": "XAUUSD", "target": 2400, "tf": "h1", "to_ts": 1797022800}
+{"from_ts": 1709528400, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:11:58Z", "never_counted": true, "rows": 700, "source": "yah", "symbol": "XAUUSD", "target": 700, "tf": "d1", "to_ts": 1796965200}
+{"from_ts": 1795419900, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:11:59Z", "never_counted": true, "rows": 1200, "source": "yah", "symbol": "XAGUSD", "target": 1200, "tf": "m15", "to_ts": 1797025500}
+{"from_ts": 1784160000, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:12:00Z", "never_counted": true, "rows": 2400, "source": "yah", "symbol": "XAGUSD", "target": 2400, "tf": "h1", "to_ts": 1797022800}
+{"from_ts": 1709528400, "kind": "context_depth_fix_p2", "logged_utc": "2026-12-16T18:12:00Z", "never_counted": true, "rows": 700, "source": "yah", "symbol": "XAGUSD", "target": 700, "tf": "d1", "to_ts": 1796965200}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:17Z", "rows": 4, "still_forward": true, "symbol": "BTCUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:17Z", "rows": 4, "still_forward": true, "symbol": "ETHUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:18Z", "rows": 4, "still_forward": true, "symbol": "SOLUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:18Z", "rows": 4, "still_forward": true, "symbol": "BNBUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:19Z", "rows": 4, "still_forward": true, "symbol": "XRPUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:19Z", "rows": 4, "still_forward": true, "symbol": "ADAUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:20Z", "rows": 4, "still_forward": true, "symbol": "DOGEUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:21Z", "rows": 4, "still_forward": true, "symbol": "LINKUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:21Z", "rows": 4, "still_forward": true, "symbol": "AVAXUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:22Z", "rows": 4, "still_forward": true, "symbol": "DOTUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:22Z", "rows": 4, "still_forward": true, "symbol": "LTCUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:23Z", "rows": 4, "still_forward": true, "symbol": "BCHUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:23Z", "rows": 4, "still_forward": true, "symbol": "TRXUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:24Z", "rows": 4, "still_forward": true, "symbol": "NEARUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:25Z", "rows": 4, "still_forward": true, "symbol": "APTUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:26Z", "rows": 4, "still_forward": true, "symbol": "SUIUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444540, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:12:26Z", "rows": 4, "still_forward": true, "symbol": "PEPEUSDT", "tf": "m1", "to_ts": 1797444720}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:12Z", "rows": 5, "still_forward": true, "symbol": "BTCUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:12Z", "rows": 5, "still_forward": true, "symbol": "ETHUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:13Z", "rows": 5, "still_forward": true, "symbol": "SOLUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:14Z", "rows": 5, "still_forward": true, "symbol": "BNBUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:14Z", "rows": 5, "still_forward": true, "symbol": "XRPUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:15Z", "rows": 5, "still_forward": true, "symbol": "ADAUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:15Z", "rows": 5, "still_forward": true, "symbol": "DOGEUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:16Z", "rows": 5, "still_forward": true, "symbol": "LINKUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:16Z", "rows": 5, "still_forward": true, "symbol": "AVAXUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:17Z", "rows": 5, "still_forward": true, "symbol": "DOTUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:17Z", "rows": 5, "still_forward": true, "symbol": "LTCUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:18Z", "rows": 5, "still_forward": true, "symbol": "BCHUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:18Z", "rows": 5, "still_forward": true, "symbol": "TRXUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:20Z", "rows": 5, "still_forward": true, "symbol": "NEARUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:20Z", "rows": 5, "still_forward": true, "symbol": "APTUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:21Z", "rows": 5, "still_forward": true, "symbol": "SUIUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797444900, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:19:21Z", "rows": 5, "still_forward": true, "symbol": "PEPEUSDT", "tf": "m1", "to_ts": 1797445140}
+{"from_ts": 1797445200, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:22:30Z", "rows": 3, "still_forward": true, "symbol": "NEARUSDT", "tf": "m1", "to_ts": 1797445320}
+{"from_ts": 1797445200, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:22:31Z", "rows": 3, "still_forward": true, "symbol": "APTUSDT", "tf": "m1", "to_ts": 1797445320}
+{"from_ts": 1797445200, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:22:31Z", "rows": 3, "still_forward": true, "symbol": "SUIUSDT", "tf": "m1", "to_ts": 1797445320}
+{"from_ts": 1797445200, "kind": "pause_gap_backfill", "logged_utc": "2026-12-16T18:22:32Z", "rows": 3, "still_forward": true, "symbol": "PEPEUSDT", "tf": "m1", "to_ts": 1797445320}

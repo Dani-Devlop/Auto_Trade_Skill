@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-16T18:21:52Z",
+ "generated_utc": "2026-12-16T18:22:52Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -57,14 +57,14 @@
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
   "n": 0
  },
- "research_trades": 50,
+ "research_trades": 51,
  "track_c_metrics": {
-  "n": 50,
-  "wr": 0.36,
-  "pf": 0.4874,
-  "exp_R": -1.0435,
+  "n": 51,
+  "wr": 0.3529,
+  "pf": 0.4553,
+  "exp_R": -1.1638,
   "dd_pct_at_rung_3k": 6.26,
-  "final_equity_3k": 2846.49
+  "final_equity_3k": 2826.06
  },
  "target_research_trades": 10000
 }
