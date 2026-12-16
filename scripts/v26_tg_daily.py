@@ -144,6 +144,22 @@ def main() -> int:
     if gaps:
         lines.append("recent backfill: " + "; ".join(gaps))
     lines.append("PASS SET=0 | no orders | broker source ACTIVE isolated (cost calibration only)")
+    # v27.1 B7: append on-device self-check summary if present (written by scripts/v27_selfcheck.py)
+    try:
+        sc = json.loads((STATE / "selfcheck_latest.json").read_text())
+        lines.append(sc.get("summary", "selfcheck: (no summary field)"))
+        if sc.get("anomalies"):
+            lines.append("selfcheck anomalies: " + "; ".join(sc["anomalies"][:5]))
+    except Exception:
+        lines.append("selfcheck: (no data yet)")
+    # v27.1 B7: append on-device self-check summary if present (written by scripts/v27_selfcheck.py)
+    try:
+        sc = json.loads((STATE / "selfcheck_latest.json").read_text())
+        lines.append(sc.get("summary", "selfcheck: (no summary field)"))
+        if sc.get("anomalies"):
+            lines.append("selfcheck anomalies: " + "; ".join(sc["anomalies"][:5]))
+    except Exception:
+        lines.append("selfcheck: (no data yet)")
 
     text = "\n".join(lines)
     try:
