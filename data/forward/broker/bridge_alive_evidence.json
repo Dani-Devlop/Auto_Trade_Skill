@@ -1,6 +1,6 @@
 {
- "utc": "2026-12-16T17:04:00Z",
- "utc_epoch": 1797440640,
+ "utc": "2026-12-16T17:28:15Z",
+ "utc_epoch": 1797442095,
  "server": "MetaQuotes-Demo",
  "demo": true,
  "server_gmt_offset_s": -7200,
@@ -10,10 +10,10 @@
   "EURUSD,XAUUSD,XAGUSD,CHFJPY"
  ],
  "m1_last_open": {
-  "EURUSD": 1797447720,
-  "XAUUSD": 1797447780,
-  "XAGUSD": 1797447780,
-  "CHFJPY": 1797447780
+  "EURUSD": 1797449220,
+  "XAUUSD": 1797449220,
+  "XAGUSD": 1797449220,
+  "CHFJPY": 1797449220
  },
  "account_info": {
   "server": "MetaQuotes-Demo",

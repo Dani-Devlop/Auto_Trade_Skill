@@ -1,0 +1,2887 @@
+{
+ "XAUUSD": {
+  "status": "ok",
+  "contract": "GOLD",
+  "series": [
+   {
+    "date": "2025-01-07",
+    "net": 177641,
+    "class": "disagg_money_manager",
+    "long": 191873,
+    "short": 14232,
+    "noncomm_net": 177641,
+    "z": 0.0
+   },
+   {
+    "date": "2025-01-14",
+    "net": 195622,
+    "class": "disagg_money_manager",
+    "long": 206968,
+    "short": 11346,
+    "noncomm_net": 195622,
+    "z": 1.0
+   },
+   {
+    "date": "2025-01-14",
+    "net": 662,
+    "class": "disagg_money_manager",
+    "long": 1578,
+    "short": 916,
+    "noncomm_net": 662,
+    "z": -1.4092816648507631
+   },
+   {
+    "date": "2025-01-21",
+    "net": 215869,
+    "class": "disagg_money_manager",
+    "long": 226964,
+    "short": 11095,
+    "noncomm_net": 215869,
+    "z": 0.7972609591201109
+   },
+   {
+    "date": "2025-01-21",
+    "net": 2184,
+    "class": "disagg_money_manager",
+    "long": 2184,
+    "short": 0,
+    "noncomm_net": 2184,
+    "z": -1.2071193580583954
+   },
+   {
+    "date": "2025-01-28",
+    "net": 210540,
+    "class": "disagg_money_manager",
+    "long": 227871,
+    "short": 17331,
+    "noncomm_net": 210540,
+    "z": 0.8138123643135677
+   },
+   {
+    "date": "2025-01-28",
+    "net": 1164,
+    "class": "disagg_money_manager",
+    "long": 1560,
+    "short": 396,
+    "noncomm_net": 1164,
+    "z": -1.1489765377021237
+   },
+   {
+    "date": "2025-02-04",
+    "net": 209533,
+    "class": "disagg_money_manager",
+    "long": 240485,
+    "short": 30952,
+    "noncomm_net": 209533,
+    "z": 0.8484696280509052
+   },
+   {
+    "date": "2025-02-11",
+    "net": 194803,
+    "class": "disagg_money_manager",
+    "long": 229071,
+    "short": 34268,
+    "noncomm_net": 194803,
+    "z": 0.640678163074832
+   },
+   {
+    "date": "2025-02-11",
+    "net": 2422,
+    "class": "disagg_money_manager",
+    "long": 2422,
+    "short": 0,
+    "noncomm_net": 2422,
+    "z": -1.2100567846456527
+   },
+   {
+    "date": "2025-02-18",
+    "net": 185329,
+    "class": "disagg_money_manager",
+    "long": 222538,
+    "short": 37209,
+    "noncomm_net": 185329,
+    "z": 0.6133755250003374
+   },
+   {
+    "date": "2025-02-18",
+    "net": 2114,
+    "class": "disagg_money_manager",
+    "long": 2114,
+    "short": 0,
+    "noncomm_net": 2114,
+    "z": -1.1728219934189168
+   },
+   {
+    "date": "2025-02-25",
+    "net": 179812,
+    "class": "disagg_money_manager",
+    "long": 212694,
+    "short": 32882,
+    "noncomm_net": 179812,
+    "z": 0.6139565967525489
+   },
+   {
+    "date": "2025-02-25",
+    "net": 1665,
+    "class": "disagg_money_manager",
+    "long": 1891,
+    "short": 226,
+    "noncomm_net": 1665,
+    "z": -1.1484312973783897
+   },
+   {
+    "date": "2025-03-04",
+    "net": 166658,
+    "class": "disagg_money_manager",
+    "long": 204965,
+    "short": 38307,
+    "noncomm_net": 166658,
+    "z": 0.5320473989981411
+   },
+   {
+    "date": "2025-03-04",
+    "net": 1424,
+    "class": "disagg_money_manager",
+    "long": 1582,
+    "short": 158,
+    "noncomm_net": 1424,
+    "z": -1.127514441968763
+   },
+   {
+    "date": "2025-03-11",
+    "net": 167576,
+    "class": "disagg_money_manager",
+    "long": 204907,
+    "short": 37331,
+    "noncomm_net": 167576,
+    "z": 0.5858516234705202
+   },
+   {
+    "date": "2025-03-11",
+    "net": 1312,
+    "class": "disagg_money_manager",
+    "long": 1582,
+    "short": 270,
+    "noncomm_net": 1312,
+    "z": -1.1113247863835807
+   },
+   {
+    "date": "2025-03-18",
+    "net": 183834,
+    "class": "disagg_money_manager",
+    "long": 220879,
+    "short": 37045,
+    "noncomm_net": 183834,
+    "z": 0.7822699626754803
+   },
+   {
+    "date": "2025-03-18",
+    "net": 2025,
+    "class": "disagg_money_manager",
+    "long": 2025,
+    "short": 0,
+    "noncomm_net": 2025,
+    "z": -1.092688614591947
+   },
+   {
+    "date": "2025-03-25",
+    "net": 174732,
+    "class": "disagg_money_manager",
+    "long": 213505,
+    "short": 38773,
+    "noncomm_net": 174732,
+    "z": 0.7110474815180348
+   },
+   {
+    "date": "2025-03-25",
+    "net": 1904,
+    "class": "disagg_money_manager",
+    "long": 1904,
+    "short": 0,
+    "noncomm_net": 1904,
+    "z": -1.084324737169691
+   },
+   {
+    "date": "2025-04-01",
+    "net": 141999,
+    "class": "disagg_money_manager",
+    "long": 204833,
+    "short": 62834,
+    "noncomm_net": 141999,
+    "z": 0.3992174966122594
+   },
+   {
+    "date": "2025-04-01",
+    "net": 2266,
+    "class": "disagg_money_manager",
+    "long": 2266,
+    "short": 0,
+    "noncomm_net": 2266,
+    "z": -1.0678303224213592
+   },
+   {
+    "date": "2025-04-08",
+    "net": 130986,
+    "class": "disagg_money_manager",
+    "long": 175393,
+    "short": 44407,
+    "noncomm_net": 130986,
+    "z": 0.3176074473197418
+   },
+   {
+    "date": "2025-04-08",
+    "net": 2133,
+    "class": "disagg_money_manager",
+    "long": 2133,
+    "short": 0,
+    "noncomm_net": 2133,
+    "z": -1.056449217249085
+   },
+   {
+    "date": "2025-04-15",
+    "net": 124854,
+    "class": "disagg_money_manager",
+    "long": 168400,
+    "short": 43546,
+    "noncomm_net": 124854,
+    "z": 0.28559239598918784
+   },
+   {
+    "date": "2025-04-15",
+    "net": 1712,
+    "class": "disagg_money_manager",
+    "long": 1712,
+    "short": 0,
+    "noncomm_net": 1712,
+    "z": -1.0488767335455003
+   },
+   {
+    "date": "2025-04-22",
+    "net": 120902,
+    "class": "disagg_money_manager",
+    "long": 166360,
+    "short": 45458,
+    "noncomm_net": 120902,
+    "z": 0.27441017005916635
+   },
+   {
+    "date": "2025-04-22",
+    "net": 2487,
+    "class": "disagg_money_manager",
+    "long": 2487,
+    "short": 0,
+    "noncomm_net": 2487,
+    "z": -1.029734446325517
+   },
+   {
+    "date": "2025-04-29",
+    "net": 105895,
+    "class": "disagg_money_manager",
+    "long": 150715,
+    "short": 44820,
+    "noncomm_net": 105895,
+    "z": 0.13742466079557347
+   },
+   {
+    "date": "2025-04-29",
+    "net": 1937,
+    "class": "disagg_money_manager",
+    "long": 2062,
+    "short": 125,
+    "noncomm_net": 1937,
+    "z": -1.0229608373848516
+   },
+   {
+    "date": "2025-05-06",
+    "net": 102091,
+    "class": "disagg_money_manager",
+    "long": 144383,
+    "short": 42292,
+    "noncomm_net": 102091,
+    "z": 0.124621109632459
+   },
+   {
+    "date": "2025-05-06",
+    "net": 1878,
+    "class": "disagg_money_manager",
+    "long": 2150,
+    "short": 272,
+    "noncomm_net": 1878,
+    "z": -1.0116353842411525
+   },
+   {
+    "date": "2025-05-13",
+    "net": 101227,
+    "class": "disagg_money_manager",
+    "long": 144410,
+    "short": 43183,
+    "noncomm_net": 101227,
+    "z": 0.1429830379227808
+   },
+   {
+    "date": "2025-05-13",
+    "net": 1610,
+    "class": "disagg_money_manager",
+    "long": 1610,
+    "short": 0,
+    "noncomm_net": 1610,
+    "z": -1.0042236957427735
+   },
+   {
+    "date": "2025-05-20",
+    "net": 107629,
+    "class": "disagg_money_manager",
+    "long": 149149,
+    "short": 41520,
+    "noncomm_net": 107629,
+    "z": 0.24360060116295443
+   },
+   {
+    "date": "2025-05-20",
+    "net": 856,
+    "class": "disagg_money_manager",
+    "long": 1174,
+    "short": 318,
+    "noncomm_net": 856,
+    "z": -1.0053170551774449
+   },
+   {
+    "date": "2025-05-27",
+    "net": 110816,
+    "class": "disagg_money_manager",
+    "long": 147502,
+    "short": 36686,
+    "noncomm_net": 110816,
+    "z": 0.30437618785742054
+   },
+   {
+    "date": "2025-05-27",
+    "net": 642,
+    "class": "disagg_money_manager",
+    "long": 1154,
+    "short": 512,
+    "noncomm_net": 642,
+    "z": -1.0017434229463893
+   },
+   {
+    "date": "2025-06-03",
+    "net": 123582,
+    "class": "disagg_money_manager",
+    "long": 159966,
+    "short": 36384,
+    "noncomm_net": 123582,
+    "z": 0.476948624974189
+   },
+   {
+    "date": "2025-06-03",
+    "net": -137,
+    "class": "disagg_money_manager",
+    "long": 588,
+    "short": 725,
+    "noncomm_net": -137,
+    "z": -1.0076472672128034
+   },
+   {
+    "date": "2025-06-10",
+    "net": 124091,
+    "class": "disagg_money_manager",
+    "long": 160680,
+    "short": 36589,
+    "noncomm_net": 124091,
+    "z": 0.5000687414225086
+   },
+   {
+    "date": "2025-06-10",
+    "net": -45,
+    "class": "disagg_money_manager",
+    "long": 816,
+    "short": 861,
+    "noncomm_net": -45,
+    "z": -1.0036014825170667
+   },
+   {
+    "date": "2025-06-17",
+    "net": 130511,
+    "class": "disagg_money_manager",
+    "long": 167646,
+    "short": 37135,
+    "noncomm_net": 130511,
+    "z": 0.5930804433303362
+   },
+   {
+    "date": "2025-06-17",
+    "net": -353,
+    "class": "disagg_money_manager",
+    "long": 1099,
+    "short": 1452,
+    "noncomm_net": -353,
+    "z": -1.0054470954994643
+   },
+   {
+    "date": "2025-06-24",
+    "net": 125128,
+    "class": "disagg_money_manager",
+    "long": 163829,
+    "short": 38701,
+    "noncomm_net": 125128,
+    "z": 0.5409435954507817
+   },
+   {
+    "date": "2025-06-24",
+    "net": 637,
+    "class": "disagg_money_manager",
+    "long": 1392,
+    "short": 755,
+    "noncomm_net": 637,
+    "z": -0.991353199938492
+   },
+   {
+    "date": "2025-07-01",
+    "net": 130360,
+    "class": "disagg_money_manager",
+    "long": 165086,
+    "short": 34726,
+    "noncomm_net": 130360,
+    "z": 0.618386516548835
+   },
+   {
+    "date": "2025-07-01",
+    "net": 776,
+    "class": "disagg_money_manager",
+    "long": 1408,
+    "short": 632,
+    "noncomm_net": 776,
+    "z": -0.9886182041719367
+   },
+   {
+    "date": "2025-07-08",
+    "net": 128942,
+    "class": "disagg_money_manager",
+    "long": 164685,
+    "short": 35743,
+    "noncomm_net": 128942,
+    "z": 0.6123481462399718
+   },
+   {
+    "date": "2025-07-08",
+    "net": 1068,
+    "class": "disagg_money_manager",
+    "long": 1588,
+    "short": 520,
+    "noncomm_net": 1068,
+    "z": -0.9840900317554269
+   },
+   {
+    "date": "2025-07-15",
+    "net": 136727,
+    "class": "disagg_money_manager",
+    "long": 172657,
+    "short": 35930,
+    "noncomm_net": 136727,
+    "z": 0.7474526336352516
+   },
+   {
+    "date": "2025-07-15",
+    "net": 800,
+    "class": "disagg_money_manager",
+    "long": 1531,
+    "short": 731,
+    "noncomm_net": 800,
+    "z": -0.9523472843356922
+   },
+   {
+    "date": "2025-07-22",
+    "net": 159934,
+    "class": "disagg_money_manager",
+    "long": 194753,
+    "short": 34819,
+    "noncomm_net": 159934,
+    "z": 1.064357175757427
+   },
+   {
+    "date": "2025-07-22",
+    "net": 1977,
+    "class": "disagg_money_manager",
+    "long": 1977,
+    "short": 0,
+    "noncomm_net": 1977,
+    "z": -0.9433941956982201
+   },
+   {
+    "date": "2025-07-29",
+    "net": 134256,
+    "class": "disagg_money_manager",
+    "long": 170918,
+    "short": 36662,
+    "noncomm_net": 134256,
+    "z": 0.7733296275230593
+   },
+   {
+    "date": "2025-07-29",
+    "net": 1164,
+    "class": "disagg_money_manager",
+    "long": 1164,
+    "short": 0,
+    "noncomm_net": 1164,
+    "z": -0.9590914219795771
+   },
+   {
+    "date": "2025-08-05",
+    "net": 153987,
+    "class": "disagg_money_manager",
+    "long": 186304,
+    "short": 32317,
+    "noncomm_net": 153987,
+    "z": 1.07134103448571
+   },
+   {
+    "date": "2025-08-05",
+    "net": 1694,
+    "class": "disagg_money_manager",
+    "long": 1694,
+    "short": 0,
+    "noncomm_net": 1694,
+    "z": -0.95871252388345
+   },
+   {
+    "date": "2025-08-12",
+    "net": 148287,
+    "class": "disagg_money_manager",
+    "long": 182337,
+    "short": 34050,
+    "noncomm_net": 148287,
+    "z": 1.1062353616823382
+   },
+   {
+    "date": "2025-08-12",
+    "net": 1266,
+    "class": "disagg_money_manager",
+    "long": 1473,
+    "short": 207,
+    "noncomm_net": 1266,
+    "z": -0.9686589415554446
+   },
+   {
+    "date": "2025-08-19",
+    "net": 137385,
+    "class": "disagg_money_manager",
+    "long": 173388,
+    "short": 36003,
+    "noncomm_net": 137385,
+    "z": 0.9820889359606116
+   },
+   {
+    "date": "2025-08-19",
+    "net": 1676,
+    "class": "disagg_money_manager",
+    "long": 1676,
+    "short": 0,
+    "noncomm_net": 1676,
+    "z": -0.9660774922600434
+   },
+   {
+    "date": "2025-08-26",
+    "net": 141917,
+    "class": "disagg_money_manager",
+    "long": 175494,
+    "short": 33577,
+    "noncomm_net": 141917,
+    "z": 1.0725814934240683
+   },
+   {
+    "date": "2025-08-26",
+    "net": 1518,
+    "class": "disagg_money_manager",
+    "long": 1518,
+    "short": 0,
+    "noncomm_net": 1518,
+    "z": -0.971358140755634
+   },
+   {
+    "date": "2025-09-02",
+    "net": 161502,
+    "class": "disagg_money_manager",
+    "long": 196127,
+    "short": 34625,
+    "noncomm_net": 161502,
+    "z": 1.3618900676654389
+   },
+   {
+    "date": "2025-09-02",
+    "net": 2837,
+    "class": "disagg_money_manager",
+    "long": 2837,
+    "short": 0,
+    "noncomm_net": 2837,
+    "z": -0.9533945362268003
+   },
+   {
+    "date": "2025-09-09",
+    "net": 163519,
+    "class": "disagg_money_manager",
+    "long": 198907,
+    "short": 35388,
+    "noncomm_net": 163519,
+    "z": 1.394845996115679
+   },
+   {
+    "date": "2025-09-09",
+    "net": 2055,
+    "class": "disagg_money_manager",
+    "long": 2055,
+    "short": 0,
+    "noncomm_net": 2055,
+    "z": -0.96563598097438
+   },
+   {
+    "date": "2025-09-16",
+    "net": 158971,
+    "class": "disagg_money_manager",
+    "long": 195347,
+    "short": 36376,
+    "noncomm_net": 158971,
+    "z": 1.3497778988739062
+   },
+   {
+    "date": "2025-09-16",
+    "net": 1862,
+    "class": "disagg_money_manager",
+    "long": 1862,
+    "short": 0,
+    "noncomm_net": 1862,
+    "z": -0.9717148797840885
+   },
+   {
+    "date": "2025-09-23",
+    "net": 160549,
+    "class": "disagg_money_manager",
+    "long": 198826,
+    "short": 38277,
+    "noncomm_net": 160549,
+    "z": 1.3853982810394374
+   },
+   {
+    "date": "2025-09-23",
+    "net": 1457,
+    "class": "disagg_money_manager",
+    "long": 1457,
+    "short": 0,
+    "noncomm_net": 1457,
+    "z": -0.9792787824956549
+   },
+   {
+    "date": "2025-09-30",
+    "net": 145227,
+    "class": "disagg_money_manager",
+    "long": 184199,
+    "short": 38972,
+    "noncomm_net": 145227,
+    "z": 1.1554876554466806
+   },
+   {
+    "date": "2025-09-30",
+    "net": 1137,
+    "class": "disagg_money_manager",
+    "long": 1137,
+    "short": 0,
+    "noncomm_net": 1137,
+    "z": -0.9832980072078541
+   },
+   {
+    "date": "2025-10-07",
+    "net": 129759,
+    "class": "disagg_money_manager",
+    "long": 170587,
+    "short": 40828,
+    "noncomm_net": 129759,
+    "z": 0.9265071721897905
+   },
+   {
+    "date": "2025-10-07",
+    "net": 1605,
+    "class": "disagg_money_manager",
+    "long": 1605,
+    "short": 0,
+    "noncomm_net": 1605,
+    "z": -0.9760271756233252
+   },
+   {
+    "date": "2025-10-14",
+    "net": 108310,
+    "class": "disagg_money_manager",
+    "long": 152187,
+    "short": 43877,
+    "noncomm_net": 108310,
+    "z": 0.6149512093910475
+   },
+   {
+    "date": "2025-10-14",
+    "net": 648,
+    "class": "disagg_money_manager",
+    "long": 648,
+    "short": 0,
+    "noncomm_net": 648,
+    "z": -0.9883421008851947
+   },
+   {
+    "date": "2025-10-21",
+    "net": 92227,
+    "class": "disagg_money_manager",
+    "long": 135503,
+    "short": 43276,
+    "noncomm_net": 92227,
+    "z": 0.3856433807717827
+   },
+   {
+    "date": "2025-10-21",
+    "net": 210,
+    "class": "disagg_money_manager",
+    "long": 210,
+    "short": 0,
+    "noncomm_net": 210,
+    "z": -0.9902073118808814
+   },
+   {
+    "date": "2025-10-28",
+    "net": 104159,
+    "class": "disagg_money_manager",
+    "long": 138605,
+    "short": 34446,
+    "noncomm_net": 104159,
+    "z": 0.5651766549658457
+   },
+   {
+    "date": "2025-10-28",
+    "net": 443,
+    "class": "disagg_money_manager",
+    "long": 443,
+    "short": 0,
+    "noncomm_net": 443,
+    "z": -0.9856648523371425
+   },
+   {
+    "date": "2025-11-04",
+    "net": 100545,
+    "class": "disagg_money_manager",
+    "long": 130688,
+    "short": 30143,
+    "noncomm_net": 100545,
+    "z": 0.511887219762567
+   },
+   {
+    "date": "2025-11-04",
+    "net": 448,
+    "class": "disagg_money_manager",
+    "long": 448,
+    "short": 0,
+    "noncomm_net": 448,
+    "z": -0.9845687398049969
+   },
+   {
+    "date": "2025-11-10",
+    "net": 104087,
+    "class": "disagg_money_manager",
+    "long": 134155,
+    "short": 30068,
+    "noncomm_net": 104087,
+    "z": 0.5639794630851047
+   },
+   {
+    "date": "2025-11-10",
+    "net": 721,
+    "class": "disagg_money_manager",
+    "long": 721,
+    "short": 0,
+    "noncomm_net": 721,
+    "z": -0.9803715767490156
+   },
+   {
+    "date": "2025-11-18",
+    "net": 98205,
+    "class": "disagg_money_manager",
+    "long": 130222,
+    "short": 32017,
+    "noncomm_net": 98205,
+    "z": 0.4796274940698708
+   },
+   {
+    "date": "2025-11-18",
+    "net": 449,
+    "class": "disagg_money_manager",
+    "long": 449,
+    "short": 0,
+    "noncomm_net": 449,
+    "z": -0.9829578540050357
+   },
+   {
+    "date": "2025-11-25",
+    "net": 109309,
+    "class": "disagg_money_manager",
+    "long": 136979,
+    "short": 27670,
+    "noncomm_net": 109309,
+    "z": 0.6464480155874858
+   },
+   {
+    "date": "2025-11-25",
+    "net": 454,
+    "class": "disagg_money_manager",
+    "long": 454,
+    "short": 0,
+    "noncomm_net": 454,
+    "z": -0.9826232857666326
+   },
+   {
+    "date": "2025-12-02",
+    "net": 120324,
+    "class": "disagg_money_manager",
+    "long": 140143,
+    "short": 19819,
+    "noncomm_net": 120324,
+    "z": 0.8128902100386569
+   },
+   {
+    "date": "2025-12-02",
+    "net": 462,
+    "class": "disagg_money_manager",
+    "long": 462,
+    "short": 0,
+    "noncomm_net": 462,
+    "z": -0.9826762533732343
+   },
+   {
+    "date": "2025-12-09",
+    "net": 123548,
+    "class": "disagg_money_manager",
+    "long": 143383,
+    "short": 19835,
+    "noncomm_net": 123548,
+    "z": 0.8614246386727167
+   },
+   {
+    "date": "2025-12-09",
+    "net": 946,
+    "class": "disagg_money_manager",
+    "long": 946,
+    "short": 0,
+    "noncomm_net": 946,
+    "z": -0.9759610176600634
+   },
+   {
+    "date": "2025-12-16",
+    "net": 132596,
+    "class": "disagg_money_manager",
+    "long": 152873,
+    "short": 20277,
+    "noncomm_net": 132596,
+    "z": 0.9957885853406694
+   },
+   {
+    "date": "2025-12-16",
+    "net": 709,
+    "class": "disagg_money_manager",
+    "long": 709,
+    "short": 0,
+    "noncomm_net": 709,
+    "z": -0.9801384070105453
+   },
+   {
+    "date": "2025-12-23",
+    "net": 136270,
+    "class": "disagg_money_manager",
+    "long": 160581,
+    "short": 24311,
+    "noncomm_net": 136270,
+    "z": 1.044384184080997
+   },
+   {
+    "date": "2025-12-23",
+    "net": 681,
+    "class": "disagg_money_manager",
+    "long": 681,
+    "short": 0,
+    "noncomm_net": 681,
+    "z": -0.9807570556789226
+   },
+   {
+    "date": "2025-12-30",
+    "net": 126040,
+    "class": "disagg_money_manager",
+    "long": 148642,
+    "short": 22602,
+    "noncomm_net": 126040,
+    "z": 0.8938571727160046
+   },
+   {
+    "date": "2025-12-30",
+    "net": 478,
+    "class": "disagg_money_manager",
+    "long": 478,
+    "short": 0,
+    "noncomm_net": 478,
+    "z": -0.9835088460152608
+   },
+   {
+    "date": "2025-12-30",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9532921314571061
+   },
+   {
+    "date": "2026-01-06",
+    "net": 123213,
+    "class": "disagg_money_manager",
+    "long": 146445,
+    "short": 23232,
+    "noncomm_net": 123213,
+    "z": 0.8545567891918504
+   },
+   {
+    "date": "2026-01-06",
+    "net": 158,
+    "class": "disagg_money_manager",
+    "long": 478,
+    "short": 320,
+    "noncomm_net": 158,
+    "z": -0.950216082528732
+   },
+   {
+    "date": "2026-01-13",
+    "net": 134745,
+    "class": "disagg_money_manager",
+    "long": 158825,
+    "short": 24080,
+    "noncomm_net": 134745,
+    "z": 1.0283639133713338
+   },
+   {
+    "date": "2026-01-13",
+    "net": 636,
+    "class": "disagg_money_manager",
+    "long": 636,
+    "short": 0,
+    "noncomm_net": 636,
+    "z": -0.9443854010276119
+   },
+   {
+    "date": "2026-01-13",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9529241506150243
+   },
+   {
+    "date": "2026-01-20",
+    "net": 137444,
+    "class": "disagg_money_manager",
+    "long": 163668,
+    "short": 26224,
+    "noncomm_net": 137444,
+    "z": 1.1248026513035518
+   },
+   {
+    "date": "2026-01-20",
+    "net": 1504,
+    "class": "disagg_money_manager",
+    "long": 1504,
+    "short": 0,
+    "noncomm_net": 1504,
+    "z": -0.9303272406180938
+   },
+   {
+    "date": "2026-01-20",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.917934161636294
+   },
+   {
+    "date": "2026-01-27",
+    "net": 118159,
+    "class": "disagg_money_manager",
+    "long": 143321,
+    "short": 25162,
+    "noncomm_net": 118159,
+    "z": 0.8536929676669756
+   },
+   {
+    "date": "2026-01-27",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9173272790675541
+   },
+   {
+    "date": "2026-01-27",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9166394257542934
+   },
+   {
+    "date": "2026-02-03",
+    "net": 92072,
+    "class": "disagg_money_manager",
+    "long": 118936,
+    "short": 26864,
+    "noncomm_net": 92072,
+    "z": 0.522629857364913
+   },
+   {
+    "date": "2026-02-03",
+    "net": 322,
+    "class": "disagg_money_manager",
+    "long": 322,
+    "short": 0,
+    "noncomm_net": 322,
+    "z": -0.9080530972570299
+   },
+   {
+    "date": "2026-02-10",
+    "net": 92022,
+    "class": "disagg_money_manager",
+    "long": 119232,
+    "short": 27210,
+    "noncomm_net": 92022,
+    "z": 0.5445679835117643
+   },
+   {
+    "date": "2026-02-10",
+    "net": -393,
+    "class": "disagg_money_manager",
+    "long": 218,
+    "short": 611,
+    "noncomm_net": -393,
+    "z": -0.9158711869898302
+   },
+   {
+    "date": "2026-02-17",
+    "net": 95893,
+    "class": "disagg_money_manager",
+    "long": 123011,
+    "short": 27118,
+    "noncomm_net": 95893,
+    "z": 0.6406559911408662
+   },
+   {
+    "date": "2026-02-17",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9089632000200778
+   },
+   {
+    "date": "2026-02-24",
+    "net": 95974,
+    "class": "disagg_money_manager",
+    "long": 121233,
+    "short": 25259,
+    "noncomm_net": 95974,
+    "z": 0.6806953429993812
+   },
+   {
+    "date": "2026-02-24",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.910008423606282
+   },
+   {
+    "date": "2026-03-03",
+    "net": 97917,
+    "class": "disagg_money_manager",
+    "long": 123456,
+    "short": 25539,
+    "noncomm_net": 97917,
+    "z": 0.7508030752411344
+   },
+   {
+    "date": "2026-03-03",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9115370132638017
+   },
+   {
+    "date": "2026-03-10",
+    "net": 98399,
+    "class": "disagg_money_manager",
+    "long": 125077,
+    "short": 26678,
+    "noncomm_net": 98399,
+    "z": 0.8008417356593048
+   },
+   {
+    "date": "2026-03-10",
+    "net": 332,
+    "class": "disagg_money_manager",
+    "long": 841,
+    "short": 509,
+    "noncomm_net": 332,
+    "z": -0.9091918121963667
+   },
+   {
+    "date": "2026-03-17",
+    "net": 102043,
+    "class": "disagg_money_manager",
+    "long": 130147,
+    "short": 28104,
+    "noncomm_net": 102043,
+    "z": 0.8953087730127121
+   },
+   {
+    "date": "2026-03-17",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9165220367494362
+   },
+   {
+    "date": "2026-03-24",
+    "net": 91621,
+    "class": "disagg_money_manager",
+    "long": 119562,
+    "short": 27941,
+    "noncomm_net": 91621,
+    "z": 0.7335007942771987
+   },
+   {
+    "date": "2026-03-24",
+    "net": 561,
+    "class": "disagg_money_manager",
+    "long": 561,
+    "short": 0,
+    "noncomm_net": 561,
+    "z": -0.9054236262959335
+   },
+   {
+    "date": "2026-03-31",
+    "net": 92814,
+    "class": "disagg_money_manager",
+    "long": 120092,
+    "short": 27278,
+    "noncomm_net": 92814,
+    "z": 0.7641485716726724
+   },
+   {
+    "date": "2026-03-31",
+    "net": -211,
+    "class": "disagg_money_manager",
+    "long": 372,
+    "short": 583,
+    "noncomm_net": -211,
+    "z": -0.9178376450517813
+   },
+   {
+    "date": "2026-04-07",
+    "net": 90032,
+    "class": "disagg_money_manager",
+    "long": 120726,
+    "short": 30694,
+    "noncomm_net": 90032,
+    "z": 0.7150994842737919
+   },
+   {
+    "date": "2026-04-07",
+    "net": -136,
+    "class": "disagg_money_manager",
+    "long": 341,
+    "short": 477,
+    "noncomm_net": -136,
+    "z": -0.916010734195484
+   },
+   {
+    "date": "2026-04-14",
+    "net": 95141,
+    "class": "disagg_money_manager",
+    "long": 125422,
+    "short": 30281,
+    "noncomm_net": 95141,
+    "z": 0.8129759770462365
+   },
+   {
+    "date": "2026-04-14",
+    "net": 517,
+    "class": "disagg_money_manager",
+    "long": 788,
+    "short": 271,
+    "noncomm_net": 517,
+    "z": -0.9036360155710547
+   },
+   {
+    "date": "2026-04-21",
+    "net": 92976,
+    "class": "disagg_money_manager",
+    "long": 123681,
+    "short": 30705,
+    "noncomm_net": 92976,
+    "z": 0.7780690904474766
+   },
+   {
+    "date": "2026-04-21",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 604,
+    "short": 604,
+    "noncomm_net": 0,
+    "z": -0.9121230040719601
+   },
+   {
+    "date": "2026-04-28",
+    "net": 89752,
+    "class": "disagg_money_manager",
+    "long": 122257,
+    "short": 32505,
+    "noncomm_net": 89752,
+    "z": 0.727631199353606
+   },
+   {
+    "date": "2026-04-28",
+    "net": 578,
+    "class": "disagg_money_manager",
+    "long": 800,
+    "short": 222,
+    "noncomm_net": 578,
+    "z": -0.9003674370724801
+   },
+   {
+    "date": "2026-05-05",
+    "net": 94254,
+    "class": "disagg_money_manager",
+    "long": 123353,
+    "short": 29099,
+    "noncomm_net": 94254,
+    "z": 0.8121813791014247
+   },
+   {
+    "date": "2026-05-05",
+    "net": 635,
+    "class": "disagg_money_manager",
+    "long": 870,
+    "short": 235,
+    "noncomm_net": 635,
+    "z": -0.8991143539597225
+   },
+   {
+    "date": "2026-05-12",
+    "net": 98015,
+    "class": "disagg_money_manager",
+    "long": 127242,
+    "short": 29227,
+    "noncomm_net": 98015,
+    "z": 0.8883666868939812
+   },
+   {
+    "date": "2026-05-12",
+    "net": 531,
+    "class": "disagg_money_manager",
+    "long": 531,
+    "short": 0,
+    "noncomm_net": 531,
+    "z": -0.9006272054882953
+   },
+   {
+    "date": "2026-05-19",
+    "net": 93540,
+    "class": "disagg_money_manager",
+    "long": 122894,
+    "short": 29354,
+    "noncomm_net": 93540,
+    "z": 0.8239621501971068
+   },
+   {
+    "date": "2026-05-19",
+    "net": -422,
+    "class": "disagg_money_manager",
+    "long": 756,
+    "short": 1178,
+    "noncomm_net": -422,
+    "z": -0.9173004558890062
+   },
+   {
+    "date": "2026-05-26",
+    "net": 97446,
+    "class": "disagg_money_manager",
+    "long": 124277,
+    "short": 26831,
+    "noncomm_net": 97446,
+    "z": 0.9155176285635069
+   },
+   {
+    "date": "2026-05-26",
+    "net": 1130,
+    "class": "disagg_money_manager",
+    "long": 1130,
+    "short": 0,
+    "noncomm_net": 1130,
+    "z": -0.8888544633803731
+   },
+   {
+    "date": "2026-06-02",
+    "net": 112179,
+    "class": "disagg_money_manager",
+    "long": 129367,
+    "short": 17188,
+    "noncomm_net": 112179,
+    "z": 1.2112814242133954
+   },
+   {
+    "date": "2026-06-02",
+    "net": 168,
+    "class": "disagg_money_manager",
+    "long": 868,
+    "short": 700,
+    "noncomm_net": 168,
+    "z": -0.9084782389456169
+   },
+   {
+    "date": "2026-06-09",
+    "net": 105863,
+    "class": "disagg_money_manager",
+    "long": 126280,
+    "short": 20417,
+    "noncomm_net": 105863,
+    "z": 1.1201030252546382
+   },
+   {
+    "date": "2026-06-09",
+    "net": 118,
+    "class": "disagg_money_manager",
+    "long": 904,
+    "short": 786,
+    "noncomm_net": 118,
+    "z": -0.9120715484619681
+   },
+   {
+    "date": "2026-06-16",
+    "net": 113721,
+    "class": "disagg_money_manager",
+    "long": 128043,
+    "short": 14322,
+    "noncomm_net": 113721,
+    "z": 1.283825502608056
+   },
+   {
+    "date": "2026-06-16",
+    "net": 372,
+    "class": "disagg_money_manager",
+    "long": 372,
+    "short": 0,
+    "noncomm_net": 372,
+    "z": -0.9083399443431913
+   },
+   {
+    "date": "2026-06-23",
+    "net": 115395,
+    "class": "disagg_money_manager",
+    "long": 131102,
+    "short": 15707,
+    "noncomm_net": 115395,
+    "z": 1.263612657441138
+   },
+   {
+    "date": "2026-06-23",
+    "net": 1331,
+    "class": "disagg_money_manager",
+    "long": 1331,
+    "short": 0,
+    "noncomm_net": 1331,
+    "z": -0.8913976731631779
+   },
+   {
+    "date": "2026-06-30",
+    "net": 120091,
+    "class": "disagg_money_manager",
+    "long": 134577,
+    "short": 14486,
+    "noncomm_net": 120091,
+    "z": 1.3571805266747476
+   },
+   {
+    "date": "2026-06-30",
+    "net": 1238,
+    "class": "disagg_money_manager",
+    "long": 1238,
+    "short": 0,
+    "noncomm_net": 1238,
+    "z": -0.896151983520236
+   },
+   {
+    "date": "2026-07-07",
+    "net": 116161,
+    "class": "disagg_money_manager",
+    "long": 134941,
+    "short": 18780,
+    "noncomm_net": 116161,
+    "z": 1.301684253059001
+   },
+   {
+    "date": "2026-07-07",
+    "net": 309,
+    "class": "disagg_money_manager",
+    "long": 1172,
+    "short": 863,
+    "noncomm_net": 309,
+    "z": -0.9497923963941953
+   },
+   {
+    "date": "2026-07-14",
+    "net": 120779,
+    "class": "disagg_money_manager",
+    "long": 136905,
+    "short": 16126,
+    "noncomm_net": 120779,
+    "z": 1.4114380693874498
+   },
+   {
+    "date": "2026-07-14",
+    "net": 1206,
+    "class": "disagg_money_manager",
+    "long": 1206,
+    "short": 0,
+    "noncomm_net": 1206,
+    "z": -0.9350320297838413
+   },
+   {
+    "date": "2026-07-21",
+    "net": 124831,
+    "class": "disagg_money_manager",
+    "long": 141487,
+    "short": 16656,
+    "noncomm_net": 124831,
+    "z": 1.42758888822643
+   },
+   {
+    "date": "2026-07-21",
+    "net": 1943,
+    "class": "disagg_money_manager",
+    "long": 2010,
+    "short": 67,
+    "noncomm_net": 1943,
+    "z": -0.9211579041950246
+   },
+   {
+    "date": "2026-07-28",
+    "net": 119795,
+    "class": "disagg_money_manager",
+    "long": 135093,
+    "short": 15298,
+    "noncomm_net": 119795,
+    "z": 1.3284152337487327
+   },
+   {
+    "date": "2026-07-28",
+    "net": 610,
+    "class": "disagg_money_manager",
+    "long": 610,
+    "short": 0,
+    "noncomm_net": 610,
+    "z": -0.9843631896913009
+   },
+   {
+    "date": "2026-08-04",
+    "net": 130766,
+    "class": "disagg_money_manager",
+    "long": 139809,
+    "short": 9043,
+    "noncomm_net": 130766,
+    "z": 1.5020203347804966
+   },
+   {
+    "date": "2026-08-04",
+    "net": 1131,
+    "class": "disagg_money_manager",
+    "long": 1131,
+    "short": 0,
+    "noncomm_net": 1131,
+    "z": -0.9731343907014456
+   },
+   {
+    "date": "2026-08-11",
+    "net": 137662,
+    "class": "disagg_money_manager",
+    "long": 148634,
+    "short": 10972,
+    "noncomm_net": 137662,
+    "z": 1.5857676462763632
+   },
+   {
+    "date": "2026-08-11",
+    "net": 375,
+    "class": "disagg_money_manager",
+    "long": 577,
+    "short": 202,
+    "noncomm_net": 375,
+    "z": -0.9854304965792207
+   },
+   {
+    "date": "2026-08-18",
+    "net": 141648,
+    "class": "disagg_money_manager",
+    "long": 154595,
+    "short": 12947,
+    "noncomm_net": 141648,
+    "z": 1.611912658433322
+   },
+   {
+    "date": "2026-08-18",
+    "net": 1015,
+    "class": "disagg_money_manager",
+    "long": 1015,
+    "short": 0,
+    "noncomm_net": 1015,
+    "z": -0.9712416090269917
+   },
+   {
+    "date": "2026-08-18",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9530330208711917
+   },
+   {
+    "date": "2026-08-25",
+    "net": 144747,
+    "class": "disagg_money_manager",
+    "long": 159819,
+    "short": 15072,
+    "noncomm_net": 144747,
+    "z": 1.618356346555726
+   },
+   {
+    "date": "2026-08-25",
+    "net": 716,
+    "class": "disagg_money_manager",
+    "long": 716,
+    "short": 0,
+    "noncomm_net": 716,
+    "z": -0.9375935618044678
+   },
+   {
+    "date": "2026-09-01",
+    "net": 136771,
+    "class": "disagg_money_manager",
+    "long": 149721,
+    "short": 12950,
+    "noncomm_net": 136771,
+    "z": 1.4399659827702989
+   },
+   {
+    "date": "2026-09-01",
+    "net": 950,
+    "class": "disagg_money_manager",
+    "long": 950,
+    "short": 0,
+    "noncomm_net": 950,
+    "z": -0.9331080101692276
+   },
+   {
+    "date": "2026-09-08",
+    "net": 134972,
+    "class": "disagg_money_manager",
+    "long": 145804,
+    "short": 10832,
+    "noncomm_net": 134972,
+    "z": 1.377264961340081
+   },
+   {
+    "date": "2026-09-08",
+    "net": -463,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 463,
+    "noncomm_net": -463,
+    "z": -0.9566403884625592
+   },
+   {
+    "date": "2026-09-08",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -0.9485568317396936
+   },
+   {
+    "date": "2026-09-15",
+    "net": 133116,
+    "class": "disagg_money_manager",
+    "long": 142394,
+    "short": 9278,
+    "noncomm_net": 133116,
+    "z": 1.3428973174961838
+   },
+   {
+    "date": "2026-09-15",
+    "net": -215,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 215,
+    "noncomm_net": -215,
+    "z": -0.9524855333018558
+   },
+   {
+    "date": "2026-09-22",
+    "net": 127389,
+    "class": "disagg_money_manager",
+    "long": 135699,
+    "short": 8310,
+    "noncomm_net": 127389,
+    "z": 1.2197237938384773
+   },
+   {
+    "date": "2026-09-22",
+    "net": -341,
+    "class": "disagg_money_manager",
+    "long": 234,
+    "short": 575,
+    "noncomm_net": -341,
+    "z": -0.9557798359740325
+   },
+   {
+    "date": "2026-09-29",
+    "net": 120318,
+    "class": "disagg_money_manager",
+    "long": 131711,
+    "short": 11393,
+    "noncomm_net": 120318,
+    "z": 1.080436210730714
+   },
+   {
+    "date": "2026-09-29",
+    "net": -582,
+    "class": "disagg_money_manager",
+    "long": 234,
+    "short": 816,
+    "noncomm_net": -582,
+    "z": -0.9615783160839934
+   },
+   {
+    "date": "2026-10-06",
+    "net": 110987,
+    "class": "disagg_money_manager",
+    "long": 127101,
+    "short": 16114,
+    "noncomm_net": 110987,
+    "z": 0.9139908437334442
+   },
+   {
+    "date": "2026-10-06",
+    "net": 241,
+    "class": "disagg_money_manager",
+    "long": 241,
+    "short": 0,
+    "noncomm_net": 241,
+    "z": -0.9488217182057861
+   },
+   {
+    "date": "2026-10-13",
+    "net": 107089,
+    "class": "disagg_money_manager",
+    "long": 124747,
+    "short": 17658,
+    "noncomm_net": 107089,
+    "z": 0.8410820103204951
+   },
+   {
+    "date": "2026-10-13",
+    "net": -879,
+    "class": "disagg_money_manager",
+    "long": 467,
+    "short": 1346,
+    "noncomm_net": -879,
+    "z": -0.9684660857561627
+   },
+   {
+    "date": "2026-10-20",
+    "net": 104206,
+    "class": "disagg_money_manager",
+    "long": 120970,
+    "short": 16764,
+    "noncomm_net": 104206,
+    "z": 0.785710459974363
+   },
+   {
+    "date": "2026-10-20",
+    "net": -1,
+    "class": "disagg_money_manager",
+    "long": 902,
+    "short": 903,
+    "noncomm_net": -1,
+    "z": -0.9550794057773618
+   },
+   {
+    "date": "2026-10-27",
+    "net": 105562,
+    "class": "disagg_money_manager",
+    "long": 122508,
+    "short": 16946,
+    "noncomm_net": 105562,
+    "z": 0.8027035192369459
+   },
+   {
+    "date": "2026-10-27",
+    "net": -118,
+    "class": "disagg_money_manager",
+    "long": 1020,
+    "short": 1138,
+    "noncomm_net": -118,
+    "z": -0.9577298505473809
+   },
+   {
+    "date": "2026-11-03",
+    "net": 103614,
+    "class": "disagg_money_manager",
+    "long": 122283,
+    "short": 18669,
+    "noncomm_net": 103614,
+    "z": 0.7675212484191609
+   },
+   {
+    "date": "2026-11-03",
+    "net": -1081,
+    "class": "disagg_money_manager",
+    "long": 510,
+    "short": 1591,
+    "noncomm_net": -1081,
+    "z": -0.9733056986071261
+   },
+   {
+    "date": "2026-11-10",
+    "net": 112341,
+    "class": "disagg_money_manager",
+    "long": 127406,
+    "short": 15065,
+    "noncomm_net": 112341,
+    "z": 0.9026849213449167
+   },
+   {
+    "date": "2026-11-10",
+    "net": 15,
+    "class": "disagg_money_manager",
+    "long": 946,
+    "short": 931,
+    "noncomm_net": 15,
+    "z": -0.9570353674478668
+   },
+   {
+    "date": "2026-11-17",
+    "net": 102942,
+    "class": "disagg_money_manager",
+    "long": 121994,
+    "short": 19052,
+    "noncomm_net": 102942,
+    "z": 0.744391840459343
+   },
+   {
+    "date": "2026-11-17",
+    "net": -71,
+    "class": "disagg_money_manager",
+    "long": 735,
+    "short": 806,
+    "noncomm_net": -71,
+    "z": -0.9583047723168635
+   },
+   {
+    "date": "2026-11-24",
+    "net": 101411,
+    "class": "disagg_money_manager",
+    "long": 122882,
+    "short": 21471,
+    "noncomm_net": 101411,
+    "z": 0.7246311822103844
+   },
+   {
+    "date": "2026-11-24",
+    "net": 125,
+    "class": "disagg_money_manager",
+    "long": 502,
+    "short": 377,
+    "noncomm_net": 125,
+    "z": -0.9542649684233242
+   },
+   {
+    "date": "2026-12-01",
+    "net": 92294,
+    "class": "disagg_money_manager",
+    "long": 120824,
+    "short": 28530,
+    "noncomm_net": 92294,
+    "z": 0.5795664375380514
+   },
+   {
+    "date": "2026-12-01",
+    "net": -610,
+    "class": "disagg_money_manager",
+    "long": 502,
+    "short": 1112,
+    "noncomm_net": -610,
+    "z": -0.9645514053276777
+   },
+   {
+    "date": "2026-12-08",
+    "net": 98851,
+    "class": "disagg_money_manager",
+    "long": 124338,
+    "short": 25487,
+    "noncomm_net": 98851,
+    "z": 0.6961119979623388
+   },
+   {
+    "date": "2026-12-08",
+    "net": -961,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 961,
+    "noncomm_net": -961,
+    "z": -0.968568650586229
+   }
+  ],
+  "report": "disagg",
+  "fetched_utc": "2026-12-16T18:07:05Z"
+ },
+ "XAGUSD": {
+  "status": "ok",
+  "contract": "SILVER",
+  "series": [
+   {
+    "date": "2025-01-07",
+    "net": 25439,
+    "class": "disagg_money_manager",
+    "long": 42484,
+    "short": 17045,
+    "noncomm_net": 25439,
+    "z": 0.0
+   },
+   {
+    "date": "2025-01-14",
+    "net": 29343,
+    "class": "disagg_money_manager",
+    "long": 45728,
+    "short": 16385,
+    "noncomm_net": 29343,
+    "z": 1.0
+   },
+   {
+    "date": "2025-01-21",
+    "net": 29221,
+    "class": "disagg_money_manager",
+    "long": 48244,
+    "short": 19023,
+    "noncomm_net": 29221,
+    "z": 0.6731806632978004
+   },
+   {
+    "date": "2025-01-28",
+    "net": 25950,
+    "class": "disagg_money_manager",
+    "long": 46674,
+    "short": 20724,
+    "noncomm_net": 25950,
+    "z": -0.8529999490837726
+   },
+   {
+    "date": "2025-02-04",
+    "net": 36247,
+    "class": "disagg_money_manager",
+    "long": 56404,
+    "short": 20157,
+    "noncomm_net": 36247,
+    "z": 1.8167155381327635
+   },
+   {
+    "date": "2025-02-11",
+    "net": 34376,
+    "class": "disagg_money_manager",
+    "long": 54415,
+    "short": 20039,
+    "noncomm_net": 34376,
+    "z": 1.0679838585380113
+   },
+   {
+    "date": "2025-02-18",
+    "net": 38306,
+    "class": "disagg_money_manager",
+    "long": 58305,
+    "short": 19999,
+    "noncomm_net": 38306,
+    "z": 1.4996533775527674
+   },
+   {
+    "date": "2025-02-25",
+    "net": 32939,
+    "class": "disagg_money_manager",
+    "long": 51338,
+    "short": 18399,
+    "noncomm_net": 32939,
+    "z": 0.3303244154849886
+   },
+   {
+    "date": "2025-03-04",
+    "net": 34098,
+    "class": "disagg_money_manager",
+    "long": 47878,
+    "short": 13780,
+    "noncomm_net": 34098,
+    "z": 0.5478511575071431
+   },
+   {
+    "date": "2025-03-11",
+    "net": 41977,
+    "class": "disagg_money_manager",
+    "long": 54740,
+    "short": 12763,
+    "noncomm_net": 41977,
+    "z": 1.8141586621062469
+   },
+   {
+    "date": "2025-03-18",
+    "net": 49488,
+    "class": "disagg_money_manager",
+    "long": 62742,
+    "short": 13254,
+    "noncomm_net": 49488,
+    "z": 2.229522560677294
+   },
+   {
+    "date": "2025-03-25",
+    "net": 45392,
+    "class": "disagg_money_manager",
+    "long": 59841,
+    "short": 14449,
+    "noncomm_net": 45392,
+    "z": 1.4106355404093909
+   },
+   {
+    "date": "2025-04-01",
+    "net": 41019,
+    "class": "disagg_money_manager",
+    "long": 58008,
+    "short": 16989,
+    "noncomm_net": 41019,
+    "z": 0.7535112713495487
+   },
+   {
+    "date": "2025-04-08",
+    "net": 22685,
+    "class": "disagg_money_manager",
+    "long": 35544,
+    "short": 12859,
+    "noncomm_net": 22685,
+    "z": -1.5857577519841515
+   },
+   {
+    "date": "2025-04-15",
+    "net": 23552,
+    "class": "disagg_money_manager",
+    "long": 35877,
+    "short": 12325,
+    "noncomm_net": 23552,
+    "z": -1.3291480104144833
+   },
+   {
+    "date": "2025-04-22",
+    "net": 25891,
+    "class": "disagg_money_manager",
+    "long": 36905,
+    "short": 11014,
+    "noncomm_net": 25891,
+    "z": -0.9672402959911025
+   },
+   {
+    "date": "2025-04-29",
+    "net": 30738,
+    "class": "disagg_money_manager",
+    "long": 42324,
+    "short": 11586,
+    "noncomm_net": 30738,
+    "z": -0.3390142565407961
+   },
+   {
+    "date": "2025-05-06",
+    "net": 29882,
+    "class": "disagg_money_manager",
+    "long": 43606,
+    "short": 13724,
+    "noncomm_net": 29882,
+    "z": -0.4356878391097996
+   },
+   {
+    "date": "2025-05-13",
+    "net": 28333,
+    "class": "disagg_money_manager",
+    "long": 43522,
+    "short": 15189,
+    "noncomm_net": 28333,
+    "z": -0.6189165239218667
+   },
+   {
+    "date": "2025-05-20",
+    "net": 30445,
+    "class": "disagg_money_manager",
+    "long": 45696,
+    "short": 15251,
+    "noncomm_net": 30445,
+    "z": -0.32266596276322307
+   },
+   {
+    "date": "2025-05-27",
+    "net": 33212,
+    "class": "disagg_money_manager",
+    "long": 48645,
+    "short": 15433,
+    "noncomm_net": 33212,
+    "z": 0.060495133557310544
+   },
+   {
+    "date": "2025-06-03",
+    "net": 44833,
+    "class": "disagg_money_manager",
+    "long": 58645,
+    "short": 13812,
+    "noncomm_net": 44833,
+    "z": 1.5742881796657153
+   },
+   {
+    "date": "2025-06-10",
+    "net": 47933,
+    "class": "disagg_money_manager",
+    "long": 59581,
+    "short": 11648,
+    "noncomm_net": 47933,
+    "z": 1.8043641124420882
+   },
+   {
+    "date": "2025-06-17",
+    "net": 48865,
+    "class": "disagg_money_manager",
+    "long": 62692,
+    "short": 13827,
+    "noncomm_net": 48865,
+    "z": 1.7537636948455062
+   },
+   {
+    "date": "2025-06-24",
+    "net": 45111,
+    "class": "disagg_money_manager",
+    "long": 58906,
+    "short": 13795,
+    "noncomm_net": 45111,
+    "z": 1.2261356648249162
+   },
+   {
+    "date": "2025-07-01",
+    "net": 44927,
+    "class": "disagg_money_manager",
+    "long": 59228,
+    "short": 14301,
+    "noncomm_net": 44927,
+    "z": 1.1488395597238164
+   },
+   {
+    "date": "2025-07-08",
+    "net": 42756,
+    "class": "disagg_money_manager",
+    "long": 58991,
+    "short": 16235,
+    "noncomm_net": 42756,
+    "z": 0.8582453226488934
+   },
+   {
+    "date": "2025-07-15",
+    "net": 43206,
+    "class": "disagg_money_manager",
+    "long": 59766,
+    "short": 16560,
+    "noncomm_net": 43206,
+    "z": 0.8832221675129998
+   },
+   {
+    "date": "2025-07-22",
+    "net": 44014,
+    "class": "disagg_money_manager",
+    "long": 60294,
+    "short": 16280,
+    "noncomm_net": 44014,
+    "z": 0.9486714640515761
+   },
+   {
+    "date": "2025-07-29",
+    "net": 43024,
+    "class": "disagg_money_manager",
+    "long": 57762,
+    "short": 14738,
+    "noncomm_net": 43024,
+    "z": 0.8052017385016473
+   },
+   {
+    "date": "2025-08-05",
+    "net": 29823,
+    "class": "disagg_money_manager",
+    "long": 45934,
+    "short": 16111,
+    "noncomm_net": 29823,
+    "z": -0.7878163681771455
+   },
+   {
+    "date": "2025-08-12",
+    "net": 27280,
+    "class": "disagg_money_manager",
+    "long": 43854,
+    "short": 16574,
+    "noncomm_net": 27280,
+    "z": -1.0633966586952284
+   },
+   {
+    "date": "2025-08-19",
+    "net": 28046,
+    "class": "disagg_money_manager",
+    "long": 44397,
+    "short": 16351,
+    "noncomm_net": 28046,
+    "z": -0.9413027072103652
+   },
+   {
+    "date": "2025-08-26",
+    "net": 32971,
+    "class": "disagg_money_manager",
+    "long": 48499,
+    "short": 15528,
+    "noncomm_net": 32971,
+    "z": -0.3306880593805793
+   },
+   {
+    "date": "2025-09-02",
+    "net": 38770,
+    "class": "disagg_money_manager",
+    "long": 51293,
+    "short": 12523,
+    "noncomm_net": 38770,
+    "z": 0.38481936914487896
+   },
+   {
+    "date": "2025-09-09",
+    "net": 35855,
+    "class": "disagg_money_manager",
+    "long": 49390,
+    "short": 13535,
+    "noncomm_net": 35855,
+    "z": 0.01716119876955807
+   },
+   {
+    "date": "2025-09-16",
+    "net": 35806,
+    "class": "disagg_money_manager",
+    "long": 51259,
+    "short": 15453,
+    "noncomm_net": 35806,
+    "z": 0.010749231255050602
+   },
+   {
+    "date": "2025-09-23",
+    "net": 37099,
+    "class": "disagg_money_manager",
+    "long": 51225,
+    "short": 14126,
+    "noncomm_net": 37099,
+    "z": 0.17587781503109506
+   },
+   {
+    "date": "2025-09-30",
+    "net": 34921,
+    "class": "disagg_money_manager",
+    "long": 49827,
+    "short": 14906,
+    "noncomm_net": 34921,
+    "z": -0.10860855075845008
+   },
+   {
+    "date": "2025-10-07",
+    "net": 27493,
+    "class": "disagg_money_manager",
+    "long": 43186,
+    "short": 15693,
+    "noncomm_net": 27493,
+    "z": -1.066636826022881
+   },
+   {
+    "date": "2025-10-14",
+    "net": 23038,
+    "class": "disagg_money_manager",
+    "long": 39304,
+    "short": 16266,
+    "noncomm_net": 23038,
+    "z": -1.5851588032533208
+   },
+   {
+    "date": "2025-10-21",
+    "net": 17212,
+    "class": "disagg_money_manager",
+    "long": 33198,
+    "short": 15986,
+    "noncomm_net": 17212,
+    "z": -2.176887633398305
+   },
+   {
+    "date": "2025-10-28",
+    "net": 21899,
+    "class": "disagg_money_manager",
+    "long": 34227,
+    "short": 12328,
+    "noncomm_net": 21899,
+    "z": -1.5332323200569369
+   },
+   {
+    "date": "2025-11-04",
+    "net": 19157,
+    "class": "disagg_money_manager",
+    "long": 33478,
+    "short": 14321,
+    "noncomm_net": 19157,
+    "z": -1.7765590997554945
+   },
+   {
+    "date": "2025-11-10",
+    "net": 22655,
+    "class": "disagg_money_manager",
+    "long": 35613,
+    "short": 12958,
+    "noncomm_net": 22655,
+    "z": -1.319902829001756
+   },
+   {
+    "date": "2025-11-18",
+    "net": 20234,
+    "class": "disagg_money_manager",
+    "long": 33544,
+    "short": 13310,
+    "noncomm_net": 20234,
+    "z": -1.5440872055136348
+   },
+   {
+    "date": "2025-11-25",
+    "net": 19061,
+    "class": "disagg_money_manager",
+    "long": 32630,
+    "short": 13569,
+    "noncomm_net": 19061,
+    "z": -1.6139307044491265
+   },
+   {
+    "date": "2025-12-02",
+    "net": 18974,
+    "class": "disagg_money_manager",
+    "long": 34765,
+    "short": 15791,
+    "noncomm_net": 18974,
+    "z": -1.5644033395782457
+   },
+   {
+    "date": "2025-12-09",
+    "net": 25775,
+    "class": "disagg_money_manager",
+    "long": 39798,
+    "short": 14023,
+    "noncomm_net": 25775,
+    "z": -0.791797345807839
+   },
+   {
+    "date": "2025-12-16",
+    "net": 21887,
+    "class": "disagg_money_manager",
+    "long": 36424,
+    "short": 14537,
+    "noncomm_net": 21887,
+    "z": -1.1971609373727832
+   },
+   {
+    "date": "2025-12-23",
+    "net": 21608,
+    "class": "disagg_money_manager",
+    "long": 35026,
+    "short": 13418,
+    "noncomm_net": 21608,
+    "z": -1.1985714942814856
+   },
+   {
+    "date": "2025-12-30",
+    "net": 14008,
+    "class": "disagg_money_manager",
+    "long": 29100,
+    "short": 15092,
+    "noncomm_net": 14008,
+    "z": -1.945827314442999
+   },
+   {
+    "date": "2026-01-06",
+    "net": 15822,
+    "class": "disagg_money_manager",
+    "long": 26978,
+    "short": 11156,
+    "noncomm_net": 15822,
+    "z": -1.6896047795801057
+   },
+   {
+    "date": "2026-01-13",
+    "net": 13792,
+    "class": "disagg_money_manager",
+    "long": 22800,
+    "short": 9008,
+    "noncomm_net": 13792,
+    "z": -1.8118724836448443
+   },
+   {
+    "date": "2026-01-13",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -2.891313716835647
+   },
+   {
+    "date": "2026-01-20",
+    "net": 9946,
+    "class": "disagg_money_manager",
+    "long": 20613,
+    "short": 10667,
+    "noncomm_net": 9946,
+    "z": -1.8716337965502596
+   },
+   {
+    "date": "2026-01-27",
+    "net": 7699,
+    "class": "disagg_money_manager",
+    "long": 19423,
+    "short": 11724,
+    "noncomm_net": 7699,
+    "z": -1.9524227074714882
+   },
+   {
+    "date": "2026-01-27",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -2.4163885760132784
+   },
+   {
+    "date": "2026-02-03",
+    "net": 4983,
+    "class": "disagg_money_manager",
+    "long": 13189,
+    "short": 8206,
+    "noncomm_net": 4983,
+    "z": -1.8951736213762047
+   },
+   {
+    "date": "2026-02-03",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -2.139838543678096
+   },
+   {
+    "date": "2026-02-10",
+    "net": 4569,
+    "class": "disagg_money_manager",
+    "long": 12222,
+    "short": 7653,
+    "noncomm_net": 4569,
+    "z": -1.7030874453480132
+   },
+   {
+    "date": "2026-02-17",
+    "net": 5968,
+    "class": "disagg_money_manager",
+    "long": 12121,
+    "short": 6153,
+    "noncomm_net": 5968,
+    "z": -1.5296626709641554
+   },
+   {
+    "date": "2026-02-17",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -1.8788729221002594
+   },
+   {
+    "date": "2026-02-24",
+    "net": 8523,
+    "class": "disagg_money_manager",
+    "long": 13365,
+    "short": 4842,
+    "noncomm_net": 8523,
+    "z": -1.2177242393100394
+   },
+   {
+    "date": "2026-03-03",
+    "net": 7766,
+    "class": "disagg_money_manager",
+    "long": 12840,
+    "short": 5074,
+    "noncomm_net": 7766,
+    "z": -1.2238581398978499
+   },
+   {
+    "date": "2026-03-10",
+    "net": 10289,
+    "class": "disagg_money_manager",
+    "long": 13264,
+    "short": 2975,
+    "noncomm_net": 10289,
+    "z": -1.0135905503192766
+   },
+   {
+    "date": "2026-03-17",
+    "net": 9647,
+    "class": "disagg_money_manager",
+    "long": 12768,
+    "short": 3121,
+    "noncomm_net": 9647,
+    "z": -1.0296343947945759
+   },
+   {
+    "date": "2026-03-24",
+    "net": 11158,
+    "class": "disagg_money_manager",
+    "long": 15246,
+    "short": 4088,
+    "noncomm_net": 11158,
+    "z": -0.8952545188152442
+   },
+   {
+    "date": "2026-03-31",
+    "net": 11266,
+    "class": "disagg_money_manager",
+    "long": 14917,
+    "short": 3651,
+    "noncomm_net": 11266,
+    "z": -0.8570126456440883
+   },
+   {
+    "date": "2026-04-07",
+    "net": 10398,
+    "class": "disagg_money_manager",
+    "long": 13838,
+    "short": 3440,
+    "noncomm_net": 10398,
+    "z": -0.8864453907773374
+   },
+   {
+    "date": "2026-04-14",
+    "net": 11270,
+    "class": "disagg_money_manager",
+    "long": 14770,
+    "short": 3500,
+    "noncomm_net": 11270,
+    "z": -0.7987971425119639
+   },
+   {
+    "date": "2026-04-21",
+    "net": 8868,
+    "class": "disagg_money_manager",
+    "long": 13354,
+    "short": 4486,
+    "noncomm_net": 8868,
+    "z": -0.931180980495194
+   },
+   {
+    "date": "2026-04-28",
+    "net": 10606,
+    "class": "disagg_money_manager",
+    "long": 14576,
+    "short": 3970,
+    "noncomm_net": 10606,
+    "z": -0.7809752419898284
+   },
+   {
+    "date": "2026-05-05",
+    "net": 10843,
+    "class": "disagg_money_manager",
+    "long": 15697,
+    "short": 4854,
+    "noncomm_net": 10843,
+    "z": -0.7339218115919279
+   },
+   {
+    "date": "2026-05-12",
+    "net": 15761,
+    "class": "disagg_money_manager",
+    "long": 21191,
+    "short": 5430,
+    "noncomm_net": 15761,
+    "z": -0.3568332259410146
+   },
+   {
+    "date": "2026-05-19",
+    "net": 11564,
+    "class": "disagg_money_manager",
+    "long": 17944,
+    "short": 6380,
+    "noncomm_net": 11564,
+    "z": -0.6342768815822525
+   },
+   {
+    "date": "2026-05-26",
+    "net": 10055,
+    "class": "disagg_money_manager",
+    "long": 16670,
+    "short": 6615,
+    "noncomm_net": 10055,
+    "z": -0.7199159219783354
+   },
+   {
+    "date": "2026-05-26",
+    "net": 549,
+    "class": "disagg_money_manager",
+    "long": 549,
+    "short": 0,
+    "noncomm_net": 549,
+    "z": -1.424671128998937
+   },
+   {
+    "date": "2026-06-02",
+    "net": 10444,
+    "class": "disagg_money_manager",
+    "long": 17047,
+    "short": 6603,
+    "noncomm_net": 10444,
+    "z": -0.6070762977776939
+   },
+   {
+    "date": "2026-06-09",
+    "net": 10403,
+    "class": "disagg_money_manager",
+    "long": 16336,
+    "short": 5933,
+    "noncomm_net": 10403,
+    "z": -0.5821982644881252
+   },
+   {
+    "date": "2026-06-16",
+    "net": 12885,
+    "class": "disagg_money_manager",
+    "long": 18739,
+    "short": 5854,
+    "noncomm_net": 12885,
+    "z": -0.3347715813825082
+   },
+   {
+    "date": "2026-06-23",
+    "net": 11741,
+    "class": "disagg_money_manager",
+    "long": 17559,
+    "short": 5818,
+    "noncomm_net": 11741,
+    "z": -0.40715372569926056
+   },
+   {
+    "date": "2026-06-30",
+    "net": 13782,
+    "class": "disagg_money_manager",
+    "long": 19349,
+    "short": 5567,
+    "noncomm_net": 13782,
+    "z": -0.18407984902712338
+   },
+   {
+    "date": "2026-07-07",
+    "net": 13201,
+    "class": "disagg_money_manager",
+    "long": 19294,
+    "short": 6093,
+    "noncomm_net": 13201,
+    "z": -0.21716099729428492
+   },
+   {
+    "date": "2026-07-14",
+    "net": 11501,
+    "class": "disagg_money_manager",
+    "long": 17554,
+    "short": 6053,
+    "noncomm_net": 11501,
+    "z": -0.3594124268798504
+   },
+   {
+    "date": "2026-07-21",
+    "net": 11282,
+    "class": "disagg_money_manager",
+    "long": 18204,
+    "short": 6922,
+    "noncomm_net": 11282,
+    "z": -0.35039856036746614
+   },
+   {
+    "date": "2026-07-28",
+    "net": 9182,
+    "class": "disagg_money_manager",
+    "long": 17939,
+    "short": 8757,
+    "noncomm_net": 9182,
+    "z": -0.5424815594122756
+   },
+   {
+    "date": "2026-08-04",
+    "net": 11974,
+    "class": "disagg_money_manager",
+    "long": 20465,
+    "short": 8491,
+    "noncomm_net": 11974,
+    "z": -0.19409242701110493
+   },
+   {
+    "date": "2026-08-11",
+    "net": 11158,
+    "class": "disagg_money_manager",
+    "long": 19956,
+    "short": 8798,
+    "noncomm_net": 11158,
+    "z": -0.2514563460754588
+   },
+   {
+    "date": "2026-08-18",
+    "net": 11695,
+    "class": "disagg_money_manager",
+    "long": 19533,
+    "short": 7838,
+    "noncomm_net": 11695,
+    "z": -0.1347608279287101
+   },
+   {
+    "date": "2026-08-25",
+    "net": 14073,
+    "class": "disagg_money_manager",
+    "long": 21421,
+    "short": 7348,
+    "noncomm_net": 14073,
+    "z": 0.2792533041000309
+   },
+   {
+    "date": "2026-09-01",
+    "net": 12598,
+    "class": "disagg_money_manager",
+    "long": 19156,
+    "short": 6558,
+    "noncomm_net": 12598,
+    "z": 0.10154476762297003
+   },
+   {
+    "date": "2026-09-08",
+    "net": 14386,
+    "class": "disagg_money_manager",
+    "long": 21148,
+    "short": 6762,
+    "noncomm_net": 14386,
+    "z": 0.4341222573925386
+   },
+   {
+    "date": "2026-09-15",
+    "net": 13124,
+    "class": "disagg_money_manager",
+    "long": 20205,
+    "short": 7081,
+    "noncomm_net": 13124,
+    "z": 0.23649669053514116
+   },
+   {
+    "date": "2026-09-22",
+    "net": 13309,
+    "class": "disagg_money_manager",
+    "long": 19303,
+    "short": 5994,
+    "noncomm_net": 13309,
+    "z": 0.30473583795666837
+   },
+   {
+    "date": "2026-09-29",
+    "net": 7614,
+    "class": "disagg_money_manager",
+    "long": 16886,
+    "short": 9272,
+    "noncomm_net": 7614,
+    "z": -0.6609240523811315
+   },
+   {
+    "date": "2026-10-06",
+    "net": 7528,
+    "class": "disagg_money_manager",
+    "long": 16457,
+    "short": 8929,
+    "noncomm_net": 7528,
+    "z": -0.6480836575784757
+   },
+   {
+    "date": "2026-10-13",
+    "net": 5619,
+    "class": "disagg_money_manager",
+    "long": 15802,
+    "short": 10183,
+    "noncomm_net": 5619,
+    "z": -0.9660245277713181
+   },
+   {
+    "date": "2026-10-13",
+    "net": 165,
+    "class": "disagg_money_manager",
+    "long": 165,
+    "short": 0,
+    "noncomm_net": 165,
+    "z": -1.8967873199311254
+   },
+   {
+    "date": "2026-10-20",
+    "net": 3505,
+    "class": "disagg_money_manager",
+    "long": 16180,
+    "short": 12675,
+    "noncomm_net": 3505,
+    "z": -1.2356618377266533
+   },
+   {
+    "date": "2026-10-20",
+    "net": 155,
+    "class": "disagg_money_manager",
+    "long": 155,
+    "short": 0,
+    "noncomm_net": 155,
+    "z": -1.8730087625032286
+   },
+   {
+    "date": "2026-10-27",
+    "net": 3321,
+    "class": "disagg_money_manager",
+    "long": 16864,
+    "short": 13543,
+    "noncomm_net": 3321,
+    "z": -1.231495590763556
+   },
+   {
+    "date": "2026-11-03",
+    "net": 4035,
+    "class": "disagg_money_manager",
+    "long": 17522,
+    "short": 13487,
+    "noncomm_net": 4035,
+    "z": -1.073209259043267
+   },
+   {
+    "date": "2026-11-10",
+    "net": 3615,
+    "class": "disagg_money_manager",
+    "long": 17182,
+    "short": 13567,
+    "noncomm_net": 3615,
+    "z": -1.1214035491058465
+   },
+   {
+    "date": "2026-11-10",
+    "net": -213,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 213,
+    "noncomm_net": -213,
+    "z": -1.8728101979225587
+   },
+   {
+    "date": "2026-11-17",
+    "net": 1280,
+    "class": "disagg_money_manager",
+    "long": 16254,
+    "short": 14974,
+    "noncomm_net": 1280,
+    "z": -1.4838128873108174
+   },
+   {
+    "date": "2026-11-17",
+    "net": -180,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 180,
+    "noncomm_net": -180,
+    "z": -1.794894420030303
+   },
+   {
+    "date": "2026-11-17",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -1.6699336745530877
+   },
+   {
+    "date": "2026-11-24",
+    "net": -915,
+    "class": "disagg_money_manager",
+    "long": 15575,
+    "short": 16490,
+    "noncomm_net": -915,
+    "z": -1.7698187774768057
+   },
+   {
+    "date": "2026-11-24",
+    "net": 0,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 0,
+    "noncomm_net": 0,
+    "z": -1.5843100483063466
+   },
+   {
+    "date": "2026-12-01",
+    "net": -1137,
+    "class": "disagg_money_manager",
+    "long": 16514,
+    "short": 17651,
+    "noncomm_net": -1137,
+    "z": -1.7424753833896054
+   },
+   {
+    "date": "2026-12-08",
+    "net": -3400,
+    "class": "disagg_money_manager",
+    "long": 15667,
+    "short": 19067,
+    "noncomm_net": -3400,
+    "z": -2.1259057880681747
+   }
+  ],
+  "report": "disagg",
+  "fetched_utc": "2026-12-16T18:07:15Z"
+ },
+ "CHFJPY": {
+  "status": "unsupported",
+  "contract": null,
+  "series": [],
+  "report": null,
+  "fetched_utc": "2026-12-16T18:07:15Z"
+ }
+}
