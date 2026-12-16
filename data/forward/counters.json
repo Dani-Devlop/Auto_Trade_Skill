@@ -1,0 +1,70 @@
+{
+ "version": "2I-v14",
+ "generated_utc": "2026-12-16T00:05:26Z",
+ "forward_start_utc": "2026-12-12T16:53:54Z",
+ "forward_demo_trades": 0,
+ "historical_replays_total_all_phases": 8125655,
+ "forward_and_historical_never_summed": true,
+ "track_b_status": "ACTIVE",
+ "scenarios_meta": {
+  "track_a": [
+   "V10-017850",
+   "V10-017900",
+   "V10-017853"
+  ],
+  "track_b": [
+   "V10-022206",
+   "V10-022208",
+   "V10-022211",
+   "V10-022212",
+   "V10-022223",
+   "V10-022226",
+   "V10-022227",
+   "V10-026129",
+   "V10-026130",
+   "V10-026133",
+   "V10-026134",
+   "V10-026168",
+   "V10-026169",
+   "V10-026179"
+  ],
+  "track_c": [
+   "V10-022762",
+   "V10-022771",
+   "V10-022775",
+   "V10-022785",
+   "V10-022786",
+   "V10-022790",
+   "V10-022791",
+   "V10-017311",
+   "V10-017315",
+   "V10-017316",
+   "V10-017320",
+   "V10-017321",
+   "V10-019282",
+   "V10-019283",
+   "V10-019296",
+   "V10-019305",
+   "V10-019306",
+   "V10-019311"
+  ]
+ },
+ "postmortems_path": "data/forward/postmortems_v14.jsonl",
+ "forward_paper_trades": 0,
+ "forward_execution": {
+  "mode": "PAPER (research, V8)",
+  "rung_frac": 0.001,
+  "trade_selection_basis": "RISK 0.01 (Amendment A)",
+  "n": 0
+ },
+ "research_trades": 34,
+ "track_c_metrics": {
+  "n": 34,
+  "wr": 0.5294,
+  "pf": 1.3061,
+  "exp_R": 0.3419,
+  "dd_pct_at_rung_3k": 3.32,
+  "final_equity_3k": 3034.46
+ },
+ "target_research_trades": 10000
+}

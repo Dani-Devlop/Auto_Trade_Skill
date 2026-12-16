@@ -1,0 +1,134 @@
+{
+ "bnc:ADAUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:26Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:26Z"
+ },
+ "bnc:APTUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:30Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:30Z"
+ },
+ "bnc:AVAXUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:27Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:27Z"
+ },
+ "bnc:BCHUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:28Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:28Z"
+ },
+ "bnc:BNBUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:25Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:25Z"
+ },
+ "bnc:BTCUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:24Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:24Z"
+ },
+ "bnc:DOGEUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:26Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:26Z"
+ },
+ "bnc:DOTUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:28Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:28Z"
+ },
+ "bnc:ETHUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:25Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:25Z"
+ },
+ "bnc:LINKUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:27Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:27Z"
+ },
+ "bnc:LTCUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:28Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:28Z"
+ },
+ "bnc:NEARUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:29Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:29Z"
+ },
+ "bnc:PEPEUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:31Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:31Z"
+ },
+ "bnc:SOLUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:25Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:25Z"
+ },
+ "bnc:SUIUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:30Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:30Z"
+ },
+ "bnc:TONUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:05:05Z",
+  "last_ts": null,
+  "updated_utc": "2026-12-16T00:05:05Z"
+ },
+ "bnc:TRXUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:29Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:29Z"
+ },
+ "bnc:XRPUSDT:m1": {
+  "last_poll_utc": "2026-12-16T00:04:26Z",
+  "last_ts": 1797379440,
+  "updated_utc": "2026-12-16T00:04:26Z"
+ },
+ "yah:CHFJPY:d1": {
+  "last_poll_epoch": 1797379388,
+  "last_poll_utc": "2026-12-16T00:03:56Z",
+  "last_ts": 1797379200,
+  "updated_utc": "2026-12-16T00:03:56Z"
+ },
+ "yah:CHFJPY:h1": {
+  "last_poll_epoch": 1797379388,
+  "last_poll_utc": "2026-12-16T00:03:55Z",
+  "last_ts": 1797379434,
+  "updated_utc": "2026-12-16T00:03:55Z"
+ },
+ "yah:XAGUSD:d1": {
+  "last_poll_epoch": 1797379388,
+  "last_poll_utc": "2026-12-16T00:03:58Z",
+  "last_ts": 1797310800,
+  "updated_utc": "2026-12-16T00:03:58Z"
+ },
+ "yah:XAGUSD:h1": {
+  "last_poll_epoch": 1797379388,
+  "last_poll_utc": "2026-12-16T00:03:57Z",
+  "last_ts": 1797378790,
+  "updated_utc": "2026-12-16T00:03:57Z"
+ },
+ "yah:XAUUSD:d1": {
+  "last_poll_epoch": 1797379388,
+  "last_poll_utc": "2026-12-16T00:03:57Z",
+  "last_ts": 1797310800,
+  "updated_utc": "2026-12-16T00:03:57Z"
+ },
+ "yah:XAUUSD:h1": {
+  "last_poll_epoch": 1797379388,
+  "last_poll_utc": "2026-12-16T00:03:57Z",
+  "last_ts": 1797378834,
+  "updated_utc": "2026-12-16T00:03:57Z"
+ },
+ "yah:XAUUSD:m15": {
+  "last_poll_epoch": 1797379388,
+  "last_poll_utc": "2026-12-16T00:03:56Z",
+  "last_ts": 1797378834,
+  "updated_utc": "2026-12-16T00:03:56Z"
+ }
+}
