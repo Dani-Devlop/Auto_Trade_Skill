@@ -36,3 +36,9 @@ JSONL across future cycles; per-session spread stats are NOT yet claimable.
 - on-device: `/root/src/broker_spread_snapshots.jsonl` (source of truth), sweep+probe tools in `/root/src/`
   (mirrored to `scripts/bridge/v24_y1_sweep.py`, `scripts/bridge/v24_y1_config_probe.py`)
 - no secrets: ACCOUNT replies reduced to server/currency/demo assert; no login/name/token stored
+
+## Session-2 sweep (added post-initial commit)
+- 2026-12-16T13:03:50Z, session=**london_ny_overlap** (4/4 symbols live):
+  EURUSD 3 / XAUUSD 15 / XAGUSD 8 / CHFJPY 7 pts; ACCOUNT demo asserted.
+- Session coverage now: london + london_ny_overlap (asia/ny/late accumulate in later
+  cycles). Spreads stable within ±2 pts across the two sessions sampled today.
