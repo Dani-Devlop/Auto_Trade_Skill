@@ -1,0 +1,38 @@
+{
+ "version": "v25-broker-activation-1",
+ "revision_of": "data/preregistration/prereg_v22_broker_source.json",
+ "activation_word": "ACTIVATE BROKER SOURCE",
+ "owner_message": "PHASE 2P (v25), effective this message",
+ "activated_utc": "2026-12-16T17:01:00Z",
+ "committed_before_wiring_into_evaluation": true,
+ "original_prereg_untouched": true,
+ "scope": {
+  "namespace": "data/forward/broker/",
+  "additional_source_permitted": true,
+  "symbols": ["EURUSD", "XAUUSD", "XAGUSD", "CHFJPY"],
+  "tf_native": "M1",
+  "derivable_tfs": ["m15", "h1", "h4"],
+  "ts_conversion": "server time minus server_gmt_offset_s (heartbeat; -7199s observed)",
+  "counted_trade_source_switch_for_active_preregs": false,
+  "executor_read_permitted_for_symbols": ["EURUSD", "XAUUSD", "XAGUSD", "CHFJPY"]
+ },
+ "wiring": {
+  "instance3_dir": "/root/Metatrader3",
+  "ea": "AgentBridge.ex5",
+  "ea_sha256": "aac51b0579ab6913a1324386de708c99b2217511975db01f99a09c3ab2419dfe",
+  "mode": "DATA-ONLY (no order code)",
+  "launch_script": "/root/launch_mt5_inst3.sh",
+  "boot_restore_extended": true,
+  "resub_loop": "/root/src/v25_resub_loop.sh (900s)",
+  "sftp_pull": "scripts/v25_z4_broker_pull.py"
+ },
+ "invariants": {
+  "pass_set": 0,
+  "forward_demo_trades": 0,
+  "orders": "none (R1)",
+  "historical_never_summed": true,
+  "track_c_never_counts": true,
+  "no_bar_lowering": true,
+  "no_retroactive_prereg_edit": true
+ }
+}
