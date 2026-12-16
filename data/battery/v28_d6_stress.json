@@ -1,0 +1,1464 @@
+{
+ "generated_utc": "2026-12-16T21:51:00Z",
+ "hold_rule": {
+  "pf": 1.5,
+  "expR_gt": 0.0,
+  "regime_shift": "expR>0 in every evaluable segment (n>=10)"
+ },
+ "cells": {
+  "V10-017850": {
+   "track": "track_a",
+   "symbol": "XAGUSD",
+   "tf": "h4",
+   "S0_base": {
+    "n": 121,
+    "wr": 0.8099,
+    "pf": 4.999,
+    "exp_R": 3.3507,
+    "dd_pct_at_rung": 7.99,
+    "sr_per_trade": 0.5543,
+    "regime_counts": {
+     "0": 45,
+     "1": 39,
+     "2": 37
+    },
+    "session_counts": {
+     "0": 44,
+     "1": 18,
+     "2": 59,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S1_cost_0.5x": {
+    "n": 121,
+    "wr": 0.8099,
+    "pf": 5.15,
+    "exp_R": 3.4157,
+    "dd_pct_at_rung": 7.91,
+    "sr_per_trade": 0.5642,
+    "regime_counts": {
+     "0": 45,
+     "1": 39,
+     "2": 37
+    },
+    "session_counts": {
+     "0": 44,
+     "1": 18,
+     "2": 59,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S1_cost_2.0x": {
+    "n": 121,
+    "wr": 0.7851,
+    "pf": 4.6811,
+    "exp_R": 3.21,
+    "dd_pct_at_rung": 8.16,
+    "sr_per_trade": 0.5326,
+    "regime_counts": {
+     "0": 45,
+     "1": 39,
+     "2": 37
+    },
+    "session_counts": {
+     "0": 44,
+     "1": 18,
+     "2": 59,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S1_cost_3.0x": {
+    "n": 121,
+    "wr": 0.7769,
+    "pf": 4.3503,
+    "exp_R": 3.0549,
+    "dd_pct_at_rung": 8.34,
+    "sr_per_trade": 0.5083,
+    "regime_counts": {
+     "0": 45,
+     "1": 39,
+     "2": 37
+    },
+    "session_counts": {
+     "0": 44,
+     "1": 18,
+     "2": 59,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S2_slip_1.0bps": {
+    "n": 121,
+    "wr": 0.8099,
+    "pf": 4.9171,
+    "exp_R": 3.3138,
+    "dd_pct_at_rung": 8.03,
+    "sr_per_trade": 0.5487,
+    "regime_counts": {
+     "0": 45,
+     "1": 39,
+     "2": 37
+    },
+    "session_counts": {
+     "0": 44,
+     "1": 18,
+     "2": 59,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S2_slip_3.0bps": {
+    "n": 121,
+    "wr": 0.7851,
+    "pf": 4.7534,
+    "exp_R": 3.2401,
+    "dd_pct_at_rung": 8.12,
+    "sr_per_trade": 0.5374,
+    "regime_counts": {
+     "0": 45,
+     "1": 39,
+     "2": 37
+    },
+    "session_counts": {
+     "0": 44,
+     "1": 18,
+     "2": 59,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S3_gap5pct": {
+    "n": 115,
+    "wr": 0.8087,
+    "pf": 4.7997,
+    "exp_R": 3.3956,
+    "dd_pct_at_rung": 8.42,
+    "sr_per_trade": 0.5241,
+    "regime_counts": {
+     "0": 38,
+     "1": 40,
+     "2": 37
+    },
+    "session_counts": {
+     "0": 43,
+     "1": 18,
+     "2": 54,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S4_latency_1bar": {
+    "n": 120,
+    "wr": 0.825,
+    "pf": 6.5204,
+    "exp_R": 2.7408,
+    "dd_pct_at_rung": 4.89,
+    "sr_per_trade": 0.5685,
+    "regime_counts": {
+     "0": 44,
+     "1": 38,
+     "2": 38
+    },
+    "session_counts": {
+     "0": 30,
+     "1": 29,
+     "2": 61,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "trend": {
+      "n": 39,
+      "exp_R": 3.087,
+      "pf": 10.3036
+     },
+     "range": {
+      "n": 37,
+      "exp_R": 5.6828,
+      "pf": 27.8479
+     },
+     "mixed": {
+      "n": 45,
+      "exp_R": 1.6617,
+      "pf": 1.9276
+     }
+    },
+    "hold": true,
+    "evaluable_segments": 3
+   },
+   "stress_hold_count": "8/8",
+   "regime_hold": true
+  },
+  "V10-017900": {
+   "track": "track_a",
+   "symbol": "CHFJPY",
+   "tf": "h4",
+   "S0_base": {
+    "n": 26,
+    "wr": 0.5,
+    "pf": 1.0651,
+    "exp_R": 0.1291,
+    "dd_pct_at_rung": 2.85,
+    "sr_per_trade": 0.0229,
+    "regime_counts": {
+     "0": 3,
+     "1": 7,
+     "2": 16
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 26,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S1_cost_0.5x": {
+    "n": 26,
+    "wr": 0.5,
+    "pf": 1.0863,
+    "exp_R": 0.1695,
+    "dd_pct_at_rung": 2.81,
+    "sr_per_trade": 0.0301,
+    "regime_counts": {
+     "0": 3,
+     "1": 7,
+     "2": 16
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 26,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S1_cost_2.0x": {
+    "n": 26,
+    "wr": 0.4615,
+    "pf": 1.0125,
+    "exp_R": 0.0253,
+    "dd_pct_at_rung": 2.94,
+    "sr_per_trade": 0.0045,
+    "regime_counts": {
+     "0": 3,
+     "1": 7,
+     "2": 16
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 26,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S1_cost_3.0x": {
+    "n": 26,
+    "wr": 0.4615,
+    "pf": 0.9483,
+    "exp_R": -0.1089,
+    "dd_pct_at_rung": 3.06,
+    "sr_per_trade": -0.0193,
+    "regime_counts": {
+     "0": 3,
+     "1": 7,
+     "2": 16
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 26,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S2_slip_1.0bps": {
+    "n": 26,
+    "wr": 0.4615,
+    "pf": 0.9994,
+    "exp_R": -0.0012,
+    "dd_pct_at_rung": 2.96,
+    "sr_per_trade": -0.0002,
+    "regime_counts": {
+     "0": 3,
+     "1": 7,
+     "2": 16
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 26,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S2_slip_3.0bps": {
+    "n": 26,
+    "wr": 0.4615,
+    "pf": 0.8804,
+    "exp_R": -0.2617,
+    "dd_pct_at_rung": 3.19,
+    "sr_per_trade": -0.0465,
+    "regime_counts": {
+     "0": 3,
+     "1": 7,
+     "2": 16
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 26,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S3_gap5pct": {
+    "n": 23,
+    "wr": 0.5217,
+    "pf": 1.1821,
+    "exp_R": 0.3923,
+    "dd_pct_at_rung": 2.49,
+    "sr_per_trade": 0.064,
+    "regime_counts": {
+     "0": 4,
+     "1": 5,
+     "2": 14
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 23,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S4_latency_1bar": {
+    "n": 29,
+    "wr": 0.5517,
+    "pf": 1.5036,
+    "exp_R": 0.446,
+    "dd_pct_at_rung": 1.17,
+    "sr_per_trade": 0.1585,
+    "regime_counts": {
+     "0": 3,
+     "1": 7,
+     "2": 19
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 29,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "range": {
+      "n": 16,
+      "exp_R": -0.6441,
+      "pf": 0.6892
+     }
+    },
+    "hold": false,
+    "evaluable_segments": 1
+   },
+   "stress_hold_count": "1/8",
+   "regime_hold": false
+  },
+  "V10-017853": {
+   "track": "track_a",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "S0_base": {
+    "n": 187,
+    "wr": 0.5134,
+    "pf": 1.454,
+    "exp_R": 0.4696,
+    "dd_pct_at_rung": 6.75,
+    "sr_per_trade": 0.1354,
+    "regime_counts": {
+     "0": 37,
+     "1": 53,
+     "2": 97
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 187,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S1_cost_0.5x": {
+    "n": 187,
+    "wr": 0.5187,
+    "pf": 1.4807,
+    "exp_R": 0.4918,
+    "dd_pct_at_rung": 6.65,
+    "sr_per_trade": 0.1418,
+    "regime_counts": {
+     "0": 37,
+     "1": 53,
+     "2": 97
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 187,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S1_cost_2.0x": {
+    "n": 187,
+    "wr": 0.5027,
+    "pf": 1.4001,
+    "exp_R": 0.4235,
+    "dd_pct_at_rung": 6.96,
+    "sr_per_trade": 0.1221,
+    "regime_counts": {
+     "0": 37,
+     "1": 53,
+     "2": 97
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 187,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S1_cost_3.0x": {
+    "n": 187,
+    "wr": 0.5027,
+    "pf": 1.3462,
+    "exp_R": 0.3752,
+    "dd_pct_at_rung": 7.18,
+    "sr_per_trade": 0.1081,
+    "regime_counts": {
+     "0": 37,
+     "1": 53,
+     "2": 97
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 187,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S2_slip_1.0bps": {
+    "n": 187,
+    "wr": 0.492,
+    "pf": 1.3127,
+    "exp_R": 0.3437,
+    "dd_pct_at_rung": 7.36,
+    "sr_per_trade": 0.0991,
+    "regime_counts": {
+     "0": 37,
+     "1": 53,
+     "2": 97
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 187,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S2_slip_3.0bps": {
+    "n": 187,
+    "wr": 0.4439,
+    "pf": 1.0742,
+    "exp_R": 0.0919,
+    "dd_pct_at_rung": 8.59,
+    "sr_per_trade": 0.0265,
+    "regime_counts": {
+     "0": 37,
+     "1": 53,
+     "2": 97
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 187,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S3_gap5pct": {
+    "n": 172,
+    "wr": 0.5174,
+    "pf": 1.4388,
+    "exp_R": 0.4917,
+    "dd_pct_at_rung": 6.78,
+    "sr_per_trade": 0.133,
+    "regime_counts": {
+     "0": 35,
+     "1": 45,
+     "2": 92
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 172,
+     "3": 0
+    },
+    "hold": false
+   },
+   "S4_latency_1bar": {
+    "n": 281,
+    "wr": 0.5338,
+    "pf": 1.6617,
+    "exp_R": 0.4319,
+    "dd_pct_at_rung": 4.24,
+    "sr_per_trade": 0.1782,
+    "regime_counts": {
+     "0": 58,
+     "1": 87,
+     "2": 136
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 281,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "trend": {
+      "n": 53,
+      "exp_R": 0.8086,
+      "pf": 1.8105
+     },
+     "range": {
+      "n": 97,
+      "exp_R": 0.0022,
+      "pf": 1.0021
+     },
+     "mixed": {
+      "n": 37,
+      "exp_R": 1.2093,
+      "pf": 2.2363
+     }
+    },
+    "hold": true,
+    "evaluable_segments": 3
+   },
+   "stress_hold_count": "1/8",
+   "regime_hold": true
+  },
+  "V10-023912": {
+   "track": "track_e",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "S0_base": {
+    "n": 117,
+    "wr": 0.7692,
+    "pf": 8.6458,
+    "exp_R": 1.8007,
+    "dd_pct_at_rung": 0.9,
+    "sr_per_trade": 1.0814,
+    "regime_counts": {
+     "0": 2,
+     "1": 115,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 112,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S1_cost_0.5x": {
+    "n": 117,
+    "wr": 0.7692,
+    "pf": 8.7753,
+    "exp_R": 1.8125,
+    "dd_pct_at_rung": 0.9,
+    "sr_per_trade": 1.0881,
+    "regime_counts": {
+     "0": 2,
+     "1": 115,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 112,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S1_cost_2.0x": {
+    "n": 117,
+    "wr": 0.7692,
+    "pf": 8.3783,
+    "exp_R": 1.775,
+    "dd_pct_at_rung": 0.91,
+    "sr_per_trade": 1.0667,
+    "regime_counts": {
+     "0": 2,
+     "1": 115,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 112,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S1_cost_3.0x": {
+    "n": 117,
+    "wr": 0.7692,
+    "pf": 8.1007,
+    "exp_R": 1.7462,
+    "dd_pct_at_rung": 0.91,
+    "sr_per_trade": 1.0503,
+    "regime_counts": {
+     "0": 2,
+     "1": 115,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 112,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S2_slip_1.0bps": {
+    "n": 117,
+    "wr": 0.7692,
+    "pf": 8.5573,
+    "exp_R": 1.7928,
+    "dd_pct_at_rung": 0.9,
+    "sr_per_trade": 1.0769,
+    "regime_counts": {
+     "0": 2,
+     "1": 115,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 112,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S2_slip_3.0bps": {
+    "n": 117,
+    "wr": 0.7692,
+    "pf": 8.3839,
+    "exp_R": 1.777,
+    "dd_pct_at_rung": 0.91,
+    "sr_per_trade": 1.0679,
+    "regime_counts": {
+     "0": 2,
+     "1": 115,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 112,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S3_gap5pct": {
+    "n": 110,
+    "wr": 0.7545,
+    "pf": 7.971,
+    "exp_R": 1.7501,
+    "dd_pct_at_rung": 0.8,
+    "sr_per_trade": 1.0283,
+    "regime_counts": {
+     "0": 1,
+     "1": 109,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 104,
+     "3": 6
+    },
+    "hold": true
+   },
+   "S4_latency_1bar": {
+    "n": 117,
+    "wr": 0.5385,
+    "pf": 2.9147,
+    "exp_R": 0.9536,
+    "dd_pct_at_rung": 0.97,
+    "sr_per_trade": 0.4916,
+    "regime_counts": {
+     "0": 3,
+     "1": 114,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 0,
+     "1": 0,
+     "2": 105,
+     "3": 12
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "trend": {
+      "n": 115,
+      "exp_R": 1.7803,
+      "pf": 8.4296
+     }
+    },
+    "hold": true,
+    "evaluable_segments": 1
+   },
+   "stress_hold_count": "8/8",
+   "regime_hold": true
+  },
+  "V10-024378": {
+   "track": "track_e",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "S0_base": {
+    "n": 301,
+    "wr": 0.6445,
+    "pf": 4.4593,
+    "exp_R": 1.2347,
+    "dd_pct_at_rung": 2.81,
+    "sr_per_trade": 0.6817,
+    "regime_counts": {
+     "0": 5,
+     "1": 296,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 76,
+     "1": 69,
+     "2": 122,
+     "3": 34
+    },
+    "hold": true
+   },
+   "S1_cost_0.5x": {
+    "n": 301,
+    "wr": 0.6445,
+    "pf": 4.5457,
+    "exp_R": 1.2475,
+    "dd_pct_at_rung": 2.76,
+    "sr_per_trade": 0.6892,
+    "regime_counts": {
+     "0": 5,
+     "1": 296,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 76,
+     "1": 69,
+     "2": 122,
+     "3": 34
+    },
+    "hold": true
+   },
+   "S1_cost_2.0x": {
+    "n": 301,
+    "wr": 0.6379,
+    "pf": 4.2815,
+    "exp_R": 1.2064,
+    "dd_pct_at_rung": 2.9,
+    "sr_per_trade": 0.6656,
+    "regime_counts": {
+     "0": 5,
+     "1": 296,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 76,
+     "1": 69,
+     "2": 122,
+     "3": 34
+    },
+    "hold": true
+   },
+   "S1_cost_3.0x": {
+    "n": 301,
+    "wr": 0.6379,
+    "pf": 4.0987,
+    "exp_R": 1.1747,
+    "dd_pct_at_rung": 3.01,
+    "sr_per_trade": 0.6479,
+    "regime_counts": {
+     "0": 5,
+     "1": 296,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 76,
+     "1": 69,
+     "2": 122,
+     "3": 34
+    },
+    "hold": true
+   },
+   "S2_slip_1.0bps": {
+    "n": 301,
+    "wr": 0.6445,
+    "pf": 4.4062,
+    "exp_R": 1.2266,
+    "dd_pct_at_rung": 2.84,
+    "sr_per_trade": 0.6771,
+    "regime_counts": {
+     "0": 5,
+     "1": 296,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 76,
+     "1": 69,
+     "2": 122,
+     "3": 34
+    },
+    "hold": true
+   },
+   "S2_slip_3.0bps": {
+    "n": 301,
+    "wr": 0.6379,
+    "pf": 4.3025,
+    "exp_R": 1.2106,
+    "dd_pct_at_rung": 2.9,
+    "sr_per_trade": 0.6679,
+    "regime_counts": {
+     "0": 5,
+     "1": 296,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 76,
+     "1": 69,
+     "2": 122,
+     "3": 34
+    },
+    "hold": true
+   },
+   "S3_gap5pct": {
+    "n": 264,
+    "wr": 0.6439,
+    "pf": 4.7198,
+    "exp_R": 1.2687,
+    "dd_pct_at_rung": 2.42,
+    "sr_per_trade": 0.7068,
+    "regime_counts": {
+     "0": 3,
+     "1": 261,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 66,
+     "1": 51,
+     "2": 111,
+     "3": 36
+    },
+    "hold": true
+   },
+   "S4_latency_1bar": {
+    "n": 301,
+    "wr": 0.4751,
+    "pf": 2.1825,
+    "exp_R": 0.6653,
+    "dd_pct_at_rung": 1.58,
+    "sr_per_trade": 0.3496,
+    "regime_counts": {
+     "0": 7,
+     "1": 294,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 75,
+     "1": 62,
+     "2": 128,
+     "3": 36
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "trend": {
+      "n": 296,
+      "exp_R": 1.2187,
+      "pf": 4.3902
+     }
+    },
+    "hold": true,
+    "evaluable_segments": 1
+   },
+   "stress_hold_count": "8/8",
+   "regime_hold": true
+  },
+  "V10-005713": {
+   "track": "track_e",
+   "symbol": "XAUUSD",
+   "tf": "h4",
+   "S0_base": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.7628,
+    "exp_R": 1.7724,
+    "dd_pct_at_rung": 1.51,
+    "sr_per_trade": 0.9633,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 91
+    },
+    "session_counts": {
+     "0": 31,
+     "1": 16,
+     "2": 55,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S1_cost_0.5x": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.8202,
+    "exp_R": 1.779,
+    "dd_pct_at_rung": 1.5,
+    "sr_per_trade": 0.9668,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 91
+    },
+    "session_counts": {
+     "0": 31,
+     "1": 16,
+     "2": 55,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S1_cost_2.0x": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.6285,
+    "exp_R": 1.7555,
+    "dd_pct_at_rung": 1.53,
+    "sr_per_trade": 0.9551,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 91
+    },
+    "session_counts": {
+     "0": 31,
+     "1": 16,
+     "2": 55,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S1_cost_3.0x": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.47,
+    "exp_R": 1.7337,
+    "dd_pct_at_rung": 1.55,
+    "sr_per_trade": 0.9449,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 91
+    },
+    "session_counts": {
+     "0": 31,
+     "1": 16,
+     "2": 55,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S2_slip_1.0bps": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.5241,
+    "exp_R": 1.7463,
+    "dd_pct_at_rung": 1.55,
+    "sr_per_trade": 0.9484,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 91
+    },
+    "session_counts": {
+     "0": 31,
+     "1": 16,
+     "2": 55,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S2_slip_3.0bps": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.0835,
+    "exp_R": 1.6941,
+    "dd_pct_at_rung": 1.64,
+    "sr_per_trade": 0.9187,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 91
+    },
+    "session_counts": {
+     "0": 31,
+     "1": 16,
+     "2": 55,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S3_gap5pct": {
+    "n": 83,
+    "wr": 0.7349,
+    "pf": 8.1872,
+    "exp_R": 1.9277,
+    "dd_pct_at_rung": 0.91,
+    "sr_per_trade": 1.092,
+    "regime_counts": {
+     "0": 7,
+     "1": 0,
+     "2": 76
+    },
+    "session_counts": {
+     "0": 25,
+     "1": 14,
+     "2": 44,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S4_latency_1bar": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.7644,
+    "exp_R": 1.7724,
+    "dd_pct_at_rung": 1.41,
+    "sr_per_trade": 0.9634,
+    "regime_counts": {
+     "0": 20,
+     "1": 0,
+     "2": 82
+    },
+    "session_counts": {
+     "0": 33,
+     "1": 14,
+     "2": 55,
+     "3": 0
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "range": {
+      "n": 91,
+      "exp_R": 1.7573,
+      "pf": 6.6439
+     },
+     "mixed": {
+      "n": 11,
+      "exp_R": 1.8975,
+      "pf": 7.8713
+     }
+    },
+    "hold": true,
+    "evaluable_segments": 2
+   },
+   "stress_hold_count": "8/8",
+   "regime_hold": true
+  },
+  "V10-016567": {
+   "track": "track_e",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "S0_base": {
+    "n": 49,
+    "wr": 0.6327,
+    "pf": 4.5697,
+    "exp_R": 1.3266,
+    "dd_pct_at_rung": 0.8,
+    "sr_per_trade": 0.7122,
+    "regime_counts": {
+     "0": 1,
+     "1": 48,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 27,
+     "2": 9,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S1_cost_0.5x": {
+    "n": 49,
+    "wr": 0.6327,
+    "pf": 4.6112,
+    "exp_R": 1.3342,
+    "dd_pct_at_rung": 0.8,
+    "sr_per_trade": 0.7157,
+    "regime_counts": {
+     "0": 1,
+     "1": 48,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 27,
+     "2": 9,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S1_cost_2.0x": {
+    "n": 49,
+    "wr": 0.6327,
+    "pf": 4.4787,
+    "exp_R": 1.3088,
+    "dd_pct_at_rung": 0.81,
+    "sr_per_trade": 0.7041,
+    "regime_counts": {
+     "0": 1,
+     "1": 48,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 27,
+     "2": 9,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S1_cost_3.0x": {
+    "n": 49,
+    "wr": 0.6327,
+    "pf": 4.3775,
+    "exp_R": 1.2872,
+    "dd_pct_at_rung": 0.82,
+    "sr_per_trade": 0.6946,
+    "regime_counts": {
+     "0": 1,
+     "1": 48,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 27,
+     "2": 9,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S2_slip_1.0bps": {
+    "n": 49,
+    "wr": 0.6327,
+    "pf": 4.371,
+    "exp_R": 1.2925,
+    "dd_pct_at_rung": 0.83,
+    "sr_per_trade": 0.6948,
+    "regime_counts": {
+     "0": 1,
+     "1": 48,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 27,
+     "2": 9,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S2_slip_3.0bps": {
+    "n": 49,
+    "wr": 0.6327,
+    "pf": 4.008,
+    "exp_R": 1.2241,
+    "dd_pct_at_rung": 0.87,
+    "sr_per_trade": 0.66,
+    "regime_counts": {
+     "0": 1,
+     "1": 48,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 27,
+     "2": 9,
+     "3": 5
+    },
+    "hold": true
+   },
+   "S3_gap5pct": {
+    "n": 45,
+    "wr": 0.6,
+    "pf": 3.8673,
+    "exp_R": 1.1628,
+    "dd_pct_at_rung": 0.8,
+    "sr_per_trade": 0.6181,
+    "regime_counts": {
+     "0": 1,
+     "1": 44,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 24,
+     "2": 9,
+     "3": 4
+    },
+    "hold": true
+   },
+   "S4_latency_1bar": {
+    "n": 49,
+    "wr": 0.449,
+    "pf": 2.2625,
+    "exp_R": 0.7169,
+    "dd_pct_at_rung": 1.02,
+    "sr_per_trade": 0.3678,
+    "regime_counts": {
+     "0": 1,
+     "1": 48,
+     "2": 0
+    },
+    "session_counts": {
+     "0": 8,
+     "1": 25,
+     "2": 10,
+     "3": 6
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "trend": {
+      "n": 48,
+      "exp_R": 1.3756,
+      "pf": 4.8424
+     }
+    },
+    "hold": true,
+    "evaluable_segments": 1
+   },
+   "stress_hold_count": "8/8",
+   "regime_hold": true
+  },
+  "V10-002209": {
+   "track": "track_e",
+   "symbol": "XAUUSD",
+   "tf": "m30",
+   "S0_base": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.3553,
+    "exp_R": 0.9283,
+    "dd_pct_at_rung": 1.44,
+    "sr_per_trade": 0.3114,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 52
+    },
+    "session_counts": {
+     "0": 18,
+     "1": 19,
+     "2": 18,
+     "3": 8
+    },
+    "hold": true
+   },
+   "S1_cost_0.5x": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.3909,
+    "exp_R": 0.9431,
+    "dd_pct_at_rung": 1.41,
+    "sr_per_trade": 0.3164,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 52
+    },
+    "session_counts": {
+     "0": 18,
+     "1": 19,
+     "2": 18,
+     "3": 8
+    },
+    "hold": true
+   },
+   "S1_cost_2.0x": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.2832,
+    "exp_R": 0.8972,
+    "dd_pct_at_rung": 1.49,
+    "sr_per_trade": 0.3011,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 52
+    },
+    "session_counts": {
+     "0": 18,
+     "1": 19,
+     "2": 18,
+     "3": 8
+    },
+    "hold": true
+   },
+   "S1_cost_3.0x": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.2102,
+    "exp_R": 0.8642,
+    "dd_pct_at_rung": 1.54,
+    "sr_per_trade": 0.2901,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 52
+    },
+    "session_counts": {
+     "0": 18,
+     "1": 19,
+     "2": 18,
+     "3": 8
+    },
+    "hold": true
+   },
+   "S2_slip_1.0bps": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.1798,
+    "exp_R": 0.8499,
+    "dd_pct_at_rung": 1.57,
+    "sr_per_trade": 0.2851,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 52
+    },
+    "session_counts": {
+     "0": 18,
+     "1": 19,
+     "2": 18,
+     "3": 8
+    },
+    "hold": true
+   },
+   "S2_slip_3.0bps": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 1.876,
+    "exp_R": 0.6931,
+    "dd_pct_at_rung": 1.84,
+    "sr_per_trade": 0.2325,
+    "regime_counts": {
+     "0": 11,
+     "1": 0,
+     "2": 52
+    },
+    "session_counts": {
+     "0": 18,
+     "1": 19,
+     "2": 18,
+     "3": 8
+    },
+    "hold": true
+   },
+   "S3_gap5pct": {
+    "n": 66,
+    "wr": 0.6061,
+    "pf": 2.7214,
+    "exp_R": 1.0826,
+    "dd_pct_at_rung": 1.11,
+    "sr_per_trade": 0.3631,
+    "regime_counts": {
+     "0": 15,
+     "1": 0,
+     "2": 51
+    },
+    "session_counts": {
+     "0": 19,
+     "1": 20,
+     "2": 18,
+     "3": 9
+    },
+    "hold": true
+   },
+   "S4_latency_1bar": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 1.9094,
+    "exp_R": 0.5854,
+    "dd_pct_at_rung": 1.22,
+    "sr_per_trade": 0.2542,
+    "regime_counts": {
+     "0": 22,
+     "1": 0,
+     "2": 41
+    },
+    "session_counts": {
+     "0": 17,
+     "1": 17,
+     "2": 21,
+     "3": 8
+    },
+    "hold": true
+   },
+   "S5_regime_split": {
+    "segments": {
+     "range": {
+      "n": 52,
+      "exp_R": 1.2104,
+      "pf": 3.0388
+     },
+     "mixed": {
+      "n": 11,
+      "exp_R": -0.405,
+      "pf": 0.6372
+     }
+    },
+    "hold": false,
+    "evaluable_segments": 2
+   },
+   "stress_hold_count": "8/8",
+   "regime_hold": false
+  }
+ }
+}
