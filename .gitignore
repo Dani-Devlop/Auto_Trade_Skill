@@ -60,3 +60,8 @@ collector.log
 pusher.log
 forward_service.log
 bridge.log
+data/forward/bars
+data/forward/context
+data/forward/trades
+data/forward/broker
+data/forward/mt5
