@@ -1,0 +1,462 @@
+{
+ "generated_utc": "2026-12-17T21:48:39Z",
+ "mission": "AC2 deepen mining (owner word DEEPEN SCIENCE)",
+ "n_declared": 10,
+ "family_frozen_before_eval": true,
+ "multi_tf_class": "EXHAUSTED \u2014 AB2 tried HTF-slope overlays on ALL 24 counted bases (family d806332); sole survivor V10-017853 = Track L2, enqueued AC1 2026-12-17T21:35:08Z; no new multi-TF hypothesis on counted bases (structural negative, disclosed)",
+ "gate_frozen": "filt.n>=50 AND filt.pf>=1.5 AND filt.pf>=1.2*base.pf AND filt.dd<=15 AND cost2x.pf>=1.5 AND cost2x.expR>0 AND shuffle.pf<filt.pf AND p_t<=0.05 AND BH_reject (alpha .05)",
+ "shuffle_seed": 1234,
+ "theta_grid": [
+  0.5,
+  0.55,
+  0.6
+ ],
+ "train_cov_min": 0.3,
+ "purge_bars": 64,
+ "trials": [
+  {
+   "id": "M1",
+   "class": "regime",
+   "base": "V10-017853",
+   "base_symbol": "XAUUSD",
+   "base_tf": "m15",
+   "base_oos": {
+    "n": 187,
+    "wr": 0.5134,
+    "pf": 1.454,
+    "exp_R": 0.4696,
+    "dd_pct_at_rung": 6.75
+   },
+   "filt_oos": {
+    "n": 53,
+    "wr": 0.6038,
+    "pf": 1.8105,
+    "exp_R": 0.8086,
+    "dd_pct_at_rung": 2.6
+   },
+   "pvalue_t": 0.052199,
+   "legs": {
+    "cost2x": {
+     "n": 53,
+     "wr": 0.5849,
+     "pf": 1.7438,
+     "exp_R": 0.7588,
+     "dd_pct_at_rung": 2.64
+    },
+    "shuffle": {
+     "n": 53,
+     "wr": 0.5849,
+     "pf": 2.4224,
+     "exp_R": 0.9732,
+     "dd_pct_at_rung": 1.06
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": false
+  },
+  {
+   "id": "M2",
+   "class": "regime",
+   "base": "V10-022226",
+   "base_symbol": "XAUUSD",
+   "base_tf": "h4",
+   "base_oos": {
+    "n": 83,
+    "wr": 0.6145,
+    "pf": 3.157,
+    "exp_R": 0.8362,
+    "dd_pct_at_rung": 0.7
+   },
+   "filt_oos": {
+    "n": 53,
+    "wr": 0.5472,
+    "pf": 2.396,
+    "exp_R": 0.6351,
+    "dd_pct_at_rung": 1.4
+   },
+   "pvalue_t": 0.000969,
+   "legs": {
+    "cost2x": {
+     "n": 53,
+     "wr": 0.5472,
+     "pf": 2.3634,
+     "exp_R": 0.6241,
+     "dd_pct_at_rung": 1.4
+    },
+    "shuffle": {
+     "n": 53,
+     "wr": 0.6038,
+     "pf": 3.0207,
+     "exp_R": 0.8048,
+     "dd_pct_at_rung": 1.0
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  },
+  {
+   "id": "M3",
+   "class": "regime",
+   "base": "V10-002209",
+   "base_symbol": "XAUUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.3553,
+    "exp_R": 0.9283,
+    "dd_pct_at_rung": 1.44
+   },
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.5577,
+    "pf": 3.0388,
+    "exp_R": 1.2104,
+    "dd_pct_at_rung": 0.94
+   },
+   "pvalue_t": 0.001823,
+   "legs": {
+    "cost2x": {
+     "n": 52,
+     "wr": 0.5577,
+     "pf": 2.9363,
+     "exp_R": 1.1779,
+     "dd_pct_at_rung": 0.98
+    },
+    "shuffle": {
+     "n": 52,
+     "wr": 0.6154,
+     "pf": 2.89,
+     "exp_R": 1.1339,
+     "dd_pct_at_rung": 0.99
+    }
+   },
+   "gate_pass": true,
+   "bh_reject": true
+  },
+  {
+   "id": "M4",
+   "class": "regime",
+   "base": "V10-024378",
+   "base_symbol": "XAGUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 301,
+    "wr": 0.6445,
+    "pf": 4.4593,
+    "exp_R": 1.2347,
+    "dd_pct_at_rung": 2.81
+   },
+   "filt_oos": {
+    "n": 296,
+    "wr": 0.6419,
+    "pf": 4.3902,
+    "exp_R": 1.2187,
+    "dd_pct_at_rung": 2.71
+   },
+   "pvalue_t": 0.0,
+   "legs": {
+    "cost2x": {
+     "n": 296,
+     "wr": 0.6351,
+     "pf": 4.2147,
+     "exp_R": 1.1904,
+     "dd_pct_at_rung": 2.8
+    },
+    "shuffle": {
+     "n": 296,
+     "wr": 0.6419,
+     "pf": 4.4118,
+     "exp_R": 1.2265,
+     "dd_pct_at_rung": 2.71
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  },
+  {
+   "id": "M5",
+   "class": "session",
+   "base": "V10-017853",
+   "base_symbol": "XAUUSD",
+   "base_tf": "m15",
+   "base_oos": {
+    "n": 187,
+    "wr": 0.5134,
+    "pf": 1.454,
+    "exp_R": 0.4696,
+    "dd_pct_at_rung": 6.75
+   },
+   "filt_oos": {
+    "n": 187,
+    "wr": 0.5134,
+    "pf": 1.454,
+    "exp_R": 0.4696,
+    "dd_pct_at_rung": 6.75
+   },
+   "pvalue_t": 0.032045,
+   "legs": {
+    "cost2x": {
+     "n": 187,
+     "wr": 0.5027,
+     "pf": 1.4001,
+     "exp_R": 0.4235,
+     "dd_pct_at_rung": 6.96
+    },
+    "shuffle": {
+     "n": 187,
+     "wr": 0.5134,
+     "pf": 1.454,
+     "exp_R": 0.4696,
+     "dd_pct_at_rung": 6.75
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  },
+  {
+   "id": "M6",
+   "class": "session",
+   "base": "V10-022206",
+   "base_symbol": "CHFJPY",
+   "base_tf": "m15",
+   "base_oos": {
+    "n": 85,
+    "wr": 0.2706,
+    "pf": 0.6865,
+    "exp_R": -0.2403,
+    "dd_pct_at_rung": 3.52
+   },
+   "filt_oos": {
+    "n": 85,
+    "wr": 0.2706,
+    "pf": 0.6865,
+    "exp_R": -0.2403,
+    "dd_pct_at_rung": 3.52
+   },
+   "pvalue_t": 0.048365,
+   "legs": {
+    "cost2x": {
+     "n": 85,
+     "wr": 0.2706,
+     "pf": 0.6263,
+     "exp_R": -0.3043,
+     "dd_pct_at_rung": 3.88
+    },
+    "shuffle": {
+     "n": 85,
+     "wr": 0.2706,
+     "pf": 0.6865,
+     "exp_R": -0.2403,
+     "dd_pct_at_rung": 3.52
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": false
+  },
+  {
+   "id": "M7",
+   "class": "altdata",
+   "base": "V10-024378",
+   "base_symbol": "XAGUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 301,
+    "wr": 0.6445,
+    "pf": 4.4593,
+    "exp_R": 1.2347,
+    "dd_pct_at_rung": 2.81
+   },
+   "filt_oos": {
+    "n": 110,
+    "wr": 0.7182,
+    "pf": 5.3889,
+    "exp_R": 1.2828,
+    "dd_pct_at_rung": 1.55
+   },
+   "pvalue_t": 0.0,
+   "legs": {
+    "cost2x": {
+     "n": 110,
+     "wr": 0.7,
+     "pf": 5.1059,
+     "exp_R": 1.247,
+     "dd_pct_at_rung": 1.62
+    },
+    "shuffle": {
+     "n": 110,
+     "wr": 0.6455,
+     "pf": 4.3742,
+     "exp_R": 1.2078,
+     "dd_pct_at_rung": 1.24
+    }
+   },
+   "gate_pass": true,
+   "bh_reject": true
+  },
+  {
+   "id": "M8",
+   "class": "altdata",
+   "base": "V10-023912",
+   "base_symbol": "XAGUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 117,
+    "wr": 0.7692,
+    "pf": 8.6458,
+    "exp_R": 1.8007,
+    "dd_pct_at_rung": 0.9
+   },
+   "filt_oos": {
+    "n": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "dd_pct_at_rung": null
+   },
+   "legs": {},
+   "gate_pass": false
+  },
+  {
+   "id": "M9",
+   "class": "metalabel",
+   "base": "V10-024378",
+   "base_symbol": "XAGUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 301,
+    "wr": 0.6445,
+    "pf": 4.4593,
+    "exp_R": 1.2347,
+    "dd_pct_at_rung": 2.81
+   },
+   "theta": 0.55,
+   "train_wr_at_theta": 0.5696,
+   "train_coverage": 0.3271,
+   "n_train": 483,
+   "weights_pinned": [
+    0.048682,
+    -0.222005,
+    0.477561,
+    0.200824,
+    -0.028956
+   ],
+   "mu_pinned": [
+    0.994824,
+    0.42098,
+    1.074301,
+    0.991718,
+    0.706241
+   ],
+   "sd_pinned": [
+    0.050608,
+    0.311429,
+    0.210776,
+    0.128431,
+    0.149453
+   ],
+   "filt_oos": {
+    "n": 99,
+    "wr": 0.697,
+    "pf": 4.6504,
+    "exp_R": 1.094,
+    "dd_pct_at_rung": 1.43
+   },
+   "pvalue_t": 0.0,
+   "legs": {
+    "cost2x": {
+     "n": 99,
+     "wr": 0.6768,
+     "pf": 4.5196,
+     "exp_R": 1.0699,
+     "dd_pct_at_rung": 1.44
+    },
+    "shuffle": {
+     "n": 99,
+     "wr": 0.6364,
+     "pf": 4.2791,
+     "exp_R": 1.2013,
+     "dd_pct_at_rung": 1.15
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  },
+  {
+   "id": "M10",
+   "class": "metalabel",
+   "base": "V10-016567",
+   "base_symbol": "XAUUSD",
+   "base_tf": "m15",
+   "base_oos": {
+    "n": 49,
+    "wr": 0.6327,
+    "pf": 4.5697,
+    "exp_R": 1.3266,
+    "dd_pct_at_rung": 0.8
+   },
+   "theta": 0.5,
+   "train_wr_at_theta": 0.4848,
+   "train_coverage": 0.5323,
+   "n_train": 124,
+   "weights_pinned": [
+    0.0,
+    -0.17614,
+    0.139633,
+    0.060767,
+    0.12349
+   ],
+   "mu_pinned": [
+    1.0,
+    0.384409,
+    1.022185,
+    0.629032,
+    0.658282
+   ],
+   "sd_pinned": [
+    0.0,
+    0.338784,
+    0.248603,
+    0.777379,
+    0.12581
+   ],
+   "filt_oos": {
+    "n": 24,
+    "wr": 0.75,
+    "pf": 7.9557,
+    "exp_R": 1.7584,
+    "dd_pct_at_rung": 0.2
+   },
+   "pvalue_t": 0.0,
+   "legs": {
+    "cost2x": {
+     "n": 24,
+     "wr": 0.75,
+     "pf": 7.7992,
+     "exp_R": 1.7399,
+     "dd_pct_at_rung": 0.2
+    },
+    "shuffle": {
+     "n": 24,
+     "wr": 0.6667,
+     "pf": 5.0719,
+     "exp_R": 1.3706,
+     "dd_pct_at_rung": 0.6
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  }
+ ],
+ "survivors": [
+  "M3",
+  "M7"
+ ],
+ "bh": {
+  "n_tests": 9,
+  "bh_rejected_rank": 7
+ },
+ "n_survivors": 2,
+ "enqueue_rule": "owner conditional 'enqueue if gate pass' (v36 message): each survivor gets a NEW pre-reg doc (Track M/N/..., R13) + executor enqueue patch with lesson-26 UNBOUND->observed bind; enqueue = PAPER accrual only, pass-set=0, NO promotion (R25)",
+ "runtime_s": 4.5
+}

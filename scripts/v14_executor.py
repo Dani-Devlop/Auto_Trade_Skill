@@ -187,6 +187,37 @@ TRACK_L2_IDS = ["TRACKL2-001-HTF-XAUUSD"]
 TRACK_L2_FORWARD_START_UTC = "2026-12-17T21:35:08Z"  # v36 AC1 bind: first post-patch cycle observed verbatim in device executor.log at 21:35:08Z ("51 scenarios (A 3 / B 14 / E 5 / F 5 / G 2 / K 2 / H34 1 / L2 1 / C 18) ... l2_bound=UNBOUND"; lesson-26 mechanical bind, Track E/F/G/K/H34 precedent)
 TRACK_L2_FWD_START = (calendar.timegm(time.strptime(TRACK_L2_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_L2_FORWARD_START_UTC else None)
+# v36 AC2 ENQUEUE TRACK M + N (owner conditional "enqueue if gate pass", 2026-12-18;
+# terms per docs/preregistration/trackM_range_xau_v36.md + trackN_cot_xag_v36.md; mining
+# artifact data/battery/v36_ac2_mine.json, family N=10 frozen before evaluation, BH
+# rejected rank 7/9).
+# Track M = range-ADX variant on registry cell V10-002209 (breakout_pullback__p1__be1r_t__long,
+# XAUUSD m30, session all, regime range — registry mask STAYS): at entry bar require the
+# frozen ADX class reg==2 (ADX14<20, same classification as Tracks G/H34/AB4); ADX NaN
+# = dropped (conservative). Gate evidence: filt OOS PF 3.0388 n=52 vs base 2.3553 n=63,
+# p_t 0.001823, BH-reject TRUE, cost2x + shuffle legs pass.
+# Track N = COT z-alignment gate on registry cell V10-024378 (trend_3rules__p1__R3__long,
+# XAGUSD m30): intel_gate none -> CGATE (the ENGINE's existing gate, semantics verbatim
+# from vb.gate_filter: keep iff side*z(contract at entry)>0; missing COT = dropped).
+# Gate evidence: gated OOS PF 5.3889 n=110 vs base 4.4593 n=301, p_t 0.0, BH-reject TRUE.
+# Scenario objects = registry entries COPIED VERBATIM with ONLY the id changed (N also
+# sets intel_gate=CGATE — the pre-registered change). Own counters track_m_/track_n_
+# trades_forward; own forward_start UNBOUND (count 0) until the first post-patch cycle
+# is observed verbatim in executor.log and committed (lesson-26 mechanical bind, Track
+# E/F/G/K/H34/L2 precedent). Never retroactive; never summed with the historical
+# 8,125,655 replays; FULL B6 bar + n>=30/cell verdict gate + C3 PBO-aware gate + R14
+# rider UNCHANGED; verdict path P1 SPRT (bounds +3.466/-1.585, min-n30, DD-breach=reject,
+# sigma default 3.0) UNCHANGED; entry-side only (R15).
+TRACK_M_BASE_ID = "V10-002209"
+TRACK_M_IDS = ["TRACKM-001-RNG2-XAUUSD"]
+TRACK_M_FORWARD_START_UTC = None  # UNBOUND (lesson-26 mechanical bind)
+TRACK_M_FWD_START = (calendar.timegm(time.strptime(TRACK_M_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_M_FORWARD_START_UTC else None)
+TRACK_N_BASE_ID = "V10-024378"
+TRACK_N_IDS = ["TRACKN-001-COT-XAGUSD"]
+TRACK_N_FORWARD_START_UTC = None  # UNBOUND (lesson-26 mechanical bind)
+TRACK_N_FWD_START = (calendar.timegm(time.strptime(TRACK_N_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_N_FORWARD_START_UTC else None)
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
                 "sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
                 "round_number_fade__p0__be1r_t__long"]
@@ -461,6 +492,39 @@ def _track_l2_scenarios() -> list[dict]:
     return out
 
 
+def _track_m_scenarios() -> list[dict]:
+    """v36 AC2: Track M scenario = registry entry of V10-002209 copied VERBATIM with
+    ONLY the id changed (trackM_range_xau_v36.md; the ADX<20 entry filter is applied
+    in the cycle loop below; registry regime mask unchanged)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    base = reg.get(TRACK_M_BASE_ID)
+    out = []
+    if base is None:
+        log("TRACK M base %s MISSING from registry - cell skipped (verbatim)" % TRACK_M_BASE_ID)
+        return out
+    scen = dict(base)
+    scen["id"] = TRACK_M_IDS[0]
+    out.append(scen)
+    return out
+
+
+def _track_n_scenarios() -> list[dict]:
+    """v36 AC2: Track N scenario = registry entry of V10-024378 copied VERBATIM with
+    ONLY the id changed AND intel_gate none -> CGATE (trackN_cot_xag_v36.md; the CGATE
+    is the ENGINE's registered gate applied by vb.gate_filter — no custom code)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    base = reg.get(TRACK_N_BASE_ID)
+    out = []
+    if base is None:
+        log("TRACK N base %s MISSING from registry - cell skipped (verbatim)" % TRACK_N_BASE_ID)
+        return out
+    scen = dict(base)
+    scen["id"] = TRACK_N_IDS[0]
+    scen["intel_gate"] = "CGATE"  # the ONLY semantic change (pre-registered)
+    out.append(scen)
+    return out
+
+
 def _track_f_scenarios() -> list[dict]:
     """v31 F4: build the 5 Track F scenario objects from the registry family defs
     EXACTLY as v28_d2_mining.py built base_scen (session=all regime=all intel_gate=none,
@@ -490,7 +554,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     and its trades would land in both the track_b and track_c pools."""
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
-                       "track_c": []}
+                       "track_m": [], "track_n": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     for sid in TRACK_A_IDS:
@@ -521,6 +585,12 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_l2 in _track_l2_scenarios():  # v36 AC1 (own forward_start; own counters namespace)
         if scen_l2["id"] not in seen:
             scens.append(scen_l2); meta["track_l2"].append(scen_l2["id"]); seen.add(scen_l2["id"])
+    for scen_m in _track_m_scenarios():  # v36 AC2 (own forward_start; own counters namespace)
+        if scen_m["id"] not in seen:
+            scens.append(scen_m); meta["track_m"].append(scen_m["id"]); seen.add(scen_m["id"])
+    for scen_n in _track_n_scenarios():  # v36 AC2 (own forward_start; own counters namespace)
+        if scen_n["id"] not in seen:
+            scens.append(scen_n); meta["track_n"].append(scen_n["id"]); seen.add(scen_n["id"])
     for fam in TRACK_C_FAMS:
         for s in reg.values():
             if s["id"] in seen:
@@ -632,19 +702,21 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
-           len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_c"]),
+           len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
+           len(meta["track_n"]), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
            TRACK_K_FORWARD_START_UTC or "UNBOUND", TRACK_H34_FORWARD_START_UTC or "UNBOUND",
-           TRACK_L2_FORWARD_START_UTC or "UNBOUND"))
+           TRACK_L2_FORWARD_START_UTC or "UNBOUND", TRACK_M_FORWARD_START_UTC or "UNBOUND",
+           TRACK_N_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
     pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
              "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
-             "track_c": []}  # track -> (sid, sym, A)
+             "track_m": [], "track_n": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
     track_f_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track F ledger)
@@ -652,6 +724,8 @@ def main() -> int:
     track_k_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track K ledger, v34.1)
     track_h34_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track H34 ledger, v34.1)
     track_l2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track L2 ledger, v36 AC1)
+    track_m_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track M ledger, v36 AC2)
+    track_n_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track N ledger, v36 AC2)
     series_cache: dict = {}
     done_sigs = set()
     for scen in scens:
@@ -772,6 +846,38 @@ def main() -> int:
             l2_raw_fwd = len(trades)
             trades = kept
             l2_fwd_trades = len(trades)
+        m_bound_row = None
+        if scen["id"] in TRACK_M_IDS:  # v36 AC2: bound Track M to OWN forward_start
+            if TRACK_M_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                m_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_M_FWD_START]
+                m_bound_row = True
+            # range-ADX RULE filter (FROZEN pre-reg): keep ONLY entry bars with the frozen
+            # ADX class reg==2 (ADX14<20, same classification as Tracks G/H34/AB4);
+            # ADX NaN = dropped (conservative, disclosed); entry-side only (R15)
+            kept = []
+            for t in trades:
+                i = int(np.searchsorted(s["ts"], t[0]))
+                i = min(i, s["n"] - 1)
+                adx = ind["adx14"][i]
+                if np.isfinite(adx) and adx < 20.0:
+                    kept.append(t)
+            m_raw_fwd = len(trades)
+            trades = kept
+            m_fwd_trades = len(trades)
+        # Track N (v36 AC2): CGATE is applied by vb.gate_filter via the scenario's
+        # intel_gate=CGATE (engine semantics verbatim) — only the OWN bind applies here.
+        n_bound_row = None
+        if scen["id"] in TRACK_N_IDS:  # v36 AC2: bound Track N to OWN forward_start
+            if TRACK_N_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                n_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_N_FWD_START]
+                n_bound_row = True
+            n_fwd_trades = len(trades)
         m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=len(trades) >= 30)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
@@ -808,6 +914,17 @@ def main() -> int:
             m["track_l2_overlay"] = "v36 h1 ema50 slope sign==+1 at entry (trackL2_htfalign_v35.md, frozen)"
             m["trades_forward_since_bind"] = l2_fwd_trades
             m["trades_forward_raw_pre_overlay"] = l2_raw_fwd
+        if scen["id"] in TRACK_M_IDS:
+            m["track_m_bound"] = m_bound_row
+            m["track_m_forward_start_utc"] = TRACK_M_FORWARD_START_UTC or None
+            m["track_m_filter"] = "v36 entry ADX class reg==2 (ADX14<20) frozen (trackM_range_xau_v36.md)"
+            m["trades_forward_since_bind"] = m_fwd_trades
+            m["trades_forward_raw_pre_filter"] = m_raw_fwd
+        if scen["id"] in TRACK_N_IDS:
+            m["track_n_bound"] = n_bound_row
+            m["track_n_forward_start_utc"] = TRACK_N_FORWARD_START_UTC or None
+            m["track_n_gate"] = "v36 intel_gate CGATE (engine semantics, trackN_cot_xag_v36.md)"
+            m["trades_forward_since_bind"] = n_fwd_trades
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
@@ -823,6 +940,10 @@ def main() -> int:
             track_h34_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_L2_IDS:
             track_l2_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_M_IDS:
+            track_m_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_N_IDS:
+            track_n_fwd[scen["id"]] = len(trades)
         cells_fh.write(json.dumps(row) + "\n")
         if m.get("n") and m.get("trades_file") and len(trades):
             A = np.load(vb.TRADES / m["trades_file"])["trades"]
@@ -833,7 +954,9 @@ def main() -> int:
                      "track_g" if scen["id"] in TRACK_G_IDS else
                      "track_k" if scen["id"] in TRACK_K_IDS else
                      "track_h34" if scen["id"] in TRACK_H34_IDS else
-                     "track_l2" if scen["id"] in TRACK_L2_IDS else "track_c")
+                     "track_l2" if scen["id"] in TRACK_L2_IDS else
+                     "track_m" if scen["id"] in TRACK_M_IDS else
+                     "track_n" if scen["id"] in TRACK_N_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -899,6 +1022,28 @@ def main() -> int:
     out["track_l2_trades_forward"] = int(sum(track_l2_fwd.values()))
     out["track_l2_cells_forward"] = dict(track_l2_fwd)
     out["track_l2_bound_utc"] = TRACK_L2_FORWARD_START_UTC or None
+    out["track_m_trades_forward"] = int(sum(track_m_fwd.values()))
+    out["track_m_cells_forward"] = dict(track_m_fwd)
+    out["track_m_bound_utc"] = TRACK_M_FORWARD_START_UTC or None
+    out["track_m_note"] = ("Track M cell (v36 AC2 ENQUEUE, owner conditional 'enqueue if gate "
+                            "pass'): range-ADX variant on registry cell V10-002209 (XAUUSD m30 "
+                            "breakout_pullback) per trackM_range_xau_v36.md; entry filter FROZEN "
+                            "(ADX14<20, NaN dropped), no learned weights, entry-side only (R15); "
+                            "own forward_start UNBOUND until first post-patch cycle observed "
+                            "verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 "
+                            "PBO-aware gate + R14 rider UNCHANGED; never summed with historical "
+                            "8,125,655")
+    out["track_n_trades_forward"] = int(sum(track_n_fwd.values()))
+    out["track_n_cells_forward"] = dict(track_n_fwd)
+    out["track_n_bound_utc"] = TRACK_N_FORWARD_START_UTC or None
+    out["track_n_note"] = ("Track N cell (v36 AC2 ENQUEUE, owner conditional 'enqueue if gate "
+                            "pass'): COT z-alignment gate on registry cell V10-024378 (XAGUSD m30 "
+                            "trend_3rules) per trackN_cot_xag_v36.md; intel_gate none->CGATE (ENGINE "
+                            "semantics verbatim: keep iff side*z>0 at entry, missing COT dropped); "
+                            "entry-side only (R15); own forward_start UNBOUND until first post-patch "
+                            "cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 "
+                            "bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with "
+                            "historical 8,125,655")
     out["track_l2_note"] = ("Track L2 cell (v36 AC1 ENQUEUE, owner word ENQUEUE TRACK L2): HTF h1 "
                             "EMA50-slope-confirmation variant on registry cell V10-017853 (XAUUSD "
                             "m15) per trackL2_htfalign_v35.md; overlay FROZEN (slope sign==+1 at "

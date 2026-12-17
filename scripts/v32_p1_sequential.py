@@ -39,10 +39,14 @@ TG = counters.get("track_g_cells_forward") or {}
 FAMS = {"V10-017850", "V10-017900", "V10-017853"}
 TC = set((counters.get("scenarios_meta") or {}).get("track_c") or [])
 TL = set((counters.get("scenarios_meta") or {}).get("track_l2") or [])  # v36 AC1
+TM = set((counters.get("scenarios_meta") or {}).get("track_m") or [])  # v36 AC2
+TN = set((counters.get("scenarios_meta") or {}).get("track_n") or [])  # v36 AC2
 
 
 def track_of(sc):
     if sc in TL: return "track_l2"  # v36 AC1 (checked BEFORE the FAMS catch: TRACKL2 id is not in FAMS, but L2 bind differs from A)
+    if sc in TM: return "track_m"  # v36 AC2
+    if sc in TN: return "track_n"  # v36 AC2
     if sc in TF: return "track_f"
     if sc in TG: return "track_g"
     if sc in TE: return "track_e"
@@ -110,7 +114,7 @@ for sc, r in sorted(last.items()):
          "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"}
     status["cells"].append(c)
 
-for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_l2"):
+for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_l2", "track_m", "track_n"):
     cc = [c for c in status["cells"] if c["track"] == tr]
     status["track_status"][tr] = {
         "n_cells": len(cc),
