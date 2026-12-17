@@ -1,0 +1,155 @@
+{
+ "generated_utc": "2026-12-17T21:11:00Z",
+ "mission": "AB5 capital allocation optimization (v35.1 2Z.1)",
+ "candidates": [
+  "G_pooled_XAU",
+  "G_pooled_XAG",
+  "K1_short_XAU",
+  "H34_regdiv_XAG"
+ ],
+ "candidate_metrics": {
+  "G_pooled_XAU": {
+   "n": 479,
+   "wr": 0.6117,
+   "pf": 2.2754,
+   "exp_R": 1.0539,
+   "dd_pct_at_rung": 5.73
+  },
+  "G_pooled_XAG": {
+   "n": 497,
+   "wr": 0.6579,
+   "pf": 2.2048,
+   "exp_R": 1.1329,
+   "dd_pct_at_rung": 9.04
+  },
+  "K1_short_XAU": {
+   "n": 544,
+   "wr": 0.5349,
+   "pf": 1.6198,
+   "exp_R": 0.7368,
+   "dd_pct_at_rung": 10.55
+  },
+  "H34_regdiv_XAG": {
+   "n": 75,
+   "wr": 0.6667,
+   "pf": 2.2489,
+   "exp_R": 0.4647,
+   "dd_pct_at_rung": 1.02
+  }
+ },
+ "pairwise_daily_rho": {
+  "G_pooled_XAU|G_pooled_XAG": 0.143,
+  "G_pooled_XAU|K1_short_XAU": -0.064,
+  "G_pooled_XAU|H34_regdiv_XAG": 0.08,
+  "G_pooled_XAG|K1_short_XAU": -0.055,
+  "G_pooled_XAG|H34_regdiv_XAG": 0.147,
+  "K1_short_XAU|H34_regdiv_XAG": -0.063
+ },
+ "common_days": 156,
+ "frozen": {
+  "step": 0.05,
+  "cap": 0.45,
+  "topk": 50,
+  "rung": 0.001,
+  "n_paths": 20000,
+  "seed": 20261218,
+  "constraints": "w>=0, sum=1, w<=0.45, chrono DD<=15%, ruin<1% (both legs)"
+ },
+ "stage1_feasible": 633,
+ "stage2_passing": 50,
+ "baselines": {
+  "equal_risk": {
+   "weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "daily_sharpe": 0.3685,
+   "chrono_dd_pct": 1.906,
+   "ruin": {
+    "p_dd_ge_15pct": 0.0,
+    "p_eq_le_90pct": 0.0,
+    "mdd_p50_pct": 1.95,
+    "final_p05": 1.2734
+   },
+   "tail": {
+    "var95_R": -5.276,
+    "cvar95_R": -7.299,
+    "var99_R": -8.212,
+    "cvar99_R": -9.125
+   }
+  },
+  "inverse_dd": {
+   "weights": [
+    0.1283,
+    0.0813,
+    0.0697,
+    0.7207
+   ],
+   "daily_sharpe": 0.3914,
+   "chrono_dd_pct": 0.827,
+   "ruin": {
+    "p_dd_ge_15pct": 0.0,
+    "p_eq_le_90pct": 0.0,
+    "mdd_p50_pct": 0.78,
+    "final_p05": 1.1155
+   },
+   "tail": {
+    "var95_R": -2.249,
+    "cvar95_R": -3.093,
+    "var99_R": -3.523,
+    "cvar99_R": -3.7
+   }
+  }
+ },
+ "sharpe_max": {
+  "weights": [
+   0.25,
+   0.2,
+   0.1,
+   0.45
+  ],
+  "daily_sharpe": 0.3915,
+  "chrono_dd_pct": 1.625,
+  "ruin": {
+   "p_dd_ge_15pct": 0.0,
+   "p_eq_le_90pct": 0.0,
+   "mdd_p50_pct": 1.49,
+   "final_p05": 1.2156
+  },
+  "tail": {
+   "var95_R": -4.341,
+   "cvar95_R": -6.014,
+   "var99_R": -6.964,
+   "cvar99_R": -7.532
+  }
+ },
+ "allocation_table": [
+  {
+   "candidate": "G_pooled_XAU",
+   "weight": 0.25,
+   "rung_default_pct": 0.1,
+   "risk_contribution_note": "w x candidate DD@rung=5.73"
+  },
+  {
+   "candidate": "G_pooled_XAG",
+   "weight": 0.2,
+   "rung_default_pct": 0.1,
+   "risk_contribution_note": "w x candidate DD@rung=9.04"
+  },
+  {
+   "candidate": "K1_short_XAU",
+   "weight": 0.1,
+   "rung_default_pct": 0.1,
+   "risk_contribution_note": "w x candidate DD@rung=10.55"
+  },
+  {
+   "candidate": "H34_regdiv_XAG",
+   "weight": 0.45,
+   "rung_default_pct": 0.1,
+   "risk_contribution_note": "w x candidate DD@rung=1.02"
+  }
+ ],
+ "unlocks_nothing": "R25/R26: proposal only; default rung 0.10% unchanged; owner words required for any deployment"
+}
