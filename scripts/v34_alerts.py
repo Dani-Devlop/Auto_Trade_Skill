@@ -29,17 +29,19 @@ SIGMA_PIN = {"V10-023912": 1.6653, "V10-024378": 1.8111, "V10-005713": 1.8398,
              "V10-016567": 1.8628, "V10-002209": 2.981,
              "TRACKG-001-ML-XAUUSD": 3.0, "TRACKG-002-ML-XAGUSD": 3.0,
              "TRACKK-001-ML-SHORT-XAUUSD": 3.0, "TRACKK-002-ML-XAUUSD": 3.0,
-             "TRACKH34-001-REGDIV-XAGUSD": 3.0}
+             "TRACKH34-001-REGDIV-XAGUSD": 3.0,
+             "TRACKL2-001-HTF-XAUUSD": 3.0}  # v36 AC1: L2 SPRT sigma default per p1 pre-reg (Track B/A default class)
 N30_FLOOR = 30
 
 
 def counted_ids(counters):
-    """Authoritative counted-cell set = counters scenarios_meta tracks A/B/E/F/G/K/H34
+    """Authoritative counted-cell set = counters scenarios_meta tracks A/B/E/F/G/K/H34/L2
     (v34 lesson: prefix matching flagged Track-C research cells as counted — C NEVER
     counts; membership beats prefixes)."""
     meta = counters.get("scenarios_meta") or {}
     ids = set()
-    for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k", "track_h34"):
+    for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k",
+               "track_h34", "track_l2"):  # track_l2 added v36 AC1
         ids.update(meta.get(tr) or [])
     return ids
 
