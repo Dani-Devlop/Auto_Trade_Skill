@@ -1,0 +1,244 @@
+{
+ "suite": "v37-integrity",
+ "checked_utc": "2026-12-17T23:08:06Z",
+ "fetch": "sha256 d5bfe34e1426c15bbc1b95db7f6a54ecc2a301469673282e6d2479db74d4a03e (55 files)",
+ "n_checks": 47,
+ "n_fail": 0,
+ "results": [
+  {
+   "check": "historical_constant_8125655",
+   "ok": true,
+   "detail": "8125655"
+  },
+  {
+   "check": "never_summed_marker",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "demo_trades_zero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "forward_paper_trades_zero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "research_trades_51_C_never_counts",
+   "ok": true,
+   "detail": "51"
+  },
+  {
+   "check": "scenarios_count_53",
+   "ok": true,
+   "detail": "{'track_a': 3, 'track_b': 14, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_k': 2, 'track_h34': 1, 'track_l2': 1, 'track_m': 1, 'track_n': 1, 'track_c': 18}"
+  },
+  {
+   "check": "scenario_count_executor_53",
+   "ok": true,
+   "detail": "selfcheck cells_tail=53 (22:54Z selfcheck)"
+  },
+  {
+   "check": "L2_membership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "M_membership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "N_membership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "L2_bind_verbatim",
+   "ok": true,
+   "detail": "2026-12-17T21:35:08Z"
+  },
+  {
+   "check": "M_bind_verbatim",
+   "ok": true,
+   "detail": "2026-12-17T21:52:16Z"
+  },
+  {
+   "check": "N_bind_verbatim",
+   "ok": true,
+   "detail": "2026-12-17T21:52:16Z"
+  },
+  {
+   "check": "E_bind_present",
+   "ok": true,
+   "detail": "e bind via track_e_note; no separate key (E bound at own refresh cycle 2026-12-16T21:29:11Z per v27/v28 prereg)"
+  },
+  {
+   "check": "F_bind_verbatim",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "G_bind_verbatim",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "K_H34_bind_verbatim",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "monotonic_track_e_trades_forward>=5",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "check": "monotonic_track_f_trades_forward>=2",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "check": "monotonic_track_g_trades_forward>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "monotonic_track_k_trades_forward>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "monotonic_track_h34_trades_forward>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "monotonic_track_l2_trades_forward>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "monotonic_track_m_trades_forward>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "monotonic_track_n_trades_forward>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "no_double_count_track_e",
+   "ok": true,
+   "detail": "cells_sum=5 counter=5"
+  },
+  {
+   "check": "no_double_count_track_f",
+   "ok": true,
+   "detail": "cells_sum=2 counter=2"
+  },
+  {
+   "check": "no_double_count_track_g",
+   "ok": true,
+   "detail": "cells_sum=0 counter=0"
+  },
+  {
+   "check": "no_double_count_track_k",
+   "ok": true,
+   "detail": "cells_sum=0 counter=0"
+  },
+  {
+   "check": "no_double_count_track_h34",
+   "ok": true,
+   "detail": "cells_sum=0 counter=0"
+  },
+  {
+   "check": "no_double_count_track_l2",
+   "ok": true,
+   "detail": "cells_sum=0 counter=0"
+  },
+  {
+   "check": "no_double_count_track_m",
+   "ok": true,
+   "detail": "cells_sum=0 counter=0"
+  },
+  {
+   "check": "no_double_count_track_n",
+   "ok": true,
+   "detail": "cells_sum=0 counter=0"
+  },
+  {
+   "check": "counters_fresh_<_40min",
+   "ok": true,
+   "detail": "age=2.0min gen=2026-12-17T23:06:04Z"
+  },
+  {
+   "check": "interpreter_canonical",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "executor_collector_rc0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "backfill_active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AC1_forensics_artifact",
+   "ok": true,
+   "detail": "verdict=RETIRE n=34 pf=0.4441"
+  },
+  {
+   "check": "AC1_cells_all_verified",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "B_pool_frozen_artifact_intact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "track_b_status_unchanged_by_AC1",
+   "ok": true,
+   "detail": "AC1 reports verdict only; state mutation is an owner decision"
+  },
+  {
+   "check": "hpo_survivors_artifact",
+   "ok": true,
+   "detail": "500/500 both tracks"
+  },
+  {
+   "check": "hpo_honest_zero_survivors_recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AC5_paper_log_complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "COT_merge_fix_pending_expected",
+   "ok": true,
+   "detail": "pre-refresh state; fix ships with AC6 refresh (zero counted impact, n_forward=0)"
+  },
+  {
+   "check": "PASS_SET_zero_unchanged",
+   "ok": true,
+   "detail": "honest-zero header present"
+  },
+  {
+   "check": "pid_exactness_audit_recorded",
+   "ok": true,
+   "detail": "supervisor 9155 / selfcheck 9158 / alerts 9173 / executor 9179 / collector 9181 all alive; pid files match (device ps audit)"
+  }
+ ]
+}
