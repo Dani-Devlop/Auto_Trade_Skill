@@ -24,6 +24,9 @@ TRACK_B = ["V10-022206", "V10-022208", "V10-022211", "V10-022212", "V10-022223",
            "V10-022226", "V10-022227", "V10-026129", "V10-026130", "V10-026133",
            "V10-026134", "V10-026168", "V10-026169", "V10-026179"]
 TRACK_E = ["V10-023912", "V10-024378", "V10-005713", "V10-016567", "V10-002209"]
+TRACK_F = ["TRACKF-001-EWMAC-EURJPY", "TRACKF-002-PEF-AUDJPY", "TRACKF-003-PEF-CHFJPY",
+           "TRACKF-004-PEF-GBPCHF", "TRACKF-005-PEF-USDJPY"]
+TRACK_G = ["TRACKG-001-ML-XAUUSD", "TRACKG-002-ML-XAGUSD"]
 PROJ_200 = {  # per-cell linear projections disclosed in pre-reg docs (wide error bars)
     "V10-017853": "~2027-02-28", "V10-022208": "~2027-03-07",
     "V10-023912": "~14-20 mo", "V10-024378": "~6-10 mo", "V10-005713": "~10-14 mo",
@@ -40,7 +43,7 @@ def cell_last():
             except Exception:
                 continue
             sid = d.get("scenario")
-            if sid in (TRACK_A + TRACK_B + TRACK_E):
+            if sid in (TRACK_A + TRACK_B + TRACK_E + TRACK_F + TRACK_G):
                 last[sid] = d
     return last
 
@@ -55,7 +58,8 @@ def fmt(v, nd=2):
 
 def cell_rows(cells, track_name):
     rows = []
-    for sid in {"track_a": TRACK_A, "track_b": TRACK_B, "track_e": TRACK_E}[track_name]:
+    for sid in {"track_a": TRACK_A, "track_b": TRACK_B, "track_e": TRACK_E,
+                "track_f": TRACK_F, "track_g": TRACK_G}[track_name]:
         c = cells.get(sid, {})
         n = c.get("n") or c.get("trades_forward") or 0
         pf = c.get("profit_factor")
@@ -100,6 +104,48 @@ def main():
     cells = cell_last()
     e_trades = counters.get("track_e_trades_forward", 0)
     e_cells = counters.get("track_e_cells_forward", {})
+    f_cells = counters.get("track_f_cells_forward", {})
+    g_cells = counters.get("track_g_cells_forward", {})
+    g_bound = counters.get("track_g_bound_utc")
+    p1 = {}
+    if (FWD / "reports/v32_p1_sequential_status.json").exists():
+        p1 = json.loads((FWD / "reports/v32_p1_sequential_status.json").read_text())
+    h1h2 = {}
+    if (FWD / "reports/v32_h1_h2_monitor.json").exists():
+        h1h2 = json.loads((FWD / "reports/v32_h1_h2_monitor.json").read_text())
+
+    def p1_row(sid):
+        for c in p1.get("cells", []):
+            if c["scenario"] == sid:
+                return ("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+                        % (sid, c["n"], c["LLR_WR"], c["dist_to_confirm_WR"], c["LLR_expR"],
+                           c["dist_to_reject_WR"], c["action"]))
+        return ""
+    p1_rows = "".join(p1_row(sid) for sid in TRACK_A + TRACK_B + TRACK_E + TRACK_F)
+
+    # P5 ETA-to-confirm (display estimate from P1 engine distances + observed n/day)
+    def eta_rows():
+        out = []
+        ts = h1h2.get("cells", [])
+        by_scen = {c["scenario"]: c for c in ts}
+        for c in p1.get("cells", []):
+            scen = c["scenario"]
+            m = by_scen.get(scen, {})
+            npd = m.get("n_per_day") or 0
+            d_conf = max(c["dist_to_confirm_WR"], c["dist_to_confirm_expR"])
+            eta = ("%.0fd" % (d_conf / (npd * 3.47 / max(c["n"], 1)))
+                   if npd > 0 and c["n"] >= 1 else "&mdash;")
+            out.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+                       % (scen, m.get("n_per_day", "&mdash;"), eta, c["track"]))
+        return "".join(out) or "<tr><td colspan=4>pending</td></tr>"
+
+    ruin_mc = h1h2.get("ruin_verdict", {}).get("mc", [])
+    ruin_rows = "".join(
+        "<tr><td>%s</td><td>%s%%</td><td>%s%%</td><td>%s%%</td><td>%s%%</td><td>%sR</td></tr>"
+        % (r["rung_pct"], r.get("p_dd_ge_15pct"), r.get("p_dd_ge_50pct"),
+           r.get("dd_max_mc_pct"), r.get("ruin_pct_repo_def_bal_le_0"), r.get("p5_R"))
+        for r in ruin_mc) or "<tr><td colspan=6>no npz yet (n>=30/cell threshold)</td></tr>"
+    flags = [f.get("flag", "") for f in h1h2.get("ruin_verdict", {}).get("flags", [])]
 
     te_rows = "".join(
         "<tr><td>%s</td><td>%s</td></tr>" % (k, v) for k, v in e_cells.items()) or \
@@ -112,7 +158,7 @@ def main():
                            fmt(c.get("stress_hold_count")), fmt(c.get("regime_hold"))))
 
     html_doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>ATS v28.1 Forward Dashboard</title>
+<title>ATS v32.1 Forward Dashboard</title>
 <style>
 body{{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:24px;background:#0f1420;color:#dfe6f3}}
 h1{{font-size:22px}} h2{{font-size:16px;color:#8ab4ff;margin-top:28px}}
@@ -124,17 +170,17 @@ th{{background:#1a2337;color:#9fb7e8}}
 .small{{color:#8fa0bd;font-size:12px}}
 .grid{{display:flex;gap:16px;flex-wrap:wrap}} .card{{background:#161f33;border:1px solid #2a3550;border-radius:8px;padding:12px 16px;min-width:220px}}
 </style></head><body>
-<h1>Auto_Trade_Skill — v28.1 Forward Dashboard</h1>
+<h1>Auto_Trade_Skill — v32.1 Forward Dashboard</h1>
 <p>
 <span class="badge red">PASS SET = 0</span>
 <span class="badge amber">no orders · rc=7 · R1</span>
 <span class="badge green">historical 8,125,655 NEVER summed with forward</span>
-<span class="badge green">STARVED 0/17</span>
+<span class="badge green">STARVED 0/27</span>
 </p>
 <div class="grid">
 <div class="card"><b>forward_start</b><br>{fmt(counters.get("forward_start_utc"))}</div>
 <div class="card"><b>mode</b><br>{fmt(counters.get("forward_execution", {}).get("mode", "PAPER (research, V8)"))}</div>
-<div class="card"><b>Track E accrued (since refresh)</b><br>{e_trades} trades</div>
+<div class="card"><b>Track E/F/G accrued</b><br>{e_trades} / {counters.get("track_f_trades_forward", 0)} / {counters.get("track_g_trades_forward", 0)} trades</div>
 <div class="card"><b>collector cycles</b><br>{fmt(hb.get("cycles"), 0)} · rc {fmt(hb.get("collector_rc"))}</div>
 </div>
 
@@ -155,6 +201,28 @@ Open A3 question (owner fork pending): registered 017853 is m15 vs historical H1
 <p class="small">Set-level CSCV PBO = 0.705 ⇒ <b>PBO-aware STRICT bar active</b> (C3): n≥300 forward, PSR≥0.95@N=1,
 ≥3 positive sub-periods, stress attach. Projections (pre-reg, wide error bars): {" · ".join("%s %s" % (k, v) for k, v in PROJ_200.items() if k in TRACK_E)}.</p>
 
+<h2>Track F (5 m5 mining survivors — LIVE, bound 2026-12-17T09:32:37Z)</h2>
+<table><tr><th>cell</th><th>symbol</th><th>tf</th><th>n (fwd)</th><th>WR</th><th>PF</th><th>verdict gate</th></tr>
+{cell_rows(cells, "track_f")}</table>
+
+<h2>Track G (2 meta-label cells — v32.1 H3 ENQUEUE, bound {fmt(g_bound)})</h2>
+<table><tr><th>cell</th><th>symbol</th><th>tf</th><th>n (fwd)</th><th>WR</th><th>PF</th><th>verdict gate</th></tr>
+{cell_rows(cells, "track_g")}</table>
+<p class="small">Meta-label filter: logistic P(profit) at entry, theta 0.55, weights PINNED
+(trackG_metalabel_v32.md); gate passed: base OOS PF 1.41 -> filtered 2.24, DD 8.88%, BH 2/2,
+shuffle-attribution clean. Entry-side only (R15); FULL B6 + C3 PBO gates unchanged.</p>
+
+<h2>P1 sequential confirmation (SPRT alpha=0.025/leg, bounds ±3.4657/-1.5841, min-n 30)</h2>
+<table><tr><th>cell</th><th>n</th><th>LLR_WR</th><th>dist to confirm</th><th>LLR_expR</th><th>dist to reject</th><th>action</th></tr>
+{p1_rows}</table>
+<h2>P5 ETA-to-confirm (display estimate: observed n/day + LLR slope; NOT a commitment)</h2>
+<table><tr><th>cell</th><th>n/day</th><th>ETA</th><th>track</th></tr>{eta_rows()}</table>
+
+<h2>Ruin gauge (REAL-tail MC on forward npz where saved; informational, never summed)</h2>
+<table><tr><th>rung %</th><th>P(DD&gt;=15%)</th><th>P(DD&gt;=50%)</th><th>MC DDmax %</th><th>repo-ruin bal&lt;=0 %</th><th>p5 R</th></tr>
+{ruin_rows}</table>
+<p class="small">H2 flags: {html.escape(" | ".join(flags[:3]) if flags else "none")}</p>
+
 <h2>D6 stress suite (fresh OOS, HOLD = PF≥1.5 &amp; expR&gt;0 per condition)</h2>
 <table><tr><th>cell</th><th>track</th><th>symbol/tf</th><th>stress holds</th><th>regime split</th></tr>{stress_rows}</table>
 
@@ -174,7 +242,7 @@ family retired verbatim; tail handled by SIZING (C4: worst measured −16.60R = 
 <div class="card"><b>selfcheck</b><br>B7 daemon GREEN as of last fetch; anomalies=0</div>
 <div class="card"><b>broker</b><br>M1 fresh + resub 4/4; counted source = exchange feeds (R9/AD-017)</div>
 <div class="card"><b>counters</b><br>monotonic; forward_demo_trades locked 0; no double-count</div>
-<div class="card"><b>device SSH (2026-12-16 21:36Z)</b><br><span class="badge red">banner-reset outage — R5 TG sent (msg 1292)</span></div>
+<div class="card"><b>device SSH</b><br><span class="badge green">RESTORED 2026-12-17T09:10Z (owner boot_restore via VNC)</span></div>
 </div>
 
 <h2>Ops readiness (all LOCKED, rc=7)</h2>
@@ -183,7 +251,7 @@ kill-switch armed design · EOD-flat documented (default OFF; changing = NEW pre
 demo unlock requires: FULL B6 bar pass + PBO-aware strict bar + owner word CONNECT MT5.</p>
 
 <p class="small">Generated {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())} · sources: data/forward (last fetch
-{fmt(counters.get("generated_utc"))}), data/battery/v28_d1_exit_engine.json, v28_d6_stress.json, docs/bridge/v28_checkpoints/.
+{fmt(counters.get("generated_utc"))}), data/battery/v28_d1_exit_engine.json, v28_d6_stress.json, docs/bridge/v32_checkpoints/.
 No fabrication: every number traces to a committed artifact. PASS SET=0 — nothing executes.</p>
 </body></html>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)

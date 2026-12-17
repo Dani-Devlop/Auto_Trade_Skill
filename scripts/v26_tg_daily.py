@@ -120,10 +120,12 @@ def main() -> int:
     tb_ids = counters.get("scenarios_meta", {}).get("track_b", [])
     te_ids = counters.get("scenarios_meta", {}).get("track_e", [])
     tf_ids = counters.get("scenarios_meta", {}).get("track_f", [])
+    tg_ids = counters.get("scenarios_meta", {}).get("track_g", [])  # v32.1 H3
     ta_n = sum(int(cells.get(s, {}).get("n") or 0) for s in ta_ids)
     tb_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tb_ids)
     te_n = sum(int(cells.get(s, {}).get("n") or 0) for s in te_ids)
     tf_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tf_ids)
+    tg_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tg_ids)  # v32.1 H3
     fwd_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in ta_ids + tb_ids)
     f_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in tf_ids)
 
@@ -141,6 +143,8 @@ def main() -> int:
         "Track E cells n=%d (own start %s) | Track F cells n=%d fwd bars=%d (v31 F4, unbound=0)"
         % (te_n, counters.get("track_e_cells_forward") and "2026-12-16T21:29:11Z" or "-",
            tf_n, f_bars),
+        "Track G cells n=%d (own start %s, meta-filter theta 0.55 pinned)"  # v32.1 H3
+        % (tg_n, counters.get("track_g_bound_utc") or "UNBOUND"),
         "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"
         % (counters.get("forward_paper_trades", 0), counters.get("research_trades", 0)),
         "Track A projection to n200: %s" % project_n200(ta_n, age_s),
