@@ -91,7 +91,7 @@ def main():
     t0 = time.time()
     targets = ["V10-017850", "V10-017853",
                "V10-022206", "V10-022208", "V10-022223", "V10-022226", "V10-026133",
-               "V10-022785", "V10-017311", "V10-019306", "V10-022475"]
+               "V10-023912", "V10-024378", "V10-005713", "V10-002209"]
     out = {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "mission": "AB1-b small-cell walk-forward tier (SECONDARY, new pre-declared tier)",
            "frozen": {"W_frac": W_FRAC, "W_floor": W_FLOOR, "test_frac": TEST_FRAC,
