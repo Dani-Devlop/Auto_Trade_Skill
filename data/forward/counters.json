@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-17T09:46:40Z",
+ "generated_utc": "2026-12-17T12:55:48Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -71,10 +71,10 @@
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
   "n": 0
  },
- "track_e_trades_forward": 4,
+ "track_e_trades_forward": 5,
  "track_e_cells_forward": {
   "V10-023912": 0,
-  "V10-024378": 4,
+  "V10-024378": 5,
   "V10-005713": 0,
   "V10-016567": 0,
   "V10-002209": 0
