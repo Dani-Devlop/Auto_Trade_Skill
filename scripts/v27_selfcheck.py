@@ -19,6 +19,7 @@ import json
 import os
 import pathlib
 import shutil
+import subprocess
 import sys
 import time
 
@@ -65,6 +66,11 @@ def tg_send(text):
         return False
 
 
+def subprocess_run(cmd):
+    r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+    return r.stdout.decode("utf-8", "replace").strip()
+
+
 def iso(ts):
     return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -73,6 +79,33 @@ def run_checks():
     a = {}
     anomalies = []
     t = now()
+
+    # 0) interpreter + numpy asserts (v32.1 O1, owner word OPS HARDENING):
+    # the 2026-12-17 09:10Z VNC-restore PATH divergence resolved python3 to
+    # /usr/local/bin/python3 (3.7.10, NO numpy) and crash-looped the executor.
+    # Selfcheck now asserts the interpreter ITSELF runs on + can see the
+    # canonical interpreter and numpy, so a future PATH divergence is flagged
+    # as an anomaly (not fatal) within one selfcheck interval.
+    CANON = "/usr/bin/python3"
+    a["interpreter"] = sys.executable or "unknown"
+    a["python_version"] = ".".join(map(str, sys.version_info[:3]))
+    if a["interpreter"] != CANON:
+        anomalies.append("selfcheck interpreter %s != canonical %s (PATH divergence?)"
+                         % (a["interpreter"], CANON))
+    try:
+        import importlib
+        np = importlib.import_module("numpy")
+        a["numpy_version"] = getattr(np, "__version__", "unknown")
+    except Exception as e:
+        a["numpy_version"] = None
+        anomalies.append("numpy NOT importable from %s (%s: %s) — executor will crash-loop on this interpreter"
+                         % (a["interpreter"], type(e).__name__, str(e)[:80]))
+    try:
+        v = subprocess_run([CANON, "-c", "import sys,numpy;print(sys.version.split()[0],numpy.__version__)"])
+        a["canonical_python"] = v
+    except Exception as e:
+        a["canonical_python"] = None
+        anomalies.append("canonical /usr/bin/python3 probe failed: %s: %s" % (type(e).__name__, str(e)[:80]))
 
     # 1) heartbeats
     hb_path = STATE / "heartbeat"
@@ -197,6 +230,12 @@ def main():
     ap.add_argument("--interval", type=int, default=900)
     ap.add_argument("--once", action="store_true")
     args = ap.parse_args()
+    # v32.1 O1: selfcheck PID file (R19 discipline — every pipeline child has one)
+    try:
+        (STATE / "pids").mkdir(parents=True, exist_ok=True)
+        (STATE / "pids" / "selfcheck.pid").write_text(str(os.getpid()))
+    except Exception as e:
+        print("pid file write failed: %s: %s" % (type(e).__name__, str(e)[:100]), flush=True)
     while True:
         try:
             a = run_checks()
