@@ -55,6 +55,12 @@ mkdir -p "$STATE/pids"; echo "$$" > "$STATE/pids/supervisor.pid"
 child collector   300 $PY $ATS/v14_collector.py       --resume --root $STATE &
 child executor    300 $PY $ATS/forward_execution.py   --cycle-seconds 60 --no-collector --root $STATE &
 child tg_daily   3600 $PY $ATS/v26_tg_daily.py        --state-root $STATE &
+# v34.1 Z6/Z9: alerts + sequential boundary monitor (120s internal loop, R5: never
+# dies silently — every failure logged verbatim; state-transition dedup on device)
+child alerts      300 $PY $ATS/v34_alerts.py &
+# v34.1 Z8: enhanced closed-loop (daily guard inside; supervisor respawn=hourly no-op
+# until next UTC day; cap<=20 proposals/cycle; PROPOSALS ONLY, R13)
+child z8loop     3600 $PY $ATS/v34_z8_closed_loop.py &
 
 # heartbeat: proves the supervisor itself is alive
 while :; do
