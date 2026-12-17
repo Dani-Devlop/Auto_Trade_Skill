@@ -1,0 +1,289 @@
+{
+ "generated_utc": "2026-12-17T20:12:56Z",
+ "n30_floor": 30,
+ "cells": {
+  "V10-022206": {
+   "track": "B",
+   "n": 6,
+   "wr_last": 0.0,
+   "pf_last": 0.0,
+   "expR_last": -1.0522,
+   "dd_last": 6.15,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-022208": {
+   "track": "B",
+   "n": 16,
+   "wr_last": 0.375,
+   "pf_last": 0.5702,
+   "expR_last": -0.2664,
+   "dd_last": 5.89,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-022211": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-022212": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-022223": {
+   "track": "B",
+   "n": 8,
+   "wr_last": 0.5,
+   "pf_last": 1.913,
+   "expR_last": 0.4718,
+   "dd_last": 4.07,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-022226": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-022227": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-026129": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-026130": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-026133": {
+   "track": "B",
+   "n": 3,
+   "wr_last": 0.3333,
+   "pf_last": 0.3647,
+   "expR_last": -0.2329,
+   "dd_last": 1.0,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-026134": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-026168": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-026169": {
+   "track": "B",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-026179": {
+   "track": "B",
+   "n": 1,
+   "wr_last": 0.0,
+   "pf_last": 0.0,
+   "expR_last": -1.0703,
+   "dd_last": 1.07,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-002209": {
+   "track": "E",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-005713": {
+   "track": "E",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-016567": {
+   "track": "E",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-023912": {
+   "track": "E",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "V10-024378": {
+   "track": "E",
+   "n": 5,
+   "wr_last": 1.0,
+   "pf_last": 999.0,
+   "expR_last": 0.5983,
+   "dd_last": 0.0,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKF-001-EWMAC-EURJPY": {
+   "track": "F",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKF-002-PEF-AUDJPY": {
+   "track": "F",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKF-003-PEF-CHFJPY": {
+   "track": "F",
+   "n": 1,
+   "wr_last": 0.0,
+   "pf_last": 0.0,
+   "expR_last": -1.9885,
+   "dd_last": 1.99,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKF-004-PEF-GBPCHF": {
+   "track": "F",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKF-005-PEF-USDJPY": {
+   "track": "F",
+   "n": 1,
+   "wr_last": 1.0,
+   "pf_last": 999.0,
+   "expR_last": 0.2819,
+   "dd_last": 0.0,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKG-001-ML-XAUUSD": {
+   "track": "G",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKG-002-ML-XAGUSD": {
+   "track": "G",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  }
+ },
+ "ready_cells": [],
+ "npz_missing_for_ready": [],
+ "thresholds": {
+  "rung_ladder_pct": [
+   0.1,
+   0.16,
+   0.25
+  ],
+  "ruin_gate": "P(DD>=15%)<1% AND P(eq<=90%)<1% at chosen rung, 20k-path day-block bootstrap on REAL per-cell tail (npz)",
+  "stress_bars": {
+   "P1_cost_2x": "PF at 2x cost >= 1.5 and expR > 0",
+   "P2_shift1": "entries delayed 1 bar: expR > 0 (structure, not timestamp)",
+   "P3_shuffle": "direction-shuffled replay: PF < base PF (attribution clean)",
+   "P4_session_holdout": "positive expR in >= 3/4 session buckets (no single-session dependence)",
+   "P5_tail": "p5 tail within 1.5x of battery family tail; DD<=15% under rung ladder"
+  },
+  "pbo": "C3 PBO gate; R14: B4 PBO 0.705>0.5 => forward n>=300 + deflated SR required for promotion",
+  "full_bar": "WR>=55% AND PF>=1.5 AND DD<=15% (never relaxed, R10/R24)",
+  "promotion": "R25: dossier + owner CONNECT MT5 only; no auto-promotion"
+ },
+ "unlocks_nothing": true,
+ "auto_trigger_fired": false,
+ "next_actions": []
+}
