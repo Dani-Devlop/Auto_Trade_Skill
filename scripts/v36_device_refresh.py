@@ -125,8 +125,16 @@ def main():
         "l2_pools_meta": '"track_l2": []' in ex and 'meta["track_l2"]' in ex,
         "l2_tg_line": "Track L2 cells n=%d" in tgd,
         "l2_alerts_membership": '"track_l2"' in alr and "TRACKL2-001-HTF-XAUUSD" in alr,
+        "mn_cell_ids": "TRACKM-001-RNG2-XAUUSD" in ex and "TRACKN-001-COT-XAGUSD" in ex,
+        "mn_counters": '"track_m_trades_forward"' in ex and '"track_n_trades_forward"' in ex
+                       and '"track_m_bound_utc"' in ex and '"track_n_bound_utc"' in ex,
+        "mn_log_token": "M %d" in ex and "N %d" in ex and "m_bound=%s" in ex and "n_bound=%s" in ex,
+        "mn_bind_set_or_unbound": ('TRACK_M_FORWARD_START_UTC = None' in ex and 'TRACK_N_FORWARD_START_UTC = None' in ex) or ('TRACK_M_FORWARD_START_UTC = "' in ex and 'TRACK_N_FORWARD_START_UTC = "' in ex),
+        "mn_cgate_semantics": 'intel_gate"] = "CGATE"' in ex and '_track_m_scenarios' in ex,
+        "mn_tg_line": "Track M cells n=%d" in tgd,
+        "mn_alerts_membership": '"track_m"' in alr and '"track_n"' in alr,
         "integrity_v36_present": os.path.exists(os.path.join(NEW, "scripts", "v36_integrity.py")),
-        "z7_l2_prefix": "TRACKL2-" in open(os.path.join(NEW, "scripts", "v34_z7_n30_readiness.py")).read(),
+        "z7_l2_mn_prefix": all(p in open(os.path.join(NEW, "scripts", "v34_z7_n30_readiness.py")).read() for p in ("TRACKL2-", "TRACKM-", "TRACKN-")),
     }
     for k, v in checks.items():
         log("verify %-28s %s" % (k, "OK" if v else "FAIL"))

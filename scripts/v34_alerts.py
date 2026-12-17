@@ -30,7 +30,9 @@ SIGMA_PIN = {"V10-023912": 1.6653, "V10-024378": 1.8111, "V10-005713": 1.8398,
              "TRACKG-001-ML-XAUUSD": 3.0, "TRACKG-002-ML-XAGUSD": 3.0,
              "TRACKK-001-ML-SHORT-XAUUSD": 3.0, "TRACKK-002-ML-XAUUSD": 3.0,
              "TRACKH34-001-REGDIV-XAGUSD": 3.0,
-             "TRACKL2-001-HTF-XAUUSD": 3.0}  # v36 AC1: L2 SPRT sigma default per p1 pre-reg (Track B/A default class)
+             "TRACKL2-001-HTF-XAUUSD": 3.0,  # v36 AC1: L2 SPRT sigma default per p1 pre-reg (Track B/A default class)
+             "TRACKM-001-RNG2-XAUUSD": 3.0,  # v36 AC2
+             "TRACKN-001-COT-XAGUSD": 3.0}  # v36 AC2
 N30_FLOOR = 30
 
 
@@ -41,7 +43,7 @@ def counted_ids(counters):
     meta = counters.get("scenarios_meta") or {}
     ids = set()
     for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k",
-               "track_h34", "track_l2"):  # track_l2 added v36 AC1
+               "track_h34", "track_l2", "track_m", "track_n"):  # l2/m/n added v36
         ids.update(meta.get(tr) or [])
     return ids
 

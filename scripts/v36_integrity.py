@@ -21,10 +21,12 @@ REPO = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
 HIST_CONST = 8125655
 # last-known forward counters at the v36 fetch baseline (v35.1 cycle-1 final fetch)
 V35_LAST = {"fwd": 0, "res": 51, "track_e": 5, "track_f": 2, "track_g": 0,
-            "track_k": 0, "track_h34": 0, "track_l2": 0}
+            "track_k": 0, "track_h34": 0, "track_l2": 0, "track_m": 0, "track_n": 0}
 FETCH_SHA = "SET-AT-FETCH-TIME"
 L2_BIND_EXPECTED = "2026-12-17T21:35:08Z"  # observed verbatim in device executor.log at 21:35:08Z (first post-patch cycle; lesson-26 mechanical bind)
 L2_ID = "TRACKL2-001-HTF-XAUUSD"
+M_ID = "TRACKM-001-RNG2-XAUUSD"  # v36 AC2 (bind expected None until observed)
+N_ID = "TRACKN-001-COT-XAGUSD"  # v36 AC2 (bind expected None until observed)
 E_SET = ["V10-023912", "V10-024378", "V10-005713", "V10-016567", "V10-002209"]
 
 out = {"checks": [], "verdict": "PASS", "fetch_sha256": FETCH_SHA}
@@ -46,14 +48,15 @@ chk("demo_zero", counters.get("forward_demo_trades") == 0, "demo=%s" % counters.
 pairs = [("forward_paper_trades", "fwd"), ("research_trades", "res"),
          ("track_e_trades_forward", "track_e"), ("track_f_trades_forward", "track_f"),
          ("track_g_trades_forward", "track_g"), ("track_k_trades_forward", "track_k"),
-         ("track_h34_trades_forward", "track_h34"), ("track_l2_trades_forward", "track_l2")]
+         ("track_h34_trades_forward", "track_h34"), ("track_l2_trades_forward", "track_l2"),
+         ("track_m_trades_forward", "track_m"), ("track_n_trades_forward", "track_n")]
 for key, tag in pairs:
     v = counters.get(key, 0)
     chk("monotonic_%s" % tag, v >= V35_LAST[tag], "%s=%s (last %s)" % (key, v, V35_LAST[tag]))
 
 # 3. no double-count: cell sums == track totals
 for tr, key in (("E", "track_e"), ("F", "track_f"), ("G", "track_g"), ("K", "track_k"),
-                ("H34", "track_h34"), ("L2", "track_l2")):
+                ("H34", "track_h34"), ("L2", "track_l2"), ("M", "track_m"), ("N", "track_n")):
     cells = counters.get(key + "_cells_forward") or {}
     tot = counters.get(key + "_trades_forward", 0)
     chk("no_double_count_%s" % tr, sum(cells.values()) == tot,
@@ -69,6 +72,10 @@ chk("L2_authority_match", (meta.get("track_l2") or []) == [L2_ID],
     "scenarios_meta.track_l2=%s" % (meta.get("track_l2")))
 chk("L2_cells_match_meta", sorted((counters.get("track_l2_cells_forward") or {}).keys()) == ([L2_ID] if counters.get("track_l2_bound_utc") else []),
     "track_l2_cells_forward keys=%s (bound=%s)" % (sorted((counters.get("track_l2_cells_forward") or {}).keys()), counters.get("track_l2_bound_utc")))
+chk("M_authority_match", (meta.get("track_m") or []) == [M_ID],
+    "scenarios_meta.track_m=%s" % (meta.get("track_m")))
+chk("N_authority_match", (meta.get("track_n") or []) == [N_ID],
+    "scenarios_meta.track_n=%s" % (meta.get("track_n")))
 
 # 5. binds
 chk("track_f_bound", counters.get("track_f_bound_utc") == "2026-12-17T09:32:37Z", counters.get("track_f_bound_utc"))
@@ -81,6 +88,9 @@ if L2_BIND_EXPECTED is None:
 else:
     chk("track_l2_bound", counters.get("track_l2_bound_utc") == L2_BIND_EXPECTED,
         "track_l2_bound_utc=%s (expected %s)" % (counters.get("track_l2_bound_utc"), L2_BIND_EXPECTED))
+mn_binds = (counters.get("track_m_bound_utc"), counters.get("track_n_bound_utc"))
+chk("track_m_n_bind_unbound_or_set", all(b is None or isinstance(b, str) for b in mn_binds),
+    "track_m/n_bound_utc=%s (None pre-bind; observed ts post-bind)" % (mn_binds,))
 
 # 6. executor source literals (repo copy == deployed family; sha-verified refresh)
 ex = (REPO / "scripts" / "v14_executor.py").read_text()
@@ -91,6 +101,12 @@ chk("executor_L2_registered", L2_ID in ex and "TRACK_L2_BASE_ID" in ex
     and "track_l2_trades_forward" in ex and "_track_l2_h1_slope_ok" in ex,
     "L2 cell + overlay helper + counter registered in executor source")
 chk("executor_L2_log_token", "L2 %d" in ex and "l2_bound=%s" in ex, "executor log line carries L2 count + bind")
+chk("executor_M_N_registered", M_ID in ex and N_ID in ex and "TRACK_M_BASE_ID" in ex
+    and "track_m_trades_forward" in ex and "track_n_trades_forward" in ex
+    and '_track_n_scenarios' in ex and 'intel_gate"] = "CGATE"' in ex,
+    "M/N cells + CGATE scenario registered in executor source")
+chk("executor_M_N_log_token", "M %d" in ex and "N %d" in ex and "m_bound=%s" in ex and "n_bound=%s" in ex,
+    "executor log line carries M/N counts + binds")
 
 # 7. cells tail parse + per-track forward bars (accrual evidence)
 rows = []
@@ -111,7 +127,8 @@ for r in rows:
         last[sc] = r
 bars = {}
 for tr, key in (("A", None), ("E", "track_e"), ("F", "track_f"), ("G", "track_g"),
-                ("K", "track_k"), ("H34", "track_h34"), ("L2", "track_l2")):
+                ("K", "track_k"), ("H34", "track_h34"), ("L2", "track_l2"),
+                ("M", "track_m"), ("N", "track_n")):
     if tr == "A":
         ids = meta.get("track_a") or []
     else:
@@ -122,13 +139,15 @@ chk("accrual_bars_positive", all(v > 0 for tr in bars for v in bars[tr].values()
     "all counted cells have forward_bars>0: %s" % {tr: sum(bars[tr].values()) for tr in bars})
 out["starved_note"] = "STARVED definition v31: legacy 0/27 + binds; verified via forward_bars_by_track"
 
-# 7b. scenario count == 51 post-enqueue (A3/B14/E5/F5/G2/K2/H34 1/L2 1/C 18)
+# 7b. scenario count == 53 post-AC2-enqueue (A3/B14/E5/F5/G2/K2/H34 1/L2 1/M 1/N 1/C 18)
 counts = {tr: len(meta.get(tr) or []) for tr in
-          ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k", "track_h34", "track_l2", "track_c")}
+          ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k", "track_h34",
+           "track_l2", "track_m", "track_n", "track_c")}
 out["scenarios_meta_counts"] = counts
-chk("scenarios_total_51", sum(counts.values()) == 51 and counts["track_l2"] == 1
+chk("scenarios_total_53", sum(counts.values()) == 53 and counts["track_l2"] == 1
+    and counts["track_m"] == 1 and counts["track_n"] == 1
     and counts["track_a"] == 3 and counts["track_b"] == 14 and counts["track_c"] == 18,
-    "scenario counts=%s (expect A3/B14/E5/F5/G2/K2/H34-1/L2-1/C18=51)" % counts)
+    "scenario counts=%s (expect A3/B14/E5/F5/G2/K2/H34-1/L2-1/M-1/N-1/C18=53)" % counts)
 
 # 8. backfill_log health
 bl = (FETCH / "backfill_log.jsonl").read_text().strip().splitlines()

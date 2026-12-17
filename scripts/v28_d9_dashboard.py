@@ -30,6 +30,8 @@ TRACK_G = ["TRACKG-001-ML-XAUUSD", "TRACKG-002-ML-XAGUSD"]
 TRACK_K = ["TRACKK-001-ML-SHORT-XAUUSD", "TRACKK-002-ML-XAUUSD"]
 TRACK_H34 = ["TRACKH34-001-REGDIV-XAGUSD"]
 TRACK_L2 = ["TRACKL2-001-HTF-XAUUSD"]  # v36 AC1
+TRACK_M = ["TRACKM-001-RNG2-XAUUSD"]  # v36 AC2
+TRACK_N = ["TRACKN-001-COT-XAGUSD"]  # v36 AC2
 PROJ_200 = {  # per-cell linear projections disclosed in pre-reg docs (wide error bars)
     "V10-017853": "~2027-02-28", "V10-022208": "~2027-03-07",
     "V10-023912": "~14-20 mo", "V10-024378": "~6-10 mo", "V10-005713": "~10-14 mo",
@@ -46,7 +48,7 @@ def cell_last():
             except Exception:
                 continue
             sid = d.get("scenario")
-            if sid in (TRACK_A + TRACK_B + TRACK_E + TRACK_F + TRACK_G + TRACK_K + TRACK_H34 + TRACK_L2):
+            if sid in (TRACK_A + TRACK_B + TRACK_E + TRACK_F + TRACK_G + TRACK_K + TRACK_H34 + TRACK_L2 + TRACK_M + TRACK_N):
                 last[sid] = d
     return last
 
@@ -64,7 +66,7 @@ def cell_rows(cells, track_name):
     for sid in {"track_a": TRACK_A, "track_b": TRACK_B, "track_e": TRACK_E,
                 "track_f": TRACK_F, "track_g": TRACK_G,
                 "track_k": TRACK_K, "track_h34": TRACK_H34,
-                "track_l2": TRACK_L2}[track_name]:
+                "track_l2": TRACK_L2, "track_m": TRACK_M, "track_n": TRACK_N}[track_name]:
         c = cells.get(sid, {})
         n = c.get("n") or c.get("trades_forward") or 0
         pf = c.get("profit_factor")
@@ -191,6 +193,7 @@ th{{background:#1a2337;color:#9fb7e8}}
 <div class="card"><b>Track E/F/G accrued</b><br>{e_trades} / {counters.get("track_f_trades_forward", 0)} / {counters.get("track_g_trades_forward", 0)} trades</div>
         <div class="card"><b>Track K/H34 accrued (v34.1)</b><br>{counters.get("track_k_trades_forward", 0)} / {counters.get("track_h34_trades_forward", 0)} trades (bind {counters.get("track_k_bound_utc", "UNBOUND")})</div>
         <div class="card"><b>Track L2 accrued (v36 AC1)</b><br>{counters.get("track_l2_trades_forward", 0)} trades (bind {counters.get("track_l2_bound_utc", "UNBOUND")})</div>
+        <div class="card"><b>Track M/N accrued (v36 AC2)</b><br>{counters.get("track_m_trades_forward", 0)} / {counters.get("track_n_trades_forward", 0)} trades (bind {counters.get("track_m_bound_utc", "UNBOUND")})</div>
         <div class="card"><b>Z3 portfolio rule</b><br>gate_PASS={z3.get("gate_PASS")} | agg PF {z3.get("pooled", {}).get("pf")} | DD {z3.get("pooled", {}).get("dd_pct_at_rung")}% | DSR {z3.get("dsr")}<br><small>{z3.get("rho_gate_scope", "")}; unlocks nothing (R25/R26)</small></div>
 <div class="card"><b>collector cycles</b><br>{fmt(hb.get("cycles"), 0)} · rc {fmt(hb.get("collector_rc"))}</div>
 </div>
@@ -228,6 +231,12 @@ Open A3 question (owner fork pending): registered 017853 is m15 vs historical H1
       <h3>Track L2 &mdash; HTF h1-slope confirmation on V10-017853 (v36 AC1 ENQUEUE; overlay frozen)</h3>
       <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
       {cell_rows(cells, "track_l2")}</table>
+      <h3>Track M &mdash; range-ADX (ADX&lt;20) on V10-002209 (v36 AC2 ENQUEUE; filter frozen)</h3>
+      <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
+      {cell_rows(cells, "track_m")}</table>
+      <h3>Track N &mdash; COT z-alignment CGATE on V10-024378 (v36 AC2 ENQUEUE; engine gate)</h3>
+      <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
+      {cell_rows(cells, "track_n")}</table>
 <p class="small">Meta-label filter: logistic P(profit) at entry, theta 0.55, weights PINNED
 (trackG_metalabel_v32.md); gate passed: base OOS PF 1.41 -> filtered 2.24, DD 8.88%, BH 2/2,
 shuffle-attribution clean. Entry-side only (R15); FULL B6 + C3 PBO gates unchanged.</p>

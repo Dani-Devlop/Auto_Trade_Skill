@@ -16,7 +16,8 @@ import json, pathlib, time
 ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
 FWD = ROOT / "data" / "forward"
 OUT = FWD / "reports" / "v34_z7_n30_readiness.json"
-COUNTED_PREFIXES = ("V10-", "TRACKF-", "TRACKG-", "TRACKK-", "TRACKH34-", "TRACKL2-")
+COUNTED_PREFIXES = ("V10-", "TRACKF-", "TRACKG-", "TRACKK-", "TRACKH34-", "TRACKL2-",
+                    "TRACKM-", "TRACKN-")
 N30 = 30
 
 STRESS_BARS = {
@@ -51,7 +52,9 @@ def main():
               "G": counters.get("track_g_cells_forward") or {},
               "K": counters.get("track_k_cells_forward") or {},
               "H34": counters.get("track_h34_cells_forward") or {},
-              "L2": counters.get("track_l2_cells_forward") or {}}  # v36 AC1
+              "L2": counters.get("track_l2_cells_forward") or {},  # v36 AC1
+              "M": counters.get("track_m_cells_forward") or {},  # v36 AC2
+              "N": counters.get("track_n_cells_forward") or {}}  # v36 AC2
     # track B cells are registry ids in scenarios_meta track_b
     for sid in (counters.get("scenarios_meta") or {}).get("track_b", []):
         tracks["B"][sid] = counters.get("track_b_cells_forward", {}).get(sid, 0) if isinstance(counters.get("track_b_cells_forward"), dict) else 0

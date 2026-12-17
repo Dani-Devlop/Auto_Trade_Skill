@@ -123,6 +123,8 @@ def main() -> int:
     tg_ids = counters.get("scenarios_meta", {}).get("track_g", [])  # v32.1 H3
     tk_ids = counters.get("scenarios_meta", {}).get("track_k", [])  # v34.1 Z2
     tl_ids = counters.get("scenarios_meta", {}).get("track_l2", [])  # v36 AC1
+    tm_ids = counters.get("scenarios_meta", {}).get("track_m", [])  # v36 AC2
+    tn_ids = counters.get("scenarios_meta", {}).get("track_n", [])  # v36 AC2
     th_ids = counters.get("scenarios_meta", {}).get("track_h34", [])  # v34.1 Z2
     ta_n = sum(int(cells.get(s, {}).get("n") or 0) for s in ta_ids)
     tb_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tb_ids)
@@ -131,6 +133,8 @@ def main() -> int:
     tg_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tg_ids)  # v32.1 H3
     tk_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tk_ids)  # v34.1 Z2
     tl_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tl_ids)  # v36 AC1
+    tm_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tm_ids)  # v36 AC2
+    tn_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tn_ids)  # v36 AC2
     th_n = sum(int(cells.get(s, {}).get("n") or 0) for s in th_ids)  # v34.1 Z2
     fwd_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in ta_ids + tb_ids)
     f_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in tf_ids)
@@ -156,6 +160,9 @@ def main() -> int:
            th_n, counters.get("track_h34_bound_utc") or "UNBOUND"),
         "Track L2 cells n=%d (own start %s, HTF h1-slope overlay frozen, v36 AC1)"  # v36 AC1
         % (tl_n, counters.get("track_l2_bound_utc") or "UNBOUND"),
+        "Track M cells n=%d (own start %s, range-ADX ADX<20 frozen, v36 AC2) | Track N cells n=%d (own start %s, COT z-gate CGATE, v36 AC2)"
+        % (tm_n, counters.get("track_m_bound_utc") or "UNBOUND",
+           tn_n, counters.get("track_n_bound_utc") or "UNBOUND"),
         "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"
         % (counters.get("forward_paper_trades", 0), counters.get("research_trades", 0)),
         "Track A projection to n200: %s" % project_n200(ta_n, age_s),
