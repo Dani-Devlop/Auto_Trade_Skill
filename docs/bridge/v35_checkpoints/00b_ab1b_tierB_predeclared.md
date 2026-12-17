@@ -15,3 +15,10 @@
 - Disclosure: 3-fold windows carry lower statistical power than the primary 8-12 fold cells;
   all tier-B outputs are labeled SECONDARY.
 - Scope: diagnostic only; no gate change; no promotion; forward untouched.
+
+## CORRECTION (appended 2026-12-17T21:16Z)
+
+Tier-B target list above included wrong-set E cells (022785/017311/019306/022475). Corrected
+targets: A 017850/017853; B 022206/022208/022223/022226/026133; E 023912(N=288)/024378(784)/
+005713(477)/002209(256); E-016567 (N=174<200) stays insufficient under both tiers. All
+tier-B specs (windows/thresholds) unchanged. See 01_AB1 correction.

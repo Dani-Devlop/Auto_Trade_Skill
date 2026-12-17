@@ -49,3 +49,15 @@
 
 If no AB1 cell reaches "robust" or no AB2 trial passes, the result is recorded verbatim as an
 honest negative. This does NOT lower any bar and does NOT stop accrual (AB6 continues).
+
+## CORRECTION (appended 2026-12-17T21:16Z — no silent edits, R4)
+
+The frozen trial-universe table above lists Track E as the v27_b1 gate audit candidates
+(V10-004543/022785/017311/019306/022475). That set was WRONG: the AUTHORITATIVE forward
+Track E set (counters.json scenarios_meta + executor registry, verified in the 21:14Z
+integrity fetch) is V10-023912/024378/005713/016567/002209 (v25-era admission). Three of
+the wrong-set cells are Track C research cells (never count). All E rows in AB1/AB2/AB3/AB4
+were rebuilt with the corrected set at 21:16Z; A/B/G/K/H34 rows unchanged; git history
+(5046e37, 6b73817, d6bef64, 9ec5e98) preserved — never overwrites history.
+LESSON: track membership authority = counters.json scenarios_meta + executor registry,
+NOT audit artifacts. Trial count N=24 unchanged (5 E cells either way).
