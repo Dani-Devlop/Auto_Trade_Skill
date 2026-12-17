@@ -24,6 +24,7 @@ import argparse
 import calendar
 import gzip
 import json
+import math
 import pathlib
 import sys
 import time
@@ -81,6 +82,43 @@ TRACK_F_IDS = [x[0] for x in TRACK_F_SPEC]
 TRACK_F_FORWARD_START_UTC = "2026-12-17T09:32:37Z"  # v31 F4 bind: first executor cycle after the v31 refresh (observed verbatim in device executor.log at 09:32:37Z)
 TRACK_F_FWD_START = (calendar.timegm(time.strptime(TRACK_F_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_F_FORWARD_START_UTC else None)
+# v32.1 H3 ENQUEUE TRACK G (owner word REHYDRATE H3 + AUTHORIZE META-LABEL PREREG,
+# 2026-12-17; terms per docs/preregistration/trackG_metalabel_v32.md).
+# Meta-label filter: logistic model trained on histdata 2024-2025 m15 with bar-OOS split
+# + 64-entry boundary purge; theta=0.55 selected on TRAIN folds only; gate PASSED
+# (pooled base PF 1.4089 n=4910 -> filtered PF 2.2372 n=976, expR +1.0941, DD 8.88%,
+# cost2x robust, shuffle-attribution clean, p=0.0 both symbols, BH 2/2;
+# data/battery/v32_ghij_gates.json + v32_trackG_model_params.json). Weights PINNED
+# below verbatim (no re-fit on device, R10/R15: filter acts on ENTRY only, exits
+# unchanged). Own forward_start: UNBOUND (count 0) until the first executor cycle
+# after this patch is observed verbatim in executor.log and committed (lesson-26
+# mechanical bound, Track E v28.1 / Track F v31 precedent). Never retroactive; never
+# summed with the historical 8,125,655 replays; FULL B6 bar + n>=30/cell verdict gate
+# + C3 PBO-aware gate UNCHANGED. Feature burn-in uses the same 600-bar warmup context
+# as every registered cell (disclosed).
+TRACK_G_MODEL = {
+    "XAUUSD": {
+        "w": [-0.063311, -0.046491, 0.023445, 0.102970, 0.228212],
+        "mu": [0.493005, 0.403979, 1.060236, 0.350898, 0.478625],
+        "sd": [0.436392, 0.328927, 0.237893, 0.936414, 0.128298],
+        "theta": 0.55, "n_train": 4289,
+    },
+    "XAGUSD": {
+        "w": [-0.004078, -0.007137, 0.016637, 0.087208, 0.136983],
+        "mu": [0.391914, 0.414388, 0.982324, 0.321103, 0.460444],
+        "sd": [0.432459, 0.348807, 0.217430, 0.947044, 0.120570],
+        "theta": 0.55, "n_train": 8558,
+    },
+}
+TRACK_G_SPEC = [
+    ("TRACKG-001-ML-XAUUSD", "pullback_ma__p1__be1r_t__long", "XAUUSD", "m15"),
+    ("TRACKG-002-ML-XAGUSD", "pullback_ma__p1__be1r_t__long", "XAGUSD", "m15"),
+]
+TRACK_G_IDS = [x[0] for x in TRACK_G_SPEC]
+_TRACK_G_H1_CACHE: dict = {}  # per-cycle h1 series cache (perf only; values identical)
+TRACK_G_FORWARD_START_UTC = "2026-12-17T13:13:52Z"  # v32.1 H3 bind: first executor cycle after the Track G patch (observed verbatim in device executor.log at 13:13:52Z: "47 scenarios (A 3 / B 14 / E 5 / F 5 / G 2 / C 18) ... g_bound=UNBOUND")
+TRACK_G_FWD_START = (calendar.timegm(time.strptime(TRACK_G_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_G_FORWARD_START_UTC else None)
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
                 "sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
                 "round_number_fade__p0__be1r_t__long"]
@@ -178,6 +216,68 @@ def merged_cot_file() -> pathlib.Path:
     return out
 
 
+def _track_g_meta_p(sym: str, s: dict, ind: dict, ts_in: int) -> float | None:
+    """v32.1 Track G: meta-model P(profit) at an entry, features EXACTLY as the gate
+    harness (docs/preregistration/trackG_metalabel_v32.md):
+      f1 = m15-ADX regime bucket (1 trend / 2 range / 0 mixed -> 1.0 / 0.0 / 0.5)
+      f2 = session bucket / 3 (Asia<07, London<12, NY<21, late)
+      f3 = ATR14/ATR100 at entry bar
+      f4 = h1 EMA50 slope sign at entry ts (HTF trend)
+      f5 = RSI14 bucket floor((RSI-30)/20) clip [0,3] / 3
+    Weights/mu/sd PINNED from the pre-registered training (no on-device fitting)."""
+    mdl = TRACK_G_MODEL.get(sym)
+    if mdl is None:
+        return None
+    i = int(np.searchsorted(s["ts"], ts_in))
+    i = min(i, s["n"] - 1)
+    adx = ind["adx14"][i]
+    reg = 1 if (np.isfinite(adx) and adx >= 25) else (2 if (np.isfinite(adx) and adx < 20) else 0)
+    f1 = 1.0 if reg == 1 else (0.0 if reg == 2 else 0.5)
+    hh = (int(ts_in) % 86400) // 3600
+    sess = 0 if hh < 7 else (1 if hh < 12 else (2 if hh < 21 else 3))
+    f2 = sess / 3.0
+    atr100 = prim.atr(s["h"], s["l"], s["c"], 100)
+    a14 = ind["atr"][i]
+    f3 = float(a14 / atr100[i]) if (np.isfinite(atr100[i]) and atr100[i] > 0 and np.isfinite(a14)) else 1.0
+    global _TRACK_G_H1_CACHE
+    if sym not in _TRACK_G_H1_CACHE:
+        _TRACK_G_H1_CACHE[sym] = load_forward_series(sym, "h1", 0, 2000)
+    h1 = _TRACK_G_H1_CACHE[sym]
+    if h1 is not None and h1["n"] > 55:
+        eh = prim.ema(h1["c"], 50)
+        sl = np.sign(eh[1:] - eh[:-1])
+        hts = h1["ts"][1:]
+        j = int(np.searchsorted(hts, ts_in))
+        f4 = float(sl[j]) if 0 <= j < len(sl) else 0.0
+    else:
+        f4 = 0.0
+    rsi = prim.rsi(s["c"], 14)[i]
+    f5 = (float(np.clip((rsi - 30.0) / 20.0, 0, 3)) / 3.0) if np.isfinite(rsi) else 0.5
+    x = np.array([f1, f2, f3, f4, f5], dtype=np.float64)
+    z = (x - np.array(mdl["mu"])) / np.array(mdl["sd"])
+    return float(1.0 / (1.0 + math.exp(-float(np.clip(np.dot(z, np.array(mdl["w"])), -30, 30)))))
+
+
+def _track_g_scenarios() -> list[dict]:
+    """v32.1 H3: build the 2 Track G scenario objects from the registry family defs
+    (session=all regime=all intel_gate=none — the UNGATED research base the meta-model
+    was trained on, per trackG_metalabel_v32.md; tf=m15)."""
+    fams = {f["family_id"]: f for f in json.loads((vb.REG).read_text()).get("families", [])}
+    out = []
+    for fid, fam_id, sym, tf in TRACK_G_SPEC:
+        f = fams.get(fam_id)
+        if f is None:
+            log("TRACK G family %s MISSING from registry - cell %s skipped (verbatim)" % (fam_id, fid))
+            continue
+        out.append({"id": fid, "family_id": fam_id, "symbol": sym, "tf": tf,
+                    "session": "all", "regime": "all", "intel_gate": "none",
+                    "primitive": f["primitive"], "params": f["params"],
+                    "exit_family": f["exit_family"], "dir": f["dir"],
+                    "bias": f["bias"], "klass": f["klass"], "asset_class": "fx",
+                    "parent_cite": f.get("parent_cite", "")})
+    return out
+
+
 def _track_f_scenarios() -> list[dict]:
     """v31 F4: build the 5 Track F scenario objects from the registry family defs
     EXACTLY as v28_d2_mining.py built base_scen (session=all regime=all intel_gate=none,
@@ -205,7 +305,8 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     is REQUIRED once the registry is ACTIVE (14 overlapping cells at
     activation): without it the same scenario object entered `scens` twice
     and its trades would land in both the track_b and track_c pools."""
-    scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [], "track_c": []}
+    scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
+                       "track_g": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     for sid in TRACK_A_IDS:
@@ -224,6 +325,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_f in _track_f_scenarios():  # v31 F4 (own forward_start; own counters namespace)
         if scen_f["id"] not in seen:
             scens.append(scen_f); meta["track_f"].append(scen_f["id"]); seen.add(scen_f["id"])
+    for scen_g in _track_g_scenarios():  # v32.1 H3 (own forward_start; own counters namespace)
+        if scen_g["id"] not in seen:
+            scens.append(scen_g); meta["track_g"].append(scen_g["id"]); seen.add(scen_g["id"])
     for fam in TRACK_C_FAMS:
         for s in reg.values():
             if s["id"] in seen:
@@ -335,16 +439,19 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / C %d), forward_start=%s, "
-        "warmup=%d, f_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / C %d), forward_start=%s, "
+        "warmup=%d, f_bound=%s, g_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
-           len(meta["track_f"]), len(meta["track_c"]), prereg["forward_start_utc"], warmup,
-           TRACK_F_FORWARD_START_UTC or "UNBOUND"))
+           len(meta["track_f"]), len(meta["track_g"]), len(meta["track_c"]),
+           prereg["forward_start_utc"], warmup,
+           TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
-    pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [], "track_c": []}  # track -> (sid, sym, A)
+    pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
+             "track_g": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
     track_f_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track F ledger)
+    track_g_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track G ledger, v32.1)
     series_cache: dict = {}
     done_sigs = set()
     for scen in scens:
@@ -391,6 +498,23 @@ def main() -> int:
                 trades = [t for t in trades if t[0] >= TRACK_F_FWD_START]
                 f_bound_row = True
             f_fwd_trades = len(trades)
+        g_bound_row = None
+        if scen["id"] in TRACK_G_IDS:  # v32.1 H3: bound Track G to OWN forward_start
+            if TRACK_G_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bound)
+                g_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_G_FWD_START]
+                g_bound_row = True
+            # meta-label filter (pre-registered, weights pinned): entry-side only, R15
+            kept = []
+            for t in trades:
+                p = _track_g_meta_p(sym, s, ind, t[0])
+                if p is not None and p >= TRACK_G_MODEL[sym]["theta"]:
+                    kept.append(t)
+            g_raw_fwd = len(trades)
+            trades = kept
+            g_fwd_trades = len(trades)
         m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=len(trades) >= 30)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
@@ -403,6 +527,12 @@ def main() -> int:
             if TRACK_F_FWD_START is not None:
                 m["track_f_forward_start_utc"] = TRACK_F_FORWARD_START_UTC
                 m["trades_forward_since_refresh"] = f_fwd_trades
+        if scen["id"] in TRACK_G_IDS:
+            m["track_g_bound"] = g_bound_row
+            m["track_g_forward_start_utc"] = TRACK_G_FORWARD_START_UTC or None
+            m["track_g_model"] = "v32.1 theta=0.55 pinned (trackG_metalabel_v32.md)"
+            m["trades_forward_since_bind"] = g_fwd_trades
+            m["trades_forward_raw_pre_filter"] = g_raw_fwd
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
@@ -410,13 +540,16 @@ def main() -> int:
             track_e_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_F_IDS:
             track_f_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_G_IDS:
+            track_g_fwd[scen["id"]] = len(trades)
         cells_fh.write(json.dumps(row) + "\n")
         if m.get("n") and m.get("trades_file") and len(trades):
             A = np.load(vb.TRADES / m["trades_file"])["trades"]
             track = ("track_a" if scen["id"] in TRACK_A_IDS else
                      "track_b" if scen["id"] in meta["track_b"] else
                      "track_e" if scen["id"] in meta["track_e"] else
-                     "track_f" if scen["id"] in TRACK_F_IDS else "track_c")
+                     "track_f" if scen["id"] in TRACK_F_IDS else
+                     "track_g" if scen["id"] in TRACK_G_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -454,6 +587,15 @@ def main() -> int:
     out["track_f_note"] = ("Track F cells (v31 F4 ENQUEUE, owner word): 5 m5 mining survivors "
                            "per trackF_v28.md; own forward_start = first executor cycle after "
                            "the v31 refresh (UNBOUND until observed, nothing before counts); "
+                           "n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; "
+                           "never summed with historical 8,125,655")
+    out["track_g_trades_forward"] = int(sum(track_g_fwd.values()))
+    out["track_g_cells_forward"] = dict(track_g_fwd)
+    out["track_g_bound_utc"] = TRACK_G_FORWARD_START_UTC or None
+    out["track_g_note"] = ("Track G cells (v32.1 H3 ENQUEUE, owner word): meta-label filtered "
+                           "pullback_ma m15 XAUUSD/XAGUSD per trackG_metalabel_v32.md; weights "
+                           "pinned (no on-device fit); own forward_start UNBOUND until first "
+                           "post-patch cycle observed verbatim (lesson-26 mechanical bound); "
                            "n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; "
                            "never summed with historical 8,125,655")
     A_c = (np.vstack([A for _, _, A in pools["track_c"]])
