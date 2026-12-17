@@ -23,7 +23,7 @@ HIST_CONST = 8125655
 V35_LAST = {"fwd": 0, "res": 51, "track_e": 5, "track_f": 2, "track_g": 0,
             "track_k": 0, "track_h34": 0, "track_l2": 0}
 FETCH_SHA = "SET-AT-FETCH-TIME"
-L2_BIND_EXPECTED = None  # set to the observed verbatim ts after the lesson-26 bind commit; None until then
+L2_BIND_EXPECTED = "2026-12-17T21:35:08Z"  # observed verbatim in device executor.log at 21:35:08Z (first post-patch cycle; lesson-26 mechanical bind)
 L2_ID = "TRACKL2-001-HTF-XAUUSD"
 E_SET = ["V10-023912", "V10-024378", "V10-005713", "V10-016567", "V10-002209"]
 

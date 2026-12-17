@@ -184,7 +184,7 @@ TRACK_H34_FWD_START = (calendar.timegm(time.strptime(TRACK_H34_FORWARD_START_UTC
 # DD-breach=reject) UNCHANGED.
 TRACK_L2_BASE_ID = "V10-017853"
 TRACK_L2_IDS = ["TRACKL2-001-HTF-XAUUSD"]
-TRACK_L2_FORWARD_START_UTC = None  # UNBOUND (lesson-26 mechanical bind; set ONLY after the first post-patch cycle is observed verbatim and committed)
+TRACK_L2_FORWARD_START_UTC = "2026-12-17T21:35:08Z"  # v36 AC1 bind: first post-patch cycle observed verbatim in device executor.log at 21:35:08Z ("51 scenarios (A 3 / B 14 / E 5 / F 5 / G 2 / K 2 / H34 1 / L2 1 / C 18) ... l2_bound=UNBOUND"; lesson-26 mechanical bind, Track E/F/G/K/H34 precedent)
 TRACK_L2_FWD_START = (calendar.timegm(time.strptime(TRACK_L2_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_L2_FORWARD_START_UTC else None)
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
