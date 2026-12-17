@@ -78,7 +78,7 @@ TRACK_F_SPEC = [
     ("TRACKF-005-PEF-USDJPY", "profile_extreme_fade__p1__be1r_t__long", "USDJPY"),
 ]
 TRACK_F_IDS = [x[0] for x in TRACK_F_SPEC]
-TRACK_F_FORWARD_START_UTC = ""  # UNBOUND: F trades count 0 until bound to the observed first post-refresh cycle ts
+TRACK_F_FORWARD_START_UTC = "2026-12-17T09:32:37Z"  # v31 F4 bind: first executor cycle after the v31 refresh (observed verbatim in device executor.log at 09:32:37Z)
 TRACK_F_FWD_START = (calendar.timegm(time.strptime(TRACK_F_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_F_FORWARD_START_UTC else None)
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
