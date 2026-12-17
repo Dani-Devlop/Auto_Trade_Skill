@@ -1856,10 +1856,28 @@
     "short": 961,
     "noncomm_net": -961,
     "z": -0.968568650586229
+   },
+   {
+    "date": "2026-12-14",
+    "net": 107629,
+    "class": "disagg_money_manager",
+    "long": 132002,
+    "short": 24373,
+    "noncomm_net": 107629,
+    "z": 0.8470785198408676
+   },
+   {
+    "date": "2026-12-14",
+    "net": -543,
+    "class": "disagg_money_manager",
+    "long": 0,
+    "short": 543,
+    "noncomm_net": -543,
+    "z": -0.9601347945218084
    }
   ],
   "report": "disagg",
-  "fetched_utc": "2026-12-16T18:19:41Z"
+  "fetched_utc": "2026-12-17T09:43:16Z"
  },
  "XAGUSD": {
   "status": "ok",
@@ -2872,16 +2890,25 @@
     "short": 19067,
     "noncomm_net": -3400,
     "z": -2.1259057880681755
+   },
+   {
+    "date": "2026-12-14",
+    "net": -4428,
+    "class": "disagg_money_manager",
+    "long": 14078,
+    "short": 18506,
+    "noncomm_net": -4428,
+    "z": -2.1879966176993366
    }
   ],
   "report": "disagg",
-  "fetched_utc": "2026-12-16T18:19:58Z"
+  "fetched_utc": "2026-12-17T09:43:36Z"
  },
  "CHFJPY": {
   "status": "unsupported",
   "contract": null,
   "series": [],
   "report": null,
-  "fetched_utc": "2026-12-16T18:19:58Z"
+  "fetched_utc": "2026-12-17T09:43:36Z"
  }
 }

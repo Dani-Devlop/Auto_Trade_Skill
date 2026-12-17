@@ -1,0 +1,22 @@
+{
+ "heartbeat_age_s": 0,
+ "executor_rc": 1,
+ "collector_rc": 0,
+ "fs_degraded": true,
+ "counters": {
+  "fwd": 0,
+  "res": 51,
+  "hist": 8125655
+ },
+ "m1_files_today": 17,
+ "gaps_today": 91,
+ "cells_seen_in_tail": 40,
+ "track_e_ready_in_counters": true,
+ "broker_m1_max_age_s": 35,
+ "disk_free_gb": 20.62,
+ "checked_utc": "2026-12-17T09:32:36Z",
+ "anomalies": [
+  "forward service degraded (verbatim hb: {\"collector_rc\": 0, \"consecutive_failures\": 22, \"cycle_s\": 0.0, \"cycles\": 22, \"degraded\": true, \"executor_rc\": 1, \"forward_start_utc\": \"2026-12-12T16:53:54Z\", \")"
+ ],
+ "summary": "SELFCHECK 2026-12-17T09:32:36Z | hb=0 m1=17 gaps=91 cells_tail=40 brokerAge=35 disk=20.62GB | anomalies=1"
+}

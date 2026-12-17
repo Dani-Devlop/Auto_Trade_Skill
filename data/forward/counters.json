@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-16T20:24:17Z",
+ "generated_utc": "2026-12-17T09:46:40Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -27,6 +27,20 @@
    "V10-026168",
    "V10-026169",
    "V10-026179"
+  ],
+  "track_e": [
+   "V10-023912",
+   "V10-024378",
+   "V10-005713",
+   "V10-016567",
+   "V10-002209"
+  ],
+  "track_f": [
+   "TRACKF-001-EWMAC-EURJPY",
+   "TRACKF-002-PEF-AUDJPY",
+   "TRACKF-003-PEF-CHFJPY",
+   "TRACKF-004-PEF-GBPCHF",
+   "TRACKF-005-PEF-USDJPY"
   ],
   "track_c": [
    "V10-022762",
@@ -57,6 +71,25 @@
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
   "n": 0
  },
+ "track_e_trades_forward": 4,
+ "track_e_cells_forward": {
+  "V10-023912": 0,
+  "V10-024378": 4,
+  "V10-005713": 0,
+  "V10-016567": 0,
+  "V10-002209": 0
+ },
+ "track_e_note": "Track E cells: own forward_start (first cycle after device refresh with these ids); n>=30/cell gate before any per-cell verdict; FULL B6 bar unchanged; N_confirm=1 PSR on forward returns (AD-017)",
+ "track_f_trades_forward": 0,
+ "track_f_cells_forward": {
+  "TRACKF-001-EWMAC-EURJPY": 0,
+  "TRACKF-002-PEF-AUDJPY": 0,
+  "TRACKF-003-PEF-CHFJPY": 0,
+  "TRACKF-004-PEF-GBPCHF": 0,
+  "TRACKF-005-PEF-USDJPY": 0
+ },
+ "track_f_bound_utc": "2026-12-17T09:32:37Z",
+ "track_f_note": "Track F cells (v31 F4 ENQUEUE, owner word): 5 m5 mining survivors per trackF_v28.md; own forward_start = first executor cycle after the v31 refresh (UNBOUND until observed, nothing before counts); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
  "research_trades": 51,
  "track_c_metrics": {
   "n": 51,
