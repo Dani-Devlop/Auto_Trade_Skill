@@ -83,7 +83,7 @@ def wf_rule_cell_tierb(track, sid):
                       "train_expR": round(best_expR, 4), "test_n": mt.get("n", 0),
                       "test_expR": mt.get("exp_R"), "test_pf": mt.get("pf"),
                       "test_wr": mt.get("wr")})
-    return ab1.finish_cell(track, sid, "rule_tierb", {"grid": grid, "tier": "B"},
+    return ab1.finish_cell(track, sid, "rule", {"grid": grid, "tier": "B"},
                            folds, N, w, test, len(idx))
 
 
