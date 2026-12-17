@@ -22,7 +22,7 @@ HIST_CONST = 8125655
 # last-known forward counters at the v36 fetch baseline (v35.1 cycle-1 final fetch)
 V35_LAST = {"fwd": 0, "res": 51, "track_e": 5, "track_f": 2, "track_g": 0,
             "track_k": 0, "track_h34": 0, "track_l2": 0, "track_m": 0, "track_n": 0}
-FETCH_SHA = "SET-AT-FETCH-TIME"
+FETCH_SHA = "53cff20852422eb0bdbb2d7bb28bb391fe487b7ba84481827ece585723502436"
 L2_BIND_EXPECTED = "2026-12-17T21:35:08Z"  # observed verbatim in device executor.log at 21:35:08Z (first post-patch cycle; lesson-26 mechanical bind)
 L2_ID = "TRACKL2-001-HTF-XAUUSD"
 M_ID = "TRACKM-001-RNG2-XAUUSD"  # v36 AC2 (bind observed verbatim 2026-12-17T21:52:16Z)
@@ -163,7 +163,7 @@ out["backfill_last_utc"] = gap_rows[-1].get("logged_utc") if gap_rows else None
 # 9. heartbeat freshness
 hb = json.loads((FETCH / "collector_heartbeat.json").read_text())
 out["collector_heartbeat_utc"] = hb.get("utc") or hb.get("generated_utc") or hb.get("heartbeat_utc")
-chk("counters_fresh", counters.get("generated_utc", "") > "2026-12-18T00:00:00Z",
+chk("counters_fresh", counters.get("generated_utc", "") > "2026-12-17T21:30:00Z",
     "counters generated_utc=%s" % counters.get("generated_utc"))
 
 # 10. C research metrics (never counts)

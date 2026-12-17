@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T21:19:40Z",
+ "generated_utc": "2026-12-17T21:56:58Z",
  "n30_floor": 30,
  "cells": {
   "V10-022206": {
@@ -15,10 +15,10 @@
   "V10-022208": {
    "track": "B",
    "n": 16,
-   "wr_last": 0.25,
-   "pf_last": 0.3725,
-   "expR_last": -0.4275,
-   "dd_last": 6.7,
+   "wr_last": 0.125,
+   "pf_last": 0.2967,
+   "expR_last": -0.5644,
+   "dd_last": 8.73,
    "npz_saved": false,
    "ready": false
   },
@@ -46,8 +46,8 @@
    "track": "B",
    "n": 8,
    "wr_last": 0.5,
-   "pf_last": 1.7165,
-   "expR_last": 0.3703,
+   "pf_last": 1.3588,
+   "expR_last": 0.1854,
    "dd_last": 4.07,
    "npz_saved": false,
    "ready": false
@@ -95,9 +95,9 @@
   "V10-026133": {
    "track": "B",
    "n": 3,
-   "wr_last": 0.6667,
-   "pf_last": 0.6545,
-   "expR_last": -0.1156,
+   "wr_last": 0.3333,
+   "pf_last": 0.2655,
+   "expR_last": -0.2872,
    "dd_last": 1.0,
    "npz_saved": false,
    "ready": false
@@ -185,10 +185,10 @@
   "V10-024378": {
    "track": "E",
    "n": 5,
-   "wr_last": 1.0,
-   "pf_last": 999.0,
-   "expR_last": 0.4398,
-   "dd_last": 0.0,
+   "wr_last": 0.8,
+   "pf_last": 144.9383,
+   "expR_last": 0.2759,
+   "dd_last": 0.01,
    "npz_saved": false,
    "ready": false
   },
@@ -284,6 +284,36 @@
   },
   "TRACKH34-001-REGDIV-XAGUSD": {
    "track": "H34",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKL2-001-HTF-XAUUSD": {
+   "track": "L2",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKM-001-RNG2-XAUUSD": {
+   "track": "M",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKN-001-COT-XAGUSD": {
+   "track": "N",
    "n": 0,
    "wr_last": null,
    "pf_last": null,
