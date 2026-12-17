@@ -1,0 +1,1544 @@
+{
+ "generated_utc": "2026-12-17T13:10:25Z",
+ "preregs": [
+  "docs/preregistration/trackG_metalabel_v32.md",
+  "docs/preregistration/trackH_regime_v32.md",
+  "docs/preregistration/trackI_altdata_v32.md",
+  "docs/preregistration/trackJ_highcadence_v32.md"
+ ],
+ "trackG": {
+  "track": "G",
+  "tests": [
+   {
+    "symbol": "XAUUSD",
+    "theta": 0.55,
+    "base_oos": {
+     "n": 1896,
+     "wr": 0.5559,
+     "pf": 1.4383,
+     "exp_R": 0.4902,
+     "dd_pct_at_rung": 18.64,
+     "sr_per_trade": 0.1293,
+     "regime_counts": {
+      "0": 386,
+      "1": 668,
+      "2": 842
+     },
+     "session_counts": {
+      "0": 516,
+      "1": 591,
+      "2": 548,
+      "3": 241
+     }
+    },
+    "filt_oos": {
+     "n": 479,
+     "wr": 0.6117,
+     "pf": 2.2754,
+     "exp_R": 1.0539,
+     "dd_pct_at_rung": 5.73,
+     "sr_per_trade": 0.2834,
+     "regime_counts": {
+      "0": 96,
+      "1": 153,
+      "2": 230
+     },
+     "session_counts": {
+      "0": 151,
+      "1": 187,
+      "2": 104,
+      "3": 37
+     }
+    },
+    "legs": {
+     "cost2x": {
+      "pf": 2.1997,
+      "exp_R": 1.0112
+     },
+     "shift1_base": {
+      "exp_R": 0.4439
+     },
+     "shuffle": {
+      "pf": 1.3335,
+      "exp_R": 0.2941
+     }
+    },
+    "n_model_total": 6249,
+    "pvalue_t": 0.0,
+    "bh_reject": true
+   },
+   {
+    "symbol": "XAGUSD",
+    "theta": 0.55,
+    "base_oos": {
+     "n": 3014,
+     "wr": 0.5398,
+     "pf": 1.3946,
+     "exp_R": 0.5694,
+     "dd_pct_at_rung": 33.55,
+     "sr_per_trade": 0.114,
+     "regime_counts": {
+      "0": 635,
+      "1": 963,
+      "2": 1416
+     },
+     "session_counts": {
+      "0": 961,
+      "1": 782,
+      "2": 878,
+      "3": 393
+     }
+    },
+    "filt_oos": {
+     "n": 497,
+     "wr": 0.6579,
+     "pf": 2.2048,
+     "exp_R": 1.1329,
+     "dd_pct_at_rung": 9.04,
+     "sr_per_trade": 0.2778,
+     "regime_counts": {
+      "0": 118,
+      "1": 212,
+      "2": 167
+     },
+     "session_counts": {
+      "0": 186,
+      "1": 163,
+      "2": 95,
+      "3": 53
+     }
+    },
+    "legs": {
+     "cost2x": {
+      "pf": 1.8945,
+      "exp_R": 0.9093
+     },
+     "shift1_base": {
+      "exp_R": 0.3838
+     },
+     "shuffle": {
+      "pf": 1.3379,
+      "exp_R": 0.3296
+     }
+    },
+    "n_model_total": 11636,
+    "pvalue_t": 0.0,
+    "bh_reject": true
+   }
+  ],
+  "pooled": {
+   "base": {
+    "n": 4910,
+    "wr": 0.546,
+    "pf": 1.4089,
+    "exp_R": 0.5388,
+    "dd_pct_at_rung": 36.83,
+    "sr_per_trade": 0.118,
+    "regime_counts": {
+     "0": 1021,
+     "1": 1631,
+     "2": 2258
+    },
+    "session_counts": {
+     "0": 1477,
+     "1": 1373,
+     "2": 1426,
+     "3": 634
+    }
+   },
+   "filtered": {
+    "n": 976,
+    "wr": 0.6352,
+    "pf": 2.2372,
+    "exp_R": 1.0941,
+    "dd_pct_at_rung": 8.88,
+    "sr_per_trade": 0.2801,
+    "regime_counts": {
+     "0": 214,
+     "1": 365,
+     "2": 397
+    },
+    "session_counts": {
+     "0": 337,
+     "1": 350,
+     "2": 199,
+     "3": 90
+    }
+   },
+   "pf_mult_ok": true,
+   "pf_ok": true,
+   "n_ok": true,
+   "legs_cost2x_ok": true,
+   "theta_selection": [
+    {
+     "symbol": "XAUUSD",
+     "theta": 0.55,
+     "train_grid": [
+      [
+       0.45,
+       0.45250923321429115
+      ],
+      [
+       0.5,
+       0.7527158583143075
+      ],
+      [
+       0.55,
+       0.8280164391629494
+      ]
+     ]
+    },
+    {
+     "symbol": "XAGUSD",
+     "theta": 0.55,
+     "train_grid": [
+      [
+       0.45,
+       -0.1516353666884831
+      ],
+      [
+       0.5,
+       -0.00809389462600193
+      ],
+      [
+       0.55,
+       0.7420537573106987
+      ]
+     ]
+    }
+   ]
+  },
+  "gate_PASS": true,
+  "bh": {
+   "n_tests": 2,
+   "bh_rejected_rank": 2
+  }
+ },
+ "trackH": {
+  "track": "H",
+  "tests": [
+   {
+    "scenario": "V10-017850",
+    "symbol": "XAGUSD",
+    "tf": "h4",
+    "keep_regimes": [
+     0,
+     1,
+     2
+    ],
+    "uncond_oos": {
+     "n": 137,
+     "wr": 0.7299,
+     "pf": 4.093,
+     "exp_R": 2.8301,
+     "dd_pct_at_rung": 7.99,
+     "sr_per_trade": 0.4795,
+     "regime_counts": {
+      "0": 46,
+      "1": 54,
+      "2": 37
+     },
+     "session_counts": {
+      "0": 49,
+      "1": 21,
+      "2": 67,
+      "3": 0
+     }
+    },
+    "cond_oos": {
+     "n": 137,
+     "wr": 0.7299,
+     "pf": 4.093,
+     "exp_R": 2.8301,
+     "dd_pct_at_rung": 7.99,
+     "sr_per_trade": 0.4795,
+     "regime_counts": {
+      "0": 46,
+      "1": 54,
+      "2": 37
+     },
+     "session_counts": {
+      "0": 49,
+      "1": 21,
+      "2": 67,
+      "3": 0
+     }
+    },
+    "cost2x": {
+     "n": 137,
+     "wr": 0.708,
+     "pf": 3.8083,
+     "exp_R": 2.6901,
+     "dd_pct_at_rung": 8.16,
+     "sr_per_trade": 0.4572,
+     "regime_counts": {
+      "0": 46,
+      "1": 54,
+      "2": 37
+     },
+     "session_counts": {
+      "0": 49,
+      "1": 21,
+      "2": 67,
+      "3": 0
+     }
+    },
+    "pvalue_t": 0.0,
+    "gate_PASS": false,
+    "bh_reject": true
+   },
+   {
+    "scenario": "V10-017900",
+    "symbol": "CHFJPY",
+    "tf": "h4",
+    "keep_regimes": [
+     1,
+     2
+    ],
+    "uncond_oos": {
+     "n": 26,
+     "wr": 0.5,
+     "pf": 1.0651,
+     "exp_R": 0.1291,
+     "dd_pct_at_rung": 2.85,
+     "sr_per_trade": 0.0229,
+     "regime_counts": {
+      "0": 3,
+      "1": 7,
+      "2": 16
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 26,
+      "3": 0
+     }
+    },
+    "cond_oos": {
+     "n": 23,
+     "wr": 0.4783,
+     "pf": 0.8879,
+     "exp_R": -0.2497,
+     "dd_pct_at_rung": 3.12,
+     "sr_per_trade": -0.0431,
+     "regime_counts": {
+      "0": 0,
+      "1": 7,
+      "2": 16
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 23,
+      "3": 0
+     }
+    },
+    "cost2x": {
+     "n": 23,
+     "wr": 0.4348,
+     "pf": 0.8447,
+     "exp_R": -0.3541,
+     "dd_pct_at_rung": 3.19,
+     "sr_per_trade": -0.0611,
+     "regime_counts": {
+      "0": 0,
+      "1": 7,
+      "2": 16
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 23,
+      "3": 0
+     }
+    },
+    "pvalue_t": 0.418143,
+    "gate_PASS": false,
+    "bh_reject": false
+   },
+   {
+    "scenario": "V10-017853",
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "keep_regimes": [
+     0,
+     1,
+     2
+    ],
+    "uncond_oos": {
+     "n": 179,
+     "wr": 0.5196,
+     "pf": 1.5256,
+     "exp_R": 0.5345,
+     "dd_pct_at_rung": 6.75,
+     "sr_per_trade": 0.1529,
+     "regime_counts": {
+      "0": 33,
+      "1": 52,
+      "2": 94
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 179,
+      "3": 0
+     }
+    },
+    "cond_oos": {
+     "n": 179,
+     "wr": 0.5196,
+     "pf": 1.5256,
+     "exp_R": 0.5345,
+     "dd_pct_at_rung": 6.75,
+     "sr_per_trade": 0.1529,
+     "regime_counts": {
+      "0": 33,
+      "1": 52,
+      "2": 94
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 179,
+      "3": 0
+     }
+    },
+    "cost2x": {
+     "n": 179,
+     "wr": 0.5084,
+     "pf": 1.4699,
+     "exp_R": 0.4889,
+     "dd_pct_at_rung": 6.96,
+     "sr_per_trade": 0.1398,
+     "regime_counts": {
+      "0": 33,
+      "1": 52,
+      "2": 94
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 179,
+      "3": 0
+     }
+    },
+    "pvalue_t": 0.020391,
+    "gate_PASS": false,
+    "bh_reject": true
+   },
+   {
+    "scenario": "V10-023912",
+    "symbol": "XAGUSD",
+    "tf": "m30",
+    "keep_regimes": [
+     1
+    ],
+    "uncond_oos": {
+     "n": 72,
+     "wr": 0.7639,
+     "pf": 9.1341,
+     "exp_R": 1.9434,
+     "dd_pct_at_rung": 0.9,
+     "sr_per_trade": 1.1673,
+     "regime_counts": {
+      "0": 2,
+      "1": 70,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 68,
+      "3": 4
+     }
+    },
+    "cond_oos": {
+     "n": 70,
+     "wr": 0.7571,
+     "pf": 8.7878,
+     "exp_R": 1.9138,
+     "dd_pct_at_rung": 0.9,
+     "sr_per_trade": 1.1397,
+     "regime_counts": {
+      "0": 0,
+      "1": 70,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 66,
+      "3": 4
+     }
+    },
+    "cost2x": {
+     "n": 70,
+     "wr": 0.7571,
+     "pf": 8.6204,
+     "exp_R": 1.8963,
+     "dd_pct_at_rung": 0.91,
+     "sr_per_trade": 1.1313,
+     "regime_counts": {
+      "0": 0,
+      "1": 70,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 66,
+      "3": 4
+     }
+    },
+    "pvalue_t": 0.0,
+    "gate_PASS": false,
+    "bh_reject": true
+   },
+   {
+    "scenario": "V10-024378",
+    "symbol": "XAGUSD",
+    "tf": "m30",
+    "keep_regimes": [
+     1
+    ],
+    "uncond_oos": {
+     "n": 196,
+     "wr": 0.6939,
+     "pf": 6.4623,
+     "exp_R": 1.6258,
+     "dd_pct_at_rung": 2.81,
+     "sr_per_trade": 0.9115,
+     "regime_counts": {
+      "0": 5,
+      "1": 191,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 41,
+      "1": 36,
+      "2": 94,
+      "3": 25
+     }
+    },
+    "cond_oos": {
+     "n": 191,
+     "wr": 0.6911,
+     "pf": 6.3698,
+     "exp_R": 1.6114,
+     "dd_pct_at_rung": 2.71,
+     "sr_per_trade": 0.9023,
+     "regime_counts": {
+      "0": 0,
+      "1": 191,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 40,
+      "1": 35,
+      "2": 92,
+      "3": 24
+     }
+    },
+    "cost2x": {
+     "n": 191,
+     "wr": 0.6911,
+     "pf": 6.2165,
+     "exp_R": 1.5923,
+     "dd_pct_at_rung": 2.8,
+     "sr_per_trade": 0.8925,
+     "regime_counts": {
+      "0": 0,
+      "1": 191,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 40,
+      "1": 35,
+      "2": 92,
+      "3": 24
+     }
+    },
+    "pvalue_t": 0.0,
+    "gate_PASS": false,
+    "bh_reject": true
+   },
+   {
+    "scenario": "V10-005713",
+    "symbol": "XAUUSD",
+    "tf": "h4",
+    "keep_regimes": [
+     0,
+     2
+    ],
+    "uncond_oos": {
+     "n": 120,
+     "wr": 0.6,
+     "pf": 4.4322,
+     "exp_R": 1.3884,
+     "dd_pct_at_rung": 2.99,
+     "sr_per_trade": 0.7086,
+     "regime_counts": {
+      "0": 12,
+      "1": 0,
+      "2": 108
+     },
+     "session_counts": {
+      "0": 39,
+      "1": 18,
+      "2": 63,
+      "3": 0
+     }
+    },
+    "cond_oos": {
+     "n": 120,
+     "wr": 0.6,
+     "pf": 4.4322,
+     "exp_R": 1.3884,
+     "dd_pct_at_rung": 2.99,
+     "sr_per_trade": 0.7086,
+     "regime_counts": {
+      "0": 12,
+      "1": 0,
+      "2": 108
+     },
+     "session_counts": {
+      "0": 39,
+      "1": 18,
+      "2": 63,
+      "3": 0
+     }
+    },
+    "cost2x": {
+     "n": 120,
+     "wr": 0.6,
+     "pf": 4.3448,
+     "exp_R": 1.372,
+     "dd_pct_at_rung": 3.03,
+     "sr_per_trade": 0.7009,
+     "regime_counts": {
+      "0": 12,
+      "1": 0,
+      "2": 108
+     },
+     "session_counts": {
+      "0": 39,
+      "1": 18,
+      "2": 63,
+      "3": 0
+     }
+    },
+    "pvalue_t": 0.0,
+    "gate_PASS": false,
+    "bh_reject": true
+   },
+   {
+    "scenario": "V10-016567",
+    "symbol": "XAUUSD",
+    "tf": "m15",
+    "keep_regimes": [
+     1
+    ],
+    "uncond_oos": {
+     "n": 44,
+     "wr": 0.6136,
+     "pf": 4.1469,
+     "exp_R": 1.2298,
+     "dd_pct_at_rung": 0.8,
+     "sr_per_trade": 0.659,
+     "regime_counts": {
+      "0": 1,
+      "1": 43,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 7,
+      "1": 24,
+      "2": 8,
+      "3": 5
+     }
+    },
+    "cond_oos": {
+     "n": 43,
+     "wr": 0.6279,
+     "pf": 4.41,
+     "exp_R": 1.2822,
+     "dd_pct_at_rung": 0.8,
+     "sr_per_trade": 0.6911,
+     "regime_counts": {
+      "0": 0,
+      "1": 43,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 7,
+      "1": 24,
+      "2": 8,
+      "3": 4
+     }
+    },
+    "cost2x": {
+     "n": 43,
+     "wr": 0.6279,
+     "pf": 4.3289,
+     "exp_R": 1.2654,
+     "dd_pct_at_rung": 0.81,
+     "sr_per_trade": 0.6836,
+     "regime_counts": {
+      "0": 0,
+      "1": 43,
+      "2": 0
+     },
+     "session_counts": {
+      "0": 7,
+      "1": 24,
+      "2": 8,
+      "3": 4
+     }
+    },
+    "pvalue_t": 3e-06,
+    "gate_PASS": false,
+    "bh_reject": true
+   },
+   {
+    "scenario": "V10-002209",
+    "symbol": "XAUUSD",
+    "tf": "m30",
+    "keep_regimes": [
+     0,
+     2
+    ],
+    "uncond_oos": {
+     "n": 64,
+     "wr": 0.5781,
+     "pf": 2.4166,
+     "exp_R": 0.9551,
+     "dd_pct_at_rung": 1.44,
+     "sr_per_trade": 0.3221,
+     "regime_counts": {
+      "0": 12,
+      "1": 0,
+      "2": 52
+     },
+     "session_counts": {
+      "0": 18,
+      "1": 19,
+      "2": 19,
+      "3": 8
+     }
+    },
+    "cond_oos": {
+     "n": 64,
+     "wr": 0.5781,
+     "pf": 2.4166,
+     "exp_R": 0.9551,
+     "dd_pct_at_rung": 1.44,
+     "sr_per_trade": 0.3221,
+     "regime_counts": {
+      "0": 12,
+      "1": 0,
+      "2": 52
+     },
+     "session_counts": {
+      "0": 18,
+      "1": 19,
+      "2": 19,
+      "3": 8
+     }
+    },
+    "cost2x": {
+     "n": 64,
+     "wr": 0.5781,
+     "pf": 2.3427,
+     "exp_R": 0.9242,
+     "dd_pct_at_rung": 1.49,
+     "sr_per_trade": 0.3117,
+     "regime_counts": {
+      "0": 12,
+      "1": 0,
+      "2": 52
+     },
+     "session_counts": {
+      "0": 18,
+      "1": 19,
+      "2": 19,
+      "3": 8
+     }
+    },
+    "pvalue_t": 0.004985,
+    "gate_PASS": false,
+    "bh_reject": true
+   }
+  ],
+  "gate_PASS": false,
+  "bh": {
+   "n_tests": 8,
+   "bh_rejected_rank": 7
+  }
+ },
+ "trackI": {
+  "track": "I",
+  "tests": [
+   {
+    "symbol": "BTCUSDT",
+    "unfiltered_oos": {
+     "n": 4329,
+     "wr": 0.222,
+     "pf": 0.4616,
+     "exp_R": -0.6462,
+     "dd_pct_at_rung": 94.62,
+     "sr_per_trade": -0.38,
+     "regime_counts": {
+      "0": 909,
+      "1": 2110,
+      "2": 1310
+     },
+     "session_counts": {
+      "0": 1142,
+      "1": 921,
+      "2": 1651,
+      "3": 615
+     }
+    },
+    "filtered_oos": {
+     "n": 4329,
+     "wr": 0.222,
+     "pf": 0.4616,
+     "exp_R": -0.6462,
+     "dd_pct_at_rung": 94.62,
+     "sr_per_trade": -0.38,
+     "regime_counts": {
+      "0": 909,
+      "1": 2110,
+      "2": 1310
+     },
+     "session_counts": {
+      "0": 1142,
+      "1": 921,
+      "2": 1651,
+      "3": 615
+     }
+    },
+    "legs": {
+     "cost2x": {
+      "n": 4329,
+      "wr": 0.222,
+      "pf": 0.2722,
+      "exp_R": -1.1819,
+      "dd_pct_at_rung": 99.41,
+      "sr_per_trade": -0.6636,
+      "regime_counts": {
+       "0": 909,
+       "1": 2110,
+       "2": 1310
+      },
+      "session_counts": {
+       "0": 1142,
+       "1": 921,
+       "2": 1651,
+       "3": 615
+      }
+     },
+     "shift1": {
+      "exp_R": -0.6548
+     },
+     "shuffle": {
+      "pf": 0.4289,
+      "exp_R": -0.6802
+     }
+    },
+    "pvalue_t": 0.0,
+    "gate_PASS": false,
+    "bh_reject": true
+   },
+   {
+    "symbol": "ETHUSDT",
+    "unfiltered_oos": {
+     "n": 4811,
+     "wr": 0.2386,
+     "pf": 0.5272,
+     "exp_R": -0.5404,
+     "dd_pct_at_rung": 94.31,
+     "sr_per_trade": -0.3111,
+     "regime_counts": {
+      "0": 773,
+      "1": 2524,
+      "2": 1514
+     },
+     "session_counts": {
+      "0": 1396,
+      "1": 1001,
+      "2": 1831,
+      "3": 583
+     }
+    },
+    "filtered_oos": {
+     "n": 4811,
+     "wr": 0.2386,
+     "pf": 0.5272,
+     "exp_R": -0.5404,
+     "dd_pct_at_rung": 94.31,
+     "sr_per_trade": -0.3111,
+     "regime_counts": {
+      "0": 773,
+      "1": 2524,
+      "2": 1514
+     },
+     "session_counts": {
+      "0": 1396,
+      "1": 1001,
+      "2": 1831,
+      "3": 583
+     }
+    },
+    "legs": {
+     "cost2x": {
+      "n": 4811,
+      "wr": 0.2386,
+      "pf": 0.3209,
+      "exp_R": -1.0356,
+      "dd_pct_at_rung": 99.32,
+      "sr_per_trade": -0.5726,
+      "regime_counts": {
+       "0": 773,
+       "1": 2524,
+       "2": 1514
+      },
+      "session_counts": {
+       "0": 1396,
+       "1": 1001,
+       "2": 1831,
+       "3": 583
+      }
+     },
+     "shift1": {
+      "exp_R": -0.5445
+     },
+     "shuffle": {
+      "pf": 0.4888,
+      "exp_R": -0.5764
+     }
+    },
+    "pvalue_t": 0.0,
+    "gate_PASS": false,
+    "bh_reject": true
+   }
+  ],
+  "gate_PASS": false,
+  "bh": {
+   "n_tests": 2,
+   "bh_rejected_rank": 2
+  }
+ },
+ "trackJ": {
+  "track": "J",
+  "n_trials_declared": 24,
+  "trials": [
+   {
+    "family": "ewmac_set__p0__R3__long",
+    "symbol": "BTCUSDT",
+    "oos": {
+     "n": 4329,
+     "wr": 0.222,
+     "pf": 0.4616,
+     "exp_R": -0.6462,
+     "dd_pct_at_rung": 94.62,
+     "sr_per_trade": -0.38,
+     "regime_counts": {
+      "0": 909,
+      "1": 2110,
+      "2": 1310
+     },
+     "session_counts": {
+      "0": 1142,
+      "1": 921,
+      "2": 1651,
+      "3": 615
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 88.81
+   },
+   {
+    "family": "ewmac_set__p0__R3__long",
+    "symbol": "ETHUSDT",
+    "oos": {
+     "n": 4811,
+     "wr": 0.2386,
+     "pf": 0.5272,
+     "exp_R": -0.5404,
+     "dd_pct_at_rung": 94.31,
+     "sr_per_trade": -0.3111,
+     "regime_counts": {
+      "0": 773,
+      "1": 2524,
+      "2": 1514
+     },
+     "session_counts": {
+      "0": 1396,
+      "1": 1001,
+      "2": 1831,
+      "3": 583
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 98.69
+   },
+   {
+    "family": "ewmac_set__p0__R3__long",
+    "symbol": "SOLUSDT",
+    "oos": {
+     "n": 4730,
+     "wr": 0.2258,
+     "pf": 0.516,
+     "exp_R": -0.5434,
+     "dd_pct_at_rung": 92.53,
+     "sr_per_trade": -0.3214,
+     "regime_counts": {
+      "0": 863,
+      "1": 2295,
+      "2": 1572
+     },
+     "session_counts": {
+      "0": 1301,
+      "1": 999,
+      "2": 1886,
+      "3": 544
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 97.03
+   },
+   {
+    "family": "ewmac_set__p0__R3__long",
+    "symbol": "XRPUSDT",
+    "oos": {
+     "n": 4956,
+     "wr": 0.2125,
+     "pf": 0.4503,
+     "exp_R": -0.6414,
+     "dd_pct_at_rung": 96.39,
+     "sr_per_trade": -0.3917,
+     "regime_counts": {
+      "0": 1092,
+      "1": 1981,
+      "2": 1883
+     },
+     "session_counts": {
+      "0": 1452,
+      "1": 1194,
+      "2": 1715,
+      "3": 595
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 101.67
+   },
+   {
+    "family": "ewmac_set__p0__R3__long",
+    "symbol": "DOGEUSDT",
+    "oos": {
+     "n": 5131,
+     "wr": 0.2206,
+     "pf": 0.4805,
+     "exp_R": -0.6013,
+     "dd_pct_at_rung": 95.58,
+     "sr_per_trade": -0.3592,
+     "regime_counts": {
+      "0": 1007,
+      "1": 2299,
+      "2": 1825
+     },
+     "session_counts": {
+      "0": 1329,
+      "1": 1006,
+      "2": 2140,
+      "3": 656
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 105.26
+   },
+   {
+    "family": "ewmac_set__p0__R3__long",
+    "symbol": "BNBUSDT",
+    "oos": {
+     "n": 4748,
+     "wr": 0.2009,
+     "pf": 0.352,
+     "exp_R": -0.8742,
+     "dd_pct_at_rung": 98.7,
+     "sr_per_trade": -0.5304,
+     "regime_counts": {
+      "0": 1022,
+      "1": 2307,
+      "2": 1419
+     },
+     "session_counts": {
+      "0": 1419,
+      "1": 890,
+      "2": 1821,
+      "3": 618
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 97.4
+   },
+   {
+    "family": "squeeze_break__p0__R3__long",
+    "symbol": "BTCUSDT",
+    "oos": {
+     "n": 717,
+     "wr": 0.2036,
+     "pf": 0.4638,
+     "exp_R": -0.5881,
+     "dd_pct_at_rung": 34.5,
+     "sr_per_trade": -0.3676,
+     "regime_counts": {
+      "0": 160,
+      "1": 348,
+      "2": 209
+     },
+     "session_counts": {
+      "0": 189,
+      "1": 173,
+      "2": 248,
+      "3": 107
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 14.71
+   },
+   {
+    "family": "squeeze_break__p0__R3__long",
+    "symbol": "ETHUSDT",
+    "oos": {
+     "n": 697,
+     "wr": 0.1879,
+     "pf": 0.4478,
+     "exp_R": -0.5914,
+     "dd_pct_at_rung": 34.16,
+     "sr_per_trade": -0.3833,
+     "regime_counts": {
+      "0": 148,
+      "1": 348,
+      "2": 201
+     },
+     "session_counts": {
+      "0": 199,
+      "1": 175,
+      "2": 237,
+      "3": 86
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 14.3
+   },
+   {
+    "family": "squeeze_break__p0__R3__long",
+    "symbol": "SOLUSDT",
+    "oos": {
+     "n": 755,
+     "wr": 0.2,
+     "pf": 0.4843,
+     "exp_R": -0.5437,
+     "dd_pct_at_rung": 34.72,
+     "sr_per_trade": -0.3451,
+     "regime_counts": {
+      "0": 173,
+      "1": 347,
+      "2": 235
+     },
+     "session_counts": {
+      "0": 222,
+      "1": 185,
+      "2": 247,
+      "3": 101
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 15.49
+   },
+   {
+    "family": "squeeze_break__p0__R3__long",
+    "symbol": "XRPUSDT",
+    "oos": {
+     "n": 779,
+     "wr": 0.1926,
+     "pf": 0.4256,
+     "exp_R": -0.6052,
+     "dd_pct_at_rung": 37.66,
+     "sr_per_trade": -0.4062,
+     "regime_counts": {
+      "0": 187,
+      "1": 308,
+      "2": 284
+     },
+     "session_counts": {
+      "0": 237,
+      "1": 177,
+      "2": 271,
+      "3": 94
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 15.98
+   },
+   {
+    "family": "squeeze_break__p0__R3__long",
+    "symbol": "DOGEUSDT",
+    "oos": {
+     "n": 746,
+     "wr": 0.2051,
+     "pf": 0.4819,
+     "exp_R": -0.5392,
+     "dd_pct_at_rung": 33.19,
+     "sr_per_trade": -0.3462,
+     "regime_counts": {
+      "0": 175,
+      "1": 351,
+      "2": 220
+     },
+     "session_counts": {
+      "0": 197,
+      "1": 187,
+      "2": 268,
+      "3": 94
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 15.3
+   },
+   {
+    "family": "squeeze_break__p0__R3__long",
+    "symbol": "BNBUSDT",
+    "oos": {
+     "n": 727,
+     "wr": 0.2036,
+     "pf": 0.4277,
+     "exp_R": -0.6503,
+     "dd_pct_at_rung": 37.98,
+     "sr_per_trade": -0.4115,
+     "regime_counts": {
+      "0": 153,
+      "1": 366,
+      "2": 208
+     },
+     "session_counts": {
+      "0": 215,
+      "1": 152,
+      "2": 268,
+      "3": 92
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 14.91
+   },
+   {
+    "family": "pullback_ma__p1__be1r_t__long",
+    "symbol": "BTCUSDT",
+    "oos": {
+     "n": 2361,
+     "wr": 0.3685,
+     "pf": 0.5349,
+     "exp_R": -1.0,
+     "dd_pct_at_rung": 91.42,
+     "sr_per_trade": -0.1999,
+     "regime_counts": {
+      "0": 517,
+      "1": 915,
+      "2": 929
+     },
+     "session_counts": {
+      "0": 681,
+      "1": 475,
+      "2": 917,
+      "3": 288
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 48.43
+   },
+   {
+    "family": "pullback_ma__p1__be1r_t__long",
+    "symbol": "ETHUSDT",
+    "oos": {
+     "n": 2747,
+     "wr": 0.3684,
+     "pf": 0.4878,
+     "exp_R": -1.1177,
+     "dd_pct_at_rung": 95.56,
+     "sr_per_trade": -0.2356,
+     "regime_counts": {
+      "0": 525,
+      "1": 1067,
+      "2": 1155
+     },
+     "session_counts": {
+      "0": 807,
+      "1": 591,
+      "2": 1028,
+      "3": 321
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 56.35
+   },
+   {
+    "family": "pullback_ma__p1__be1r_t__long",
+    "symbol": "SOLUSDT",
+    "oos": {
+     "n": 2943,
+     "wr": 0.3704,
+     "pf": 0.4792,
+     "exp_R": -1.1664,
+     "dd_pct_at_rung": 96.89,
+     "sr_per_trade": -0.245,
+     "regime_counts": {
+      "0": 637,
+      "1": 1031,
+      "2": 1275
+     },
+     "session_counts": {
+      "0": 869,
+      "1": 656,
+      "2": 1088,
+      "3": 330
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 60.37
+   },
+   {
+    "family": "pullback_ma__p1__be1r_t__long",
+    "symbol": "XRPUSDT",
+    "oos": {
+     "n": 2892,
+     "wr": 0.3658,
+     "pf": 0.4999,
+     "exp_R": -1.1323,
+     "dd_pct_at_rung": 96.42,
+     "sr_per_trade": -0.228,
+     "regime_counts": {
+      "0": 625,
+      "1": 902,
+      "2": 1365
+     },
+     "session_counts": {
+      "0": 841,
+      "1": 629,
+      "2": 1064,
+      "3": 358
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 59.33
+   },
+   {
+    "family": "pullback_ma__p1__be1r_t__long",
+    "symbol": "DOGEUSDT",
+    "oos": {
+     "n": 2986,
+     "wr": 0.4015,
+     "pf": 0.4904,
+     "exp_R": -1.1498,
+     "dd_pct_at_rung": 97.06,
+     "sr_per_trade": -0.22,
+     "regime_counts": {
+      "0": 629,
+      "1": 1055,
+      "2": 1302
+     },
+     "session_counts": {
+      "0": 878,
+      "1": 633,
+      "2": 1127,
+      "3": 348
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 61.26
+   },
+   {
+    "family": "pullback_ma__p1__be1r_t__long",
+    "symbol": "BNBUSDT",
+    "oos": {
+     "n": 2378,
+     "wr": 0.3663,
+     "pf": 0.4844,
+     "exp_R": -1.1346,
+     "dd_pct_at_rung": 93.54,
+     "sr_per_trade": -0.2414,
+     "regime_counts": {
+      "0": 504,
+      "1": 909,
+      "2": 965
+     },
+     "session_counts": {
+      "0": 688,
+      "1": 470,
+      "2": 925,
+      "3": 295
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 48.78
+   },
+   {
+    "family": "vol_breakout_lowvol__p0__R3__long",
+    "symbol": "BTCUSDT",
+    "oos": {
+     "n": 236,
+     "wr": 0.2119,
+     "pf": 0.4704,
+     "exp_R": -0.5396,
+     "dd_pct_at_rung": 15.85,
+     "sr_per_trade": -0.3595,
+     "regime_counts": {
+      "0": 47,
+      "1": 86,
+      "2": 103
+     },
+     "session_counts": {
+      "0": 68,
+      "1": 78,
+      "2": 41,
+      "3": 49
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 4.84
+   },
+   {
+    "family": "vol_breakout_lowvol__p0__R3__long",
+    "symbol": "ETHUSDT",
+    "oos": {
+     "n": 216,
+     "wr": 0.2083,
+     "pf": 0.5148,
+     "exp_R": -0.4615,
+     "dd_pct_at_rung": 13.18,
+     "sr_per_trade": -0.3054,
+     "regime_counts": {
+      "0": 43,
+      "1": 82,
+      "2": 91
+     },
+     "session_counts": {
+      "0": 63,
+      "1": 72,
+      "2": 42,
+      "3": 39
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 4.43
+   },
+   {
+    "family": "vol_breakout_lowvol__p0__R3__long",
+    "symbol": "SOLUSDT",
+    "oos": {
+     "n": 244,
+     "wr": 0.1844,
+     "pf": 0.4013,
+     "exp_R": -0.5637,
+     "dd_pct_at_rung": 14.62,
+     "sr_per_trade": -0.4216,
+     "regime_counts": {
+      "0": 56,
+      "1": 102,
+      "2": 86
+     },
+     "session_counts": {
+      "0": 68,
+      "1": 72,
+      "2": 43,
+      "3": 61
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 5.01
+   },
+   {
+    "family": "vol_breakout_lowvol__p0__R3__long",
+    "symbol": "XRPUSDT",
+    "oos": {
+     "n": 456,
+     "wr": 0.239,
+     "pf": 0.5069,
+     "exp_R": -0.4248,
+     "dd_pct_at_rung": 18.39,
+     "sr_per_trade": -0.3092,
+     "regime_counts": {
+      "0": 112,
+      "1": 176,
+      "2": 168
+     },
+     "session_counts": {
+      "0": 135,
+      "1": 112,
+      "2": 148,
+      "3": 61
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 9.35
+   },
+   {
+    "family": "vol_breakout_lowvol__p0__R3__long",
+    "symbol": "DOGEUSDT",
+    "oos": {
+     "n": 641,
+     "wr": 0.2246,
+     "pf": 0.5162,
+     "exp_R": -0.4212,
+     "dd_pct_at_rung": 25.1,
+     "sr_per_trade": -0.3002,
+     "regime_counts": {
+      "0": 153,
+      "1": 310,
+      "2": 178
+     },
+     "session_counts": {
+      "0": 192,
+      "1": 126,
+      "2": 232,
+      "3": 91
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 13.15
+   },
+   {
+    "family": "vol_breakout_lowvol__p0__R3__long",
+    "symbol": "BNBUSDT",
+    "oos": {
+     "n": 306,
+     "wr": 0.219,
+     "pf": 0.4141,
+     "exp_R": -0.5907,
+     "dd_pct_at_rung": 19.45,
+     "sr_per_trade": -0.417,
+     "regime_counts": {
+      "0": 76,
+      "1": 141,
+      "2": 89
+     },
+     "session_counts": {
+      "0": 88,
+      "1": 67,
+      "2": 95,
+      "3": 56
+     }
+    },
+    "oos_span_days": 48.7,
+    "cadence_per_day": 6.28
+   }
+  ],
+  "bh": {
+   "n_tests": 0,
+   "bh_rejected_rank": 0
+  },
+  "survivors": [],
+  "gate_PASS": false
+ }
+}
