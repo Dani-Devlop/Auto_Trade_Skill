@@ -119,6 +119,51 @@ _TRACK_G_H1_CACHE: dict = {}  # per-cycle h1 series cache (perf only; values ide
 TRACK_G_FORWARD_START_UTC = "2026-12-17T13:13:52Z"  # v32.1 H3 bind: first executor cycle after the Track G patch (observed verbatim in device executor.log at 13:13:52Z: "47 scenarios (A 3 / B 14 / E 5 / F 5 / G 2 / C 18) ... g_bound=UNBOUND")
 TRACK_G_FWD_START = (calendar.timegm(time.strptime(TRACK_G_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_G_FORWARD_START_UTC else None)
+# v34.1 Z2 ENQUEUE TRACK K + H34 (owner word MULTI-CANDIDATE MINING, 2026-12-18;
+# terms per docs/preregistration/trackK_metalabel_v34.md + trackH34_regimealloc_v34.md).
+# Track K = Track G meta-label architecture on NEW pre-registered bases (mining harness
+# scripts/v34_z2_mine.py, artifact data/battery/v34_z2_mining.json; trial gates passed:
+# K1 filt PF 1.6198 n=544 vs base 0.8275, cost2x 1.5754, shuffle collapse, p 5.3e-05;
+# K3 filt PF 1.9166 n=1071 vs base 1.4426, cost2x 1.8514, shuffle clean, p 0.0;
+# BH within K: rank 3/6 rejected). SHORT features MIRRORED per pre-reg
+# (f4 = -sign(h1 ema50 slope); f5 = clip((70-rsi)/20,0,3)/3). Weights PINNED verbatim
+# (no on-device fit, R10); filter ENTRY-side only (R15); exits unchanged. H34 =
+# klass-regime rule (divergence meanrev long kept ONLY when entry-bar ADX < 25, regs 0/2;
+# cond PF 2.2489 n=75 vs uncond 1.7724, cost2x 1.8711, shuffle clean, p 0.0119, BH 5/8).
+# Own forward_start: UNBOUND (count 0) until the first executor cycle after this patch
+# is observed verbatim in executor.log and committed (lesson-26 mechanical bind, Track
+# E/F/G precedent). Never retroactive; never summed with historical 8,125,655; FULL B6
+# bar + n>=30/cell verdict gate + C3 PBO-aware gate + R14 (B4 PBO 0.705) UNCHANGED.
+TRACK_K_MODEL = {
+    "TRACKK-001-ML-SHORT-XAUUSD": {
+        "w": [-0.035252, -0.012204, -0.081876, 0.233904, 0.154213],
+        "mu": [0.523890, 0.392515, 1.091577, 0.155614, 0.467009],
+        "sd": [0.437643, 0.322688, 0.247776, 0.987818, 0.132627],
+        "theta": 0.55, "side": -1,
+    },
+    "TRACKK-002-ML-XAUUSD": {
+        "w": [-0.059041, -0.044801, 0.025038, 0.105216, 0.228249],
+        "mu": [0.493984, 0.403825, 1.061578, 0.346599, 0.477826],
+        "sd": [0.436199, 0.328701, 0.238585, 0.938013, 0.128600],
+        "theta": 0.50, "side": 1,
+    },
+}
+TRACK_K_SPEC = [
+    ("TRACKK-001-ML-SHORT-XAUUSD", "pullback_ma__p1__be1r_t__short", "XAUUSD", "m15"),
+    ("TRACKK-002-ML-XAUUSD", "pullback_ma__p0__be1r_t__long", "XAUUSD", "m15"),
+]
+TRACK_K_IDS = [x[0] for x in TRACK_K_SPEC]
+TRACK_K_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed verbatim
+TRACK_K_FWD_START = (calendar.timegm(time.strptime(TRACK_K_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_K_FORWARD_START_UTC else None)
+TRACK_H34_SPEC = [
+    ("TRACKH34-001-REGDIV-XAGUSD", "divergence__p0__be1r_t__long", "XAGUSD", "m15"),
+]
+TRACK_H34_IDS = [x[0] for x in TRACK_H34_SPEC]
+TRACK_H34_KEEP_REGS = (0, 2)  # meanrev klass kept ONLY outside trend regime (pre-reg)
+TRACK_H34_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed verbatim
+TRACK_H34_FWD_START = (calendar.timegm(time.strptime(TRACK_H34_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                       if TRACK_H34_FORWARD_START_UTC else None)
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
                 "sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
                 "round_number_fade__p0__be1r_t__long"]
@@ -278,6 +323,86 @@ def _track_g_scenarios() -> list[dict]:
     return out
 
 
+def _track_k_meta_p(cell_id: str, s: dict, ind: dict, ts_in: int) -> float | None:
+    """v34.1 Z2 Track K: per-cell meta-model P(profit), features EXACTLY as the mining
+    harness (scripts/v34_z2_mine.py meta_design): G features with side-mirroring per
+    pre-reg (f4 aligned to trade direction; f5 mirrored RSI gap for shorts)."""
+    mdl = TRACK_K_MODEL.get(cell_id)
+    if mdl is None:
+        return None
+    side = int(mdl.get("side", 1))
+    i = int(np.searchsorted(s["ts"], ts_in))
+    i = min(i, s["n"] - 1)
+    adx = ind["adx14"][i]
+    reg = 1 if (np.isfinite(adx) and adx >= 25) else (2 if (np.isfinite(adx) and adx < 20) else 0)
+    f1 = 1.0 if reg == 1 else (0.0 if reg == 2 else 0.5)
+    hh = (int(ts_in) % 86400) // 3600
+    sess = 0 if hh < 7 else (1 if hh < 12 else (2 if hh < 21 else 3))
+    f2 = sess / 3.0
+    atr100 = prim.atr(s["h"], s["l"], s["c"], 100)
+    a14 = ind["atr"][i]
+    f3 = float(a14 / atr100[i]) if (np.isfinite(atr100[i]) and atr100[i] > 0 and np.isfinite(a14)) else 1.0
+    global _TRACK_G_H1_CACHE
+    if s["symbol"] not in _TRACK_G_H1_CACHE:
+        _TRACK_G_H1_CACHE[s["symbol"]] = load_forward_series(s["symbol"], "h1", 0, 2000)
+    h1 = _TRACK_G_H1_CACHE[s["symbol"]]
+    if h1 is not None and h1["n"] > 55:
+        eh = prim.ema(h1["c"], 50)
+        sl = np.sign(eh[1:] - eh[:-1])
+        hts = h1["ts"][1:]
+        j = int(np.searchsorted(hts, ts_in))
+        f4 = float(sl[j]) * side if 0 <= j < len(sl) else 0.0
+    else:
+        f4 = 0.0
+    rsi = prim.rsi(s["c"], 14)[i]
+    if side > 0:
+        f5 = (float(np.clip((rsi - 30.0) / 20.0, 0, 3)) / 3.0) if np.isfinite(rsi) else 0.5
+    else:
+        f5 = (float(np.clip((70.0 - rsi) / 20.0, 0, 3)) / 3.0) if np.isfinite(rsi) else 0.5
+    x = np.array([f1, f2, f3, f4, f5], dtype=np.float64)
+    z = (x - np.array(mdl["mu"])) / np.array(mdl["sd"])
+    return float(1.0 / (1.0 + math.exp(-float(np.clip(np.dot(z, np.array(mdl["w"])), -30, 30)))))
+
+
+def _track_k_scenarios() -> list[dict]:
+    """v34.1 Z2: build the 2 Track K scenario objects from registry family defs
+    (session=all regime=all intel_gate=none - the UNGATED research base the meta-models
+    were trained on, per trackK_metalabel_v34.md; tf=m15)."""
+    fams = {f["family_id"]: f for f in json.loads((vb.REG).read_text()).get("families", [])}
+    out = []
+    for fid, fam_id, sym, tf in TRACK_K_SPEC:
+        f = fams.get(fam_id)
+        if f is None:
+            log("TRACK K family %s MISSING from registry - cell %s skipped (verbatim)" % (fam_id, fid))
+            continue
+        out.append({"id": fid, "family_id": fam_id, "symbol": sym, "tf": tf,
+                    "session": "all", "regime": "all", "intel_gate": "none",
+                    "primitive": f["primitive"], "params": f["params"],
+                    "exit_family": f["exit_family"], "dir": f["dir"],
+                    "bias": f["bias"], "klass": f["klass"], "asset_class": "fx",
+                    "parent_cite": f.get("parent_cite", "")})
+    return out
+
+
+def _track_h34_scenarios() -> list[dict]:
+    """v34.1 Z2: build the Track H34 scenario objects (rule-based klass-regime
+    allocation per trackH34_regimealloc_v34.md; no learned model)."""
+    fams = {f["family_id"]: f for f in json.loads((vb.REG).read_text()).get("families", [])}
+    out = []
+    for fid, fam_id, sym, tf in TRACK_H34_SPEC:
+        f = fams.get(fam_id)
+        if f is None:
+            log("TRACK H34 family %s MISSING from registry - cell %s skipped (verbatim)" % (fam_id, fid))
+            continue
+        out.append({"id": fid, "family_id": fam_id, "symbol": sym, "tf": tf,
+                    "session": "all", "regime": "all", "intel_gate": "none",
+                    "primitive": f["primitive"], "params": f["params"],
+                    "exit_family": f["exit_family"], "dir": f["dir"],
+                    "bias": f["bias"], "klass": f["klass"], "asset_class": "fx",
+                    "parent_cite": f.get("parent_cite", "")})
+    return out
+
+
 def _track_f_scenarios() -> list[dict]:
     """v31 F4: build the 5 Track F scenario objects from the registry family defs
     EXACTLY as v28_d2_mining.py built base_scen (session=all regime=all intel_gate=none,
@@ -306,7 +431,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     activation): without it the same scenario object entered `scens` twice
     and its trades would land in both the track_b and track_c pools."""
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
-                       "track_g": [], "track_c": []}
+                       "track_g": [], "track_k": [], "track_h34": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     for sid in TRACK_A_IDS:
@@ -328,6 +453,12 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_g in _track_g_scenarios():  # v32.1 H3 (own forward_start; own counters namespace)
         if scen_g["id"] not in seen:
             scens.append(scen_g); meta["track_g"].append(scen_g["id"]); seen.add(scen_g["id"])
+    for scen_k in _track_k_scenarios():  # v34.1 Z2 (own forward_start; own counters namespace)
+        if scen_k["id"] not in seen:
+            scens.append(scen_k); meta["track_k"].append(scen_k["id"]); seen.add(scen_k["id"])
+    for scen_h in _track_h34_scenarios():  # v34.1 Z2 (own forward_start; own counters namespace)
+        if scen_h["id"] not in seen:
+            scens.append(scen_h); meta["track_h34"].append(scen_h["id"]); seen.add(scen_h["id"])
     for fam in TRACK_C_FAMS:
         for s in reg.values():
             if s["id"] in seen:
@@ -439,19 +570,23 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / C %d), forward_start=%s, "
-        "warmup=%d, f_bound=%s, g_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
-           len(meta["track_f"]), len(meta["track_g"]), len(meta["track_c"]),
+           len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
+           len(meta["track_h34"]), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
-           TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND"))
+           TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
+           TRACK_K_FORWARD_START_UTC or "UNBOUND", TRACK_H34_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
     pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
-             "track_g": [], "track_c": []}  # track -> (sid, sym, A)
+             "track_g": [], "track_k": [], "track_h34": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
     track_f_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track F ledger)
     track_g_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track G ledger, v32.1)
+    track_k_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track K ledger, v34.1)
+    track_h34_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track H34 ledger, v34.1)
     series_cache: dict = {}
     done_sigs = set()
     for scen in scens:
@@ -515,6 +650,45 @@ def main() -> int:
             g_raw_fwd = len(trades)
             trades = kept
             g_fwd_trades = len(trades)
+        k_bound_row = None
+        if scen["id"] in TRACK_K_IDS:  # v34.1 Z2: bound Track K to OWN forward_start
+            if TRACK_K_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                k_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_K_FWD_START]
+                k_bound_row = True
+            # meta-label filter (per-cell pinned weights): entry-side only, R15;
+            # SHORT cells use mirrored features (f4/f5) per trackK_metalabel_v34.md
+            kept = []
+            for t in trades:
+                p = _track_k_meta_p(scen["id"], s, ind, t[0])
+                if p is not None and p >= TRACK_K_MODEL[scen["id"]]["theta"]:
+                    kept.append(t)
+            k_raw_fwd = len(trades)
+            trades = kept
+            k_fwd_trades = len(trades)
+        h34_bound_row = None
+        if scen["id"] in TRACK_H34_IDS:  # v34.1 Z2: bound Track H34 to OWN forward_start
+            if TRACK_H34_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                h34_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_H34_FWD_START]
+                h34_bound_row = True
+            # klass-regime RULE filter: meanrev kept ONLY outside trend regime (ADX>=25
+            # dropped), entry-side only (R15), constants pinned in TRACK_H34_KEEP_REGS
+            kept = []
+            for t in trades:
+                i = int(np.searchsorted(s["ts"], t[0]))
+                i = min(i, s["n"] - 1)
+                adx = ind["adx14"][i]
+                reg = 1 if (np.isfinite(adx) and adx >= 25) else (2 if (np.isfinite(adx) and adx < 20) else 0)
+                if reg in TRACK_H34_KEEP_REGS:
+                    kept.append(t)
+            h34_raw_fwd = len(trades)
+            trades = kept
+            h34_fwd_trades = len(trades)
         m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=len(trades) >= 30)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
@@ -533,6 +707,18 @@ def main() -> int:
             m["track_g_model"] = "v32.1 theta=0.55 pinned (trackG_metalabel_v32.md)"
             m["trades_forward_since_bind"] = g_fwd_trades
             m["trades_forward_raw_pre_filter"] = g_raw_fwd
+        if scen["id"] in TRACK_K_IDS:
+            m["track_k_bound"] = k_bound_row
+            m["track_k_forward_start_utc"] = TRACK_K_FORWARD_START_UTC or None
+            m["track_k_model"] = "v34.1 per-cell theta pinned (trackK_metalabel_v34.md)"
+            m["trades_forward_since_bind"] = k_fwd_trades
+            m["trades_forward_raw_pre_filter"] = k_raw_fwd
+        if scen["id"] in TRACK_H34_IDS:
+            m["track_h34_bound"] = h34_bound_row
+            m["track_h34_forward_start_utc"] = TRACK_H34_FORWARD_START_UTC or None
+            m["track_h34_model"] = "v34.1 klass-regime rule keep r0+r2 (trackH34_regimealloc_v34.md)"
+            m["trades_forward_since_bind"] = h34_fwd_trades
+            m["trades_forward_raw_pre_filter"] = h34_raw_fwd
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
@@ -542,6 +728,10 @@ def main() -> int:
             track_f_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_G_IDS:
             track_g_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_K_IDS:
+            track_k_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_H34_IDS:
+            track_h34_fwd[scen["id"]] = len(trades)
         cells_fh.write(json.dumps(row) + "\n")
         if m.get("n") and m.get("trades_file") and len(trades):
             A = np.load(vb.TRADES / m["trades_file"])["trades"]
@@ -549,7 +739,9 @@ def main() -> int:
                      "track_b" if scen["id"] in meta["track_b"] else
                      "track_e" if scen["id"] in meta["track_e"] else
                      "track_f" if scen["id"] in TRACK_F_IDS else
-                     "track_g" if scen["id"] in TRACK_G_IDS else "track_c")
+                     "track_g" if scen["id"] in TRACK_G_IDS else
+                     "track_k" if scen["id"] in TRACK_K_IDS else
+                     "track_h34" if scen["id"] in TRACK_H34_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -598,6 +790,26 @@ def main() -> int:
                            "post-patch cycle observed verbatim (lesson-26 mechanical bound); "
                            "n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; "
                            "never summed with historical 8,125,655")
+    out["track_k_trades_forward"] = int(sum(track_k_fwd.values()))
+    out["track_k_cells_forward"] = dict(track_k_fwd)
+    out["track_k_bound_utc"] = TRACK_K_FORWARD_START_UTC or None
+    out["track_k_note"] = ("Track K cells (v34.1 Z2 ENQUEUE, owner word MULTI-CANDIDATE MINING): "
+                           "meta-label variants on pre-registered bases (K1 pullback_ma p1 SHORT "
+                           "XAUUSD theta .55; K3 pullback_ma p0 LONG XAUUSD theta .50) per "
+                           "trackK_metalabel_v34.md; per-cell weights PINNED (no on-device fit); "
+                           "SHORT features mirrored (f4/f5); own forward_start UNBOUND until first "
+                           "post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate "
+                           "+ FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with "
+                           "historical 8,125,655")
+    out["track_h34_trades_forward"] = int(sum(track_h34_fwd.values()))
+    out["track_h34_cells_forward"] = dict(track_h34_fwd)
+    out["track_h34_bound_utc"] = TRACK_H34_FORWARD_START_UTC or None
+    out["track_h34_note"] = ("Track H34 cell (v34.1 Z2 ENQUEUE, owner word): klass-regime rule "
+                             "(divergence meanrev long XAGUSD kept ONLY when entry-bar ADX<25) per "
+                             "trackH34_regimealloc_v34.md; constants pinned, no learned model; own "
+                             "forward_start UNBOUND until first post-patch cycle observed verbatim "
+                             "(lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate "
+                             "+ R14 UNCHANGED; never summed with historical 8,125,655")
     A_c = (np.vstack([A for _, _, A in pools["track_c"]])
            if pools["track_c"] else np.zeros((0, 14)))
     cmet = pool_metrics(A_c, rung) if len(A_c) else {"n": 0}

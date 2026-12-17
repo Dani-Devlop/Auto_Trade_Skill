@@ -1,0 +1,148 @@
+{
+ "generated_utc": "2026-12-17T20:08:56Z",
+ "prereg": "docs/preregistration/z3_portfolio_v34.md",
+ "candidates": {
+  "G_pooled_XAU": {
+   "n": 479,
+   "wr": 0.6117,
+   "pf": 2.2754,
+   "exp_R": 1.0539,
+   "dd_pct_at_rung": 5.73
+  },
+  "G_pooled_XAG": {
+   "n": 497,
+   "wr": 0.6579,
+   "pf": 2.2048,
+   "exp_R": 1.1329,
+   "dd_pct_at_rung": 9.04
+  },
+  "K1_short_XAU": {
+   "n": 544,
+   "wr": 0.5349,
+   "pf": 1.6198,
+   "exp_R": 0.7368,
+   "dd_pct_at_rung": 10.55
+  },
+  "K3_long_XAU": {
+   "n": 1071,
+   "wr": 0.591,
+   "pf": 1.9166,
+   "exp_R": 0.8417,
+   "dd_pct_at_rung": 9.84
+  },
+  "H34_regdiv_XAG": {
+   "n": 75,
+   "wr": 0.6667,
+   "pf": 2.2489,
+   "exp_R": 0.4647,
+   "dd_pct_at_rung": 1.02
+  }
+ },
+ "n_candidates_declared": 4,
+ "kept": [
+  "G_pooled_XAU",
+  "G_pooled_XAG",
+  "K1_short_XAU",
+  "H34_regdiv_XAG"
+ ],
+ "dropped_rho_rule": [
+  "K3_long_XAU"
+ ],
+ "pairwise_daily_rho": {
+  "G_pooled_XAU|G_pooled_XAG": 0.143,
+  "G_pooled_XAU|K1_short_XAU": -0.064,
+  "G_pooled_XAU|K3_long_XAU": 0.911,
+  "G_pooled_XAU|H34_regdiv_XAG": 0.08,
+  "G_pooled_XAG|K1_short_XAU": -0.055,
+  "G_pooled_XAG|K3_long_XAU": 0.134,
+  "G_pooled_XAG|H34_regdiv_XAG": 0.147,
+  "K1_short_XAU|K3_long_XAU": -0.087,
+  "K1_short_XAU|H34_regdiv_XAG": -0.063,
+  "K3_long_XAU|H34_regdiv_XAG": 0.064
+ },
+ "common_days": 156,
+ "pooled": {
+  "n": 1595,
+  "wr": 0.6025,
+  "pf": 1.9778,
+  "exp_R": 0.9427,
+  "dd_pct_at_rung": 10.87,
+  "sr_per_trade": 0.234,
+  "regime_counts": {
+   "0": 329,
+   "1": 646,
+   "2": 620
+  },
+  "session_counts": {
+   "0": 566,
+   "1": 511,
+   "2": 347,
+   "3": 171
+  }
+ },
+ "dsr": 0.9999992254859806,
+ "dsr_sr0": 0.07354953954426238,
+ "dsr_method": "Bailey-LdP daily, N=4 kept (+2 G cells pooled as one candidate), approx disclosed",
+ "ruin": {
+  "equal_risk_0.10pct": {
+   "p_dd_ge_15pct": 0.0,
+   "p_eq_le_90pct": 0.0,
+   "mdd_p50_pct": 1.95,
+   "final_p05": 1.2734
+  },
+  "inverse_dd_0.10pct": {
+   "p_dd_ge_15pct": 0.0,
+   "p_eq_le_90pct": 0.0,
+   "mdd_p50_pct": 0.78,
+   "final_p05": 1.1155
+  },
+  "equal_risk_0.16pct": {
+   "p_dd_ge_15pct": 0.0,
+   "p_eq_le_90pct": 0.0,
+   "mdd_p50_pct": 3.11,
+   "final_p05": 1.4683
+  },
+  "inverse_dd_0.16pct": {
+   "p_dd_ge_15pct": 0.0,
+   "p_eq_le_90pct": 0.0,
+   "mdd_p50_pct": 1.24,
+   "final_p05": 1.1905
+  },
+  "equal_risk_0.25pct": {
+   "p_dd_ge_15pct": 0.01,
+   "p_eq_le_90pct": 0.0,
+   "mdd_p50_pct": 4.83,
+   "final_p05": 1.8113
+  },
+  "inverse_dd_0.25pct": {
+   "p_dd_ge_15pct": 0.0,
+   "p_eq_le_90pct": 0.0,
+   "mdd_p50_pct": 1.94,
+   "final_p05": 1.312
+  }
+ },
+ "weights": {
+  "equal_risk": [
+   0.25,
+   0.25,
+   0.25,
+   0.25
+  ],
+  "inverse_dd": [
+   0.1283,
+   0.0813,
+   0.0697,
+   0.7207
+  ]
+ },
+ "rho_gate_scope": "kept pairs AFTER disclosed drop rule (pre-reg rule 4); max kept rho=0.147",
+ "gates": {
+  "agg_pf_ge_1.5": true,
+  "agg_dd_le_15": true,
+  "dsr_ge_0.95": true,
+  "max_pair_rho_le_0.9": true,
+  "ruin_lt_1pct": true
+ },
+ "gate_PASS": true,
+ "unlocks_nothing": "R25/R26: demo/live gated by owner words; per-candidate promotion gates unchanged"
+}

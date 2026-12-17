@@ -3,7 +3,7 @@
  "python_version": "3.8.15",
  "numpy_version": "1.19.5",
  "canonical_python": "3.8.15 1.19.5",
- "heartbeat_age_s": 3,
+ "heartbeat_age_s": 5,
  "executor_rc": 0,
  "collector_rc": 0,
  "fs_degraded": false,
@@ -13,12 +13,12 @@
   "hist": 8125655
  },
  "m1_files_today": 17,
- "gaps_today": 1434,
+ "gaps_today": 2148,
  "cells_seen_in_tail": 47,
  "track_e_ready_in_counters": true,
- "broker_m1_max_age_s": 44,
+ "broker_m1_max_age_s": 49,
  "disk_free_gb": 20.6,
- "checked_utc": "2026-12-17T16:08:45Z",
+ "checked_utc": "2026-12-17T19:38:50Z",
  "anomalies": [],
- "summary": "SELFCHECK 2026-12-17T16:08:45Z | hb=3 m1=17 gaps=1434 cells_tail=47 brokerAge=44 disk=20.6GB | anomalies=0"
+ "summary": "SELFCHECK 2026-12-17T19:38:50Z | hb=5 m1=17 gaps=2148 cells_tail=47 brokerAge=49 disk=20.6GB | anomalies=0"
 }
