@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-17T21:13:40Z",
+ "generated_utc": "2026-12-17T21:56:02Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -52,6 +52,15 @@
   ],
   "track_h34": [
    "TRACKH34-001-REGDIV-XAGUSD"
+  ],
+  "track_l2": [
+   "TRACKL2-001-HTF-XAUUSD"
+  ],
+  "track_m": [
+   "TRACKM-001-RNG2-XAUUSD"
+  ],
+  "track_n": [
+   "TRACKN-001-COT-XAGUSD"
   ],
   "track_c": [
    "V10-022762",
@@ -120,6 +129,24 @@
   "TRACKH34-001-REGDIV-XAGUSD": 0
  },
  "track_h34_bound_utc": "2026-12-17T20:15:24Z",
+ "track_l2_trades_forward": 0,
+ "track_l2_cells_forward": {
+  "TRACKL2-001-HTF-XAUUSD": 0
+ },
+ "track_l2_bound_utc": "2026-12-17T21:35:08Z",
+ "track_m_trades_forward": 0,
+ "track_m_cells_forward": {
+  "TRACKM-001-RNG2-XAUUSD": 0
+ },
+ "track_m_bound_utc": "2026-12-17T21:52:16Z",
+ "track_m_note": "Track M cell (v36 AC2 ENQUEUE, owner conditional 'enqueue if gate pass'): range-ADX variant on registry cell V10-002209 (XAUUSD m30 breakout_pullback) per trackM_range_xau_v36.md; entry filter FROZEN (ADX14<20, NaN dropped), no learned weights, entry-side only (R15); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
+ "track_n_trades_forward": 0,
+ "track_n_cells_forward": {
+  "TRACKN-001-COT-XAGUSD": 0
+ },
+ "track_n_bound_utc": "2026-12-17T21:52:16Z",
+ "track_n_note": "Track N cell (v36 AC2 ENQUEUE, owner conditional 'enqueue if gate pass'): COT z-alignment gate on registry cell V10-024378 (XAGUSD m30 trend_3rules) per trackN_cot_xag_v36.md; intel_gate none->CGATE (ENGINE semantics verbatim: keep iff side*z>0 at entry, missing COT dropped); entry-side only (R15); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
+ "track_l2_note": "Track L2 cell (v36 AC1 ENQUEUE, owner word ENQUEUE TRACK L2): HTF h1 EMA50-slope-confirmation variant on registry cell V10-017853 (XAUUSD m15) per trackL2_htfalign_v35.md; overlay FROZEN (slope sign==+1 at entry, long side), no learned weights, entry-side only (R15); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
  "track_h34_note": "Track H34 cell (v34.1 Z2 ENQUEUE, owner word): klass-regime rule (divergence meanrev long XAGUSD kept ONLY when entry-bar ADX<25) per trackH34_regimealloc_v34.md; constants pinned, no learned model; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
  "research_trades": 51,
  "track_c_metrics": {

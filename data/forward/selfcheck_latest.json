@@ -13,12 +13,14 @@
   "hist": 8125655
  },
  "m1_files_today": 17,
- "gaps_today": 2284,
- "cells_seen_in_tail": 50,
+ "gaps_today": 2607,
+ "cells_seen_in_tail": 53,
  "track_e_ready_in_counters": true,
- "broker_m1_max_age_s": 33,
- "disk_free_gb": 20.41,
- "checked_utc": "2026-12-17T20:18:34Z",
- "anomalies": [],
- "summary": "SELFCHECK 2026-12-17T20:18:34Z | hb=0 m1=17 gaps=2284 cells_tail=50 brokerAge=33 disk=20.41GB | anomalies=0"
+ "broker_m1_max_age_s": 3297,
+ "disk_free_gb": 20.23,
+ "checked_utc": "2026-12-17T21:53:57Z",
+ "anomalies": [
+  "broker M1 stale (max age 3297s)"
+ ],
+ "summary": "SELFCHECK 2026-12-17T21:53:57Z | hb=0 m1=17 gaps=2607 cells_tail=53 brokerAge=3297 disk=20.23GB | anomalies=1"
 }

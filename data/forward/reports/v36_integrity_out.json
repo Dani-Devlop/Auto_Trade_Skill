@@ -1,0 +1,302 @@
+{
+ "checks": [
+  {
+   "name": "never_summed_flag",
+   "ok": true,
+   "detail": "flag=True"
+  },
+  {
+   "name": "historical_constant",
+   "ok": true,
+   "detail": "hist=8125655 (const 8125655)"
+  },
+  {
+   "name": "demo_zero",
+   "ok": true,
+   "detail": "demo=0"
+  },
+  {
+   "name": "monotonic_fwd",
+   "ok": true,
+   "detail": "forward_paper_trades=0 (last 0)"
+  },
+  {
+   "name": "monotonic_res",
+   "ok": true,
+   "detail": "research_trades=51 (last 51)"
+  },
+  {
+   "name": "monotonic_track_e",
+   "ok": true,
+   "detail": "track_e_trades_forward=5 (last 5)"
+  },
+  {
+   "name": "monotonic_track_f",
+   "ok": true,
+   "detail": "track_f_trades_forward=2 (last 2)"
+  },
+  {
+   "name": "monotonic_track_g",
+   "ok": true,
+   "detail": "track_g_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "monotonic_track_k",
+   "ok": true,
+   "detail": "track_k_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "monotonic_track_h34",
+   "ok": true,
+   "detail": "track_h34_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "monotonic_track_l2",
+   "ok": true,
+   "detail": "track_l2_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "monotonic_track_m",
+   "ok": true,
+   "detail": "track_m_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "monotonic_track_n",
+   "ok": true,
+   "detail": "track_n_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "no_double_count_E",
+   "ok": true,
+   "detail": "sum(E cells)=5 == track_e=5"
+  },
+  {
+   "name": "no_double_count_F",
+   "ok": true,
+   "detail": "sum(F cells)=2 == track_f=2"
+  },
+  {
+   "name": "no_double_count_G",
+   "ok": true,
+   "detail": "sum(G cells)=0 == track_g=0"
+  },
+  {
+   "name": "no_double_count_K",
+   "ok": true,
+   "detail": "sum(K cells)=0 == track_k=0"
+  },
+  {
+   "name": "no_double_count_H34",
+   "ok": true,
+   "detail": "sum(H34 cells)=0 == track_h34=0"
+  },
+  {
+   "name": "no_double_count_L2",
+   "ok": true,
+   "detail": "sum(L2 cells)=0 == track_l2=0"
+  },
+  {
+   "name": "no_double_count_M",
+   "ok": true,
+   "detail": "sum(M cells)=0 == track_m=0"
+  },
+  {
+   "name": "no_double_count_N",
+   "ok": true,
+   "detail": "sum(N cells)=0 == track_n=0"
+  },
+  {
+   "name": "E_authority_match",
+   "ok": true,
+   "detail": "scenarios_meta.track_e=['V10-023912', 'V10-024378', 'V10-005713', 'V10-016567', 'V10-002209']"
+  },
+  {
+   "name": "E_cells_match_meta",
+   "ok": true,
+   "detail": "track_e_cells_forward keys=['V10-002209', 'V10-005713', 'V10-016567', 'V10-023912', 'V10-024378']"
+  },
+  {
+   "name": "L2_authority_match",
+   "ok": true,
+   "detail": "scenarios_meta.track_l2=['TRACKL2-001-HTF-XAUUSD']"
+  },
+  {
+   "name": "L2_cells_match_meta",
+   "ok": true,
+   "detail": "track_l2_cells_forward keys=['TRACKL2-001-HTF-XAUUSD'] (bound=2026-12-17T21:35:08Z)"
+  },
+  {
+   "name": "M_authority_match",
+   "ok": true,
+   "detail": "scenarios_meta.track_m=['TRACKM-001-RNG2-XAUUSD']"
+  },
+  {
+   "name": "N_authority_match",
+   "ok": true,
+   "detail": "scenarios_meta.track_n=['TRACKN-001-COT-XAGUSD']"
+  },
+  {
+   "name": "track_f_bound",
+   "ok": true,
+   "detail": "2026-12-17T09:32:37Z"
+  },
+  {
+   "name": "track_g_bound",
+   "ok": true,
+   "detail": "2026-12-17T13:13:52Z"
+  },
+  {
+   "name": "track_k_bound",
+   "ok": true,
+   "detail": "2026-12-17T20:15:24Z"
+  },
+  {
+   "name": "track_h34_bound",
+   "ok": true,
+   "detail": "2026-12-17T20:15:24Z"
+  },
+  {
+   "name": "track_l2_bound",
+   "ok": true,
+   "detail": "track_l2_bound_utc=2026-12-17T21:35:08Z (expected 2026-12-17T21:35:08Z)"
+  },
+  {
+   "name": "track_m_bound",
+   "ok": true,
+   "detail": "2026-12-17T21:52:16Z"
+  },
+  {
+   "name": "track_n_bound",
+   "ok": true,
+   "detail": "2026-12-17T21:52:16Z"
+  },
+  {
+   "name": "M_cells_match_meta",
+   "ok": true,
+   "detail": "track_m_cells_forward keys=['TRACKM-001-RNG2-XAUUSD']"
+  },
+  {
+   "name": "N_cells_match_meta",
+   "ok": true,
+   "detail": "track_n_cells_forward keys=['TRACKN-001-COT-XAGUSD']"
+  },
+  {
+   "name": "executor_E_literals",
+   "ok": true,
+   "detail": "E ids in executor source"
+  },
+  {
+   "name": "executor_G_K_H34_registered",
+   "ok": true,
+   "detail": "G/K/H34 scenarios registered"
+  },
+  {
+   "name": "executor_L2_registered",
+   "ok": true,
+   "detail": "L2 cell + overlay helper + counter registered in executor source"
+  },
+  {
+   "name": "executor_L2_log_token",
+   "ok": true,
+   "detail": "executor log line carries L2 count + bind"
+  },
+  {
+   "name": "executor_M_N_registered",
+   "ok": true,
+   "detail": "M/N cells + CGATE scenario registered in executor source"
+  },
+  {
+   "name": "executor_M_N_log_token",
+   "ok": true,
+   "detail": "executor log line carries M/N counts + binds"
+  },
+  {
+   "name": "accrual_bars_positive",
+   "ok": true,
+   "detail": "all counted cells have forward_bars>0: {'A': 464, 'E': 992, 'F': 5985, 'G': 830, 'K': 832, 'H34': 414, 'L2': 416, 'M': 184, 'N': 184}"
+  },
+  {
+   "name": "scenarios_total_53",
+   "ok": true,
+   "detail": "scenario counts={'track_a': 3, 'track_b': 14, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_k': 2, 'track_h34': 1, 'track_l2': 1, 'track_m': 1, 'track_n': 1, 'track_c': 18} (expect A3/B14/E5/F5/G2/K2/H34-1/L2-1/M-1/N-1/C18=53)"
+  },
+  {
+   "name": "backfill_active",
+   "ok": true,
+   "detail": "200 pause_gap_backfill rows in last 200 (still_forward all true: True)"
+  },
+  {
+   "name": "counters_fresh",
+   "ok": true,
+   "detail": "counters generated_utc=2026-12-17T21:56:02Z"
+  }
+ ],
+ "verdict": "PASS",
+ "fetch_sha256": "SET-AT-FETCH-TIME",
+ "forward_bars_by_track": {
+  "A": {
+   "V10-017850": 24,
+   "V10-017900": 24,
+   "V10-017853": 416
+  },
+  "E": {
+   "V10-002209": 184,
+   "V10-005713": 24,
+   "V10-016567": 416,
+   "V10-023912": 184,
+   "V10-024378": 184
+  },
+  "F": {
+   "TRACKF-001-EWMAC-EURJPY": 1197,
+   "TRACKF-002-PEF-AUDJPY": 1197,
+   "TRACKF-003-PEF-CHFJPY": 1197,
+   "TRACKF-004-PEF-GBPCHF": 1197,
+   "TRACKF-005-PEF-USDJPY": 1197
+  },
+  "G": {
+   "TRACKG-001-ML-XAUUSD": 416,
+   "TRACKG-002-ML-XAGUSD": 414
+  },
+  "K": {
+   "TRACKK-001-ML-SHORT-XAUUSD": 416,
+   "TRACKK-002-ML-XAUUSD": 416
+  },
+  "H34": {
+   "TRACKH34-001-REGDIV-XAGUSD": 414
+  },
+  "L2": {
+   "TRACKL2-001-HTF-XAUUSD": 416
+  },
+  "M": {
+   "TRACKM-001-RNG2-XAUUSD": 184
+  },
+  "N": {
+   "TRACKN-001-COT-XAGUSD": 184
+  }
+ },
+ "starved_note": "STARVED definition v31: legacy 0/27 + binds; verified via forward_bars_by_track",
+ "scenarios_meta_counts": {
+  "track_a": 3,
+  "track_b": 14,
+  "track_e": 5,
+  "track_f": 5,
+  "track_g": 2,
+  "track_k": 2,
+  "track_h34": 1,
+  "track_l2": 1,
+  "track_m": 1,
+  "track_n": 1,
+  "track_c": 18
+ },
+ "backfill_last_utc": "2026-12-17T21:52:25Z",
+ "collector_heartbeat_utc": "2026-12-17T21:54:52Z",
+ "track_c_metrics": {
+  "n": 51,
+  "wr": 0.3529,
+  "pf": 0.4553,
+  "exp_R": -1.1638,
+  "dd_pct_at_rung_3k": 6.26,
+  "final_equity_3k": 2826.06
+ },
+ "track_c_never_counts": true
+}
