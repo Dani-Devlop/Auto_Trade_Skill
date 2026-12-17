@@ -1,0 +1,58 @@
+; REFERENCE ONLY — supervisord units for the PROPOSAL image (O2; NOT deployed)
+[supervisord]
+nodaemon=true
+logfile=/var/log/supervisord.log
+
+[program:sshd]
+command=/usr/sbin/sshd -D
+autorestart=true
+priority=10
+
+[program:xvfb]
+command=/usr/bin/Xvfb :0 -screen 0 1280x900x24
+autorestart=true
+priority=20
+
+[program:openbox]
+command=/usr/bin/openbox
+environment=DISPLAY=":0"
+autorestart=true
+priority=25
+
+[program:x11vnc]
+command=/usr/bin/x11vnc -display :0 -forever -shared -nopw -rfbport 5900
+autorestart=true
+priority=30
+
+[program:novnc]
+command=/usr/bin/websockify --web /usr/share/novnc 6080 localhost:5900
+autorestart=true
+priority=30
+
+[program:wine-mt5-1]
+command=/usr/bin/wine64 /opt/mt5/terminals/1/terminal64.exe /portable
+environment=DISPLAY=":0",WINEPREFIX="/opt/mt5/prefixes/p1"
+autorestart=false   ; MT5 exits are manual events; pipeline does not depend on terminals 1/2
+priority=40
+
+[program:wine-mt5-3]
+command=/usr/bin/wine64 /opt/mt5/terminals/3/terminal64.exe /portable
+environment=DISPLAY=":0",WINEPREFIX="/opt/mt5/prefixes/p3"
+autorestart=true    ; instance-3 = AgentBridge ISOLATED broker M1 source (R9) — must stay up
+priority=40
+
+[program:pipeline]
+command=/bin/sh /root/ats/scripts/pipeline_loop.sh
+autorestart=true
+startretries=999
+priority=50
+
+[program:selfcheck]
+command=/usr/bin/python3 /root/ats/scripts/v27_selfcheck.py --interval 900
+autorestart=true
+priority=50
+
+[program:resub]
+command=/bin/sh /root/src/v25_resub_loop.sh
+autorestart=true
+priority=55
