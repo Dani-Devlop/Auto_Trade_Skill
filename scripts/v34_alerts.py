@@ -30,8 +30,18 @@ SIGMA_PIN = {"V10-023912": 1.6653, "V10-024378": 1.8111, "V10-005713": 1.8398,
              "TRACKG-001-ML-XAUUSD": 3.0, "TRACKG-002-ML-XAGUSD": 3.0,
              "TRACKK-001-ML-SHORT-XAUUSD": 3.0, "TRACKK-002-ML-XAUUSD": 3.0,
              "TRACKH34-001-REGDIV-XAGUSD": 3.0}
-COUNTED_PREFIXES = ("V10-", "TRACKF-", "TRACKG-", "TRACKK-", "TRACKH34-")
 N30_FLOOR = 30
+
+
+def counted_ids(counters):
+    """Authoritative counted-cell set = counters scenarios_meta tracks A/B/E/F/G/K/H34
+    (v34 lesson: prefix matching flagged Track-C research cells as counted — C NEVER
+    counts; membership beats prefixes)."""
+    meta = counters.get("scenarios_meta") or {}
+    ids = set()
+    for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k", "track_h34"):
+        ids.update(meta.get(tr) or [])
+    return ids
 
 
 def log(m):
@@ -127,10 +137,10 @@ def resolve(env, st, key, text):
 def cycle_once(env, st):
     counters = json.loads((STATE / "data" / "forward" / "counters.json").read_text())
     cells = last_cells(STATE / "data" / "forward" / "cells_v14.jsonl")
-    fwd_start = counters.get("forward_start_utc")
-    # per-cell loop over COUNTED tracks
+    counted = counted_ids(counters)
+    # per-cell loop over COUNTED tracks (membership-based, C never counts)
     for sc, row in sorted(cells.items()):
-        if not sc.startswith(COUNTED_PREFIXES):
+        if sc not in counted:
             continue
         n = int(row.get("trades_forward") or row.get("n") or 0)
         if n <= 0:
@@ -195,35 +205,29 @@ def daily_report(env, st):
         return
     counters = json.loads((STATE / "data" / "forward" / "counters.json").read_text())
     cells = last_cells(STATE / "data" / "forward" / "cells_v14.jsonl")
+    counted = counted_ids(counters)
     lines = ["Z9 SEQUENTIAL DAILY %s UTC (P1 SPRT, bounds +%.4f/-%.4f, min-n 30)" % (today, LN_A, abs(LN_B))]
-    tracks = [("A", counters.get("track_a_cells_forward") or {}),
-              ("B", None), ("E", counters.get("track_e_cells_forward") or {}),
-              ("F", counters.get("track_f_cells_forward") or {}),
-              ("G", counters.get("track_g_cells_forward") or {}),
-              ("K", counters.get("track_k_cells_forward") or {}),
-              ("H34", counters.get("track_h34_cells_forward") or {})]
     shown = set()
-    for tname, cells_map in tracks:
-        if cells_map is None:
+    for sc in sorted(counted):
+        row = cells.get(sc, {})
+        n = int(row.get("trades_forward") or row.get("n") or 0)
+        if n <= 0 or sc in shown:
             continue
-        for sc, trn in sorted(cells_map.items()):
-            row = cells.get(sc, {})
-            n = int(row.get("trades_forward") or row.get("n") or 0)
-            if n <= 0 or sc in shown:
-                continue
-            shown.add(sc)
-            wr = float(row.get("win_rate") or 0.0)
-            er = float(row.get("expectancy_R") or 0.0)
-            sigma = SIGMA_PIN.get(sc, 3.0)
-            llr_wr, llr_r = sprt_llrs(n, wr * n, er, sigma)
-            if llr_wr is None:
-                continue
-            st_flag = "HOLD(n<30)" if n < N30_FLOOR else (
-                "CONFIRM" if (llr_wr >= LN_A and llr_r >= LN_A) else
-                ("REJECT" if (llr_wr <= LN_B or llr_r <= LN_B) else "HOLD"))
-            lines.append("%s %s n=%d dist_conf=%.2f dist_rej=%.2f -> %s" % (
-                tname, sc, n, min(LN_A - llr_wr, LN_A - llr_r),
-                min(llr_wr - LN_B, llr_r - LN_B), st_flag))
+        shown.add(sc)
+        wr = float(row.get("win_rate") or 0.0)
+        er = float(row.get("expectancy_R") or 0.0)
+        sigma = SIGMA_PIN.get(sc, 3.0)
+        llr_wr, llr_r = sprt_llrs(n, wr * n, er, sigma)
+        if llr_wr is None:
+            continue
+        track = "K" if sc.startswith("TRACKK-") else ("H34" if sc.startswith("TRACKH34-") else
+               ("G" if sc.startswith("TRACKG-") else ("F" if sc.startswith("TRACKF-") else "A/B/E")))
+        st_flag = "HOLD(n<30)" if n < N30_FLOOR else (
+            "CONFIRM" if (llr_wr >= LN_A and llr_r >= LN_A) else
+            ("REJECT" if (llr_wr <= LN_B or llr_r <= LN_B) else "HOLD"))
+        lines.append("%s %s n=%d dist_conf=%.2f dist_rej=%.2f -> %s" % (
+            track, sc, n, min(LN_A - llr_wr, LN_A - llr_r),
+            min(llr_wr - LN_B, llr_r - LN_B), st_flag))
     tg_send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_OWNER_CHAT_ID"], "\n".join(lines))
     log("Z9 daily report sent (%d cells)" % len(shown))
     st["daily_last"] = today

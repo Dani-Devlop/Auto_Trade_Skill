@@ -153,7 +153,7 @@ TRACK_K_SPEC = [
     ("TRACKK-002-ML-XAUUSD", "pullback_ma__p0__be1r_t__long", "XAUUSD", "m15"),
 ]
 TRACK_K_IDS = [x[0] for x in TRACK_K_SPEC]
-TRACK_K_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed verbatim
+TRACK_K_FORWARD_START_UTC = "2026-12-17T20:15:24Z"  # v34.1 Z2 bind: first post-patch cycle observed verbatim in device executor.log at 20:15:24Z ("50 scenarios (A 3 / B 14 / E 5 / F 5 / G 2 / K 2 / H34 1 / C 18) ... k_bound=UNBOUND, h34_bound=UNBOUND")
 TRACK_K_FWD_START = (calendar.timegm(time.strptime(TRACK_K_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_K_FORWARD_START_UTC else None)
 TRACK_H34_SPEC = [
@@ -161,7 +161,7 @@ TRACK_H34_SPEC = [
 ]
 TRACK_H34_IDS = [x[0] for x in TRACK_H34_SPEC]
 TRACK_H34_KEEP_REGS = (0, 2)  # meanrev klass kept ONLY outside trend regime (pre-reg)
-TRACK_H34_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed verbatim
+TRACK_H34_FORWARD_START_UTC = "2026-12-17T20:15:24Z"  # v34.1 Z2 bind: same first post-patch cycle (lesson-26 mechanical bind, E/F/G precedent)
 TRACK_H34_FWD_START = (calendar.timegm(time.strptime(TRACK_H34_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                        if TRACK_H34_FORWARD_START_UTC else None)
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
