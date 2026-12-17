@@ -35,11 +35,13 @@ BINDS = {"track_a": "2026-12-12T16:53:54Z", "track_b": "2026-12-12T16:53:54Z",
 counters = json.loads((FWD / "counters.json").read_text())
 TE = counters.get("track_e_cells_forward") or {}
 TF = counters.get("track_f_cells_forward") or {}
+TG = counters.get("track_g_cells_forward") or {}
 FAMS = {"V10-017850", "V10-017900", "V10-017853"}
 TC = set((counters.get("scenarios_meta") or {}).get("track_c") or [])
 
 def track_of(sc):
     if sc in TF: return "track_f"
+    if sc in TG: return "track_g"
     if sc in TE: return "track_e"
     if sc in FAMS: return "track_a"
     if sc in TC: return "track_c"  # research, NEVER counts — excluded from P1
@@ -72,7 +74,8 @@ def llr_r(n, mean_r, sigma):
 status = {"generated_utc": "2026-12-17T13:05:00Z", "prereg": "docs/preregistration/p1_sequential_v32.md",
           "bounds": {"ln_A": round(LN_A, 4), "ln_B": round(LN_B, 4)},
           "params": {"P0": P0, "P1": P1, "alpha_leg": ALPHA, "beta_leg": BETA,
-                     "Delta_R": DELTA, "sigma_default": SIGMA_DEFAULT, "min_n": MIN_N, "dd_bar_pct": DD_BAR},
+                     "Delta_R": DELTA, "sigma_default": SIGMA_DEFAULT, "min_n": MIN_N, "dd_bar_pct": DD_BAR,
+           "track_g_sigma_note": "G cells use 3.0R default per p1_sequential_v32.md (per-family sigma pinned at first G gate rerun)"},
           "sigma_battery_oos": SIGMA_BATTERY, "cells": [], "track_status": {}}
 
 for sc, r in sorted(last.items()):
@@ -104,7 +107,7 @@ for sc, r in sorted(last.items()):
          "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"}
     status["cells"].append(c)
 
-for tr in ("track_a", "track_b", "track_e", "track_f"):
+for tr in ("track_a", "track_b", "track_e", "track_f", "track_g"):
     cc = [c for c in status["cells"] if c["track"] == tr]
     status["track_status"][tr] = {
         "n_cells": len(cc),

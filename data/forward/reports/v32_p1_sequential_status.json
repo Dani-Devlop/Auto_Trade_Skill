@@ -13,7 +13,8 @@
   "Delta_R": 0.1,
   "sigma_default": 3.0,
   "min_n": 30,
-  "dd_bar_pct": 15.0
+  "dd_bar_pct": 15.0,
+  "track_g_sigma_note": "G cells use 3.0R default per p1_sequential_v32.md (per-family sigma pinned at first G gate rerun)"
  },
  "sigma_battery_oos": {
   "V10-023912": 1.6653,
@@ -123,7 +124,7 @@
   },
   {
    "scenario": "TRACKG-001-ML-XAUUSD",
-   "track": "track_b",
+   "track": "track_g",
    "n": 0,
    "wins_est": null,
    "wr": null,
@@ -142,7 +143,7 @@
   },
   {
    "scenario": "TRACKG-002-ML-XAGUSD",
-   "track": "track_b",
+   "track": "track_g",
    "n": 0,
    "wins_est": null,
    "wr": null,
@@ -665,7 +666,7 @@
    "min_n_floor_reached": false
   },
   "track_b": {
-   "n_cells": 16,
+   "n_cells": 14,
    "any_action": [],
    "closest_to_confirm_WR": [
     {
@@ -688,7 +689,7 @@
      "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"
     },
     {
-     "scenario": "TRACKG-001-ML-XAUUSD",
+     "scenario": "V10-022211",
      "track": "track_b",
      "n": 0,
      "wins_est": null,
@@ -900,6 +901,91 @@
     {
      "scenario": "TRACKF-001-EWMAC-EURJPY",
      "track": "track_f",
+     "n": 0,
+     "wins_est": null,
+     "wr": null,
+     "mean_R": null,
+     "sigma_used": 3.0,
+     "dd_pct": null,
+     "LLR_WR": 0.0,
+     "LLR_expR": 0.0,
+     "dist_to_confirm_WR": 3.466,
+     "dist_to_reject_WR": 1.584,
+     "dist_to_confirm_expR": 3.466,
+     "dist_to_reject_expR": 1.584,
+     "min_n_reached": false,
+     "action": "HOLD",
+     "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"
+    }
+   ],
+   "min_n_floor_reached": false
+  },
+  "track_g": {
+   "n_cells": 2,
+   "any_action": [],
+   "closest_to_confirm_WR": [
+    {
+     "scenario": "TRACKG-001-ML-XAUUSD",
+     "track": "track_g",
+     "n": 0,
+     "wins_est": null,
+     "wr": null,
+     "mean_R": null,
+     "sigma_used": 3.0,
+     "dd_pct": null,
+     "LLR_WR": 0.0,
+     "LLR_expR": 0.0,
+     "dist_to_confirm_WR": 3.466,
+     "dist_to_reject_WR": 1.584,
+     "dist_to_confirm_expR": 3.466,
+     "dist_to_reject_expR": 1.584,
+     "min_n_reached": false,
+     "action": "HOLD",
+     "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"
+    },
+    {
+     "scenario": "TRACKG-002-ML-XAGUSD",
+     "track": "track_g",
+     "n": 0,
+     "wins_est": null,
+     "wr": null,
+     "mean_R": null,
+     "sigma_used": 3.0,
+     "dd_pct": null,
+     "LLR_WR": 0.0,
+     "LLR_expR": 0.0,
+     "dist_to_confirm_WR": 3.466,
+     "dist_to_reject_WR": 1.584,
+     "dist_to_confirm_expR": 3.466,
+     "dist_to_reject_expR": 1.584,
+     "min_n_reached": false,
+     "action": "HOLD",
+     "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"
+    }
+   ],
+   "closest_to_reject_WR": [
+    {
+     "scenario": "TRACKG-001-ML-XAUUSD",
+     "track": "track_g",
+     "n": 0,
+     "wins_est": null,
+     "wr": null,
+     "mean_R": null,
+     "sigma_used": 3.0,
+     "dd_pct": null,
+     "LLR_WR": 0.0,
+     "LLR_expR": 0.0,
+     "dist_to_confirm_WR": 3.466,
+     "dist_to_reject_WR": 1.584,
+     "dist_to_confirm_expR": 3.466,
+     "dist_to_reject_expR": 1.584,
+     "min_n_reached": false,
+     "action": "HOLD",
+     "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"
+    },
+    {
+     "scenario": "TRACKG-002-ML-XAGUSD",
+     "track": "track_g",
      "n": 0,
      "wins_est": null,
      "wr": null,
