@@ -17,7 +17,14 @@
 # Launched detached: setsid nohup /root/ats/scripts/pipeline_loop.sh </dev/null
 LOGD=/root/forward_state/logs
 mkdir -p "$LOGD"
-PY=python3
+# v31 T3 FIX (disclosed, verbatim in checkpoint): the 2026-12-17 09:10:40Z restore ran
+# boot_restore.sh from the VNC console shell whose PATH resolves python3 ->
+# /usr/local/bin/python3 (3.7.10, NO numpy/requests) instead of /usr/bin/python3
+# (3.8.15, numpy 1.19.5) — the interpreter every historical forward run used. Executor
+# crash-looped 12+ cycles on ModuleNotFoundError: numpy (ModuleNotFoundError verbatim in
+# logs); tg_daily failed on the same divergence. Canonical interpreter is now HARD-CODED
+# so the pipeline is immune to caller-PATH divergence (VNC console vs SSH shell).
+PY=/usr/bin/python3
 ATS=/root/ats/scripts
 STATE=/root/forward_state
 
@@ -28,7 +35,13 @@ child() {  # child <name> <max_backoff_s> <cmd...>
   backoff=5
   while :; do
     say "start $name"
-    "$@" >> "$LOGD/$name.log" 2>&1
+    "$@" >> "$LOGD/$name.log" 2>&1 &
+    cpid=$!
+    # v31 R19 (owner word): PID files so any restart kills BY PID FILE / exact PID only
+    # (never pkill -f self-match — v28.1 lesson). Rewritten on every child restart.
+    mkdir -p "$STATE/pids"
+    echo "$cpid" > "$STATE/pids/$name.pid"
+    wait "$cpid"
     rc=$?
     say "child $name exited rc=$rc (restart in ${backoff}s)"
     sleep "$backoff"
@@ -37,7 +50,8 @@ child() {  # child <name> <max_backoff_s> <cmd...>
   done
 }
 
-say "pipeline supervisor pid $$ starting"
+say "pipeline supervisor pid $$ starting (py=$PY)"
+mkdir -p "$STATE/pids"; echo "$$" > "$STATE/pids/supervisor.pid"
 child collector   300 $PY $ATS/v14_collector.py       --resume --root $STATE &
 child executor    300 $PY $ATS/forward_execution.py   --cycle-seconds 60 --no-collector --root $STATE &
 child tg_daily   3600 $PY $ATS/v26_tg_daily.py        --state-root $STATE &

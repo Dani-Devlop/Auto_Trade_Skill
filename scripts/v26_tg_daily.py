@@ -118,9 +118,14 @@ def main() -> int:
 
     ta_ids = counters.get("scenarios_meta", {}).get("track_a", [])
     tb_ids = counters.get("scenarios_meta", {}).get("track_b", [])
+    te_ids = counters.get("scenarios_meta", {}).get("track_e", [])
+    tf_ids = counters.get("scenarios_meta", {}).get("track_f", [])
     ta_n = sum(int(cells.get(s, {}).get("n") or 0) for s in ta_ids)
     tb_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tb_ids)
+    te_n = sum(int(cells.get(s, {}).get("n") or 0) for s in te_ids)
+    tf_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tf_ids)
     fwd_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in ta_ids + tb_ids)
+    f_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in tf_ids)
 
     hb_p = state / "data" / "forward" / "forward_service_heartbeat.json"
     hb = json.loads(hb_p.read_text()) if hb_p.exists() else {}
@@ -133,6 +138,9 @@ def main() -> int:
         "ATS v26.1 daily accrual (device %s UTC)" % today,
         "forward age: %.1f days (start 2026-12-12T16:53:54Z)" % (age_s / DAY),
         "Track A cells n=%d | Track B cells n=%d | fwd bars=%d" % (ta_n, tb_n, fwd_bars),
+        "Track E cells n=%d (own start %s) | Track F cells n=%d fwd bars=%d (v31 F4, unbound=0)"
+        % (te_n, counters.get("track_e_cells_forward") and "2026-12-16T21:29:11Z" or "-",
+           tf_n, f_bars),
         "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"
         % (counters.get("forward_paper_trades", 0), counters.get("research_trades", 0)),
         "Track A projection to n200: %s" % project_n200(ta_n, age_s),
