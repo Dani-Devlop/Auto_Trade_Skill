@@ -1,0 +1,180 @@
+{
+ "checks": [
+  {
+   "name": "never_summed_flag",
+   "ok": true,
+   "detail": "flag=True"
+  },
+  {
+   "name": "historical_constant",
+   "ok": true,
+   "detail": "hist=8125655 (const 8125655)"
+  },
+  {
+   "name": "demo_zero",
+   "ok": true,
+   "detail": "demo=0"
+  },
+  {
+   "name": "monotonic_fwd",
+   "ok": true,
+   "detail": "forward_paper_trades=0 (last 0)"
+  },
+  {
+   "name": "monotonic_res",
+   "ok": true,
+   "detail": "research_trades=51 (last 51)"
+  },
+  {
+   "name": "monotonic_track_e",
+   "ok": true,
+   "detail": "track_e_trades_forward=5 (last 5)"
+  },
+  {
+   "name": "monotonic_track_f",
+   "ok": true,
+   "detail": "track_f_trades_forward=2 (last 2)"
+  },
+  {
+   "name": "monotonic_track_g",
+   "ok": true,
+   "detail": "track_g_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "monotonic_track_k",
+   "ok": true,
+   "detail": "track_k_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "monotonic_track_h34",
+   "ok": true,
+   "detail": "track_h34_trades_forward=0 (last 0)"
+  },
+  {
+   "name": "no_double_count_E",
+   "ok": true,
+   "detail": "sum(E cells)=5 == track_e=5"
+  },
+  {
+   "name": "no_double_count_F",
+   "ok": true,
+   "detail": "sum(F cells)=2 == track_f=2"
+  },
+  {
+   "name": "no_double_count_G",
+   "ok": true,
+   "detail": "sum(G cells)=0 == track_g=0"
+  },
+  {
+   "name": "no_double_count_K",
+   "ok": true,
+   "detail": "sum(K cells)=0 == track_k=0"
+  },
+  {
+   "name": "no_double_count_H34",
+   "ok": true,
+   "detail": "sum(H34 cells)=0 == track_h34=0"
+  },
+  {
+   "name": "E_authority_match",
+   "ok": true,
+   "detail": "scenarios_meta.track_e=['V10-023912', 'V10-024378', 'V10-005713', 'V10-016567', 'V10-002209']"
+  },
+  {
+   "name": "E_cells_match_meta",
+   "ok": true,
+   "detail": "track_e_cells_forward keys=['V10-002209', 'V10-005713', 'V10-016567', 'V10-023912', 'V10-024378']"
+  },
+  {
+   "name": "track_f_bound",
+   "ok": true,
+   "detail": "2026-12-17T09:32:37Z"
+  },
+  {
+   "name": "track_g_bound",
+   "ok": true,
+   "detail": "2026-12-17T13:13:52Z"
+  },
+  {
+   "name": "track_k_bound",
+   "ok": true,
+   "detail": "2026-12-17T20:15:24Z"
+  },
+  {
+   "name": "track_h34_bound",
+   "ok": true,
+   "detail": "2026-12-17T20:15:24Z"
+  },
+  {
+   "name": "executor_E_literals",
+   "ok": true,
+   "detail": "E ids in executor source"
+  },
+  {
+   "name": "executor_G_K_H34_registered",
+   "ok": true,
+   "detail": "G/K/H34 scenarios registered"
+  },
+  {
+   "name": "accrual_bars_positive",
+   "ok": true,
+   "detail": "all counted cells have forward_bars>0: {'A': 457, 'E': 980, 'F': 5910, 'G': 818, 'K': 820, 'H34': 408}"
+  },
+  {
+   "name": "backfill_active",
+   "ok": true,
+   "detail": "200 pause_gap_backfill rows in last 200 (still_forward all true: True)"
+  },
+  {
+   "name": "counters_fresh",
+   "ok": true,
+   "detail": "counters generated_utc=2026-12-17T21:13:40Z"
+  }
+ ],
+ "verdict": "PASS",
+ "fetch_sha256": "1bf61dac4a2267bc25c64672e7b58d70a39053a7ff87f219e0850a1745e6a063",
+ "forward_bars_by_track": {
+  "A": {
+   "V10-017850": 24,
+   "V10-017900": 23,
+   "V10-017853": 410
+  },
+  "E": {
+   "V10-002209": 182,
+   "V10-005713": 24,
+   "V10-016567": 410,
+   "V10-023912": 182,
+   "V10-024378": 182
+  },
+  "F": {
+   "TRACKF-001-EWMAC-EURJPY": 1182,
+   "TRACKF-002-PEF-AUDJPY": 1182,
+   "TRACKF-003-PEF-CHFJPY": 1182,
+   "TRACKF-004-PEF-GBPCHF": 1182,
+   "TRACKF-005-PEF-USDJPY": 1182
+  },
+  "G": {
+   "TRACKG-001-ML-XAUUSD": 410,
+   "TRACKG-002-ML-XAGUSD": 408
+  },
+  "K": {
+   "TRACKK-001-ML-SHORT-XAUUSD": 410,
+   "TRACKK-002-ML-XAUUSD": 410
+  },
+  "H34": {
+   "TRACKH34-001-REGDIV-XAGUSD": 408
+  }
+ },
+ "starved_note": "STARVED definition v31: legacy 0/27 + binds; verified via forward_bars_by_track",
+ "backfill_last_utc": "2026-12-17T21:13:45Z",
+ "collector_heartbeat_utc": "2026-12-17T21:08:46Z",
+ "track_c_metrics": {
+  "n": 51,
+  "wr": 0.3529,
+  "pf": 0.4553,
+  "exp_R": -1.1638,
+  "dd_pct_at_rung_3k": 6.26,
+  "final_equity_3k": 2826.06
+ },
+ "track_c_never_counts": true
+}

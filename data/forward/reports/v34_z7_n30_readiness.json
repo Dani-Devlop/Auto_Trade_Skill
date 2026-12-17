@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T20:21:16Z",
+ "generated_utc": "2026-12-17T21:19:40Z",
  "n30_floor": 30,
  "cells": {
   "V10-022206": {
@@ -15,10 +15,10 @@
   "V10-022208": {
    "track": "B",
    "n": 16,
-   "wr_last": 0.375,
-   "pf_last": 0.5104,
-   "expR_last": -0.3093,
-   "dd_last": 5.89,
+   "wr_last": 0.25,
+   "pf_last": 0.3725,
+   "expR_last": -0.4275,
+   "dd_last": 6.7,
    "npz_saved": false,
    "ready": false
   },
@@ -46,8 +46,8 @@
    "track": "B",
    "n": 8,
    "wr_last": 0.5,
-   "pf_last": 1.8162,
-   "expR_last": 0.4218,
+   "pf_last": 1.7165,
+   "expR_last": 0.3703,
    "dd_last": 4.07,
    "npz_saved": false,
    "ready": false
@@ -187,7 +187,7 @@
    "n": 5,
    "wr_last": 1.0,
    "pf_last": 999.0,
-   "expR_last": 0.556,
+   "expR_last": 0.4398,
    "dd_last": 0.0,
    "npz_saved": false,
    "ready": false

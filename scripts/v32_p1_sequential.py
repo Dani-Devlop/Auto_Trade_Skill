@@ -71,7 +71,7 @@ def llr_r(n, mean_r, sigma):
         return 0.0
     return (DELTA / (sigma ** 2)) * (n * mean_r) - n * (DELTA ** 2) / (2 * sigma ** 2)
 
-status = {"generated_utc": "2026-12-17T13:05:00Z", "prereg": "docs/preregistration/p1_sequential_v32.md",
+status = {"generated_utc": "2026-12-17T21:25:00Z", "prereg": "docs/preregistration/p1_sequential_v32.md",
           "bounds": {"ln_A": round(LN_A, 4), "ln_B": round(LN_B, 4)},
           "params": {"P0": P0, "P1": P1, "alpha_leg": ALPHA, "beta_leg": BETA,
                      "Delta_R": DELTA, "sigma_default": SIGMA_DEFAULT, "min_n": MIN_N, "dd_bar_pct": DD_BAR,
