@@ -1,0 +1,366 @@
+{
+ "status": "ok",
+ "track": "M",
+ "cell": "TRACKM-001-RNG2-XAUUSD",
+ "base_id": "V10-002209",
+ "generated_utc": "2026-12-17T22:43:28Z",
+ "method": "nested-CV: inner-val selection ONLY (min-fold IV PF, >=2 scored folds); OOS never used for ranking; purged+embargoed walk-forward 4 folds",
+ "dataset": {
+  "path": "/root/v37_data/XAUUSD_h1_2y.csv.gz",
+  "tf": "h1",
+  "rows": 11495,
+  "first": "2024-12-17",
+  "last": "2026-12-17"
+ },
+ "cot_merge_fixed": {
+  "forward_weeks_added": 166,
+  "disclosure": "engine merged_cot_file has inverted symbol map (adds 0); harness uses corrected merge; counted-data impact zero"
+ },
+ "validation_continuity_vs_forward_h1": {
+  "overlap_bars": 687,
+  "max_abs_close_delta": 21.900147,
+  "mean_abs_close_delta": 0.160553
+ },
+ "validation_clones": {
+  "mask_clone_eq_engine": true,
+  "primitive_clone_eq_engine": true,
+  "n_signals_engine": 33
+ },
+ "folds": [
+  {
+   "fold": "f1",
+   "train": [
+    0,
+    4878
+   ],
+   "test": [
+    4526,
+    6568
+   ],
+   "test_start_ts": 1761526800,
+   "test_end_ts": 1770793200
+  },
+  {
+   "fold": "f2",
+   "train": [
+    0,
+    6520
+   ],
+   "test": [
+    6168,
+    8210
+   ],
+   "test_start_ts": 1770793200,
+   "test_end_ts": 1779854400
+  },
+  {
+   "fold": "f3",
+   "train": [
+    0,
+    8162
+   ],
+   "test": [
+    7810,
+    9852
+   ],
+   "test_start_ts": 1779854400,
+   "test_end_ts": 1788843600
+  },
+  {
+   "fold": "f4",
+   "train": [
+    0,
+    9804
+   ],
+   "test": [
+    9452,
+    11494
+   ],
+   "test_start_ts": 1788843600,
+   "test_end_ts": 1797544799
+  }
+ ],
+ "configs_total": 500,
+ "configs_evaluated": 500,
+ "checkpoint": "/root/v37_data/hpo_progress_M.jsonl",
+ "n_blacklisted": 500,
+ "n_iv_eligible": 0,
+ "base_ref": {
+  "ci": 0,
+  "params": {
+   "n_break": 10,
+   "retest_bars": 6,
+   "q_cancel": 0.3,
+   "q_enter": 0.2,
+   "sl_mult": 0.8,
+   "adx_th": 20,
+   "exit_family": "be1r_t"
+  },
+  "is_base_ref": true,
+  "folds": [
+   {
+    "fold": "f1",
+    "is": {
+     "n": 56,
+     "wr": 0.6429,
+     "pf": 2.9484,
+     "expR": 0.9718,
+     "sumR": 54.42,
+     "maxdd_R": 7.164
+    },
+    "iv": {
+     "n": 17,
+     "wr": 0.5882,
+     "pf": 2.4954,
+     "expR": 0.856,
+     "sumR": 14.552,
+     "maxdd_R": 6.061
+    },
+    "oos": {
+     "n": 20,
+     "wr": 0.7,
+     "pf": 8.1643,
+     "expR": 1.7339,
+     "sumR": 34.678,
+     "maxdd_R": 2.547
+    }
+   },
+   {
+    "fold": "f2",
+    "is": {
+     "n": 76,
+     "wr": 0.6447,
+     "pf": 3.6428,
+     "expR": 1.1594,
+     "sumR": 88.116,
+     "maxdd_R": 7.491
+    },
+    "iv": {
+     "n": 16,
+     "wr": 0.75,
+     "pf": 8.5749,
+     "expR": 1.8844,
+     "sumR": 30.15,
+     "maxdd_R": 1.218
+    },
+    "oos": {
+     "n": 24,
+     "wr": 0.5833,
+     "pf": 3.9277,
+     "expR": 1.2628,
+     "sumR": 30.306,
+     "maxdd_R": 3.96
+    }
+   },
+   {
+    "fold": "f3",
+    "is": {
+     "n": 101,
+     "wr": 0.6337,
+     "pf": 3.7277,
+     "expR": 1.18,
+     "sumR": 119.183,
+     "maxdd_R": 7.491
+    },
+    "iv": {
+     "n": 25,
+     "wr": 0.6,
+     "pf": 4.0012,
+     "expR": 1.2427,
+     "sumR": 31.067,
+     "maxdd_R": 3.96
+    },
+    "oos": {
+     "n": 12,
+     "wr": 0.25,
+     "pf": 0.9831,
+     "expR": -0.0241,
+     "sumR": -0.289,
+     "maxdd_R": 8.338
+    }
+   },
+   {
+    "fold": "f4",
+    "is": {
+     "n": 113,
+     "wr": 0.5929,
+     "pf": 2.9554,
+     "expR": 1.0522,
+     "sumR": 118.894,
+     "maxdd_R": 9.946
+    },
+    "iv": {
+     "n": 14,
+     "wr": 0.3571,
+     "pf": 1.5215,
+     "expR": 0.6373,
+     "sumR": 8.922,
+     "maxdd_R": 9.946
+    },
+    "oos": {
+     "n": 21,
+     "wr": 0.1905,
+     "pf": 0.2378,
+     "expR": -1.9702,
+     "sumR": -41.374,
+     "maxdd_R": 36.493
+    }
+   }
+  ]
+ },
+ "top3_by_innerval": [],
+ "nested_cv_deploy_estimate": [
+  {
+   "fold": "f1",
+   "selected_params": {
+    "adx_th": 23.0,
+    "exit_family": "R3",
+    "n_break": 5,
+    "q_cancel": 0.4,
+    "q_enter": 0.1,
+    "retest_bars": 3,
+    "sl_mult": 1.0
+   },
+   "iv_pf": 4.5074,
+   "oos": {
+    "n": 40,
+    "wr": 0.4,
+    "pf": 1.8654,
+    "expR": 0.524,
+    "sumR": 20.962,
+    "maxdd_R": 6.052
+   }
+  },
+  {
+   "fold": "f2",
+   "selected_params": {
+    "adx_th": 20.0,
+    "exit_family": "be1r_t",
+    "n_break": 12,
+    "q_cancel": 0.4,
+    "q_enter": 0.2,
+    "retest_bars": 6,
+    "sl_mult": 1.2
+   },
+   "iv_pf": 9.9746,
+   "oos": {
+    "n": 22,
+    "wr": 0.6364,
+    "pf": 6.0553,
+    "expR": 1.1628,
+    "sumR": 25.581,
+    "maxdd_R": 2.544
+   }
+  },
+  {
+   "fold": "f3",
+   "selected_params": {
+    "adx_th": 20.0,
+    "exit_family": "be1r_t",
+    "n_break": 12,
+    "q_cancel": 0.4,
+    "q_enter": 0.1,
+    "retest_bars": 6,
+    "sl_mult": 0.8
+   },
+   "iv_pf": 6.1994,
+   "oos": {
+    "n": 9,
+    "wr": 0.2222,
+    "pf": 1.0083,
+    "expR": 0.009,
+    "sumR": 0.081,
+    "maxdd_R": 5.865
+   }
+  },
+  {
+   "fold": "f4",
+   "selected_params": {
+    "adx_th": 23.0,
+    "exit_family": "be1r_t",
+    "n_break": 12,
+    "q_cancel": 0.4,
+    "q_enter": 0.2,
+    "retest_bars": 6,
+    "sl_mult": 1.2
+   },
+   "iv_pf": 1.506,
+   "oos": {
+    "n": 29,
+    "wr": 0.2069,
+    "pf": 0.2967,
+    "expR": -1.0502,
+    "sumR": -30.455,
+    "maxdd_R": 27.858
+   }
+  }
+ ],
+ "blacklist_examples": [
+  {
+   "params": {
+    "adx_th": 14.0,
+    "exit_family": "R3",
+    "n_break": 12,
+    "q_cancel": 0.4,
+    "q_enter": 0.2,
+    "retest_bars": 12,
+    "sl_mult": 0.8
+   },
+   "max_degradation": 1.0
+  },
+  {
+   "params": {
+    "adx_th": 14.0,
+    "exit_family": "R2",
+    "n_break": 16,
+    "q_cancel": 0.3,
+    "q_enter": 0.1,
+    "retest_bars": 8,
+    "sl_mult": 1.0
+   },
+   "max_degradation": 1.0
+  },
+  {
+   "params": {
+    "adx_th": 23.0,
+    "exit_family": "be1r_t",
+    "n_break": 20,
+    "q_cancel": 0.2,
+    "q_enter": 0.2,
+    "retest_bars": 6,
+    "sl_mult": 1.0
+   },
+   "max_degradation": 0.9442
+  },
+  {
+   "params": {
+    "adx_th": 23.0,
+    "exit_family": "R2",
+    "n_break": 12,
+    "q_cancel": 0.2,
+    "q_enter": 0.1,
+    "retest_bars": 12,
+    "sl_mult": 1.0
+   },
+   "max_degradation": 0.7476
+  },
+  {
+   "params": {
+    "adx_th": 20.0,
+    "exit_family": "R3",
+    "n_break": 5,
+    "q_cancel": 0.2,
+    "q_enter": 0.1,
+    "retest_bars": 3,
+    "sl_mult": 1.0
+   },
+   "max_degradation": 0.8757
+  }
+ ],
+ "disclosures": [
+  "D1 yahoo 30m>60d 422 -> h1 primary, grids in h1 bars (~half m30 count)",
+  "D2 corrected COT merge used (engine bug verbatim, zero counted impact)",
+  "D3 COT z NaN until ~52w of releases; CGATE drops NaN entries (engine semantics)",
+  "exits via engine replay_fast UNCHANGED (be1r_t 24-bar time stop = 24h on h1)"
+ ]
+}
