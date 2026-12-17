@@ -1,0 +1,17 @@
+{
+ "generated_utc": "2026-12-17T23:05:13Z",
+ "symbol": "XAUUSD",
+ "m30_bars": 1017,
+ "trades_closed": 0,
+ "sum_net_r": 0.0,
+ "signals_seen_m30": 5,
+ "signals_suppressed_by_open_position": 4,
+ "idempotent_dedupes_demonstrated": 1,
+ "spread_shock_aborts_demonstrated": 1,
+ "guard_aborts_other": 0,
+ "spread_baseline_source": "broker_snapshots_n=74",
+ "fidelity_disclosure": "synthesized ticks from m15 (no tick archive on device; verbatim)",
+ "strategy": "TRACKM-001 base = V10-002209 breakout_pullback m30 long range(ADX<20), engine-exact primitive+masks+costs",
+ "trades": [],
+ "log": "/root/forward_state/data/forward/reports/paper_trade_log_v37.txt"
+}
