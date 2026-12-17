@@ -1,0 +1,2 @@
+{"client_order_id": "37001-XAUUSD-3233973600000-+1-900001", "ts": 1796653575, "side": 1, "lots": 0.01, "sl": 0.0, "tp": null, "ref_price": 3787.100098, "spread_now": 0.1499999999996362, "spread_baseline": 0.16891891891891916, "status": "FILLED", "fill": {"price": 3787.100098, "ts": 1796653575}}
+{"client_order_id": "37001-XAUUSD-3234006000000-+1-900002", "ts": 1796671575, "side": 1, "lots": 0.01, "sl": 0.0, "tp": null, "ref_price": 3788.199951, "spread_now": 0.6000000000003638, "spread_baseline": 0.16891891891891916, "status": "ABORT_SPREAD_SHOCK", "fill": null}
