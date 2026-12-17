@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-17T13:16:05Z",
+ "generated_utc": "2026-12-17T16:16:14Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -84,11 +84,11 @@
   "V10-002209": 0
  },
  "track_e_note": "Track E cells: own forward_start (first cycle after device refresh with these ids); n>=30/cell gate before any per-cell verdict; FULL B6 bar unchanged; N_confirm=1 PSR on forward returns (AD-017)",
- "track_f_trades_forward": 1,
+ "track_f_trades_forward": 2,
  "track_f_cells_forward": {
   "TRACKF-001-EWMAC-EURJPY": 0,
   "TRACKF-002-PEF-AUDJPY": 0,
-  "TRACKF-003-PEF-CHFJPY": 0,
+  "TRACKF-003-PEF-CHFJPY": 1,
   "TRACKF-004-PEF-GBPCHF": 0,
   "TRACKF-005-PEF-USDJPY": 1
  },
