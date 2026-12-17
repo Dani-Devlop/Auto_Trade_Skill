@@ -15,10 +15,12 @@ FWD = ROOT / "data" / "forward"
 RUNGS = [0.0025, 0.0050, 0.0075, 0.0100]
 MC_PATHS, MC_SEED = 20000, 20260917
 BINDS = {"track_a": "2026-12-12T16:53:54Z", "track_b": "2026-12-12T16:53:54Z",
-         "track_e": "2026-12-16T21:29:11Z", "track_f": "2026-12-17T09:32:37Z"}
+         "track_e": "2026-12-16T21:29:11Z", "track_f": "2026-12-17T09:32:37Z",
+         "track_g": "2026-12-17T13:13:52Z", "track_k": "2026-12-17T20:15:24Z",
+         "track_h34": "2026-12-17T20:15:24Z"}
 import calendar, time as _t
 def ts(s): return calendar.timegm(_t.strptime(s, "%Y-%m-%dT%H:%M:%SZ"))
-NOW = ts("2026-12-17T12:50:48Z")  # counters.json generated_utc (reproducible)
+NOW = ts("2026-12-17T21:13:40Z")  # counters.json generated_utc (reproducible)
 
 def age_days(b):
     return round((NOW - ts(b)) / 86400.0, 3)
@@ -46,6 +48,9 @@ FAMS = {"V10-017850": "pullback_ma__p1__be1r_t__long", "V10-017900": "pullback_m
 
 def track_of(sc):
     if sc in TF: return "track_f"
+    if sc in (counters.get("track_g_cells_forward") or {}): return "track_g"
+    if sc in (counters.get("track_k_cells_forward") or {}): return "track_k"
+    if sc in (counters.get("track_h34_cells_forward") or {}): return "track_h34"
     if sc in TE: return "track_e"
     if sc in FAMS.values() or sc in FAMS: return "track_a"
     if sc.startswith("V10-"):
@@ -117,10 +122,10 @@ if npz.exists():
                           "p5_R": round(float(np.percentile(rs, 5)), 2)})
 
 report = {
-    "generated_utc": "2026-12-17T12:57:00Z",
+    "generated_utc": "2026-12-17T21:20:00Z",
     "inputs": {"cells_tail_rows": len(rows), "distinct_cells": len(last),
                "counters_generated_utc": counters.get("generated_utc"),
-               "fetch_tar_sha256_12": "3a624a053f60"},
+               "fetch_tar_sha256_12": "1bf61dac4a22"},
     "track_binds": BINDS,
     "rules": {"variance": "n<30/cell", "early_fail": "n>=30 & (PF<1 or WR<50)",
               "c_never_counts": True, "f_underpowered_if": "projected n200 > 180d",
