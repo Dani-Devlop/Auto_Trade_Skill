@@ -25,8 +25,8 @@ V35_LAST = {"fwd": 0, "res": 51, "track_e": 5, "track_f": 2, "track_g": 0,
 FETCH_SHA = "SET-AT-FETCH-TIME"
 L2_BIND_EXPECTED = "2026-12-17T21:35:08Z"  # observed verbatim in device executor.log at 21:35:08Z (first post-patch cycle; lesson-26 mechanical bind)
 L2_ID = "TRACKL2-001-HTF-XAUUSD"
-M_ID = "TRACKM-001-RNG2-XAUUSD"  # v36 AC2 (bind expected None until observed)
-N_ID = "TRACKN-001-COT-XAGUSD"  # v36 AC2 (bind expected None until observed)
+M_ID = "TRACKM-001-RNG2-XAUUSD"  # v36 AC2 (bind observed verbatim 2026-12-17T21:52:16Z)
+N_ID = "TRACKN-001-COT-XAGUSD"  # v36 AC2 (bind observed verbatim 2026-12-17T21:52:16Z)
 E_SET = ["V10-023912", "V10-024378", "V10-005713", "V10-016567", "V10-002209"]
 
 out = {"checks": [], "verdict": "PASS", "fetch_sha256": FETCH_SHA}
@@ -88,9 +88,12 @@ if L2_BIND_EXPECTED is None:
 else:
     chk("track_l2_bound", counters.get("track_l2_bound_utc") == L2_BIND_EXPECTED,
         "track_l2_bound_utc=%s (expected %s)" % (counters.get("track_l2_bound_utc"), L2_BIND_EXPECTED))
-mn_binds = (counters.get("track_m_bound_utc"), counters.get("track_n_bound_utc"))
-chk("track_m_n_bind_unbound_or_set", all(b is None or isinstance(b, str) for b in mn_binds),
-    "track_m/n_bound_utc=%s (None pre-bind; observed ts post-bind)" % (mn_binds,))
+chk("track_m_bound", counters.get("track_m_bound_utc") == "2026-12-17T21:52:16Z", counters.get("track_m_bound_utc"))
+chk("track_n_bound", counters.get("track_n_bound_utc") == "2026-12-17T21:52:16Z", counters.get("track_n_bound_utc"))
+chk("M_cells_match_meta", sorted((counters.get("track_m_cells_forward") or {}).keys()) == ([M_ID] if counters.get("track_m_bound_utc") else []),
+    "track_m_cells_forward keys=%s" % sorted((counters.get("track_m_cells_forward") or {}).keys()))
+chk("N_cells_match_meta", sorted((counters.get("track_n_cells_forward") or {}).keys()) == ([N_ID] if counters.get("track_n_bound_utc") else []),
+    "track_n_cells_forward keys=%s" % sorted((counters.get("track_n_cells_forward") or {}).keys()))
 
 # 6. executor source literals (repo copy == deployed family; sha-verified refresh)
 ex = (REPO / "scripts" / "v14_executor.py").read_text()

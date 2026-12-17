@@ -210,12 +210,12 @@ TRACK_L2_FWD_START = (calendar.timegm(time.strptime(TRACK_L2_FORWARD_START_UTC, 
 # sigma default 3.0) UNCHANGED; entry-side only (R15).
 TRACK_M_BASE_ID = "V10-002209"
 TRACK_M_IDS = ["TRACKM-001-RNG2-XAUUSD"]
-TRACK_M_FORWARD_START_UTC = None  # UNBOUND (lesson-26 mechanical bind)
+TRACK_M_FORWARD_START_UTC = "2026-12-17T21:52:16Z"  # v36 AC2 bind: first post-patch cycle observed verbatim in device executor.log at 21:52:16Z ("53 scenarios (A 3 / B 14 / E 5 / F 5 / G 2 / K 2 / H34 1 / L2 1 / M 1 / N 1 / C 18) ... m_bound=UNBOUND, n_bound=UNBOUND"; lesson-26 mechanical bind, Track E/F/G/K/H34/L2 precedent)
 TRACK_M_FWD_START = (calendar.timegm(time.strptime(TRACK_M_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_M_FORWARD_START_UTC else None)
 TRACK_N_BASE_ID = "V10-024378"
 TRACK_N_IDS = ["TRACKN-001-COT-XAGUSD"]
-TRACK_N_FORWARD_START_UTC = None  # UNBOUND (lesson-26 mechanical bind)
+TRACK_N_FORWARD_START_UTC = "2026-12-17T21:52:16Z"  # v36 AC2 bind: same first post-patch cycle 21:52:16Z (lesson-26 mechanical bind, M/N shared bind ts)
 TRACK_N_FWD_START = (calendar.timegm(time.strptime(TRACK_N_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_N_FORWARD_START_UTC else None)
 TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
