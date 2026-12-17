@@ -1,0 +1,371 @@
+{
+"generated_utc": "2026-12-17T21:42:06Z",
+"forward_start_utc": "2026-12-12T16:53:54Z",
+"track": "track_b",
+"verdict_unit": "pool (trackb_registry.json: full B6 on FORWARD)",
+"n_cells": 14,
+"cells": {
+"V10-022206": {
+"symbol": "CHFJPY",
+"tf": "m15",
+"family_id": "squeeze_break__p1__mm__long",
+"n_raw_window": 13,
+"n_forward": 6,
+"engine_wr": 0.0,
+"engine_pnl": 0.0,
+"engine_expR": -1.0522,
+"engine_dd_pct": 6.15
+},
+"V10-022208": {
+"symbol": "XAGUSD",
+"tf": "m15",
+"family_id": "squeeze_break__p1__mm__long",
+"n_raw_window": 34,
+"n_forward": 16,
+"engine_wr": 0.1875,
+"engine_pnl": 0.3413,
+"engine_expR": -0.4718,
+"engine_dd_pct": 7.36
+},
+"V10-022211": {
+"symbol": "CHFJPY",
+"tf": "h1",
+"family_id": "squeeze_break__p1__mm__long",
+"n_raw_window": 3,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-022212": {
+"symbol": "CHFJPY",
+"tf": "h1",
+"family_id": "squeeze_break__p1__mm__long",
+"n_raw_window": 3,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-022223": {
+"symbol": "XAUUSD",
+"tf": "m15",
+"family_id": "squeeze_break__p1__mm__long",
+"n_raw_window": 17,
+"n_forward": 8,
+"engine_wr": 0.5,
+"engine_pnl": 1.5729,
+"engine_expR": 0.296,
+"engine_dd_pct": 4.07
+},
+"V10-022226": {
+"symbol": "XAUUSD",
+"tf": "h4",
+"family_id": "squeeze_break__p1__mm__long",
+"n_raw_window": 19,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-022227": {
+"symbol": "XAUUSD",
+"tf": "h4",
+"family_id": "squeeze_break__p1__mm__long",
+"n_raw_window": 0,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-026129": {
+"symbol": "XAUUSD",
+"tf": "h4",
+"family_id": "vol_breakout_lowvol__p0__R3__long",
+"n_raw_window": 0,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-026130": {
+"symbol": "XAUUSD",
+"tf": "h4",
+"family_id": "vol_breakout_lowvol__p0__R3__long",
+"n_raw_window": 0,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-026133": {
+"symbol": "XAUUSD",
+"tf": "h1",
+"family_id": "vol_breakout_lowvol__p0__R3__long",
+"n_raw_window": 8,
+"n_forward": 3,
+"engine_wr": 0.3333,
+"engine_pnl": 0.2655,
+"engine_expR": -0.2872,
+"engine_dd_pct": 1.0
+},
+"V10-026134": {
+"symbol": "XAUUSD",
+"tf": "h1",
+"family_id": "vol_breakout_lowvol__p0__R3__long",
+"n_raw_window": 0,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-026168": {
+"symbol": "XAUUSD",
+"tf": "h1",
+"family_id": "vol_breakout_lowvol__p0__R3__long",
+"n_raw_window": 0,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-026169": {
+"symbol": "XAUUSD",
+"tf": "h1",
+"family_id": "vol_breakout_lowvol__p0__R3__long",
+"n_raw_window": 0,
+"n_forward": 0,
+"engine_wr": null,
+"engine_pnl": null,
+"engine_expR": null,
+"engine_dd_pct": null
+},
+"V10-026179": {
+"symbol": "XAGUSD",
+"tf": "m15",
+"family_id": "vol_breakout_lowvol__p0__R3__long",
+"n_raw_window": 2,
+"n_forward": 1,
+"engine_wr": 0.0,
+"engine_pnl": 0.0,
+"engine_expR": -1.0703,
+"engine_dd_pct": 1.07
+}
+},
+"pool_n": 34,
+"rows_schema": "[ts_in, side, net_r, ts_out] \u2014 engine-exact rebuild, same code path as v14_executor",
+"rows": [
+[
+1797323400,
+1,
+-1.0695,
+1797328800
+],
+[
+1797324300,
+1,
+-1.05991,
+1797328800
+],
+[
+1797497100,
+1,
+-1.045261,
+1797511500
+],
+[
+1797498000,
+1,
+-1.05168,
+1797511500
+],
+[
+1797498663,
+1,
+-1.056339,
+1797511500
+],
+[
+1797499800,
+1,
+-1.030365,
+1797511500
+],
+[
+1797252300,
+1,
+-1.081696,
+1797257700
+],
+[
+1797253200,
+1,
+-1.068556,
+1797257700
+],
+[
+1797338700,
+1,
+-1.109359,
+1797341400
+],
+[
+1797340500,
+1,
+-1.084279,
+1797341400
+],
+[
+1797341400,
+1,
+-1.121213,
+1797341400
+],
+[
+1797448500,
+1,
+1.954446,
+1797498900
+],
+[
+1797510170,
+1,
+1.855154,
+1797512400
+],
+[
+1797511061,
+1,
+-1.093778,
+1797516000
+],
+[
+1797511500,
+1,
+-1.104522,
+1797516000
+],
+[
+1797512874,
+1,
+-1.053526,
+1797516000
+],
+[
+1797513300,
+1,
+-1.073759,
+1797516000
+],
+[
+1797529081,
+1,
+0.1014,
+1797542545
+],
+[
+1797529500,
+1,
+-0.079148,
+1797542545
+],
+[
+1797529980,
+1,
+-0.113114,
+1797542545
+],
+[
+1797530881,
+1,
+-0.3505,
+1797542545
+],
+[
+1797536271,
+1,
+-1.125605,
+1797541200
+],
+[
+1797340500,
+1,
+-1.037657,
+1797341400
+],
+[
+1797357600,
+1,
+-1.011438,
+1797376500
+],
+[
+1797510600,
+1,
+-1.039911,
+1797514200
+],
+[
+1797513300,
+1,
+-1.044962,
+1797514200
+],
+[
+1797525000,
+1,
+3.403195,
+1797528600
+],
+[
+1797527277,
+1,
+1.980198,
+1797530400
+],
+[
+1797527700,
+1,
+0.537564,
+1797542615
+],
+[
+1797528179,
+1,
+0.581232,
+1797542615
+],
+[
+1797357600,
+1,
+-1.003994,
+1797415200
+],
+[
+1797512570,
+1,
+0.311405,
+1797541424
+],
+[
+1797530578,
+1,
+-0.169035,
+1797541424
+],
+[
+1797510170,
+1,
+-1.07027,
+1797520500
+]
+]
+}
