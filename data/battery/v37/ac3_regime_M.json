@@ -1,0 +1,187 @@
+{
+ "generated_utc": "2026-12-17T22:59:44Z",
+ "track": "M",
+ "cell": "TRACKM-001-RNG2-XAUUSD",
+ "symbol": "XAUUSD",
+ "tf": "h1",
+ "series_rows": 11495,
+ "fit_window_bars": 6897,
+ "gmm": {
+  "k": 3,
+  "train_loglik": 2.4982,
+  "weights": [
+   0.0333,
+   0.2128,
+   0.7539
+  ]
+ },
+ "hmm": {
+  "train_loglik": 21403.4872,
+  "A": [
+   [
+    0.9913,
+    0.0044,
+    0.0043
+   ],
+   [
+    0.0,
+    0.9757,
+    0.0243
+   ],
+   [
+    0.0005,
+    0.017,
+    0.9825
+   ]
+  ]
+ },
+ "state_labeling_disclosure": "labels assigned by TRAIN-mean vol/ADX; probabilities CAUSAL (GMM point density, HMM scaled forward); fit window = first 60%",
+ "cot_merge_fixed": {
+  "forward_weeks_added": 166
+ },
+ "oos_start_ts": 1772632800,
+ "evals": [
+  {
+   "config_name": "base_frozen",
+   "params": {
+    "n_break": 10,
+    "retest_bars": 6,
+    "q_cancel": 0.3,
+    "q_enter": 0.2,
+    "sl_mult": 0.8,
+    "adx_th": 20,
+    "exit_family": "be1r_t"
+   },
+   "static": {
+    "all": {
+     "n": 134,
+     "wr": 0.5299,
+     "pf": 1.6736,
+     "expR": 0.5785,
+     "maxdd_R": 48.538,
+     "sumR": 77.52
+    },
+    "oos": {
+     "n": 48,
+     "wr": 0.3125,
+     "pf": 0.673,
+     "expR": -0.5396,
+     "maxdd_R": 48.538,
+     "sumR": -25.901
+    }
+   },
+   "regime_variants": {
+    "gmm": {
+     "labels": {
+      "Quiet Trend": 0,
+      "Choppy Mean-Revert": 1,
+      "High-Vol Shock": 2,
+      "train_mean_vol": [
+       0.42033043478260856,
+       0.05662226840590374,
+       0.5693407030332828
+      ],
+      "train_mean_adx": [
+       0.36698034152949055,
+       0.25095022172313414,
+       0.3130888159570112
+      ]
+     },
+     "p_shock_at_entries_mean": 0.7845,
+     "standdown": {
+      "all": {
+       "n": 32,
+       "wr": 0.5938,
+       "pf": 3.4322,
+       "expR": 1.4373,
+       "maxdd_R": 5.556,
+       "sumR": 45.995
+      },
+      "oos": {
+       "n": 9,
+       "wr": 0.4444,
+       "pf": 1.4065,
+       "expR": 0.3626,
+       "maxdd_R": 3.964,
+       "sumR": 3.263
+      },
+      "n_dropped": 102
+     },
+     "halfsize": {
+      "all": {
+       "n": 134,
+       "wr": 0.5299,
+       "pf": 1.9218,
+       "expR": 0.4609,
+       "maxdd_R": 25.376,
+       "sumR": 61.758
+      },
+      "oos": {
+       "n": 48,
+       "wr": 0.3125,
+       "pf": 0.7405,
+       "expR": -0.2358,
+       "maxdd_R": 25.376,
+       "sumR": -11.319
+      }
+     }
+    },
+    "hmm": {
+     "labels": {
+      "Quiet Trend": 0,
+      "Choppy Mean-Revert": 1,
+      "High-Vol Shock": 2,
+      "train_mean_vol": [
+       0.42033043478260856,
+       0.13341587139965075,
+       0.677347476463005
+      ],
+      "train_mean_adx": [
+       0.36698034152949055,
+       0.2697406979885069,
+       0.319698016115643
+      ]
+     },
+     "p_shock_at_entries_mean": 0.5197,
+     "standdown": {
+      "all": {
+       "n": 66,
+       "wr": 0.5909,
+       "pf": 2.9437,
+       "expR": 1.2137,
+       "maxdd_R": 9.409,
+       "sumR": 80.102
+      },
+      "oos": {
+       "n": 20,
+       "wr": 0.45,
+       "pf": 1.3813,
+       "expR": 0.4315,
+       "maxdd_R": 9.409,
+       "sumR": 8.63
+      },
+      "n_dropped": 68
+     },
+     "halfsize": {
+      "all": {
+       "n": 134,
+       "wr": 0.5299,
+       "pf": 2.0085,
+       "expR": 0.5881,
+       "maxdd_R": 28.973,
+       "sumR": 78.811
+      },
+      "oos": {
+       "n": 48,
+       "wr": 0.3125,
+       "pf": 0.8304,
+       "expR": -0.1799,
+       "maxdd_R": 28.973,
+       "sumR": -8.636
+      }
+     }
+    }
+   }
+  }
+ ]
+}
