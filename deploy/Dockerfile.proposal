@@ -1,0 +1,46 @@
+# REFERENCE ONLY — NOT BUILT, NOT PUSHED, NOT DEPLOYED (O2 proposal; switch gated on `REBUILD NOW`)
+FROM debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl gnupg wget supervisor openssh-server \
+    xvfb x11vnc openbox xdotool novnc websockify \
+    build-essential pkg-config libssl-dev readline-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# WineHQ 11 (package-managed; replaces manual wine-edge extraction)
+RUN mkdir -pm755 /etc/apt/keyrings && \
+    wget -qO- https://dl.winehq.org/winehq/keys/archive/winehq.key | gpg --dearmor -o /etc/apt/keyrings/winehq.key && \
+    echo "deb [signed-by=/etc/apt/keyrings/winehq.key] https://dl.winehq.org/winehq/debian bookworm main" > /etc/apt/sources.list.d/winehq.list && \
+    apt-get update && apt-get install -y --no-install-recommends winehq-stable && rm -rf /var/lib/apt/lists/*
+
+# Canonical interpreter (keeps live compatibility: 3.8.15 + numpy 1.19.5; see proposal §2 note)
+RUN set -eux; \
+    VER=3.8.15; \
+    curl -fsSL "https://www.python.org/ftp/python/${VER}/Python-${VER}.tgz" -o /tmp/py.tgz; \
+    tar -xzf /tmp/py.tgz -C /tmp; cd /tmp/Python-${VER}; \
+    ./configure --prefix=/usr/local/py38 --enable-optimizations=no; \
+    make -j"$(nproc)" && make install; \
+    ln -sf /usr/local/py38/bin/python3 /usr/bin/python3; \
+    /usr/bin/python3 -m ensurepip; \
+    /usr/bin/python3 -m pip install --no-cache-dir "numpy==1.19.5" requests
+# NOTE: numpy 1.19.5 predates py3.8.15 wheels; if no wheel exists for this exact patch,
+# pin 3.8.10 instead — decide during OFFLINE soak, never on live (R6 wheels-only for deps).
+
+# Devices/services config
+COPY supervisord.conf.example /etc/supervisord.conf
+COPY firstboot.sh /usr/local/sbin/firstboot.sh
+RUN chmod 755 /usr/local/sbin/firstboot.sh
+
+# Code from the GitHub repo at a pinned commit (same refresh mechanism as live)
+# ARG ATS_COMMIT=03a948b
+# RUN curl -fsSL https://codeload.github.com/Dani-Devlop/Auto_Trade_Skill/tar.gz/${ATS_COMMIT} \
+#     | tar -xz -C /root && mv Auto_Trade_Skill-${ATS_COMMIT} /root/ats
+
+# Secrets are NEVER baked (R3): mounted at runtime at /root/.env (600)
+# State is NEVER baked (R2/persistence contract): mounted at runtime at /root/forward_state
+
+EXPOSE 22 6080
+HEALTHCHECK --interval=60s --timeout=15s --retries=5 \
+  CMD sh -c '[ $(( $(date +%s) - $(stat -c %Y /root/forward_state/heartbeat 2>/dev/null || echo 0) )) -lt 120 ]'
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
