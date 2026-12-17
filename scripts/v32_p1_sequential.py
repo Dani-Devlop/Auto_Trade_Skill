@@ -11,7 +11,13 @@ NEVER relaxes WR>=55/PF>=1.5/DD<=15 (R24): stop-time only; promotion gate unchan
 import json, math, pathlib
 import numpy as np
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+# v37 AC6 FIX: ROOT was hardcoded to a specific agent checkout path, which breaks
+# any fresh clone / device refresh (device /root/ats hit exactly that). Resolve
+# from the script location (repo checkout) with an optional --root override.
+import sys as _sys  # noqa: E402
+_args = _sys.argv[1:]
+ROOT = pathlib.Path(_args[_args.index("--root") + 1]) if "--root" in _args \
+    else pathlib.Path(__file__).resolve().parents[1]
 FWD = ROOT / "data" / "forward"
 P0, P1 = 0.50, 0.55
 ALPHA, BETA = 0.025, 0.20

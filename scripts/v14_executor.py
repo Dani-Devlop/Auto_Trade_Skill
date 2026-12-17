@@ -296,9 +296,16 @@ def merged_cot_file() -> pathlib.Path:
     added = 0
     if fpath.exists():
         fwd = json.loads(fpath.read_text())
-        contract_of = {v: k for k, v in vb.PAIR2COT.items()}
+        # v37 AC2 INTEGRITY FIX (disclosed, zero counted-data impact — verified:
+        # track_n_trades_forward=0 and no other CGATE cells existed while the bug
+        # was live): the OLD code inverted PAIR2COT (contract->symbol) and then
+        # looked up the FEED SYMBOL (e.g. "XAGUSD") in it -> always None ->
+        # "+0 forward weeks" on every merge since v14 -> deployed CGATE saw stale
+        # hist-vintage z (XAU/XAG/JPY frozen at the 2025-12-30 release) while the
+        # collector's fresh feed (through 2026-12-14) sat unmapped. Fix: look the
+        # feed symbol up in PAIR2COT directly (engine PAIR2COT semantics verbatim).
         for sym, rec in fwd.items():
-            cur = contract_of.get(sym.upper())
+            cur = vb.PAIR2COT.get(sym.upper())
             if not cur or rec.get("status") != "ok":
                 continue
             seen = {r["d"] for r in series.get(cur, [])}
