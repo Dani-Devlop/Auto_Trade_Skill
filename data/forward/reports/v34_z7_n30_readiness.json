@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T20:12:56Z",
+ "generated_utc": "2026-12-17T20:21:16Z",
  "n30_floor": 30,
  "cells": {
   "V10-022206": {
@@ -16,8 +16,8 @@
    "track": "B",
    "n": 16,
    "wr_last": 0.375,
-   "pf_last": 0.5702,
-   "expR_last": -0.2664,
+   "pf_last": 0.5104,
+   "expR_last": -0.3093,
    "dd_last": 5.89,
    "npz_saved": false,
    "ready": false
@@ -46,8 +46,8 @@
    "track": "B",
    "n": 8,
    "wr_last": 0.5,
-   "pf_last": 1.913,
-   "expR_last": 0.4718,
+   "pf_last": 1.8162,
+   "expR_last": 0.4218,
    "dd_last": 4.07,
    "npz_saved": false,
    "ready": false
@@ -95,9 +95,9 @@
   "V10-026133": {
    "track": "B",
    "n": 3,
-   "wr_last": 0.3333,
-   "pf_last": 0.3647,
-   "expR_last": -0.2329,
+   "wr_last": 0.6667,
+   "pf_last": 0.6545,
+   "expR_last": -0.1156,
    "dd_last": 1.0,
    "npz_saved": false,
    "ready": false
@@ -187,7 +187,7 @@
    "n": 5,
    "wr_last": 1.0,
    "pf_last": 999.0,
-   "expR_last": 0.5983,
+   "expR_last": 0.556,
    "dd_last": 0.0,
    "npz_saved": false,
    "ready": false
@@ -254,6 +254,36 @@
   },
   "TRACKG-002-ML-XAGUSD": {
    "track": "G",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKK-001-ML-SHORT-XAUUSD": {
+   "track": "K",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKK-002-ML-XAUUSD": {
+   "track": "K",
+   "n": 0,
+   "wr_last": null,
+   "pf_last": null,
+   "expR_last": null,
+   "dd_last": null,
+   "npz_saved": false,
+   "ready": false
+  },
+  "TRACKH34-001-REGDIV-XAGUSD": {
+   "track": "H34",
    "n": 0,
    "wr_last": null,
    "pf_last": null,
