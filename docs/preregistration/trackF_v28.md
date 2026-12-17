@@ -69,3 +69,36 @@ R1 cell fwd>=200 & PF<1.0 -> retire · R2 fwd>=200 & WR<0.45 -> retire · R3 for
 DD>15% at rung -> retire · R4 PF@2x measured <1.2 on >=200 fwd -> retire · R5 cell
 n>=100 & WR<0.40 -> retire (track retires at 3/5 cells) · R6 rule-violation loss ->
 trade invalidated, runner fixed before further trades.
+
+## ACTIVATION RECORD (v31 F4 — owner word `F4 ENQUEUE TRACK F`, 2026-12-17)
+
+- Enqueue executed via the v31 bounded tarball refresh. Executor patch
+  (`TRACK_F_SPEC`/`TRACK_F_IDS`): scenario objects built from the registry family defs
+  EXACTLY as mining built `base_scen` (session=all regime=all intel_gate=none,
+  params + tf=m5; primitive/exit unchanged) — same eval path, NO re-fit, NO rule change
+  (R15). Selection verified locally: A/B/E/F/C = 3/14/5/5/18 = 45 scenarios.
+- **Own forward_start**: `first executor cycle after the v31 refresh`. Executor ships
+  UNBOUND (`TRACK_F_FORWARD_START_UTC=""` -> F trades count 0); after the first
+  post-refresh executor cycle timestamp is observed verbatim in the device log, the
+  constant is committed to that exact ts (lesson-26 mechanical bound; Track E v28.1
+  integrity-fix precedent; counters recomputed idempotently each cycle — no
+  pre-bind accrual is possible). Bind ts recorded verbatim in the v31 checkpoints.
+- **Feed (disclosed)**: forward m5 bars = Yahoo FX 5m (`EURJPY=X/AUDJPY=X/GBPCHF=X/
+  USDJPY=X/CHFJPY=X`, verified live 2026-12-17: 578 valid bars/48h each, last bar
+  fresh at probe time). Mining evaluated histdata m1->m5 resamples (bid-only); Yahoo
+  FX is a different source — divergence is monitored (v28 D7 quality monitor,
+  broker-vs-exchange <5e-4 check) and costs remain the pre-registered ASSUMED model
+  until MT5 calibration (bid-only histdata cannot measure spread). Counted source =
+  exchange (R9). Collector gains m5 (`TF_SEC["m5"]=300`, `YH_TF["5m"]`,
+  `YH_MAX_SPAN_S["5m"]`, cadence 300s) + the disclosed m15 cadence-key fix (cadence
+  selector compared the raw key "15m" against normalized tf names since the v26.1
+  normalization fix — m15 pairs fell through to the 6h d1 cadence; cadence selection
+  is now keyed on normalized names). No counting semantics changed (context/warmup
+  trades still never counted, AD-017).
+- **Set-level CSCV PBO precondition**: recorded above as binding BEFORE enqueue; the
+  owner word this cycle is the enqueue authorization itself — the PBO computation is
+  C3-machinery on the OOS pnl arrays (B4) and runs as the next research task (H-track);
+  if set PBO>0.5 the C3 strict bar applies (n>=300 forward, PSR>=0.95, >=3 positive
+  sub-periods, D6 stress). Disclosed as a v31 deviation carried from v28.1 D2.
+- Honest accrual outlook UNCHANGED (long-horizon track; per-cell n>=30 verdict gate
+  ~9-16 months at mined cadences; no bar lowering to accelerate, R10).

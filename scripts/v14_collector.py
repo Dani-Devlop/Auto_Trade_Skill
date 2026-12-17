@@ -34,15 +34,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CODE_ROOT = pathlib.Path(__file__).resolve().parents[1]  # v26.1: script repo root (immune to --root DATA redirect)
 UA = "Mozilla/5.0 (ats-v14-collector; research)"
 DAY = 86400
-TF_SEC = {"m1": 60, "m15": 900, "h1": 3600, "h4": 14400, "d1": DAY}
+TF_SEC = {"m1": 60, "m5": 300, "m15": 900, "h1": 3600, "h4": 14400, "d1": DAY}
 BN_TF = {"m1": "1m", "m15": "15m", "h1": "1h", "h4": "4h", "d1": "1d"}
-YH_TF = {"m15": "15m", "h1": "1h", "d1": "1d"}
+YH_TF = {"m5": "5m", "m15": "15m", "h1": "1h", "d1": "1d"}
 # AUTHORIZED BUGFIX (owner PHASE 2L C3, 2026-12-15): normalize Yahoo-style tf keys
 # found in v14_universe.json mapping (1h->h1, 15m->m15, 1d->d1, 4h->h4) at load.
 # Without it: YH_TF['1h'] KeyError crashed fetch_yahoo and the tf=='1h' poll
 # interval fell through to yahoo_1d_every_s. Disclosed as bugfix commit; no
 # strategy/pre-registration change.
-TF_NORM = {"1h": "h1", "15m": "m15", "1d": "d1", "4h": "h4", "60m": "h1"}
+TF_NORM = {"1h": "h1", "15m": "m15", "1d": "d1", "4h": "h4", "60m": "h1", "5m": "m5"}
 
 
 def norm_tf(tf: str) -> str:
@@ -201,7 +201,7 @@ def fetch_binance(sym: str, tf: str, start_s: int, end_s: int | None) -> list[tu
 # request per interval (15m ~60d, 1h ~730d, 1d large). Chunk long windows into
 # bounded sub-requests so resume-safe backfills never silently truncate.
 # Strategy/pre-registration semantics UNCHANGED (R10).
-YH_MAX_SPAN_S = {"15m": 45 * DAY, "1h": 600 * DAY, "1d": 7000 * DAY}
+YH_MAX_SPAN_S = {"5m": 45 * DAY, "15m": 45 * DAY, "1h": 600 * DAY, "1d": 7000 * DAY}
 
 
 def fetch_yahoo(ticker: str, tf: str, start_s: int, end_s: int | None) -> list[tuple]:
@@ -431,8 +431,13 @@ def main() -> int:
             for tf in spec["tfs"]:
                 if not RUN:
                     break
-                every = poll["yahoo_15m_every_s"] if tf == "15m" else \
+                every = poll.get("yahoo_5m_every_s", 300) if tf == "m5" else \
+                    poll["yahoo_15m_every_s"] if tf == "m15" else \
                     poll["yahoo_1h_every_s"] if tf == "h1" else poll["yahoo_1d_every_s"]
+                # v31 fix (disclosed): cadence selection previously compared the RAW key
+                # "15m" against NORMALIZED tfs ("m15" after TF_NORM) -> m15 pairs fell
+                # through to the 6h d1 cadence since the v26.1 normalization fix. Cadence
+                # now keyed on normalized names (+ new m5 cadence for v31 F4 Track F).
                 lt = cp_get("yah:%s:%s" % (spec["engine_symbol"], tf), "last_poll_epoch", 0)
                 if now - (lt or 0) < every:
                     continue
