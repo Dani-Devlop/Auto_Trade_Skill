@@ -1,0 +1,12 @@
+# v43 EA7 — REBUILD STANCE + EA8 — DECISION SUPPORT (checkpoint)
+
+## EA7: REBUILD — proposal STAYS (owner word absent)
+
+The owner message marks REBUILD NOW as optional/recommended ("REBUILD NOW recommended to end SSH fragility") but the word is NOT among the effective words this cycle. Per R16 (ops locked): **no rebuild executed**. The standing proposal (supervised sshd/noVNC/pipeline, KEEP /root, deploy/Dockerfile) remains in the repo (v42-era proposal docs; unchanged). A one-line owner word REBUILD NOW executes it next cycle; until then, boot_restore (refresh /root/ats to origin/main + pipeline restart) is the apply path for ALL enqueues — proven by the owner's own 15:44:56Z restore.
+
+## EA8: DECISION SUPPORT (A/G fork + honest-zero contingency) — no decision beyond ruin default
+
+1. **A fork (kept until gate, per standing owner words):** A-017853 n=11, forward dd already 28.25% at the 0.001 rung — the pre-declared v39.1 auto-REJECT (DD-breach, checkpoint 03) fires mechanically at first n>=30 (~2026-12-28/29). No owner action needed now; after the auto-REJECT, A's registry cell stays research-visible and A's accrual continues UNLESS the owner word RETIRE A. v41.1 CA2's honest negative (ADX>=25 gate failed: PF 1.81 n=53 but p_t 0.0522 + shuffle leg fail) stands as the recorded evidence that the simple regime fix does not rescue A.
+2. **G fork (RESEARCH per R47):** stays research-visible, accrual continues, excluded from counted verdict accounting/auto-fire/promotion books. G's drought quantification (v40 BA9; XAG verdict ETA ~2028) stands. Reversal requires owner word only.
+3. **Honest-zero contingency (presented, not decided):** if, at the committed ETAs, every counted track is honest-zero (H34 ~12-30, F ~mid-Jan, T-001 ~2027-01, T2 cells ~39-97d post-bind), the campaign ends at the pre-registered bar with zero promoted strategies — the owner's fork is ACCEPT_HONEST_ZERO (terminal, honest) or RAISE FORWARD N / AUTHORIZE NEW HYPOTHESIS / a relaxed word (PROMOTE RELAXED / RELAX WR40 / RELAX RR15 — each explicitly requires an owner word; NO default relaxation exists). The ruin default remains the only automatic outcome (ruin/stress defaults unchanged; MC ruin 0.0000 at dossier sizing).
+4. Nothing was decided beyond the ruin default; no bar lowered; no auto-retirement counted (G/A dispositions are owner-word-reversible states, documented in v41.1 CA7 and unchanged here).
