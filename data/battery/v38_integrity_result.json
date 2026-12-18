@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-18T10:05:17Z",
+ "generated_utc": "2026-12-18T10:30:01Z",
  "suite": "v38_integrity (fetch sha a5464c666f058d0ba0f56dc7df120c55bce3648f73bcff012a259ff9eb1da2c3)",
- "n_checks": 44,
+ "n_checks": 45,
  "n_pass": 44,
- "all_pass": true,
+ "all_pass": false,
  "results": [
   {
    "check": "historical_constant_8125655",
@@ -68,12 +68,12 @@
   {
    "check": "research_equals_c_pool_n",
    "ok": true,
-   "detail": "(95, 95)"
+   "detail": "(129, 129)"
   },
   {
-   "check": "research_monotonic_vs_v38_base",
+   "check": "research_full_pool_coverage",
    "ok": true,
-   "detail": "95"
+   "detail": "129 (full C-pool coverage post-AF4)"
   },
   {
    "check": "mono_e>=5",
@@ -167,8 +167,8 @@
   },
   {
    "check": "selfcheck_no_anomalies",
-   "ok": true,
-   "detail": "[]"
+   "ok": false,
+   "detail": "['R36 ledger pending (backfill): V10-017853(n=11),V10-024378(n=5)']"
   },
   {
    "check": "selfcheck_canonical_python",
@@ -178,7 +178,7 @@
   {
    "check": "cot_merged_present",
    "ok": true,
-   "detail": "56672"
+   "detail": "53449"
   },
   {
    "check": "repo_frozen_constant_35",
@@ -223,7 +223,12 @@
   {
    "check": "pass_set_zero_no_orders",
    "ok": true,
-   "detail": "(0, 0)"
+   "detail": "demo=0 paper=8 counted_n=23 (AF4 paper-sim semantics)"
+  },
+  {
+   "check": "af4_demo_gate_intact",
+   "ok": true,
+   "detail": "forward_demo_trades=0 (rc=7 guard unchanged)"
   }
  ]
 }
