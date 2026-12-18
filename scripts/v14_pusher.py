@@ -46,6 +46,15 @@ WHITELIST = [
     "data/forward/forward_service_heartbeat.json",
     "data/forward/mt5_bridge_status.json",
     "data/forward/mt5_ingest_log.jsonl",
+    # v45.1 GB1 (R52): SHADOW-DEMO namespace — simulated fills on REAL broker
+    # demo quotes; never orders, never counted; journal is tamper-evident
+    "data/forward/shadow/signals_inbox.jsonl",
+    "data/forward/shadow/shadow_journal.jsonl",
+    "data/forward/shadow/shadow_track_record.json",
+    "data/forward/shadow/shadow_pnl_curve.csv",
+    "data/forward/shadow/shadow_summary.json",
+    "data/forward/shadow/emitted.json",
+    "data/forward/shadow/validation/",
 ]
 
 

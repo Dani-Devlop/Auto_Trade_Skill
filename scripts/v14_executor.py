@@ -39,6 +39,8 @@ import v10_battery as vb  # noqa: E402
 import p2b_primitives as prim  # noqa: E402
 
 FWD = ROOT / "data" / "forward"
+SHADOW_DIR = FWD / "shadow"  # v45.1 GB1 (R52): shadow-demo namespace (uncounted)
+SHADOW_EMITTED = SHADOW_DIR / "emitted.json"
 DEMO_EQUITY = 3000.0
 DAY = 86400
 LIMITS = {"max_concurrent_symbols": 3, "max_entries_per_utc_day": 7,
@@ -383,6 +385,78 @@ TRACK_B_FROZEN_TRADES_FORWARD = 35
 
 def log(m):
     print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), m, flush=True)
+
+
+# ---- v45.1 GB1 (R52): SHADOW-DEMO signal emission (fail-open, dedup, uncounted)
+def _v45_shadow_track(scen: dict, meta: dict) -> str:
+    sid = scen["id"]
+    if sid in TRACK_A_IDS:
+        return "track_a"
+    if sid in meta["track_b"]:
+        return "track_b"
+    if sid in meta["track_e"]:
+        return "track_e"
+    if sid in TRACK_F_IDS:
+        return "track_f"
+    if sid in TRACK_G_IDS:
+        return "track_g"
+    if sid in TRACK_K_IDS:
+        return "track_k"
+    if sid in TRACK_H34_IDS:
+        return "track_h34"
+    if sid in TRACK_L2_IDS:
+        return "track_l2"
+    if sid in TRACK_M_IDS:
+        return "track_m"
+    if sid in TRACK_N_IDS:
+        return "track_n"
+    if sid in TRACK_P_IDS:
+        return "track_p"
+    if sid in TRACK_R_IDS:
+        return "track_r"
+    if sid in meta.get("track_t", []):
+        return "track_t"
+    if sid in meta.get("track_t2", []):
+        return "track_t2"
+    return "track_c"
+
+
+def _v45_shadow_emit(scen: dict, sym: str, tf: str, trades: list, meta: dict) -> int:
+    """Append one signals_inbox line per counted forward trade (dedup, fail-open
+    caller). R52: research namespace ONLY — never counted, never blocks the
+    counted pipeline, never touches counters; shadow engine simulates fills on
+    REAL broker demo quotes; no order path exists."""
+    SHADOW_DIR.mkdir(parents=True, exist_ok=True)
+    emitted = {}
+    if SHADOW_EMITTED.exists():
+        try:
+            emitted = json.loads(SHADOW_EMITTED.read_text())
+        except ValueError:
+            emitted = {}
+    keys = emitted.setdefault("keys", [])
+    kset = set(keys[-200000:])
+    new = 0
+    track = _v45_shadow_track(scen, meta)
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    with open(SHADOW_DIR / "signals_inbox.jsonl", "a") as fh:
+        for t in trades:
+            key = "%s|%.0f|%d" % (scen["id"], float(t[0]), 1 if t[1] == 1 else -1)
+            if key in kset:
+                continue
+            fh.write(json.dumps({
+                "key": key, "scenario": scen["id"], "track": track,
+                "symbol": sym, "tf": tf, "side": 1 if t[1] == 1 else -1,
+                "ts_in": float(t[0]), "risk_ret": float(t[6]),
+                "exit_family": scen["exit_family"], "label": "FORWARD_SIGNAL",
+                "utc": now}) + "\n")
+            keys.append(key)
+            kset.add(key)
+            new += 1
+    if new:
+        emitted["updated_utc"] = now
+        emitted["total"] = len(keys)
+        SHADOW_EMITTED.write_text(json.dumps(emitted))
+    return new
 
 
 def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
@@ -1470,6 +1544,17 @@ def main() -> int:
         if scen["id"] in TRACK_T2_IDS:
             track_t2_fwd[scen["id"]] = len(trades)
         cells_fh.write(json.dumps(row) + "\n")
+        # v45.1 GB1 (R52): fail-open SHADOW-DEMO emission — one inbox line per
+        # counted forward trade; shadow engine simulates fills on REAL broker
+        # demo quotes; NEVER counted, NEVER blocks, counters untouched.
+        if len(trades):
+            try:
+                _n_new = _v45_shadow_emit(scen, sym, tf, trades, meta)
+                if _n_new:
+                    log("v45 shadow emit: +%d signals (uncounted, R52)" % _n_new)
+            except Exception as exc:  # noqa: BLE001
+                log("v45 shadow emit FAIL (fail-open): %s: %s"
+                    % (type(exc).__name__, exc))
         if m.get("n") and m.get("trades_file") and len(trades):
             A = np.load(vb.TRADES / m["trades_file"])["trades"]
             track = ("track_a" if scen["id"] in TRACK_A_IDS else
