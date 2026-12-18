@@ -8,7 +8,7 @@ DECLARED GRID (total 64 tests):
     U3 funding slope -> forward return: 10 funding syms x horizon {1d,4d}, NW(6/12)   -> 20
     U4 liquidity quintile premia: BTC/ETH x quintile {1..5} vs rest, 1h fwd, NW(12)    -> 10
   Gates stage 1: |t|>=3 AND shuffle p95 (200 draws, seed 1234) beat AND BH-reject.
-  Stage 2 enqueue-mining leg (16, BH-FDR within 16; gate verbatim v36 frozen):
+  Stage 2 enqueue-mining leg (8, BH-FDR within 8; gate verbatim v36 frozen; NOTE v40-correction: header originally said 16 — arithmetic slip (2 thr x 2 bases = 4 per family, 8 total) corrected at assert time BEFORE any stage-2 result existed (R10-clean, disclosed in commit):
     M-U2 taker-ratio filter on AE4-constructed bases {pullback_ma long BTCUSDT m15, ETHUSDT m15}:
          keep iff ratio > 0.5 + thr, thr in {0, +0.05}                       -> 2 thr x 2 bases = 8
     M-U3 funding-slope filter: keep iff side*slope < 0 (7d vs prior 7d mean), thr in {0, train q30}
@@ -282,7 +282,7 @@ def main():
             hyps.append({"id": "M-U2-%s-thr%s" % (sym, thr), "fam": "M-U2", "base": sym, "thr": thr})
         for thr in ("0", "q30"):
             hyps.append({"id": "M-U3-%s-thr%s" % (sym, thr), "fam": "M-U3", "base": sym, "thr": thr})
-    assert len(hyps) == 16
+    assert len(hyps) == 8
     q30s = {}
     for sym in ("BTCUSDT", "ETHUSDT"):
         d = fund.get(sym)
