@@ -1,0 +1,166 @@
+{
+ "generated_utc": "2026-12-18T09:45:57Z",
+ "phase": "v39.1 (3D.1) AE4 NEW-FEATURE MINING",
+ "owner_words": "NEW-FEATURE MINING; KEEP BAR; no bar lowering; no fabrication",
+ "pre_registration_rule": "THIS FILE IS COMMITTED BEFORE ANY EVALUATION RUN. The miner reads it verbatim; no rule may be added/edited after any result is seen (R10).",
+ "n_declared": 48,
+ "shuffle_seed": 1234,
+ "gate_frozen_verbatim_from_v36": "filt.n>=50 AND filt.pf>=1.5 AND filt.pf>=1.2*base.pf AND filt.dd<=15 AND cost2x.pf>=1.5 AND cost2x.expR>0 AND shuffle.pf<filt.pf AND p_t<=0.05 AND BH-reject (alpha 0.05 within the 48 declared tests)",
+ "p_mapping": {
+  "P1": "SPRT sequential - forward-only, not applicable to historical mining (documented)",
+  "P2": "cost-2x leg (rerow_cost mult=2.0, engine cost model)",
+  "P3": "shuffle-attribution leg (keep-mask permutation, seed 1234, same keep count)",
+  "P4": "BH-FDR within the declared family (alpha 0.05)",
+  "P5": "DD<=15 at rung + FULL B6 bar + R14 PBO rider at any future promotion"
+ },
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567"
+ ],
+ "bases_constructed_crypto": [
+  {
+   "family_id": "pullback_ma__p1__be1r_t__long",
+   "symbol": "BTCUSDT",
+   "tf": "m15",
+   "note": "engine-exact construct via v32_ghij_gates.base_scen_for (no registry id, research-mining only)"
+  },
+  {
+   "family_id": "pullback_ma__p1__be1r_t__long",
+   "symbol": "ETHUSDT",
+   "tf": "m15",
+   "note": "same"
+  }
+ ],
+ "usd_proxy_declaration": {
+  "name": "UPX (synthetic USD strength proxy, pre-declared substitute for DXY)",
+  "reason": "Yahoo 400-blocks DX-Y.NYB from this host (observed 2026-12-18, verbatim in device log); Stooq JS-challenge-blocked. Proxy built ONLY from locally held majors.",
+  "formula": "UPX = EURUSD^-.6089 * USDJPY^.1438 * GBPUSD^-.1258 * USDCAD^.0391 * USDCHF^.0380 (DXY weights renormalized after dropping SEK; signs preserve USD-strength direction)",
+  "disclosure": "NOT the official ICE index; used only as a mining feature on declared hypotheses; no registry/tradable claims"
+ },
+ "families": [
+  {
+   "id": "F1",
+   "name": "lead-lag XAU->XAG",
+   "feature": "side * ret(XAU h1 close over k bars, at entry)",
+   "keep": "side-aligned lead return > 0",
+   "ks": [
+    4,
+    12,
+    24
+   ],
+   "bases": [
+    "V10-024378",
+    "V10-017850"
+   ],
+   "n": 6
+  },
+  {
+   "id": "F2",
+   "name": "lead-lag XAG->XAU",
+   "feature": "side * ret(XAG h1 close over k bars, at entry)",
+   "keep": "side-aligned lead return > 0",
+   "ks": [
+    4,
+    12,
+    24
+   ],
+   "bases": [
+    "V10-017853",
+    "V10-002209",
+    "V10-005713",
+    "V10-016567"
+   ],
+   "n": 12
+  },
+  {
+   "id": "F3",
+   "name": "USD-proxy -> metals (inverse)",
+   "feature": "side * ret(UPX h1 over k bars, at entry)",
+   "keep": "side * upx_ret < 0 (USD softening while long / hardening while short)",
+   "ks": [
+    4,
+    12,
+    24
+   ],
+   "bases": [
+    "V10-017853",
+    "V10-024378"
+   ],
+   "n": 6
+  },
+  {
+   "id": "F4",
+   "name": "vol term-structure ATR14(h1)/ATR14(d1)",
+   "feature": "ratio at entry bar; threshold = q60 of the IS (first 75%) ratio distribution",
+   "keep": "F4a ratio<=q60 on bases 017853/024378/002209/017850; F4b ratio>q60 on bases 005713/016567 (declared split; crypto d1 unavailable -> dropped, disclosed)",
+   "bases": [
+    "V10-017853",
+    "V10-024378",
+    "V10-002209",
+    "V10-017850",
+    "V10-005713",
+    "V10-016567"
+   ],
+   "n": 6
+  },
+  {
+   "id": "F5",
+   "name": "session-open gaps (d1)",
+   "feature": "gap_pct=(d1 open - prior d1 close)/prior close at entry day; IS q70 of |gap|",
+   "keep": "F5a |gap|<=q70 on 017853/024378/002209/017850; F5b sign(gap)==side on 005713/016567 (crypto d1 unavailable -> dropped, disclosed)",
+   "bases": [
+    "V10-017853",
+    "V10-024378",
+    "V10-002209",
+    "V10-017850",
+    "V10-005713",
+    "V10-016567"
+   ],
+   "n": 6
+  },
+  {
+   "id": "F6",
+   "name": "DOW train-frozen",
+   "feature": "entry UTC weekday; train = first 75% of BASE rows",
+   "keep": "entry DOW in top-2 DOW by train-fold expR (frozen mapping recorded per base in results, computed before OOS eval)",
+   "bases": [
+    "all 8"
+   ],
+   "n": 8
+  },
+  {
+   "id": "F7",
+   "name": "crypto funding term-structure",
+   "feature": "slope = funding rate (latest obs) - rate 3 obs back (8h grid), at entry",
+   "keep": "side * slope < 0 (crowding unwinding)",
+   "bases": [
+    "BTCUSDT m15 construct",
+    "ETHUSDT m15 construct"
+   ],
+   "n": 2
+  },
+  {
+   "id": "F8",
+   "name": "order-flow persistence (taker ratio)",
+   "feature": "rolling 12-bar m5 taker buy ratio at/before entry (v34 loader)",
+   "keep": "(ratio>0.55 AND side=1) OR (ratio<0.45 AND side=-1)",
+   "bases": [
+    "BTCUSDT m15 construct",
+    "ETHUSDT m15 construct"
+   ],
+   "n": 2
+  }
+ ],
+ "contingencies": [
+  "missing major pair h1 locally -> drop dependent F3 legs and disclose reduced N",
+  "crypto d1 absent -> F4b/F5b crypto legs already excluded above",
+  "taker/funding coverage gap at entry -> entry dropped by the feature rule (structural, disclosed)"
+ ],
+ "enqueue_plan": "survivors (gate PASS + BH reject) get Track P/Q/R pre-registration docs and counted-cell enqueue via bounded refresh in this phase (v36 AC2 precedent); zero survivors => honest zero, no enqueue",
+ "n_near_miss_policy": "near-misses (fails exactly one leg) enumerated verbatim in results",
+ "sha_note": "this JSON is hashed into the results artifact to prove pre-commitment"
+}
