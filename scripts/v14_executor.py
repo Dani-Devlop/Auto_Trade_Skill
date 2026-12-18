@@ -232,8 +232,11 @@ TRACK_P_IDS = ["TRACKP-001-LL2-XAUUSD"]
 TRACK_P_BASE_ID = "V10-017853"
 TRACK_R_IDS = ["TRACKR-001-LL2-XAGUSD"]
 TRACK_R_BASE_ID = "V10-017850"
-TRACK_P_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed (lesson-26)
-TRACK_R_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed (lesson-26)
+# v39.1 BIND PIN (lesson-26): first post-patch cycle observed verbatim in device
+# executor.log at 2026-12-18T09:55:01Z ("41 scenarios (... P 1 / R 1 ...) p_bound=UNBOUND");
+# nothing before that ts counts for Track P/R (mechanical bind, v32.1 precedent).
+TRACK_P_FORWARD_START_UTC = "2026-12-18T09:55:01Z"
+TRACK_R_FORWARD_START_UTC = "2026-12-18T09:55:01Z"
 TRACK_P_FWD_START = (calendar.timegm(time.strptime(TRACK_P_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_P_FORWARD_START_UTC else None)
 TRACK_R_FWD_START = (calendar.timegm(time.strptime(TRACK_R_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
