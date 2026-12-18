@@ -1,0 +1,202 @@
+{
+ "generated_utc": "2026-12-18T13:50:05Z",
+ "pairs": [
+  {
+   "pair": "XAUUSD-XAGUSD",
+   "n_days": 624,
+   "pearson": 0.7033,
+   "kendall_tau": 0.5035,
+   "t_copula_rho": 0.711,
+   "df": 6,
+   "lambda_upper": 0.3129,
+   "lambda_lower": 0.3129
+  },
+  {
+   "pair": "XAUUSD-CHFJPY",
+   "n_days": 624,
+   "pearson": -0.0247,
+   "kendall_tau": -0.0374,
+   "t_copula_rho": -0.0587,
+   "df": 30,
+   "lambda_upper": 0.0,
+   "lambda_lower": 0.0
+  },
+  {
+   "pair": "XAUUSD-EURUSD",
+   "n_days": 624,
+   "pearson": 0.3367,
+   "kendall_tau": 0.2091,
+   "t_copula_rho": 0.3226,
+   "df": 5,
+   "lambda_upper": 0.1301,
+   "lambda_lower": 0.1301
+  },
+  {
+   "pair": "XAUUSD-BTCUSDT",
+   "n_days": 315,
+   "pearson": 0.0613,
+   "kendall_tau": 0.0681,
+   "t_copula_rho": 0.1068,
+   "df": 10,
+   "lambda_upper": 0.0125,
+   "lambda_lower": 0.0125
+  },
+  {
+   "pair": "XAUUSD-ETHUSDT",
+   "n_days": 315,
+   "pearson": -0.0094,
+   "kendall_tau": 0.0302,
+   "t_copula_rho": 0.0475,
+   "df": 20,
+   "lambda_upper": 0.0003,
+   "lambda_lower": 0.0003
+  },
+  {
+   "pair": "XAGUSD-CHFJPY",
+   "n_days": 624,
+   "pearson": 0.0274,
+   "kendall_tau": 0.0326,
+   "t_copula_rho": 0.0511,
+   "df": 30,
+   "lambda_upper": 0.0,
+   "lambda_lower": 0.0
+  },
+  {
+   "pair": "XAGUSD-EURUSD",
+   "n_days": 624,
+   "pearson": 0.2214,
+   "kendall_tau": 0.1666,
+   "t_copula_rho": 0.2587,
+   "df": 10,
+   "lambda_upper": 0.0272,
+   "lambda_lower": 0.0272
+  },
+  {
+   "pair": "XAGUSD-BTCUSDT",
+   "n_days": 315,
+   "pearson": 0.2082,
+   "kendall_tau": 0.1484,
+   "t_copula_rho": 0.231,
+   "df": 15,
+   "lambda_upper": 0.006,
+   "lambda_lower": 0.006
+  },
+  {
+   "pair": "XAGUSD-ETHUSDT",
+   "n_days": 315,
+   "pearson": 0.1607,
+   "kendall_tau": 0.1148,
+   "t_copula_rho": 0.1793,
+   "df": 30,
+   "lambda_upper": 0.0001,
+   "lambda_lower": 0.0001
+  },
+  {
+   "pair": "CHFJPY-EURUSD",
+   "n_days": 626,
+   "pearson": 0.1249,
+   "kendall_tau": 0.0537,
+   "t_copula_rho": 0.0843,
+   "df": 6,
+   "lambda_upper": 0.0453,
+   "lambda_lower": 0.0453
+  },
+  {
+   "pair": "CHFJPY-BTCUSDT",
+   "n_days": 316,
+   "pearson": 0.0511,
+   "kendall_tau": 0.0716,
+   "t_copula_rho": 0.1123,
+   "df": 10,
+   "lambda_upper": 0.0129,
+   "lambda_lower": 0.0129
+  },
+  {
+   "pair": "CHFJPY-ETHUSDT",
+   "n_days": 316,
+   "pearson": 0.035,
+   "kendall_tau": 0.057,
+   "t_copula_rho": 0.0895,
+   "df": 10,
+   "lambda_upper": 0.0114,
+   "lambda_lower": 0.0114
+  },
+  {
+   "pair": "EURUSD-BTCUSDT",
+   "n_days": 316,
+   "pearson": 0.0191,
+   "kendall_tau": 0.0577,
+   "t_copula_rho": 0.0906,
+   "df": 5,
+   "lambda_upper": 0.0666,
+   "lambda_lower": 0.0666
+  },
+  {
+   "pair": "EURUSD-ETHUSDT",
+   "n_days": 316,
+   "pearson": -0.039,
+   "kendall_tau": 0.0147,
+   "t_copula_rho": 0.0232,
+   "df": 5,
+   "lambda_upper": 0.0538,
+   "lambda_lower": 0.0538
+  },
+  {
+   "pair": "BTCUSDT-ETHUSDT",
+   "n_days": 713,
+   "pearson": 0.8453,
+   "kendall_tau": 0.6581,
+   "t_copula_rho": 0.8592,
+   "df": 5,
+   "lambda_upper": 0.5254,
+   "lambda_lower": 0.5254
+  }
+ ],
+ "tracks": [],
+ "portfolio_mc": {
+  "paths": 20000,
+  "horizon_trades": 250,
+  "n_tracks": 6,
+  "tracks": [
+   "V10-017853",
+   "V10-024378",
+   "TRACKF-003-PEF-CHFJPY",
+   "TRACKF-005-PEF-USDJPY",
+   "TRACKK-001-ML-SHORT-XAUUSD",
+   "TRACKH34-001-REGDIV-XAGUSD"
+  ],
+  "ruin_prob_eq_lt_50pct": 0.0,
+  "worst_dd_p50": 16.66,
+  "worst_dd_p95": 19.88,
+  "note": "equal-exposure proxy 0.35x per track at RUNG 0.001 basis; R streams from per-trade ledgers (R36); dependence: same-symbol 0.9, XAU-XAG fitted t-copula lambda, else 0.3; RESEARCH ONLY"
+ },
+ "allocation": {
+  "tracks": [
+   "V10-017853",
+   "V10-024378",
+   "TRACKF-003-PEF-CHFJPY",
+   "TRACKF-005-PEF-USDJPY",
+   "TRACKK-001-ML-SHORT-XAUUSD",
+   "TRACKH34-001-REGDIV-XAGUSD"
+  ],
+  "min_cvar_weights": {
+   "V10-017853": 0.065,
+   "V10-024378": 0.159,
+   "TRACKF-003-PEF-CHFJPY": 0.08,
+   "TRACKF-005-PEF-USDJPY": 0.155,
+   "TRACKK-001-ML-SHORT-XAUUSD": 0.461,
+   "TRACKH34-001-REGDIV-XAGUSD": 0.08
+  },
+  "min_cvar_5pct": -0.4329,
+  "equal_weights_cvar_5pct": 0.4756,
+  "kelly_fractional": {
+   "V10-017853": 0.0,
+   "V10-024378": 0.0,
+   "TRACKF-003-PEF-CHFJPY": 0.0,
+   "TRACKF-005-PEF-USDJPY": 0.0,
+   "TRACKK-001-ML-SHORT-XAUUSD": 0.0,
+   "TRACKH34-001-REGDIV-XAGUSD": 0.0
+  },
+  "note": "bagged grid min-CVaR(5%) with cap 0.35 + shrinkage; Kelly f*=mu/var per trade capped 0.25; n tiny (1-11 trades/track) \u2014 WIDE error bars, estimation-error dominated; RESEARCH ONLY, locked"
+ }
+}
