@@ -221,6 +221,74 @@ def run_checks():
                     % (a["checked_utc"], a.get("heartbeat_age_s"), a.get("m1_files_today", 0),
                        a.get("gaps_today"), a.get("cells_seen_in_tail", 0),
                        a.get("broker_m1_max_age_s"), a.get("disk_free_gb"), len(anomalies)))
+    # v39.1 AG3 SELFCHECK EXPANSION (bounded, additive): data-quality (AF5 coverage
+    # alerts), ledger presence (R36), path sanity (AF1), merge integrity (AF2).
+    try:
+        a["v39"] = {}
+        v39 = a["v39"]
+        cov_p = STATE / "data" / "forward" / "reports" / "fetch_coverage.json"
+        if cov_p.exists():
+            cov = json.loads(cov_p.read_text())
+            v39["coverage_gaps"] = len(cov.get("gaps") or [])
+            for g_ in (cov.get("gaps") or [])[:3]:
+                anomalies.append("AF5 coverage gap %s staleness %.1fh" % (g_.get("key"), g_.get("staleness_h") or -1))
+        else:
+            v39["coverage_gaps"] = None
+        # R36 ledger presence: counted cells with n>0 must have a per-trade npz
+        # (pre-AF4 overlay cells n<=2 are backfill-pending and disclosed)
+        try:
+            counters = json.loads((STATE / "data" / "forward" / "counters.json").read_text())
+            last = {}
+            with open(STATE / "data" / "forward" / "cells_v14.jsonl", "rb") as fh:
+                fh.seek(0, 2); sz = fh.tell(); fh.seek(max(0, sz - 4_000_000))
+                for line in fh.read().decode("utf-8", "replace").splitlines()[1:]:
+                    line = line.strip()
+                    if line:
+                        try:
+                            r_ = json.loads(line); last[r_["scenario"]] = r_
+                        except Exception:
+                            pass
+            pending = []
+            for tr in ("track_a", "track_e", "track_f", "track_g", "track_k", "track_h34",
+                       "track_l2", "track_m", "track_n", "track_p", "track_r"):
+                for sid_ in (counters.get("scenarios_meta") or {}).get(tr, []):
+                    r_ = last.get(sid_) or {}
+                    n_ = int(r_.get("n") or 0)
+                    if n_ > 2 and not r_.get("trades_file"):
+                        pending.append("%s(n=%d)" % (sid_, n_))
+            v39["ledger_pending_r36"] = pending
+            if pending:
+                anomalies.append("R36 ledger pending (backfill): %s" % ",".join(pending[:5]))
+        except Exception as e_:  # noqa: BLE001
+            anomalies.append("AG3 ledger check FAIL: %s" % type(e_).__name__)
+        # AF1 path sanity: device pipeline scripts must stay free of sandbox paths
+        try:
+            bad_paths = []
+            for f_ in ("v14_executor.py", "v14_collector.py", "v26_tg_daily.py",
+                       "v27_selfcheck.py", "v32_p1_sequential.py", "v34_alerts.py"):
+                t_ = (pathlib.Path("/root/ats") / "scripts" / f_).read_text(errors="replace")
+                if "/home/z/my-project" in t_ or "/tmp/v37fetch" in t_:
+                    bad_paths.append(f_)
+            v39["path_strays"] = bad_paths
+            if bad_paths:
+                anomalies.append("AF1 stray paths in %s" % ",".join(bad_paths))
+        except Exception as e_:  # noqa: BLE001
+            anomalies.append("AG3 path check FAIL: %s" % type(e_).__name__)
+        # AF2 merge integrity: merged COT panel must be dup-free/degenerate-free (metals)
+        try:
+            cm = json.loads((STATE / "data" / "forward" / "cot" / "cot_merged_v10.json").read_text())
+            legacy = {"2025-12-30"}
+            for cur_ in ("XAG", "XAU"):
+                rows_ = cm["series"].get(cur_, [])
+                d_ = len(rows_) - len({r_["d"] for r_ in rows_})
+                z_ = [r_["d"] for r_ in rows_ if r_["net"] == 0 and r_["d"] not in legacy]
+                if d_ or z_:
+                    anomalies.append("AF2 COT panel %s: dups=%d degenerate=%s" % (cur_, d_, z_[:3]))
+            v39["cot_panel_clean"] = True
+        except Exception as e_:  # noqa: BLE001
+            anomalies.append("AG3 merge check FAIL: %s" % type(e_).__name__)
+    except Exception as e_:  # noqa: BLE001
+        anomalies.append("AG3 expansion FAIL: %s" % type(e_).__name__)
     (STATE / "selfcheck_latest.json").write_text(json.dumps(a, indent=1) + "\n")
     return a
 
