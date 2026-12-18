@@ -1,0 +1,360 @@
+{
+ "generated_utc": "2026-12-18T13:28:32Z",
+ "seed": 1234,
+ "fit_frac": 0.6,
+ "models": {
+  "XAUUSD": {
+   "n_bars": 11811,
+   "window": [
+    "2024-01-02",
+    "2025-12-31"
+   ],
+   "gmm3": {
+    "occupancy": {
+     "0": 0.5048683430700195,
+     "1": 0.33629667259334517,
+     "2": 0.15883498433663534
+    },
+    "transition": [
+     [
+      0.9512,
+      0.0488,
+      0.0
+     ],
+     [
+      0.0733,
+      0.8947,
+      0.032
+     ],
+     [
+      0.0,
+      0.0677,
+      0.9323
+     ]
+    ],
+    "dwell_bars": {
+     "0": {
+      "mean": 20.491408934707902,
+      "median": 12.0,
+      "n_runs": 291
+     },
+     "1": {
+      "mean": 9.479713603818615,
+      "median": 7.0,
+      "n_runs": 419
+     },
+     "2": {
+      "mean": 14.771653543307087,
+      "median": 13.0,
+      "n_runs": 127
+     }
+    },
+    "mean_vol_by_state": {
+     "0": 0.001639,
+     "1": 0.002076,
+     "2": 0.002418
+    },
+    "mean_ret24_by_state": {
+     "0": 0.001525,
+     "1": 0.001854,
+     "2": 0.001047
+    },
+    "mean_adx_by_state": {
+     "0": 19.03,
+     "1": 29.83,
+     "2": 46.07
+    }
+   },
+   "hmm4": {
+    "fit_llf": 51989.36588902215,
+    "n_states_found": 4
+   }
+  },
+  "XAGUSD": {
+   "n_bars": 11804,
+   "window": [
+    "2024-01-02",
+    "2025-12-31"
+   ],
+   "gmm3": {
+    "occupancy": {
+     "0": 0.4593358183666554,
+     "1": 0.3984242629617079,
+     "2": 0.14223991867163674
+    },
+    "transition": [
+     [
+      0.946,
+      0.0498,
+      0.0042
+     ],
+     [
+      0.057,
+      0.9179,
+      0.0251
+     ],
+     [
+      0.0149,
+      0.0691,
+      0.916
+     ]
+    ],
+    "dwell_bars": {
+     "0": {
+      "mean": 18.505119453924916,
+      "median": 11.0,
+      "n_runs": 293
+     },
+     "1": {
+      "mean": 12.183937823834198,
+      "median": 8.0,
+      "n_runs": 386
+     },
+     "2": {
+      "mean": 11.82394366197183,
+      "median": 6.5,
+      "n_runs": 142
+     }
+    },
+    "mean_vol_by_state": {
+     "0": 0.003068,
+     "1": 0.003543,
+     "2": 0.005514
+    },
+    "mean_ret24_by_state": {
+     "0": 0.003316,
+     "1": 0.000881,
+     "2": 0.004005
+    },
+    "mean_adx_by_state": {
+     "0": 18.13,
+     "1": 31.74,
+     "2": 38.82
+    }
+   },
+   "hmm4": {
+    "fit_llf": 45996.47475257192,
+    "n_states_found": 4
+   }
+  }
+ },
+ "surface": [
+  {
+   "base": "V10-017853",
+   "family": "A_pullback_ma",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 0,
+   "n": 317,
+   "wr": 0.4858,
+   "pf": 0.7803,
+   "exp_R": -0.3055,
+   "n_is": 247,
+   "n_oos": 70
+  },
+  {
+   "base": "V10-017853",
+   "family": "A_pullback_ma",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 1,
+   "n": 265,
+   "wr": 0.566,
+   "pf": 2.3415,
+   "exp_R": 0.8153,
+   "n_is": 184,
+   "n_oos": 81
+  },
+  {
+   "base": "V10-017853",
+   "family": "A_pullback_ma",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 2,
+   "n": 131,
+   "wr": 0.5954,
+   "pf": 3.308,
+   "exp_R": 1.6842,
+   "n_is": 95,
+   "n_oos": 36
+  },
+  {
+   "base": "V10-017850",
+   "family": "A_pullback_ma",
+   "symbol": "XAGUSD",
+   "regime_gmm3": 0,
+   "n": 338,
+   "wr": 0.6302,
+   "pf": 2.7944,
+   "exp_R": 2.7562,
+   "n_is": 266,
+   "n_oos": 72
+  },
+  {
+   "base": "V10-017850",
+   "family": "A_pullback_ma",
+   "symbol": "XAGUSD",
+   "regime_gmm3": 1,
+   "n": 172,
+   "wr": 0.6105,
+   "pf": 1.4128,
+   "exp_R": 0.6568,
+   "n_is": 130,
+   "n_oos": 42
+  },
+  {
+   "base": "V10-017850",
+   "family": "A_pullback_ma",
+   "symbol": "XAGUSD",
+   "regime_gmm3": 2,
+   "n": 35,
+   "wr": 0.6286,
+   "pf": 2.1545,
+   "exp_R": 1.0655,
+   "n_is": 28,
+   "n_oos": 7
+  },
+  {
+   "base": "V10-024378",
+   "family": "E_trend_3rules",
+   "symbol": "XAGUSD",
+   "regime_gmm3": 0,
+   "n": 131,
+   "wr": 0.3588,
+   "pf": 1.4129,
+   "exp_R": 0.2782,
+   "n_is": 88,
+   "n_oos": 43
+  },
+  {
+   "base": "V10-024378",
+   "family": "E_trend_3rules",
+   "symbol": "XAGUSD",
+   "regime_gmm3": 1,
+   "n": 427,
+   "wr": 0.5269,
+   "pf": 2.7074,
+   "exp_R": 0.7767,
+   "n_is": 263,
+   "n_oos": 164
+  },
+  {
+   "base": "V10-024378",
+   "family": "E_trend_3rules",
+   "symbol": "XAGUSD",
+   "regime_gmm3": 2,
+   "n": 226,
+   "wr": 0.6018,
+   "pf": 2.8941,
+   "exp_R": 0.6741,
+   "n_is": 132,
+   "n_oos": 94
+  },
+  {
+   "base": "V10-002209",
+   "family": "M_base_breakout_pullback",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 0,
+   "n": 195,
+   "wr": 0.6205,
+   "pf": 2.437,
+   "exp_R": 1.0299,
+   "n_is": 149,
+   "n_oos": 46
+  },
+  {
+   "base": "V10-002209",
+   "family": "M_base_breakout_pullback",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 1,
+   "n": 58,
+   "wr": 0.6724,
+   "pf": 1.7089,
+   "exp_R": 0.5508,
+   "n_is": 42,
+   "n_oos": 16
+  },
+  {
+   "base": "V10-002209",
+   "family": "M_base_breakout_pullback",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 2,
+   "n": 3,
+   "wr": 0.6667,
+   "pf": 2.1188,
+   "exp_R": 1.1201,
+   "n_is": 2,
+   "n_oos": 1
+  },
+  {
+   "base": "V10-005713",
+   "family": "Ebase_ewmac_D1BIAS",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 0,
+   "n": 357,
+   "wr": 0.4314,
+   "pf": 2.2304,
+   "exp_R": 0.7097,
+   "n_is": 283,
+   "n_oos": 74
+  },
+  {
+   "base": "V10-005713",
+   "family": "Ebase_ewmac_D1BIAS",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 1,
+   "n": 109,
+   "wr": 0.5229,
+   "pf": 3.225,
+   "exp_R": 1.0759,
+   "n_is": 86,
+   "n_oos": 23
+  },
+  {
+   "base": "V10-005713",
+   "family": "Ebase_ewmac_D1BIAS",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 2,
+   "n": 11,
+   "wr": 0.2727,
+   "pf": 1.1053,
+   "exp_R": 0.0777,
+   "n_is": 6,
+   "n_oos": 5
+  },
+  {
+   "base": "V10-016567",
+   "family": "C_profile_balance_break",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 0,
+   "n": 59,
+   "wr": 0.4915,
+   "pf": 2.5665,
+   "exp_R": 0.8149,
+   "n_is": 47,
+   "n_oos": 12
+  },
+  {
+   "base": "V10-016567",
+   "family": "C_profile_balance_break",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 1,
+   "n": 83,
+   "wr": 0.4819,
+   "pf": 2.5444,
+   "exp_R": 0.8162,
+   "n_is": 57,
+   "n_oos": 26
+  },
+  {
+   "base": "V10-016567",
+   "family": "C_profile_balance_break",
+   "symbol": "XAUUSD",
+   "regime_gmm3": 2,
+   "n": 32,
+   "wr": 0.3438,
+   "pf": 1.4232,
+   "exp_R": 0.273,
+   "n_is": 21,
+   "n_oos": 11
+  }
+ ],
+ "note": "Historical engine-exact surfaces ONLY; forward counted trades (A n=11, E n=5, F n=4, K n=1, H34 n=2 as of counters 2026-12-18T10:29:30Z) are NEVER summed with these historical rows; forward regime-conditioning remains underpowered (see v40 BA5 power table)."
+}
