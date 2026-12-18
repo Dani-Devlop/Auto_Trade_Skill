@@ -252,7 +252,7 @@ def main():
         z = abs(tt)
         if z >= 37:
             return 0.0
-        return 2.0 * (0.5 * (1.0 + erf(z / math.sqrt(2.0))))
+        return math.erfc(z / math.sqrt(2.0))  # two-sided upper-tail p (was CDF — bug fix)
     cands = [x for x in out["stage1"] if x.get("t_nw") is not None]
     for x in cands:
         x["p"] = p2(x["t_nw"])
