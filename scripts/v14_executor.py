@@ -925,7 +925,29 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
                        "track_t": [], "track_t2": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
+    # v44 FA3 PRE-STAGED A-REJECT (owner words PRE-STAGE GATE EVENTS 2026-12-19,
+    # R50: only FIRE when the live gate actually crosses; never pre-apply).
+    # The ONLY switch is the state-side file <FWD>/retirements.json, created
+    # exclusively by scripts/v44_gate_actions.py ACTION A_REJECT when the live
+    # pre-declared predicate crosses (v39.1: first n>=30 checkpoint with
+    # DD@rung > 15%). No file = A cells accrue unchanged. Retired cells are
+    # excluded from selection; their counters are FROZEN, never rewritten.
+    retired_a: list = []
+    try:
+        ret_path = FWD / "retirements.json"
+        if ret_path.exists():
+            retired_a = list(json.loads(ret_path.read_text()).get("track_a", []))
+    except Exception as exc:
+        retired_a = []  # fail-open disclosed: unreadable switch must NOT retire
+        log("v44 FA3: retirements.json unreadable (%r) - NO retirement applied "
+            "(fail-open, disclosed)" % (exc,))
+    for sid in retired_a:
+        log("v44 FA3: A cell %s RETIRED per pre-declared gate action "
+            "(retirements.json; counters frozen, not rewritten) - NOT selected"
+            % sid)
     for sid in TRACK_A_IDS:
+        if sid in retired_a:
+            continue
         if sid in reg:
             scens.append(reg[sid]); meta["track_a"].append(sid); seen.add(sid)
     if trackb.get("status") == "ACTIVE" and trackb.get("candidates"):
