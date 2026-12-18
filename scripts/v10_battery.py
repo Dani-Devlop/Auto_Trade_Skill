@@ -392,7 +392,7 @@ def replay_fast(s: dict, dirr: np.ndarray, stops: np.ndarray, flags: dict,
 # --------------------------------------------------------------- metrics ---
 def metrics_and_save(trades: list, s: dict, ind: dict, cost_eng: CostEngine,
                      symbol: str, scen: dict, mult: float = 1.0,
-                     save_trades: bool = True) -> dict:
+                     save_trades: bool = True, min_n_save: int = 30) -> dict:
     if not trades:
         return {"n": 0, "scenario": scen["id"], "symbol": symbol, "tf": s["tf"],
                 "session": scen["session"], "regime": scen["regime"],
@@ -462,7 +462,7 @@ def metrics_and_save(trades: list, s: dict, ind: dict, cost_eng: CostEngine,
          "avg_hold_bars": round(float(A[:, 8].mean()), 1),
          "skipped_leverage": int(A[0, 10]) if n else 0,
          "is_end": is_end}
-    if save_trades and n >= 30:
+    if save_trades and n >= min_n_save:  # v39.1 AF4: min_n_save (executor passes 1 -> per-trade ledger for every counted cell, R36)
         TRADES.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(TRADES / ("%s.npz" % scen["id"]),
                             trades=A, allow_pickle=False)

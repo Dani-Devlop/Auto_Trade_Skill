@@ -783,6 +783,9 @@ def main() -> int:
     if a.root:
         global ROOT, FWD
         ROOT = pathlib.Path(a.root); FWD = ROOT / "data" / "forward"
+    # v39.1 AF4: per-trade ledgers live on the STATE side (R36) — the battery module's
+    # TRADES default points at the code repo; retarget to the state tree at startup.
+    vb.TRADES = ROOT / "data" / "forward" / "trades"
     prereg = json.loads((ROOT / "data" / "preregistration" / "prereg_v14.json").read_text())
     fwd_start = int(prereg["forward_start_epoch_s"])
     rung = float(prereg["track_a"]["rung_frac"])
@@ -1019,7 +1022,7 @@ def main() -> int:
                     kept.append(t)
             trades = kept
             r_fwd_trades = len(trades)
-        m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=True)  # v39.1 AF4: per-trade ledger for EVERY cell (R36)
+        m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=True, min_n_save=1)  # v39.1 AF4: per-trade ledger for EVERY counted cell (R36)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
         m["forward_start_utc"] = prereg["forward_start_utc"]
