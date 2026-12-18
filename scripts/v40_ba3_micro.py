@@ -51,6 +51,25 @@ def mm(rows):
     return {k: m.get(k) for k in ("n", "wr", "pf", "exp_R", "dd_pct_at_rung")}
 
 
+def load_taker_ohlcv(symbol):
+    """Closes from the same monthly taker files (self-consistent 2024-25 price series)."""
+    import gzip as _gzip
+    ts_all, c_all = [], []
+    for y in (2024, 2025):
+        for m in range(1, 13):
+            p = ROOT / "data" / "altdata" / "taker" / ("%s_m5_%04d-%02d.csv.gz" % (symbol, y, m))
+            if not p.exists():
+                continue
+            with _gzip.open(p, "rt") as fh:
+                lines = fh.read().splitlines()[1:]
+            for ln in lines:
+                if not ln.strip():
+                    continue
+                f = ln.split(",")
+                ts_all.append(int(float(f[0]))); c_all.append(float(f[4]))
+    return {"ts": np.array(ts_all, dtype=np.int64), "c": np.array(c_all), "n": len(ts_all)}
+
+
 def nw_t(x, y, lags):
     n = len(x)
     if n < 100:
@@ -137,17 +156,19 @@ def main():
                                   "abs_t_ge_3": bool(abs(t) >= 3.0)})
             log("U1 %s lag%02d corr=%s t=%s p95=%s" % (sym, lag, round(b, 5), round(t, 3), round(p95, 3)))
 
-    # ---------------- U2 imbalance -> fwd ret ----------------
+    # ---------------- U2 imbalance -> fwd ret (SELF-CONSISTENT closes from taker files;
+    #   v40-correction: data/historical m5 covers 2026 while taker covers 2024-25 — the
+    #   original pairing was invalid (feed-mismatch class AF2); disclosed verbatim) ------
     for sym in ("BTCUSDT", "ETHUSDT"):
-        c5 = m5[sym]["c"]
-        ts5 = m5[sym]["ts"]
+        oh = load_taker_ohlcv(sym)
+        c5 = oh["c"][11:]  # align to load_taker_ratio's ts[11:] (same file set)
         tts = taker[sym]["ts"]
+        assert len(c5) == len(tts), "taker ohlcv/ratio misalignment %d vs %d" % (len(c5), len(tts))
         imb = taker[sym]["ratio"] - 0.5
         for H in (12, 48, 144):
             xs, ys = [], []
-            j0 = np.searchsorted(ts5, tts[0])
             for i, tt in enumerate(tts):
-                j = j0 + i
+                j = i  # 1:1 alignment on the same m5 grid (taker ts == ohlcv ts)
                 if j + H >= len(c5) or j < 288:
                     continue
                 fr = fwd_ret(c5, j, H)
@@ -229,7 +250,9 @@ def main():
     from math import erf
     def p2(tt):
         z = abs(tt)
-        return 2.0 * (0.5 * (1.0 + erf(z / math.sqrt(2.0))) if z < 37 else 1.0)
+        if z >= 37:
+            return 0.0
+        return 2.0 * (0.5 * (1.0 + erf(z / math.sqrt(2.0))))
     cands = [x for x in out["stage1"] if x.get("t_nw") is not None]
     for x in cands:
         x["p"] = p2(x["t_nw"])
