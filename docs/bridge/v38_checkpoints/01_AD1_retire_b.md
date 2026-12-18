@@ -85,3 +85,20 @@ copy non-blocking.
 - Re-enable requires an explicit owner word.
 
 PASS SET=0. No orders. STOP not yet — cycle continues (AD2..AD11).
+
+---
+
+## CORRECTION (appended 2026-12-18T09:0xZ, v38 AD6 — no history rewrite)
+
+The frozen B count above says n=34 (the v37 AC1 forensic snapshot, 2026-12-17T19:50Z,
+battery-engine-exact: WR 23.53% / PF 0.4441 / expR -0.3948R). ONE final B trade
+accrued BEFORE the retirement bind (08:30:29Z) and is embedded in the executor's
+per-cell aggregates. Verified from cells_v14 last rows over the 14 retired ids
+(2026-12-18T08:57Z): **frozen pool = n=35** (V10-022206=7, V10-022208=16,
+V10-022223=8, V10-026133=3, V10-026179=1, rest 0; pool totalR -21.84R in the
+executor accounting; per-trade R-series NOT stored for B — trades_file null,
+disclosed). TRACK_B_FROZEN_TRADES_FORWARD corrected 34 -> 35 (commit in AD6);
+registry retirement_record corrected verbatim. Both ledgers retained: forensic
+(battery engine, n=34) and executor forward aggregates (n=35) use different cost
+accounting and are NOT interchangeable. The earlier AD1 Telegram quoted n=34 —
+corrected here and in the AD6 report.

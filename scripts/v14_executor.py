@@ -230,7 +230,16 @@ TRACK_C_SYMS = ["XAUUSD", "XAGUSD", "CHFJPY"]
 # the research pool with track_b attribution; n verified engine-exact vs v37 AC1
 # forensic artifact docs/reports/v37/b_pool_forensic_report.md).
 TRACK_B_RETIRED_UTC = "2026-12-18T08:30:00Z"  # owner word effective (v38 received 2026-12-18T08:2xZ)
-TRACK_B_FROZEN_TRADES_FORWARD = 34            # frozen n=34, WR 23.53%, PF 0.4441 (v37 AC1, 1:1 verified)
+# CORRECTION (v38 AD6, 2026-12-18T08:57Z): frozen count = 35, NOT 34. The v37 AC1
+# forensic artifact was an n=34 snapshot (2026-12-17T19:50Z); ONE final B trade
+# accrued before the retirement bind (08:30:29Z) and is embedded in the per-cell
+# aggregates. Verified: cells_v14 last-row sum over the 14 retired B ids = 35
+# (7 with trades: 022206=7, 022208=16, 022223=8, 026133=3, 026179=1; rest 0).
+# Per-trade R-series NOT stored for B (trades_file null - disclosed); executor
+# pool aggregates: totR -21.84R (pool PF ~0.2962 via exact algebra on rounded
+# cell fields, rounding-disclosed; NOT comparable to the forensic battery-engine
+# PF 0.4441@n=34 - different cost accounting, both ledgers retained verbatim).
+TRACK_B_FROZEN_TRADES_FORWARD = 35
 
 
 def log(m):
@@ -985,10 +994,11 @@ def main() -> int:
            "track_b_retired_utc": TRACK_B_RETIRED_UTC,
            "track_b_frozen_trades_forward": TRACK_B_FROZEN_TRADES_FORWARD,
            "track_b_frozen_note": ("B pool RETIRED (owner word v38 2026-12-18): 14 cells removed "
-                                   "from executor (53->39); forward counters FROZEN at n=34 "
-                                   "(WR 23.53%, PF 0.4441 - v37 AC1 forensic, engine-exact); "
-                                   "trades remain in research ledger with track_b attribution; "
-                                   "NO new accrual"),
+                                   "from executor (53->39); forward counters FROZEN at n=35 "
+                                   "(cells_v14 aggregate sum, verified 2026-12-18T08:57Z; v37 AC1 "
+                                   "forensic snapshot was n=34 WR 23.53% PF 0.4441 - one final "
+                                   "pre-bind trade included; per-trade R-series not stored for B, "
+                                   "disclosed); NO new accrual"),
            "scenarios_meta": meta,
            "postmortems_path": "data/forward/postmortems_v14.jsonl"}
     # Track A+B pooled portfolio sim (execution constraints, paper)
