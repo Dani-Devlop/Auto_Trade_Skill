@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ATS owner dashboard v2 (v45.1)</title>
+<style>
+body{font-family:Georgia,serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#111}
+h1{font-size:1.4rem}h2{font-size:1.1rem;border-bottom:1px solid #ddd;padding-bottom:.2rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{border:1px solid #e5e5e5;padding:.35rem .5rem;text-align:left}
+th{background:#f6f6f6}
+.banner{background:#fff7ed;border:1px solid #fdba74;padding:.6rem .8rem;border-radius:4px;font-size:.9rem}
+.muted{color:#777}.num{text-align:right}
+.footer{margin-top:2rem;font-size:.8rem;color:#555;border-top:1px solid #ddd;padding-top:.5rem}
+</style></head><body>
+<h1>Auto_Trade_Skill — owner dashboard v2 (v45.1)</h1>
+<p class="muted">generated_utc 2026-12-18T18:27:00Z | HEAD-branch main | source=GitHub</p>
+<div class="banner"><b>STATUS: pass-set=0 — NO demo or live orders have ever been
+placed (R1). Shadow-demo is simulated fills only (R52). forward_demo_trades=0.
+Historical 8125655 replays NEVER summed with forward counters (never_summed).</b></div>
+
+<h2>Candidate accrual (counted forward evidence; verdict gate n&gt;=30/cell)</h2>
+<p class="muted">snapshot as-of 2026-12-18T10:29:30Z (device report; device recomputes every cycle).
+ETAs are ESTIMATE labels (observed cadence since each track's own bind) — never
+commitments (R54).</p>
+<table><tr><th>track</th><th>cells</th><th>n forward</th><th>ETA to n=30</th><th>note</th></tr>
+<tr><td>track_a</td><td>3</td><td>11</td><td>ESTIMATE 10d</td><td class='muted'>auto-REJECT pre-staged (~12-29)</td></tr><tr><td>track_e</td><td>5</td><td>5</td><td>ESTIMATE 9d</td><td class='muted'></td></tr><tr><td>track_f</td><td>5</td><td>4</td><td>ESTIMATE 9d</td><td class='muted'></td></tr><tr><td>track_g</td><td>2</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_k</td><td>2</td><td>1</td><td>ESTIMATE 27d</td><td class='muted'></td></tr><tr><td>track_h34</td><td>1</td><td>2</td><td>ESTIMATE 13d</td><td class='muted'></td></tr><tr><td>track_l2</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_m</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_n</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_p</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_r</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_t</td><td>0</td><td>0</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_t2</td><td>0</td><td>0</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_c</td><td>18</td><td>129</td><td>UNBOUND</td><td class='muted'></td></tr></table>
+
+<h2>Gate calendar (pre-staged; fire ONLY on live cross — R50)</h2>
+<table><tr><th>event</th><th>window</th></tr><tr><td>A auto-REJECT window (n&gt;=30 DD-breach, R50)</td><td>2026-12-29</td></tr><tr><td>H34 CONFIRM window (pre-staged, R50)</td><td>2026-12-30</td></tr><tr><td>F verdict window (cadence ESTIMATE)</td><td>2027-01-06</td></tr><tr><td>K verdict window (cadence ESTIMATE)</td><td>2027-01-12</td></tr><tr><td>Day-30 contingency (v44 FA8)</td><td>2027-01-11</td></tr></table>
+
+<h2>Shadow-demo (R52)</h2>
+<p>mode: <b>MOCK_SANDBOX_VALIDATION</b> | n=31 | equity 3000.00 -> <b>2978.69</b> | maxDD 0.71% | WR 0.354839 | PF 0.862068 | halted False</p>
+<svg viewBox='0 0 720 180' style='width:100%;max-width:720px'><polyline fill='none' stroke='#2563eb' stroke-width='1.5' points='0.0,19.6 22.3,2.3 35.4,20.0 36.8,37.5 48.3,55.1 97.5,72.5 185.7,55.4 203.3,72.9 203.3,90.3 210.9,56.0 236.5,73.4 284.7,90.8 293.4,108.1 293.5,125.5 298.8,142.8 353.6,108.9 358.8,126.1 461.1,143.3 465.7,160.5 466.5,177.7 489.0,143.7 518.8,109.8 518.8,75.9 521.8,93.0 645.0,58.9 655.1,76.4 659.2,93.8 676.4,59.6 703.6,50.9 712.8,68.4 720.0,51.3'/></svg>
+
+<h2>Completion rubric (GB7, R54 — evidence-backed)</h2>
+<p>pre <b>53.0%</b> -> post <b>72.0%</b> | target band 60-74% | owner words:
+TARGET 60-74%</p>
+<table><tr><th>component</th><th>weight</th><th>pre</th><th>post</th><th>pending items</th></tr>
+<tr><td>infra durable+supervised (rebuild deployed+verified)</td><td>10</td><td>40%</td><td>40%</td><td class='muted'>OWNER DEPLOY (GB8 runbook committed but not executed — sandbox SSH egress-blocked R51; no device verification of supervisord units/sshd/GitHub-at-boot)</td></tr><tr><td>data-integrity+regression</td><td>10</td><td>80%</td><td>80%</td><td class='muted'>device-side selfcheck run (verify on rebuilt container — GB8)</td></tr><tr><td>candidate-surface (&gt;=8 genuine-edge enqueued)</td><td>15</td><td>100%</td><td>100%</td><td class='muted'>none</td></tr><tr><td>forward-evidence pipeline (accrual+sequential+auto-fire+gate-actions)</td><td>15</td><td>80%</td><td>80%</td><td class='muted'>post-rebuild soak + device verify of the new children (shadow/kill_switch/reconcile) — GB8</td></tr><tr><td>promotion pipeline (auto-dossier+proposal)</td><td>10</td><td>60%</td><td>80%</td><td class='muted'>no live confirm event yet — the fill path is proven by rehearsal/sandbox only</td></tr><tr><td>demo-execution proven (shadow track record)</td><td>15</td><td>0%</td><td>33%</td><td class='muted'>REAL-DEMO sustained record (&gt;=24h or &gt;=50 FORWARD_SIGNAL fills on REAL broker demo quotes) — PENDING_DEVICE_RUN (GB8 deploy); NOT claimed; sandbox cannot sustain wall-clock 24h — honest limitation</td></tr><tr><td>live-readiness package (risk/capital/kill/recon/DR/monitor/runbooks)</td><td>15</td><td>20%</td><td>80%</td><td class='muted'>device fire-drill (KILL file -&gt; alert -&gt; executor halt -&gt; clear) — PENDING_DEVICE_RUN; first device reconcile cycle</td></tr><tr><td>owner product (dashboard v2+playbook v5+briefs)</td><td>10</td><td>50%</td><td>80%</td><td class='muted'>device-side dashboard refresh wiring (regenerate on deploy) — GB8</td></tr></table>
+
+<h2>Owner words currently authorized (v45.1)</h2>
+<p>DEPLOY REBUILD (owner) ; KEEP BAR ; CONTINUE ACCRUAL ; GATE EVENTS AUTO ;
+DEMO READINESS ; AUTHORIZE SHADOW-DEMO ; AUTHORIZE LIVE-READINESS PACKAGE ;
+AUTHORIZE CANDIDATE EXPANSION ; AUTHORIZE PORTFOLIO ; AUTHORIZE OWNER PRODUCT ;
+TARGET 60-74%. (CONNECT MT5 / CONNECT LIVE / AUTONOMOUS remain gated by
+pass-set&gt;0 — currently 0.)</p>
+
+<div class="footer">Honesty contract: no fabricated metrics; every number traces
+to a committed artifact; failures documented verbatim; no bar lowering (R10);
+no auto-promotion (R25); no orders (R1/R52); BUILD-ONLY live-readiness (R53).
+This page is generated from committed JSON only — regenerate on device after
+the GB8 rebuild deploy for live numbers.</div>
+</body></html>
