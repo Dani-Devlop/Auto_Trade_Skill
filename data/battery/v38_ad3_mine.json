@@ -1,0 +1,365 @@
+{
+ "generated_utc": "2026-12-18T08:49:06Z",
+ "mission": "AD3 NEW MINING (owner words NEW MINING)",
+ "n_declared": 8,
+ "family_frozen_before_eval": true,
+ "battery_selection_rule": "top-2 by committed v10_stage3 PF among n>=200, pass_bar==False, family not used in any track or prior trial family; scen = first registered id",
+ "battery_eligible_rows": [
+  {
+   "family_id": "ewmac_set__p0__R3__short__D1BIAS",
+   "pf": 1.9784,
+   "n": 226,
+   "exp_R": 0.6381,
+   "dd_pct": 17.33,
+   "regimes": 2,
+   "symbols": 1,
+   "scen_id": "V10-005457"
+  },
+  {
+   "family_id": "sr_test_hold__p0__be1r_t__long",
+   "pf": 1.8813,
+   "n": 222,
+   "exp_R": 1.3185,
+   "dd_pct": 61.4,
+   "regimes": 3,
+   "symbols": 1,
+   "scen_id": "V10-022475"
+  },
+  {
+   "family_id": "donchian_adapt__p0__R3__short__D1BIAS",
+   "pf": 1.7987,
+   "n": 424,
+   "exp_R": 0.4535,
+   "dd_pct": 26.88,
+   "regimes": 3,
+   "symbols": 1,
+   "scen_id": "V10-003392"
+  },
+  {
+   "family_id": "pullback_ma__p0__be1r_t__short",
+   "pf": 1.7151,
+   "n": 360,
+   "exp_R": 0.9801,
+   "dd_pct": 42.29,
+   "regimes": 2,
+   "symbols": 1,
+   "scen_id": "V10-017629"
+  },
+  {
+   "family_id": "breakout_donchian__p1__mm__long",
+   "pf": 1.6797,
+   "n": 725,
+   "exp_R": 0.3649,
+   "dd_pct": 21.38,
+   "regimes": 3,
+   "symbols": 1,
+   "scen_id": "V10-001595"
+  },
+  {
+   "family_id": "breakout_donchian__p1__R3__short",
+   "pf": 1.6795,
+   "n": 209,
+   "exp_R": 0.4164,
+   "dd_pct": 18.32,
+   "regimes": 3,
+   "symbols": 1,
+   "scen_id": "V10-001531"
+  },
+  {
+   "family_id": "pullback_ma__p1__be1r_t__short",
+   "pf": 1.672,
+   "n": 277,
+   "exp_R": 0.9693,
+   "dd_pct": 37.85,
+   "regimes": 2,
+   "symbols": 1,
+   "scen_id": "V10-017951"
+  },
+  {
+   "family_id": "double_bb__p1__be1r_t__long",
+   "pf": 1.6511,
+   "n": 1567,
+   "exp_R": 0.3182,
+   "dd_pct": 39.1,
+   "regimes": 3,
+   "symbols": 1,
+   "scen_id": "V10-004543"
+  },
+  {
+   "family_id": "ewmac_set__p0__R3__long",
+   "pf": 1.5945,
+   "n": 3069,
+   "exp_R": 0.395,
+   "dd_pct": 74.56,
+   "regimes": 3,
+   "symbols": 1,
+   "scen_id": "V10-005200"
+  },
+  {
+   "family_id": "ewmac_set__p0__R3__long__D1BIAS",
+   "pf": 1.5897,
+   "n": 7770,
+   "exp_R": 0.393,
+   "dd_pct": 98.31,
+   "regimes": 3,
+   "symbols": 1,
+   "scen_id": "V10-005330"
+  }
+ ],
+ "gate_frozen": "P1 n>=50 | P2 pf>=1.5 AND pf>=1.2*base | P3 cost2x pf>=1.5 AND expR>0 | P4 shuffle.pf<filt.pf AND p_t<=0.05 | P5 BH (alpha .05, this family); battery class: n>=200 AND pf>=1.5 AND dd<=15 AND regimes>=2 (P2b) instead of P2-relative",
+ "shuffle_seed": 1234,
+ "used_scen_exclusion_n": 53,
+ "trials": [
+  {
+   "id": "O1",
+   "class": "battery",
+   "base": "V10-005457",
+   "error": "RuntimeError: series missing for V10-005457"
+  },
+  {
+   "id": "O2",
+   "class": "battery",
+   "base": "V10-022475",
+   "base_symbol": "SPXUSD",
+   "base_tf": "h4",
+   "base_oos": {
+    "n": 53,
+    "wr": 0.6226,
+    "pf": 1.6813,
+    "exp_R": 0.8985,
+    "dd_pct_at_rung": 3.11
+   },
+   "battery_row": {
+    "family_id": "sr_test_hold__p0__be1r_t__long",
+    "pf": 1.8813,
+    "n": 222,
+    "regimes": 3,
+    "symbols": 1
+   },
+   "filt_oos": {
+    "n": 53,
+    "wr": 0.6226,
+    "pf": 1.6813,
+    "exp_R": 0.8985,
+    "dd_pct_at_rung": 3.11
+   },
+   "pvalue_t": 0.087998,
+   "legs": {
+    "cost2x": {
+     "n": 53,
+     "wr": 0.6226,
+     "pf": 1.5476,
+     "exp_R": 0.7525,
+     "dd_pct_at_rung": 3.21
+    },
+    "shuffle": {
+     "n": 53,
+     "wr": 0.6226,
+     "pf": 1.6813,
+     "exp_R": 0.8985,
+     "dd_pct_at_rung": 3.11
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": false
+  },
+  {
+   "id": "O3",
+   "class": "regime",
+   "base": "V10-002209",
+   "base_symbol": "XAUUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.3553,
+    "exp_R": 0.9283,
+    "dd_pct_at_rung": 1.44
+   },
+   "filt_oos": {
+    "n": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "dd_pct_at_rung": null
+   },
+   "legs": {},
+   "gate_pass": false
+  },
+  {
+   "id": "O4",
+   "class": "regime",
+   "base": "V10-024378",
+   "base_symbol": "XAGUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 301,
+    "wr": 0.6445,
+    "pf": 4.4593,
+    "exp_R": 1.2347,
+    "dd_pct_at_rung": 2.81
+   },
+   "filt_oos": {
+    "n": 5,
+    "wr": 0.8,
+    "pf": 11.6532,
+    "exp_R": 2.1763,
+    "dd_pct_at_rung": 0.1
+   },
+   "legs": {},
+   "gate_pass": false
+  },
+  {
+   "id": "O5",
+   "class": "altdata",
+   "base": "V10-017850",
+   "base_symbol": "XAGUSD",
+   "base_tf": "h4",
+   "base_oos": {
+    "n": 121,
+    "wr": 0.8099,
+    "pf": 4.999,
+    "exp_R": 3.3507,
+    "dd_pct_at_rung": 7.99
+   },
+   "filt_oos": {
+    "n": 121,
+    "wr": 0.8099,
+    "pf": 4.999,
+    "exp_R": 3.3507,
+    "dd_pct_at_rung": 7.99
+   },
+   "pvalue_t": 0.0,
+   "legs": {
+    "cost2x": {
+     "n": 121,
+     "wr": 0.7851,
+     "pf": 4.6811,
+     "exp_R": 3.21,
+     "dd_pct_at_rung": 8.16
+    },
+    "shuffle": {
+     "n": 121,
+     "wr": 0.8099,
+     "pf": 4.999,
+     "exp_R": 3.3507,
+     "dd_pct_at_rung": 7.99
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  },
+  {
+   "id": "O6",
+   "class": "altdata",
+   "base": "V10-005713",
+   "base_symbol": "XAUUSD",
+   "base_tf": "h4",
+   "base_oos": {
+    "n": 102,
+    "wr": 0.6961,
+    "pf": 6.7628,
+    "exp_R": 1.7724,
+    "dd_pct_at_rung": 1.51
+   },
+   "filt_oos": {
+    "n": 0,
+    "wr": null,
+    "pf": null,
+    "exp_R": null,
+    "dd_pct_at_rung": null
+   },
+   "legs": {},
+   "gate_pass": false
+  },
+  {
+   "id": "O7",
+   "class": "metalabel_transfer",
+   "base": "V10-002209",
+   "base_symbol": "XAUUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.3553,
+    "exp_R": 0.9283,
+    "dd_pct_at_rung": 1.44
+   },
+   "theta_pinned": 0.55,
+   "transfer_note": "mu/sd/w fit on pullback_ma m15 XAUUSD train rows (v32); applied verbatim to XAUUSD m30 frame; NO refit (zero new params)",
+   "filt_oos": {
+    "n": 47,
+    "wr": 0.617,
+    "pf": 3.2884,
+    "exp_R": 1.1887,
+    "dd_pct_at_rung": 0.79
+   },
+   "pvalue_t": 0.001989,
+   "legs": {
+    "cost2x": {
+     "n": 47,
+     "wr": 0.617,
+     "pf": 3.1826,
+     "exp_R": 1.1598,
+     "dd_pct_at_rung": 0.82
+    },
+    "shuffle": {
+     "n": 47,
+     "wr": 0.6596,
+     "pf": 3.2013,
+     "exp_R": 1.2559,
+     "dd_pct_at_rung": 0.99
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  },
+  {
+   "id": "O8",
+   "class": "multitf_level",
+   "base": "V10-002209",
+   "base_symbol": "XAUUSD",
+   "base_tf": "m30",
+   "base_oos": {
+    "n": 63,
+    "wr": 0.5714,
+    "pf": 2.3553,
+    "exp_R": 0.9283,
+    "dd_pct_at_rung": 1.44
+   },
+   "filt_oos": {
+    "n": 60,
+    "wr": 0.5833,
+    "pf": 2.6951,
+    "exp_R": 1.0401,
+    "dd_pct_at_rung": 0.81
+   },
+   "pvalue_t": 0.002776,
+   "legs": {
+    "cost2x": {
+     "n": 60,
+     "wr": 0.5833,
+     "pf": 2.6097,
+     "exp_R": 1.0092,
+     "dd_pct_at_rung": 0.85
+    },
+    "shuffle": {
+     "n": 60,
+     "wr": 0.5667,
+     "pf": 2.2181,
+     "exp_R": 0.866,
+     "dd_pct_at_rung": 1.85
+    }
+   },
+   "gate_pass": false,
+   "bh_reject": true
+  }
+ ],
+ "survivors": [],
+ "track_map": {},
+ "bh": {
+  "n_tests": 4,
+  "bh_rejected_rank": 3
+ },
+ "n_survivors": 0
+}
