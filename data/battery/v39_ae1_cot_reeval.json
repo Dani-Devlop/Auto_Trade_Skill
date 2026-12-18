@@ -1,0 +1,196 @@
+{
+ "generated_utc": "2026-12-18T09:31:19Z",
+ "mission": "v39.1 AE1 COT-corrected re-eval (R33, owner word RE-EVAL COT CORRECTED)",
+ "stale_panel": {
+  "path": "/home/z/my-project/repo-work/Auto_Trade_Skill/data/universe/cot_history_v10.json",
+  "sha16": "cfba9308667c7338",
+  "note": "battery panel as v36/v38 ran it; XAG/XAU end 2025-12-30"
+ },
+ "fresh_panel": {
+  "path": "/home/z/my-project/repo-work/Auto_Trade_Skill/data/forward/cot/cot_merged_v10.json",
+  "sha16": "70d7844e8e87331d",
+  "note": "v37-corrected forward merge; XAG 166 rows, XAU 210 rows -> 2026-12-14"
+ },
+ "panel_overlap_proof": {
+  "XAG": {
+   "stale_rows": 105,
+   "fresh_rows": 166,
+   "stale_last": "2025-12-30",
+   "fresh_last": "2026-12-14",
+   "overlap_rows": 105,
+   "overlap_mismatch": 0,
+   "fresh_only_rows": 50,
+   "fresh_only_first": "2026-01-06",
+   "fresh_only_last": "2026-12-14"
+  },
+  "XAU": {
+   "stale_rows": 105,
+   "fresh_rows": 210,
+   "stale_last": "2025-12-30",
+   "fresh_last": "2026-12-14",
+   "overlap_rows": 105,
+   "overlap_mismatch": 0,
+   "fresh_only_rows": 50,
+   "fresh_only_first": "2026-01-06",
+   "fresh_only_last": "2026-12-14"
+  }
+ },
+ "targets": [
+  {
+   "trial": "M7/TrackN",
+   "base": "V10-024378",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "ref_stale_prereg": {
+    "n": 110,
+    "wr": 0.7182,
+    "pf": 5.3889,
+    "exp_R": 1.2828,
+    "dd_pct_at_rung": 1.55
+   },
+   "stale_leg": {
+    "cot_sha16": "cfba9308667c7338",
+    "base_oos": {
+     "n": 301,
+     "wr": 0.6445,
+     "pf": 4.4593,
+     "exp_R": 1.2347,
+     "dd_pct_at_rung": 2.81
+    },
+    "cgate_oos": {
+     "n": 110,
+     "wr": 0.7182,
+     "pf": 5.3889,
+     "exp_R": 1.2828,
+     "dd_pct_at_rung": 1.55
+    },
+    "cgate_dropped": 191,
+    "cgate_missing_contract": 0
+   },
+   "fresh_leg": {
+    "cot_sha16": "70d7844e8e87331d",
+    "base_oos": {
+     "n": 301,
+     "wr": 0.6445,
+     "pf": 4.4593,
+     "exp_R": 1.2347,
+     "dd_pct_at_rung": 2.81
+    },
+    "cgate_oos": {
+     "n": 110,
+     "wr": 0.7182,
+     "pf": 5.3889,
+     "exp_R": 1.2828,
+     "dd_pct_at_rung": 1.55
+    },
+    "cgate_dropped": 191,
+    "cgate_missing_contract": 0
+   },
+   "delta_fresh_minus_stale": {
+    "n": 0,
+    "pf": 0.0,
+    "wr": 0.0,
+    "exp_R": 0.0
+   },
+   "reproduced_prereg": true,
+   "newly_passing": false,
+   "passes_gate_on_fresh": true,
+   "registration_status": "ALREADY_REGISTERED_AND_FORWARD_ACCRUING (Track N, enqueued v36, CGATE cell TRACKN-001-COT-XAGUSD; gate re-eval on fresh panel gives the identical pass - NOT newly passing, no action)"
+  },
+  {
+   "trial": "O5",
+   "base": "V10-017850",
+   "symbol": "XAGUSD",
+   "tf": "h4",
+   "ref_stale_prereg": {
+    "n": 121,
+    "wr": 0.8099,
+    "pf": 4.999,
+    "exp_R": 3.3507,
+    "dd_pct_at_rung": 7.99
+   },
+   "stale_leg": {
+    "cot_sha16": "cfba9308667c7338",
+    "base_oos": {
+     "n": 121,
+     "wr": 0.8099,
+     "pf": 4.999,
+     "exp_R": 3.3507,
+     "dd_pct_at_rung": 7.99
+    },
+    "cgate_oos": {
+     "n": 121,
+     "wr": 0.8099,
+     "pf": 4.999,
+     "exp_R": 3.3507,
+     "dd_pct_at_rung": 7.99
+    },
+    "cgate_dropped": 0,
+    "cgate_missing_contract": 0
+   },
+   "fresh_leg": {
+    "cot_sha16": "70d7844e8e87331d",
+    "base_oos": {
+     "n": 121,
+     "wr": 0.8099,
+     "pf": 4.999,
+     "exp_R": 3.3507,
+     "dd_pct_at_rung": 7.99
+    },
+    "cgate_oos": {
+     "n": 121,
+     "wr": 0.8099,
+     "pf": 4.999,
+     "exp_R": 3.3507,
+     "dd_pct_at_rung": 7.99
+    },
+    "cgate_dropped": 0,
+    "cgate_missing_contract": 0
+   },
+   "delta_fresh_minus_stale": {
+    "n": 0,
+    "pf": 0.0,
+    "wr": 0.0,
+    "exp_R": 0.0
+   },
+   "reproduced_prereg": true,
+   "newly_passing": false,
+   "passes_gate_on_fresh": false,
+   "registration_status": "NOT_REGISTERED - gate_pass remains FALSE (fails filt>=1.2*base leg; identical verdict on fresh panel - no action)"
+  }
+ ],
+ "probe_2026": {
+  "status": "INFORMATIONAL_ONLY_NO_VERDICT",
+  "window": [
+   "ts,o,h,l,c,v",
+   null
+  ],
+  "bars": 1720,
+  "base_trades": 44,
+  "base_mm": {
+   "n": 44,
+   "wr": 0.1818,
+   "pf": 0.3169,
+   "exp_R": -0.5117,
+   "dd_pct_at_rung": 2.34
+  },
+  "cgate_kept": 0,
+  "cgate_dropped": 44,
+  "cgate_missing_contract": 0,
+  "cgate_mm": {
+   "n": 0,
+   "wr": null,
+   "pf": null,
+   "exp_R": null,
+   "dd_pct_at_rung": null
+  }
+ },
+ "out_of_scope_evidence": {
+  "H34": "docs/preregistration/trackH34_regimealloc_v34.md - overlay is ADX<25 regime divergence; no COT/CGATE reference in file (verified by grep this session)",
+  "I34": "docs/preregistration/trackI34_altdata_v34.md - funding-extreme + taker-ratio filters; no COT/CGATE reference (verified by grep this session)",
+  "trackd_grid_v25": "DISCARDED grid, not live, not prereg'd-forward; replay window 2024-25 -> unaffected by recency extension (overlap identical)",
+  "prereg_v13": "CGATE rows belong to retired/discard families (B retired v38; no CGATE cell in executor 39-scenario composition)"
+ },
+ "conclusion": "delta_zero_on_replay_window=True; prereg_reproduction=True; newly_passing=none; mechanism: stale-vs-fresh panels are VALUE-IDENTICAL on the shared 2024-01..2025-12 span (overlap proof) and the replay bars end 2025-12, so the fresh rows (2026 span) cannot change any replayed trade; the fresh panel's 2026 recency affects FORWARD CGATE gating only (Track N live, XAG) \u2014 already using fresh supply since v37; battery panel synced to fresh values in this phase (AE1 deliverable, data/universe/cot_history_v10.json) so future 2026-span replays gate correctly; NO new pre-reg/enqueue from this re-eval (disclosed: probe_2026 is informational, n<30, no verdict).",
+ "runtime_s": 0.6
+}
