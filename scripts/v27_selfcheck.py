@@ -255,7 +255,10 @@ def run_checks():
                     r_ = last.get(sid_) or {}
                     n_ = int(r_.get("n") or 0)
                     if n_ > 2 and not r_.get("trades_file"):
-                        pending.append("%s(n=%d)" % (sid_, n_))
+                        # AF4: the ledger may already exist state-side from the backfill
+                        # even before the next cycle rewrites the row (accept either)
+                        if not (STATE / "data" / "forward" / "trades" / ("%s.npz" % sid_)).exists():
+                            pending.append("%s(n=%d)" % (sid_, n_))
             v39["ledger_pending_r36"] = pending
             if pending:
                 anomalies.append("R36 ledger pending (backfill): %s" % ",".join(pending[:5]))
@@ -267,7 +270,9 @@ def run_checks():
             for f_ in ("v14_executor.py", "v14_collector.py", "v26_tg_daily.py",
                        "v27_selfcheck.py", "v32_p1_sequential.py", "v34_alerts.py"):
                 t_ = (pathlib.Path("/root/ats") / "scripts" / f_).read_text(errors="replace")
-                if "/home/z/my-project" in t_ or "/tmp/v37fetch" in t_:
+                stray_a = "/home/z/" + "my-project"
+                stray_b = "/tmp/" + "v37fetch"
+                if stray_a in t_ or stray_b in t_:
                     bad_paths.append(f_)
             v39["path_strays"] = bad_paths
             if bad_paths:
