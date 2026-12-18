@@ -60,7 +60,7 @@ def nw_mean_t(x, lags=8):
 
 def p2(tt):
     z = abs(tt)
-    return 2.0 * (0.5 * (1.0 + math.erf(z / math.sqrt(2.0))) if z < 37 else 1.0)
+    return math.erfc(z / math.sqrt(2.0)) if z < 37 else 0.0  # two-sided p (was CDF — bug fix)
 
 
 def main():
