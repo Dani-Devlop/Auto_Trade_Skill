@@ -1,0 +1,31 @@
+{
+  "phase": "v41.1 (3F.1) CA2",
+  "generated_utc": "2026-12-18T14:40:00Z",
+  "title": "Track U — A-pullback strong-trend-only (regime-conditional re-entry of the failed A cell)",
+  "owner_authorization": "AUTHORIZE REGIME-CONDITIONAL U (owner message v41.1, 2026-12-18). CA2: NEW pre-reg \"A-pullback strong-trend-only\" (ADX/MA-slope gate from atlas) as Track U; gate+BH-FDR+shuffle; enqueue if pass (fixes A failure, higher expectancy).",
+  "motivation_disclosed_before_eval": "v40 BA2 regime atlas (committed artifact data/battery/v40_ba2_atlas.json): the SAME family (pullback_ma__p1__be1r_t__long) on V10-017853 (XAUUSD m15) has historical IS+OOS PF 0.7803 (n=317) in the atlas quiet regime vs 2.3415 (trend) and 3.3080 (strong-trend); expR -0.3055 quiet vs +0.8153/+1.6842. The forward A cell's DD-breach (n=11, expR -1.96R, auto-REJECT pre-declared v39.1) is regime-structural per BA9. Track U tests the DETERMINISTIC CAUSAL PROXY of the atlas trend/strong states, NOT the GMM state itself.",
+  "design_choices_frozen_before_eval": [
+    "BASE: registry cell V10-017853 (XAUUSD m15 pullback_ma__p1__be1r_t__long, session kill_ny, regime all, intel_gate none) copied VERBATIM except the entry gate (R15: entry-side only, exits unchanged).",
+    "GATE: keep an entry iff the ENGINE's Wilder ADX14 on the base m15 series at the entry bar is >= THRESH (finite; NaN dropped, conservative — Track M precedent ind[\"adx14\"]; same classification machinery as Tracks G/H34/M). Bar alignment: searchsorted(side='right')-1 on the entry ts (bar-exact; identical to Track M's alignment for bar-exact ts).",
+    "WHY ADX THRESHOLD (not the GMM atlas state): ADX14 is the atlas's regime-defining feature family member, is already engine-native (forward-computable every cycle with zero new pipeline), and yields a deterministic pre-declarable grid. Scoring the full GMM state forward would be a NEW heavier pipeline — declined for this pre-reg; disclosed.",
+    "DECLARED FAMILY (3 trials, N=3): THRESH in {25, 30, 35}. Frozen rationale from the committed atlas (h1 ADX means: quiet 19.0 / trend 29.8 / strong 46.1): 25 ~ below trend mean (separates quiet), 30 ~ trend mean, 35 ~ between trend and strong. Nested gates (ADX>=35 subset of >=30 subset of >=25).",
+    "SELECTION RULE (pre-declared): at most ONE threshold is enqueued = the SMALLEST passing threshold (nested-gate dedup; AE4 one-cell-per-family precedent; smallest threshold maximizes forward cadence).",
+    "EVAL SET: OOS rows only (v35_ab1_walkforward.registry_rows, oos flag r[13]==1; IS_FRAC 0.75, EMBARGO 48 — the machinery every prior gate used). IS rows shown for transparency ONLY, never gating.",
+    "GATE LEGS (verbatim v36 L2/M/N + v40 BA1 Track T construction): filt OOS n>=50; filt PF>=1.5; filt PF>=1.2 x base OOS PF (base recomputed from the same rows, disclosed); dd_pct_at_rung<=15.0 at rung 0.001 (g1 RUNG); cost-2x leg PF>=1.5 AND expR>0 (g1.rerow_cost, engine CostEngine); shuffle leg: random same-count subset of base OOS rows (numpy default_rng seed 1234, single permutation as in BA1) must have PF < filt PF; pvalue_t (g1.pvalue_t, two-sided, NW-corrected) <= 0.05.",
+    "MULTIPLE TESTING: BH-FDR within the declared 3-trial family, alpha 0.05 (same rank procedure as BA1).",
+    "ENQUEUE MAPPING (only if a threshold passes gate+BH): Track U id TRACKU-001-ADX<THRESH>-XAUUSD; executor scenario = registry V10-017853 copied verbatim + entry filter ind[\"adx14\"] >= THRESH (NaN dropped); own forward_start UNBOUND (count 0) until first post-patch cycle observed verbatim in executor.log then committed (lesson-26 TWO-DEPLOY bind, Track E/F/G/K/H34/L2/M/N/P/R/T precedent); own counters namespace track_u_*; FULL B6 bar + n>=30/cell verdict gate + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with the historical 8,125,655; entry-side only (R15); no orders (R1); no promotion (R25).",
+    "HONEST OUTCOMES: if NO threshold passes -> NO Track U enqueue, honest zero recorded verbatim in the checkpoint (the atlas motivates but does not guarantee; pre-registration exists to allow a clean negative)."
+  ],
+  "eval": {
+    "script": "scripts/v41_ca2_track_u.py",
+    "artifact": "data/battery/v41_ca2_track_u.json",
+    "shuffle_seed": 1234,
+    "base_id": "V10-017853",
+    "thresholds": [25, 30, 35],
+    "oos_flag_index": 13,
+    "pnl_index": 7,
+    "ts_index": 0,
+    "side_index": 1
+  },
+  "rules": ["R1 no orders", "R10 no retroactive edit of this prereg", "R13 new hyp = NEW prereg (this file)", "R15 entry-side only", "R25 no auto-promotion", "R45 enqueue only if gate+BH pass AND forward-feature-computable (ADX14 is engine-native: forward-computable)"]
+}
