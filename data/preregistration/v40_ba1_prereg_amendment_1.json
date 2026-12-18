@@ -1,0 +1,9 @@
+{
+  "amendment_utc": "2026-12-18T13:30:00Z",
+  "amends": "v40_ba1_prereg.json (sha16 6f1a1100fe92c601)",
+  "trigger": "CostEngine coverage gap found at runtime BEFORE any crypto-panel result was computed (KeyError APTUSDT in trade_cost_frac). FX/metals panel results were already computed at amendment time; crypto panel results were NOT seen (R10 respected: amendment committed before affected results).",
+  "rule_added": "cost_fallback_unmapped_crypto: symbols absent from CostEngine.per_symbol and crypto tiers get the t1_alt tier cost config (2*taker_per_side + 2*slip_per_side), applied uniformly to BOTH legs of every crypto-panel pair; usage disclosed in the output JSON (n_legs_fallback).",
+  "symbols_fallback": ["APTUSDT", "BCHUSDT", "LTCUSDT", "NEARUSDT", "PEPEUSDT", "SUIUSDT", "TONUSDT", "TRXUSDT", "BONKUSDT", "FLOKIUSDT", "SHIBUSDT", "WIFUSDT"],
+  "impact_scope": "Track S crypto panel (research-only) and Matrix D2 crypto panel cost-free (D2 has no costs). Track T unaffected (BTC/ETH are t1_core).",
+  "no_other_change": true
+}
