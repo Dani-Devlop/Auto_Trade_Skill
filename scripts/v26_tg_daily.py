@@ -125,6 +125,8 @@ def main() -> int:
     tl_ids = counters.get("scenarios_meta", {}).get("track_l2", [])  # v36 AC1
     tm_ids = counters.get("scenarios_meta", {}).get("track_m", [])  # v36 AC2
     tn_ids = counters.get("scenarios_meta", {}).get("track_n", [])  # v36 AC2
+    tp_ids = counters.get("scenarios_meta", {}).get("track_p", [])  # v39 AE4
+    tr_ids = counters.get("scenarios_meta", {}).get("track_r", [])  # v39 AE4
     th_ids = counters.get("scenarios_meta", {}).get("track_h34", [])  # v34.1 Z2
     ta_n = sum(int(cells.get(s, {}).get("n") or 0) for s in ta_ids)
     tb_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tb_ids)
@@ -136,6 +138,8 @@ def main() -> int:
     tm_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tm_ids)  # v36 AC2
     tn_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tn_ids)  # v36 AC2
     th_n = sum(int(cells.get(s, {}).get("n") or 0) for s in th_ids)  # v34.1 Z2
+    tp_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tp_ids)  # v39 AE4
+    tr_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tr_ids)  # v39 AE4
     fwd_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in ta_ids + tb_ids)
     f_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in tf_ids)
 
@@ -163,6 +167,9 @@ def main() -> int:
         "Track M cells n=%d (own start %s, range-ADX ADX<20 frozen, v36 AC2) | Track N cells n=%d (own start %s, COT z-gate CGATE, v36 AC2)"
         % (tm_n, counters.get("track_m_bound_utc") or "UNBOUND",
            tn_n, counters.get("track_n_bound_utc") or "UNBOUND"),
+        "Track P cells n=%d (own start %s, XAG h1 24h-ret filter, v39 AE4) | Track R cells n=%d (own start %s, XAU h1 24h-ret filter, v39 AE4) | Track Q research-only (UPX data unavailable)"
+        % (tp_n, counters.get("track_p_bound_utc") or "UNBOUND",
+           tr_n, counters.get("track_r_bound_utc") or "UNBOUND"),
         "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"
         % (counters.get("forward_paper_trades", 0), counters.get("research_trades", 0)),
         "Track A projection to n200: %s" % project_n200(ta_n, age_s),

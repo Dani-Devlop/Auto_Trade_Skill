@@ -215,6 +215,32 @@ TRACK_M_FWD_START = (calendar.timegm(time.strptime(TRACK_M_FORWARD_START_UTC, "%
                      if TRACK_M_FORWARD_START_UTC else None)
 TRACK_N_BASE_ID = "V10-024378"
 TRACK_N_IDS = ["TRACKN-001-COT-XAGUSD"]
+
+# v39.1 AE4 ENQUEUE TRACK P + TRACK R (owner word NEW-FEATURE MINING, 2026-12-18; terms per
+# docs/preregistration/trackP_leadlag_xau_v39.md + trackR_leadlag_xag_v39.md; survivors of the
+# FROZEN pre-registration data/preregistration/v39_mining_prereg.json sha16
+# ab0661bac577e3e2: F2-V10-017853-k24 filt n=131 PF 1.9357 (XAG h1 24h-ret trend alignment
+# on V10-017853) and F1-V10-017850-k24 filt n=76 PF 16.3527 (XAU h1 24h-ret trend alignment
+# on V10-017850). Deterministic entry-side filters, NO learned weights, exits unchanged
+# (R15). Track Q survivor (F3 UPX-inverse) NOT enqueued: forward feature unavailable
+# (EURUSD/GBPUSD/USDCAD/USDCHF h1 not in collector universe) - research-only, disclosed.
+# Own forward_start: UNBOUND (count 0) until the first executor cycle after this patch is
+# observed verbatim in executor.log (lesson-26 mechanical bind). Never retroactive; never
+# summed with the historical 8,125,655 replays; FULL B6 bar + n>=30/cell verdict gate +
+# C3 PBO-aware gate + R14 rider UNCHANGED.
+TRACK_P_IDS = ["TRACKP-001-LL2-XAUUSD"]
+TRACK_P_BASE_ID = "V10-017853"
+TRACK_R_IDS = ["TRACKR-001-LL2-XAGUSD"]
+TRACK_R_BASE_ID = "V10-017850"
+TRACK_P_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed (lesson-26)
+TRACK_R_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed (lesson-26)
+TRACK_P_FWD_START = (calendar.timegm(time.strptime(TRACK_P_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_P_FORWARD_START_UTC else None)
+TRACK_R_FWD_START = (calendar.timegm(time.strptime(TRACK_R_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_R_FORWARD_START_UTC else None)
+TRACK_PR_LL_K_BARS = 24  # pre-registered k=24 (v39 mining prereg F1/F2 survivors)
+_TRACK_PR_H1_CACHE: dict = {}  # per-cycle h1 feature cache (perf only; values identical)
+
 TRACK_N_FORWARD_START_UTC = "2026-12-17T21:52:16Z"  # v36 AC2 bind: same first post-patch cycle 21:52:16Z (lesson-26 mechanical bind, M/N shared bind ts)
 TRACK_N_FWD_START = (calendar.timegm(time.strptime(TRACK_N_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_N_FORWARD_START_UTC else None)
@@ -533,6 +559,44 @@ def _track_m_scenarios() -> list[dict]:
     return out
 
 
+
+def _track_pr_feature_ret(feature_sym: str, ts_in: int) -> float | None:
+    """v39.1 AE4 Track P/R feature: h1 return over the pre-registered k=24 bars at/before
+    the entry bar ts, computed EXACTLY like the mining harness (bisect_right-1 = the h1
+    bar whose ts <= entry bar ts; same bar-close convention as the engine's Track G f4).
+    Missing/insufficient h1 -> None (entry dropped, structural, disclosed)."""
+    global _TRACK_PR_H1_CACHE
+    if feature_sym not in _TRACK_PR_H1_CACHE:
+        _TRACK_PR_H1_CACHE[feature_sym] = load_forward_series(feature_sym, "h1", 0, 2000)
+    h1 = _TRACK_PR_H1_CACHE[feature_sym]
+    if h1 is None or h1["n"] < TRACK_PR_LL_K_BARS + 2:
+        return None
+    j = int(np.searchsorted(h1["ts"], ts_in))
+    j = min(j, h1["n"] - 1)
+    i = j - TRACK_PR_LL_K_BARS
+    if i < 0:
+        return None
+    c0, c1 = float(h1["c"][i]), float(h1["c"][j])
+    if c0 == 0:
+        return None
+    return float(c1 / c0 - 1.0)
+
+
+def _track_p_r_scenarios() -> list[dict]:
+    """v39.1 AE4: registry base copied VERBATIM with ONLY the id changed (R15)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for ids, base_id in ((TRACK_P_IDS, TRACK_P_BASE_ID), (TRACK_R_IDS, TRACK_R_BASE_ID)):
+        base = reg.get(base_id)
+        if base is None:
+            log("TRACK P/R base %s MISSING from registry - cell skipped (verbatim)" % base_id)
+            continue
+        scen = dict(base)
+        scen["id"] = ids[0]
+        out.append(scen)
+    return out
+
+
 def _track_n_scenarios() -> list[dict]:
     """v36 AC2: Track N scenario = registry entry of V10-024378 copied VERBATIM with
     ONLY the id changed AND intel_gate none -> CGATE (trackN_cot_xag_v36.md; the CGATE
@@ -580,7 +644,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     TRACK_C_FAMS). `trackb` kept in the signature for counters compat."""
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
-                       "track_m": [], "track_n": [], "track_c": []}
+                       "track_m": [], "track_n": [], "track_p": [], "track_r": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     for sid in TRACK_A_IDS:
@@ -614,6 +678,11 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_n in _track_n_scenarios():  # v36 AC2 (own forward_start; own counters namespace)
         if scen_n["id"] not in seen:
             scens.append(scen_n); meta["track_n"].append(scen_n["id"]); seen.add(scen_n["id"])
+    for scen_p in _track_p_r_scenarios():  # v39.1 AE4 (own forward_start; own counters)
+        if scen_p["id"] not in seen:
+            scens.append(scen_p)
+            meta["track_p" if scen_p["id"] in TRACK_P_IDS else "track_r"].append(scen_p["id"])
+            seen.add(scen_p["id"])
     for fam in TRACK_C_FAMS:
         for s in reg.values():
             if s["id"] in seen:
@@ -725,21 +794,22 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
-           len(meta["track_n"]), len(meta["track_c"]),
+           len(meta["track_n"]), len(meta.get("track_p", [])), len(meta.get("track_r", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
            TRACK_K_FORWARD_START_UTC or "UNBOUND", TRACK_H34_FORWARD_START_UTC or "UNBOUND",
            TRACK_L2_FORWARD_START_UTC or "UNBOUND", TRACK_M_FORWARD_START_UTC or "UNBOUND",
-           TRACK_N_FORWARD_START_UTC or "UNBOUND"))
+           TRACK_N_FORWARD_START_UTC or "UNBOUND",
+           TRACK_P_FORWARD_START_UTC or "UNBOUND", TRACK_R_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
     pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
              "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
-             "track_m": [], "track_n": [], "track_c": []}  # track -> (sid, sym, A)
+             "track_m": [], "track_n": [], "track_p": [], "track_r": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
     track_f_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track F ledger)
@@ -749,6 +819,8 @@ def main() -> int:
     track_l2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track L2 ledger, v36 AC1)
     track_m_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track M ledger, v36 AC2)
     track_n_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track N ledger, v36 AC2)
+    track_p_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track P ledger, v39 AE4)
+    track_r_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track R ledger, v39 AE4)
     series_cache: dict = {}
     done_sigs = set()
     for scen in scens:
@@ -901,7 +973,39 @@ def main() -> int:
                 trades = [t for t in trades if t[0] >= TRACK_N_FWD_START]
                 n_bound_row = True
             n_fwd_trades = len(trades)
-        m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=len(trades) >= 30)
+        p_bound_row = None
+        if scen["id"] in TRACK_P_IDS:  # v39.1 AE4: bound Track P to OWN forward_start
+            if TRACK_P_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                p_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_P_FWD_START]
+                p_bound_row = True
+            p_raw_fwd = len(trades)
+            kept = []
+            for t in trades:
+                v = _track_pr_feature_ret("XAGUSD", t[0])
+                if v is not None and (1 if t[1] == 1 else -1) * v > 0:
+                    kept.append(t)
+            trades = kept
+            p_fwd_trades = len(trades)
+        r_bound_row = None
+        if scen["id"] in TRACK_R_IDS:  # v39.1 AE4: bound Track R to OWN forward_start
+            if TRACK_R_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                r_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_R_FWD_START]
+                r_bound_row = True
+            r_raw_fwd = len(trades)
+            kept = []
+            for t in trades:
+                v = _track_pr_feature_ret("XAUUSD", t[0])
+                if v is not None and (1 if t[1] == 1 else -1) * v > 0:
+                    kept.append(t)
+            trades = kept
+            r_fwd_trades = len(trades)
+        m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=True)  # v39.1 AF4: per-trade ledger for EVERY cell (R36)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
         m["forward_start_utc"] = prereg["forward_start_utc"]
@@ -948,6 +1052,20 @@ def main() -> int:
             m["track_n_forward_start_utc"] = TRACK_N_FORWARD_START_UTC or None
             m["track_n_gate"] = "v36 intel_gate CGATE (engine semantics, trackN_cot_xag_v36.md)"
             m["trades_forward_since_bind"] = n_fwd_trades
+        if scen["id"] in TRACK_P_IDS:
+            m["track_p_bound"] = p_bound_row
+            m["track_p_forward_start_utc"] = TRACK_P_FORWARD_START_UTC or None
+            m["track_p_filter"] = ("v39 AE4 XAG h1 24h-ret>0 side-aligned at entry "
+                                   "(trackP_leadlag_xau_v39.md, frozen)")
+            m["trades_forward_since_bind"] = p_fwd_trades
+            m["trades_forward_raw_pre_filter"] = p_raw_fwd
+        if scen["id"] in TRACK_R_IDS:
+            m["track_r_bound"] = r_bound_row
+            m["track_r_forward_start_utc"] = TRACK_R_FORWARD_START_UTC or None
+            m["track_r_filter"] = ("v39 AE4 XAU h1 24h-ret>0 side-aligned at entry "
+                                   "(trackR_leadlag_xag_v39.md, frozen)")
+            m["trades_forward_since_bind"] = r_fwd_trades
+            m["trades_forward_raw_pre_filter"] = r_raw_fwd
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
@@ -967,6 +1085,10 @@ def main() -> int:
             track_m_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_N_IDS:
             track_n_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_P_IDS:
+            track_p_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_R_IDS:
+            track_r_fwd[scen["id"]] = len(trades)
         cells_fh.write(json.dumps(row) + "\n")
         if m.get("n") and m.get("trades_file") and len(trades):
             A = np.load(vb.TRADES / m["trades_file"])["trades"]
@@ -979,7 +1101,9 @@ def main() -> int:
                      "track_h34" if scen["id"] in TRACK_H34_IDS else
                      "track_l2" if scen["id"] in TRACK_L2_IDS else
                      "track_m" if scen["id"] in TRACK_M_IDS else
-                     "track_n" if scen["id"] in TRACK_N_IDS else "track_c")
+                     "track_n" if scen["id"] in TRACK_N_IDS else
+                     "track_p" if scen["id"] in TRACK_P_IDS else
+                     "track_r" if scen["id"] in TRACK_R_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -1082,6 +1206,38 @@ def main() -> int:
                             "forward_start UNBOUND until first post-patch cycle observed verbatim "
                             "(lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate "
                             "UNCHANGED; never summed with historical 8,125,655")
+    out["track_p_trades_forward"] = int(sum(track_p_fwd.values()))
+    out["track_p_cells_forward"] = dict(track_p_fwd)
+    out["track_p_bound_utc"] = TRACK_P_FORWARD_START_UTC or None
+    out["track_p_note"] = ("Track P cell (v39.1 AE4 ENQUEUE, owner word NEW-FEATURE MINING): "
+                           "XAG h1 24h-return trend-alignment filter on registry cell V10-017853 "
+                           "(XAUUSD m15 pullback long) per trackP_leadlag_xau_v39.md; survivor "
+                           "F2-V10-017853-k24 (filt n=131 PF 1.9357 vs base 1.454) from FROZEN "
+                           "prereg v39_mining_prereg.json (sha16 ab061ba...); deterministic "
+                           "filter, no learned weights, entry-side only (R15), missing feature "
+                           "dropped (structural, disclosed); own forward_start UNBOUND until "
+                           "first post-patch cycle observed verbatim (lesson-26); n>=30/cell "
+                           "verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider "
+                           "UNCHANGED; never summed with historical 8,125,655")
+    out["track_r_trades_forward"] = int(sum(track_r_fwd.values()))
+    out["track_r_cells_forward"] = dict(track_r_fwd)
+    out["track_r_bound_utc"] = TRACK_R_FORWARD_START_UTC or None
+    out["track_r_note"] = ("Track R cell (v39.1 AE4 ENQUEUE, owner word NEW-FEATURE MINING): "
+                           "XAU h1 24h-return trend-alignment filter on registry cell V10-017850 "
+                           "(XAGUSD h4 pullback long) per trackR_leadlag_xag_v39.md; survivor "
+                           "F1-V10-017850-k24 (filt n=76 PF 16.3527 vs base 4.999) from FROZEN "
+                           "prereg v39_mining_prereg.json (sha16 ab061ba...); deterministic "
+                           "filter, no learned weights, entry-side only (R15), missing feature "
+                           "dropped (structural, disclosed); own forward_start UNBOUND until "
+                           "first post-patch cycle observed verbatim (lesson-26); n>=30/cell "
+                           "verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider "
+                           "UNCHANGED; never summed with historical 8,125,655")
+    out["track_q_note"] = ("Track Q family (v39.1 AE4, research-only): UPX-inverse filter "
+                           "survivor F3-V10-017853-k24 (filt n=103 PF 3.6768) NOT enqueued - "
+                           "forward feature UNAVAILABLE: UPX needs EURUSD/GBPUSD/USDCAD/USDCHF "
+                           "h1 forward stores which the collector does not fetch (disclosed; "
+                           "fellow survivors F1-k12/F3-k4/F3-k12/F6-DOW recorded research-only "
+                           "by the one-cell-per-family dedup policy stated in the AE4 checkpoint)")
     out["track_h34_note"] = ("Track H34 cell (v34.1 Z2 ENQUEUE, owner word): klass-regime rule "
                              "(divergence meanrev long XAGUSD kept ONLY when entry-bar ADX<25) per "
                              "trackH34_regimealloc_v34.md; constants pinned, no learned model; own "
