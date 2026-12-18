@@ -72,6 +72,12 @@ child autofire   3600 sh -c "while :; do $PY $ATS/v38_ad8_autofire.py --root $ST
 # auto-dossier + PROPOSE (never promote, R25; orders impossible, R1). No
 # crossing = honest no-op exit 0 (never pre-apply).
 child gate_actions 3600 sh -c "while :; do $PY $ATS/v44_gate_actions.py --root $STATE >> $LOGD/gate_actions.log 2>&1; sleep 3600; done" &
+# v45.1 GB1 (R52): SHADOW-DEMO ENGINE — 5-min, simulated fills on REAL broker
+# demo quotes (bridge wire M1 + SYMBOLINFO median spreads); NEVER places orders
+# (rc=7 structural lock + ATS_ALLOW_REAL_ORDERS guard); tamper-evident journal;
+# writes ONLY under data/forward/shadow/ (uncounted namespace); executor feeds
+# signals via fail-open signals_inbox.jsonl (dedup by scenario|ts_in|side).
+child shadow 300 sh -c "while :; do $PY $ATS/v45_shadow_engine.py --run >> $LOGD/shadow.log 2>&1; sleep 300; done" &
 
 # heartbeat: proves the supervisor itself is alive
 while :; do
