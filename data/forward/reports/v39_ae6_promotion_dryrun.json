@@ -1,0 +1,60 @@
+{
+ "generated_utc": "2026-12-18T10:02:22Z",
+ "mission": "v39.1 AE6 promotion pipeline dry-run (MOCK, rc=7 wiring proof)",
+ "mock_root": "/tmp/v39_dryrun_root",
+ "steps": {
+  "1_mock_cell": {
+   "n": 100,
+   "wr": 0.75,
+   "pf": 17.25,
+   "mean_R": 3.25,
+   "dd_pct": 1.59
+  },
+  "2_autofire": {
+   "rc": 4,
+   "tail": "2026-12-18T10:02:22Z counted cells: 1 | at/above n=30: 1 | confirm-candidates: ['TRACKMOCK-001-DRYRUN']\n2026-12-18T10:02:22Z   TRACKMOCK-001-DRYRUN       track_mock n=100 pf=17.25    dd=1.59    eta_days=None\n",
+   "artifact": true
+  },
+  "3_dossier": {
+   "written": "/tmp/v39_dryrun_root/MOCK_dossier_TRACKMOCK-001.md",
+   "bytes": 7062,
+   "template_found": true
+  },
+  "4_proposal": {
+   "written": "/tmp/v39_dryrun_root/MOCK_proposal_SAPBT_row.md"
+  },
+  "5_connect_mt5_gate": {
+   "rc": 7,
+   "refusal_detected": true,
+   "out_tail": "2026-12-18T10:02:22Z V8 REFUSAL: order-enabling env present (ATS_ALLOW_ORDERS) \u2014 this service is PAPER-ONLY; real-demo orders require pass-set>0 AND owner words CONNECT MT5; live orders require CONNECT LIVE. Refusing to start (rc=7). Nothing was faked.\n"
+  },
+  "6_demo_rehearsal": {
+   "portfolio": {
+    "n": 35,
+    "wr": 0.7143,
+    "pf": 14.375,
+    "exp_R": 3.0571,
+    "dd_pct_at_rung_3k": 1.59,
+    "final_equity_3k": 8521.78,
+    "rejected": 65,
+    "kill_switch": false,
+    "kill_switch_ts": null,
+    "limits": {
+     "max_concurrent_symbols": 3,
+     "max_entries_per_utc_day": 7,
+     "pause_after_consecutive_losses": 3,
+     "kill_switch_dd_pct_at_rung": 15.0
+    },
+    "rejection_reasons": {
+     "daily_cap": 65
+    }
+   },
+   "rejections": null,
+   "kill_switch": null
+  }
+ },
+ "wiring_proven": true,
+ "promotion_granted": false,
+ "disclaimer": "EVERYTHING IN THIS RUN IS SYNTHETIC (MOCK). No real cell fired. PASS SET unchanged. CONNECT MT5 gate refuses by design. No orders.",
+ "paper_only": true
+}

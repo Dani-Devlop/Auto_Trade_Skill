@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T09:04:33Z",
+ "generated_utc": "2026-12-18T10:05:17Z",
  "suite": "v38_integrity (fetch sha a5464c666f058d0ba0f56dc7df120c55bce3648f73bcff012a259ff9eb1da2c3)",
  "n_checks": 44,
  "n_pass": 44,
@@ -56,14 +56,14 @@
    "detail": "B pool RETIRED (owner word v38 2026-12-18): 14 cells removed from executor (53->"
   },
   {
-   "check": "total_scenarios_39",
+   "check": "total_scenarios_41",
    "ok": true,
-   "detail": "{'track_a': 3, 'track_b': 0, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_k': 2, 'track_h34': 1, 'track_l2': 1, 'track_m': 1, 'track_n': 1, 'track_c': 18}"
+   "detail": "{'track_a': 3, 'track_b': 0, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_k': 2, 'track_h34': 1, 'track_l2': 1, 'track_m': 1, 'track_n': 1, 'track_p': 1, 'track_r': 1, 'track_c': 18}"
   },
   {
-   "check": "composition_matches_v38",
+   "check": "composition_matches_v39",
    "ok": true,
-   "detail": "{'track_a': 3, 'track_b': 0, 'track_c': 18, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_h34': 1, 'track_k': 2, 'track_l2': 1, 'track_m': 1, 'track_n': 1}"
+   "detail": "{'track_a': 3, 'track_b': 0, 'track_c': 18, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_h34': 1, 'track_k': 2, 'track_l2': 1, 'track_m': 1, 'track_n': 1, 'track_p': 1, 'track_r': 1}"
   },
   {
    "check": "research_equals_c_pool_n",
