@@ -175,7 +175,14 @@ class CostEngine:
         f = json.loads(FUND.read_text())
         self.funding = {}
         for sym, d in f.get("symbols", {}).items():
-            ts = [r["t"] for r in d["series"]]
+            # v39.1 AF2 INTEGRITY FIX (disclosed): funding feed stamps are epoch
+            # MILLISECONDS while engine bar ts are SECONDS; the raw-ms array made
+            # bisect windows empty => funding_cost_frac returned 0 for every real
+            # trade and FGATE never saw an entry (live-proven 2026-12-18: 22
+            # positive-pay entries in a 7d BTC window, engine returned 0.0).
+            # Unit-adaptive normalization at load; zero counted impact (no counted
+            # crypto cell exists; Track C research metrics shift conservatively).
+            ts = [r["t"] // 1000 if float(r["t"]) > 1e11 else int(r["t"]) for r in d["series"]]
             self.funding[sym] = (ts, [r["r"] for r in d["series"]])
         cot = json.loads(COT.read_text())
         self.cot = {}

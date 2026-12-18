@@ -355,8 +355,18 @@ def merged_cot_file() -> pathlib.Path:
             seen = {r["d"] for r in series.get(cur, [])}
             for r in rec.get("series", []):
                 d = r.get("date")
-                if d and d not in seen and r.get("net") is not None:
+                # v39.1 AF2 INTEGRITY FIX (disclosed): the feed emits degenerate
+                # zero-fill rows (net==0 AND long==0 AND short==0) for some weeks
+                # (6 XAG + 11 XAU 2026 rows observed 2026-12-18) AND repeats dates;
+                # the old merge appended both -> duplicate dates -> bisect_right
+                # landed on the net=0 twin -> contaminated trailing-52w z for those
+                # weeks (CGATE z bias). Historical 2024-25 span verified CLEAN
+                # (0 dups, XAG 0 zeros; zero counted trades affected). Fix: skip
+                # degenerate zero-fills and keep seen updated per addition.
+                if d and d not in seen and r.get("net") is not None \
+                        and not (r.get("net") == 0 and not r.get("long") and not r.get("short")):
                     series.setdefault(cur, []).append({"d": d, "net": r["net"]})
+                    seen.add(d)
                     added += 1
     for cur in series:
         series[cur] = sorted(series[cur], key=lambda r: r["d"])
