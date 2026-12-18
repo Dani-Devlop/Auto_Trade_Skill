@@ -829,6 +829,7 @@ def main() -> int:
     track_l2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track L2 ledger, v36 AC1)
     track_m_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track M ledger, v36 AC2)
     track_n_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track N ledger, v36 AC2)
+    track_a_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track A ledger, v39 AF6)
     track_p_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track P ledger, v39 AE4)
     track_r_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track R ledger, v39 AE4)
     series_cache: dict = {}
@@ -1095,6 +1096,8 @@ def main() -> int:
             track_m_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_N_IDS:
             track_n_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_A_IDS:
+            track_a_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_P_IDS:
             track_p_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_R_IDS:
@@ -1216,6 +1219,15 @@ def main() -> int:
                             "forward_start UNBOUND until first post-patch cycle observed verbatim "
                             "(lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate "
                             "UNCHANGED; never summed with historical 8,125,655")
+    # v39.1 AF6: Track A per-cell counters were previously absent from counters.json
+    # (accounting split debt); now emitted under the SAME namespace convention as every
+    # counted track. Values reconcile with cells_v14.jsonl (verified in the AF6 doc).
+    out["track_a_cells_forward"] = dict(track_a_fwd)
+    out["track_a_trades_forward"] = int(sum(track_a_fwd.values()))
+    out["track_a_note"] = ("Track A cells (registry pullback_ma p1 be1r_t long, v14 original "
+                           "3 cells): counted under the campaign forward_start (2026-12-12); "
+                           "A-017853 auto-REJECT at first n>=30 checkpoint pre-declared v39.1 "
+                           "(DD-breach, checkpoint 03); never summed with historical 8,125,655")
     out["track_p_trades_forward"] = int(sum(track_p_fwd.values()))
     out["track_p_cells_forward"] = dict(track_p_fwd)
     out["track_p_bound_utc"] = TRACK_P_FORWARD_START_UTC or None

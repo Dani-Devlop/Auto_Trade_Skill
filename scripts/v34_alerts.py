@@ -43,7 +43,8 @@ def counted_ids(counters):
     meta = counters.get("scenarios_meta") or {}
     ids = set()
     for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k",
-               "track_h34", "track_l2", "track_m", "track_n"):  # l2/m/n added v36
+               "track_h34", "track_l2", "track_m", "track_n",
+               "track_p", "track_r"):  # l2/m/n added v36; p/r added v39.1 AE4 (AF7)
         ids.update(meta.get(tr) or [])
     return ids
 
@@ -224,8 +225,16 @@ def daily_report(env, st):
         llr_wr, llr_r = sprt_llrs(n, wr * n, er, sigma)
         if llr_wr is None:
             continue
-        track = "K" if sc.startswith("TRACKK-") else ("H34" if sc.startswith("TRACKH34-") else
-               ("G" if sc.startswith("TRACKG-") else ("F" if sc.startswith("TRACKF-") else "A/B/E")))
+        # v39.1 AF7: track naming via scenarios_meta MEMBERSHIP (authoritative),
+        # not prefixes — the v34 lesson generalized to every monitor.
+        track = "A/B/E"
+        for tr, label in (("track_k", "K"), ("track_h34", "H34"), ("track_g", "G"),
+                          ("track_f", "F"), ("track_l2", "L2"), ("track_m", "M"),
+                          ("track_n", "N"), ("track_p", "P"), ("track_r", "R"),
+                          ("track_a", "A"), ("track_e", "E"), ("track_b", "B")):
+            if sc in (counters.get("scenarios_meta") or {}).get(tr, []):
+                track = label
+                break
         st_flag = "HOLD(n<30)" if n < N30_FLOOR else (
             "CONFIRM" if (llr_wr >= LN_A and llr_r >= LN_A) else
             ("REJECT" if (llr_wr <= LN_B or llr_r <= LN_B) else "HOLD"))

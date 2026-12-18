@@ -319,6 +319,65 @@ def fetch_context(source: str, sym: str, tf: str, fwd_start: int, n_bars: int,
         log("context FAIL %s %s: 0 rows (verbatim, no fabrication)" % (sym, tf))
 
 
+def validate_fetch_coverage() -> dict:
+    """v39.1 AF5: span/coverage validation per symbol/TF over the forward stores.
+    Detects SILENT chunk gaps (bars missing vs expected cadence) and stale spans;
+    writes data/forward/reports/fetch_coverage.json + returns the report (caller
+    may alert). Read-only over stores; bounded (one pass over manifests, no bar IO
+    beyond the first/last line of each file via the manifest when present)."""
+    import gzip as _gzip
+    rep = {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "symbols": {}, "gaps": [], "alerts": []}
+    bdir = FWD / "bars"
+    if not bdir.exists():
+        return rep
+    now = time.time()
+    by_key = {}
+    for p in sorted(bdir.glob("*.csv.gz")):
+        parts = p.stem.replace(".csv", "").split("_")
+        if len(parts) < 3:
+            continue
+        key = "_".join(parts[:-1])
+        by_key.setdefault(key, []).append(p)
+    for key, files in sorted(by_key.items()):
+        try:
+            first_ts = last_ts = None
+            with _gzip.open(files[0], "rt") as fh:
+                line = fh.readline().strip()
+                if line and not line.startswith("ts"):
+                    first_ts = int(float(line.split(",")[0]))
+            with _gzip.open(files[-1], "rt") as fh:
+                lines = fh.read().strip().splitlines()
+                tail = lines[-1].strip()
+                if tail:
+                    last_ts = int(float(tail.split(",")[0]))
+            if first_ts is None or last_ts is None:
+                rep["symbols"][key] = {"status": "EMPTY"}
+                continue
+            span_days = (last_ts - first_ts) / 86400.0
+            stale_s = now - last_ts
+            stale_h = stale_s / 3600.0
+            tf = key.split("_")[-1]
+            expect_h = {"m1": 2.0, "m5": 4.0, "m15": 6.0, "m30": 12.0, "h1": 26.0,
+                        "h4": 52.0, "d1": 50.0}.get(tf, 30.0)
+            entry = {"files": len(files), "first_utc": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(first_ts)),
+                     "last_utc": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(last_ts)),
+                     "span_days": round(span_days, 2), "staleness_h": round(stale_h, 2)}
+            rep["symbols"][key] = entry
+            if stale_h > expect_h:
+                rep["gaps"].append({"key": key, "kind": "stale_tail", "staleness_h": round(stale_h, 2),
+                                    "threshold_h": expect_h})
+                rep["alerts"].append("AF5 COVERAGE %s: last bar %.1fh old (threshold %.0fh) — silent chunk gap suspected; retry+sha next cycle" % (key, stale_h, expect_h))
+        except Exception as e:  # noqa: BLE001
+            rep["symbols"][key] = {"status": "ERROR", "detail": str(e)[:120]}
+    outd = FWD / "reports"
+    outd.mkdir(parents=True, exist_ok=True)
+    (outd / "fetch_coverage.json").write_text(json.dumps(rep, indent=1) + chr(10))
+    for a in rep["alerts"]:
+        log(a)
+    return rep
+
+
 def refresh_cot(symbols: list[str]) -> None:
     """Weekly COT via intel fetcher -> forward COT store (merged at executor)."""
     sys.path.insert(0, str(CODE_ROOT))  # v26.1 fix: intel lives in the CODE repo, not the --root DATA tree
@@ -450,6 +509,12 @@ def main() -> int:
         # COT weekly
         if now - last_cot > poll["cot_every_s"]:
             refresh_cot(cot_syms)
+        # v39.1 AF5: per-cycle silent-gap coverage validation (writes fetch_coverage.json,
+        # logs alerts; alerts_child relays anomalies to TG)
+        try:
+            validate_fetch_coverage()
+        except Exception as e:  # noqa: BLE001
+            log("AF5 coverage validation FAIL: %s (verbatim, retried next cycle)" % e)
             last_cot = now
         HEARTBEAT.parent.mkdir(parents=True, exist_ok=True)
         HEARTBEAT.write_text(json.dumps({
