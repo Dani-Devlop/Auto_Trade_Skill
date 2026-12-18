@@ -73,9 +73,24 @@ def main():
         for sym in syms:
             s = mz.load_crypto(sym, "h1") if not is_fx else vb.load_series(sym, "h1")
             d1 = mz.load_crypto(sym, "d1") if not is_fx else vb.load_series(sym, "d1")
-            if s is None or d1 is None:
+            if s is None:
                 out["E1"].append({"sym": sym, "error": "data_missing"})
                 continue
+            if d1 is None:
+                # DECLARED in-script aggregation (disclosed): sandbox lacks crypto d1 files;
+                # aggregate h1 closes to UTC d1 (last close per day, days with >=20 h1 bars)
+                dd = s["ts"] // 86400 * 86400
+                days_u, last_c = np.unique(dd, return_index=False), None
+                import collections
+                agg = collections.OrderedDict()
+                cnt = collections.Counter()
+                lastc = {}
+                for t_, cc in zip(dd, s["c"]):
+                    agg[t_] = cc
+                    cnt[t_] += 1
+                dts_ = np.array(sorted(k for k, v in cnt.items() if v >= 20), dtype=np.int64)
+                dc_ = np.array([agg[t_] for t_ in dts_], dtype=np.float64)
+                d1 = {"ts": dts_, "c": dc_, "n": len(dts_), "symbol": sym, "tf": "d1_from_h1"}
             # E1 DOW on h1
             lr = np.diff(np.log(s["c"]))
             hrs = (s["ts"][1:] // 3600) % 24
@@ -84,14 +99,14 @@ def main():
             for d in range(ndow):
                 m_ = dts == d
                 x = lr[m_]
-                t_, mu = nw_mean_t(x, 8)
+                mu, t_ = nw_mean_t(x, 8)
                 if t_ is None:
                     continue
                 null = []
                 for _ in range(200):
-                    mu0, t0_ = nw_mean_t(rng.permutation(x), 8)
-                    if t0_ is not None:
-                        null.append(abs(t0_))
+                    _, tt0 = nw_mean_t(rng.permutation(x), 8)
+                    if tt0 is not None:
+                        null.append(abs(tt0))
                 p95 = float(np.percentile(null, 95)) if null else None
                 out["E1"].append({"panel": pname, "sym": sym, "dow": d, "mean_ret": round(mu, 7),
                                   "t_nw": round(t_, 3), "n": len(x),
@@ -104,7 +119,7 @@ def main():
                                for t in d1["ts"][1:]])
             for mo in range(12):
                 x = lrd[months == mo]
-                t_, mu = nw_mean_t(x, 5)
+                mu, t_ = nw_mean_t(x, 5)
                 if t_ is None:
                     continue
                 out["E2"].append({"panel": pname, "sym": sym, "month": mo + 1,
@@ -127,8 +142,8 @@ def main():
                         is_first[i + 3] = True
             for tag, mask in (("pre", is_last), ("post", is_first)):
                 x = lrd[mask]
-                t_, mu = nw_mean_t(x, 5)
-                t0_, mu0 = nw_mean_t(lrd[~mask], 5)
+                mu, t_ = nw_mean_t(x, 5)
+                mu0, t0_ = nw_mean_t(lrd[~mask], 5)
                 if t_ is None or t0_ is None:
                     continue
                 out["E3"].append({"panel": pname, "sym": sym, "window": tag,
@@ -140,7 +155,7 @@ def main():
             for oh in opens:
                 m_ = hrs == oh
                 x = lr[m_]
-                t_, mu = nw_mean_t(x, 8)
+                mu, t_ = nw_mean_t(x, 8)
                 if t_ is None:
                     continue
                 out["E4"].append({"panel": pname, "sym": sym, "open_utc": oh,
