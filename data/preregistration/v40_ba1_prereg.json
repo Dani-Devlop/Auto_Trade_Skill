@@ -1,0 +1,59 @@
+{
+  "generated_utc": "2026-12-18T13:18:50Z",
+  "phase": "v40 (3E) BA1 CROSS-ASSET STRUCTURE — DEEP RESEARCH MARATHON",
+  "owner_words": "KEEP BAR; KEEP F AS RESEARCH; AUTHORIZE DEEP RESEARCH; AUTHORIZE CROSS-ASSET + REGIME + MICROSTRUCTURE + SEASONALITY PREREG; AUTHORIZE POWER ANALYSIS; CONTINUE ACCRUAL",
+  "pre_registration_rule": "THIS FILE IS COMMITTED BEFORE ANY EVALUATION RUN. The miner reads it verbatim; no rule may be added/edited after any result is seen (R10).",
+  "shuffle_seed": 1234,
+  "shuffle_draws_matrix": 200,
+  "bh_alpha": 0.05,
+  "sandbox_note": "Research is SANDBOX-FIRST (R38): device SSH down since ~2026-12-18T10:30Z; all data local repo; device sync deferred to SSH recovery. No fabricated device access.",
+  "track_t": {
+    "name": "CROSS-ASSET LEAD-LAG ENTRY FILTER (engine-compatible, AE4 F1/F2 generalization)",
+    "construct": "entry-side filter on engine-exact registry bases (v35_ab1 registry_rows clone); keep trade iff side*ret(lead h1 close over k bars ending at/before entry ts) > 0; missing lead value => drop (structural, disclosed as in AE4)",
+    "bases_registry": ["V10-017853", "V10-017850", "V10-024378", "V10-002209", "V10-005713", "V10-016567"],
+    "leads": ["XAUUSD", "XAGUSD", "EURUSD", "USDJPY", "SPXUSD", "BTCUSDT", "ETHUSDT"],
+    "ks": [4, 12, 24],
+    "excluded_exact_ae4_combos": "lead XAUUSD x bases {V10-024378,V10-017850}; lead XAGUSD x bases {V10-017853,V10-002209,V10-005713,V10-016567} (already tested in AE4 F1/F2; NOT re-tested, NOT double-counted)",
+    "n_declared": 108,
+    "gate_frozen_verbatim_from_v36": "filt.n>=50 AND filt.pf>=1.5 AND filt.pf>=1.2*base.pf AND filt.dd<=15 AND cost2x.pf>=1.5 AND cost2x.expR>0 AND shuffle.pf<filt.pf AND p_t<=0.05 AND BH-reject (alpha 0.05 within the 108 declared tests)",
+    "p_mapping": {
+      "P1": "SPRT sequential - forward-only, not applicable to historical mining (documented)",
+      "P2": "cost-2x leg (rerow_cost mult=2.0, engine cost model)",
+      "P3": "shuffle-attribution leg (keep-mask permutation, seed 1234, same keep count)",
+      "P4": "BH-FDR within the declared family (alpha 0.05)",
+      "P5": "DD<=15 at rung + FULL B6 bar + R14 PBO rider at any future promotion"
+    },
+    "enqueue_policy": "survivors => Track T cells (ids TRACKT-<nnn>-LL<lead>-<BASE>-k<k>), entry-side deterministic filter, no learned weights, R15 respected; SANDBOX QUEUE data/preregistration/v40_track_st_queue.json until device SSH recovery; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655"
+  },
+  "track_s": {
+    "name": "PAIR STAT-ARB COINTEGRATION SCAN (RESEARCH-ONLY DIAGNOSTIC)",
+    "status": "RESEARCH-ONLY: no engine primitive exists for pair reversion; NO forward enqueue from this scan; engine construct would require owner word AUTHORIZE NEW HYPOTHESIS + NEW pre-reg (R13/R25/R26)",
+    "panel_fx_metals_h1": ["AUDJPY", "AUDUSD", "BCOUSD", "CADJPY", "CHFJPY", "EURAUD", "EURGBP", "EURJPY", "EURUSD", "GBPCHF", "GBPJPY", "GBPUSD", "JPXJPY", "NSXUSD", "NZDUSD", "SPXUSD", "USDCAD", "USDCHF", "USDJPY", "XAGUSD", "XAUUSD"],
+    "panel_note_fx": "histdata h1 complete 2024+2025; EURCHF EXCLUDED (2025 file missing, verified 2026-12-18); 21 symbols => 210 unordered pairs",
+    "panel_crypto_h1": ["ADAUSDT", "APTUSDT", "AVAXUSDT", "BCHUSDT", "BNBUSDT", "BONKUSDT", "BTCUSDT", "DOGEUSDT", "DOTUSDT", "ETHUSDT", "FLOKIUSDT", "LINKUSDT", "LTCUSDT", "NEARUSDT", "PEPEUSDT", "SHIBUSDT", "SOLUSDT", "SUIUSDT", "TONUSDT", "TRXUSDT", "WIFUSDT", "XRPUSDT"],
+    "panel_note_crypto": "binance 1h complete (coverage crypto_t1/t2); 22 symbols => 231 unordered pairs",
+    "n_pairs_declared": 441,
+    "tests_declared": 882,
+    "method": "log prices; timestamp inner-join; overlap >= 70% required else pair skipped (disclosed); train = first 70% of common window; test = last 30% with 48-bar embargo; beta = OLS(train); spread z = rolling 96-bar (z-scored on train-scale rolling window)",
+    "entry_exit_declared": "entry |z|>=2; exit |z|<=0.25; stop |z|>=4; time stop 480 bars; costs = engine cost frac on BOTH legs (c_y + c_x); risk_ret = 2 * train-scale sigma proxy; net_r reported",
+    "classification_only": "S-pass research-only iff test-window n>=20 AND pf>=1.5 AND expR>0 AND dd<=15 (at 1% rung). NOT a promotion. NOT an enqueue.",
+    "methods": ["engle_granger_coint_p_train", "johansen_trace_5pct_train"]
+  },
+  "matrix_d2": {
+    "name": "LEAD-LAG RETURN CORRELATION MATRIX (diagnostic, informs nothing enqueued directly)",
+    "panels": "same two panels as track_s; ordered pairs i->j with >=70% overlap",
+    "lags_h1": [1, 2, 4, 8],
+    "stat": "Pearson corr of h1 returns r_i(t) vs r_j(t+L); NW-HAC(8) t-stat via OLS fit; BH-FDR alpha 0.05 WITHIN each panel; shuffle attribution 200 draws (permute i returns); report |corr|>0.02 & t>=3 & BH-reject survivors + near-misses",
+    "tests_declared": 3528
+  },
+  "data_integrity": {
+    "tz": "all series epoch seconds UTC; histdata h1 = 3600s bars; crypto 1h binance; inner-join on exact ts",
+    "sources": ["data/universe/histdata (histdata)", "data/universe/binance_vision (binance)"],
+    "no_mixed_source_per_symbol": true
+  },
+  "honesty": {
+    "no_orders": true, "no_bar_lowering": true, "no_fabrication": true,
+    "honest_zeros_expected": "many; recorded verbatim",
+    "disclosure": "N declared above; near-misses (exactly one failing leg) disclosed per AE4 precedent"
+  }
+}
