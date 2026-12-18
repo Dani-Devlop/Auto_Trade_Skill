@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-18T10:03:05Z",
+ "generated_utc": "2026-12-18T10:29:30Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -78,12 +78,29 @@
   ]
  },
  "postmortems_path": "data/forward/postmortems_v14.jsonl",
- "forward_paper_trades": 0,
+ "forward_paper_trades": 8,
  "forward_execution": {
   "mode": "PAPER (research, V8)",
   "rung_frac": 0.001,
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
-  "n": 0
+  "n": 8,
+  "wr": 0.625,
+  "pf": 0.7904,
+  "exp_R": -0.3516,
+  "dd_pct_at_rung_3k": 1.34,
+  "final_equity_3k": 2991.42,
+  "rejected": 3,
+  "kill_switch": false,
+  "kill_switch_ts": null,
+  "limits": {
+   "max_concurrent_symbols": 3,
+   "max_entries_per_utc_day": 7,
+   "pause_after_consecutive_losses": 3,
+   "kill_switch_dd_pct_at_rung": 15.0
+  },
+  "rejection_reasons": {
+   "pause_3loss": 3
+  }
  },
  "track_e_trades_forward": 5,
  "track_e_cells_forward": {
@@ -141,28 +158,35 @@
  "track_n_bound_utc": "2026-12-17T21:52:16Z",
  "track_n_note": "Track N cell (v36 AC2 ENQUEUE, owner conditional 'enqueue if gate pass'): COT z-alignment gate on registry cell V10-024378 (XAGUSD m30 trend_3rules) per trackN_cot_xag_v36.md; intel_gate none->CGATE (ENGINE semantics verbatim: keep iff side*z>0 at entry, missing COT dropped); entry-side only (R15); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
  "track_l2_note": "Track L2 cell (v36 AC1 ENQUEUE, owner word ENQUEUE TRACK L2): HTF h1 EMA50-slope-confirmation variant on registry cell V10-017853 (XAUUSD m15) per trackL2_htfalign_v35.md; overlay FROZEN (slope sign==+1 at entry, long side), no learned weights, entry-side only (R15); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
+ "track_a_cells_forward": {
+  "V10-017850": 0,
+  "V10-017900": 0,
+  "V10-017853": 11
+ },
+ "track_a_trades_forward": 11,
+ "track_a_note": "Track A cells (registry pullback_ma p1 be1r_t long, v14 original 3 cells): counted under the campaign forward_start (2026-12-12); A-017853 auto-REJECT at first n>=30 checkpoint pre-declared v39.1 (DD-breach, checkpoint 03); never summed with historical 8,125,655",
  "track_p_trades_forward": 0,
  "track_p_cells_forward": {
   "TRACKP-001-LL2-XAUUSD": 0
  },
- "track_p_bound_utc": null,
+ "track_p_bound_utc": "2026-12-18T09:55:01Z",
  "track_p_note": "Track P cell (v39.1 AE4 ENQUEUE, owner word NEW-FEATURE MINING): XAG h1 24h-return trend-alignment filter on registry cell V10-017853 (XAUUSD m15 pullback long) per trackP_leadlag_xau_v39.md; survivor F2-V10-017853-k24 (filt n=131 PF 1.9357 vs base 1.454) from FROZEN prereg v39_mining_prereg.json (sha16 ab061ba...); deterministic filter, no learned weights, entry-side only (R15), missing feature dropped (structural, disclosed); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
  "track_r_trades_forward": 0,
  "track_r_cells_forward": {
   "TRACKR-001-LL2-XAGUSD": 0
  },
- "track_r_bound_utc": null,
+ "track_r_bound_utc": "2026-12-18T09:55:01Z",
  "track_r_note": "Track R cell (v39.1 AE4 ENQUEUE, owner word NEW-FEATURE MINING): XAU h1 24h-return trend-alignment filter on registry cell V10-017850 (XAGUSD h4 pullback long) per trackR_leadlag_xag_v39.md; survivor F1-V10-017850-k24 (filt n=76 PF 16.3527 vs base 4.999) from FROZEN prereg v39_mining_prereg.json (sha16 ab061ba...); deterministic filter, no learned weights, entry-side only (R15), missing feature dropped (structural, disclosed); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
  "track_q_note": "Track Q family (v39.1 AE4, research-only): UPX-inverse filter survivor F3-V10-017853-k24 (filt n=103 PF 3.6768) NOT enqueued - forward feature UNAVAILABLE: UPX needs EURUSD/GBPUSD/USDCAD/USDCHF h1 forward stores which the collector does not fetch (disclosed; fellow survivors F1-k12/F3-k4/F3-k12/F6-DOW recorded research-only by the one-cell-per-family dedup policy stated in the AE4 checkpoint)",
  "track_h34_note": "Track H34 cell (v34.1 Z2 ENQUEUE, owner word): klass-regime rule (divergence meanrev long XAGUSD kept ONLY when entry-bar ADX<25) per trackH34_regimealloc_v34.md; constants pinned, no learned model; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
- "research_trades": 95,
+ "research_trades": 129,
  "track_c_metrics": {
-  "n": 95,
-  "wr": 0.2421,
-  "pf": 0.2311,
-  "exp_R": -1.9081,
-  "dd_pct_at_rung_3k": 16.64,
-  "final_equity_3k": 2500.77
+  "n": 129,
+  "wr": 0.3178,
+  "pf": 0.3501,
+  "exp_R": -1.371,
+  "dd_pct_at_rung_3k": 16.36,
+  "final_equity_3k": 2511.42
  },
  "target_research_trades": 10000
 }
