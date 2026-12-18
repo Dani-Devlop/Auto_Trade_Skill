@@ -1,0 +1,43 @@
+{
+  "generated_utc": "2026-12-18T16:20:00Z",
+  "phase": "v43 (3H) EA1 COLLECTOR EXTENSION - TRACK T2 PRE-REGISTRATION AMENDMENT",
+  "owner_words": "KEEP BAR; AUTHORIZE COLLECTOR EXTENSION; CONTINUE ACCRUAL; FIRST-CONFIRM SPRINT; DEMO-ACTIVATION READINESS; MONITOR SEQUENTIAL/AUTO-FIRE",
+  "pre_registration_rule": "THIS FILE IS COMMITTED BEFORE ANY EVALUATION RUN of the Track T2 cells (R13/R10). It AMENDS the forward-feature source mapping of the 7 R45-BLOCKED-FEATURE v40 BA1 queue survivors (v40_track_st_queue.json, prereg sha16 6f1a1100fe92c601). The committed v40 queue file and v40 BA1 prereg are NOT edited. The 7 cells' HISTORICAL mining results are carried VERBATIM (already gate-passed at v40; NOT re-mined, NOT re-evaluated). This amendment covers ONLY the forward feature computability unlock + the forward accrual/verdict terms. No rule below may be added/edited after any T2 result is seen.",
+  "parent_artifacts": {
+    "queue": "data/preregistration/v40_track_st_queue.json (12 survivors; the 7 below are the R45-BLOCKED-FEATURE list emitted verbatim in executor counters track_t_blocked_feature since v41.1 CA1)",
+    "prereg": "data/preregistration/v40_ba1_prereg.json sha16 6f1a1100fe92c601",
+    "enqueue_precedent": "docs/bridge/v41_checkpoints/CA1_track_t_enqueue.md (owner fork to unlock the 7: word AUTHORIZE COLLECTOR EXTENSION + NEW pre-reg amendment BEFORE eval - this file is that amendment)"
+  },
+  "track_t2": {
+    "name": "CROSS-ASSET LEAD-LAG ENTRY FILTER, EXTENDED-FEATURE DEPLOYMENT (Track T2 = the 7 collector-unlocked v40 BA1 survivors)",
+    "construct_verbatim": "entry-side deterministic filter on engine-exact registry bases: keep trade iff side*ret(lead h1 close over k bars ending at/before entry ts) > 0; missing lead value => drop (structural, disclosed); bisect_right-1 semantics (v41.1 correction #5 semantics, prereg-exact); NO learned weights (R15 respected)",
+    "cells": [
+      {"cell": "TRACKT-002-LLSPX-V10-017850-k4", "lead": "SPXUSD", "base": "V10-017850", "k": 4, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 73, "pf": 7.4958, "exp_R": 3.9431, "dd_pct_at_rung": 3.59}, "hist_base_pf": 4.999},
+      {"cell": "TRACKT-003-LLBTC-V10-017850-k12", "lead": "BTCUSDT", "base": "V10-017850", "k": 12, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 76, "pf": 6.4081, "exp_R": 3.6606, "dd_pct_at_rung": 3.77}, "hist_base_pf": 4.999, "note": "BTC lead partial coverage disclosure carried verbatim from v40 queue"},
+      {"cell": "TRACKT-006-LLEUR-V10-017853-k12", "lead": "EURUSD", "base": "V10-017853", "k": 12, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 99, "pf": 2.4844, "exp_R": 1.1558, "dd_pct_at_rung": 2.71}, "hist_base_pf": 1.454},
+      {"cell": "TRACKT-007-LLEUR-V10-017853-k24", "lead": "EURUSD", "base": "V10-017853", "k": 24, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 114, "pf": 2.8646, "exp_R": 1.2891, "dd_pct_at_rung": 2.75}, "hist_base_pf": 1.454},
+      {"cell": "TRACKT-008-LLEUR-V10-005713-k4", "lead": "EURUSD", "base": "V10-005713", "k": 4, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 51, "pf": 10.7397, "exp_R": 2.1255, "dd_pct_at_rung": 0.71}, "hist_base_pf": 6.7628},
+      {"cell": "TRACKT-009-LLJPY-V10-024378-k4", "lead": "USDJPY", "base": "V10-024378", "k": 4, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 126, "pf": 5.5326, "exp_R": 1.3753, "dd_pct_at_rung": 0.93}, "hist_base_pf": 4.4593},
+      {"cell": "TRACKT-010-LLSPX-V10-005713-k4", "lead": "SPXUSD", "base": "V10-005713", "k": 4, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 55, "pf": 9.538, "exp_R": 2.0428, "dd_pct_at_rung": 0.51}, "hist_base_pf": 6.7628}
+    ],
+    "n_declared": 7,
+    "feature_source_amendment": {
+      "SPXUSD": {"forward_source": "yahoo ticker ES=F (CME E-mini S&P 500 futures) interval 1h -> engine store yah_SPXUSD_h1", "mining_source": "histdata SPXUSD h1 (index CFD)", "disclosure": "futures proxy substitution; GC=F/SI=F proxy precedent disclosed since 2B (COMEX futures for spot metals); SIGN-filter semantics (side*ret>0) - level differences immaterial; ES trades ~23h/5d vs CFD ~24h/5d; session-coverage difference disclosed"},
+      "EURUSD": {"forward_source": "yahoo ticker EURUSD=X interval 1h -> engine store yah_EURUSD_h1", "mining_source": "histdata EURUSD h1", "disclosure": "same instrument class (spot FX); yahoo FX sessions ~24/5 match histdata FX feed sessions"},
+      "USDJPY": {"forward_source": "yahoo ticker USDJPY=X mapping EXTENDED 5m -> [5m,1h]; new store yah_USDJPY_h1 (the 5m store and its cadence UNCHANGED)", "mining_source": "histdata USDJPY h1", "disclosure": "same yahoo ticker already mapped for 5m (v31 F4); h1 interval added"},
+      "BTCUSDT": {"forward_source": "EXISTING binance m1 store (bnc_BTCUSDT_m1, collected since 2I) + executor-side m1->h1 derivation", "mining_source": "binance BTCUSDT h1 (mz.load_crypto)", "derivation_rule": "left-closed UTC bucket ts//3600*3600; o=first m1 open, h=max highs, l=min lows, c=last m1 close, v=sum volumes; IDENTICAL to the engine-standard load_forward_series h4-from-h1 (bucket 14400) and m30-from-m15 (bucket 1800) derivation rule already committed", "verification_required": "pre-enqueue verification artifact: derived h1 vs NATIVE binance 1h klines on a bounded closed-bucket window; max abs diff per field disclosed in the EA1 checkpoint; derivation code shared with the committed h4/m30 precedent", "precedence": "if a symbol has BOTH h1 and m1 stores the h1 files win (derivation is a fallback only; regression-tested)"}
+    },
+    "data_integrity_guard": {
+      "finding": "v43 EA0 EMPIRICAL DATA-INTEGRITY PROBE (2026-12-18): stored yahoo h1 bars can be FROZEN-PARTIAL (close captured mid-bar by the first poll after the hour opens, then skipped by lo=last_ts+TF_SEC on every later poll) and can carry NON-ALIGNED ts tail rows. Measured verbatim on yah_XAUUSD_h1 2026-12-15: 22/22 common bars o/h/l exact, 1 bar (23:00) close frozen diff 2.5, 1 non-hour-aligned row (ts 23:53:54). binance m1 store clean in the same test window (120/120 exact).",
+      "guard": "Track T/T2 FEATURE path only: h1 lead series trimmed at load - rows with ts % 3600 != 0 dropped (tail artifacts) and trailing rows with ts + 3600 > now dropped (forming bar, close not final). The collector ALSO stops writing non-closed/non-aligned intraday rows going forward (closed_aligned_rows guard).",
+      "scope_limit": "ENGINE bars (scenario symbol series) and Track G/P/R feature loads are UNTOUCHED - zero behavior change for any bound/research track. Track T is UNBOUND (count 0) and Track T2 is new => ZERO counted-data impact of this guard, disclosed pre-result."
+    },
+    "forward_gates_frozen_verbatim_from_v40_enqueue": "n>=30/cell verdict gate at FULL B6 bar; C3 PBO-aware gate; R14 rider; ruin/stress defaults; SPRT (P1) forward-only; cost2x leg at promotion (P2); never summed with the historical 8,125,655 replays; promotion requires owner word (R25 no auto-promotion)",
+    "counters_namespace": "track_t2_trades_forward / track_t2_cells_forward / track_t2_bound_utc / track_t2_note / track_t2_feature_sources / track_t2_derivation_note",
+    "bind_policy": "TRACK_T2_FORWARD_START_UTC = None at deploy (UNBOUND, count 0) until the first post-patch cycle is observed verbatim in device executor.log, then committed in the follow-up deploy (lesson-26 TWO-DEPLOY bind; T/P/R precedent). Never retroactive. Device deploy = owner one-liner sh /root/boot_restore.sh (refreshes /root/ats to origin/main) or agent SSH window.",
+    "bh_disclosure": "BH-FDR not re-run forward: the mining-time BH within the declared v40 family was executed at v40 BA1 (committed); forward accrual is a P1-SPRT sequential confirmation of ALREADY-SELECTED survivors, not a new multiple-testing family. Honest-negative per cell allowed and expected possibility.",
+    "honest_negative_allowed": true,
+    "no_bar_lowering": true,
+    "sandbox_first": "R38: SSH down at cycle start (banner reset x3 bounded probe); build/prove sandbox-first; device apply via boot_restore one-liner or agent SSH window; on-device verification queued with v41.1 queued tasks (bind-ts commit, broker-vs-yahoo reconcile, monitor reconcile)"
+  }
+}
