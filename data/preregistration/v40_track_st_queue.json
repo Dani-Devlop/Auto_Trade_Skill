@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-12-18T13:40:00Z",
+  "phase": "v40 (3E) BA1",
+  "prereg": "data/preregistration/v40_ba1_prereg.json sha16 6f1a1100fe92c601 (amendment-1 committed before crypto-panel results)",
+  "status": "SANDBOX QUEUE - device SSH down since ~2026-12-18T10:30Z; cells UNBOUND until first post-patch cycle observed verbatim (lesson-26); UNTESTED device-side",
+  "track_t_cells": [
+    {"cell": "TRACKT-001-LLXAU-V10-017853-k24",  "lead": "XAUUSD",  "base": "V10-017853", "k": 24, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 142, "pf": 1.7597, "exp_R": 0.7577, "dd_pct_at_rung": 5.77}, "hist_base_pf": 1.454},
+    {"cell": "TRACKT-002-LLSPX-V10-017850-k4",   "lead": "SPXUSD",  "base": "V10-017850", "k": 4,  "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 73,  "pf": 7.4958, "exp_R": 3.9431, "dd_pct_at_rung": 3.59}, "hist_base_pf": 4.999},
+    {"cell": "TRACKT-003-LLBTC-V10-017850-k12",  "lead": "BTCUSDT", "base": "V10-017850", "k": 12, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 76,  "pf": 6.4081, "exp_R": 3.6606, "dd_pct_at_rung": 3.77}, "hist_base_pf": 4.999, "note": "BTC lead partial coverage (from 2024-11); earlier entries dropped structural"},
+    {"cell": "TRACKT-004-LLXAG-V10-017850-k12",  "lead": "XAGUSD",  "base": "V10-017850", "k": 12, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 93,  "pf": 9.7498, "exp_R": 3.3577, "dd_pct_at_rung": 2.65}, "hist_base_pf": 4.999},
+    {"cell": "TRACKT-005-LLXAG-V10-017850-k24",  "lead": "XAGUSD",  "base": "V10-017850", "k": 24, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 89,  "pf": 8.9905, "exp_R": 3.539,  "dd_pct_at_rung": 2.26}, "hist_base_pf": 4.999},
+    {"cell": "TRACKT-006-LLEUR-V10-017853-k12",  "lead": "EURUSD",  "base": "V10-017853", "k": 12, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 99,  "pf": 2.4844, "exp_R": 1.1558, "dd_pct_at_rung": 2.71}, "hist_base_pf": 1.454},
+    {"cell": "TRACKT-007-LLEUR-V10-017853-k24",  "lead": "EURUSD",  "base": "V10-017853", "k": 24, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 114, "pf": 2.8646, "exp_R": 1.2891, "dd_pct_at_rung": 2.75}, "hist_base_pf": 1.454},
+    {"cell": "TRACKT-008-LLEUR-V10-005713-k4",   "lead": "EURUSD",  "base": "V10-005713", "k": 4,  "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 51,  "pf": 10.7397, "exp_R": 2.1255, "dd_pct_at_rung": 0.71}, "hist_base_pf": 6.7628},
+    {"cell": "TRACKT-009-LLJPY-V10-024378-k4",   "lead": "USDJPY",  "base": "V10-024378", "k": 4,  "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 126, "pf": 5.5326, "exp_R": 1.3753, "dd_pct_at_rung": 0.93}, "hist_base_pf": 4.4593},
+    {"cell": "TRACKT-010-LLSPX-V10-005713-k4",   "lead": "SPXUSD",  "base": "V10-005713", "k": 4,  "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 55,  "pf": 9.538, "exp_R": 2.0428, "dd_pct_at_rung": 0.51}, "hist_base_pf": 6.7628},
+    {"cell": "TRACKT-011-LLXAU-V10-002209-k4",   "lead": "XAUUSD",  "base": "V10-002209", "k": 4,  "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 60,  "pf": 3.1076, "exp_R": 1.1371, "dd_pct_at_rung": 0.94}, "hist_base_pf": 2.3553},
+    {"cell": "TRACKT-012-LLXAU-V10-002209-k24",  "lead": "XAUUSD",  "base": "V10-002209", "k": 24, "rule": "side*ret(lead,k)>0", "hist_oos_filt": {"n": 54,  "pf": 3.8197, "exp_R": 1.2696, "dd_pct_at_rung": 0.83}, "hist_base_pf": 2.3553}
+  ],
+  "enqueue_semantics": "entry-side deterministic filter (lead h1 k-bar return trend-alignment), no learned weights, R15 respected; n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
+  "track_s": "RESEARCH-ONLY, NO ENQUEUE: 42 sim-classified pairs (declared classification); strongest by BOTH coint methods + sim: EURGBP-NSXUSD (eg_p 7.5e-4, Johansen 5% reject, test n=40 PF 1.62), EURGBP-SPXUSD (8.5e-4, reject, n=40 PF 1.52), LTCUSDT-XRPUSDT (1.3e-2, reject, n=58 PF 2.16); NO engine primitive exists; future use requires owner word AUTHORIZE NEW HYPOTHESIS + NEW pre-reg (R13/R25/R26)",
+  "matrix_d2": "HONEST NEGATIVE: 2904 declared tests (1680 FX+metals, 1224 crypto after 4 meme syms missing locally, disclosed); BH k=0 in BOTH panels; no h1 lead-lag return effect survives multiple-testing (max |t| 3.49 does not clear BH rank-1 threshold 4.10); Track T improvements are co-movement conditioning, not return predictability"
+}
