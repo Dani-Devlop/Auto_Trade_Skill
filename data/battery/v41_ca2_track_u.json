@@ -1,0 +1,170 @@
+{
+ "phase": "v41.1 CA2",
+ "prereg_sha16": "575b83c3b7f8213e",
+ "base": "V10-017853",
+ "base_oos_metrics": {
+  "n": 187,
+  "wr": 0.5134,
+  "pf": 1.454,
+  "exp_R": 0.4696,
+  "dd_pct_at_rung": 6.75
+ },
+ "base_is_metrics_disclosed_not_gating": {
+  "n": 526,
+  "wr": 0.5437,
+  "pf": 1.5,
+  "exp_R": 0.4791,
+  "dd_pct_at_rung": 6.59
+ },
+ "n_declared": 3,
+ "trials": [
+  {
+   "threshold_adx": 25,
+   "kept_all": 237,
+   "kept_oos": 53,
+   "filt_oos": {
+    "n": 53,
+    "wr": 0.6038,
+    "pf": 1.8105,
+    "exp_R": 0.8086,
+    "dd_pct_at_rung": 2.6
+   },
+   "base_oos": {
+    "n": 187,
+    "wr": 0.5134,
+    "pf": 1.454,
+    "exp_R": 0.4696,
+    "dd_pct_at_rung": 6.75
+   },
+   "pvalue_t": 0.052199,
+   "hist_cadence_per_day": 0.3137,
+   "legs": {
+    "cost2x": {
+     "n": 53,
+     "wr": 0.5849,
+     "pf": 1.7438,
+     "exp_R": 0.7588,
+     "dd_pct_at_rung": 2.64
+    },
+    "shuffle": {
+     "n": 53,
+     "wr": 0.5849,
+     "pf": 2.4224,
+     "exp_R": 0.9732,
+     "dd_pct_at_rung": 1.06
+    }
+   },
+   "gate_pass": false,
+   "failing_legs": [
+    "shuffle>=filt",
+    "p_t>0.05"
+   ],
+   "bh_reject": false
+  },
+  {
+   "threshold_adx": 30,
+   "kept_all": 141,
+   "kept_oos": 32,
+   "filt_oos": {
+    "n": 32,
+    "wr": 0.5938,
+    "pf": 1.7332,
+    "exp_R": 0.5778,
+    "dd_pct_at_rung": 0.9
+   },
+   "base_oos": {
+    "n": 187,
+    "wr": 0.5134,
+    "pf": 1.454,
+    "exp_R": 0.4696,
+    "dd_pct_at_rung": 6.75
+   },
+   "pvalue_t": 0.145775,
+   "hist_cadence_per_day": 0.1917,
+   "legs": {
+    "cost2x": {
+     "n": 32,
+     "wr": 0.5625,
+     "pf": 1.6581,
+     "exp_R": 0.5319,
+     "dd_pct_at_rung": 0.91
+    },
+    "shuffle": {
+     "n": 32,
+     "wr": 0.4688,
+     "pf": 1.9583,
+     "exp_R": 0.7652,
+     "dd_pct_at_rung": 0.79
+    }
+   },
+   "gate_pass": false,
+   "failing_legs": [
+    "n<50",
+    "pf<1.2x_base",
+    "shuffle>=filt",
+    "p_t>0.05"
+   ],
+   "bh_reject": false
+  },
+  {
+   "threshold_adx": 35,
+   "kept_all": 70,
+   "kept_oos": 19,
+   "filt_oos": {
+    "n": 19,
+    "wr": 0.4737,
+    "pf": 0.6593,
+    "exp_R": -0.3228,
+    "dd_pct_at_rung": 0.96
+   },
+   "base_oos": {
+    "n": 187,
+    "wr": 0.5134,
+    "pf": 1.454,
+    "exp_R": 0.4696,
+    "dd_pct_at_rung": 6.75
+   },
+   "pvalue_t": 0.261833,
+   "hist_cadence_per_day": 0.1187,
+   "legs": {
+    "cost2x": {
+     "n": 19,
+     "wr": 0.4211,
+     "pf": 0.6199,
+     "exp_R": -0.3714,
+     "dd_pct_at_rung": 0.98
+    },
+    "shuffle": {
+     "n": 19,
+     "wr": 0.4737,
+     "pf": 1.5546,
+     "exp_R": 0.5584,
+     "dd_pct_at_rung": 1.46
+    }
+   },
+   "gate_pass": false,
+   "failing_legs": [
+    "n<50",
+    "pf<1.5",
+    "pf<1.2x_base",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "shuffle>=filt",
+    "p_t>0.05"
+   ],
+   "bh_reject": false
+  }
+ ],
+ "bh": {
+  "n_valid": 3,
+  "bh_rejected_rank": 0
+ },
+ "gate_bh_passing_thresholds": [],
+ "enqueue_decision": null,
+ "honesty": {
+  "no_orders": true,
+  "forward_counters_touched": false,
+  "is_rows_transparency_only": true,
+  "adx_forward_computable": "engine-native ind[adx14] on base m15 series"
+ }
+}
