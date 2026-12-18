@@ -1166,6 +1166,25 @@ def main() -> int:
     warmup_d1 = int(uni["warmup_context"]["d1_warmup_days"])
     trackb = json.loads((ROOT / "data" / "preregistration" / "trackb_registry.json").read_text())
 
+    # v45.1 GB2 (R53, BUILD-ONLY): kill-switch trigger-file consumption — when
+    # data/forward/kill_switch_state.json says active=true, the cycle HALTS
+    # BEFORE any trade computation (no new entries; counted state untouched;
+    # recompute-only semantics preserved). Trigger file is written by
+    # scripts/v45_kill_switch.py (owner manual word or pre-declared auto
+    # trigger). Missing/corrupt file = normal run (fail-safe continuity).
+    ks_path = FWD / "kill_switch_state.json"
+    if ks_path.exists():
+        try:
+            ks = json.loads(ks_path.read_text())
+        except ValueError:
+            ks = {}
+        if ks.get("active") is True:
+            log("v45.1 GB2 KILL-SWITCH ACTIVE: %s (utc %s) — cycle halted BEFORE "
+                "trade computation; no new entries; counted state untouched; "
+                "owner clears per live_readiness runbook"
+                % (ks.get("reason") or "unspecified", ks.get("utc") or "?"))
+            return 0
+
     # forward COT merged BEFORE CostEngine construction (same cot_z code)
     vb.COT = merged_cot_file()
     vb.TRADES = FWD / "trades"

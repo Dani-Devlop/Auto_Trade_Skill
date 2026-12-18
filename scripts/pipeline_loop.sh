@@ -78,6 +78,12 @@ child gate_actions 3600 sh -c "while :; do $PY $ATS/v44_gate_actions.py --root $
 # writes ONLY under data/forward/shadow/ (uncounted namespace); executor feeds
 # signals via fail-open signals_inbox.jsonl (dedup by scenario|ts_in|side).
 child shadow 300 sh -c "while :; do $PY $ATS/v45_shadow_engine.py --run >> $LOGD/shadow.log 2>&1; sleep 300; done" &
+# v45.1 GB2 (R53 BUILD-ONLY): kill-switch evaluator (5-min: manual KILL file +
+# pre-declared auto triggers; writes ONLY the state-side trigger file the
+# executor consumes as halt-before-compute) + daily reconcile (6h read-only
+# ledger cross-check; mismatch -> TG alert, exit 1).
+child kill_switch 300 sh -c "while :; do $PY $ATS/v45_kill_switch.py --root $STATE >> $LOGD/kill_switch.log 2>&1; sleep 300; done" &
+child reconcile 3600 sh -c "while :; do $PY $ATS/v45_reconcile.py --root $STATE >> $LOGD/reconcile.log 2>&1; sleep 21600; done" &
 
 # heartbeat: proves the supervisor itself is alive
 while :; do
