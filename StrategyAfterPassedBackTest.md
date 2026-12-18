@@ -116,3 +116,50 @@ G9 consensus cannot include validated strategies while this table is empty.
 4. Adaptations that touch user locks (SL/TP/TF/session/layer ratios) are NEVER
    self-applied — they are proposals to the owner (v9 F10).
 5. NEVER lower the bar; NEVER fabricate metrics; honest zero is always allowed.
+
+---
+
+## PROPOSED DOSSIERS (v41.1 CA4, 2026-12-18) — **NOT PROMOTED, NOT EXECUTABLE, NO VOTE**
+
+Owner word PROMOTION-READY PACKAGE (v41.1): the two highest power/ETA counted candidates
+get promotion-ready dossiers NOW so that, if/when their forward verdicts CONFIRM at the
+n>=30 gate, promotion review can start without re-derivation. **These dossiers do NOT
+enter the registry table above, do NOT change the declared pass-set banner, do NOT vote
+(G9), and CANNOT execute (validated loader reads ONLY the registry table — unchanged).**
+R25: promotion requires owner words after the full B6 bar on FORWARD data.
+
+### PROPOSED-1: TRACKT-001-LLXAU-V10-017853-k24 (Track T, enqueued v41.1 CA1, UNBOUND)
+
+- run_ids: v40 BA1 prereg sha16 6f1a1100fe92c601 + queue sha16 069e7230cf32f34b (committed BEFORE eval); forward ledger: track_t per-trade files once bound (R36)
+- symbols/TFs/session/direction: XAUUSD m15, session kill_ny, regime all, LONG (registry V10-017853 VERBATIM + entry-side filter)
+- entry trigger (exact): base pullback_ma__p1__be1r_t__long entry AND side*ret(lead XAUUSD h1, k=24) > 0 at entry bar (bisect_right-1 semantics; feature None = dropped, structural)
+- invalidation / SL (exact): base exit family be1r_t UNCHANGED (R15)
+- layer plan / sizing rule: rung 0.001 equity walk (0.10%), RISK 0.01/trade basis (Amendment A); NO Kelly until n>=30 (BA6: estimation error dominates, Kelly refused all n<=11 books)
+- gates required: per-cell verdict n>=30 + FULL B6 bar + C3 PBO-aware + R14 rider; promotion additionally needs >=200 occurrences AND >=2 symbols AND >=2 regimes => BOOK-level (T cells pooled after per-cell verdicts), never a single cell
+- source cite: v40 BA1 (cross-asset lead-lag co-movement conditioning; NOT return predictability per matrix D2 BH k=0)
+- evidence cells: data/battery/v40_ba1_crossasset.json (TRACKT-001: filt OOS n=142 PF 1.7597 expR +0.7577 DD@rung 5.77% vs base PF 1.454; cost-2x PASS; shuffle PASS; BH-reject rank 86/108)
+- metrics (cost-incl, HISTORICAL ONLY — never summed with forward): WR — see artifact; PF 1.7597 (OOS, 2x-cost leg pass); DD 5.77% at rung; n=142 OOS
+- stress: costs non-binding 1x->8x (v40 BA7); shuffle-attribution PASS; lookahead-correction #5 fixed pre-result (CA1)
+- forward status: UNBOUND count 0 (lesson-26 two-deploy bind); measured-cadence ESTIMATE ~1.5/d => n=30 verdict ETA ~20-30d after bind (~2027-01-08..18, CA3)
+- retirement conditions (pre-registered): n>=30 verdict gate; DD-breach auto-REJECT (v39.1 A precedent); SPRT P1 bounds +3.466/-1.585 min-n30; R14 rider PBO>0.5 => n>=300+deflated; owner word required for any retirement before n>=30
+
+### PROPOSED-2: TRACKH34-001-REGDIV-XAGUSD (Track H34, bound 2026-12-17T20:15:24Z, n=2)
+
+- run_ids: v34 Z2 preregs (committed BEFORE eval, 5571568); forward ledger: track_h34 per-trade files (R36)
+- symbols/TFs/session/direction: XAGUSD m15 divergence__p0__be1r_t__long (meanrev klass), LONG
+- entry trigger (exact): base divergence entry AND entry-bar ADX<25 (keep regs r0+r2; regime field r[12] engine-unchanged; trackH34_regimealloc_v34.md frozen)
+- invalidation / SL (exact): base exit family be1r_t UNCHANGED (R15)
+- layer plan / sizing rule: rung 0.001 walk, RISK 0.01 basis; NO Kelly until n>=30 (BA6)
+- gates required: per-cell verdict n>=30 + FULL B6 bar + C3 PBO-aware + R14; promotion BOOK-level legs (>=200 occ, >=2 symbols, >=2 regimes) unchanged
+- source cite: v34 Z2 mining (klass-regime allocation; N=8 declared, BH within family; H34-1 survivor)
+- evidence cells: data/battery/v36_ac2_mine.json + v34 checkpoint 01 (H34 cond PF 2.2489-class evidence; gate legs ALL pass at enqueue); forward n=2 @ 2026-12-18T10:29:30Z
+- metrics (cost-incl, HISTORICAL): see v34 checkpoint; forward metrics NOT computable at n=2 (disclosed)
+- stress: cost-2x leg PASS at gate; BA7 costs non-binding
+- forward status: n=2, cadence 0.36/d, UNDERPOWERED; n=30 ETA ~2027-03-11 (BA5/R39)
+- retirement conditions (pre-registered): n>=30 verdict gate; DD-breach auto-REJECT; owner word required before n>=30
+
+**Dossier disclaimer (verbatim)**: neither PROPOSED block is a promotion; the pass-set
+stays 0; the validated loader, G9 voting and any execution path read ONLY the registry
+table (which remains "(none — pass set is honestly zero)"). Any promotion requires the
+FULL B6 bar on FORWARD data + owner words (R25). If a candidate's verdict is REJECT or
+DD-breach fires first, its dossier is retired without ever entering the table.
