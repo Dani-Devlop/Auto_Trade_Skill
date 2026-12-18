@@ -1,38 +1,38 @@
 {
- "generated_utc": "2026-12-18T09:31:19Z",
+ "generated_utc": "2026-12-18T10:13:19Z",
  "mission": "v39.1 AE1 COT-corrected re-eval (R33, owner word RE-EVAL COT CORRECTED)",
  "stale_panel": {
   "path": "/home/z/my-project/repo-work/Auto_Trade_Skill/data/universe/cot_history_v10.json",
-  "sha16": "cfba9308667c7338",
+  "sha16": "85077657b646be6c",
   "note": "battery panel as v36/v38 ran it; XAG/XAU end 2025-12-30"
  },
  "fresh_panel": {
   "path": "/home/z/my-project/repo-work/Auto_Trade_Skill/data/forward/cot/cot_merged_v10.json",
-  "sha16": "70d7844e8e87331d",
+  "sha16": "85077657b646be6c",
   "note": "v37-corrected forward merge; XAG 166 rows, XAU 210 rows -> 2026-12-14"
  },
  "panel_overlap_proof": {
   "XAG": {
-   "stale_rows": 105,
-   "fresh_rows": 166,
-   "stale_last": "2025-12-30",
+   "stale_rows": 155,
+   "fresh_rows": 155,
+   "stale_last": "2026-12-14",
    "fresh_last": "2026-12-14",
-   "overlap_rows": 105,
+   "overlap_rows": 155,
    "overlap_mismatch": 0,
-   "fresh_only_rows": 50,
-   "fresh_only_first": "2026-01-06",
-   "fresh_only_last": "2026-12-14"
+   "fresh_only_rows": 0,
+   "fresh_only_first": null,
+   "fresh_only_last": null
   },
   "XAU": {
-   "stale_rows": 105,
-   "fresh_rows": 210,
-   "stale_last": "2025-12-30",
+   "stale_rows": 155,
+   "fresh_rows": 155,
+   "stale_last": "2026-12-14",
    "fresh_last": "2026-12-14",
-   "overlap_rows": 105,
+   "overlap_rows": 155,
    "overlap_mismatch": 0,
-   "fresh_only_rows": 50,
-   "fresh_only_first": "2026-01-06",
-   "fresh_only_last": "2026-12-14"
+   "fresh_only_rows": 0,
+   "fresh_only_first": null,
+   "fresh_only_last": null
   }
  },
  "targets": [
@@ -49,7 +49,7 @@
     "dd_pct_at_rung": 1.55
    },
    "stale_leg": {
-    "cot_sha16": "cfba9308667c7338",
+    "cot_sha16": "85077657b646be6c",
     "base_oos": {
      "n": 301,
      "wr": 0.6445,
@@ -68,7 +68,7 @@
     "cgate_missing_contract": 0
    },
    "fresh_leg": {
-    "cot_sha16": "70d7844e8e87331d",
+    "cot_sha16": "85077657b646be6c",
     "base_oos": {
      "n": 301,
      "wr": 0.6445,
@@ -110,7 +110,7 @@
     "dd_pct_at_rung": 7.99
    },
    "stale_leg": {
-    "cot_sha16": "cfba9308667c7338",
+    "cot_sha16": "85077657b646be6c",
     "base_oos": {
      "n": 121,
      "wr": 0.8099,
@@ -129,7 +129,7 @@
     "cgate_missing_contract": 0
    },
    "fresh_leg": {
-    "cot_sha16": "70d7844e8e87331d",
+    "cot_sha16": "85077657b646be6c",
     "base_oos": {
      "n": 121,
      "wr": 0.8099,

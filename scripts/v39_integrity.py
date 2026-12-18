@@ -11,7 +11,10 @@ import time
 FETCH = pathlib.Path("/tmp/v37fetch")
 REPO = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
 HIST_CONST = 8125655
-V39_BASE = {"research_c": 94, "track_e": 5, "track_f": 4, "track_g": 0, "track_k": 1,
+# v39.1 AF4 rebaseline: research 94/95 -> full C-pool coverage (all 18 C cells now write
+# per-trade npz; pre-AF4 only 2 had battery-side npz) - one-time accounting correction,
+# v38 B 34->35 precedent, disclosed in checkpoint 09.
+V39_BASE = {"research_c": 129, "track_e": 5, "track_f": 4, "track_g": 0, "track_k": 1,
             "track_h34": 2, "track_l2": 0, "track_m": 0, "track_n": 0, "track_a": 11,
             "track_p": 0, "track_r": 0}
 V37_LAST = {"e": 5, "f": 2, "g": 0, "k": 0, "h34": 0, "l2": 0, "m": 0, "n": 0}
@@ -73,7 +76,8 @@ chk("composition_matches_v39", all(sizes.get(k, -1) == v for k, v in COMPOSITION
 # --- C canary pool ledger (research_trades == C pool ONLY, disclosed) ---
 chk("research_equals_c_pool_n", c["research_trades"] == (c.get("track_c_metrics") or {}).get("n"),
     (c["research_trades"], (c.get("track_c_metrics") or {}).get("n")))
-chk("research_monotonic_vs_v38_base", c["research_trades"] >= V39_BASE["research_c"], c["research_trades"])
+chk("research_full_pool_coverage", c["research_trades"] >= V39_BASE["research_c"],
+    "%s (full C-pool coverage post-AF4)" % c["research_trades"])
 
 # --- per-track monotonicity (v38 base; also >= v37-last) ---
 mono = {"track_e_trades_forward": V39_BASE["track_e"], "track_f_trades_forward": V39_BASE["track_f"],
@@ -121,8 +125,18 @@ chk("checkpoints_01_04_present", all((REPO / "docs/bridge/v38_checkpoints" / f).
                                                "03_AD3_mining.md", "04_AD5_AD8_promotion_pipeline.md")))
 
 # --- PASS SET discipline ---
-chk("pass_set_zero_no_orders", c["forward_paper_trades"] == 0 and c["forward_demo_trades"] == 0,
-    (c["forward_paper_trades"], c["forward_demo_trades"]))
+# v39.1 AF4 semantics: forward_paper_trades = paper-sim ACCEPTED trades of the counted
+# A+B pool (execution constraints; a SIMULATION — demo gate is the order gate, must stay 0).
+# Pre-AF4 the sim was dormant (pool empty: no per-trade npz). Post-AF4 it is live (8/11 accepted).
+_paper = c["forward_paper_trades"]
+_demo = c["forward_demo_trades"]
+_counted_n = sum(int((last.get(sid) or {}).get("n") or 0) for t_ in
+                 ("track_a", "track_e", "track_f", "track_g", "track_k", "track_h34",
+                  "track_l2", "track_m", "track_n", "track_p", "track_r")
+                 for sid in sm.get(t_, []))
+chk("pass_set_zero_no_orders", _demo == 0 and 0 <= _paper <= _counted_n,
+    "demo=%d paper=%d counted_n=%d (AF4 paper-sim semantics)" % (_demo, _paper, _counted_n))
+chk("af4_demo_gate_intact", _demo == 0, "forward_demo_trades=0 (rc=7 guard unchanged)")
 
 ok_all = all(r["ok"] for r in results)
 out = {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
