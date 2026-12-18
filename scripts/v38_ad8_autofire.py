@@ -130,8 +130,9 @@ def main():
     meta = counters.get("scenarios_meta") or {}
     last = latest_cells()
     binds = {"track_a": counters.get("forward_start_utc")}
-    for tr in ("e", "f", "g", "k", "h34", "l2", "m", "n"):
+    for tr in ("e", "f", "g", "k", "h34", "l2", "m", "n", "p", "r", "t"):  # v41.1 CA9: p/r/t added (tracks enqueued since v39/v41)
         binds["track_%s" % tr] = counters.get("track_%s_bound_utc" % tr)
+    g_research = counters.get("track_g_status") == "RESEARCH"  # v41.1 CA7/R47: owner word RECLASSIFY G RESEARCH
     now = time.time()
     cells = []
     fires = []
@@ -142,6 +143,14 @@ def main():
             r = last.get(sid) or {}
             n = int(r.get("n") or 0)
             b = binds.get(track)
+            # v41.1 CA9 (R47): G cells are RESEARCH — listed for transparency, NEVER fired.
+            if track == "track_g" and g_research:
+                cells.append({"scenario": sid, "track": track, "n": n,
+                              "wr": r.get("win_rate"), "pf": r.get("profit_factor"),
+                              "exp_R": r.get("expectancy_R"), "dd_pct": r.get("max_dd_pct"),
+                              "bind_utc": b, "status": "RESEARCH (owner word v41.1 RECLASSIFY G RESEARCH; R47) — excluded from auto-fire",
+                              "trades_per_day": None, "eta_days_to_30": None})
+                continue
             eta = None
             rate = None
             if b:
@@ -187,7 +196,9 @@ def main():
            "sprt": {"P0": P0, "P1": P1, "alpha": ALPHA, "beta": BETA, "delta_R": DELTA,
                     "sigma_default": SIGMA_DEFAULT, "LN_A": round(LN_A, 4), "LN_B": round(LN_B, 4),
                     "dd_bar_pct": DD_BAR, "prereg": "docs/preregistration/p1_sequential_v32.md"},
-           "excluded": {"track_b": "RETIRED frozen n=34 (v38 AD1)", "track_c": "never counts"},
+           "excluded": {"track_b": "RETIRED frozen n=35 (v38 AD1 owner word; count corrected v38 AD6)",
+                        "track_c": "never counts",
+                        "track_g": "RESEARCH (owner word v41.1 RECLASSIFY G RESEARCH, R47) — listed, never fired"},
            "cells": cells, "fires": fires,
            "n_cells_counted": len(cells),
            "n_at_or_above_30": len(fires),
@@ -195,6 +206,18 @@ def main():
            "note": "READ-ONLY check; CONFIRM-CANDIDATE flag = computable legs only; "
                    "full bar + dossier + owner words still required (R25)"}
     (ROOT / "v38_autofire_latest.json").write_text(json.dumps(out, indent=1) + "\n")
+    # v41.1 CA9: AUTO-DOSSIER on CONFIRM (never promote — R25). One dossier file per
+    # confirm-candidate, generated mechanically from the fire bundle; the TG/PROPOSE
+    # step is performed by the pipeline tg layer reading this artifact.
+    if out["confirm_candidates"]:
+        ddir = ROOT / "dossiers_autofire"
+        ddir.mkdir(parents=True, exist_ok=True)
+        for c in fires:
+            if not c.get("confirm_candidate_flag"):
+                continue
+            p = ddir / ("confirm_dossier_%s_%s.md" % (c["scenario"], out["generated_utc"].replace(":", "")))
+            p.write_text(json.dumps(c, indent=1) + "\n")
+            log("AUTO-DOSSIER written (PROPOSE, not promote): %s" % p)
     log("counted cells: %d | at/above n=%d: %d | confirm-candidates: %s"
         % (len(cells), MIN_N, len(fires), out["confirm_candidates"] or "none"))
     for c in sorted(cells, key=lambda x: -(x["n"] or 0))[:12]:
