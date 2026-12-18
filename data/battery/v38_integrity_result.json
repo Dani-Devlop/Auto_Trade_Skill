@@ -1,0 +1,229 @@
+{
+ "generated_utc": "2026-12-18T09:04:33Z",
+ "suite": "v38_integrity (fetch sha a5464c666f058d0ba0f56dc7df120c55bce3648f73bcff012a259ff9eb1da2c3)",
+ "n_checks": 44,
+ "n_pass": 44,
+ "all_pass": true,
+ "results": [
+  {
+   "check": "historical_constant_8125655",
+   "ok": true,
+   "detail": "8125655"
+  },
+  {
+   "check": "never_summed_marker",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "demo_trades_zero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "forward_start_carried",
+   "ok": true,
+   "detail": "2026-12-12T16:53:54Z"
+  },
+  {
+   "check": "track_b_status_RETIRED",
+   "ok": true,
+   "detail": "RETIRED"
+  },
+  {
+   "check": "track_b_retired_utc",
+   "ok": true,
+   "detail": "2026-12-18T08:30:00Z"
+  },
+  {
+   "check": "track_b_frozen_count_35",
+   "ok": true,
+   "detail": "35"
+  },
+  {
+   "check": "scenarios_meta_track_b_empty",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "b_cells_ledger_sum_35",
+   "ok": true,
+   "detail": "35"
+  },
+  {
+   "check": "b_freeze_note_carried",
+   "ok": true,
+   "detail": "B pool RETIRED (owner word v38 2026-12-18): 14 cells removed from executor (53->"
+  },
+  {
+   "check": "total_scenarios_39",
+   "ok": true,
+   "detail": "{'track_a': 3, 'track_b': 0, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_k': 2, 'track_h34': 1, 'track_l2': 1, 'track_m': 1, 'track_n': 1, 'track_c': 18}"
+  },
+  {
+   "check": "composition_matches_v38",
+   "ok": true,
+   "detail": "{'track_a': 3, 'track_b': 0, 'track_c': 18, 'track_e': 5, 'track_f': 5, 'track_g': 2, 'track_h34': 1, 'track_k': 2, 'track_l2': 1, 'track_m': 1, 'track_n': 1}"
+  },
+  {
+   "check": "research_equals_c_pool_n",
+   "ok": true,
+   "detail": "(95, 95)"
+  },
+  {
+   "check": "research_monotonic_vs_v38_base",
+   "ok": true,
+   "detail": "95"
+  },
+  {
+   "check": "mono_e>=5",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "check": "mono_f>=4",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "check": "mono_g>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "mono_k>=1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "check": "mono_h34>=2",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "check": "mono_l2>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "mono_m>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "mono_n>=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "mono_vs_v37_last_all",
+   "ok": true,
+   "detail": "{'e': 5, 'f': 4, 'g': 0, 'k': 1, 'h34': 2, 'l2': 0, 'm': 0, 'n': 0}"
+  },
+  {
+   "check": "bind_track_f",
+   "ok": true,
+   "detail": "2026-12-17T09:32:37Z"
+  },
+  {
+   "check": "bind_track_g",
+   "ok": true,
+   "detail": "2026-12-17T13:13:52Z"
+  },
+  {
+   "check": "bind_track_k",
+   "ok": true,
+   "detail": "2026-12-17T20:15:24Z"
+  },
+  {
+   "check": "bind_track_h34",
+   "ok": true,
+   "detail": "2026-12-17T20:15:24Z"
+  },
+  {
+   "check": "bind_track_l2",
+   "ok": true,
+   "detail": "2026-12-17T21:35:08Z"
+  },
+  {
+   "check": "bind_track_m",
+   "ok": true,
+   "detail": "2026-12-17T21:52:16Z"
+  },
+  {
+   "check": "bind_track_n",
+   "ok": true,
+   "detail": "2026-12-17T21:52:16Z"
+  },
+  {
+   "check": "selfcheck_executor_rc0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "selfcheck_collector_rc0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "selfcheck_no_anomalies",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "selfcheck_canonical_python",
+   "ok": true,
+   "detail": "3.8.15 1.19.5"
+  },
+  {
+   "check": "cot_merged_present",
+   "ok": true,
+   "detail": "56672"
+  },
+  {
+   "check": "repo_frozen_constant_35",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "repo_drift_alarm_present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "repo_b_selection_removed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "repo_registry_RETIRED",
+   "ok": true,
+   "detail": "RETIRED"
+  },
+  {
+   "check": "repo_registry_candidates_untouched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "repo_p1_binds_intact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "dossier_template_present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "checkpoints_01_04_present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "pass_set_zero_no_orders",
+   "ok": true,
+   "detail": "(0, 0)"
+  }
+ ]
+}
