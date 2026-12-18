@@ -1,0 +1,80 @@
+{
+ "phase": "v43 EA5 DEMO-ACTIVATION READINESS (BUILD-ONLY, R49)",
+ "generated_utc": "2026-12-18T16:30:38Z",
+ "switch_state": "LOCKED",
+ "preconditions": {
+  "T1_candidate_confirmed": {
+   "ok": false,
+   "detail": "no candidate at n>=30 CONFIRM (auto-fire latest: at/above n=30 = 0, confirm-candidates none; last-known state 2026-12-18)"
+  },
+  "T2_pass_set_above_zero": {
+   "ok": false,
+   "detail": "pass-set=0 (owner PROMOTE pending; R25)"
+  },
+  "T3_connect_mt5_word": {
+   "ok": false,
+   "detail": "no owner word file (R16: ops locked until owner words)"
+  },
+  "T4_device_reachable": {
+   "ok": false,
+   "detail": "SSH down at cycle time (banner reset x3; bounded probe R19) \u2014 SKIPPED-with-reason, re-check at activation time"
+  },
+  "T5_demo_creds_present": {
+   "ok": true,
+   "detail": "creds file existence checked (values NEVER read/printed, R3)"
+  },
+  "T6_kill_switch_armed": {
+   "ok": true,
+   "detail": "KillSwitchHarness component armed (mock-verified)"
+  },
+  "T7_journal_initialized": {
+   "ok": true,
+   "detail": "hash-chained journal initialized (mock-verified)"
+  }
+ },
+ "activation_plan": [
+  "STEP 0 (owner): candidate crosses ALL gates -> agent auto-dossier + PROPOSE; owner word PROMOTE (T2).",
+  "STEP 1 (owner): word CONNECT MT5 (T3). Switch state -> ARMED only after T1-T7 all true.",
+  "STEP 2 (agent, on device): connect broker DEMO terminal; verify account trade_mode == DEMO (refuse any non-demo account; honest abort otherwise).",
+  "STEP 3 (agent): initialize hash-chained journal + arm KillSwitchHarness (T6/T7 re-check).",
+  "STEP 4 (agent): ONE mock order end-to-end (signal -> risk -> order -> journal -> halt) against the paper backend; verify bridge.place_order call count == 1 in REHEARSAL mode and 0 in LOCKED mode.",
+  "STEP 5 (agent): switch state -> ACTIVATED; first demo trade allowed ONLY from the confirmed candidate's own cell, at the CA4 dossier sizing (risk 0.01, rung 0.001).",
+  "STEP 6 (agent): forward_demo_trades counter increments; daily TG report; kill-switch stays armed."
+ ],
+ "mock_end_to_end": {
+  "locked_gate": {
+   "rc": 7,
+   "why": "pass_set=0",
+   "rc_is_7": true
+  },
+  "bridge_zero_orders_under_lock": {
+   "calls": 0,
+   "structural": true
+  },
+  "rehearsal_one_order": {
+   "orders_sent": 1,
+   "mock": true
+  },
+  "halt_flatten": {
+   "halted": true,
+   "positions_after": {}
+  },
+  "journal_events": 2,
+  "runbook_checks": {
+   "symbol_XAUUSD": [
+    "PASS",
+    "spread 2.6bps <= cap 4.0bps, session open"
+   ],
+   "risk_headroom": [
+    "PASS",
+    "daily 0.00%<1.00%, open 0<3, KS armed"
+   ],
+   "order_gate": [
+    "LOCKED(rc=7: pass_set=0)"
+   ]
+  },
+  "invariant": "LOCK rc=7; place_order calls under lock = 0; rehearsal orders = 1 (MOCK)"
+ },
+ "locked_invariant": "pass-set=0 AND no CONNECT MT5 word => rc=7; bridge.place_order calls = 0 structural; rehearsal orders are MOCK-only",
+ "honest_note": "T1/T2/T3/T4 false at cycle time (no confirmed candidate; pass-set=0; word absent; SSH down) \u2014 switch LOCKED, activation-ready."
+}
