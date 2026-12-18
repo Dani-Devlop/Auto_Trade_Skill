@@ -197,9 +197,10 @@ def main():
         c5, ts5 = m5[sym]["c"], m5[sym]["ts"]
         v5 = m5[sym]["v"]
         cv = np.concatenate([[0.0], np.cumsum(v5)])
-        vol24 = cv[288:] - cv[:-288]
-        F = np.full(len(c5), np.nan)
-        F[288:] = vol24
+        L = len(c5)
+        F = np.full(L, np.nan)
+        idx = np.arange(288, L)
+        F[288:] = cv[idx] - cv[idx - 288]
         qtls = np.nanquantile(F[np.isfinite(F)], [0.2, 0.4, 0.6, 0.8])
         lab = np.digitize(F, qtls)
         for q in range(5):
@@ -209,12 +210,15 @@ def main():
                     fr2 = fwd_ret(c5, j, 12)
                     if fr2 is not None:
                         ys.append(fr2)
-            xs = np.ones(len(ys))
-            if len(ys) < 100:
-                continue
             ys = np.array(ys)
             mean_r = float(ys.mean())
-            b, t = nw_t(xs, ys, lags=12)
+            e = ys - mean_r
+            nq = len(ys)
+            S = float(e @ e)
+            for l in range(1, 13):
+                w = 1.0 - l / 13.0
+                S += 2.0 * w * float(e[l:] @ e[:-l])
+            t = mean_r / math.sqrt(S / (nq * nq)) if nq and S > 0 else None
             out["stage1"].append({"fam": "U4", "sym": sym, "quintile": q,
                                   "mean_fwd_1h": round(mean_r, 6), "t_nw": round(t, 3),
                                   "abs_t_ge_3": bool(abs(t) >= 3.0), "n": len(ys),
