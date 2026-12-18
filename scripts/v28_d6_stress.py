@@ -24,7 +24,7 @@ import json, pathlib, sys, time
 
 import numpy as np
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]  # v39.1 AF1: script-location resolution (sandbox/device safe)
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 import bootstrap  # noqa: F401,E402
 import v10_battery as vb  # noqa: E402
