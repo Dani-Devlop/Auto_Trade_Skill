@@ -1,0 +1,31 @@
+{
+ "generated_utc": "2026-12-18T10:04:27Z",
+ "mission": "v39.1 AF4 backfill (R36): engine-exact per-trade npz for pre-AF4 counted cells",
+ "records": [
+  {
+   "sid": "V10-017853",
+   "npz": "/root/ats/data/battery/v10_trades/V10-017853.npz",
+   "n": 11,
+   "metrics": {
+    "n": 11,
+    "wr": 0.4545,
+    "pf": 0.3298,
+    "sum_R": -21.5603
+   },
+   "engine": "metrics_and_save schema, cost model 1.0x"
+  },
+  {
+   "sid": "V10-024378",
+   "npz": "/root/ats/data/battery/v10_trades/V10-024378.npz",
+   "n": 5,
+   "metrics": {
+    "n": 5,
+    "wr": 0.0,
+    "pf": 0.0,
+    "sum_R": -3.3259
+   },
+   "engine": "metrics_and_save schema, cost model 1.0x"
+  }
+ ],
+ "disclosure": "F003/F005 (n=2 each), H34 (n=2), K1 (n=1) are overlay cells with n<=2; their per-trade backfill is pending and disclosed; R36 blocks only their own ruin gate (cannot fire below n=30). Future trades persist via the live save_trades=True patch."
+}
