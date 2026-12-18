@@ -1,0 +1,2566 @@
+{
+ "schema": "v45.1-GB3-mining-results",
+ "generated_utc": "2026-12-18T18:19:20Z",
+ "prereg": "docs/preregistration/v45_mining_prereg_vwx.json",
+ "disclosed_N": 80,
+ "run_variants": 80,
+ "elapsed_s": 6.8,
+ "seed": 20261219,
+ "n_shuffles": 1000,
+ "bh_fdr_q": 0.1,
+ "survivors": [],
+ "candidates": [],
+ "variants": [
+  {
+   "id": "V-m15-XAUUSD-long-0.0010",
+   "cfg": "VCFG-m15-long-0.0010",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 5537,
+   "win_rate": 0.533682,
+   "profit_factor": 1.201959,
+   "expectancy_R": 0.246083,
+   "max_dd_pct": 99.3035,
+   "reg_counts": {
+    "0": 1258,
+    "1": 2092,
+    "2": 2187
+   }
+  },
+  {
+   "id": "V-m15-XAGUSD-long-0.0010",
+   "cfg": "VCFG-m15-long-0.0010",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 11636,
+   "win_rate": 0.481609,
+   "profit_factor": 0.943498,
+   "expectancy_R": -0.095773,
+   "max_dd_pct": 100.0,
+   "reg_counts": {
+    "0": 2410,
+    "1": 3463,
+    "2": 5763
+   }
+  },
+  {
+   "id": "V-m15-EURUSD-long-0.0010",
+   "cfg": "VCFG-m15-long-0.0010",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 410,
+   "win_rate": 0.460976,
+   "profit_factor": 1.031032,
+   "expectancy_R": 0.031079,
+   "max_dd_pct": 65.5212,
+   "reg_counts": {
+    "0": 85,
+    "1": 198,
+    "2": 127
+   }
+  },
+  {
+   "id": "V-m15-CHFJPY-long-0.0010",
+   "cfg": "VCFG-m15-long-0.0010",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 816,
+   "win_rate": 0.468137,
+   "profit_factor": 0.95219,
+   "expectancy_R": -0.044048,
+   "max_dd_pct": 71.4154,
+   "reg_counts": {
+    "0": 181,
+    "1": 266,
+    "2": 369
+   }
+  },
+  {
+   "id": "V-m15-AUDJPY-long-0.0010",
+   "cfg": "VCFG-m15-long-0.0010",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 2028,
+   "win_rate": 0.505424,
+   "profit_factor": 1.05754,
+   "expectancy_R": 0.058369,
+   "max_dd_pct": 92.6767,
+   "reg_counts": {
+    "0": 442,
+    "1": 748,
+    "2": 838
+   }
+  },
+  {
+   "id": "V-m15-XAUUSD-short-0.0010",
+   "cfg": "VCFG-m15-short-0.0010",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 4960,
+   "win_rate": 0.449194,
+   "profit_factor": 0.96473,
+   "expectancy_R": -0.048057,
+   "max_dd_pct": 99.9798,
+   "reg_counts": {
+    "0": 1090,
+    "1": 2162,
+    "2": 1708
+   }
+  },
+  {
+   "id": "V-m15-XAGUSD-short-0.0010",
+   "cfg": "VCFG-m15-short-0.0010",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 9926,
+   "win_rate": 0.394318,
+   "profit_factor": 0.606875,
+   "expectancy_R": -0.799622,
+   "max_dd_pct": 100.0,
+   "reg_counts": {
+    "0": 2089,
+    "1": 3881,
+    "2": 3956
+   }
+  },
+  {
+   "id": "V-m15-EURUSD-short-0.0010",
+   "cfg": "VCFG-m15-short-0.0010",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 453,
+   "win_rate": 0.514349,
+   "profit_factor": 1.006402,
+   "expectancy_R": 0.004794,
+   "max_dd_pct": 50.1854,
+   "reg_counts": {
+    "0": 118,
+    "1": 195,
+    "2": 140
+   }
+  },
+  {
+   "id": "V-m15-CHFJPY-short-0.0010",
+   "cfg": "VCFG-m15-short-0.0010",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 832,
+   "win_rate": 0.389423,
+   "profit_factor": 0.460379,
+   "expectancy_R": -0.673465,
+   "max_dd_pct": 99.7309,
+   "reg_counts": {
+    "0": 196,
+    "1": 298,
+    "2": 338
+   }
+  },
+  {
+   "id": "V-m15-AUDJPY-short-0.0010",
+   "cfg": "VCFG-m15-short-0.0010",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "m15",
+   "vol_thr": 0.001,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 2071,
+   "win_rate": 0.436987,
+   "profit_factor": 0.836904,
+   "expectancy_R": -0.222072,
+   "max_dd_pct": 99.9886,
+   "reg_counts": {
+    "0": 446,
+    "1": 931,
+    "2": 694
+   }
+  },
+  {
+   "id": "V-m15-XAUUSD-long-0.0020",
+   "cfg": "VCFG-m15-long-0.0020",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 1414,
+   "win_rate": 0.541726,
+   "profit_factor": 1.182705,
+   "expectancy_R": 0.231258,
+   "max_dd_pct": 93.8922,
+   "reg_counts": {
+    "0": 317,
+    "1": 573,
+    "2": 524
+   }
+  },
+  {
+   "id": "V-m15-XAGUSD-long-0.0020",
+   "cfg": "VCFG-m15-long-0.0020",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 9104,
+   "win_rate": 0.486929,
+   "profit_factor": 0.965035,
+   "expectancy_R": -0.056834,
+   "max_dd_pct": 100.0,
+   "reg_counts": {
+    "0": 1971,
+    "1": 2885,
+    "2": 4248
+   }
+  },
+  {
+   "id": "V-m15-EURUSD-long-0.0020",
+   "cfg": "VCFG-m15-long-0.0020",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 29,
+   "win_rate": 0.551724,
+   "profit_factor": 1.95397,
+   "expectancy_R": 0.715665,
+   "max_dd_pct": 10.3766,
+   "reg_counts": {
+    "0": 4,
+    "1": 21,
+    "2": 4
+   }
+  },
+  {
+   "id": "V-m15-CHFJPY-long-0.0020",
+   "cfg": "VCFG-m15-long-0.0020",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 104,
+   "win_rate": 0.480769,
+   "profit_factor": 0.709527,
+   "expectancy_R": -0.343927,
+   "max_dd_pct": 46.5171,
+   "reg_counts": {
+    "0": 17,
+    "1": 23,
+    "2": 64
+   }
+  },
+  {
+   "id": "V-m15-AUDJPY-long-0.0020",
+   "cfg": "VCFG-m15-long-0.0020",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 334,
+   "win_rate": 0.508982,
+   "profit_factor": 1.267058,
+   "expectancy_R": 0.327951,
+   "max_dd_pct": 63.7664,
+   "reg_counts": {
+    "0": 56,
+    "1": 152,
+    "2": 126
+   }
+  },
+  {
+   "id": "V-m15-XAUUSD-short-0.0020",
+   "cfg": "VCFG-m15-short-0.0020",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 1486,
+   "win_rate": 0.460296,
+   "profit_factor": 1.174498,
+   "expectancy_R": 0.244527,
+   "max_dd_pct": 91.7612,
+   "reg_counts": {
+    "0": 337,
+    "1": 735,
+    "2": 414
+   }
+  },
+  {
+   "id": "V-m15-XAGUSD-short-0.0020",
+   "cfg": "VCFG-m15-short-0.0020",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 7847,
+   "win_rate": 0.397477,
+   "profit_factor": 0.64013,
+   "expectancy_R": -0.684326,
+   "max_dd_pct": 100.0,
+   "reg_counts": {
+    "0": 1677,
+    "1": 3349,
+    "2": 2821
+   }
+  },
+  {
+   "id": "V-m15-EURUSD-short-0.0020",
+   "cfg": "VCFG-m15-short-0.0020",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 53,
+   "win_rate": 0.509434,
+   "profit_factor": 0.665193,
+   "expectancy_R": -0.378189,
+   "max_dd_pct": 32.9253,
+   "reg_counts": {
+    "0": 22,
+    "1": 26,
+    "2": 5
+   }
+  },
+  {
+   "id": "V-m15-CHFJPY-short-0.0020",
+   "cfg": "VCFG-m15-short-0.0020",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 74,
+   "win_rate": 0.378378,
+   "profit_factor": 0.480034,
+   "expectancy_R": -0.722826,
+   "max_dd_pct": 47.2857,
+   "reg_counts": {
+    "0": 8,
+    "1": 34,
+    "2": 32
+   }
+  },
+  {
+   "id": "V-m15-AUDJPY-short-0.0020",
+   "cfg": "VCFG-m15-short-0.0020",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "m15",
+   "vol_thr": 0.002,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 343,
+   "win_rate": 0.428571,
+   "profit_factor": 0.727189,
+   "expectancy_R": -0.597736,
+   "max_dd_pct": 99.2677,
+   "reg_counts": {
+    "0": 65,
+    "1": 180,
+    "2": 98
+   }
+  },
+  {
+   "id": "V-h1-XAUUSD-long-0.0030",
+   "cfg": "VCFG-h1-long-0.0030",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 918,
+   "win_rate": 0.517429,
+   "profit_factor": 1.288716,
+   "expectancy_R": 0.489606,
+   "max_dd_pct": 93.2609,
+   "reg_counts": {
+    "0": 189,
+    "1": 382,
+    "2": 347
+   }
+  },
+  {
+   "id": "V-h1-XAGUSD-long-0.0030",
+   "cfg": "VCFG-h1-long-0.0030",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 3358,
+   "win_rate": 0.529184,
+   "profit_factor": 1.284233,
+   "expectancy_R": 0.512077,
+   "max_dd_pct": 99.9789,
+   "reg_counts": {
+    "0": 723,
+    "1": 1106,
+    "2": 1529
+   }
+  },
+  {
+   "id": "V-h1-EURUSD-long-0.0030",
+   "cfg": "VCFG-h1-long-0.0030",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 28,
+   "win_rate": 0.464286,
+   "profit_factor": 0.866332,
+   "expectancy_R": -0.133506,
+   "max_dd_pct": 14.5924,
+   "reg_counts": {
+    "0": 1,
+    "1": 24,
+    "2": 3
+   }
+  },
+  {
+   "id": "V-h1-CHFJPY-long-0.0030",
+   "cfg": "VCFG-h1-long-0.0030",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 73,
+   "win_rate": 0.589041,
+   "profit_factor": 2.8746,
+   "expectancy_R": 0.952463,
+   "max_dd_pct": 13.2767,
+   "reg_counts": {
+    "0": 10,
+    "1": 18,
+    "2": 45
+   }
+  },
+  {
+   "id": "V-h1-AUDJPY-long-0.0030",
+   "cfg": "VCFG-h1-long-0.0030",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 208,
+   "win_rate": 0.543269,
+   "profit_factor": 1.080377,
+   "expectancy_R": 0.086882,
+   "max_dd_pct": 64.9955,
+   "reg_counts": {
+    "0": 52,
+    "1": 70,
+    "2": 86
+   }
+  },
+  {
+   "id": "V-h1-XAUUSD-short-0.0030",
+   "cfg": "VCFG-h1-short-0.0030",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 905,
+   "win_rate": 0.464088,
+   "profit_factor": 0.801026,
+   "expectancy_R": -0.403429,
+   "max_dd_pct": 99.6661,
+   "reg_counts": {
+    "0": 185,
+    "1": 416,
+    "2": 304
+   }
+  },
+  {
+   "id": "V-h1-XAGUSD-short-0.0030",
+   "cfg": "VCFG-h1-short-0.0030",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 2596,
+   "win_rate": 0.402928,
+   "profit_factor": 0.560398,
+   "expectancy_R": -1.122705,
+   "max_dd_pct": 100.0,
+   "reg_counts": {
+    "0": 540,
+    "1": 1157,
+    "2": 899
+   }
+  },
+  {
+   "id": "V-h1-EURUSD-short-0.0030",
+   "cfg": "VCFG-h1-short-0.0030",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 31,
+   "win_rate": 0.580645,
+   "profit_factor": 0.254064,
+   "expectancy_R": -1.837914,
+   "max_dd_pct": 56.0365,
+   "reg_counts": {
+    "0": 3,
+    "1": 19,
+    "2": 9
+   }
+  },
+  {
+   "id": "V-h1-CHFJPY-short-0.0030",
+   "cfg": "VCFG-h1-short-0.0030",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 60,
+   "win_rate": 0.2,
+   "profit_factor": 0.248189,
+   "expectancy_R": -1.516158,
+   "max_dd_pct": 69.806,
+   "reg_counts": {
+    "0": 3,
+    "1": 27,
+    "2": 30
+   }
+  },
+  {
+   "id": "V-h1-AUDJPY-short-0.0030",
+   "cfg": "VCFG-h1-short-0.0030",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "h1",
+   "vol_thr": 0.003,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 198,
+   "win_rate": 0.419192,
+   "profit_factor": 1.002197,
+   "expectancy_R": 0.005338,
+   "max_dd_pct": 95.4821,
+   "reg_counts": {
+    "0": 51,
+    "1": 96,
+    "2": 51
+   }
+  },
+  {
+   "id": "V-h1-XAUUSD-long-0.0060",
+   "cfg": "VCFG-h1-long-0.0060",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 42,
+   "win_rate": 0.428571,
+   "profit_factor": 0.918231,
+   "expectancy_R": -0.117709,
+   "max_dd_pct": 37.1858,
+   "reg_counts": {
+    "0": 13,
+    "1": 20,
+    "2": 9
+   }
+  },
+  {
+   "id": "V-h1-XAGUSD-long-0.0060",
+   "cfg": "VCFG-h1-long-0.0060",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 891,
+   "win_rate": 0.544332,
+   "profit_factor": 1.249694,
+   "expectancy_R": 0.414418,
+   "max_dd_pct": 98.0989,
+   "reg_counts": {
+    "0": 221,
+    "1": 309,
+    "2": 361
+   }
+  },
+  {
+   "id": "V-h1-EURUSD-long-0.0060",
+   "cfg": "VCFG-h1-long-0.0060",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "expectancy_R": null,
+   "max_dd_pct": null,
+   "reg_counts": null
+  },
+  {
+   "id": "V-h1-CHFJPY-long-0.0060",
+   "cfg": "VCFG-h1-long-0.0060",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "expectancy_R": null,
+   "max_dd_pct": null,
+   "reg_counts": null
+  },
+  {
+   "id": "V-h1-AUDJPY-long-0.0060",
+   "cfg": "VCFG-h1-long-0.0060",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 48,
+   "win_rate": 0.5625,
+   "profit_factor": 0.885744,
+   "expectancy_R": -0.185364,
+   "max_dd_pct": 46.3014,
+   "reg_counts": {
+    "0": 15,
+    "1": 23,
+    "2": 10
+   }
+  },
+  {
+   "id": "V-h1-XAUUSD-short-0.0060",
+   "cfg": "VCFG-h1-short-0.0060",
+   "track": "track_v",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 63,
+   "win_rate": 0.444444,
+   "profit_factor": 1.111143,
+   "expectancy_R": 0.139181,
+   "max_dd_pct": 33.2044,
+   "reg_counts": {
+    "0": 16,
+    "1": 46,
+    "2": 1
+   }
+  },
+  {
+   "id": "V-h1-XAGUSD-short-0.0060",
+   "cfg": "VCFG-h1-short-0.0060",
+   "track": "track_v",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 748,
+   "win_rate": 0.40508,
+   "profit_factor": 0.621576,
+   "expectancy_R": -0.8579,
+   "max_dd_pct": 99.9474,
+   "reg_counts": {
+    "0": 195,
+    "1": 365,
+    "2": 188
+   }
+  },
+  {
+   "id": "V-h1-EURUSD-short-0.0060",
+   "cfg": "VCFG-h1-short-0.0060",
+   "track": "track_v",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "expectancy_R": null,
+   "max_dd_pct": null,
+   "reg_counts": null
+  },
+  {
+   "id": "V-h1-CHFJPY-short-0.0060",
+   "cfg": "VCFG-h1-short-0.0060",
+   "track": "track_v",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "expectancy_R": null,
+   "max_dd_pct": null,
+   "reg_counts": null
+  },
+  {
+   "id": "V-h1-AUDJPY-short-0.0060",
+   "cfg": "VCFG-h1-short-0.0060",
+   "track": "track_v",
+   "symbol": "AUDJPY",
+   "tf": "h1",
+   "vol_thr": 0.006,
+   "session": null,
+   "lead_pair": null,
+   "k": null,
+   "n": 30,
+   "win_rate": 0.2,
+   "profit_factor": 0.115978,
+   "expectancy_R": -2.752678,
+   "max_dd_pct": 57.8089,
+   "reg_counts": {
+    "0": 7,
+    "1": 11,
+    "2": 12
+   }
+  },
+  {
+   "id": "W-XAGUSD-XAUUSD-k12",
+   "cfg": "WCFG-XAGUSD-XAUUSD-k12",
+   "track": "track_w",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": null,
+   "lead_pair": {
+    "target": "XAGUSD",
+    "lead": "XAUUSD"
+   },
+   "k": 12,
+   "n": 2412,
+   "win_rate": 0.524461,
+   "profit_factor": 1.218999,
+   "expectancy_R": 0.405482,
+   "max_dd_pct": 99.9118,
+   "reg_counts": {
+    "0": 499,
+    "1": 780,
+    "2": 1133
+   }
+  },
+  {
+   "id": "W-XAGUSD-XAUUSD-k24",
+   "cfg": "WCFG-XAGUSD-XAUUSD-k24",
+   "track": "track_w",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": null,
+   "lead_pair": {
+    "target": "XAGUSD",
+    "lead": "XAUUSD"
+   },
+   "k": 24,
+   "n": 2353,
+   "win_rate": 0.518487,
+   "profit_factor": 1.178108,
+   "expectancy_R": 0.331348,
+   "max_dd_pct": 99.9368,
+   "reg_counts": {
+    "0": 512,
+    "1": 752,
+    "2": 1089
+   }
+  },
+  {
+   "id": "W-GBPUSD-EURUSD-k12",
+   "cfg": "WCFG-GBPUSD-EURUSD-k12",
+   "track": "track_w",
+   "symbol": "GBPUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": null,
+   "lead_pair": {
+    "target": "GBPUSD",
+    "lead": "EURUSD"
+   },
+   "k": 12,
+   "n": 944,
+   "win_rate": 0.522246,
+   "profit_factor": 1.111855,
+   "expectancy_R": 0.11621,
+   "max_dd_pct": 76.6483,
+   "reg_counts": {
+    "0": 205,
+    "1": 359,
+    "2": 380
+   }
+  },
+  {
+   "id": "W-GBPUSD-EURUSD-k24",
+   "cfg": "WCFG-GBPUSD-EURUSD-k24",
+   "track": "track_w",
+   "symbol": "GBPUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": null,
+   "lead_pair": {
+    "target": "GBPUSD",
+    "lead": "EURUSD"
+   },
+   "k": 24,
+   "n": 912,
+   "win_rate": 0.54057,
+   "profit_factor": 1.239313,
+   "expectancy_R": 0.236321,
+   "max_dd_pct": 66.7019,
+   "reg_counts": {
+    "0": 198,
+    "1": 359,
+    "2": 355
+   }
+  },
+  {
+   "id": "X-london-m15-XAUUSD-long",
+   "cfg": "XCFG-london-m15-long",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 1252,
+   "win_rate": 0.374601,
+   "profit_factor": 1.183712,
+   "expectancy_R": 0.118422,
+   "max_dd_pct": 39.553,
+   "reg_counts": {
+    "0": 285,
+    "1": 645,
+    "2": 322
+   }
+  },
+  {
+   "id": "X-london-m15-XAGUSD-long",
+   "cfg": "XCFG-london-m15-long",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 1181,
+   "win_rate": 0.34801,
+   "profit_factor": 0.919623,
+   "expectancy_R": -0.059836,
+   "max_dd_pct": 85.1292,
+   "reg_counts": {
+    "0": 256,
+    "1": 545,
+    "2": 380
+   }
+  },
+  {
+   "id": "X-london-m15-EURUSD-long",
+   "cfg": "XCFG-london-m15-long",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 878,
+   "win_rate": 0.348519,
+   "profit_factor": 0.973061,
+   "expectancy_R": -0.018274,
+   "max_dd_pct": 53.1882,
+   "reg_counts": {
+    "0": 190,
+    "1": 534,
+    "2": 154
+   }
+  },
+  {
+   "id": "X-london-m15-XAUUSD-short",
+   "cfg": "XCFG-london-m15-short",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 1109,
+   "win_rate": 0.270514,
+   "profit_factor": 0.717307,
+   "expectancy_R": -0.210132,
+   "max_dd_pct": 93.0446,
+   "reg_counts": {
+    "0": 270,
+    "1": 628,
+    "2": 211
+   }
+  },
+  {
+   "id": "X-london-m15-XAGUSD-short",
+   "cfg": "XCFG-london-m15-short",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 1217,
+   "win_rate": 0.303205,
+   "profit_factor": 0.751724,
+   "expectancy_R": -0.194603,
+   "max_dd_pct": 92.0538,
+   "reg_counts": {
+    "0": 271,
+    "1": 677,
+    "2": 269
+   }
+  },
+  {
+   "id": "X-london-m15-EURUSD-short",
+   "cfg": "XCFG-london-m15-short",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 894,
+   "win_rate": 0.279642,
+   "profit_factor": 0.733779,
+   "expectancy_R": -0.198734,
+   "max_dd_pct": 84.4484,
+   "reg_counts": {
+    "0": 239,
+    "1": 492,
+    "2": 163
+   }
+  },
+  {
+   "id": "X-london-h1-XAUUSD-long",
+   "cfg": "XCFG-london-h1-long",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 471,
+   "win_rate": 0.44586,
+   "profit_factor": 1.592894,
+   "expectancy_R": 0.334424,
+   "max_dd_pct": 17.8564,
+   "reg_counts": {
+    "0": 101,
+    "1": 242,
+    "2": 128
+   }
+  },
+  {
+   "id": "X-london-h1-XAGUSD-long",
+   "cfg": "XCFG-london-h1-long",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 508,
+   "win_rate": 0.431102,
+   "profit_factor": 1.421306,
+   "expectancy_R": 0.257542,
+   "max_dd_pct": 27.5719,
+   "reg_counts": {
+    "0": 119,
+    "1": 249,
+    "2": 140
+   }
+  },
+  {
+   "id": "X-london-h1-EURUSD-long",
+   "cfg": "XCFG-london-h1-long",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 494,
+   "win_rate": 0.382591,
+   "profit_factor": 1.197843,
+   "expectancy_R": 0.126108,
+   "max_dd_pct": 33.3027,
+   "reg_counts": {
+    "0": 111,
+    "1": 261,
+    "2": 122
+   }
+  },
+  {
+   "id": "X-london-h1-XAUUSD-short",
+   "cfg": "XCFG-london-h1-short",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 372,
+   "win_rate": 0.182796,
+   "profit_factor": 0.423527,
+   "expectancy_R": -0.477024,
+   "max_dd_pct": 83.7711,
+   "reg_counts": {
+    "0": 76,
+    "1": 223,
+    "2": 73
+   }
+  },
+  {
+   "id": "X-london-h1-XAGUSD-short",
+   "cfg": "XCFG-london-h1-short",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 393,
+   "win_rate": 0.267176,
+   "profit_factor": 0.677294,
+   "expectancy_R": -0.252326,
+   "max_dd_pct": 64.2711,
+   "reg_counts": {
+    "0": 89,
+    "1": 222,
+    "2": 82
+   }
+  },
+  {
+   "id": "X-london-h1-EURUSD-short",
+   "cfg": "XCFG-london-h1-short",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "london",
+   "lead_pair": null,
+   "k": null,
+   "n": 476,
+   "win_rate": 0.268908,
+   "profit_factor": 0.705992,
+   "expectancy_R": -0.220536,
+   "max_dd_pct": 67.3801,
+   "reg_counts": {
+    "0": 128,
+    "1": 251,
+    "2": 97
+   }
+  },
+  {
+   "id": "X-ny-m15-XAUUSD-long",
+   "cfg": "XCFG-ny-m15-long",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 763,
+   "win_rate": 0.360419,
+   "profit_factor": 1.120761,
+   "expectancy_R": 0.08046,
+   "max_dd_pct": 45.6401,
+   "reg_counts": {
+    "0": 187,
+    "1": 310,
+    "2": 266
+   }
+  },
+  {
+   "id": "X-ny-m15-XAGUSD-long",
+   "cfg": "XCFG-ny-m15-long",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 497,
+   "win_rate": 0.291751,
+   "profit_factor": 0.671883,
+   "expectancy_R": -0.290387,
+   "max_dd_pct": 85.1085,
+   "reg_counts": {
+    "0": 87,
+    "1": 182,
+    "2": 228
+   }
+  },
+  {
+   "id": "X-ny-m15-EURUSD-long",
+   "cfg": "XCFG-ny-m15-long",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 354,
+   "win_rate": 0.355932,
+   "profit_factor": 1.03923,
+   "expectancy_R": 0.026449,
+   "max_dd_pct": 33.8519,
+   "reg_counts": {
+    "0": 85,
+    "1": 174,
+    "2": 95
+   }
+  },
+  {
+   "id": "X-ny-m15-XAUUSD-short",
+   "cfg": "XCFG-ny-m15-short",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 485,
+   "win_rate": 0.261856,
+   "profit_factor": 0.74351,
+   "expectancy_R": -0.196113,
+   "max_dd_pct": 66.9457,
+   "reg_counts": {
+    "0": 78,
+    "1": 263,
+    "2": 144
+   }
+  },
+  {
+   "id": "X-ny-m15-XAGUSD-short",
+   "cfg": "XCFG-ny-m15-short",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 552,
+   "win_rate": 0.233696,
+   "profit_factor": 0.501583,
+   "expectancy_R": -0.462141,
+   "max_dd_pct": 92.6492,
+   "reg_counts": {
+    "0": 123,
+    "1": 248,
+    "2": 181
+   }
+  },
+  {
+   "id": "X-ny-m15-EURUSD-short",
+   "cfg": "XCFG-ny-m15-short",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 347,
+   "win_rate": 0.29683,
+   "profit_factor": 0.81433,
+   "expectancy_R": -0.134606,
+   "max_dd_pct": 61.1522,
+   "reg_counts": {
+    "0": 78,
+    "1": 197,
+    "2": 72
+   }
+  },
+  {
+   "id": "X-ny-h1-XAUUSD-long",
+   "cfg": "XCFG-ny-h1-long",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 210,
+   "win_rate": 0.404762,
+   "profit_factor": 1.404348,
+   "expectancy_R": 0.244536,
+   "max_dd_pct": 17.2748,
+   "reg_counts": {
+    "0": 53,
+    "1": 100,
+    "2": 57
+   }
+  },
+  {
+   "id": "X-ny-h1-XAGUSD-long",
+   "cfg": "XCFG-ny-h1-long",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 207,
+   "win_rate": 0.468599,
+   "profit_factor": 1.678487,
+   "expectancy_R": 0.382445,
+   "max_dd_pct": 12.5064,
+   "reg_counts": {
+    "0": 35,
+    "1": 123,
+    "2": 49
+   }
+  },
+  {
+   "id": "X-ny-h1-EURUSD-long",
+   "cfg": "XCFG-ny-h1-long",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 189,
+   "win_rate": 0.391534,
+   "profit_factor": 1.253638,
+   "expectancy_R": 0.159329,
+   "max_dd_pct": 18.4627,
+   "reg_counts": {
+    "0": 40,
+    "1": 105,
+    "2": 44
+   }
+  },
+  {
+   "id": "X-ny-h1-XAUUSD-short",
+   "cfg": "XCFG-ny-h1-short",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 141,
+   "win_rate": 0.184397,
+   "profit_factor": 0.494191,
+   "expectancy_R": -0.416497,
+   "max_dd_pct": 46.8707,
+   "reg_counts": {
+    "0": 31,
+    "1": 82,
+    "2": 28
+   }
+  },
+  {
+   "id": "X-ny-h1-XAGUSD-short",
+   "cfg": "XCFG-ny-h1-short",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 133,
+   "win_rate": 0.180451,
+   "profit_factor": 0.403767,
+   "expectancy_R": -0.520758,
+   "max_dd_pct": 50.5114,
+   "reg_counts": {
+    "0": 23,
+    "1": 76,
+    "2": 34
+   }
+  },
+  {
+   "id": "X-ny-h1-EURUSD-short",
+   "cfg": "XCFG-ny-h1-short",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "ny",
+   "lead_pair": null,
+   "k": null,
+   "n": 167,
+   "win_rate": 0.287425,
+   "profit_factor": 0.747436,
+   "expectancy_R": -0.182438,
+   "max_dd_pct": 37.3146,
+   "reg_counts": {
+    "0": 46,
+    "1": 82,
+    "2": 39
+   }
+  },
+  {
+   "id": "X-overlap-m15-XAUUSD-long",
+   "cfg": "XCFG-overlap-m15-long",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 209,
+   "win_rate": 0.344498,
+   "profit_factor": 1.078217,
+   "expectancy_R": 0.05309,
+   "max_dd_pct": 21.3542,
+   "reg_counts": {
+    "0": 56,
+    "1": 79,
+    "2": 74
+   }
+  },
+  {
+   "id": "X-overlap-m15-XAGUSD-long",
+   "cfg": "XCFG-overlap-m15-long",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 157,
+   "win_rate": 0.292994,
+   "profit_factor": 0.736304,
+   "expectancy_R": -0.218417,
+   "max_dd_pct": 35.8361,
+   "reg_counts": {
+    "0": 17,
+    "1": 80,
+    "2": 60
+   }
+  },
+  {
+   "id": "X-overlap-m15-EURUSD-long",
+   "cfg": "XCFG-overlap-m15-long",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 154,
+   "win_rate": 0.285714,
+   "profit_factor": 0.759755,
+   "expectancy_R": -0.178777,
+   "max_dd_pct": 34.5181,
+   "reg_counts": {
+    "0": 36,
+    "1": 69,
+    "2": 49
+   }
+  },
+  {
+   "id": "X-overlap-m15-XAUUSD-short",
+   "cfg": "XCFG-overlap-m15-short",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 189,
+   "win_rate": 0.21164,
+   "profit_factor": 0.564413,
+   "expectancy_R": -0.353166,
+   "max_dd_pct": 51.5209,
+   "reg_counts": {
+    "0": 33,
+    "1": 112,
+    "2": 44
+   }
+  },
+  {
+   "id": "X-overlap-m15-XAGUSD-short",
+   "cfg": "XCFG-overlap-m15-short",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 187,
+   "win_rate": 0.28877,
+   "profit_factor": 0.745948,
+   "expectancy_R": -0.200361,
+   "max_dd_pct": 33.498,
+   "reg_counts": {
+    "0": 40,
+    "1": 102,
+    "2": 45
+   }
+  },
+  {
+   "id": "X-overlap-m15-EURUSD-short",
+   "cfg": "XCFG-overlap-m15-short",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 181,
+   "win_rate": 0.292818,
+   "profit_factor": 0.806491,
+   "expectancy_R": -0.139201,
+   "max_dd_pct": 41.1465,
+   "reg_counts": {
+    "0": 48,
+    "1": 103,
+    "2": 30
+   }
+  },
+  {
+   "id": "X-overlap-h1-XAUUSD-long",
+   "cfg": "XCFG-overlap-h1-long",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 130,
+   "win_rate": 0.384615,
+   "profit_factor": 1.260109,
+   "expectancy_R": 0.162788,
+   "max_dd_pct": 20.5625,
+   "reg_counts": {
+    "0": 30,
+    "1": 67,
+    "2": 33
+   }
+  },
+  {
+   "id": "X-overlap-h1-XAGUSD-long",
+   "cfg": "XCFG-overlap-h1-long",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 164,
+   "win_rate": 0.457317,
+   "profit_factor": 1.598288,
+   "expectancy_R": 0.343681,
+   "max_dd_pct": 11.8372,
+   "reg_counts": {
+    "0": 33,
+    "1": 93,
+    "2": 38
+   }
+  },
+  {
+   "id": "X-overlap-h1-EURUSD-long",
+   "cfg": "XCFG-overlap-h1-long",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 144,
+   "win_rate": 0.347222,
+   "profit_factor": 1.029018,
+   "expectancy_R": 0.019541,
+   "max_dd_pct": 19.7873,
+   "reg_counts": {
+    "0": 26,
+    "1": 83,
+    "2": 35
+   }
+  },
+  {
+   "id": "X-overlap-h1-XAUUSD-short",
+   "cfg": "XCFG-overlap-h1-short",
+   "track": "track_x",
+   "symbol": "XAUUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 102,
+   "win_rate": 0.127451,
+   "profit_factor": 0.293535,
+   "expectancy_R": -0.62152,
+   "max_dd_pct": 47.3317,
+   "reg_counts": {
+    "0": 20,
+    "1": 64,
+    "2": 18
+   }
+  },
+  {
+   "id": "X-overlap-h1-XAGUSD-short",
+   "cfg": "XCFG-overlap-h1-short",
+   "track": "track_x",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 100,
+   "win_rate": 0.2,
+   "profit_factor": 0.463271,
+   "expectancy_R": -0.454288,
+   "max_dd_pct": 37.0387,
+   "reg_counts": {
+    "0": 13,
+    "1": 63,
+    "2": 24
+   }
+  },
+  {
+   "id": "X-overlap-h1-EURUSD-short",
+   "cfg": "XCFG-overlap-h1-short",
+   "track": "track_x",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "vol_thr": null,
+   "session": "overlap",
+   "lead_pair": null,
+   "k": null,
+   "n": 124,
+   "win_rate": 0.241935,
+   "profit_factor": 0.575335,
+   "expectancy_R": -0.325305,
+   "max_dd_pct": 35.5892,
+   "reg_counts": {
+    "0": 32,
+    "1": 67,
+    "2": 25
+   }
+  }
+ ],
+ "verdicts": [
+  {
+   "cfg": "VCFG-h1-long-0.0030",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 918,
+     "win_rate": 0.517429,
+     "profit_factor": 1.288716,
+     "max_dd_pct": 93.2609
+    },
+    "XAGUSD": {
+     "n": 3358,
+     "win_rate": 0.529184,
+     "profit_factor": 1.284233,
+     "max_dd_pct": 99.9789
+    },
+    "EURUSD": {
+     "n": 28,
+     "win_rate": 0.464286,
+     "profit_factor": 0.866332,
+     "max_dd_pct": 14.5924
+    },
+    "CHFJPY": {
+     "n": 73,
+     "win_rate": 0.589041,
+     "profit_factor": 2.8746,
+     "max_dd_pct": 13.2767
+    },
+    "AUDJPY": {
+     "n": 208,
+     "win_rate": 0.543269,
+     "profit_factor": 1.080377,
+     "max_dd_pct": 64.9955
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [
+    "CHFJPY"
+   ],
+   "reg_counts_pooled": [
+    975,
+    1600,
+    2010
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "VCFG-h1-long-0.0060",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 42,
+     "win_rate": 0.428571,
+     "profit_factor": 0.918231,
+     "max_dd_pct": 37.1858
+    },
+    "XAGUSD": {
+     "n": 891,
+     "win_rate": 0.544332,
+     "profit_factor": 1.249694,
+     "max_dd_pct": 98.0989
+    },
+    "EURUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "max_dd_pct": null
+    },
+    "CHFJPY": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "max_dd_pct": null
+    },
+    "AUDJPY": {
+     "n": 48,
+     "win_rate": 0.5625,
+     "profit_factor": 0.885744,
+     "max_dd_pct": 46.3014
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    249,
+    352,
+    380
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "VCFG-h1-short-0.0030",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 905,
+     "win_rate": 0.464088,
+     "profit_factor": 0.801026,
+     "max_dd_pct": 99.6661
+    },
+    "XAGUSD": {
+     "n": 2596,
+     "win_rate": 0.402928,
+     "profit_factor": 0.560398,
+     "max_dd_pct": 100.0
+    },
+    "EURUSD": {
+     "n": 31,
+     "win_rate": 0.580645,
+     "profit_factor": 0.254064,
+     "max_dd_pct": 56.0365
+    },
+    "CHFJPY": {
+     "n": 60,
+     "win_rate": 0.2,
+     "profit_factor": 0.248189,
+     "max_dd_pct": 69.806
+    },
+    "AUDJPY": {
+     "n": 198,
+     "win_rate": 0.419192,
+     "profit_factor": 1.002197,
+     "max_dd_pct": 95.4821
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    782,
+    1715,
+    1293
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "VCFG-h1-short-0.0060",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 63,
+     "win_rate": 0.444444,
+     "profit_factor": 1.111143,
+     "max_dd_pct": 33.2044
+    },
+    "XAGUSD": {
+     "n": 748,
+     "win_rate": 0.40508,
+     "profit_factor": 0.621576,
+     "max_dd_pct": 99.9474
+    },
+    "EURUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "max_dd_pct": null
+    },
+    "CHFJPY": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null,
+     "max_dd_pct": null
+    },
+    "AUDJPY": {
+     "n": 30,
+     "win_rate": 0.2,
+     "profit_factor": 0.115978,
+     "max_dd_pct": 57.8089
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    218,
+    422,
+    201
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "VCFG-m15-long-0.0010",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 5537,
+     "win_rate": 0.533682,
+     "profit_factor": 1.201959,
+     "max_dd_pct": 99.3035
+    },
+    "XAGUSD": {
+     "n": 11636,
+     "win_rate": 0.481609,
+     "profit_factor": 0.943498,
+     "max_dd_pct": 100.0
+    },
+    "EURUSD": {
+     "n": 410,
+     "win_rate": 0.460976,
+     "profit_factor": 1.031032,
+     "max_dd_pct": 65.5212
+    },
+    "CHFJPY": {
+     "n": 816,
+     "win_rate": 0.468137,
+     "profit_factor": 0.95219,
+     "max_dd_pct": 71.4154
+    },
+    "AUDJPY": {
+     "n": 2028,
+     "win_rate": 0.505424,
+     "profit_factor": 1.05754,
+     "max_dd_pct": 92.6767
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    4376,
+    6767,
+    9284
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "VCFG-m15-long-0.0020",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 1414,
+     "win_rate": 0.541726,
+     "profit_factor": 1.182705,
+     "max_dd_pct": 93.8922
+    },
+    "XAGUSD": {
+     "n": 9104,
+     "win_rate": 0.486929,
+     "profit_factor": 0.965035,
+     "max_dd_pct": 100.0
+    },
+    "EURUSD": {
+     "n": 29,
+     "win_rate": 0.551724,
+     "profit_factor": 1.95397,
+     "max_dd_pct": 10.3766
+    },
+    "CHFJPY": {
+     "n": 104,
+     "win_rate": 0.480769,
+     "profit_factor": 0.709527,
+     "max_dd_pct": 46.5171
+    },
+    "AUDJPY": {
+     "n": 334,
+     "win_rate": 0.508982,
+     "profit_factor": 1.267058,
+     "max_dd_pct": 63.7664
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    2365,
+    3654,
+    4966
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "VCFG-m15-short-0.0010",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 4960,
+     "win_rate": 0.449194,
+     "profit_factor": 0.96473,
+     "max_dd_pct": 99.9798
+    },
+    "XAGUSD": {
+     "n": 9926,
+     "win_rate": 0.394318,
+     "profit_factor": 0.606875,
+     "max_dd_pct": 100.0
+    },
+    "EURUSD": {
+     "n": 453,
+     "win_rate": 0.514349,
+     "profit_factor": 1.006402,
+     "max_dd_pct": 50.1854
+    },
+    "CHFJPY": {
+     "n": 832,
+     "win_rate": 0.389423,
+     "profit_factor": 0.460379,
+     "max_dd_pct": 99.7309
+    },
+    "AUDJPY": {
+     "n": 2071,
+     "win_rate": 0.436987,
+     "profit_factor": 0.836904,
+     "max_dd_pct": 99.9886
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    3939,
+    7467,
+    6836
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "VCFG-m15-short-0.0020",
+   "track": "track_v",
+   "kind": "V",
+   "symbols": {
+    "XAUUSD": {
+     "n": 1486,
+     "win_rate": 0.460296,
+     "profit_factor": 1.174498,
+     "max_dd_pct": 91.7612
+    },
+    "XAGUSD": {
+     "n": 7847,
+     "win_rate": 0.397477,
+     "profit_factor": 0.64013,
+     "max_dd_pct": 100.0
+    },
+    "EURUSD": {
+     "n": 53,
+     "win_rate": 0.509434,
+     "profit_factor": 0.665193,
+     "max_dd_pct": 32.9253
+    },
+    "CHFJPY": {
+     "n": 74,
+     "win_rate": 0.378378,
+     "profit_factor": 0.480034,
+     "max_dd_pct": 47.2857
+    },
+    "AUDJPY": {
+     "n": 343,
+     "win_rate": 0.428571,
+     "profit_factor": 0.727189,
+     "max_dd_pct": 99.2677
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    2109,
+    4324,
+    3370
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "WCFG-GBPUSD-EURUSD-k12",
+   "track": "track_w",
+   "kind": "W",
+   "symbols": {
+    "GBPUSD": {
+     "n": 944,
+     "win_rate": 0.522246,
+     "profit_factor": 1.111855,
+     "max_dd_pct": 76.6483
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    205,
+    359,
+    380
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "WCFG-GBPUSD-EURUSD-k24",
+   "track": "track_w",
+   "kind": "W",
+   "symbols": {
+    "GBPUSD": {
+     "n": 912,
+     "win_rate": 0.54057,
+     "profit_factor": 1.239313,
+     "max_dd_pct": 66.7019
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    198,
+    359,
+    355
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "WCFG-XAGUSD-XAUUSD-k12",
+   "track": "track_w",
+   "kind": "W",
+   "symbols": {
+    "XAGUSD": {
+     "n": 2412,
+     "win_rate": 0.524461,
+     "profit_factor": 1.218999,
+     "max_dd_pct": 99.9118
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    499,
+    780,
+    1133
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "WCFG-XAGUSD-XAUUSD-k24",
+   "track": "track_w",
+   "kind": "W",
+   "symbols": {
+    "XAGUSD": {
+     "n": 2353,
+     "win_rate": 0.518487,
+     "profit_factor": 1.178108,
+     "max_dd_pct": 99.9368
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    512,
+    752,
+    1089
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-london-h1-long",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 471,
+     "win_rate": 0.44586,
+     "profit_factor": 1.592894,
+     "max_dd_pct": 17.8564
+    },
+    "XAGUSD": {
+     "n": 508,
+     "win_rate": 0.431102,
+     "profit_factor": 1.421306,
+     "max_dd_pct": 27.5719
+    },
+    "EURUSD": {
+     "n": 494,
+     "win_rate": 0.382591,
+     "profit_factor": 1.197843,
+     "max_dd_pct": 33.3027
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    331,
+    752,
+    390
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-london-h1-short",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 372,
+     "win_rate": 0.182796,
+     "profit_factor": 0.423527,
+     "max_dd_pct": 83.7711
+    },
+    "XAGUSD": {
+     "n": 393,
+     "win_rate": 0.267176,
+     "profit_factor": 0.677294,
+     "max_dd_pct": 64.2711
+    },
+    "EURUSD": {
+     "n": 476,
+     "win_rate": 0.268908,
+     "profit_factor": 0.705992,
+     "max_dd_pct": 67.3801
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    293,
+    696,
+    252
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-london-m15-long",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 1252,
+     "win_rate": 0.374601,
+     "profit_factor": 1.183712,
+     "max_dd_pct": 39.553
+    },
+    "XAGUSD": {
+     "n": 1181,
+     "win_rate": 0.34801,
+     "profit_factor": 0.919623,
+     "max_dd_pct": 85.1292
+    },
+    "EURUSD": {
+     "n": 878,
+     "win_rate": 0.348519,
+     "profit_factor": 0.973061,
+     "max_dd_pct": 53.1882
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    731,
+    1724,
+    856
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-london-m15-short",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 1109,
+     "win_rate": 0.270514,
+     "profit_factor": 0.717307,
+     "max_dd_pct": 93.0446
+    },
+    "XAGUSD": {
+     "n": 1217,
+     "win_rate": 0.303205,
+     "profit_factor": 0.751724,
+     "max_dd_pct": 92.0538
+    },
+    "EURUSD": {
+     "n": 894,
+     "win_rate": 0.279642,
+     "profit_factor": 0.733779,
+     "max_dd_pct": 84.4484
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    780,
+    1797,
+    643
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-ny-h1-long",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 210,
+     "win_rate": 0.404762,
+     "profit_factor": 1.404348,
+     "max_dd_pct": 17.2748
+    },
+    "XAGUSD": {
+     "n": 207,
+     "win_rate": 0.468599,
+     "profit_factor": 1.678487,
+     "max_dd_pct": 12.5064
+    },
+    "EURUSD": {
+     "n": 189,
+     "win_rate": 0.391534,
+     "profit_factor": 1.253638,
+     "max_dd_pct": 18.4627
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    128,
+    328,
+    150
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-ny-h1-short",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 141,
+     "win_rate": 0.184397,
+     "profit_factor": 0.494191,
+     "max_dd_pct": 46.8707
+    },
+    "XAGUSD": {
+     "n": 133,
+     "win_rate": 0.180451,
+     "profit_factor": 0.403767,
+     "max_dd_pct": 50.5114
+    },
+    "EURUSD": {
+     "n": 167,
+     "win_rate": 0.287425,
+     "profit_factor": 0.747436,
+     "max_dd_pct": 37.3146
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    100,
+    240,
+    101
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-ny-m15-long",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 763,
+     "win_rate": 0.360419,
+     "profit_factor": 1.120761,
+     "max_dd_pct": 45.6401
+    },
+    "XAGUSD": {
+     "n": 497,
+     "win_rate": 0.291751,
+     "profit_factor": 0.671883,
+     "max_dd_pct": 85.1085
+    },
+    "EURUSD": {
+     "n": 354,
+     "win_rate": 0.355932,
+     "profit_factor": 1.03923,
+     "max_dd_pct": 33.8519
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    359,
+    666,
+    589
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-ny-m15-short",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 485,
+     "win_rate": 0.261856,
+     "profit_factor": 0.74351,
+     "max_dd_pct": 66.9457
+    },
+    "XAGUSD": {
+     "n": 552,
+     "win_rate": 0.233696,
+     "profit_factor": 0.501583,
+     "max_dd_pct": 92.6492
+    },
+    "EURUSD": {
+     "n": 347,
+     "win_rate": 0.29683,
+     "profit_factor": 0.81433,
+     "max_dd_pct": 61.1522
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    279,
+    708,
+    397
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-overlap-h1-long",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 130,
+     "win_rate": 0.384615,
+     "profit_factor": 1.260109,
+     "max_dd_pct": 20.5625
+    },
+    "XAGUSD": {
+     "n": 164,
+     "win_rate": 0.457317,
+     "profit_factor": 1.598288,
+     "max_dd_pct": 11.8372
+    },
+    "EURUSD": {
+     "n": 144,
+     "win_rate": 0.347222,
+     "profit_factor": 1.029018,
+     "max_dd_pct": 19.7873
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    89,
+    243,
+    106
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-overlap-h1-short",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 102,
+     "win_rate": 0.127451,
+     "profit_factor": 0.293535,
+     "max_dd_pct": 47.3317
+    },
+    "XAGUSD": {
+     "n": 100,
+     "win_rate": 0.2,
+     "profit_factor": 0.463271,
+     "max_dd_pct": 37.0387
+    },
+    "EURUSD": {
+     "n": 124,
+     "win_rate": 0.241935,
+     "profit_factor": 0.575335,
+     "max_dd_pct": 35.5892
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    65,
+    194,
+    67
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-overlap-m15-long",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 209,
+     "win_rate": 0.344498,
+     "profit_factor": 1.078217,
+     "max_dd_pct": 21.3542
+    },
+    "XAGUSD": {
+     "n": 157,
+     "win_rate": 0.292994,
+     "profit_factor": 0.736304,
+     "max_dd_pct": 35.8361
+    },
+    "EURUSD": {
+     "n": 154,
+     "win_rate": 0.285714,
+     "profit_factor": 0.759755,
+     "max_dd_pct": 34.5181
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    109,
+    228,
+    183
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "XCFG-overlap-m15-short",
+   "track": "track_x",
+   "kind": "X",
+   "symbols": {
+    "XAUUSD": {
+     "n": 189,
+     "win_rate": 0.21164,
+     "profit_factor": 0.564413,
+     "max_dd_pct": 51.5209
+    },
+    "XAGUSD": {
+     "n": 187,
+     "win_rate": 0.28877,
+     "profit_factor": 0.745948,
+     "max_dd_pct": 33.498
+    },
+    "EURUSD": {
+     "n": 181,
+     "win_rate": 0.292818,
+     "profit_factor": 0.806491,
+     "max_dd_pct": 41.1465
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    121,
+    317,
+    119
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  }
+ ],
+ "honesty": {
+  "engine_unchanged": true,
+  "costs_included": true,
+  "never_summed": true,
+  "no_enqueue_in_this_script": true,
+  "w_single_symbol_disclosure": "W configs are single-symbol by construction; the committed prereg config gate (>=2 symbols) cannot be met by W \u2014 metrics disclosed verbatim, verdicts FAIL; no weakening applied"
+ }
+}
