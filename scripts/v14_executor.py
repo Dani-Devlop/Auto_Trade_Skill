@@ -218,10 +218,19 @@ TRACK_N_IDS = ["TRACKN-001-COT-XAGUSD"]
 TRACK_N_FORWARD_START_UTC = "2026-12-17T21:52:16Z"  # v36 AC2 bind: same first post-patch cycle 21:52:16Z (lesson-26 mechanical bind, M/N shared bind ts)
 TRACK_N_FWD_START = (calendar.timegm(time.strptime(TRACK_N_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_N_FORWARD_START_UTC else None)
-TRACK_C_FAMS = ["squeeze_break__p1__mm__long", "vol_breakout_lowvol__p0__R3__long",
-                "sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
+# v38 AD1 RETIRE B (owner word 2026-12-18): the two former Track-B DEFAULTS
+# families (squeeze_break__p1__mm__long, vol_breakout_lowvol__p0__R3__long) are
+# REMOVED from TRACK_C_FAMS. They were only here so the C canary fallback could
+# absorb them if the B registry ever deactivated; per the owner word the 14 B
+# cells are RETIRED (not canaried) - executor 53 -> 39 scenarios.
+TRACK_C_FAMS = ["sr_test_hold__p1__be1r_t__long", "profile_extreme_fade__p1__be1r_t__long",
                 "round_number_fade__p0__be1r_t__long"]
 TRACK_C_SYMS = ["XAUUSD", "XAGUSD", "CHFJPY"]
+# v38 AD1 RETIRE B: frozen B ledger (no new accrual; trades retained verbatim in
+# the research pool with track_b attribution; n verified engine-exact vs v37 AC1
+# forensic artifact docs/reports/v37/b_pool_forensic_report.md).
+TRACK_B_RETIRED_UTC = "2026-12-18T08:30:00Z"  # owner word effective (v38 received 2026-12-18T08:2xZ)
+TRACK_B_FROZEN_TRADES_FORWARD = 34            # frozen n=34, WR 23.53%, PF 0.4441 (v37 AC1, 1:1 verified)
 
 
 def log(m):
@@ -554,11 +563,12 @@ def _track_f_scenarios() -> list[dict]:
 
 
 def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
-    """One attribution per scenario, precedence A > B > C (no double-count).
-    The two DEFAULTS families are also TRACK_C_FAMS members, so the seen-guard
-    is REQUIRED once the registry is ACTIVE (14 overlapping cells at
-    activation): without it the same scenario object entered `scens` twice
-    and its trades would land in both the track_b and track_c pools."""
+    """One attribution per scenario, precedence A > C (no double-count).
+    v38 AD1 RETIRE B (owner word 2026-12-18): Track B selection REMOVED from
+    this function - the 14 former B cells (squeeze_break__p1__mm__long /
+    vol_breakout_lowvol__p0__R3__long on XAUUSD/XAGUSD/CHFJPY) are retired and
+    are NOT re-admitted via the C canary fallback either (families removed from
+    TRACK_C_FAMS). `trackb` kept in the signature for counters compat."""
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_c": []}
@@ -568,12 +578,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
         if sid in reg:
             scens.append(reg[sid]); meta["track_a"].append(sid); seen.add(sid)
     if trackb.get("status") == "ACTIVE" and trackb.get("candidates"):
-        for fam in trackb["candidates"]:
-            for s in reg.values():
-                if s["id"] in seen:
-                    continue
-                if s.get("family_id") == fam and s.get("symbol") in TRACK_C_SYMS:
-                    scens.append(s); meta["track_b"].append(s["id"]); seen.add(s["id"])
+        log("v38 AD1 RETIRE B: trackb_registry status=%r still says ACTIVE but Track B "
+            "selection is REMOVED from code (owner word RETIRE B 2026-12-18) - CONFIG "
+            "DRIFT, B cells are NOT selected" % (trackb.get("status"),))
     for sid in TRACK_E_IDS:  # v27.1 Track E (own forward_start; own counters namespace)
         if sid in reg and sid not in seen:
             scens.append(reg[sid]); meta["track_e"].append(sid); seen.add(sid)
@@ -975,6 +982,13 @@ def main() -> int:
            "historical_replays_total_all_phases": 8125655,
            "forward_and_historical_never_summed": True,
            "track_b_status": trackb.get("status"),
+           "track_b_retired_utc": TRACK_B_RETIRED_UTC,
+           "track_b_frozen_trades_forward": TRACK_B_FROZEN_TRADES_FORWARD,
+           "track_b_frozen_note": ("B pool RETIRED (owner word v38 2026-12-18): 14 cells removed "
+                                   "from executor (53->39); forward counters FROZEN at n=34 "
+                                   "(WR 23.53%, PF 0.4441 - v37 AC1 forensic, engine-exact); "
+                                   "trades remain in research ledger with track_b attribution; "
+                                   "NO new accrual"),
            "scenarios_meta": meta,
            "postmortems_path": "data/forward/postmortems_v14.jsonl"}
     # Track A+B pooled portfolio sim (execution constraints, paper)
