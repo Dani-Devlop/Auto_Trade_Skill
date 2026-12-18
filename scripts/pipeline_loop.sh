@@ -65,6 +65,13 @@ child z8loop     3600 $PY $ATS/v34_z8_closed_loop.py &
 # + auto-dossiers on CONFIRM; PROPOSE never promote, R25; G excluded as RESEARCH
 # per owner word v41.1/R47). Hourly cadence keeps the ruin-proxy bootstrap cheap.
 child autofire   3600 sh -c "while :; do $PY $ATS/v38_ad8_autofire.py --root $STATE >> $LOGD/autofire.log 2>&1; sleep 3600; done" &
+# v44 FA3+FA4: PRE-STAGED GATE ACTIONS engine — hourly, read-only over $STATE
+# UNTIL a pre-declared predicate crosses live (R50): A auto-REJECT (v39.1
+# DD-breach declaration, window ~2026-12-28/29) writes ONLY the state-side
+# retirements.json switch; H34 CONFIRM (~2026-12-30 window) writes ONLY an
+# auto-dossier + PROPOSE (never promote, R25; orders impossible, R1). No
+# crossing = honest no-op exit 0 (never pre-apply).
+child gate_actions 3600 sh -c "while :; do $PY $ATS/v44_gate_actions.py --root $STATE >> $LOGD/gate_actions.log 2>&1; sleep 3600; done" &
 
 # heartbeat: proves the supervisor itself is alive
 while :; do
