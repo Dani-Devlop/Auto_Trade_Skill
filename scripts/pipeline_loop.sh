@@ -61,6 +61,10 @@ child alerts      300 $PY $ATS/v34_alerts.py &
 # v34.1 Z8: enhanced closed-loop (daily guard inside; supervisor respawn=hourly no-op
 # until next UTC day; cap<=20 proposals/cycle; PROPOSALS ONLY, R13)
 child z8loop     3600 $PY $ATS/v34_z8_closed_loop.py &
+# v41.1 CA9: N>=30 AUTO-FIRE checker — hourly, read-only over $STATE (one artifact
+# + auto-dossiers on CONFIRM; PROPOSE never promote, R25; G excluded as RESEARCH
+# per owner word v41.1/R47). Hourly cadence keeps the ruin-proxy bootstrap cheap.
+child autofire   3600 sh -c "while :; do $PY $ATS/v38_ad8_autofire.py --root $STATE >> $LOGD/autofire.log 2>&1; sleep 3600; done" &
 
 # heartbeat: proves the supervisor itself is alive
 while :; do
