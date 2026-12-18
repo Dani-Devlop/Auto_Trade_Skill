@@ -126,7 +126,9 @@ def _setup(tmp_root):
 
 def test_collector_forward_window_manifest_backfill(tmp_root, monkeypatch):
     _setup(tmp_root)
-    fwd_start = 1_700_000_000
+    # v43 EA1: minute-ALIGNED base (real feeds emit aligned ts; the closed_aligned_rows
+    # guard drops non-aligned rows by design - see tests/test_v43_t2.py)
+    fwd_start = 1_700_000_000 - (1_700_000_000 % 60)
     rows = [(fwd_start - 3600 + i * 60, 1.0, 1.1, 0.9, 1.05, 10) for i in range(70)]
     monkeypatch.setattr(v14c, "fetch_binance", lambda *args, **kw: list(rows))
     backfills = []
@@ -158,7 +160,8 @@ def test_collector_forward_window_manifest_backfill(tmp_root, monkeypatch):
 
 def test_collector_pause_gap_backfill_logged(tmp_root, monkeypatch):
     _setup(tmp_root)
-    fwd_start = 1_700_000_000
+    # v43 EA1: minute-ALIGNED base (see tests/test_v43_t2.py guard rationale)
+    fwd_start = 1_700_000_000 - (1_700_000_000 % 60)
     last = fwd_start + 3600
     gap_rows = [(last + 7200 + i * 60, 1.0, 1.1, 0.9, 1.05, 10) for i in range(10)]
     monkeypatch.setattr(v14c, "fetch_binance", lambda *a, **k: list(gap_rows))

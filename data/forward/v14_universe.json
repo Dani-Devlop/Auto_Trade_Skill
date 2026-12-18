@@ -1,5 +1,5 @@
 {
- "version": "2I-v14-forward-universe",
+ "version": "2I-v14-forward-universe+v43_ea1",
  "note": "Forward collector universe. Symbol lists copied verbatim from scripts/p2b_universe.py constants (CRYPTO_T1/T2/T3, METALS proxy) \u2014 stdlib collector does not import pandas modules. Metals via COMEX futures proxy (Yahoo has no XAUUSD=X) \u2014 disclosed since 2B.",
  "forward_start_source": "data/preregistration/prereg_v14.json:forward_start_utc",
  "binance_1m": {
@@ -86,8 +86,24 @@
    "USDJPY=X": {
     "engine_symbol": "USDJPY",
     "tfs": [
-     "5m"
-    ]
+     "5m",
+     "1h"
+    ],
+    "disclosure_v43_ea1": "v43 EA1: 1h interval ADDED to the existing 5m mapping (5m store + cadence UNCHANGED) for the Track T2 USDJPY h1 lead (v40 BA1); prereg v43_track_t2_prereg.json sha16 7d31c8d9144bb1ea"
+   },
+   "ES=F": {
+    "engine_symbol": "SPXUSD",
+    "tfs": [
+     "1h"
+    ],
+    "disclosure": "v43 EA1: CME E-mini S&P500 futures proxy for histdata SPXUSD CFD lead (v40 BA1) - GC=F/SI=F futures-proxy precedent (2B); SIGN-filter semantics, level differences immaterial; ~23h/5d session coverage disclosed; Track T2 lead only"
+   },
+   "EURUSD=X": {
+    "engine_symbol": "EURUSD",
+    "tfs": [
+     "1h"
+    ],
+    "disclosure": "v43 EA1: yahoo spot FX (~24/5) for histdata EURUSD h1 lead (v40 BA1); Track T2 lead only"
    }
   }
  },

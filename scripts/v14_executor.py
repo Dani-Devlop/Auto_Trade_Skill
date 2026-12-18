@@ -309,6 +309,51 @@ TRACK_T_FWD_START = (calendar.timegm(time.strptime(TRACK_T_FORWARD_START_UTC, "%
                      if TRACK_T_FORWARD_START_UTC else None)
 _TRACK_T_H1_CACHE: dict = {}  # per-cycle h1 feature cache (perf only; values identical)
 
+# v43 EA1 COLLECTOR EXTENSION -> TRACK T2 (owner word AUTHORIZE COLLECTOR EXTENSION,
+# prereg data/preregistration/v43_track_t2_prereg.json sha16 7d31c8d9144bb1ea,
+# committed BEFORE eval R13/R10): the 7 R45-BLOCKED-FEATURE v40 BA1 queue survivors,
+# cells copied VERBATIM from data/preregistration/v40_track_st_queue.json (committed
+# v40 artifacts NOT edited). Feature sources AMENDED per the prereg (declared before
+# eval): SPXUSD -> yahoo ES=F h1 (CME E-mini proxy, GC=F/SI=F precedent), EURUSD ->
+# yahoo EURUSD=X h1, USDJPY -> yahoo USDJPY=X 1h (5m mapping UNCHANGED), BTCUSDT ->
+# existing binance m1 store + executor-side m1->h1 derivation (left-closed 3600s
+# bucket, engine-standard h4-from-h1/m30-from-m15 rule, h1-files-precedence,
+# verified vs NATIVE binance 1h klines pre-enqueue). Lead features load through
+# _load_h1_feature_series (closed/aligned trim; T/T2 feature path ONLY; zero
+# counted-data impact disclosed pre-result). Own forward_start: UNBOUND (count 0)
+# until the first post-patch cycle is observed verbatim in executor.log, THEN
+# committed in the follow-up deploy (lesson-26 TWO-DEPLOY bind). Never retroactive;
+# never summed with the historical 8,125,655 replays; FULL B6 bar + n>=30/cell
+# verdict gate + C3 PBO-aware gate + R14 rider UNCHANGED.
+TRACK_T2_CELLS = [
+    {"cell": "TRACKT-002-LLSPX-V10-017850-k4", "lead": "SPXUSD", "base": "V10-017850", "k": 4,
+     "hist_oos_filt": {"n": 73, "pf": 7.4958, "exp_R": 3.9431, "dd_pct_at_rung": 3.59}, "hist_base_pf": 4.999},
+    {"cell": "TRACKT-003-LLBTC-V10-017850-k12", "lead": "BTCUSDT", "base": "V10-017850", "k": 12,
+     "hist_oos_filt": {"n": 76, "pf": 6.4081, "exp_R": 3.6606, "dd_pct_at_rung": 3.77}, "hist_base_pf": 4.999},
+    {"cell": "TRACKT-006-LLEUR-V10-017853-k12", "lead": "EURUSD", "base": "V10-017853", "k": 12,
+     "hist_oos_filt": {"n": 99, "pf": 2.4844, "exp_R": 1.1558, "dd_pct_at_rung": 2.71}, "hist_base_pf": 1.454},
+    {"cell": "TRACKT-007-LLEUR-V10-017853-k24", "lead": "EURUSD", "base": "V10-017853", "k": 24,
+     "hist_oos_filt": {"n": 114, "pf": 2.8646, "exp_R": 1.2891, "dd_pct_at_rung": 2.75}, "hist_base_pf": 1.454},
+    {"cell": "TRACKT-008-LLEUR-V10-005713-k4", "lead": "EURUSD", "base": "V10-005713", "k": 4,
+     "hist_oos_filt": {"n": 51, "pf": 10.7397, "exp_R": 2.1255, "dd_pct_at_rung": 0.71}, "hist_base_pf": 6.7628},
+    {"cell": "TRACKT-009-LLJPY-V10-024378-k4", "lead": "USDJPY", "base": "V10-024378", "k": 4,
+     "hist_oos_filt": {"n": 126, "pf": 5.5326, "exp_R": 1.3753, "dd_pct_at_rung": 0.93}, "hist_base_pf": 4.4593},
+    {"cell": "TRACKT-010-LLSPX-V10-005713-k4", "lead": "SPXUSD", "base": "V10-005713", "k": 4,
+     "hist_oos_filt": {"n": 55, "pf": 9.538, "exp_R": 2.0428, "dd_pct_at_rung": 0.51}, "hist_base_pf": 6.7628},
+]
+TRACK_T2_IDS = [c["cell"] for c in TRACK_T2_CELLS]
+TRACK_T2_CELL_BY_ID = {c["cell"]: c for c in TRACK_T2_CELLS}
+TRACK_T2_PREREG_SHA16 = "7d31c8d9144bb1ea"
+TRACK_T2_FORWARD_START_UTC = None  # UNBOUND (lesson-26 two-deploy bind; set AFTER first post-patch cycle observed verbatim)
+TRACK_T2_FWD_START = (calendar.timegm(time.strptime(TRACK_T2_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_T2_FORWARD_START_UTC else None)
+TRACK_T2_FEATURE_SOURCES = {
+    "SPXUSD": "yahoo ES=F h1 (CME E-mini proxy, GC=F/SI=F precedent) -> yah_SPXUSD_h1",
+    "EURUSD": "yahoo EURUSD=X h1 -> yah_EURUSD_h1",
+    "USDJPY": "yahoo USDJPY=X 1h (5m mapping unchanged) -> yah_USDJPY_h1",
+    "BTCUSDT": "binance m1 store + executor m1->h1 derivation (left-closed 3600s, engine-standard rule; h1 files precedence; verified vs native binance 1h klines)",
+}
+
 TRACK_N_FORWARD_START_UTC = "2026-12-17T21:52:16Z"  # v36 AC2 bind: same first post-patch cycle 21:52:16Z (lesson-26 mechanical bind, M/N shared bind ts)
 TRACK_N_FWD_START = (calendar.timegm(time.strptime(TRACK_N_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_N_FORWARD_START_UTC else None)
@@ -340,36 +385,77 @@ def log(m):
     print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), m, flush=True)
 
 
-def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int) -> dict | None:
+def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
+                        skip_header: bool = True) -> dict | None:
     """Assemble warmup + forward bars from collector stores (same column
     contract as vb.load_series; h4 derived from h1 with the historical
-    UTC left-closed 14400s rule; strictly increasing ts)."""
+    UTC left-closed 14400s rule; strictly increasing ts).
+    v43 EA1 (owner word AUTHORIZE COLLECTOR EXTENSION; prereg
+    v43_track_t2_prereg.json sha16 7d31c8d9144bb1ea): h1 may DERIVE from the m1
+    store when no h1 store exists (BTCUSDT Track T2 lead) - bucket 3600,
+    left-closed, IDENTICAL aggregation rule to the committed h4-from-h1 /
+    m30-from-m15 precedents; h1 files take PRECEDENCE when present (regression-
+    tested); the returned dict carries derived_from='m1' for disclosure.
+    v43 KNOWN-ISSUE K-2 (DISCOVERED, disclosed, NOT silently fixed for bound
+    tracks): the forward stores written by v14 append_rows carry NO header line,
+    but this loader historically skipped line 1 (next(fh)) — i.e. the FIRST DATA
+    BAR of every store file (each day file's 00:00 bar; for ES=F h1 the
+    session-open bar) was DROPPED at load for every track since 2I. Bound-track
+    behavior is PRESERVED VERBATIM here (skip_header=True default: no counted
+    retroactive change, R10/R16/R36); the Track T/T2 FEATURE path passes
+    skip_header=False (complete series; T UNBOUND count 0 + T2 new => zero
+    counted impact, disclosed pre-result in the EA1 checkpoint). Repair for the
+    engine/feature paths of BOUND tracks = owner fork (would change replay
+    inputs => needs owner word)."""
     ctx_dir, bars_dir = FWD / "context", FWD / "bars"
+
+    def _glob(sym: str, tfx: str) -> list:
+        return (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (sym, tfx))) +
+                sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (sym, tfx))))
+
     raw: list[list[float]] = []
+    derive_from_m1 = False
     if tf == "h4":  # derived from h1 stores (historical resample rule)
         src_tf, bucket = "h1", 14400
-        files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, src_tf))) +
-                 sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, src_tf))))
+        files = _glob(symbol, src_tf)
     elif tf == "m30":  # v27.1 Track E: derived from m15 stores (1800s left-closed, same rule)
         src_tf, bucket = "m15", 1800
-        files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, src_tf))) +
-                 sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, src_tf))))
+        files = _glob(symbol, src_tf)
     else:
-        files = (sorted(ctx_dir.glob("*_%s_%s_context.csv.gz" % (symbol, tf))) +
-                 sorted(bars_dir.glob("*_%s_%s_*.csv.gz" % (symbol, tf))))
+        files = _glob(symbol, tf)
+        src_tf, bucket = tf, None
+        if tf == "h1" and not files:  # v43 EA1: m1->h1 fallback (engine-standard rule)
+            m1files = _glob(symbol, "m1")
+            if m1files:
+                src_tf, bucket, files, derive_from_m1 = "m1", 3600, m1files, True
     if not files:
         return None
     for p in files:
         try:
             with gzip.open(p, "rt") as fh:
-                next(fh)
-                for line in fh:
-                    a = line.strip().split(",")
-                    if len(a) >= 6:
-                        raw.append([float(x) for x in a[:6]])
+                if skip_header:
+                    # EXACT historical behavior for engine/G/P/R paths: skip line 1
+                    # blindly, per-file try/except (byte-identical reads, R10/R16/R36).
+                    next(fh)
+                    for line in fh:
+                        a = line.strip().split(",")
+                        if len(a) >= 6:
+                            raw.append([float(x) for x in a[:6]])
+                else:
+                    # v43 EA1 T/T2 FEATURE path: read EVERY line; header lines
+                    # ("ts,open,high,low,close,volume" — v26 context-writer
+                    # convention; bars files carry none) and malformed lines are
+                    # skipped INDIVIDUALLY (verbatim log) — no data row lost.
+                    for line in fh:
+                        a = line.strip().split(",")
+                        if len(a) >= 6:
+                            try:
+                                raw.append([float(x) for x in a[:6]])
+                            except ValueError:
+                                log("store %s: header/malformed line skipped (verbatim)" % p.name)
         except Exception as e:  # noqa: BLE001
             log("store read FAIL %s: %s (verbatim)" % (p.name, e))
-    if tf in ("h4", "m30"):
+    if bucket:
         agg: dict[int, list] = {}
         for r in raw:
             b = int(r[0]) // bucket * bucket
@@ -393,9 +479,12 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int) -> di
         return None
     use = np.vstack([ctx, fwd]) if len(ctx) else fwd
     o, h, l, c, v, ts = use[:, 1], use[:, 2], use[:, 3], use[:, 4], use[:, 5], use[:, 0]
-    return {"ts": ts.astype(np.int64), "o": o, "h": h, "l": l, "c": c,
-            "v": np.maximum(v, 0.0), "n": int(len(ts)), "symbol": symbol, "tf": tf,
-            "n_forward": int(len(fwd))}
+    out = {"ts": ts.astype(np.int64), "o": o, "h": h, "l": l, "c": c,
+           "v": np.maximum(v, 0.0), "n": int(len(ts)), "symbol": symbol, "tf": tf,
+           "n_forward": int(len(fwd))}
+    if derive_from_m1:
+        out["derived_from"] = "m1"  # v43 EA1 disclosure (BTCUSDT T2 lead)
+    return out
 
 
 def merged_cot_file() -> pathlib.Path:
@@ -670,14 +759,54 @@ def _track_pr_feature_ret(feature_sym: str, ts_in: int) -> float | None:
     return float(c1 / c0 - 1.0)
 
 
+def _load_h1_feature_series(symbol: str) -> dict | None:
+    """v43 EA1 closed/aligned trim for the Track T/T2 LEAD-FEATURE path (prereg
+    v43_track_t2_prereg.json sha16 7d31c8d9144bb1ea Sdata_integrity_guard, declared
+    BEFORE eval): drops rows whose ts is not hour-aligned (feed tail artifacts;
+    observed verbatim 2026-12-15 yah_XAUUSD_h1: one row ts 23:53:54) and trailing
+    rows whose hour is still FORMING (ts + 3600 > now -> close not final; the
+    empirical frozen-partial close diff 2.5 measured on the 2026-12-15 23:00 bar).
+    Applies to the T/T2 FEATURE path ONLY: engine bars and Track G/P/R feature
+    loads are UNTOUCHED (zero behavior change for any bound/research track).
+    Track T is UNBOUND (count 0) and Track T2 is new => zero counted-data impact,
+    disclosed pre-result. Values that survive are IDENTICAL to the bisect_right-1
+    prereg semantics over final closed bars.
+    v43 CORRECTION (pre-result, zero counted impact): warmup gate 2000 -> 100 for
+    the FEATURE path. With fwd_start=0 the ctx/warmup split is inert (every bar
+    passes to fwd; returned content IDENTICAL for any warmup that passes the gate),
+    but the engine 2000-bar gate falsely rejected DERIVED h1 series (BTCUSDT
+    m1->h1 ~150 buckets at deploy; the 2000 gate is an engine indicator-warmup
+    floor, not a feature requirement - lead features need only k+2 bars, enforced
+    separately below). Track T is UNBOUND (count 0) => zero counted impact.
+    v43 KNOWN-ISSUE K-2 fix for the feature path: skip_header=False — the
+    forward stores carry NO header (append_rows writes data rows only), so the
+    historical next(fh) dropped the FIRST DATA BAR of every file (each day's
+    00:00 bar). Feature features must see the COMPLETE series (bisect positions
+    shift otherwise); T UNBOUND + T2 new => zero counted impact, pre-result."""
+    s = load_forward_series(symbol, "h1", 0, 100, skip_header=False)
+    if s is None:
+        return None
+    now = int(time.time())
+    keep = (s["ts"] % 3600 == 0) & (s["ts"] + 3600 <= now)
+    if not bool(keep.all()):
+        s = dict(s)
+        s["ts"], s["o"], s["h"], s["l"], s["c"], s["v"] = (s[k][keep] for k in ("ts", "o", "h", "l", "c", "v"))
+        s["n"] = int(keep.sum())
+        if s["n"] < 2:
+            return None
+    return s
+
+
 def _track_t_feature_ret(feature_sym: str, k: int, ts_in: int) -> float | None:
     """v41.1 CA1 Track T feature: h1 close return over the cell's pre-registered k bars
     at/before the entry bar ts — EXACT v40 BA1 mining semantics (ret_over:
     bisect.bisect_right(series_ts, ts) - 1). Missing/insufficient h1 -> None (entry
-    dropped, structural, disclosed)."""
+    dropped, structural, disclosed).
+    v43 EA1: series loaded via _load_h1_feature_series (closed/aligned trim, T/T2
+    feature path only — zero counted impact disclosed pre-result)."""
     global _TRACK_T_H1_CACHE
     if feature_sym not in _TRACK_T_H1_CACHE:
-        _TRACK_T_H1_CACHE[feature_sym] = load_forward_series(feature_sym, "h1", 0, 2000)
+        _TRACK_T_H1_CACHE[feature_sym] = _load_h1_feature_series(feature_sym)
     h1 = _TRACK_T_H1_CACHE[feature_sym]
     if h1 is None or h1["n"] < k + 2:
         return None
@@ -703,6 +832,25 @@ def _track_t_scenarios() -> list[dict]:
         base = reg.get(cell["base"])
         if base is None:
             log("TRACK T base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["base"], cell["cell"]))
+            continue
+        scen = dict(base)
+        scen["id"] = cell["cell"]
+        out.append(scen)
+    return out
+
+
+def _track_t2_scenarios() -> list[dict]:
+    """v43 EA1: registry base copied VERBATIM with ONLY the id changed (R15;
+    Track T precedent). Cells = the 7 collector-unlocked R45-blocked survivors of
+    the committed v40 Track T queue (TRACK_T2_CELLS above; prereg
+    v43_track_t2_prereg.json sha16 7d31c8d9144bb1ea committed BEFORE eval)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cell in TRACK_T2_CELLS:
+        base = reg.get(cell["base"])
+        if base is None:
+            log("TRACK T2 base %s MISSING from registry - cell %s skipped (verbatim)"
                 % (cell["base"], cell["cell"]))
             continue
         scen = dict(base)
@@ -774,7 +922,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-                       "track_t": [], "track_c": []}
+                       "track_t": [], "track_t2": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     for sid in TRACK_A_IDS:
@@ -818,6 +966,11 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
             scens.append(scen_t)
             meta["track_t"].append(scen_t["id"])
             seen.add(scen_t["id"])
+    for scen_t2 in _track_t2_scenarios():  # v43 EA1 TRACK T2 (own forward_start; own counters)
+        if scen_t2["id"] not in seen:
+            scens.append(scen_t2)
+            meta["track_t2"].append(scen_t2["id"])
+            seen.add(scen_t2["id"])
     for fam in TRACK_C_FAMS:
         for s in reg.values():
             if s["id"] in seen:
@@ -932,25 +1085,25 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / T %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, t_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / T %d / T2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, t_bound=%s, t2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
            len(meta["track_n"]), len(meta.get("track_p", [])), len(meta.get("track_r", [])),
-           len(meta.get("track_t", [])), len(meta["track_c"]),
+           len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
            TRACK_K_FORWARD_START_UTC or "UNBOUND", TRACK_H34_FORWARD_START_UTC or "UNBOUND",
            TRACK_L2_FORWARD_START_UTC or "UNBOUND", TRACK_M_FORWARD_START_UTC or "UNBOUND",
            TRACK_N_FORWARD_START_UTC or "UNBOUND",
            TRACK_P_FORWARD_START_UTC or "UNBOUND", TRACK_R_FORWARD_START_UTC or "UNBOUND",
-           TRACK_T_FORWARD_START_UTC or "UNBOUND"))
+           TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
     pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
              "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
              "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-             "track_t": [], "track_c": []}  # track -> (sid, sym, A)
+             "track_t": [], "track_t2": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
     track_f_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track F ledger)
@@ -964,6 +1117,7 @@ def main() -> int:
     track_p_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track P ledger, v39 AE4)
     track_r_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track R ledger, v39 AE4)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
+    track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
     series_cache: dict = {}
     done_sigs = set()
     for scen in scens:
@@ -1165,6 +1319,23 @@ def main() -> int:
                     kept.append(t)
             trades = kept
             t_fwd_trades = len(trades)
+        t2_bound_row = None
+        if scen["id"] in TRACK_T2_IDS:  # v43 EA1: bound Track T2 to OWN forward_start (prereg 7d31c8d9144bb1ea)
+            if TRACK_T2_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 two-deploy mechanical bind)
+                t2_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_T2_FWD_START]
+                t2_bound_row = True
+            t2_raw_fwd = len(trades)
+            cell_t2 = TRACK_T2_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_t_feature_ret(cell_t2["lead"], cell_t2["k"], t[0])
+                if v is not None and (1 if t[1] == 1 else -1) * v > 0:
+                    kept.append(t)
+            trades = kept
+            t2_fwd_trades = len(trades)
         m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=True, min_n_save=1)  # v39.1 AF4: per-trade ledger for EVERY counted cell (R36)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
@@ -1236,6 +1407,17 @@ def main() -> int:
                                    % (cell_t["lead"], cell_t["k"]))
             m["trades_forward_since_bind"] = t_fwd_trades
             m["trades_forward_raw_pre_filter"] = t_raw_fwd
+        if scen["id"] in TRACK_T2_IDS:
+            cell_t2 = TRACK_T2_CELL_BY_ID[scen["id"]]
+            m["track_t2_bound"] = t2_bound_row
+            m["track_t2_forward_start_utc"] = TRACK_T2_FORWARD_START_UTC or None
+            m["track_t2_filter"] = ("v43 EA1 collector-unlocked v40 BA1 survivor: %s h1 %d-bar "
+                                    "return side-aligned >0 at entry (v40_ba1_prereg sha16 "
+                                    "6f1a1100fe92c601 + v43_track_t2_prereg sha16 %s, frozen)"
+                                    % (cell_t2["lead"], cell_t2["k"], TRACK_T2_PREREG_SHA16))
+            m["track_t2_feature_source"] = TRACK_T2_FEATURE_SOURCES[cell_t2["lead"]]
+            m["trades_forward_since_bind"] = t2_fwd_trades
+            m["trades_forward_raw_pre_filter"] = t2_raw_fwd
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
@@ -1263,6 +1445,8 @@ def main() -> int:
             track_r_fwd[scen["id"]] = len(trades)
         if scen["id"] in TRACK_T_IDS:
             track_t_fwd[scen["id"]] = len(trades)
+        if scen["id"] in TRACK_T2_IDS:
+            track_t2_fwd[scen["id"]] = len(trades)
         cells_fh.write(json.dumps(row) + "\n")
         if m.get("n") and m.get("trades_file") and len(trades):
             A = np.load(vb.TRADES / m["trades_file"])["trades"]
@@ -1278,7 +1462,8 @@ def main() -> int:
                      "track_n" if scen["id"] in TRACK_N_IDS else
                      "track_p" if scen["id"] in TRACK_P_IDS else
                      "track_r" if scen["id"] in TRACK_R_IDS else
-                     "track_t" if scen["id"] in TRACK_T_IDS else "track_c")
+                     "track_t" if scen["id"] in TRACK_T_IDS else
+                     "track_t2" if scen["id"] in TRACK_T2_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -1414,6 +1599,31 @@ def main() -> int:
     out["track_t_cells_forward"] = dict(track_t_fwd)
     out["track_t_bound_utc"] = TRACK_T_FORWARD_START_UTC or None
     out["track_t_blocked_feature"] = TRACK_T_BLOCKED_FEATURE
+    out["track_t2_trades_forward"] = int(sum(track_t2_fwd.values()))
+    out["track_t2_cells_forward"] = dict(track_t2_fwd)
+    out["track_t2_bound_utc"] = TRACK_T2_FORWARD_START_UTC or None
+    out["track_t2_feature_sources"] = TRACK_T2_FEATURE_SOURCES
+    out["track_t2_note"] = ("Track T2 cells (v43 EA1 ENQUEUE, owner word AUTHORIZE COLLECTOR "
+                           "EXTENSION): the 7 R45-BLOCKED-FEATURE survivors of the committed "
+                           "v40 BA1 queue (v40_track_st_queue.json; v40_ba1_prereg sha16 "
+                           "6f1a1100fe92c601), unlocked by collector extension + NEW prereg "
+                           "AMENDMENT data/preregistration/v43_track_t2_prereg.json sha16 "
+                           "7d31c8d9144bb1ea committed BEFORE eval (R13/R10). Leads: SPXUSD -> "
+                           "yahoo ES=F h1 (CME E-mini proxy, GC=F/SI=F precedent), EURUSD -> "
+                           "yahoo EURUSD=X h1, USDJPY -> yahoo USDJPY=X 1h (5m unchanged), "
+                           "BTCUSDT -> binance m1 store + executor m1->h1 derivation "
+                           "(left-closed 3600s, engine-standard h4/m30 rule, h1-files "
+                           "precedence, verified vs native binance 1h klines pre-enqueue). "
+                           "Cells copied VERBATIM from the committed queue (NOT re-mined). "
+                           "Lead features load through _load_h1_feature_series "
+                           "(closed/aligned trim - v43 EA0 empirical frozen-partial finding "
+                           "disclosed pre-result; T/T2 feature path ONLY; T UNBOUND + T2 new "
+                           "=> zero counted impact). Deterministic entry-side filter, no "
+                           "learned weights, R15; own forward_start UNBOUND (count 0) until "
+                           "the first post-patch cycle is observed verbatim in executor.log "
+                           "and committed (lesson-26 TWO-DEPLOY bind); n>=30/cell verdict "
+                           "gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; "
+                           "never summed with historical 8,125,655")
     out["track_t_note"] = ("Track T cells (v41.1 CA1 ENQUEUE, owner word ENQUEUE TRACK T): 5 of the "
                            "12 committed v40 BA1 queue survivors (v40_ba1_prereg sha16 "
                            "6f1a1100fe92c601 + v40_track_st_queue.json) whose leads are "

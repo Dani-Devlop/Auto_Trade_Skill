@@ -256,10 +256,32 @@ def t3_admitted(sym: str, min_qv: float) -> bool:
         return False
 
 
+def closed_aligned_rows(rows: list[tuple], tf: str, now: int) -> list[tuple]:
+    """v43 EA1 R48 guard (owner word AUTHORIZE COLLECTOR EXTENSION; prereg
+    v43_track_t2_prereg.json sha16 7d31c8d9144bb1ea Sdata_integrity_guard, declared
+    BEFORE eval): keep only CLOSED and time-ALIGNED intraday bars before append.
+    A bar is CLOSED when its open ts + TF_SEC[tf] <= now (its close is final data);
+    ALIGNED when ts % TF_SEC[tf] == 0 (guards feed tail rows stamped with
+    wall-clock time - observed verbatim 2026-12-15 yah_XAUUSD_h1: one row
+    ts 23:53:54 non-hour-aligned, one frozen-partial close diff 2.5; binance m1
+    clean in the same test). Empirical finding disclosed in the EA0 checkpoint.
+    d1 passes through UNCHANGED (yahoo d1 ts are session opens, not UTC-midnight
+    aligned; pre-existing behavior). No bars are fabricated: rows are only DROPPED
+    before append; the next poll re-fetches the bar once closed (lo = last_ts +
+    TF_SEC covers it, so the frozen-partial failure mode is structurally removed
+    going forward). Existing store rows are NOT rewritten (append-only, R2/R36;
+    repair of already-stored frozen rows = owner fork, disclosed, NOT auto-run)."""
+    sec = TF_SEC[tf]
+    if tf == "d1":
+        return rows
+    return [r for r in rows if (r[0] % sec == 0 and r[0] + sec <= now)]
+
+
 def collect_pair(source: str, sym: str, tf: str, fwd_start: int, now: int,
                  last_ts: int | None, backfills: list, ticker: str | None = None) -> None:
     """Fetch [max(last_ts+1, fwd_start), now) and append day files.
-    ticker = feed-side symbol (yahoo ticker like 'CHFJPY=X'); sym = engine store symbol."""
+    ticker = feed-side symbol (yahoo ticker like 'CHFJPY=X'); sym = engine store symbol.
+    v43 EA1: fetched rows pass the closed_aligned_rows guard (R48) before append."""
     lo = fwd_start if last_ts is None else max(last_ts + TF_SEC[tf], fwd_start)
     if lo >= now:
         return
@@ -269,6 +291,7 @@ def collect_pair(source: str, sym: str, tf: str, fwd_start: int, now: int,
     else:
         rows = fetch_yahoo(ticker or sym, tf, lo, now)
     rows = [r for r in rows if r[0] >= fwd_start]
+    rows = closed_aligned_rows(rows, tf, now)  # v43 EA1 R48 guard (pre-append; no fabrication)
     if gap and rows:
         backfill_log({"symbol": sym, "tf": tf, "kind": "pause_gap_backfill",
                       "from_ts": rows[0][0], "to_ts": rows[-1][0],
