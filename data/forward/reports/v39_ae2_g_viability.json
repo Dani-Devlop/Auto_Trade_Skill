@@ -1,0 +1,97 @@
+{
+ "generated_utc": "2026-12-18T09:36:10Z",
+ "mission": "v39.1 AE2 G forward viability (owner word DIAGNOSE G/A FORWARD)",
+ "fwd_start_utc": "2026-12-12T16:53:54Z",
+ "g_bind_utc": "2026-12-17T13:13:52Z",
+ "keep_rate_source": "data/battery/v32_ghij_gates.json trackG OOS (pinned model, theta 0.55)",
+ "cells": {
+  "TRACKG-001-ML-XAUUSD": {
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "forward_bars": 500,
+   "bars_post_bind": 152,
+   "fwd_trades_total_since_campaign_start": 52,
+   "trades_post_bind": 0,
+   "bind_utc": "2026-12-17T13:13:52Z",
+   "post_bind_entry_ts_utc": [],
+   "meta_p_per_entry": [],
+   "theta": 0.55,
+   "kept_at_theta": 0,
+   "max_p": null,
+   "p_none_count": 0,
+   "hist_keep_rate_oos": 0.2526,
+   "binom_p_zero_kept_so_far": null
+  },
+  "TRACKG-002-ML-XAGUSD": {
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "forward_bars": 498,
+   "bars_post_bind": 152,
+   "fwd_trades_total_since_campaign_start": 89,
+   "trades_post_bind": 3,
+   "bind_utc": "2026-12-17T13:13:52Z",
+   "post_bind_entry_ts_utc": [
+    "12-17T19:08Z",
+    "12-18T06:16Z",
+    "12-18T07:01Z"
+   ],
+   "meta_p_per_entry": [
+    0.4803,
+    0.4172,
+    0.4149
+   ],
+   "theta": 0.55,
+   "kept_at_theta": 0,
+   "max_p": 0.4803,
+   "p_none_count": 0,
+   "hist_keep_rate_oos": 0.1649,
+   "binom_p_zero_kept_so_far": 0.5823980372840243
+  },
+  "V10-017853 (Track A base)": {
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "forward_bars": 500,
+   "bars_post_bind": 227,
+   "fwd_trades_total_since_campaign_start": 11,
+   "trades_post_bind": 0,
+   "bind_utc": "2026-12-16T21:29:11Z",
+   "post_bind_entry_ts_utc": []
+  },
+  "TRACKN-001-COT-XAGUSD (base)": {
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "forward_bars": 205,
+   "bars_post_bind": 21,
+   "fwd_trades_total_since_campaign_start": 0,
+   "trades_post_bind": 0,
+   "bind_utc": "2026-12-17T21:52:16Z",
+   "post_bind_entry_ts_utc": [],
+   "note": "base cell only (E-024378); CGATE keep/drop is the live N filter"
+  }
+ },
+ "projection_n200": {
+  "TRACKG-001-ML-XAUUSD": {
+   "observed_bars_per_day": 179.1,
+   "raw_entries_per_bar": 0.0,
+   "hist_keep_rate": 0.2526,
+   "expected_kept_per_day": 0.0,
+   "proj_days_to_n200_at_hist_keep_rate": null,
+   "proj_eta_utc_at_hist_keep_rate": null,
+   "raw_only_days_to_200": null,
+   "underpowered_flag": true
+  },
+  "TRACKG-002-ML-XAGUSD": {
+   "observed_bars_per_day": 179.1,
+   "raw_entries_per_bar": 0.01974,
+   "hist_keep_rate": 0.1649,
+   "expected_kept_per_day": 0.583,
+   "proj_days_to_n200_at_hist_keep_rate": 343.2,
+   "proj_eta_utc_at_hist_keep_rate": "2027-11-26",
+   "raw_only_days_to_200": 56.6,
+   "underpowered_flag": true
+  }
+ },
+ "independence_note": "TRACKG-001 shares base family/symbol/tf with Track A cell V10-017853 (pullback_ma p1 be1r_t long XAUUSD m15); G is a meta-label SUBSET layer on the same entry stream -> forward results are correlated by construction (disclosed).",
+ "paper_only": true,
+ "no_orders": true
+}
