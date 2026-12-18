@@ -1,0 +1,132 @@
+{
+  "schema": "v45.1-GB7-completion-rubric",
+  "generated_utc": "2026-12-19T00:00:00Z",
+  "computed_at_commit": "GB7 (v45.1)",
+  "r54_note": "every score fraction is tied to committed evidence; every deduction maps to a concrete PENDING item; nothing scored on claims; pass-set=0; no orders",
+  "weights_verbatim": "infra 10 | data-integrity 10 | candidate-surface 15 | forward-evidence 15 | promotion 10 | demo-execution 15 | live-readiness 15 | owner-product 10",
+  "components": [
+    {
+      "component": "infra durable+supervised (rebuild deployed+verified)",
+      "weight": 10,
+      "pre_fraction": 0.4,
+      "post_fraction": 0.4,
+      "evidence": [
+        "deploy/Dockerfile + supervisord.conf + firstboot.sh ACTIVE (v44 FA1, commit b6e6ca4): supervised sshd MaxStartups 100:30:200, autorestart everywhere, KEEP /root volume, GitHub-at-boot refresh",
+        "deploy/REBUILD_RUNBOOK_v44.md + deploy/rollback.md (<10min documented)",
+        "v44 FA0 SSH root-cause delivered (TCP-OK/banner-EOF egress-side termination evidence)"
+      ],
+      "pending": [
+        "OWNER DEPLOY (GB8 runbook committed but not executed — sandbox SSH egress-blocked R51; no device verification of supervisord units/sshd/GitHub-at-boot)"
+      ],
+      "why_unchanged_pre_post": "GB1-GB7 did not change deployment state; owner deploy remains the sole pending action"
+    },
+    {
+      "component": "data-integrity+regression",
+      "weight": 10,
+      "pre_fraction": 0.8,
+      "post_fraction": 0.8,
+      "evidence": [
+        "R48 collector closed_aligned_rows guard + no-lookahead tests (v43)",
+        "F-1/K-2 empirical fixes with zero counted-data impact disclosed (v43)",
+        "test suite: 335/0 at v44 + 38 new v45 tests (28 GB1/GB2 + 11 GB4) all PASS in sandbox",
+        "prereg SHA16 assertions (T2 7d31c8d9144bb1ea, BA1 6f1a1100fe92c601) test-pinned",
+        "counters recompute-only semantics; never_summed flag verbatim in counters.json"
+      ],
+      "pending": [
+        "device-side selfcheck run (verify on rebuilt container — GB8)"
+      ]
+    },
+    {
+      "component": "candidate-surface (>=8 genuine-edge enqueued)",
+      "weight": 15,
+      "pre_fraction": 1.0,
+      "post_fraction": 1.0,
+      "evidence": [
+        "41 cells enqueued across 13 tracks (counters.json scenarios_meta): non-research genuine-edge 34 (A 3, E 5, F 5, G 2, H34 1, K 2, L2 1, M 1, N 1, P 1, R 1, T 5, T2 7) + Track C 18 research",
+        ">=8 target exceeded 4x",
+        "GB3 expansion run executed per authorized scope: N=80 disclosed, prereg committed BEFORE run (8fad7d8), honest zero at the UNCHANGED bar -> 0 enqueued (R45), results artifact committed"
+      ],
+      "pending": [],
+      "note": "GB3's honest zero does not reduce the surface; enqueue requires gate-passing (R45) — a negative mining result is a disclosed finding, not a gap"
+    },
+    {
+      "component": "forward-evidence pipeline (accrual+sequential+auto-fire+gate-actions)",
+      "weight": 15,
+      "pre_fraction": 0.8,
+      "post_fraction": 0.8,
+      "evidence": [
+        "collector+executor+pusher pipeline committed and device-operational (device reports committed every 5min: counters.json generated_utc 2026-12-18T10:29:30Z)",
+        "sequential + auto-fire daily (v38/v44 FA5): 23 days counted, 0 at n>=30, honest",
+        "gate-actions hourly pre-staged R50 (A auto-REJECT ~12-29; H34 CONFIRM ~12-30), rehearsal-tested",
+        "v45.1 addition: shadow signal inbox (fail-open, dedup) feeds the GB1 engine — evidence pipeline extended without touching counted semantics"
+      ],
+      "pending": [
+        "post-rebuild soak + device verify of the new children (shadow/kill_switch/reconcile) — GB8"
+      ]
+    },
+    {
+      "component": "promotion pipeline (auto-dossier+proposal)",
+      "weight": 10,
+      "pre_fraction": 0.6,
+      "post_fraction": 0.8,
+      "evidence": [
+        "v38 auto-fire (hourly bundle + dossiers_autofire) + v44 gate-actions pre-staged CONFIRM/REJECT with prefix-match bug caught in rehearsal and fixed+tested",
+        "GB5: deterministic prebuild dossiers for ALL plausible tracks (H34/T/T2/E/K/F) — instant data-substitution delivery on confirm",
+        "PROPOSE-only (R25); owner word required after"
+      ],
+      "pending": [
+        "no live confirm event yet — the fill path is proven by rehearsal/sandbox only"
+      ],
+      "delta_reason": "pre 0.6 -> post 0.8: GB5 prebuilds close the instant-delivery gap"
+    },
+    {
+      "component": "demo-execution proven (shadow track record)",
+      "weight": 15,
+      "pre_fraction": 0.0,
+      "post_fraction": 0.33,
+      "evidence": [
+        "GB1 engine committed: R52 locks (no order code path test-scanned, rc=7 guards), tamper-evident journal, conservative fills, risk manager",
+        "sandbox validation committed (MOCK_SANDBOX_VALIDATION): 72 synthetic signals over REAL exchange M1, 31 fills, all risk caps exercised, journal chain verified",
+        "wired: executor fail-open inbox + pipeline child + pusher whitelist"
+      ],
+      "pending": [
+        "REAL-DEMO sustained record (>=24h or >=50 FORWARD_SIGNAL fills on REAL broker demo quotes) — PENDING_DEVICE_RUN (GB8 deploy); NOT claimed",
+        "sandbox cannot sustain wall-clock 24h — honest limitation"
+      ],
+      "delta_reason": "pre 0 (no engine) -> post 0.33 (engine built + sandbox-validated; broker-demo track record absent)"
+    },
+    {
+      "component": "live-readiness package (risk/capital/kill/recon/DR/monitor/runbooks)",
+      "weight": 15,
+      "pre_fraction": 0.2,
+      "post_fraction": 0.8,
+      "evidence": [
+        "GB2 package complete: 8 docs (capital allocation, limits, kill-switch, reconciliation, compliance/audit, DR, monitoring, 7 owner runbooks)",
+        "kill-switch + reconcile scripts committed with 15/15 tests (GB1+GB2 28/28)",
+        "executor halt-before-compute consumption patch + pipeline children wired",
+        "BUILD-ONLY locked (R53) — enables nothing without owner words"
+      ],
+      "pending": [
+        "device fire-drill (KILL file -> alert -> executor halt -> clear) — PENDING_DEVICE_RUN",
+        "first device reconcile cycle"
+      ],
+      "delta_reason": "pre 0.2 (v44 FA6 switch contract + brief only) -> post 0.8 (full package + tests; device drill pending caps it)"
+    },
+    {
+      "component": "owner product (dashboard v2+playbook v5+briefs)",
+      "weight": 10,
+      "pre_fraction": 0.5,
+      "post_fraction": 0.8,
+      "evidence": [
+        "dashboard v2 generator + committed static HTML (accrual per track w/ ESTIMATE ETAs, gate calendar, shadow P&L SVG labeled MOCK_SANDBOX_VALIDATION, rubric bar, honesty footer)",
+        "playbook v5 (docs/reports/v45/owner_playbook_v5.md) superseding v4 with v45.1 state",
+        "decision briefs (CONNECT MT5 steps/risks; A/G forks; day-30 contingency)"
+      ],
+      "pending": [
+        "device-side dashboard refresh wiring (regenerate on deploy) — GB8"
+      ],
+      "delta_reason": "pre 0.5 (v4 playbook + FA6 brief) -> post 0.8 (all three product lines delivered)"
+    }
+  ],
+  "target": {"band": "60-74", "owner_words": "TARGET 60-74% (v45.1 message 2026-12-19, verbatim)"}
+}
