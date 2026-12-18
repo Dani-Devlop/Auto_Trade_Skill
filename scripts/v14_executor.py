@@ -115,6 +115,17 @@ TRACK_G_SPEC = [
     ("TRACKG-002-ML-XAGUSD", "pullback_ma__p1__be1r_t__long", "XAGUSD", "m15"),
 ]
 TRACK_G_IDS = [x[0] for x in TRACK_G_SPEC]
+# v41.1 CA7 (owner word RECLASSIFY G RESEARCH, 2026-12-18; R47): Track G is
+# reclassified RESEARCH — NOT COUNTED. Evidence: v40 BA5 power table (G verdict
+# ETA 2028-01 for the XAG cell at 0.078 kept-trades/d; XAU cell 0 entries
+# post-bind = DATA-STARVED); forward keep-rate drought (0/3 kept, binomial
+# p=0.58 — not evidence against, but not evidence for either); historical side
+# remains ROBUST 5/5 (v38 AD2). Data continues to accrue (research value,
+# per-trade ledgers stay on, R36); the cells are excluded from counted verdict
+# accounting (n>=30 gates, CONFIRM/REJECT paths, auto-fire) and from any
+# promotion book. NOT a retirement: counters keep emitting (transparency),
+# re-classification back to counted requires an explicit owner word.
+TRACK_G_STATUS = "RESEARCH"  # owner word v41.1 RECLASSIFY G RESEARCH (R47); was counted
 _TRACK_G_H1_CACHE: dict = {}  # per-cycle h1 series cache (perf only; values identical)
 TRACK_G_FORWARD_START_UTC = "2026-12-17T13:13:52Z"  # v32.1 H3 bind: first executor cycle after the Track G patch (observed verbatim in device executor.log at 13:13:52Z: "47 scenarios (A 3 / B 14 / E 5 / F 5 / G 2 / C 18) ... g_bound=UNBOUND")
 TRACK_G_FWD_START = (calendar.timegm(time.strptime(TRACK_G_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
@@ -1318,12 +1329,16 @@ def main() -> int:
     out["track_g_trades_forward"] = int(sum(track_g_fwd.values()))
     out["track_g_cells_forward"] = dict(track_g_fwd)
     out["track_g_bound_utc"] = TRACK_G_FORWARD_START_UTC or None
+    out["track_g_status"] = TRACK_G_STATUS
     out["track_g_note"] = ("Track G cells (v32.1 H3 ENQUEUE, owner word): meta-label filtered "
                            "pullback_ma m15 XAUUSD/XAGUSD per trackG_metalabel_v32.md; weights "
                            "pinned (no on-device fit); own forward_start UNBOUND until first "
                            "post-patch cycle observed verbatim (lesson-26 mechanical bound); "
-                           "n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; "
-                           "never summed with historical 8,125,655")
+                           "v41.1 CA7 owner word RECLASSIFY G RESEARCH (R47): G is NOT COUNTED — "
+                           "excluded from counted verdict accounting (n>=30 gates, CONFIRM/REJECT, "
+                           "auto-fire) and from any promotion book; trades/ledgers continue to "
+                           "accrue for research (R36); re-classification requires an explicit "
+                           "owner word; never summed with historical 8,125,655")
     out["track_k_trades_forward"] = int(sum(track_k_fwd.values()))
     out["track_k_cells_forward"] = dict(track_k_fwd)
     out["track_k_bound_utc"] = TRACK_K_FORWARD_START_UTC or None
