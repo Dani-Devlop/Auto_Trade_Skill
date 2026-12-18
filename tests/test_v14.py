@@ -63,12 +63,22 @@ def test_track_b_awaits_owner_words_with_preauthorized_rule():
     tbr = json.loads((ROOT / "data" / "preregistration" / "trackb_registry.json").read_text())
     # owner word 'USE DEFAULTS' arrived 2026-12-13 (v15 §0.2): registry
     # activated MECHANICALLY; prereg text above never edited (AD-017).
+    # v41.1 CA1 TEST-DEBT FIX (disclosed in docs/bridge/v41_checkpoints/CA1_track_t_enqueue.md):
+    # this test still asserted the v15-era status ACTIVE; the registry has been RETIRED
+    # since the owner word 'RETIRE B' (v38 AD1, effective 2026-12-18T08:30:00Z —
+    # executor 53 -> 39 scenarios, C re-absorption blocked, counters frozen n=35).
+    # The two stale assertions failed identically at HEAD 1a45033 BEFORE any v41.1
+    # change (verified by stash-rerun) — aligning the test with the committed
+    # owner-word state; the pre-registered bar/N_confirm/candidates assertions are
+    # PRESERVED verbatim (no retroactive pre-reg edit, AD-017).
     assert tbr["version"] == "trackb-2I-v14-defaults"
-    assert tbr["status"] == "ACTIVE"
+    assert tbr["status"] == "RETIRED"  # owner word RETIRE B (v38 AD1, 2026-12-18)
+    assert tbr["retired_utc"] == "2026-12-18T08:30:00Z"
     assert tbr["slots_filled"] == 2
     assert tbr["candidates"] == ["squeeze_break__p1__mm__long",
                                  "vol_breakout_lowvol__p0__R3__long"]
     assert tbr["forward_demo_trades"] == 0
+    assert "RETIRE B" in tbr["retirement_record"]
 
 
 def test_track_c_and_counter_separation():
