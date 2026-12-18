@@ -67,7 +67,12 @@ def test_registry_matches_selector_and_counters_stay_zero():
     reg = json.loads((ROOT / "data" / "preregistration" / "trackb_registry.json").read_text())
     s = _selector_json()
     assert reg["candidates"] == [t["family_id"] for t in s["top2_row_ranking"]]
-    assert reg["status"] == "ACTIVE" and reg["slots_filled"] == 2
+    # v41.1 CA1 TEST-DEBT FIX (pre-existing failure at HEAD 1a45033, stash-verified):
+    # status RETIRED since owner word 'RETIRE B' (v38 AD1, 2026-12-18T08:30:00Z);
+    # the ACTIVE assertion predates the retirement. slots_filled still 2 (the
+    # historical selection record); pre-registered fields preserved verbatim.
+    assert reg["status"] == "RETIRED" and reg["slots_filled"] == 2
+    assert reg["retired_utc"] == "2026-12-18T08:30:00Z"
     assert reg["forward_demo_trades"] == 0
     assert "PROMOTE RELAXED" in reg["live_gate"]
     # strictest-governs: full B6 bar + N_confirm=3 for evaluation
@@ -114,12 +119,17 @@ def test_executor_one_attribution_b_precedence():
     ids = [s["id"] for s in scens]
     assert len(ids) == len(set(ids)), "a scenario entered scens twice"
     assert not (set(meta["track_b"]) & set(meta["track_c"]))
-    assert (len(meta["track_a"]), len(meta["track_b"]), len(meta["track_c"])) == (3, 14, 18)
-    assert "V10-022226" in meta["track_b"] and "V10-026133" in meta["track_b"]
+    # v41.1 CA1 TEST-DEBT FIX (pre-existing failure at HEAD 1a45033, stash-verified):
+    # v38 AD1 RETIRE B removed B selection (track_b == 0); v41.1 CA1 added Track T
+    # (5 R45-feature-computable cells, own counters) — 41 -> 46 scenarios.
+    assert (len(meta["track_a"]), len(meta["track_b"]), len(meta["track_c"])) == (3, 0, 18)
+    assert meta["track_b"] == []  # RETIRE B (owner word v38 AD1): no B cell is selected
+    assert len(meta["track_t"]) == 5  # v41.1 CA1 ENQUEUE TRACK T (R45-computable subset)
+    assert "V10-022226" not in ids and "V10-026133" not in ids  # retired B cells absent
     # legacy AWAITING state: behavior byte-identical to pre-activation
     old = dict(reg); old["status"] = "AWAITING-OWNER-WORDS"; old["candidates"] = []
     scens2, meta2 = ex.select_scenarios(old)
-    assert (len(meta2["track_a"]), len(meta2["track_b"]), len(meta2["track_c"])) == (3, 0, 32)
+    assert (len(meta2["track_a"]), len(meta2["track_b"]), len(meta2["track_c"])) == (3, 0, 18)
     ids2 = [s["id"] for s in scens2]
     assert len(ids2) == len(set(ids2))
 

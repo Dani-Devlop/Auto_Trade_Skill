@@ -73,6 +73,47 @@ else
   echo "[boot_restore] resub loop already running"
 fi
 
+# ===== v41.1 CA1 (2026-12-18): EXTENDED — refresh /root/ats to origin/main HEAD =====
+# Owner one-liner now ALSO applies every pushed enqueue/patch before the pipeline
+# relaunches (source=GitHub, push=>refresh). Idempotent, bounded, never fatal:
+# on any failure the previous checkout is kept and the pipeline still relaunches.
+# State lives OUTSIDE the repo (/root/forward_state) and is untouched.
+# R19: pipeline restart is by EXACT PID FILES ($STATE/pids/*.pid), never pkill -f.
+if [ -d /root/ats/.git ]; then
+  OLD=$(git -C /root/ats rev-parse --short HEAD 2>/dev/null)
+  if command -v timeout >/dev/null 2>&1; then TO="timeout 60"; else TO=""; fi
+  if $TO git -C /root/ats fetch origin main >/dev/null 2>&1; then
+    AHEAD=$(git -C /root/ats log origin/main..HEAD --oneline 2>/dev/null | head -1)
+    if [ -n "$AHEAD" ]; then
+      BK="backup/local-$(date -u +%Y%m%dT%H%M%SZ)"
+      git -C /root/ats branch -f "$BK" HEAD >/dev/null 2>&1 \
+        && echo "[boot_restore] device had unpushed commits -> saved to branch $BK (verbatim: $AHEAD)"
+    fi
+    if git -C /root/ats reset --hard origin/main >/dev/null 2>&1; then
+      NEW=$(git -C /root/ats rev-parse --short HEAD 2>/dev/null)
+      echo "[boot_restore] ats refreshed: ${OLD:-?} -> ${NEW:-?}"
+      if [ -d /root/forward_state/pids ]; then
+        RESTART=""
+        for pf in /root/forward_state/pids/*.pid; do
+          [ -f "$pf" ] || continue
+          P=$(cat "$pf" 2>/dev/null)
+          [ -n "$P" ] && kill "$P" 2>/dev/null && RESTART="$RESTART $P"
+        done
+        if [ -n "$RESTART" ]; then
+          echo "[boot_restore] code refreshed -> restarting pipeline by exact PID(s):$RESTART"
+          sleep 3
+        fi
+      fi
+    else
+      echo "[boot_restore] ats reset FAILED (kept ${OLD:-?}; pipeline still relaunched)"
+    fi
+  else
+    echo "[boot_restore] git fetch FAILED (offline?) - keeping ${OLD:-?}"
+  fi
+else
+  echo "[boot_restore] /root/ats NOT a git checkout - refresh skipped (report verbatim)"
+fi
+
 # 5) v26.1: persistent forward pipeline (collector+executor+heartbeat+tg_daily)
 if ! pgrep -f pipeline_loop.sh >/dev/null 2>&1; then
   if [ -f /root/ats/scripts/pipeline_loop.sh ]; then

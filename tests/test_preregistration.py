@@ -55,10 +55,15 @@ def test_track_b_active_on_owner_word_defaults():
     d = _load(PR)
     assert d["track_b"]["candidate_slots"] == "AWAITING-OWNER-NAMES"
     # registry ACTIVATED only by the owner word 'USE DEFAULTS' (v15 §0.2,
-    # effective 2026-12-13); selection mechanical from the committed table
+    # effective 2026-12-13); selection mechanical from the committed table.
+    # v41.1 CA1 TEST-DEBT FIX: status now RETIRED (owner word 'RETIRE B', v38 AD1,
+    # effective 2026-12-18T08:30:00Z) — the v15-era ACTIVE assertion was stale test
+    # debt failing identically at HEAD 1a45033 before any v41.1 change (verified by
+    # stash-rerun). Pre-registered fields below preserved verbatim (AD-017).
     tb = _load(TB)
     assert tb["version"] == "trackb-2I-v14-defaults"
-    assert tb["status"] == "ACTIVE"
+    assert tb["status"] == "RETIRED"  # owner word RETIRE B (v38 AD1, 2026-12-18)
+    assert tb["retired_utc"] == "2026-12-18T08:30:00Z"
     assert tb["slots_total"] == 2
     assert tb["slots_filled"] == 2
     assert tb["candidates"] == ["squeeze_break__p1__mm__long",
