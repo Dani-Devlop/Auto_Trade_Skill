@@ -47,9 +47,17 @@ TC = set((counters.get("scenarios_meta") or {}).get("track_c") or [])
 TL = set((counters.get("scenarios_meta") or {}).get("track_l2") or [])  # v36 AC1
 TM = set((counters.get("scenarios_meta") or {}).get("track_m") or [])  # v36 AC2
 TN = set((counters.get("scenarios_meta") or {}).get("track_n") or [])  # v36 AC2
+TK = set((counters.get("scenarios_meta") or {}).get("track_k") or [])  # v38 AD7 FIX: K was falling into the track_b fallback (latent mislabel, report-only)
+TH = set((counters.get("scenarios_meta") or {}).get("track_h34") or [])  # v38 AD7 FIX (same)
+B_RETIRED = set(["V10-022206", "V10-022208", "V10-022211", "V10-022212", "V10-022223",
+                 "V10-022226", "V10-022227", "V10-026129", "V10-026130", "V10-026133",
+                 "V10-026134", "V10-026168", "V10-026169", "V10-026179"])  # v38 AD1 RETIRE B: frozen ledger, excluded from P1 monitoring
 
 
 def track_of(sc):
+    if sc in TK: return "track_k"  # v38 AD7 FIX (was falling through to the track_b fallback)
+    if sc in TH: return "track_h34"  # v38 AD7 FIX (same)
+    if sc in B_RETIRED: return "track_b_retired"  # v38 AD1 RETIRE B: frozen ledger, NOT monitored by P1 (no accrual possible)
     if sc in TL: return "track_l2"  # v36 AC1 (checked BEFORE the FAMS catch: TRACKL2 id is not in FAMS, but L2 bind differs from A)
     if sc in TM: return "track_m"  # v36 AC2
     if sc in TN: return "track_n"  # v36 AC2
@@ -58,7 +66,7 @@ def track_of(sc):
     if sc in TE: return "track_e"
     if sc in FAMS: return "track_a"
     if sc in TC: return "track_c"  # research, NEVER counts — excluded from P1
-    return "track_b"
+    return "unmapped"  # v38: honest label instead of silent track_b fallback
 
 rows = []
 with open(FWD / "cells_v14.jsonl", "rb") as fh:
@@ -93,8 +101,8 @@ status = {"generated_utc": "2026-12-17T21:25:00Z", "prereg": "docs/preregistrati
 
 for sc, r in sorted(last.items()):
     tr = track_of(sc)
-    if tr == "track_c":
-        continue  # P1 applies to COUNTED tracks only (C never counts)
+    if tr in ("track_c", "track_b_retired"):
+        continue  # P1 applies to COUNTED tracks only (C never counts; B retired+frozen v38 AD1)
     n = int(r.get("n") or 0)
     wr = r.get("win_rate")
     w = int(round(n * wr)) if (wr is not None and n) else None
@@ -120,7 +128,7 @@ for sc, r in sorted(last.items()):
          "note": "no action below n=30; CONFIRM requires BOTH legs + DD bar; promotion gate (FULL B6 + C3 PBO) unchanged"}
     status["cells"].append(c)
 
-for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_l2", "track_m", "track_n"):
+for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k", "track_h34", "track_l2", "track_m", "track_n"):  # v38 AD7: K/H34 added (were silently missing from the summary)
     cc = [c for c in status["cells"] if c["track"] == tr]
     status["track_status"][tr] = {
         "n_cells": len(cc),

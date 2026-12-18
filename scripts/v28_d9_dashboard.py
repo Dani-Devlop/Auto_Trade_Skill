@@ -13,9 +13,15 @@ from __future__ import annotations
 import html
 import json
 import pathlib
+import sys
 import time
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+# v38 AD6 FIX: resolve repo root from script location (same bug class as the v37 p1
+# ROOT fix; the hardcoded agent-checkout path existed as a stray dir on the device
+# and silently captured the dashboard write). Optional --root override kept.
+_args = sys.argv[1:]
+ROOT = pathlib.Path(_args[_args.index("--root") + 1]) if "--root" in _args \
+    else pathlib.Path(__file__).resolve().parents[1]
 FWD = ROOT / "data" / "forward"
 OUT = ROOT / "docs" / "dashboard" / "index.html"
 
