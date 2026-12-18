@@ -1,0 +1,36 @@
+{
+ "phase": "v41.1 CA5",
+ "mode": "MOCK (no sockets/orders/MT5)",
+ "locked_invariant": "pass_set=0 -> gate rc=7 -> bridge.place_order calls = 0",
+ "bridge": "mt5_bridge_v1.MT5BridgeV1 (v37 AC5, paper backend)",
+ "gate": "v28_demo_ops.OrderGate (rc=7 LOCK)",
+ "killswitch": "v28_demo_ops.KillSwitchHarness (hash-chained journal)",
+ "results": [
+  {
+   "case": "R1_signal_ingest",
+   "verdict": "PASS",
+   "detail": "signal event built from enqueued cell metadata (mock; UNBOUND cell \u2014 no live signal claimed)"
+  },
+  {
+   "case": "R2_order_gate_LOCKED_rc7",
+   "verdict": "PASS",
+   "detail": "gate rc=7 (pass_set=0) \u2014 NOTHING reaches the bridge while pass_set=0 (R1/R16/R26)"
+  },
+  {
+   "case": "R3_bridge_zero_orders_under_lock",
+   "verdict": "PASS",
+   "detail": "bridge.place_order invocations under LOCK: 0 (structural skip verified); R19 shutdown exits 0"
+  },
+  {
+   "case": "R4_paper_pipeline_mechanics_rehearsal_only",
+   "verdict": "PASS",
+   "detail": "paper backend: fill + dedupe + consec-loss + spread-shock + stale-quote + daily-cap + shutdown ALL behaved"
+  },
+  {
+   "case": "R5_journal_and_halt",
+   "verdict": "PASS",
+   "detail": "kill-switch halt + flatten-all + tamper-evident journal (verify PASS, tamper FAIL) verified"
+  }
+ ],
+ "summary": "5/5 PASS"
+}
