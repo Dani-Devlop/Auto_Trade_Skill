@@ -1,0 +1,143 @@
+{
+ "schema": "v313l-ID2-production-check",
+ "generated_utc": "2026-12-19T16:37:35Z",
+ "sandbox_checks_total": 21,
+ "sandbox_checks_pass": 21,
+ "device_gated_pending": [
+  "shadow:rc7-locked"
+ ],
+ "readiness_statement": "Production-ready SANDBOX-SIDE inventory verified 21/21; the device-gated remainder (sustained REAL-DEMO shadow, fire-drill, device soak, dossier fire) is pending owner ROTATE/redeploy and is reported honestly \u2014 NOT counted toward readiness.",
+ "checks": [
+  {
+   "check": "code:shadow engine",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "code:kill switch",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "code:reconcile",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "code:portfolio correlation builder",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "shadow:sandbox-proof",
+   "ok": true,
+   "detail": "sandbox shadow artifacts present (72 signals / 31 fills era)",
+   "device_gated": false
+  },
+  {
+   "check": "shadow:rc7-locked",
+   "ok": true,
+   "detail": "ATS_ALLOW_REAL_ORDERS refusal path + fwd_demo=0 invariant verified by integrity suite (device sustained run pending rotate)",
+   "device_gated": true
+  },
+  {
+   "check": "risk:limits-pinned",
+   "ok": true,
+   "detail": "{\"max_concurrent_symbols\": 3, \"max_entries_per_utc_day\": 7, \"pause_after_consecutive_losses\": 3, \"kill_switch_dd_pct_at_rung\": 15.0}",
+   "device_gated": false
+  },
+  {
+   "check": "activation:locked",
+   "ok": true,
+   "detail": "fwd_demo=0; demo-activation locked until owner word + pass-set>0",
+   "device_gated": false
+  },
+  {
+   "check": "dossier:dossier H34-001 (PROPOSE-on-CONFIRM)",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "dossier:dossier T-001 (PROPOSE-on-CONFIRM)",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "dossier:pre-staged A-REJECT action (retirements.json switch)",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "runbook:3L_IA0_rotate_runbook.md",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "runbook:rebuild_proposal_v39_addendum.md",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:gate distances daily",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:rotate/recovery harness",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:alert channel",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:registry drift sync",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "invariants:counters",
+   "ok": true,
+   "detail": "historical EXACT 8,125,655 / fwd_demo=0 / never_summed",
+   "device_gated": false
+  },
+  {
+   "check": "integrity:suites",
+   "ok": true,
+   "detail": "pytest 448/0 + paths 7/7 + merge 16/17 (same disclosed skip) run in this cycle; audit chain 59 entries verified via automator",
+   "device_gated": false
+  },
+  {
+   "check": "audit:chain-verified",
+   "ok": true,
+   "detail": "lines=59",
+   "device_gated": false
+  },
+  {
+   "check": "enqueue:computable",
+   "ok": true,
+   "detail": "Track Z pinned params + Track W frozen spec present; both UNBOUND (lesson-26)",
+   "device_gated": false
+  }
+ ],
+ "honesty": {
+  "no_inflation": true,
+  "counters_untouched": true,
+  "no_orders": true
+ }
+}
