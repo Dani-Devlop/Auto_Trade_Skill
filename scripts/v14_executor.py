@@ -349,6 +349,31 @@ TRACK_T2_PREREG_SHA16 = "7d31c8d9144bb1ea"
 TRACK_T2_FORWARD_START_UTC = None  # UNBOUND (lesson-26 two-deploy bind; set AFTER first post-patch cycle observed verbatim)
 TRACK_T2_FWD_START = (calendar.timegm(time.strptime(TRACK_T2_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_T2_FORWARD_START_UTC else None)
+# v38 3J IB3 ENQUEUE TRACK U2 (prereg trackU2_tsmom_v383j.md; mining prereg
+# v383j_mining_prereg_ib1.json committed 4415f38 BEFORE run, R13): the 2 BH-FDR
+# survivors of the v383j N=294 mining run x their G1 base-pass symbols = 4 D1
+# cells. tsmom_daily registry params VERBATIM (config B pins horizon_cap=126, the
+# ONLY override); entry gate = trailing 500-bar percentile-40 of ATR14/price
+# (mining vol_pctile_threshold verbatim, no lookahead R48); exits UNCHANGED (R4).
+# Own forward_start: UNBOUND (count 0) until the first executor cycle after this
+# patch is observed verbatim in executor.log (lesson-26 mechanical bind, Track
+# E/F/G/K/H34/L2/M/N/P/R/T/T2 precedent). Never retroactive; never summed with the
+# historical 8,125,655; n>=30/cell verdict gate + FULL B6 bar + SPRT UNCHANGED;
+# no promotion (R25); no REAL orders (R1).
+TRACK_U2_SPEC = [
+    ("TRACKU2-001-TSMOML-VG40-XAUUSD", "tsmom_daily__p0__R4__long", "XAUUSD", {}),
+    ("TRACKU2-002-TSMOML-VG40-XAGUSD", "tsmom_daily__p0__R4__long", "XAGUSD", {}),
+    ("TRACKU2-003-TSMOML-HC126-XAUUSD", "tsmom_daily__p0__R4__long", "XAUUSD", {"horizon_cap": 126}),
+    ("TRACKU2-004-TSMOML-HC126-XAGUSD", "tsmom_daily__p0__R4__long", "XAGUSD", {"horizon_cap": 126}),
+]
+TRACK_U2_IDS = [x[0] for x in TRACK_U2_SPEC]
+TRACK_U2_VOL_PCTILE = 40.0
+TRACK_U2_VOL_WINDOW = 500
+TRACK_U2_VOL_MIN_OBS = 50
+TRACK_U2_WARMUP_MIN = 1200  # >= 500 gate window + 273 momentum lookback (prereg: warmup=1200 D1 bars)
+TRACK_U2_FORWARD_START_UTC = None  # UNBOUND (lesson-26 two-deploy bind; set AFTER first post-patch cycle observed verbatim)
+TRACK_U2_FWD_START = (calendar.timegm(time.strptime(TRACK_U2_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_U2_FORWARD_START_UTC else None)
 TRACK_T2_FEATURE_SOURCES = {
     "SPXUSD": "yahoo ES=F h1 (CME E-mini proxy, GC=F/SI=F precedent) -> yah_SPXUSD_h1",
     "EURUSD": "yahoo EURUSD=X h1 -> yah_EURUSD_h1",
@@ -418,6 +443,8 @@ def _v45_shadow_track(scen: dict, meta: dict) -> str:
         return "track_t"
     if sid in meta.get("track_t2", []):
         return "track_t2"
+    if sid in meta.get("track_u2", []):
+        return "track_u2"
     return "track_c"
 
 
@@ -933,6 +960,46 @@ def _track_t2_scenarios() -> list[dict]:
     return out
 
 
+def _track_u2_vol_thr(ratio: np.ndarray) -> np.ndarray:
+    """Track U2 entry gate: trailing percentile of ATR14/price, window
+    TRACK_U2_VOL_WINDOW, current bar INCLUDED (past data only — no lookahead,
+    R48); minimum TRACK_U2_VOL_MIN_OBS else thr=0.0. MINING-VERBATIM
+    (v383j_mine_ib1.vol_pctile_threshold; prereg 4415f38). No re-fit (R15)."""
+    n = len(ratio)
+    thr = np.empty(n, dtype=np.float64)
+    for i in range(n):
+        lo = i - TRACK_U2_VOL_WINDOW + 1
+        w = ratio[max(0, lo):i + 1]
+        w = w[np.isfinite(w)]
+        thr[i] = (np.percentile(w, TRACK_U2_VOL_PCTILE)
+                  if len(w) >= TRACK_U2_VOL_MIN_OBS else 0.0)
+    return thr
+
+
+def _track_u2_scenarios() -> list[dict]:
+    """v38 3J IB3: build the 4 Track U2 scenario objects from the registry family
+    defs EXACTLY as v383j_mine_ib1.reg_of built them (session=all regime=any
+    intel_gate=none; params + tf=d1; config B pins horizon_cap=126 — the ONLY
+    override). Missing family id in the registry = cell SKIPPED and logged
+    verbatim (no fabrication, no substitution)."""
+    fams = {f["family_id"]: f for f in json.loads((vb.REG).read_text()).get("families", [])}
+    out = []
+    for fid, fam_id, sym, ov in TRACK_U2_SPEC:
+        f = fams.get(fam_id)
+        if f is None:
+            log("TRACK U2 family %s MISSING from registry - cell %s skipped (verbatim)" % (fam_id, fid))
+            continue
+        params = dict(f["params"])
+        params.update(ov or {})
+        out.append({"id": fid, "family_id": fam_id, "symbol": sym, "tf": "d1",
+                    "session": "all", "regime": "any", "intel_gate": "none",
+                    "primitive": f["primitive"], "params": params,
+                    "exit_family": f["exit_family"], "dir": f["dir"],
+                    "bias": f["bias"], "klass": f["klass"], "asset_class": "fx",
+                    "parent_cite": f.get("parent_cite", "")})
+    return out
+
+
 def _track_p_r_scenarios() -> list[dict]:
     """v39.1 AE4: registry base copied VERBATIM with ONLY the id changed (R15)."""
     reg = {s["id"]: s for s in vb.load_registry()}
@@ -996,7 +1063,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-                       "track_t": [], "track_t2": [], "track_c": []}
+                       "track_t": [], "track_t2": [], "track_u2": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     # v44 FA3 PRE-STAGED A-REJECT (owner words PRE-STAGE GATE EVENTS 2026-12-19,
@@ -1067,6 +1134,11 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
             scens.append(scen_t2)
             meta["track_t2"].append(scen_t2["id"])
             seen.add(scen_t2["id"])
+    for scen_u2 in _track_u2_scenarios():  # v38 3J IB3 TRACK U2 (own forward_start; own counters)
+        if scen_u2["id"] not in seen:
+            scens.append(scen_u2)
+            meta["track_u2"].append(scen_u2["id"])
+            seen.add(scen_u2["id"])
     for fam in TRACK_C_FAMS:
         for s in reg.values():
             if s["id"] in seen:
@@ -1201,24 +1273,25 @@ def main() -> int:
 
     scens, meta = select_scenarios(trackb)
     log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / T %d / T2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, t_bound=%s, t2_bound=%s"
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
            len(meta["track_n"]), len(meta.get("track_p", [])), len(meta.get("track_r", [])),
-           len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta["track_c"]),
+           len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
            TRACK_K_FORWARD_START_UTC or "UNBOUND", TRACK_H34_FORWARD_START_UTC or "UNBOUND",
            TRACK_L2_FORWARD_START_UTC or "UNBOUND", TRACK_M_FORWARD_START_UTC or "UNBOUND",
            TRACK_N_FORWARD_START_UTC or "UNBOUND",
            TRACK_P_FORWARD_START_UTC or "UNBOUND", TRACK_R_FORWARD_START_UTC or "UNBOUND",
-           TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND"))
+           TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
+           TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
     pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
              "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
              "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-             "track_t": [], "track_t2": [], "track_c": []}  # track -> (sid, sym, A)
+             "track_t": [], "track_t2": [], "track_u2": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
     track_f_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track F ledger)
@@ -1233,11 +1306,17 @@ def main() -> int:
     track_r_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track R ledger, v39 AE4)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
     track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
+    track_u2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track U2 ledger, v38 3J IB3)
     series_cache: dict = {}
     done_sigs = set()
     for scen in scens:
         sym, tf = scen["symbol"], scen["tf"]
-        s = load_forward_series(sym, tf, fwd_start, warmup)
+        # v38 3J IB3: Track U2 D1 cells need >= 500 gate window + 273 momentum
+        # lookback of warmup (prereg trackU2_tsmom_v383j.md: warmup=1200 D1 bars);
+        # the global 600-bar warmup_context is m5-centric. Warmup-entry trades are
+        # NEVER counted (AD-017 FORWARD FILTER below, engine verbatim).
+        w_scen = max(warmup, TRACK_U2_WARMUP_MIN) if scen["id"] in TRACK_U2_IDS else warmup
+        s = load_forward_series(sym, tf, fwd_start, w_scen)
         row = {"scenario": scen["id"], "symbol": sym, "tf": tf,
                "family_id": scen["family_id"], "forward_bars": (s or {}).get("n_forward", 0)}
         if s is None:
@@ -1260,6 +1339,9 @@ def main() -> int:
             cells_fh.write(json.dumps(row) + "\n"); continue
         sig.setdefault("flags", {})["primitive"] = scen["primitive"]
         dirr = vb.apply_masks(s, scen, sig, ind, ce, bias)
+        if scen["id"] in TRACK_U2_IDS:  # v38 3J IB3: entry-side vol-percentile gate (pinned prereg 4415f38; entry-only R15)
+            ratio_u2 = np.nan_to_num(ind["atr"] / s["c"], nan=0.0)
+            dirr = np.where(ratio_u2 >= _track_u2_vol_thr(ratio_u2), dirr, 0)
         mm = vb.measured_move_target(s) if scen["exit_family"] == "mm" else None
         trades = vb.replay_fast(s, dirr, sig.get("stop", np.zeros(s["n"])),
                                 sig.get("flags", {}), scen["exit_family"], ind, mm)
@@ -1451,6 +1533,15 @@ def main() -> int:
                     kept.append(t)
             trades = kept
             t2_fwd_trades = len(trades)
+        u2_bound_row = None
+        if scen["id"] in TRACK_U2_IDS:  # v38 3J IB3: bound Track U2 to OWN forward_start (lesson-26 mechanical bind)
+            if TRACK_U2_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet
+                u2_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_U2_FWD_START]
+                u2_bound_row = True
+            track_u2_fwd[scen["id"]] = len(trades)
         m = vb.metrics_and_save(trades, s, ind, ce, sym, scen, save_trades=True, min_n_save=1)  # v39.1 AF4: per-trade ledger for EVERY counted cell (R36)
         m["trades_raw_window"] = n_raw
         m["trades_forward"] = len(trades)
@@ -1533,6 +1624,12 @@ def main() -> int:
             m["track_t2_feature_source"] = TRACK_T2_FEATURE_SOURCES[cell_t2["lead"]]
             m["trades_forward_since_bind"] = t2_fwd_trades
             m["trades_forward_raw_pre_filter"] = t2_raw_fwd
+        if scen["id"] in TRACK_U2_IDS:
+            m["track_u2_bound"] = u2_bound_row
+            m["track_u2_forward_start_utc"] = TRACK_U2_FORWARD_START_UTC or None
+            m["track_u2_gate"] = ("v38 3J IB3 entry vol-percentile-40 trailing 500-bar on D1 "
+                                  "(mining-verbatim, prereg 4415f38 + trackU2_tsmom_v383j.md, frozen)")
+            m["trades_forward_since_bind"] = track_u2_fwd.get(scen["id"], 0)
         row.update({k: m.get(k) for k in ("n", "win_rate", "profit_factor",
                                           "expectancy_R", "max_dd_pct", "trades_file")})
         row["trades_forward"] = len(trades)
@@ -1750,6 +1847,21 @@ def main() -> int:
                            "and committed (lesson-26 TWO-DEPLOY bind); n>=30/cell verdict "
                            "gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; "
                            "never summed with historical 8,125,655")
+    out["track_u2_trades_forward"] = int(sum(track_u2_fwd.values()))
+    out["track_u2_cells_forward"] = dict(track_u2_fwd)
+    out["track_u2_bound_utc"] = TRACK_U2_FORWARD_START_UTC or None
+    out["track_u2_note"] = ("Track U2 cells (v38 3J IB3 ENQUEUE per the committed v383j prereg "
+                           "enqueue_rule): the 2 BH-FDR survivors of the v383j N=294 mining "
+                           "run x their G1 base-pass symbols = 4 D1 tsmom_daily long cells "
+                           "(2 configs x XAUUSD/XAGUSD; p=0.000999 each, BH q=0.10 ranks 1-2 "
+                           "reject). Entry gate = trailing 500-bar percentile-40 ATR14/price "
+                           "(mining vol_pctile_threshold VERBATIM, no lookahead R48); exits "
+                           "UNCHANGED (R4); warmup 1200 D1 bars for U2 cells; own "
+                           "forward_start UNBOUND (count 0) until the first post-patch cycle "
+                           "is observed verbatim in executor.log and committed (lesson-26 "
+                           "TWO-DEPLOY bind); n>=30/cell verdict gate + FULL B6 bar + SPRT "
+                           "p0=0.5/p1=0.55 UNCHANGED; enqueue != promotion (R25); no REAL "
+                           "orders (R1); never summed with historical 8,125,655")
     out["track_t_note"] = ("Track T cells (v41.1 CA1 ENQUEUE, owner word ENQUEUE TRACK T): 5 of the "
                            "12 committed v40 BA1 queue survivors (v40_ba1_prereg sha16 "
                            "6f1a1100fe92c601 + v40_track_st_queue.json) whose leads are "

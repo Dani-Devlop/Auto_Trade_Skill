@@ -390,6 +390,12 @@ def main() -> int:
         p = permutation_p(rs, rng)
         verdict["p_value"] = round(p, 6)
         verdict["verdict"] = "CANDIDATE"
+        verdicts.append(verdict)  # F-3 FIX (v38 3J): append was MISSING here —
+        # latent silent-drop of CANDIDATE verdicts. Audited 2026-12-19: this
+        # script's committed results (v36m_ib1_results.json, 86 configs) were
+        # verdict-COMPLETE (0 configs ever reached the CANDIDATE branch), so
+        # historical honest-zero #3 is UNAFFECTED. Fixed to prevent future
+        # silent drops if this harness is reused. Disclosed in 3J IB1 checkpoint.
 
     all_p = [v.get("p_value", 1.0) for v in verdicts]
     reject = bh_fdr(all_p, Q)
