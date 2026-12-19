@@ -177,7 +177,8 @@ def test_t2_prereg_sha_bound_to_executor_constant():
 def test_t2_scenarios_registry_base_verbatim_and_order():
     scens, meta = v14x.select_scenarios({"status": "RETIRED"})
     assert len(meta["track_t"]) == 5 and len(meta["track_t2"]) == 7
-    assert len(scens) == 53, "46 -> 53 scenarios (T2 7 enqueued)"
+    assert len(meta["track_u2"]) == 4, "U2 4 cells enqueued (v38 3J IB3, prereg trackU2_tsmom_v383j.md)"
+    assert len(scens) == 57, "53 -> 57 scenarios (U2 4 enqueued; T2 7 carried)"
     reg = {s["id"]: s for s in __import__("v10_battery").load_registry()}
     by_base = {"TRACKT-002-LLSPX-V10-017850-k4": "V10-017850",
                "TRACKT-003-LLBTC-V10-017850-k12": "V10-017850",
