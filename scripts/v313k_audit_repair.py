@@ -42,28 +42,24 @@ def _sha(prev: str, core: dict) -> str:
 CHAIN_KEYS = ("seq", "prev", "sha")
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--apply", action="store_true")
-    args = ap.parse_args()
+def plain_indices(entries: list) -> list:
+    """Indices of entries lacking chain fields."""
+    return [i for i, d in enumerate(entries)
+            if not ("seq" in d and "prev" in d and "sha" in d)]
 
-    entries = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()]
-    plain_idx = [i for i, d in enumerate(entries)
-                 if not ("seq" in d and "prev" in d and "sha" in d)]
-    print("total entries:", len(entries))
-    print("plain (unchained) entries:", plain_idx)
-    if not plain_idx:
-        print("nothing to repair")
-        return 0
 
-    # rebuild chain: keep core fields verbatim for ALL entries
+def rechain(entries: list) -> list:
+    """Pure repair: same core fields verbatim, chain fields recomputed."""
     out, prev = [], GENESIS
     for i, d in enumerate(entries):
         core = {k: v for k, v in d.items() if k not in CHAIN_KEYS}
         rec = {"seq": i, "prev": prev, "sha": _sha(prev, core), **core}
         prev = rec["sha"]
         out.append(rec)
+    return out
 
+
+def disclosure_entry(prev_sha: str, plain_idx: list, utc: str | None = None) -> dict:
     repair_note = (
         "PHASE 3K (v31) IA9 AUDIT CHAIN REPAIR: defect disclosed verbatim — 3J cycle "
         "appended entries at indices %s (actions 3J_IA0-IA4 ... FINAL_cycle1_stop_3J) as "
@@ -74,11 +70,32 @@ def main() -> int:
         "same canonical serialization); ONLY chain fields added per the same sha256 scheme "
         "(seq=line index, prev=previous sha, sha=sha256(prev+canon(core))). No content "
         "altered, removed, or re-ordered; no counters touched; no orders." % plain_idx)
-    core = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    core = {"utc": utc or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "action": "3K_IA9_audit_chain_repair_disclosure",
             "actor": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
             "note": repair_note, "refs": ["scripts/v313k_audit_repair.py"], "commit": ""}
-    rec = {"seq": len(out), "prev": prev, "sha": _sha(prev, core), **core}
+    return {"seq": None, "prev": prev_sha,
+            "sha": _sha(prev_sha, core), **core}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply", action="store_true")
+    args = ap.parse_args()
+
+    entries = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()]
+    plain_idx = plain_indices(entries)
+    print("total entries:", len(entries))
+    print("plain (unchained) entries:", plain_idx)
+    if not plain_idx:
+        print("nothing to repair")
+        return 0
+
+    # rebuild chain: keep core fields verbatim for ALL entries
+    out = rechain(entries)
+    prev = out[-1]["sha"]
+    rec = disclosure_entry(prev, plain_idx)
+    rec["seq"] = len(out)
     out.append(rec)
 
     if args.apply:
