@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import v10_battery as vb  # noqa: E402
 import p2b_primitives as prim  # noqa: E402
+import v33_conventions as cc  # noqa: E402 (3M IA0 corrected conventions, prereg 1a448c0)
 
 FWD = ROOT / "data" / "forward"
 SHADOW_DIR = FWD / "shadow"  # v45.1 GB1 (R52): shadow-demo namespace (uncounted)
@@ -300,70 +301,23 @@ _TRACK_Z_STATE_CACHE: dict = {}  # per-cycle reference state cache (perf only; v
 # (lesson-26) until the first post-patch cycle is observed verbatim; never retroactive;
 # never summed with the historical 8,125,655 replays; per-cell n>=30 verdict gate + FULL
 # B6 + C3 PBO-aware + R14 rider UNCHANGED.
-TRACK_W_IDS = [
-    "TRACKW-001", "TRACKW-002", "TRACKW-003", "TRACKW-004", "TRACKW-005", "TRACKW-006",
-    "TRACKW-007", "TRACKW-008", "TRACKW-009", "TRACKW-010", "TRACKW-011", "TRACKW-012",
-    "TRACKW-013", "TRACKW-014", "TRACKW-015", "TRACKW-016", "TRACKW-017", "TRACKW-018",
-    "TRACKW-019", "TRACKW-020", "TRACKW-021", "TRACKW-022", "TRACKW-023", "TRACKW-024",
-    "TRACKW-025", "TRACKW-026", "TRACKW-027", "TRACKW-028", "TRACKW-029", "TRACKW-030",
-    "TRACKW-031", "TRACKW-032", "TRACKW-033", "TRACKW-034", "TRACKW-035", "TRACKW-036",
-    "TRACKW-037", "TRACKW-038", "TRACKW-039", "TRACKW-040", "TRACKW-041", "TRACKW-042",
-    "TRACKW-043", "TRACKW-044", "TRACKW-045", "TRACKW-046", "TRACKW-047",
-]
-TRACK_W_CELL_BY_ID = {
-    "TRACKW-001": {"sid": "V10-017853", "tag": "LLX", "k": "24"},
-    "TRACKW-002": {"sid": "V10-017853", "tag": "LLA", "k": "24"},
-    "TRACKW-003": {"sid": "V10-017853", "tag": "O1", "k": "24"},
-    "TRACKW-004": {"sid": "V10-017853", "tag": "O1", "k": "48"},
-    "TRACKW-005": {"sid": "V10-017853", "tag": "O1", "k": "96"},
-    "TRACKW-006": {"sid": "V10-017853", "tag": "E5", "k": ""},
-    "TRACKW-007": {"sid": "V10-017853", "tag": "H4", "k": "3"},
-    "TRACKW-008": {"sid": "V10-017853", "tag": "H4", "k": "12"},
-    "TRACKW-009": {"sid": "V10-017853", "tag": "H4", "k": "24"},
-    "TRACKW-010": {"sid": "V10-017853", "tag": "DC", "k": "high"},
-    "TRACKW-011": {"sid": "V10-017853", "tag": "GP", "k": "down"},
-    "TRACKW-012": {"sid": "V10-017853", "tag": "E4", "k": "aligned"},
-    "TRACKW-013": {"sid": "V10-017853", "tag": "R6", "k": "2"},
-    "TRACKW-014": {"sid": "V10-017853", "tag": "R6", "k": "6"},
-    "TRACKW-015": {"sid": "V10-017850", "tag": "LLX", "k": "12"},
-    "TRACKW-016": {"sid": "V10-017850", "tag": "LLX", "k": "24"},
-    "TRACKW-017": {"sid": "V10-017850", "tag": "LLA", "k": "12"},
-    "TRACKW-018": {"sid": "V10-017850", "tag": "LLA", "k": "24"},
-    "TRACKW-019": {"sid": "V10-017850", "tag": "O1", "k": "12"},
-    "TRACKW-020": {"sid": "V10-017850", "tag": "O1", "k": "24"},
-    "TRACKW-021": {"sid": "V10-017850", "tag": "O1", "k": "48"},
-    "TRACKW-022": {"sid": "V10-017850", "tag": "AD", "k": "range"},
-    "TRACKW-023": {"sid": "V10-017850", "tag": "E5", "k": ""},
-    "TRACKW-024": {"sid": "V10-017850", "tag": "H4", "k": "3"},
-    "TRACKW-025": {"sid": "V10-017850", "tag": "H4", "k": "12"},
-    "TRACKW-026": {"sid": "V10-017850", "tag": "DC", "k": "high"},
-    "TRACKW-027": {"sid": "V10-017850", "tag": "GP", "k": "up"},
-    "TRACKW-028": {"sid": "V10-017850", "tag": "GP", "k": "down"},
-    "TRACKW-029": {"sid": "V10-017850", "tag": "R6", "k": "2"},
-    "TRACKW-030": {"sid": "V10-017850", "tag": "R6", "k": "6"},
-    "TRACKW-031": {"sid": "V10-024378", "tag": "VP", "k": "p33-66"},
-    "TRACKW-032": {"sid": "V10-024378", "tag": "SE", "k": "ny"},
-    "TRACKW-033": {"sid": "V10-024378", "tag": "GP", "k": "down"},
-    "TRACKW-034": {"sid": "V10-024378", "tag": "M2", "k": "aligned"},
-    "TRACKW-035": {"sid": "V10-002209", "tag": "LLX", "k": "4"},
-    "TRACKW-036": {"sid": "V10-002209", "tag": "LLX", "k": "24"},
-    "TRACKW-037": {"sid": "V10-002209", "tag": "LLA", "k": "12"},
-    "TRACKW-038": {"sid": "V10-002209", "tag": "O1", "k": "24"},
-    "TRACKW-039": {"sid": "V10-002209", "tag": "O1", "k": "96"},
-    "TRACKW-040": {"sid": "V10-002209", "tag": "E5", "k": ""},
-    "TRACKW-041": {"sid": "V10-002209", "tag": "H4", "k": "24"},
-    "TRACKW-042": {"sid": "V10-002209", "tag": "DC", "k": "high"},
-    "TRACKW-043": {"sid": "V10-002209", "tag": "M2", "k": "aligned"},
-    "TRACKW-044": {"sid": "V10-002209", "tag": "E4", "k": "aligned"},
-    "TRACKW-045": {"sid": "V10-002209", "tag": "R6", "k": "6"},
-    "TRACKW-046": {"sid": "V10-005713", "tag": "M2", "k": "aligned"},
-    "TRACKW-047": {"sid": "V10-005713", "tag": "R6", "k": "2"},
-}
+# 3M IA0 REMEDIATION (prereg docs/preregistration/v33_remediation_prereg_ia0.json,
+# commit 1a448c0 BEFORE run): spec v2 = mechanical survivor re-derivation under the
+# corrected completed-bar conventions (C1 filters; C2 bias-at-entry rows for the ONE
+# bias-d1 base V10-005713; GP/SE/DW verbatim-safe). Supersedes the 3L v1 spec
+# (sha16 87a87c234cafba77) whose searchsorted-right-1 filters included the bar
+# CONTAINING the entry (incomplete => future close/ADX/EMA; 3M_00 disclosure).
+# Cells loaded from the frozen spec file (single source of truth; fail-closed).
+# All cells remain UNBOUND (lesson-26) - zero counted trades existed under v1.
+_TRACK_W_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackw_cells_v313l_v2.json"
+_TRACK_W_SPEC = json.loads(_TRACK_W_SPEC_PATH.read_text())
+TRACK_W_IDS = [c["id"] for c in _TRACK_W_SPEC["cells"]]
+TRACK_W_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
+                      for c in _TRACK_W_SPEC["cells"]}
 
 TRACK_W_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
 TRACK_W_FWD_START = (calendar.timegm(time.strptime(TRACK_W_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                      if TRACK_W_FORWARD_START_UTC else None)
-_TRACK_W_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackw_cells_v313l.json"
 _TRACK_W_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
 _TRACK_W_IDS_SET = set(TRACK_W_IDS)
 
@@ -1217,7 +1171,13 @@ def _track_z_ref_state_at(ts_in: int) -> int:
     ref = _TRACK_Z_STATE_CACHE["ref"]
     if ref is None:
         return -1
-    j = int(np.searchsorted(ref["ts"], ts_in, side="right")) - 1
+    # 3M IA0 C3 (prereg 1a448c0): the reference state used at entry ts is the
+    # state of the last d1 day whose CLOSE time <= ts_in (C1 completed-bar index;
+    # the entry day's own state is NOT yet computable at entry — 3M_00 disclosure
+    # of the v313l executor gate leak). Matches the 3L atlas semantics exactly
+    # (atlas gates signal bar day-D by day-D state; entry at D+1 00:00) and is
+    # computable identically on device from the live completed-bar store.
+    j = int(np.searchsorted(ref["ts"], ts_in - cc.DUR["d1"] + 1, side="right")) - 1
     if j < 0:
         return -1
     return int(ref["st"][j])
@@ -1258,11 +1218,11 @@ def _track_w_feature(sym: str, tf: str):
     return _TRACK_W_SERIES_CACHE[key]
 
 
-def _w_ret_cond(series, ts, k, side):
-    import bisect as _b
+def _w_ret_cond(series, ts, k, side, dur=3600):
+    """C1-corrected (3M IA0): ret over bars fully CLOSED at ts (open-stamped series)."""
     if series is None:
         return None
-    j = _b.bisect_right(series["ts"], ts) - 1
+    j = cc.fidx_bisect(series["ts"], ts, dur)
     i = j - int(k)
     if j < 0 or i < 0:
         return None
@@ -1272,30 +1232,22 @@ def _w_ret_cond(series, ts, k, side):
     return side * (float(c1 / c0) - 1.0) > 0
 
 
-def _w_slope_sign(series, ts, ema_n, span):
-    import bisect as _b
+def _w_slope_sign(series, ts, ema_n, span, dur=3600):
+    """C1-corrected (3M IA0): EMA slope over bars fully CLOSED at ts."""
     if series is None:
         return None
-    j = _b.bisect_right(series["ts"], ts) - 1
-    if j < span or j < ema_n:
-        return None
-    x = series["c"][max(0, j - span - ema_n): j + 1]
-    a = 2.0 / (ema_n + 1.0)
-    e = np.full(len(x), np.nan)
-    if len(x) <= ema_n:
-        return None
-    e[ema_n - 1] = x[:ema_n].mean()
-    for i in range(ema_n, len(x)):
-        e[i] = a * x[i] + (1 - a) * e[i - 1]
-    if len(e) < span + 1 or not np.isfinite(e[-1]) or not np.isfinite(e[-1 - span]):
-        return None
-    return 1 if e[-1] > e[-1 - span] else (-1 if e[-1] < e[-1 - span] else 0)
+    ss = cc.slope_sign_c1(series["ts"], series["c"], ts, ema_n, span, dur)
+    return ss
 
 
 def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
-    """v313l IE3 FROZEN entry-side filter (predicates IDENTICAL to the miner
-    v313l_mine_ie3.py; parity-tested). Returns True/False/None; None = feature
-    unavailable -> entry DROPPED (conservative, disclosed)."""
+    """v313l IE3 FROZEN entry-side filter — 3M IA0 CORRECTED (prereg 1a448c0):
+    predicates math-IDENTICAL to the miner but every index uses the C1
+    completed-bar convention (the bar containing ts is INCOMPLETE at entry on
+    open-stamped series — 3M_00 disclosure). Parity-tested vs
+    data/battery/v33_ia0_remediation_mine.json. GP/SE/DW verbatim-safe
+    (unchanged). Returns True/False/None; None = feature unavailable -> entry
+    DROPPED (conservative, disclosed)."""
     tag, k = cell["tag"], cell["k"]
     h1 = _track_w_feature(sym, "h1")
     h4 = _track_w_feature(sym, "h4")
@@ -1303,17 +1255,16 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
     xau = _track_w_feature("XAUUSD", "h1")
     xag = _track_w_feature("XAGUSD", "h1")
     if tag == "LLX":
-        return _w_ret_cond(xau, ts, k, side)
+        return _w_ret_cond(xau, ts, k, side, cc.DUR["h1"])
     if tag == "LLA":
-        return _w_ret_cond(xag, ts, k, side)
+        return _w_ret_cond(xag, ts, k, side, cc.DUR["h1"])
     if tag == "O1":
-        return _w_ret_cond(h1, ts, k, side)
+        return _w_ret_cond(h1, ts, k, side, cc.DUR["h1"])
     if tag == "H4":
-        return _w_ret_cond(h4, ts, k, side)
+        return _w_ret_cond(h4, ts, k, side, cc.DUR["h4"])
     if tag == "R6":
-        return _w_ret_cond(h4, ts, k, side)
+        return _w_ret_cond(h4, ts, k, side, cc.DUR["h4"])
     if tag == "SE":
-        import bisect as _b2
         h = (ts % 86400) // 3600
         return {"asia": 0 <= h < 7, "london": 7 <= h < 13, "ny": 13 <= h < 21}.get(k, None)
     if tag == "DW":
@@ -1322,7 +1273,7 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
     if tag == "AD":
         if h1 is None:
             return None
-        j = int(np.searchsorted(h1["ts"], ts, side="right")) - 1
+        j = cc.fidx_bisect(h1["ts"], ts, cc.DUR["h1"])
         if j < 0:
             return None
         a = h1["_ind"]["adx14"][j]
@@ -1330,17 +1281,17 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
             return None
         return (a >= 25) if k == "trend" else (a < 20)
     if tag == "E5":
-        ss = _w_slope_sign(h1, ts, 50, 6) if h1 is not None else None
+        ss = _w_slope_sign(h1, ts, 50, 6, cc.DUR["h1"])
         return None if ss is None else (side * ss > 0)
     if tag == "E4":
-        ss = _w_slope_sign(h4, ts, 20, 6) if h4 is not None else None
+        ss = _w_slope_sign(h4, ts, 20, 6, cc.DUR["h4"])
         if ss is None:
             return None
         return ss > 0 if k == "aligned" else ss < 0
     if tag == "M2":
         if d1 is None:
             return None
-        j = int(np.searchsorted(d1["ts"], ts, side="right")) - 1
+        j = cc.fidx_bisect(d1["ts"], ts, cc.DUR["d1"])
         if j < 20:
             return None
         ret = d1["c"][j] / d1["c"][j - 20] - 1.0
@@ -1348,7 +1299,7 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
     if tag == "VP":
         if h1 is None:
             return None
-        j = int(np.searchsorted(h1["ts"], ts, side="right")) - 1
+        j = cc.fidx_bisect(h1["ts"], ts, cc.DUR["h1"])  # 3M IA0 C1
         if j < 300:
             return None
         ind = h1["_ind"]
@@ -1362,7 +1313,7 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
     if tag == "DC":
         if h1 is None:
             return None
-        j = int(np.searchsorted(h1["ts"], ts, side="right")) - 1
+        j = cc.fidx_bisect(h1["ts"], ts, cc.DUR["h1"])  # 3M IA0 C1
         if j < 20:
             return None
         w = h1["c"][j - 20: j + 1]
@@ -1381,7 +1332,7 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
     if tag == "VS":
         if h1 is None:
             return None
-        j = int(np.searchsorted(h1["ts"], ts, side="right")) - 1
+        j = cc.fidx_bisect(h1["ts"], ts, cc.DUR["h1"])  # 3M IA0 C1
         if j < 20:
             return None
         v = h1["v"][j]
@@ -1392,7 +1343,7 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
     if tag == "AT":
         if h1 is None:
             return None
-        j = int(np.searchsorted(h1["ts"], ts, side="right")) - 1
+        j = cc.fidx_bisect(h1["ts"], ts, cc.DUR["h1"])  # 3M IA0 C1
         if j < 50:
             return None
         ind = h1["_ind"]
@@ -1408,8 +1359,9 @@ def _track_w_keep(cell: dict, sym: str, ts: int, side: int):
 
 
 def _track_w_scenarios() -> list[dict]:
-    """v313l IE3: 47 Track W cells = registry base scenario copied VERBATIM with ONLY
+    """v313l IE3: Track W cells = registry base scenario copied VERBATIM with ONLY
     the id changed (P/R pattern); the FROZEN entry filter is applied in the cycle loop.
+    3M IA0: cells loaded from spec v2 (37 corrected-convention survivors).
     Missing base = cell SKIPPED and logged verbatim (no fabrication, no substitution)."""
     reg = {s["id"]: s for s in vb.load_registry()}
     out = []
@@ -1712,7 +1664,14 @@ def main() -> int:
         d1 = None
         if scen.get("bias") == "d1":
             d1 = load_forward_series(sym, "d1", fwd_start, min(warmup_d1, 2000))
-        bias = vb.d1_bias_map(s, d1)
+        if scen["id"] in _TRACK_W_IDS_SET and scen.get("bias") == "d1":
+            # 3M IA0 C2 (prereg 1a448c0): staged corrected-convention cells replay
+            # with bias-at-entry rows - EXACTLY the remediation miner evidence
+            # (spec v2). Bound tracks keep engine semantics UNCHANGED (R10/R50):
+            # only Track W staging is corrected, nothing bound is touched.
+            bias = cc.bias_map_at_entry(s, d1, cc.DUR.get(scen.get("tf", "h1"), 3600))
+        else:
+            bias = vb.d1_bias_map(s, d1)
         P = dict(scen["params"]); P["_tf"] = tf
         fn = prim.PRIMITIVES.get(scen["primitive"])
         if fn is None:

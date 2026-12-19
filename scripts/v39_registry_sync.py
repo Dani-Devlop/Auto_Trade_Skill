@@ -10,7 +10,7 @@ sends directly). Read-only.
 Expected composition (frozen, mirrors scripts/v14_executor.py constants):
   track_a 3 / track_b 0 / track_e 5 / track_f 5 / track_g 2 / track_k 2 /
   track_h34 1 / track_l2 1 / track_m 1 / track_n 1 / track_p 1 / track_r 1 /
-  track_z 2 (v313l IE1) / track_w 47 (v313l IE3) / track_c 18  => total 90
+  track_z 2 (v313l IE1) / track_w 37 v2 (3M IA0 corrected) / track_c 18  => total 80
 """
 import argparse
 import json
@@ -21,9 +21,9 @@ import time
 EXPECTED = {
     "track_a": 3, "track_b": 0, "track_e": 5, "track_f": 5, "track_g": 2,
     "track_k": 2, "track_h34": 1, "track_l2": 1, "track_m": 1, "track_n": 1,
-    "track_p": 1, "track_r": 1, "track_z": 2, "track_w": 47, "track_c": 18,
+    "track_p": 1, "track_r": 1, "track_z": 2, "track_w": 37, "track_c": 18,
 }
-EXPECTED_TOTAL = 90
+EXPECTED_TOTAL = 80  # 43 + 37 Track W v2 (3M IA0 corrected-convention survivors)
 # staging tracks with CODE counterparts (v40/v43/v38 3J IB3 + v313l IE1) - they appear
 # in counters scenarios_meta post-refresh but their sizes are bind-gated separately
 KNOWN_TRACKS = set(EXPECTED) | {"track_t", "track_t2", "track_u2"}
