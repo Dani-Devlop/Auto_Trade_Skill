@@ -1,0 +1,2154 @@
+{
+ "schema": "v313k-IA3-risk-v2-prereg",
+ "created_utc": "2026-12-19T00:00:00Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "phase": "PHASE 3K (v31) IA3 \u2014 ADVANCED RISK MODELING v2",
+ "owner_words": "IA3 ADVANCED RISK MODELING v2: VaR (95%/99%) + CVaR + stress scenarios (black-swan/regime-shift/correlation-break) + Sharpe/Sortino/Calmar for all counted tracks; commit methodology+results. KEEP BAR.",
+ "commit_before_run": true,
+ "descriptive_only_disclosed": "NO gates, NO BH-FDR, NO candidates, NO enqueue \u2014 this is risk MODELING (uncertainty quantification on committed research pools), not strategy selection; BH-FDR is not applicable to CI estimation",
+ "carried_verbatim": {
+  "counted_tracks": "3J IC4 (commit 8ce30e9) counted-track metrics carried VERBATIM \u2014 device frozen, no new forward trades (pusher silent since 36fc278); U2 STAGED UNBOUND: no metrics fabricated",
+  "stress_scenarios": "S1-S5 + S6 (ADX-class delta disclosed) carried VERBATIM from v36m IB4 + 3J IC4; NOT re-run",
+  "base_methodology": "v36k HB3 / v36m IB4 VaR95/99 hist+param, CVaR95/99, Sharpe/Sortino per-trade conventions carried"
+ },
+ "new_in_v2": {
+  "block_bootstrap_cis": "for EVERY committed per-VARIANT research pool with n>=30: moving-block bootstrap (block b = max(10, n//20) trades ordered by ts; 2000 reps; seed 20261219) -> 95% percentile CIs for VaR95, VaR99, CVaR95, CVaR99 (R units); CI width + point estimate reported; interpretation label: sampling-uncertainty of the risk estimate, NOT a forecast",
+  "why": "IC4 committed point estimates only; v2 quantifies their sampling uncertainty (owner asked for deep risk modeling; CIs expose how fragile small-n risk estimates are \u2014 supports the preregistered-gates/SPRT capital-protection rationale)"
+ },
+ "universe_frozen": {
+  "rule": "all per-VARIANT pools (id-keyed) from v36m_ib1_rows.npz + v383j_ib1_rows.npz with n>=30 trades; enumerated mechanically at prereg time (frozen list below)",
+  "n_pools": 530,
+  "rows_covered": 590267,
+  "rows_total": 591793,
+  "pools": [
+   [
+    "CA-h1-AUDJPY-long-{\"buy\": 30, \"rsi_n\": 14,",
+    41
+   ],
+   [
+    "CA-h1-EURUSD-short-{\"buy\": 30, \"rsi_n\": 14,",
+    34
+   ],
+   [
+    "CA-h1-SPXUSD-long-{\"buy\": 30, \"rsi_n\": 14,",
+    50
+   ],
+   [
+    "CA-h1-USDJPY-long-{\"buy\": 30, \"rsi_n\": 14,",
+    54
+   ],
+   [
+    "CA-h1-XAUUSD-long-{\"buy\": 30, \"rsi_n\": 14,",
+    45
+   ],
+   [
+    "CA-h4-SPXUSD-long-{\"buy\": 30, \"rsi_n\": 14,",
+    30
+   ],
+   [
+    "CB-h1-AUDJPY-long-{\"entry_z\": 2.0, \"exit_z",
+    1632
+   ],
+   [
+    "CB-h1-AUDJPY-long-{\"entry_z\": 2.5, \"exit_z",
+    608
+   ],
+   [
+    "CB-h1-AUDJPY-short-{\"entry_z\": 2.0, \"exit_z",
+    1716
+   ],
+   [
+    "CB-h1-AUDJPY-short-{\"entry_z\": 2.5, \"exit_z",
+    548
+   ],
+   [
+    "CB-h1-EURUSD-long-{\"entry_z\": 2.0, \"exit_z",
+    1580
+   ],
+   [
+    "CB-h1-EURUSD-long-{\"entry_z\": 2.5, \"exit_z",
+    660
+   ],
+   [
+    "CB-h1-EURUSD-short-{\"entry_z\": 2.0, \"exit_z",
+    1628
+   ],
+   [
+    "CB-h1-EURUSD-short-{\"entry_z\": 2.5, \"exit_z",
+    670
+   ],
+   [
+    "CB-h1-GBPJPY-long-{\"entry_z\": 2.0, \"exit_z",
+    1430
+   ],
+   [
+    "CB-h1-GBPJPY-long-{\"entry_z\": 2.5, \"exit_z",
+    536
+   ],
+   [
+    "CB-h1-GBPJPY-short-{\"entry_z\": 2.0, \"exit_z",
+    1910
+   ],
+   [
+    "CB-h1-GBPJPY-short-{\"entry_z\": 2.5, \"exit_z",
+    656
+   ],
+   [
+    "CB-h1-SPXUSD-long-{\"entry_z\": 2.0, \"exit_z",
+    1446
+   ],
+   [
+    "CB-h1-SPXUSD-long-{\"entry_z\": 2.5, \"exit_z",
+    672
+   ],
+   [
+    "CB-h1-SPXUSD-short-{\"entry_z\": 2.0, \"exit_z",
+    1840
+   ],
+   [
+    "CB-h1-SPXUSD-short-{\"entry_z\": 2.5, \"exit_z",
+    706
+   ],
+   [
+    "CB-h1-USDJPY-long-{\"entry_z\": 2.0, \"exit_z",
+    1616
+   ],
+   [
+    "CB-h1-USDJPY-long-{\"entry_z\": 2.5, \"exit_z",
+    624
+   ],
+   [
+    "CB-h1-USDJPY-short-{\"entry_z\": 2.0, \"exit_z",
+    1952
+   ],
+   [
+    "CB-h1-USDJPY-short-{\"entry_z\": 2.5, \"exit_z",
+    726
+   ],
+   [
+    "CB-h1-XAUUSD-long-{\"entry_z\": 2.0, \"exit_z",
+    1272
+   ],
+   [
+    "CB-h1-XAUUSD-long-{\"entry_z\": 2.5, \"exit_z",
+    500
+   ],
+   [
+    "CB-h1-XAUUSD-short-{\"entry_z\": 2.0, \"exit_z",
+    2136
+   ],
+   [
+    "CB-h1-XAUUSD-short-{\"entry_z\": 2.5, \"exit_z",
+    808
+   ],
+   [
+    "CC-h1-AUDJPY-long-{\"exit_n\": 20, \"n_break\"",
+    1046
+   ],
+   [
+    "CC-h1-AUDJPY-short-{\"exit_n\": 20, \"n_break\"",
+    664
+   ],
+   [
+    "CC-h1-EURUSD-long-{\"exit_n\": 20, \"n_break\"",
+    744
+   ],
+   [
+    "CC-h1-EURUSD-short-{\"exit_n\": 20, \"n_break\"",
+    642
+   ],
+   [
+    "CC-h1-GBPJPY-long-{\"exit_n\": 20, \"n_break\"",
+    1114
+   ],
+   [
+    "CC-h1-GBPJPY-short-{\"exit_n\": 20, \"n_break\"",
+    596
+   ],
+   [
+    "CC-h1-SPXUSD-long-{\"exit_n\": 20, \"n_break\"",
+    1302
+   ],
+   [
+    "CC-h1-SPXUSD-short-{\"exit_n\": 20, \"n_break\"",
+    556
+   ],
+   [
+    "CC-h1-USDJPY-long-{\"exit_n\": 20, \"n_break\"",
+    1044
+   ],
+   [
+    "CC-h1-USDJPY-short-{\"exit_n\": 20, \"n_break\"",
+    626
+   ],
+   [
+    "CC-h1-XAUUSD-long-{\"exit_n\": 20, \"n_break\"",
+    1266
+   ],
+   [
+    "CC-h1-XAUUSD-short-{\"exit_n\": 20, \"n_break\"",
+    418
+   ],
+   [
+    "CC-h4-AUDJPY-long-{\"exit_n\": 20, \"n_break\"",
+    316
+   ],
+   [
+    "CC-h4-AUDJPY-short-{\"exit_n\": 20, \"n_break\"",
+    162
+   ],
+   [
+    "CC-h4-EURUSD-long-{\"exit_n\": 20, \"n_break\"",
+    198
+   ],
+   [
+    "CC-h4-EURUSD-short-{\"exit_n\": 20, \"n_break\"",
+    174
+   ],
+   [
+    "CC-h4-GBPJPY-long-{\"exit_n\": 20, \"n_break\"",
+    320
+   ],
+   [
+    "CC-h4-GBPJPY-short-{\"exit_n\": 20, \"n_break\"",
+    128
+   ],
+   [
+    "CC-h4-SPXUSD-long-{\"exit_n\": 20, \"n_break\"",
+    424
+   ],
+   [
+    "CC-h4-SPXUSD-short-{\"exit_n\": 20, \"n_break\"",
+    130
+   ],
+   [
+    "CC-h4-USDJPY-long-{\"exit_n\": 20, \"n_break\"",
+    330
+   ],
+   [
+    "CC-h4-USDJPY-short-{\"exit_n\": 20, \"n_break\"",
+    148
+   ],
+   [
+    "CC-h4-XAUUSD-long-{\"exit_n\": 20, \"n_break\"",
+    476
+   ],
+   [
+    "CC-h4-XAUUSD-short-{\"exit_n\": 20, \"n_break\"",
+    88
+   ],
+   [
+    "CD-h1-AUDJPY-long-{\"squeeze_gate\": false}",
+    394
+   ],
+   [
+    "CD-h1-AUDJPY-long-{\"squeeze_gate\": true}",
+    389
+   ],
+   [
+    "CD-h1-AUDJPY-short-{\"squeeze_gate\": false}",
+    374
+   ],
+   [
+    "CD-h1-AUDJPY-short-{\"squeeze_gate\": true}",
+    372
+   ],
+   [
+    "CD-h1-EURJPY-long-{\"squeeze_gate\": false}",
+    330
+   ],
+   [
+    "CD-h1-EURJPY-long-{\"squeeze_gate\": true}",
+    326
+   ],
+   [
+    "CD-h1-EURJPY-short-{\"squeeze_gate\": false}",
+    310
+   ],
+   [
+    "CD-h1-EURJPY-short-{\"squeeze_gate\": true}",
+    308
+   ],
+   [
+    "CD-h1-EURUSD-long-{\"squeeze_gate\": false}",
+    232
+   ],
+   [
+    "CD-h1-EURUSD-long-{\"squeeze_gate\": true}",
+    231
+   ],
+   [
+    "CD-h1-EURUSD-short-{\"squeeze_gate\": false}",
+    242
+   ],
+   [
+    "CD-h1-EURUSD-short-{\"squeeze_gate\": true}",
+    240
+   ],
+   [
+    "CD-h1-GBPJPY-long-{\"squeeze_gate\": false}",
+    347
+   ],
+   [
+    "CD-h1-GBPJPY-long-{\"squeeze_gate\": true}",
+    345
+   ],
+   [
+    "CD-h1-GBPJPY-short-{\"squeeze_gate\": false}",
+    343
+   ],
+   [
+    "CD-h1-GBPJPY-short-{\"squeeze_gate\": true}",
+    340
+   ],
+   [
+    "CD-h1-SPXUSD-long-{\"squeeze_gate\": false}",
+    402
+   ],
+   [
+    "CD-h1-SPXUSD-long-{\"squeeze_gate\": true}",
+    398
+   ],
+   [
+    "CD-h1-SPXUSD-short-{\"squeeze_gate\": false}",
+    337
+   ],
+   [
+    "CD-h1-SPXUSD-short-{\"squeeze_gate\": true}",
+    336
+   ],
+   [
+    "CD-h1-USDJPY-long-{\"squeeze_gate\": false}",
+    359
+   ],
+   [
+    "CD-h1-USDJPY-long-{\"squeeze_gate\": true}",
+    355
+   ],
+   [
+    "CD-h1-USDJPY-short-{\"squeeze_gate\": false}",
+    331
+   ],
+   [
+    "CD-h1-USDJPY-short-{\"squeeze_gate\": true}",
+    329
+   ],
+   [
+    "CD-h1-XAGUSD-long-{\"squeeze_gate\": false}",
+    480
+   ],
+   [
+    "CD-h1-XAGUSD-long-{\"squeeze_gate\": true}",
+    479
+   ],
+   [
+    "CD-h1-XAGUSD-short-{\"squeeze_gate\": false}",
+    379
+   ],
+   [
+    "CD-h1-XAGUSD-short-{\"squeeze_gate\": true}",
+    374
+   ],
+   [
+    "CD-h1-XAUUSD-long-{\"squeeze_gate\": false}",
+    528
+   ],
+   [
+    "CD-h1-XAUUSD-long-{\"squeeze_gate\": true}",
+    525
+   ],
+   [
+    "CD-h1-XAUUSD-short-{\"squeeze_gate\": false}",
+    397
+   ],
+   [
+    "CD-h1-XAUUSD-short-{\"squeeze_gate\": true}",
+    393
+   ],
+   [
+    "CE-h4-AUDJPY-long-{\"range_n\": 20}",
+    37
+   ],
+   [
+    "CE-h4-AUDJPY-long-{\"range_n\": 30}",
+    33
+   ],
+   [
+    "CE-h4-AUDJPY-short-{\"range_n\": 20}",
+    61
+   ],
+   [
+    "CE-h4-AUDJPY-short-{\"range_n\": 30}",
+    54
+   ],
+   [
+    "CE-h4-AUDJPY-short-{\"range_n\": 40}",
+    43
+   ],
+   [
+    "CE-h4-EURJPY-long-{\"range_n\": 20}",
+    30
+   ],
+   [
+    "CE-h4-EURJPY-short-{\"range_n\": 20}",
+    44
+   ],
+   [
+    "CE-h4-EURJPY-short-{\"range_n\": 30}",
+    38
+   ],
+   [
+    "CE-h4-EURJPY-short-{\"range_n\": 40}",
+    38
+   ],
+   [
+    "CE-h4-EURUSD-long-{\"range_n\": 20}",
+    39
+   ],
+   [
+    "CE-h4-EURUSD-short-{\"range_n\": 20}",
+    36
+   ],
+   [
+    "CE-h4-GBPJPY-long-{\"range_n\": 20}",
+    36
+   ],
+   [
+    "CE-h4-GBPJPY-short-{\"range_n\": 20}",
+    62
+   ],
+   [
+    "CE-h4-GBPJPY-short-{\"range_n\": 30}",
+    51
+   ],
+   [
+    "CE-h4-GBPJPY-short-{\"range_n\": 40}",
+    47
+   ],
+   [
+    "CE-h4-SPXUSD-long-{\"range_n\": 20}",
+    33
+   ],
+   [
+    "CE-h4-SPXUSD-short-{\"range_n\": 20}",
+    70
+   ],
+   [
+    "CE-h4-SPXUSD-short-{\"range_n\": 30}",
+    60
+   ],
+   [
+    "CE-h4-SPXUSD-short-{\"range_n\": 40}",
+    52
+   ],
+   [
+    "CE-h4-USDJPY-long-{\"range_n\": 20}",
+    38
+   ],
+   [
+    "CE-h4-USDJPY-short-{\"range_n\": 20}",
+    55
+   ],
+   [
+    "CE-h4-USDJPY-short-{\"range_n\": 30}",
+    50
+   ],
+   [
+    "CE-h4-USDJPY-short-{\"range_n\": 40}",
+    41
+   ],
+   [
+    "CE-h4-XAGUSD-short-{\"range_n\": 20}",
+    59
+   ],
+   [
+    "CE-h4-XAGUSD-short-{\"range_n\": 30}",
+    45
+   ],
+   [
+    "CE-h4-XAGUSD-short-{\"range_n\": 40}",
+    37
+   ],
+   [
+    "CE-h4-XAUUSD-short-{\"range_n\": 20}",
+    55
+   ],
+   [
+    "CE-h4-XAUUSD-short-{\"range_n\": 30}",
+    49
+   ],
+   [
+    "CE-h4-XAUUSD-short-{\"range_n\": 40}",
+    48
+   ],
+   [
+    "CF-h1-AUDJPY-long-{\"buffer_atr\": 0.25, \"sw",
+    504
+   ],
+   [
+    "CF-h1-AUDJPY-long-{\"buffer_atr\": 0.5, \"swi",
+    222
+   ],
+   [
+    "CF-h1-AUDJPY-short-{\"buffer_atr\": 0.25, \"sw",
+    408
+   ],
+   [
+    "CF-h1-AUDJPY-short-{\"buffer_atr\": 0.5, \"swi",
+    150
+   ],
+   [
+    "CF-h1-EURUSD-long-{\"buffer_atr\": 0.25, \"sw",
+    272
+   ],
+   [
+    "CF-h1-EURUSD-long-{\"buffer_atr\": 0.5, \"swi",
+    160
+   ],
+   [
+    "CF-h1-EURUSD-short-{\"buffer_atr\": 0.25, \"sw",
+    266
+   ],
+   [
+    "CF-h1-EURUSD-short-{\"buffer_atr\": 0.5, \"swi",
+    154
+   ],
+   [
+    "CF-h1-GBPJPY-long-{\"buffer_atr\": 0.25, \"sw",
+    428
+   ],
+   [
+    "CF-h1-GBPJPY-long-{\"buffer_atr\": 0.5, \"swi",
+    182
+   ],
+   [
+    "CF-h1-GBPJPY-short-{\"buffer_atr\": 0.25, \"sw",
+    316
+   ],
+   [
+    "CF-h1-GBPJPY-short-{\"buffer_atr\": 0.5, \"swi",
+    150
+   ],
+   [
+    "CF-h1-SPXUSD-long-{\"buffer_atr\": 0.25, \"sw",
+    504
+   ],
+   [
+    "CF-h1-SPXUSD-long-{\"buffer_atr\": 0.5, \"swi",
+    260
+   ],
+   [
+    "CF-h1-SPXUSD-short-{\"buffer_atr\": 0.25, \"sw",
+    428
+   ],
+   [
+    "CF-h1-SPXUSD-short-{\"buffer_atr\": 0.5, \"swi",
+    180
+   ],
+   [
+    "CF-h1-USDJPY-long-{\"buffer_atr\": 0.25, \"sw",
+    450
+   ],
+   [
+    "CF-h1-USDJPY-long-{\"buffer_atr\": 0.5, \"swi",
+    228
+   ],
+   [
+    "CF-h1-USDJPY-short-{\"buffer_atr\": 0.25, \"sw",
+    336
+   ],
+   [
+    "CF-h1-USDJPY-short-{\"buffer_atr\": 0.5, \"swi",
+    148
+   ],
+   [
+    "CF-h1-XAUUSD-long-{\"buffer_atr\": 0.25, \"sw",
+    438
+   ],
+   [
+    "CF-h1-XAUUSD-long-{\"buffer_atr\": 0.5, \"swi",
+    184
+   ],
+   [
+    "CF-h1-XAUUSD-short-{\"buffer_atr\": 0.25, \"sw",
+    560
+   ],
+   [
+    "CF-h1-XAUUSD-short-{\"buffer_atr\": 0.5, \"swi",
+    212
+   ],
+   [
+    "CH-h1-AUDJPY-long-{\"fast\": 10, \"slow\": 30}",
+    202
+   ],
+   [
+    "CH-h1-AUDJPY-long-{\"fast\": 20, \"slow\": 60}",
+    111
+   ],
+   [
+    "CH-h1-AUDJPY-short-{\"fast\": 10, \"slow\": 30}",
+    202
+   ],
+   [
+    "CH-h1-AUDJPY-short-{\"fast\": 20, \"slow\": 60}",
+    112
+   ],
+   [
+    "CH-h1-EURJPY-long-{\"fast\": 10, \"slow\": 30}",
+    213
+   ],
+   [
+    "CH-h1-EURJPY-long-{\"fast\": 20, \"slow\": 60}",
+    101
+   ],
+   [
+    "CH-h1-EURJPY-short-{\"fast\": 10, \"slow\": 30}",
+    212
+   ],
+   [
+    "CH-h1-EURJPY-short-{\"fast\": 20, \"slow\": 60}",
+    100
+   ],
+   [
+    "CH-h1-EURUSD-long-{\"fast\": 10, \"slow\": 30}",
+    233
+   ],
+   [
+    "CH-h1-EURUSD-long-{\"fast\": 20, \"slow\": 60}",
+    108
+   ],
+   [
+    "CH-h1-EURUSD-short-{\"fast\": 10, \"slow\": 30}",
+    233
+   ],
+   [
+    "CH-h1-EURUSD-short-{\"fast\": 20, \"slow\": 60}",
+    108
+   ],
+   [
+    "CH-h1-GBPJPY-long-{\"fast\": 10, \"slow\": 30}",
+    226
+   ],
+   [
+    "CH-h1-GBPJPY-long-{\"fast\": 20, \"slow\": 60}",
+    112
+   ],
+   [
+    "CH-h1-GBPJPY-short-{\"fast\": 10, \"slow\": 30}",
+    225
+   ],
+   [
+    "CH-h1-GBPJPY-short-{\"fast\": 20, \"slow\": 60}",
+    111
+   ],
+   [
+    "CH-h1-SPXUSD-long-{\"fast\": 10, \"slow\": 30}",
+    182
+   ],
+   [
+    "CH-h1-SPXUSD-long-{\"fast\": 20, \"slow\": 60}",
+    98
+   ],
+   [
+    "CH-h1-SPXUSD-short-{\"fast\": 10, \"slow\": 30}",
+    182
+   ],
+   [
+    "CH-h1-SPXUSD-short-{\"fast\": 20, \"slow\": 60}",
+    98
+   ],
+   [
+    "CH-h1-USDJPY-long-{\"fast\": 10, \"slow\": 30}",
+    201
+   ],
+   [
+    "CH-h1-USDJPY-long-{\"fast\": 20, \"slow\": 60}",
+    92
+   ],
+   [
+    "CH-h1-USDJPY-short-{\"fast\": 10, \"slow\": 30}",
+    202
+   ],
+   [
+    "CH-h1-USDJPY-short-{\"fast\": 20, \"slow\": 60}",
+    92
+   ],
+   [
+    "CH-h1-XAGUSD-long-{\"fast\": 10, \"slow\": 30}",
+    212
+   ],
+   [
+    "CH-h1-XAGUSD-long-{\"fast\": 20, \"slow\": 60}",
+    94
+   ],
+   [
+    "CH-h1-XAGUSD-short-{\"fast\": 10, \"slow\": 30}",
+    212
+   ],
+   [
+    "CH-h1-XAGUSD-short-{\"fast\": 20, \"slow\": 60}",
+    94
+   ],
+   [
+    "CH-h1-XAUUSD-long-{\"fast\": 10, \"slow\": 30}",
+    192
+   ],
+   [
+    "CH-h1-XAUUSD-long-{\"fast\": 20, \"slow\": 60}",
+    93
+   ],
+   [
+    "CH-h1-XAUUSD-short-{\"fast\": 10, \"slow\": 30}",
+    192
+   ],
+   [
+    "CH-h1-XAUUSD-short-{\"fast\": 20, \"slow\": 60}",
+    93
+   ],
+   [
+    "CH-h4-AUDJPY-long-{\"fast\": 10, \"slow\": 30}",
+    62
+   ],
+   [
+    "CH-h4-AUDJPY-short-{\"fast\": 10, \"slow\": 30}",
+    61
+   ],
+   [
+    "CH-h4-EURJPY-long-{\"fast\": 10, \"slow\": 30}",
+    55
+   ],
+   [
+    "CH-h4-EURJPY-short-{\"fast\": 10, \"slow\": 30}",
+    55
+   ],
+   [
+    "CH-h4-EURUSD-long-{\"fast\": 10, \"slow\": 30}",
+    52
+   ],
+   [
+    "CH-h4-EURUSD-short-{\"fast\": 10, \"slow\": 30}",
+    52
+   ],
+   [
+    "CH-h4-GBPJPY-long-{\"fast\": 10, \"slow\": 30}",
+    49
+   ],
+   [
+    "CH-h4-GBPJPY-short-{\"fast\": 10, \"slow\": 30}",
+    49
+   ],
+   [
+    "CH-h4-SPXUSD-long-{\"fast\": 10, \"slow\": 30}",
+    56
+   ],
+   [
+    "CH-h4-SPXUSD-short-{\"fast\": 10, \"slow\": 30}",
+    56
+   ],
+   [
+    "CH-h4-USDJPY-long-{\"fast\": 10, \"slow\": 30}",
+    58
+   ],
+   [
+    "CH-h4-USDJPY-short-{\"fast\": 10, \"slow\": 30}",
+    58
+   ],
+   [
+    "CH-h4-XAGUSD-long-{\"fast\": 10, \"slow\": 30}",
+    52
+   ],
+   [
+    "CH-h4-XAGUSD-short-{\"fast\": 10, \"slow\": 30}",
+    52
+   ],
+   [
+    "CH-h4-XAUUSD-long-{\"fast\": 10, \"slow\": 30}",
+    42
+   ],
+   [
+    "CH-h4-XAUUSD-long-{\"fast\": 20, \"slow\": 60}",
+    32
+   ],
+   [
+    "CH-h4-XAUUSD-short-{\"fast\": 10, \"slow\": 30}",
+    42
+   ],
+   [
+    "CH-h4-XAUUSD-short-{\"fast\": 20, \"slow\": 60}",
+    32
+   ],
+   [
+    "CI-m15-AUDJPY-long-{\"buffer_atr\": 0.1}",
+    169
+   ],
+   [
+    "CI-m15-AUDJPY-long-{\"buffer_atr\": 0.25}",
+    183
+   ],
+   [
+    "CI-m15-AUDJPY-short-{\"buffer_atr\": 0.1}",
+    149
+   ],
+   [
+    "CI-m15-AUDJPY-short-{\"buffer_atr\": 0.25}",
+    166
+   ],
+   [
+    "CI-m15-EURUSD-long-{\"buffer_atr\": 0.1}",
+    32
+   ],
+   [
+    "CI-m15-EURUSD-long-{\"buffer_atr\": 0.25}",
+    38
+   ],
+   [
+    "CI-m15-GBPJPY-long-{\"buffer_atr\": 0.1}",
+    105
+   ],
+   [
+    "CI-m15-GBPJPY-long-{\"buffer_atr\": 0.25}",
+    117
+   ],
+   [
+    "CI-m15-GBPJPY-short-{\"buffer_atr\": 0.1}",
+    110
+   ],
+   [
+    "CI-m15-GBPJPY-short-{\"buffer_atr\": 0.25}",
+    115
+   ],
+   [
+    "CI-m15-SPXUSD-long-{\"buffer_atr\": 0.1}",
+    62
+   ],
+   [
+    "CI-m15-SPXUSD-long-{\"buffer_atr\": 0.25}",
+    75
+   ],
+   [
+    "CI-m15-SPXUSD-short-{\"buffer_atr\": 0.1}",
+    67
+   ],
+   [
+    "CI-m15-SPXUSD-short-{\"buffer_atr\": 0.25}",
+    78
+   ],
+   [
+    "CI-m15-USDJPY-long-{\"buffer_atr\": 0.1}",
+    123
+   ],
+   [
+    "CI-m15-USDJPY-long-{\"buffer_atr\": 0.25}",
+    137
+   ],
+   [
+    "CI-m15-USDJPY-short-{\"buffer_atr\": 0.1}",
+    132
+   ],
+   [
+    "CI-m15-USDJPY-short-{\"buffer_atr\": 0.25}",
+    139
+   ],
+   [
+    "CI-m15-XAUUSD-long-{\"buffer_atr\": 0.1}",
+    198
+   ],
+   [
+    "CI-m15-XAUUSD-long-{\"buffer_atr\": 0.25}",
+    212
+   ],
+   [
+    "CI-m15-XAUUSD-short-{\"buffer_atr\": 0.1}",
+    155
+   ],
+   [
+    "CI-m15-XAUUSD-short-{\"buffer_atr\": 0.25}",
+    172
+   ],
+   [
+    "CJ-AUDJPY<-AUDUSD-k2",
+    557
+   ],
+   [
+    "CJ-AUDJPY<-AUDUSD-k4",
+    563
+   ],
+   [
+    "CJ-CHFJPY<-USDJPY-k2",
+    604
+   ],
+   [
+    "CJ-CHFJPY<-USDJPY-k4",
+    608
+   ],
+   [
+    "CJ-EURJPY<-EURUSD-k2",
+    485
+   ],
+   [
+    "CJ-EURJPY<-EURUSD-k4",
+    466
+   ],
+   [
+    "CJ-SPXUSD<-JPXJPY-k2",
+    573
+   ],
+   [
+    "CJ-SPXUSD<-JPXJPY-k4",
+    565
+   ],
+   [
+    "CJ-XAGUSD<-XAUUSD-k2",
+    668
+   ],
+   [
+    "CJ-XAGUSD<-XAUUSD-k4",
+    667
+   ],
+   [
+    "CJ-XAUUSD<-XAGUSD-k2",
+    599
+   ],
+   [
+    "CJ-XAUUSD<-XAGUSD-k4",
+    575
+   ],
+   [
+    "CL-h1-AUDJPY-long-{}-p60",
+    292
+   ],
+   [
+    "CL-h1-AUDJPY-long-{}-p75",
+    212
+   ],
+   [
+    "CL-h1-AUDJPY-short-{}-p60",
+    351
+   ],
+   [
+    "CL-h1-AUDJPY-short-{}-p75",
+    257
+   ],
+   [
+    "CL-h1-EURUSD-long-{}-p60",
+    406
+   ],
+   [
+    "CL-h1-EURUSD-long-{}-p75",
+    281
+   ],
+   [
+    "CL-h1-EURUSD-short-{}-p60",
+    433
+   ],
+   [
+    "CL-h1-EURUSD-short-{}-p75",
+    308
+   ],
+   [
+    "CL-h1-GBPJPY-long-{}-p60",
+    313
+   ],
+   [
+    "CL-h1-GBPJPY-long-{}-p75",
+    199
+   ],
+   [
+    "CL-h1-GBPJPY-short-{}-p60",
+    368
+   ],
+   [
+    "CL-h1-GBPJPY-short-{}-p75",
+    285
+   ],
+   [
+    "CL-h1-SPXUSD-long-{}-p60",
+    399
+   ],
+   [
+    "CL-h1-SPXUSD-long-{}-p75",
+    249
+   ],
+   [
+    "CL-h1-SPXUSD-short-{}-p60",
+    416
+   ],
+   [
+    "CL-h1-SPXUSD-short-{}-p75",
+    301
+   ],
+   [
+    "CL-h1-USDJPY-long-{}-p60",
+    296
+   ],
+   [
+    "CL-h1-USDJPY-long-{}-p75",
+    181
+   ],
+   [
+    "CL-h1-USDJPY-short-{}-p60",
+    361
+   ],
+   [
+    "CL-h1-USDJPY-short-{}-p75",
+    242
+   ],
+   [
+    "CL-h1-XAUUSD-long-{}-p60",
+    405
+   ],
+   [
+    "CL-h1-XAUUSD-long-{}-p75",
+    238
+   ],
+   [
+    "CL-h1-XAUUSD-short-{}-p60",
+    342
+   ],
+   [
+    "CL-h1-XAUUSD-short-{}-p75",
+    273
+   ],
+   [
+    "CL-h4-AUDJPY-long-{}-p60",
+    69
+   ],
+   [
+    "CL-h4-AUDJPY-long-{}-p75",
+    35
+   ],
+   [
+    "CL-h4-AUDJPY-short-{}-p60",
+    94
+   ],
+   [
+    "CL-h4-AUDJPY-short-{}-p75",
+    71
+   ],
+   [
+    "CL-h4-EURUSD-long-{}-p60",
+    79
+   ],
+   [
+    "CL-h4-EURUSD-long-{}-p75",
+    56
+   ],
+   [
+    "CL-h4-EURUSD-short-{}-p60",
+    76
+   ],
+   [
+    "CL-h4-EURUSD-short-{}-p75",
+    55
+   ],
+   [
+    "CL-h4-GBPJPY-long-{}-p60",
+    64
+   ],
+   [
+    "CL-h4-GBPJPY-long-{}-p75",
+    38
+   ],
+   [
+    "CL-h4-GBPJPY-short-{}-p60",
+    86
+   ],
+   [
+    "CL-h4-GBPJPY-short-{}-p75",
+    73
+   ],
+   [
+    "CL-h4-SPXUSD-long-{}-p60",
+    85
+   ],
+   [
+    "CL-h4-SPXUSD-long-{}-p75",
+    49
+   ],
+   [
+    "CL-h4-SPXUSD-short-{}-p60",
+    108
+   ],
+   [
+    "CL-h4-SPXUSD-short-{}-p75",
+    96
+   ],
+   [
+    "CL-h4-USDJPY-long-{}-p60",
+    49
+   ],
+   [
+    "CL-h4-USDJPY-long-{}-p75",
+    32
+   ],
+   [
+    "CL-h4-USDJPY-short-{}-p60",
+    79
+   ],
+   [
+    "CL-h4-USDJPY-short-{}-p75",
+    59
+   ],
+   [
+    "CL-h4-XAUUSD-long-{}-p60",
+    122
+   ],
+   [
+    "CL-h4-XAUUSD-long-{}-p75",
+    73
+   ],
+   [
+    "CL-h4-XAUUSD-short-{}-p60",
+    88
+   ],
+   [
+    "CL-h4-XAUUSD-short-{}-p75",
+    62
+   ],
+   [
+    "CM-h1-AUDJPY-long-{}-mon_wed",
+    1494
+   ],
+   [
+    "CM-h1-AUDJPY-long-{}-thu_fri",
+    798
+   ],
+   [
+    "CM-h1-AUDJPY-short-{}-mon_wed",
+    1163
+   ],
+   [
+    "CM-h1-AUDJPY-short-{}-thu_fri",
+    722
+   ],
+   [
+    "CM-h1-EURUSD-long-{}-mon_wed",
+    702
+   ],
+   [
+    "CM-h1-EURUSD-long-{}-thu_fri",
+    450
+   ],
+   [
+    "CM-h1-EURUSD-short-{}-mon_wed",
+    719
+   ],
+   [
+    "CM-h1-EURUSD-short-{}-thu_fri",
+    503
+   ],
+   [
+    "CM-h1-GBPJPY-long-{}-mon_wed",
+    1231
+   ],
+   [
+    "CM-h1-GBPJPY-long-{}-thu_fri",
+    715
+   ],
+   [
+    "CM-h1-GBPJPY-short-{}-mon_wed",
+    1018
+   ],
+   [
+    "CM-h1-GBPJPY-short-{}-thu_fri",
+    645
+   ],
+   [
+    "CM-h1-SPXUSD-long-{}-mon_wed",
+    1240
+   ],
+   [
+    "CM-h1-SPXUSD-long-{}-thu_fri",
+    721
+   ],
+   [
+    "CM-h1-SPXUSD-short-{}-mon_wed",
+    1020
+   ],
+   [
+    "CM-h1-SPXUSD-short-{}-thu_fri",
+    621
+   ],
+   [
+    "CM-h1-USDJPY-long-{}-mon_wed",
+    1113
+   ],
+   [
+    "CM-h1-USDJPY-long-{}-thu_fri",
+    665
+   ],
+   [
+    "CM-h1-USDJPY-short-{}-mon_wed",
+    992
+   ],
+   [
+    "CM-h1-USDJPY-short-{}-thu_fri",
+    638
+   ],
+   [
+    "CM-h1-XAUUSD-long-{}-mon_wed",
+    1673
+   ],
+   [
+    "CM-h1-XAUUSD-long-{}-thu_fri",
+    1024
+   ],
+   [
+    "CM-h1-XAUUSD-short-{}-mon_wed",
+    1340
+   ],
+   [
+    "CM-h1-XAUUSD-short-{}-thu_fri",
+    753
+   ],
+   [
+    "CN-h1-AUDJPY-long-{\"atr_n\": 20, \"mult\": 2.",
+    504
+   ],
+   [
+    "CN-h1-AUDJPY-long-{}",
+    422
+   ],
+   [
+    "CN-h1-AUDJPY-short-{\"atr_n\": 20, \"mult\": 2.",
+    504
+   ],
+   [
+    "CN-h1-AUDJPY-short-{}",
+    422
+   ],
+   [
+    "CN-h1-EURUSD-long-{\"atr_n\": 20, \"mult\": 2.",
+    458
+   ],
+   [
+    "CN-h1-EURUSD-long-{}",
+    399
+   ],
+   [
+    "CN-h1-EURUSD-short-{\"atr_n\": 20, \"mult\": 2.",
+    458
+   ],
+   [
+    "CN-h1-EURUSD-short-{}",
+    397
+   ],
+   [
+    "CN-h1-USDJPY-long-{\"atr_n\": 20, \"mult\": 2.",
+    416
+   ],
+   [
+    "CN-h1-USDJPY-long-{}",
+    369
+   ],
+   [
+    "CN-h1-USDJPY-short-{\"atr_n\": 20, \"mult\": 2.",
+    417
+   ],
+   [
+    "CN-h1-USDJPY-short-{}",
+    371
+   ],
+   [
+    "CN-h1-XAUUSD-long-{\"atr_n\": 20, \"mult\": 2.",
+    460
+   ],
+   [
+    "CN-h1-XAUUSD-long-{}",
+    384
+   ],
+   [
+    "CN-h1-XAUUSD-short-{\"atr_n\": 20, \"mult\": 2.",
+    460
+   ],
+   [
+    "CN-h1-XAUUSD-short-{}",
+    385
+   ],
+   [
+    "CN-m15-AUDJPY-long-{\"atr_n\": 20, \"mult\": 2.",
+    1641
+   ],
+   [
+    "CN-m15-AUDJPY-long-{}",
+    1386
+   ],
+   [
+    "CN-m15-AUDJPY-short-{\"atr_n\": 20, \"mult\": 2.",
+    1583
+   ],
+   [
+    "CN-m15-AUDJPY-short-{}",
+    1344
+   ],
+   [
+    "CN-m15-EURUSD-long-{\"atr_n\": 20, \"mult\": 2.",
+    579
+   ],
+   [
+    "CN-m15-EURUSD-long-{}",
+    458
+   ],
+   [
+    "CN-m15-EURUSD-short-{\"atr_n\": 20, \"mult\": 2.",
+    589
+   ],
+   [
+    "CN-m15-EURUSD-short-{}",
+    471
+   ],
+   [
+    "CN-m15-USDJPY-long-{\"atr_n\": 20, \"mult\": 2.",
+    1211
+   ],
+   [
+    "CN-m15-USDJPY-long-{}",
+    992
+   ],
+   [
+    "CN-m15-USDJPY-short-{\"atr_n\": 20, \"mult\": 2.",
+    1170
+   ],
+   [
+    "CN-m15-USDJPY-short-{}",
+    949
+   ],
+   [
+    "CN-m15-XAUUSD-long-{\"atr_n\": 20, \"mult\": 2.",
+    1731
+   ],
+   [
+    "CN-m15-XAUUSD-long-{}",
+    1491
+   ],
+   [
+    "CN-m15-XAUUSD-short-{\"atr_n\": 20, \"mult\": 2.",
+    1732
+   ],
+   [
+    "CN-m15-XAUUSD-short-{}",
+    1491
+   ],
+   [
+    "CO-h1-GBPUSD-long-{\"fast\": 2, \"n\": 20, \"sl",
+    6474
+   ],
+   [
+    "CO-h1-GBPUSD-long-{}",
+    6523
+   ],
+   [
+    "CO-h1-GBPUSD-short-{\"fast\": 2, \"n\": 20, \"sl",
+    5955
+   ],
+   [
+    "CO-h1-GBPUSD-short-{}",
+    5888
+   ],
+   [
+    "CO-h1-NZDUSD-long-{\"fast\": 2, \"n\": 20, \"sl",
+    6070
+   ],
+   [
+    "CO-h1-NZDUSD-long-{}",
+    6100
+   ],
+   [
+    "CO-h1-NZDUSD-short-{\"fast\": 2, \"n\": 20, \"sl",
+    6346
+   ],
+   [
+    "CO-h1-NZDUSD-short-{}",
+    6297
+   ],
+   [
+    "CO-h1-USDCHF-long-{\"fast\": 2, \"n\": 20, \"sl",
+    6792
+   ],
+   [
+    "CO-h1-USDCHF-long-{}",
+    6519
+   ],
+   [
+    "CO-h1-USDCHF-short-{\"fast\": 2, \"n\": 20, \"sl",
+    5625
+   ],
+   [
+    "CO-h1-USDCHF-short-{}",
+    5884
+   ],
+   [
+    "CO-h1-XAGUSD-long-{\"fast\": 2, \"n\": 20, \"sl",
+    6446
+   ],
+   [
+    "CO-h1-XAGUSD-long-{}",
+    6428
+   ],
+   [
+    "CO-h1-XAGUSD-short-{\"fast\": 2, \"n\": 20, \"sl",
+    5352
+   ],
+   [
+    "CO-h1-XAGUSD-short-{}",
+    5358
+   ],
+   [
+    "CO-m30-GBPUSD-long-{\"fast\": 2, \"n\": 20, \"sl",
+    12452
+   ],
+   [
+    "CO-m30-GBPUSD-long-{}",
+    12347
+   ],
+   [
+    "CO-m30-GBPUSD-short-{\"fast\": 2, \"n\": 20, \"sl",
+    11052
+   ],
+   [
+    "CO-m30-GBPUSD-short-{}",
+    11133
+   ],
+   [
+    "CO-m30-NZDUSD-long-{\"fast\": 2, \"n\": 20, \"sl",
+    12318
+   ],
+   [
+    "CO-m30-NZDUSD-long-{}",
+    12253
+   ],
+   [
+    "CO-m30-NZDUSD-short-{\"fast\": 2, \"n\": 20, \"sl",
+    12524
+   ],
+   [
+    "CO-m30-NZDUSD-short-{}",
+    12563
+   ],
+   [
+    "CO-m30-USDCHF-long-{\"fast\": 2, \"n\": 20, \"sl",
+    12738
+   ],
+   [
+    "CO-m30-USDCHF-long-{}",
+    12271
+   ],
+   [
+    "CO-m30-USDCHF-short-{\"fast\": 2, \"n\": 20, \"sl",
+    11278
+   ],
+   [
+    "CO-m30-USDCHF-short-{}",
+    11711
+   ],
+   [
+    "CO-m30-XAGUSD-long-{\"fast\": 2, \"n\": 20, \"sl",
+    12876
+   ],
+   [
+    "CO-m30-XAGUSD-long-{}",
+    12755
+   ],
+   [
+    "CO-m30-XAGUSD-short-{\"fast\": 2, \"n\": 20, \"sl",
+    10739
+   ],
+   [
+    "CO-m30-XAGUSD-short-{}",
+    10835
+   ],
+   [
+    "CP-h1-AUDUSD-long-{\"vol_n\": 64}",
+    5268
+   ],
+   [
+    "CP-h1-AUDUSD-long-{}",
+    5268
+   ],
+   [
+    "CP-h1-AUDUSD-short-{\"vol_n\": 64}",
+    5175
+   ],
+   [
+    "CP-h1-AUDUSD-short-{}",
+    5175
+   ],
+   [
+    "CP-h1-EURJPY-long-{\"vol_n\": 64}",
+    6627
+   ],
+   [
+    "CP-h1-EURJPY-long-{}",
+    6627
+   ],
+   [
+    "CP-h1-EURJPY-short-{\"vol_n\": 64}",
+    3849
+   ],
+   [
+    "CP-h1-EURJPY-short-{}",
+    3849
+   ],
+   [
+    "CP-h1-SPXUSD-long-{\"vol_n\": 64}",
+    6884
+   ],
+   [
+    "CP-h1-SPXUSD-long-{}",
+    6884
+   ],
+   [
+    "CP-h1-SPXUSD-short-{\"vol_n\": 64}",
+    3117
+   ],
+   [
+    "CP-h1-SPXUSD-short-{}",
+    3117
+   ],
+   [
+    "CP-h1-XAUUSD-long-{\"vol_n\": 64}",
+    6659
+   ],
+   [
+    "CP-h1-XAUUSD-long-{}",
+    6659
+   ],
+   [
+    "CP-h1-XAUUSD-short-{\"vol_n\": 64}",
+    3370
+   ],
+   [
+    "CP-h1-XAUUSD-short-{}",
+    3370
+   ],
+   [
+    "CQ-h1-EURUSD-long-{\"mode\": \"fade\"}",
+    80
+   ],
+   [
+    "CQ-h1-EURUSD-long-{}",
+    80
+   ],
+   [
+    "CQ-h1-EURUSD-short-{\"mode\": \"fade\"}",
+    82
+   ],
+   [
+    "CQ-h1-EURUSD-short-{}",
+    82
+   ],
+   [
+    "CQ-h1-GBPJPY-long-{\"mode\": \"fade\"}",
+    108
+   ],
+   [
+    "CQ-h1-GBPJPY-long-{}",
+    108
+   ],
+   [
+    "CQ-h1-GBPJPY-short-{\"mode\": \"fade\"}",
+    47
+   ],
+   [
+    "CQ-h1-GBPJPY-short-{}",
+    47
+   ],
+   [
+    "CQ-h1-USDCAD-long-{\"mode\": \"fade\"}",
+    122
+   ],
+   [
+    "CQ-h1-USDCAD-long-{}",
+    122
+   ],
+   [
+    "CQ-h1-USDCAD-short-{\"mode\": \"fade\"}",
+    61
+   ],
+   [
+    "CQ-h1-USDCAD-short-{}",
+    61
+   ],
+   [
+    "CQ-h1-XAUUSD-long-{\"mode\": \"fade\"}",
+    105
+   ],
+   [
+    "CQ-h1-XAUUSD-long-{}",
+    105
+   ],
+   [
+    "CR-d1-EURUSD-long-{\"horizon_cap\": 126}-v40",
+    169
+   ],
+   [
+    "CR-d1-EURUSD-long-{}-v40",
+    169
+   ],
+   [
+    "CR-d1-EURUSD-short-{\"horizon_cap\": 126}-v40",
+    121
+   ],
+   [
+    "CR-d1-EURUSD-short-{}-v40",
+    121
+   ],
+   [
+    "CR-d1-GBPUSD-long-{\"horizon_cap\": 126}-v40",
+    155
+   ],
+   [
+    "CR-d1-GBPUSD-long-{}-v40",
+    155
+   ],
+   [
+    "CR-d1-GBPUSD-short-{\"horizon_cap\": 126}-v40",
+    118
+   ],
+   [
+    "CR-d1-GBPUSD-short-{}-v40",
+    118
+   ],
+   [
+    "CR-d1-SPXUSD-long-{\"horizon_cap\": 126}-v40",
+    163
+   ],
+   [
+    "CR-d1-SPXUSD-long-{}-v40",
+    163
+   ],
+   [
+    "CR-d1-SPXUSD-short-{\"horizon_cap\": 126}-v40",
+    94
+   ],
+   [
+    "CR-d1-SPXUSD-short-{}-v40",
+    94
+   ],
+   [
+    "CR-d1-USDJPY-long-{\"horizon_cap\": 126}-v40",
+    79
+   ],
+   [
+    "CR-d1-USDJPY-long-{}-v40",
+    79
+   ],
+   [
+    "CR-d1-USDJPY-short-{\"horizon_cap\": 126}-v40",
+    130
+   ],
+   [
+    "CR-d1-USDJPY-short-{}-v40",
+    130
+   ],
+   [
+    "CR-d1-XAGUSD-long-{\"horizon_cap\": 126}-v40",
+    75
+   ],
+   [
+    "CR-d1-XAGUSD-long-{}-v40",
+    75
+   ],
+   [
+    "CR-d1-XAGUSD-short-{\"horizon_cap\": 126}-v40",
+    58
+   ],
+   [
+    "CR-d1-XAGUSD-short-{}-v40",
+    58
+   ],
+   [
+    "CR-d1-XAUUSD-long-{\"horizon_cap\": 126}-v40",
+    187
+   ],
+   [
+    "CR-d1-XAUUSD-long-{}-v40",
+    187
+   ],
+   [
+    "CR-d1-XAUUSD-short-{\"horizon_cap\": 126}-v40",
+    84
+   ],
+   [
+    "CR-d1-XAUUSD-short-{}-v40",
+    84
+   ],
+   [
+    "CS-h1-EURAUD-long-{\"nhnl_n\": 55}",
+    280
+   ],
+   [
+    "CS-h1-EURAUD-long-{}",
+    521
+   ],
+   [
+    "CS-h1-EURAUD-short-{\"nhnl_n\": 55}",
+    293
+   ],
+   [
+    "CS-h1-EURAUD-short-{}",
+    517
+   ],
+   [
+    "CS-h1-GBPJPY-long-{\"nhnl_n\": 55}",
+    282
+   ],
+   [
+    "CS-h1-GBPJPY-long-{}",
+    524
+   ],
+   [
+    "CS-h1-GBPJPY-short-{\"nhnl_n\": 55}",
+    393
+   ],
+   [
+    "CS-h1-GBPJPY-short-{}",
+    670
+   ],
+   [
+    "CS-h1-XAGUSD-long-{\"nhnl_n\": 55}",
+    241
+   ],
+   [
+    "CS-h1-XAGUSD-long-{}",
+    501
+   ],
+   [
+    "CS-h1-XAGUSD-short-{\"nhnl_n\": 55}",
+    636
+   ],
+   [
+    "CS-h1-XAGUSD-short-{}",
+    1022
+   ],
+   [
+    "CT-m30-EURGBP-long-{\"overlap_min\": 0.6}",
+    36
+   ],
+   [
+    "CT-m30-EURGBP-long-{}",
+    36
+   ],
+   [
+    "CT-m30-EURGBP-short-{\"overlap_min\": 0.6}",
+    34
+   ],
+   [
+    "CT-m30-EURGBP-short-{}",
+    34
+   ],
+   [
+    "CT-m30-NZDUSD-long-{\"overlap_min\": 0.6}",
+    229
+   ],
+   [
+    "CT-m30-NZDUSD-long-{}",
+    229
+   ],
+   [
+    "CT-m30-NZDUSD-short-{\"overlap_min\": 0.6}",
+    178
+   ],
+   [
+    "CT-m30-NZDUSD-short-{}",
+    178
+   ],
+   [
+    "CT-m30-USDCAD-long-{\"overlap_min\": 0.6}",
+    59
+   ],
+   [
+    "CT-m30-USDCAD-long-{}",
+    59
+   ],
+   [
+    "CT-m30-USDCAD-short-{\"overlap_min\": 0.6}",
+    39
+   ],
+   [
+    "CT-m30-USDCAD-short-{}",
+    39
+   ],
+   [
+    "CU-h1-EURJPY-long-{\"body_pct\": 0.25}",
+    132
+   ],
+   [
+    "CU-h1-EURJPY-long-{}",
+    183
+   ],
+   [
+    "CU-h1-EURJPY-short-{\"body_pct\": 0.25}",
+    139
+   ],
+   [
+    "CU-h1-EURJPY-short-{}",
+    201
+   ],
+   [
+    "CU-h1-NSXUSD-long-{\"body_pct\": 0.25}",
+    205
+   ],
+   [
+    "CU-h1-NSXUSD-long-{}",
+    291
+   ],
+   [
+    "CU-h1-NSXUSD-short-{\"body_pct\": 0.25}",
+    267
+   ],
+   [
+    "CU-h1-NSXUSD-short-{}",
+    383
+   ],
+   [
+    "CU-h1-XAUUSD-long-{\"body_pct\": 0.25}",
+    187
+   ],
+   [
+    "CU-h1-XAUUSD-long-{}",
+    262
+   ],
+   [
+    "CU-h1-XAUUSD-short-{\"body_pct\": 0.25}",
+    272
+   ],
+   [
+    "CU-h1-XAUUSD-short-{}",
+    402
+   ],
+   [
+    "CV-h1-AUDJPY-short-{\"impulse_atr\": 2.5}",
+    48
+   ],
+   [
+    "CV-h1-AUDJPY-short-{}",
+    96
+   ],
+   [
+    "CV-h1-GBPUSD-short-{\"impulse_atr\": 2.5}",
+    55
+   ],
+   [
+    "CV-h1-GBPUSD-short-{}",
+    99
+   ],
+   [
+    "CV-h1-USDCHF-short-{\"impulse_atr\": 2.5}",
+    56
+   ],
+   [
+    "CV-h1-USDCHF-short-{}",
+    120
+   ],
+   [
+    "CV-h1-XAGUSD-short-{\"impulse_atr\": 2.5}",
+    38
+   ],
+   [
+    "CV-h1-XAGUSD-short-{}",
+    68
+   ],
+   [
+    "CV-m15-AUDJPY-short-{\"impulse_atr\": 2.5}",
+    175
+   ],
+   [
+    "CV-m15-AUDJPY-short-{}",
+    368
+   ],
+   [
+    "CV-m15-GBPUSD-short-{\"impulse_atr\": 2.5}",
+    185
+   ],
+   [
+    "CV-m15-GBPUSD-short-{}",
+    368
+   ],
+   [
+    "CV-m15-USDCHF-short-{\"impulse_atr\": 2.5}",
+    183
+   ],
+   [
+    "CV-m15-USDCHF-short-{}",
+    369
+   ],
+   [
+    "CV-m15-XAGUSD-short-{\"impulse_atr\": 2.5}",
+    131
+   ],
+   [
+    "CV-m15-XAGUSD-short-{}",
+    300
+   ],
+   [
+    "CW-m15-EURUSD-long-{\"session_gate\": \"LDN_NY",
+    1318
+   ],
+   [
+    "CW-m15-EURUSD-long-{}",
+    1318
+   ],
+   [
+    "CW-m15-EURUSD-short-{\"session_gate\": \"LDN_NY",
+    1287
+   ],
+   [
+    "CW-m15-EURUSD-short-{}",
+    1287
+   ],
+   [
+    "CW-m15-GBPUSD-long-{\"session_gate\": \"LDN_NY",
+    1494
+   ],
+   [
+    "CW-m15-GBPUSD-long-{}",
+    1494
+   ],
+   [
+    "CW-m15-GBPUSD-short-{\"session_gate\": \"LDN_NY",
+    1368
+   ],
+   [
+    "CW-m15-GBPUSD-short-{}",
+    1368
+   ],
+   [
+    "CW-m15-USDJPY-long-{\"session_gate\": \"LDN_NY",
+    1952
+   ],
+   [
+    "CW-m15-USDJPY-long-{}",
+    1952
+   ],
+   [
+    "CW-m15-USDJPY-short-{\"session_gate\": \"LDN_NY",
+    1676
+   ],
+   [
+    "CW-m15-USDJPY-short-{}",
+    1676
+   ],
+   [
+    "CX-h1-EURUSD-long-{}",
+    67
+   ],
+   [
+    "CX-h1-EURUSD-short-{}",
+    70
+   ],
+   [
+    "CX-h1-SPXUSD-long-{\"displacement_atr\": 1.8",
+    31
+   ],
+   [
+    "CX-h1-SPXUSD-long-{}",
+    111
+   ],
+   [
+    "CX-h1-SPXUSD-short-{}",
+    105
+   ],
+   [
+    "CX-h1-XAUUSD-long-{}",
+    87
+   ],
+   [
+    "CX-h1-XAUUSD-short-{\"displacement_atr\": 1.8",
+    35
+   ],
+   [
+    "CX-h1-XAUUSD-short-{}",
+    109
+   ],
+   [
+    "CX-m15-EURUSD-long-{}",
+    107
+   ],
+   [
+    "CX-m15-EURUSD-short-{}",
+    108
+   ],
+   [
+    "CX-m15-SPXUSD-long-{\"displacement_atr\": 1.8",
+    69
+   ],
+   [
+    "CX-m15-SPXUSD-long-{}",
+    278
+   ],
+   [
+    "CX-m15-SPXUSD-short-{\"displacement_atr\": 1.8",
+    61
+   ],
+   [
+    "CX-m15-SPXUSD-short-{}",
+    239
+   ],
+   [
+    "CX-m15-XAUUSD-long-{\"displacement_atr\": 1.8",
+    52
+   ],
+   [
+    "CX-m15-XAUUSD-long-{}",
+    257
+   ],
+   [
+    "CX-m15-XAUUSD-short-{\"displacement_atr\": 1.8",
+    36
+   ],
+   [
+    "CX-m15-XAUUSD-short-{}",
+    232
+   ],
+   [
+    "CY-h1-SPXUSD-short-{}",
+    45
+   ],
+   [
+    "CY-m15-EURUSD-long-{}",
+    32
+   ],
+   [
+    "CY-m15-SPXUSD-long-{}",
+    58
+   ],
+   [
+    "CY-m15-SPXUSD-short-{\"displacement_atr\": 2.0",
+    36
+   ],
+   [
+    "CY-m15-SPXUSD-short-{}",
+    89
+   ],
+   [
+    "CY-m15-XAUUSD-long-{}",
+    73
+   ],
+   [
+    "CY-m15-XAUUSD-short-{}",
+    84
+   ],
+   [
+    "CZ-h1-CHFJPY-long-{\"limit_entry\": true}",
+    1328
+   ],
+   [
+    "CZ-h1-CHFJPY-long-{}",
+    1328
+   ],
+   [
+    "CZ-h1-CHFJPY-short-{\"limit_entry\": true}",
+    1308
+   ],
+   [
+    "CZ-h1-CHFJPY-short-{}",
+    1308
+   ],
+   [
+    "CZ-h1-GBPCHF-long-{\"limit_entry\": true}",
+    978
+   ],
+   [
+    "CZ-h1-GBPCHF-long-{}",
+    978
+   ],
+   [
+    "CZ-h1-GBPCHF-short-{\"limit_entry\": true}",
+    933
+   ],
+   [
+    "CZ-h1-GBPCHF-short-{}",
+    933
+   ],
+   [
+    "CZ-h1-USDJPY-long-{\"limit_entry\": true}",
+    1321
+   ],
+   [
+    "CZ-h1-USDJPY-long-{}",
+    1321
+   ],
+   [
+    "CZ-h1-USDJPY-short-{\"limit_entry\": true}",
+    1284
+   ],
+   [
+    "CZ-h1-USDJPY-short-{}",
+    1284
+   ],
+   [
+    "CZ-h1-XAUUSD-long-{\"limit_entry\": true}",
+    1681
+   ],
+   [
+    "CZ-h1-XAUUSD-long-{}",
+    1681
+   ],
+   [
+    "CZ-h1-XAUUSD-short-{\"limit_entry\": true}",
+    2296
+   ],
+   [
+    "CZ-h1-XAUUSD-short-{}",
+    2296
+   ],
+   [
+    "DB-m30-EURUSD-short-{\"impulse_atr\": 2.5}-v60",
+    84
+   ],
+   [
+    "DB-m30-EURUSD-short-{}-v60",
+    135
+   ],
+   [
+    "DB-m30-GBPJPY-short-{\"impulse_atr\": 2.5}-v60",
+    72
+   ],
+   [
+    "DB-m30-GBPJPY-short-{}-v60",
+    129
+   ],
+   [
+    "DB-m30-XAUUSD-short-{\"impulse_atr\": 2.5}-v60",
+    59
+   ],
+   [
+    "DB-m30-XAUUSD-short-{}-v60",
+    110
+   ],
+   [
+    "DC-EURJPY<-EURUSD-k12",
+    3877
+   ],
+   [
+    "DC-EURJPY<-EURUSD-k6",
+    3890
+   ],
+   [
+    "DC-GBPJPY<-GBPUSD-k12",
+    3983
+   ],
+   [
+    "DC-GBPJPY<-GBPUSD-k6",
+    3934
+   ],
+   [
+    "DC-XAGUSD<-XAUUSD-k12",
+    4771
+   ],
+   [
+    "DC-XAGUSD<-XAUUSD-k6",
+    4544
+   ]
+  ]
+ },
+ "execution": "v313k_engine.parallel_map workers=2 (3K IA5 engine; per-pool tasks independent+ deterministic; disclosed)",
+ "outputs": {
+  "results": "data/battery/v313k_ia3_risk_cis.json",
+  "checkpoint": "docs/bridge/v31_checkpoints/3K_IA3_risk_v2.md"
+ },
+ "seed": 20261219,
+ "reps": 2000,
+ "no_orders": true
+}
