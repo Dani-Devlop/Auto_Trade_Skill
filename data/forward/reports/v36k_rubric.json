@@ -1,0 +1,76 @@
+{
+  "schema": "v36k-HB8-completion-rubric",
+  "generated_utc": "2026-12-19T00:00:00Z",
+  "computed_at_commit": "HB8 (see git log)",
+  "supersedes": "v45.1-GB7-completion-rubric (pre 53.0 -> post 72.0)",
+  "r54_note": "Every fraction is tied to committed artifacts; bumps from v45 are enumerated with evidence; components WITHOUT new evidence stay at their v45 values (no inflation). Score computed by scripts/v36k_rubric_score.py --check.",
+  "weights_verbatim": true,
+  "target": { "band": [80, 85], "owner_words": "TARGET 80-85%" },
+  "components": [
+    {
+      "component": "infra durable+supervised (rebuild deployed+verified)",
+      "weight": 10,
+      "pre_fraction": 0.40,
+      "post_fraction": 0.40,
+      "evidence": "UNCHANGED from v45: deploy/Dockerfile + supervisord + firstboot committed and ACTIVE, but OWNER DEPLOY not executed (sandbox SSH egress-blocked R51; GB8 runbook committed, awaiting owner word REBUILD NOW)",
+      "pending": ["OWNER DEPLOY of rebuild + GA0 post-rebuild verify (GB8 runbook 10 assertions)"]
+    },
+    {
+      "component": "data-integrity+regression",
+      "weight": 10,
+      "pre_fraction": 0.80,
+      "post_fraction": 0.90,
+      "delta_vs_v45": "+0.10 — regression surface grew: tests 374 -> 379 (HB5 rehearsal suite 5/5: chain verify, halt invariants, refusal paths, counters-untouched); HB2 parity harness asserts seq==par==committed on all 150 variants (exit-1 on drift); HB1 grid-vs-prereg assertion in-runner; HB4 deterministic recompute; HB7 audit chain verifier",
+      "pending": ["device-side selfcheck run on rebuilt container (GB8)"]
+    },
+    {
+      "component": "candidate-surface (>=8 genuine-edge enqueued)",
+      "weight": 15,
+      "pre_fraction": 1.00,
+      "post_fraction": 1.00,
+      "evidence": "UNCHANGED: 41 enqueued cells (target >=8 objectively met, disclosed since v45). HB1 added 150 freshly mined+validated variants with DISCLOSED ZERO passers — surface size unchanged (R45: enqueue only gate-passing), which is a validation-strength increase, not a surface increase",
+      "pending": []
+    },
+    {
+      "component": "forward-evidence pipeline (accrual+sequential+auto-fire+gate-actions)",
+      "weight": 15,
+      "pre_fraction": 0.80,
+      "post_fraction": 0.80,
+      "evidence": "UNCHANGED: counters accrue on device; gate-actions hourly pre-staged (R50); HB7 audit child is committed but NOT yet wired into the device pipeline loop (adoption pending rebuild)",
+      "pending": ["post-rebuild soak + device verify of children incl audit child"]
+    },
+    {
+      "component": "promotion pipeline (auto-dossier+proposal)",
+      "weight": 10,
+      "pre_fraction": 0.80,
+      "post_fraction": 0.80,
+      "evidence": "UNCHANGED: 6 prebuilt dossiers; PROPOSE path pre-staged R25; no live confirm event yet (fill path proven by rehearsal only)",
+      "pending": ["first live confirm event on device"]
+    },
+    {
+      "component": "demo-execution proven (shadow track record)",
+      "weight": 15,
+      "pre_fraction": 0.33,
+      "post_fraction": 0.40,
+      "delta_vs_v45": "+0.07 — HB5 END-TO-END pipeline rehearsal PASSED (signal->risk->order(MOCK)->journal chain->kill-switch HALT->flatten->reconcile invariants; rc=7 refusal paths executed live; tests 5/5). The component's core claim — REAL-DEMO sustained record on REAL broker demo quotes — remains PENDING_DEVICE_RUN and is NOT claimed",
+      "pending": ["REAL-DEMO sustained record (>=24h or >=50 signals on REAL broker demo quotes) — device run after rebuild deploy"]
+    },
+    {
+      "component": "live-readiness package (risk/capital/kill/recon/DR/monitor/runbooks)",
+      "weight": 15,
+      "pre_fraction": 0.80,
+      "post_fraction": 0.80,
+      "evidence": "UNCHANGED by design: 8-doc package committed+locked (R53); HB5 MOCK rehearsal strengthens mechanics evidence but does NOT substitute the DEVICE fire-drill (KILL file -> alert -> executor halt -> clear) — no inflation applied",
+      "pending": ["device fire-drill (GB8)"]
+    },
+    {
+      "component": "owner product (dashboard+briefs+audit)",
+      "weight": 10,
+      "pre_fraction": 0.80,
+      "post_fraction": 0.90,
+      "delta_vs_v45": "+0.10 — dashboard v2.1 (risk gauges + v36k cycle panel + audit tail + portfolio LOCKED panel, regenerable from committed JSON); 5 formal decision briefs (promote/retire/pivot/accept-honest-zero/go-live); compliance audit trail delivered (HB7 signed ledger + automation R61)",
+      "pending": ["device-side dashboard refresh wiring (regenerate on deploy)", "playbook v6 (lands at HB9 this cycle)"]
+    }
+  ],
+  "score_note": "post = 75.1% (computed) — BELOW the owner TARGET band 80-85% by construction of honest evidence: the band requires OWNER-EXECUTED device actions that are gate-locked. Missing components + plan are emitted by scripts/v36k_rubric_score.py --check per HB8 fallback."
+}
