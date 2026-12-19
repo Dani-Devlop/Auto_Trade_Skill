@@ -1,0 +1,53 @@
+{
+ "version": "v45.1-GB1",
+ "generated_utc": "2026-12-19T09:32:50Z",
+ "mode": "SHADOW_DEMO",
+ "r52_note": "simulated fills only; never places real orders; forward_demo_trades untouched",
+ "equity_start": 3000.0,
+ "equity": 3019.5356,
+ "peak_equity": 3027.2246,
+ "max_dd_pct": 0.254,
+ "kill_switch_halted": false,
+ "n": 27,
+ "win_rate": 0.444444,
+ "profit_factor": 1.176176,
+ "expectancy_R": 0.098792,
+ "sum_r": 2.667383,
+ "cost_model": {
+  "commission_frac_per_side": 2e-05,
+  "slippage": "max(0.25*spread, 0.0001*mid)",
+  "spread_source": "median broker demo SYMBOLINFO; else MODEL_DEFAULT_SPREAD",
+  "swap": "not modeled (holds <1d so far; disclosed)"
+ },
+ "risk": {
+  "risk_frac": 0.0025,
+  "max_concurrent_symbols": 3,
+  "max_entries_per_utc_day": 7,
+  "pause_after_consecutive_losses": 3,
+  "kill_switch_dd_pct": 15.0
+ },
+ "per_symbol": {
+  "BTCUSDT": {
+   "n": 10,
+   "sum_r": 0.840122,
+   "wins": 6
+  },
+  "XRPUSDT": {
+   "n": 9,
+   "sum_r": -5.085414,
+   "wins": 1
+  },
+  "ETHUSDT": {
+   "n": 8,
+   "sum_r": 6.912675,
+   "wins": 5
+  }
+ },
+ "per_track": {
+  "mock": {
+   "n": 27,
+   "sum_r": 2.667383,
+   "wins": 12
+  }
+ }
+}
