@@ -39,7 +39,7 @@ def test_record_enforces_taxonomy(tmp_ledger):
 def test_record_scrub_guard_github_token(tmp_ledger):
     with pytest.raises(SystemExit, match="secret pattern"):
         auto.record("3K_IA_test",
-                    "note contains ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ123456 inside", [])
+                    "note contains " + "ghp_" + "A" * 24 + " inside", [])
 
 
 def test_record_scrub_guard_password(tmp_ledger):
