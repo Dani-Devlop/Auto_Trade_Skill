@@ -1,0 +1,38 @@
+{
+  "schema": "prereg_v1",
+  "phase": "3L IE4 (v31)",
+  "title": "ADVANCED RISK v3 — Sharpe/Sortino/Calmar + stress ladder for counted tracks and frozen pools",
+  "committed_before_run_utc": "2026-12-19",
+  "descriptive_only": true,
+  "no_gates_no_bh_no_enqueue": true,
+  "why": "3L IE4 owner word DEEP RESEARCH (risk leg): 3K IA3 delivered VaR/CVaR point+CI (carried VERBATIM, not re-run); missing components are time-based Sharpe/Sortino, Calmar, and a deterministic stress ladder. Risk-modeling uncertainty quantification only — supports capital-protection rationale, selects nothing.",
+  "universe_frozen_mechanical_enumeration": {
+    "forward_ledgers": "data/forward/trades/*.npz at prereg time (15 files expected; enumerated mechanically, sha16 of sorted filename+size list recorded in run output)",
+    "historical_pools": "530 frozen pools EXACTLY as v313k_ia3_risk_cis.json (n_pools=530; rows 590,267); NOT reloaded from bars — metrics computed on the SAME per-pool R-series cache v313k_risk_ia3 used (identical loader), so deltas vs 3K are pure new-metric additions"
+  },
+  "computations_predeclared": {
+    "annualized_sharpe": "per-pool: mean(net_r)/std(net_r) * sqrt(N_ann) where N_ann = 365.25*86400 / mean_inter_trade_seconds (ts_in col0); if mean_inter_trade<=0 or n<2 -> null",
+    "annualized_sortino": "mean(net_r)/std(net_r[net_r<0]) * sqrt(N_ann); downside n<2 or std==0 -> null",
+    "calmar": "ann_return = (eq_final/eq_initial)^(365.25/days_span) - 1 with eq curve eq[i+1]=eq[i]*(1+0.01*net_r) (engine RISK=0.01 standard), days_span = (max ts_out - min ts_in)/86400; calmar = ann_return / maxDD_pct where maxDD_pct on same curve; days_span<=0 or maxDD==0 -> null; ann_return<=-100% clamp -> null (mathematically undefined, disclosed)",
+    "forward_counted_tracks": "all 15 npz ledgers: same three metrics + VaR95/99+CVaR95/99 POINT estimates; moving-block bootstrap CI ONLY if n>=10 (block max(10,n//20), 2000 reps, seed 20261219); n<10 -> point only + small_n_flag (disclosed: point estimates at n=1..11 are noise-dominated, reported for completeness NOT for decisions)",
+    "attribution": "counted vs research-C per counters.json scenarios_meta; track_b excluded (RETIRED frozen35, no new accrual)"
+  },
+  "stress_ladder_predeclared_deterministic": {
+    "S_tail_k": "loss-tail magnification: trades with net_r <= var99_point re-scored net_r*k for k in [1.5, 2.0, 3.0]; report expectancy_R + PF + maxDD_pct per k for every pool n>=30 and every forward ledger n>=2",
+    "S_drop_best": "remove the single best net_r trade; report expectancy_R + PF + maxDD_pct (optimism stress)",
+    "S_carry_verbatim": "S1-S6 (v36m IB4 / 3J IC4) and 3K IA3 VaR/CVaR CIs carried VERBATIM, not re-run"
+  },
+  "determinism": {
+    "seed": 20261219,
+    "rng_salt": "zlib.crc32(pool_id) per pool, RandomState",
+    "float_note": "numpy float64; no lookahead: metrics use only trade tuples in the frozen ledgers"
+  },
+  "disclosures_pre_committed": [
+    "annualization uses realized trade-time span of the ledger, NOT bar-calendar coverage — comparability caveat disclosed",
+    "forward ledgers are paper-execution (V8 research mode); fwd_demo=0 invariant untouched; NOTHING here is a live/demo track record",
+    "descriptive-only: no gate, no BH-FDR, no candidate, no enqueue, no promotion (R25), no bar movement (R10)",
+    "counters untouched EXACT 8,125,655 fwd_demo=0 never_summed; no orders (R1)"
+  ],
+  "output": "data/battery/v313l_ie4_risk.json",
+  "script": "scripts/v313l_risk_ie4.py"
+}
