@@ -1,0 +1,44 @@
+{
+  "schema": "v36m-IB2-regime-prereg",
+  "created_utc": "2026-12-19T11:20:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "PHASE 3K (v36) MASSIVE: AUTHORIZE DEEP REGIME ANALYSIS — HMM/GMM regime clustering (dwell-time+transition), regime-conditional expectancy for ALL families, regime-aware variants that pass gates => enqueue; commit atlas+variants. KEEP BAR; no fabrication; no auto-promotion; no REAL orders.",
+  "commit_before_run": true,
+  "extends": "docs/preregistration/v36m_mining_prereg_ib1.json (committed ef2038b)",
+  "disclosure": {
+    "hmm_note": "hmmlearn NOT available in this environment (verified import failure) — the atlas uses sklearn GaussianMixture state sequences with explicit transition-count and dwell-time statistics (GMM-state-sequence analysis). A full Baum-Welch HMM fit is NOT claimed and is NOT required for the pre-declared deliverables. Disclosed, not silent.",
+    "features": "[ATR14/price, ADX14, abs(ret over trailing 24 bars)] on the trading timeframe; standardized with IS-window mean/std (frozen). All features trailing (R48 no lookahead).",
+    "clustering": "GMM k=3, covariance_type=diag, random_state=20261219, n_init=3, max_iter=100, reg_covar=1e-6; fit on IS bars only (ts < t_split, t_split_frac 0.7 per symbol-tf, same split as gate G4); centroids FROZEN; every bar assigned by nearest-centroid online (uses only current trailing features + frozen centroids).",
+    "atlas_outputs": "per symbol-tf: state shares, per-state feature means (descriptive labels: low/high vol, trend/range), transition count matrix 3x3 incl self-loops, dwell-time mean/median/max per state.",
+    "regime_conditional_expectancy": "join v36m_ib1_rows.npz (108,755 per-trade rows — deterministic recompute of the committed v36m_ib1_results.json, parity by construction: same prereg grid ef2038b, same seed 20261219, same UNCHANGED engine; rows-only mode does NOT rewrite the committed results) to the state at each trade's entry bar; report pooled n + expectancy_R per (family, state).",
+    "universe": "same committed histdata store as IB1 (Core6 + Wide8; EURUSD USDJPY AUDJPY XAUUSD SPXUSD GBPJPY EURJPY XAGUSD), 2024-2025; device full data unavailable (device down per IA1-IA5 a681fdb) — disclosed",
+    "crypto_note": "crypto not wired to load_series in this environment — FX/metals/index substituted, in writing (same disclosure as GB3/HB1/HB3/IB1)"
+  },
+  "regime_aware_variants": {
+    "construction_rule": "for each of the 11 multi-symbol IB1 families (CJ EXCLUDED — single-symbol by construction, G2 min_symbols=2 impossible, disclosed): take the family's FIRST prereg paramset (override_params[0], or no-override for CL/CM where the special IB1 filter is REPLACED by the regime gate), the family's FIRST prereg tf, both dir twins (base_family_long/short), and gate entries to EACH GMM state s in {0,1,2} separately (entry-side mask on dirr; no lookahead).",
+    "variant_formula": "(family, dir, symbol) x state — symbol grid = the family's IB1 symbols",
+    "N_total_variants": 444,
+    "N_per_family": {
+      "CA_state_gated_rsi_extreme": 36, "CB_state_gated_zscore": 36,
+      "CC_state_gated_donchian": 36, "CD_state_gated_inside_bar": 48,
+      "CE_state_gated_failure_fade": 48, "CF_state_gated_sweep": 36,
+      "CG_state_gated_nr_breakout": 48, "CH_state_gated_ma_cross": 48,
+      "CI_state_gated_orb": 36, "CL_state_gated_squeeze": 36,
+      "CM_state_gated_pullback": 36
+    }
+  },
+  "gates": {
+    "per_symbol_base_G1": {"win_rate_min": 0.55, "profit_factor_min": 1.5,
+                           "max_dd_pct_max": 15.0, "min_n_per_symbol": 50},
+    "config_level_G2": {"min_pooled_n": 200, "min_symbols": 2},
+    "regime_G3": "pooled ADX classes: trend (ADX>=25) >= 25 trades AND range (ADX<20) >= 25 trades (v45 operationalization verbatim)",
+    "oos_G4": {"t_split_frac": 0.7, "oos_min_n": 60, "oos_pf_min": 1.3,
+               "oos_wr_min": 0.52},
+    "multiplicity_G5": {"method": "sign-flip permutation test on pooled mean net_r (one-sided, 1000 shuffles, seed 20261219); non-passing configs assigned p=1.0 (whole family included)",
+                        "bh_fdr_q": 0.10,
+                        "scope": "ALL 444 regime-gated variants family-wide"},
+    "config_pooling_note": "regime-gated config = (family, tf, dir, state); pools across the family's IB1 symbols — same G2 >=2 symbols rule VERBATIM (no weakening for state-gated variants)"
+  },
+  "enqueue_rule": "config passes G1 on EVERY symbol in its grid AND G2 AND G3 AND G4 AND BH-FDR reject; else NO enqueue (R45); enqueue cap 50 per owner R55 target; enqueue is a separate executor patch decision documented in the IB2 checkpoint, only if survivors exist",
+  "honesty": "honest zero allowed and NOT a failure; no bar lowering (R10); no gate weakening; IS-frozen centroids disclosed (IS-state assignment is in-sample by construction — the OOS gate G4 + permutation G5 protect against it); all results serialized verbatim"
+}

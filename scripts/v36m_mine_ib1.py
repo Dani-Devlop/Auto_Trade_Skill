@@ -30,6 +30,7 @@ import v10_battery as vb  # noqa: E402
 
 PREREG = ROOT / "docs" / "preregistration" / "v36m_mining_prereg_ib1.json"
 OUT = ROOT / "data" / "battery" / "v36m_ib1_results.json"
+ROWS_OUT = ROOT / "data" / "battery" / "v36m_ib1_rows.npz"
 SEED = 20261219
 N_SHUF = 1000
 Q = 0.10
@@ -181,6 +182,7 @@ def bh_fdr(pvals: list, q: float) -> list:
 
 def main() -> int:
     t0 = time.time()
+    rows_only = "--rows-out" in sys.argv
     prereg = json.loads(PREREG.read_text())
     ce = vb.CostEngine()
     H = prereg["hypotheses"]
@@ -399,6 +401,26 @@ def main() -> int:
             survivors.append(v)
         elif v["verdict"] == "CANDIDATE":
             v["verdict"] = "CANDIDATE_FDR_FAIL"
+
+    if rows_only:
+        # persist per-trade rows for downstream regime analysis (IB2); the
+        # committed results JSON stays untouched (deterministic parity holds:
+        # same prereg grid, same seed, same engine)
+        keys, tss, rss, regs = [], [], [], []
+        for v in variants:
+            rows = runs.get(v["id"], {}).get("_rows") or []
+            for r in rows:
+                keys.append(v["id"])
+                tss.append(r[0])
+                rss.append(r[1])
+                regs.append(r[2])
+        np.savez_compressed(ROWS_OUT,
+                            ids=np.array(keys), ts=np.array(tss),
+                            net_r=np.array(rss), reg=np.array(regs))
+        print("rows saved: %d trades -> %s" % (len(keys), ROWS_OUT))
+        print("rows-only mode: results JSON NOT rewritten (committed at HEAD "
+              "stays authoritative; parity by construction)")
+        return 0
 
     for v in variants:  # strip rows before exit
         runs.get(v["id"], {}).pop("_rows", None)
