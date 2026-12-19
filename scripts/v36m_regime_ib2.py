@@ -21,13 +21,90 @@ import sys
 import time
 
 import numpy as np
-from sklearn.mixture import GaussianMixture
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import v10_battery as vb  # noqa: E402
 import v36m_mine_ib1 as m1  # noqa: E402  (reuse run_variant/bh_fdr/reg_of)
+
+
+class DiagGMM:
+    """Self-contained numpy EM-GMM, diagonal covariance (prereg sklearn_note_v2).
+
+    Deterministic: best-of-3 fixed inits selected by IS mean log-likelihood;
+    seed 20261219 used only for the seeded-random init. Semantics mirror the
+    pre-declared sklearn spec: k=3, reg_covar=1e-6, max_iter=100, tol=1e-4.
+    """
+
+    def __init__(self, k=3, reg_covar=1e-6, max_iter=100, tol=1e-4,
+                 seed=20261219):
+        self.k = k
+        self.reg = reg_covar
+        self.max_iter = max_iter
+        self.tol = tol
+        self.seed = seed
+
+    def _log_resp(self, Z, w, mu, var):
+        # log N(Z|mu,var) diag + log w, log-sum-exp normalised
+        logp = (-0.5 * ((Z[:, None, :] - mu[None]) ** 2 / var[None]).sum(-1)
+                - 0.5 * np.log(2 * np.pi * var[None]).sum(-1))
+        logp = logp + np.log(w)[None]
+        m = logp.max(axis=1, keepdims=True)
+        ll = (m + np.log(np.exp(logp - m).sum(axis=1, keepdims=True)))
+        return logp - ll, ll.mean()
+
+    def _em(self, Z, mu0):
+        n, d = Z.shape
+        var0 = Z.var(axis=0) + self.reg
+        w = np.full(self.k, 1.0 / self.k)
+        mu = mu0.copy()
+        var = np.tile(var0, (self.k, 1))
+        prev = -np.inf
+        for _ in range(self.max_iter):
+            lr, mll = self._log_resp(Z, w, mu, var)
+            r = np.exp(lr)
+            nk = r.sum(axis=0) + 1e-12
+            w = nk / n
+            mu = (r.T @ Z) / nk[:, None]
+            var = ((r[:, :, None] * (Z[:, None, :] - mu[None]) ** 2).sum(0) /
+                   nk[:, None]) + self.reg
+            if abs(mll - prev) < self.tol:
+                break
+            prev = mll
+        lr, mll = self._log_resp(Z, w, mu, var)
+        return w, mu, var, mll
+
+    def fit(self, Z):
+        n, d = Z.shape
+        inits = []
+        # init 1: vol-tercile means (feature 0)
+        q = np.quantile(Z[:, 0], [1 / 3, 2 / 3])
+        m1 = np.vstack([Z[Z[:, 0] <= q[0]].mean(0),
+                        Z[(Z[:, 0] > q[0]) & (Z[:, 0] <= q[1])].mean(0),
+                        Z[Z[:, 0] > q[1]].mean(0)])
+        inits.append(m1)
+        # init 2: seeded random means
+        rng = np.random.RandomState(self.seed)
+        idx = rng.choice(n, self.k, replace=False)
+        inits.append(Z[idx])
+        # init 3: ADX-tercile means (feature 1)
+        q2 = np.quantile(Z[:, 1], [1 / 3, 2 / 3])
+        m3 = np.vstack([Z[Z[:, 1] <= q2[0]].mean(0),
+                        Z[(Z[:, 1] > q2[0]) & (Z[:, 1] <= q2[1])].mean(0),
+                        Z[Z[:, 1] > q2[1]].mean(0)])
+        inits.append(m3)
+        best = None
+        for mu0 in inits:
+            w, mu, var, mll = self._em(Z, mu0)
+            if best is None or mll > best[3]:
+                best = (w, mu, var, mll)
+        self.w, self.mu, self.var, self.mll_ = best
+        return self
+
+    def predict(self, Z):
+        lr, _ = self._log_resp(Z, self.w, self.mu, self.var)
+        return lr.argmax(axis=1)
 
 PREREG = ROOT / "docs" / "preregistration" / "v36m_regime_prereg_ib2.json"
 ATLAS = ROOT / "data" / "battery" / "v36m_ib2_atlas.json"
@@ -58,14 +135,12 @@ def state_series(sym: str, tf: str, s: dict, ind: dict):
     mu, sd = Fis.mean(axis=0), Fis.std(axis=0)
     sd[sd < 1e-12] = 1.0
     Z = (F - mu) / sd
-    gmm = GaussianMixture(n_components=K, covariance_type="diag",
-                          random_state=SEED, n_init=3, max_iter=100,
-                          reg_covar=1e-6)
-    gmm.fit(Z[is_m])
+    gmm = DiagGMM(k=K, reg_covar=1e-6, max_iter=100, tol=1e-4,
+                  seed=SEED).fit(Z[is_m])
     st = np.full(s["n"], -1, dtype=np.int64)
     st[ok] = gmm.predict(Z[ok])
-    # descriptive state ordering: by mean vol (state 0 = lowest vol)
-    order = np.argsort([Z[st == k, 0].mean() for k in range(K)])
+    # descriptive state ordering: by mean vol (state 0 = lowest vol), IS only
+    order = np.argsort([Z[is_m][st[is_m] == k, 0].mean() for k in range(K)])
     remap = {int(old): int(new) for new, old in enumerate(order)}
     st = np.array([remap.get(int(x), -1) if x >= 0 else -1 for x in st],
                   dtype=np.int64)
@@ -186,12 +261,12 @@ def main() -> int:
 
     # ---- 3. regime-gated variants N=444 -------------------------------------
     spec = prereg["regime_aware_variants"]
+    spec_key_by_code = {k.split("_")[0]: k for k in spec["N_per_family"]}
     variants = []
     for fam_id in sorted(H1):
         code = fam_id.split("_")[0]
-        gcode = "%s_state_gated_%s" % (
-            code, fam_id.split("_", 1)[1])
-        if gcode not in spec["N_per_family"]:
+        gcode = spec_key_by_code.get(code)
+        if gcode is None:
             continue  # CJ excluded (single-symbol by construction, disclosed)
         g = H1[fam_id]
         filt = g.get("filter") if isinstance(g.get("filter"), dict) else None
