@@ -1,0 +1,38 @@
+{
+  "schema": "v36m-IB3-portfolio-prereg",
+  "created_utc": "2026-12-19T11:30:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "PHASE 3K (v36) MASSIVE: AUTHORIZE PORTFOLIO DEEP — correlation matrix (rolling 90d) + clusters + optimal weights (Kelly/risk-parity/mean-variance) + ruin budget + CVaR; commit methodology+results. KEEP BAR; no REAL orders; no auto-promotion.",
+  "commit_before_run": true,
+  "supersedes_extends": "docs/preregistration/v36k_portfolio_rule_hb4.json @ a785bc7 (semantics of rho/overlap/clusters/ruin KEPT VERBATIM; this prereg ADDS rolling-90d correlation, CVaR-optimal weights, 10k bootstrap and the IB1 pool universe)",
+  "status": "BUILD-ONLY / LOCKED (R53/R58): applies only after owner word CONNECT MT5 AND pass-set>0; today pass-set=0, investable universe EMPTY",
+  "honest_refuse": "FULL per-trade ledgers from the device remain PENDING_DEVICE (device down 24h30m+ per IA1-IA5 a681fdb; zero pusher commits since 36fc278). The investable universe is therefore EMPTY and the portfolio rule honest-refuses promotion/recommendation. Everything below is DEMONSTRATION-ONLY methodology on committed data — acceptance of a cluster does NOT promote its members (R25/R45).",
+  "universe": {
+    "demonstration_pools": [
+      "v36k HB4 pools rebuilt deterministically: 15 forward per-trade ledgers (data/forward/trades/*.npz, cols ts_in/net_r) + shadow MOCK pnl curve (R52 label) + 38 v36k HB1 config pools (prereg da87cbc grid, UNCHANGED engine recompute)",
+      "NEW: 86 IB1 config pools from data/battery/v36m_ib1_rows.npz (committed 34dc8de; deterministic 108,755-trade row store of the committed v36m_ib1_results.json) keyed 'ib1:<cfg>'",
+      "labels: all pools DEMONSTRATION-ONLY; forward ledgers carry their v45 not-liveable verdicts; no REAL-DEMO record exists (rc=7 LOCKED)"
+    ],
+    "expected_series": "~139 (54 HB4 + 86 IB1 minus overlap); exact count serialized in results"
+  },
+  "methodology": {
+    "full_window_rho": "pairwise Pearson rho on daily net-R over overlapping days, overlap >= 20 REQUIRED (pairs below excluded verbatim v45); union-find clusters at |rho| >= 0.50",
+    "rolling_90d_rho": "NEW: 90-day rolling window, 30-day step, nan-aware corr matrix per window (series with < 20 obs in window excluded that window); per-pair stats: latest, mean, min, max, n_windows, n_windows_|rho|>=0.5 (persistence); cluster stability reported via per-pair persistence",
+    "weight_schemes": {
+      "equal_risk": "v36k HB4 verbatim",
+      "quarter_Kelly": "f* = mu_d / var_d per member on the cluster union matrix, mu<=0 -> weight 0 (refuses), heat-capped; Kelly VARIANT disclosed as quarter-Kelly (HB4 semantics unchanged)",
+      "risk_parity": "w proportional to 1/sigma (v45 verbatim)",
+      "mean_variance": "lambda=2, long-only cap 0.5, projected gradient 2000 iters (v36k HB4 verbatim)",
+      "cvar95_optimal": "NEW: minimize 95% CVaR of cluster portfolio daily returns on the EMPIRICAL union-day matrix (deterministic, no resampling): subgradient = mean of member daily returns over the worst-5% days; projected gradient ascent on weights, long-only cap 0.5, sum-to-1 projection, 2000 iters, lr 0.05, init equal-weight"
+    },
+    "ruin_budget": "iid daily resampling of the cluster union-day matrix (member daily net-R, 0 where absent), 10,000 MC paths (UPGRADED from HB4's 1000, disclosed), seed 20261219; portfolio daily return = heat * (w @ R_day); DD = max peak-to-trough of additive cumulative path; P(DD >= 15%) < 1% at heat cap else heat halved to 0.5% floor -> below floor = NOT_LIVEABLE (v45 semantics verbatim)",
+    "cvar_report": "NEW: portfolio daily-return CVaR95/CVaR99 (empirical) for every accepted scheme; worst-case single-day and 5-day cumulative from the 10k bootstrap"
+  },
+  "gates": {
+    "cluster_accept": "cluster must contain >= 1 CONFIRMED candidate to be investable — pass-set=0 means ZERO investable clusters (honest refuse stands)",
+    "demonstration_accept": "small clusters may be accepted at halved heat for DEMONSTRATION-ONLY replay (HB4 semantics), labeled DEMONSTRATION-ONLY, never promoted",
+    "fwd_ledger_gate": "forward-ledger members keep their v45 not-liveable verdicts (insufficient_days); never overridden by this analysis"
+  },
+  "determinism": "seed 20261219; pool rebuilds deterministic (UNCHANGED engine, committed preregs); serialized numbers verbatim",
+  "honesty": "no invented ledgers; no REAL-DEMO claims; investable verdicts unchanged (honest refuse); no orders; counters untouched"
+}
