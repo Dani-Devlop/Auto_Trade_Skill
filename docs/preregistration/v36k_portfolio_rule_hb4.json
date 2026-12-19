@@ -1,0 +1,37 @@
+{
+  "schema": "v36k-HB4-portfolio-prereg",
+  "created_utc": "2026-12-19T00:00:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "PHASE 3K (v36): AUTHORIZE PORTFOLIO OPTIMIZATION — corr-adjusted weights + ruin budget + Kelly fraction; LOCKED until CONNECT MT5. KEEP BAR; no fabrication; demo LOCKED.",
+  "commit_before_run": true,
+  "supersedes": "v45.1 GB4 prereg (v45_portfolio_prereg.md) — extends it with Kelly / risk-parity / mean-variance weight schemes and cluster analysis; the v45 ruin-budget rule (P(DD>=15%)<1% at heat, halving to 0.5% floor) is carried VERBATIM (R10)",
+  "universe": {
+    "investable": "CONFIRMED tracks and owner-authorized demo tracks ONLY (pass-set>0). As of this prereg: 0 confirmed -> the investable universe is EMPTY and any weight output for it is structurally NO-POSITION.",
+    "demonstration": "historical candidate pools with timestamps ONLY: 38 HB1 config daily net-R pools (prereg v36k_mining_prereg_hb1.json @ da87cbc, HISTORICAL_HB1_RECOMPUTE) + 15 committed forward per-trade ledgers (data/forward/trades/*.npz v39.1 AF4 format, col0 ts_in col7 net_r) + shadow MOCK fills (R52). All labeled DEMONSTRATION-ONLY / NOT_INVESTABLE.",
+    "excluded": "npz OOS ledgers without timestamps (trackd/tracke) — daily correlation not computable without committed timestamps; disclosed."
+  },
+  "methodology": {
+    "daily_aggregation": "UTC-day sums of net_r (v45 daily_r_track verbatim)",
+    "overlap_rule": "pairwise rho computed only on overlapping days; MIN_OVERLAP_DAYS = 20 (v45 verbatim); below -> no rho (excluded pair)",
+    "correlation": "Pearson on overlapping daily net-R",
+    "clustering": "union-find single-linkage at |rho| >= 0.50 (v45 verbatim)",
+    "heat_caps": { "demo": 0.03, "live": 0.01 },
+    "ruin_budget": "P(portfolio DD >= 15%) < 1% via 1000-sample i.i.d. daily bootstrap at accepted heat; if violated at cap, halve heat to 0.5% floor; below floor -> NOT_LIVEABLE (v45 verbatim)",
+    "weight_schemes": {
+      "equal_risk_v45": "within cluster: w_i = heat_cluster / n_members (v45 verbatim)",
+      "quarter_kelly": "per cluster k: f*_k = mu_d,k / var_d,k on daily net-R (unit: R at 1% risk/trade); applied heat_k = min(0.25 * f*_k, cluster_heat_cap); mu_d,k <= 0 -> 0 (no position; disclosed)",
+      "risk_parity": "within cluster: w_i = (1/sigma_i) / sum_j (1/sigma_j), sigma_i = std of member's daily net-R on overlap-union days; cluster heat = heat_cap / n_clusters",
+      "mean_variance": "per cluster: max mu'w - (lambda/2) w'Sigma w, lambda=2, s.t. w>=0, sum w=1, w_i<=0.5; projected gradient 2000 iters lr 0.05 on overlap-union days; cluster heat = heat_cap / n_clusters"
+    }
+  },
+  "gates": {
+    "investable_universe_nonempty": "portfolio weights are COMPUTED but marked LOCKED_NOT_APPLIED unless (a) owner word CONNECT MT5 given (R53/R58) AND (b) >=1 candidate pass-set>0 exists",
+    "not_liveable_rule": "ruin floor violation at any heat -> not_liveable=true for that universe (v45 verbatim)"
+  },
+  "honesty": {
+    "no_orders": "R1/R52/R53: output is a document + JSON state; no order path; ATS_ALLOW_REAL_ORDERS guard rc=7 kept",
+    "thin_ledger_expectation": "forward ledgers currently hold 0-2 trades each -> expected to FAIL the 20-overlap-day rule; honest disclosure, no invention",
+    "demonstration_labeling": "any weights computed on historical/MOCK series are DEMONSTRATION-ONLY, never summed with forward counters, never applied",
+    "determinism": "seed 20261219 for any bootstrap; formulas fully declared above"
+  }
+}
