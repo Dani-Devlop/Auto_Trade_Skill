@@ -68,7 +68,7 @@ def checks() -> dict:
             "checked_utc": d.get("checked_utc"),
             "canonical_python": d.get("canonical_python"),
             "cells_seen_in_tail": d.get("cells_seen_in_tail"),
-            "cells_composition_ok": d.get("cells_seen_in_tail") == 55,  # 53 pre-3L + 2 Track Z (v313l IE1); selfcheck artifact 2026-12-17 still shows 53 until device redeploy
+            "cells_composition_ok": d.get("cells_seen_in_tail") == 106,  # 53 pre-3L + 2 Track Z (v313l IE1) + 47 Track W (v313l IE3) = 106; selfcheck artifact 2026-12-17 still shows 53 until device redeploy
             "cells_53_ok": d.get("cells_seen_in_tail") == 53,  # legacy pre-3L composition (kept for artifact-lineage clarity)
             "collector_rc": d.get("collector_rc"), "executor_rc": d.get("executor_rc"),
             "fs_degraded": d.get("fs_degraded"),
