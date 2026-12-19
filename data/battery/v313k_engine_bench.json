@@ -1,0 +1,68 @@
+{
+ "schema": "v313k-engine-bench",
+ "generated_utc": "2026-12-19T14:49:44Z",
+ "label": "ENGINEERING-ONLY: no research verdicts, no enqueue, no counters",
+ "protocol": "PHASE 3K (v31) IA5 \u2014 ENGINE BENCHMARK (protocol declared BEFORE measurement).\n\nENGINEERING-ONLY (no research verdicts, no enqueue, no counters):\n  B1 PARSE-LOAD: 21 histdata m15 series (all present symbols).\n     serial v10.load_series  vs  v313k parallel parse (fork, workers=2)\n     vs  v313k warm npy-cache memmap load.\n  B2 REPLAY:    registry scenarios (XAUUSD/EURUSD/USDJPY/AUDJPY, m15, first 40\n     by deterministic id sort). Series/indicators/d1/bias preloaded once.\n     serial loop  vs  parallel_map(workers=2). Parity: metrics dict EXACT equal.\n  B3 GMM-EM:    DiagGMM k=3 (v383j IC1 class, import-safe) on 8 h1 series\n     (IS-split 0.7, standardized). serial vs parallel_map(workers=2).\nTiming: time.perf_counter; 2 repetitions each, BOTH reported verbatim (no\nmin/median selection); machine: nproc=2, 3GB RAM \u2014 honest parallel ceiling ~2x.\nOutput: data/battery/v313k_engine_bench.json (labels: ENGINEERING-ONLY).",
+ "machine": {
+  "nproc": 2,
+  "workers": 2,
+  "timing": "perf_counter seconds; 2 reps reported verbatim; nproc=2"
+ },
+ "b1_parse_load": {
+  "workload": "parse-load 21 m15 series",
+  "serial_v10_s": [
+   3.015,
+   3.088
+  ],
+  "parallel_v10_s": [
+   2.405,
+   2.319
+  ],
+  "v313k_cold_parse_cache_s": [
+   3.155,
+   0.035
+  ],
+  "v313k_warm_memmap_s": [
+   0.035,
+   0.036
+  ],
+  "speedup_parallel_vs_serial": 1.25,
+  "speedup_warm_vs_serial": 86.78,
+  "parity_exact": {
+   "serial_vs_parallel": true,
+   "serial_vs_v313k_cold": true,
+   "serial_vs_v313k_warm": true
+  },
+  "peak_rss_mb_after": 265.9
+ },
+ "b2_replay": {
+  "workload": "replay 40 m15 registry scenarios (4 symbols)",
+  "scenarios_done": 40,
+  "serial_s": [
+   4.058,
+   4.102
+  ],
+  "parallel_s": [
+   2.909,
+   2.945
+  ],
+  "speedup": 1.4,
+  "parity_exact": true
+ },
+ "b3_gmm_em": {
+  "workload": "DiagGMM k=3 EM on 8 h1 series (IS 0.7)",
+  "serial_s": [
+   1.699,
+   1.705
+  ],
+  "parallel_s": [
+   1.272,
+   1.231
+  ],
+  "speedup": 1.34,
+  "parity_exact": true,
+  "n_fit_ok": 8,
+  "skipped": []
+ },
+ "elapsed_total_s": 38.73
+}
