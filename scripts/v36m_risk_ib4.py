@@ -160,19 +160,23 @@ def main() -> int:
         vals = [s.get(k) for s in out["series"] if s.get(k) is not None]
         return max(vals) if vals else None
 
-    worst_s1 = [s["stress"].get("S1_tail_shock_max_dd_pct")
-                for s in out["series"] if s.get("stress")]
+    combined = out["series"] + [
+        {"stress": s.get("stress", {})} for s in z3["series"]]
+    worst_s1 = [s["stress"]["S1_tail_shock_max_dd_pct"]
+                for s in combined if s.get("stress") and
+                s["stress"].get("S1_tail_shock_max_dd_pct") is not None]
     worst_s5 = [s["stress"].get("S5_black_swan_max_dd_pct")
-                for s in out["series"] if s.get("stress") and
+                for s in combined if s.get("stress") and
                 "S5_black_swan_max_dd_pct" in s["stress"]]
     worst_s6 = [s["stress"].get("S6_worst_state_max_dd_pct")
-                for s in out["series"] if s.get("stress") and
+                for s in combined if s.get("stress") and
                 "S6_worst_state_max_dd_pct" in s["stress"]]
     worst_boot = [s["stress"]["S4_bootstrap"]["p_maxdd_ge_15pct"]
-                  for s in out["series"] if s.get("stress") and
+                  for s in combined if s.get("stress") and
                   s["stress"].get("S4_bootstrap")]
     out["risk_gauges"] = {
         "n_series_extended": len(out["series"]),
+        "n_series_total_incl_hb3_carried": len(combined),
         "n_S6_computed": s6_done,
         "worst_S1_tail_shock_dd_pct": round(max(worst_s1), 4) if worst_s1
         else None,
