@@ -1,0 +1,38 @@
+{
+ "schema": "v313k-IA2-microstructure-v2-prereg",
+ "created_utc": "2026-12-19T00:00:00Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "phase": "PHASE 3K (v31) IA2 — MICROSTRUCTURE v2",
+ "owner_words": "IA2 MICROSTRUCTURE v2: funding (taker/OBI persistence + liquidity premia + term-structure slope) on FULL crypto data; pre-reg; gates; enqueue survivors; commit methodology+results. KEEP BAR.",
+ "commit_before_run": true,
+ "research_only_disclosed_up_front": "crypto is NOT wired to the battery engine (v10 engine stores are FX/metals/indices/oil); NO enqueue can happen from this study under any outcome — same disclosure as v383j IC2 (taker persistence) whose committed results (e8e3fed) are carried VERBATIM and NOT re-run here",
+ "methodology_lineage": "extends v383j IC2 VERBATIM where reused: acf(), signflip_p (1000 shuffles), bh_fdr, seed 20261219, cost hurdle 2x5bp concept; NEW blocks below are pre-declared BEFORE any run",
+ "new_in_v2": {
+  "liquidity_premia_block": "funding level vs Amihud illiquidity proxy. Amihud illiq = mean over 5m bars of (|ret_5m_bps| / coin_volume) per weekly UTC bucket (units: bps per coin-volume unit, disclosed as a PROXY — true depth-of-book data not in local stores). Trials L1/L2: BTCUSDT, ETHUSDT; overlap window 2024-10..2025-12 (funding starts 2024-10-02); weekly buckets with both series present; Spearman rho + sign-flip permutation p (1000, seed 20261219); pre-declared gate |rho| >= 0.25",
+  "term_structure_slope_block": "TRUE multi-tenor futures curve data NOT in local stores (funding_history_v10.json = single 8h perp tenor per symbol) — disclosed; pre-declared PROXY: funding ACF decay profile. slope = OLS of log(ACF) on lag over lags 1..24 where ACF>0 (negative slope = mean-reverting persistence decay); CI via moving-block bootstrap (block 90 obs = 30 days, 1000 reps, seed 20261219); trials T1..T10 = the 10 funding symbols; trial rejects iff 95% CI excludes 0 AND slope < 0; half-life (first lag with ACF < 0.5, lags 1..72) reported DESCRIPTIVE for all 10 (no gate)",
+  "why_these_gates": "|rho|>=0.25 declared pre-hoc as the smallest correlation this study would act on; slope-decay rejection declared pre-hoc; NOTHING is tuned post-hoc; BH-FDR q=0.10 over ALL 12 gated trials family-wide"
+ },
+ "trials": {
+  "liquidity_premia": ["L1 BTCUSDT weekly funding-vs-Amihud", "L2 ETHUSDT weekly funding-vs-Amihud"],
+  "term_structure_slope": ["T1 BTCUSDT", "T2 ETHUSDT", "T3 SOLUSDT", "T4 BNBUSDT", "T5 XRPUSDT", "T6 ADAUSDT", "T7 DOGEUSDT", "T8 LINKUSDT", "T9 AVAXUSDT", "T10 DOTUSDT"]
+ },
+ "disclosure": {
+  "N_gated_trials": 12,
+  "N_descriptive_outputs": "10 half-life + 10 ACF(1..72) profiles (no gate, descriptive)",
+  "taker_data": "data/altdata/taker 2024-01..2025-12 (49 files incl manifest_sha.json) — FULL local window",
+  "funding_data": "data/universe/funding_history_v10.json 10 USDT-perp symbols 2024-10-02..2026-12-11 (device collector); liquidity overlap restricted to 2024-10..2025-12 (taker window end)",
+  "no_enqueue": "crypto not wired to the engine; enqueue survivors impossible; this prereg declares NO enqueue path",
+  "bars_lowering": "NONE — new blocks have their own pre-declared gates; IC2 carried results unchanged"
+ },
+ "gates": {
+  "seed": 20261219,
+  "n_shuffles": 1000,
+  "bh_fdr_q": 0.10,
+  "liquidity_rho_min_abs": 0.25,
+  "slope_reject": "95% moving-block-bootstrap CI excludes 0 AND slope < 0"
+ },
+ "outputs": {
+  "results": "data/battery/v313k_ia2_micro.json",
+  "checkpoint": "docs/bridge/v31_checkpoints/3K_IA2_microstructure_v2.md"
+ }
+}
