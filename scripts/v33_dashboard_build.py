@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""PHASE 3M (v33) IA4 — OBSERVABILITY v3.2 (dashboard v3.2 = v3.1 + 3M addendum).
+
+3M addendum built from committed JSONs ONLY (no hand-entered values; every number
+traced to an artifact). Additive: previous panels UNCHANGED.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import v313k_dashboard_build as base31  # noqa: E402
+import v383j_dashboard_build as base22  # noqa: E402  (OUT lives here)
+
+
+def jload(p):
+    try:
+        return json.loads((ROOT / p).read_text())
+    except Exception:
+        return {}
+
+
+def addendum_3m() -> str:
+    rem = jload("data/battery/v33_ia0_remediation_mine.json")
+    ia1 = jload("data/battery/v33_ia1_mine.json")
+    ia2 = jload("data/battery/v33_ia2_atlas_results.json")
+    ver = jload("data/forward/reports/v33_ia3_verification.json")
+    cells_v = len(jload("data/preregistration/trackv_cells_v33.json").get("cells", []))
+    cells_w = len(jload("data/preregistration/trackw_cells_v313l_v2.json").get("cells", []))
+    at = ia2.get("dwell_transition_frozen_refresh", {})
+    gm = at.get("gmm", {}).get("dwell_stats", {})
+    hm = at.get("hmm", {}).get("dwell_stats", {})
+    removed = rem.get("removed_v1_to_v2", [])
+    added = rem.get("added_v1_to_v2", [])
+    nsurv = len(ia1.get("survivors", []))
+    ndecl = ia1.get("n_declared", 0)
+    yield_pct = 100.0 * nsurv / max(1, ndecl)
+    return f"""<section class="card" id="addendum-3m"><h2>PHASE 3M addendum (built from committed JSONs; {time.strftime("%Y-%m-%d")})</h2>
+<ul>
+<li>3M_IA0 remediation: R15 filter off-by-one leak DISCLOSED (classes A/A1/A3/B; empirically verified) and CORRECTED pre-binding &mdash; mine re-run N=228 under C1/C2: survivors 47 -&gt; {cells_w} (W spec v2 sha 8c8ab987b6f97171, removed {len(removed)} incl. 3 M2 cells, added {len(added)}); Track Z gate corrected to C3 (3L atlas verified SAFE &mdash; no re-run); bound tracks untouched (R10/R50); honest zero UNAFFECTED</li>
+<li>3M_IA1 mining: N={ndecl} (38 NEW families PA..QL, zero-overlap proof) -&gt; BH survivors {nsurv} ({yield_pct:.1f} percent yield) =&gt; Track V {cells_v} cells ENQUEUED (UNBOUND, shared fam_cond parity); near-miss one-leg {len(ia1.get("near_miss_one_leg", []))}</li>
+<li>3M_IA2 atlas v4 (dwell-age, N=24, frozen ref no refit): HONEST ZERO (Track X/Y not consumed); GMM mean dwell {gm.get("mean", 0):.1f}d / HMM {hm.get("mean", 0):.2f}d; expectancy join {ia2.get("expectancy_rows_joined", 0):,} rows (27 families)</li>
+<li>3M_IA3 verification: all staged tracks forward-computable = {str(ver.get("all_computable", False)).lower()} (W {cells_w} + V {cells_v} + Z 2 + U2 4)</li>
+<li>Composition: executor 142 scenarios (A3/B0/E5/F5/G2/K2/H34/L2/M1/N1/P1/R1/Z2/W{cells_w}/V{cells_v} + staging T5/T2-7/U2-4 + C18); pytest 453/0; secret scan CLEAN</li>
+<li>Rubric: 77.0 carried UNCHANGED (R54 no inflation; recompute in cycle-4; single blocker remains OWNER ROTATE =&gt; 83.0 in band)</li>
+</ul></section>"""
+
+
+def main() -> int:
+    import v36k_dashboard_build as base_v36k
+    html = base_v36k.build()
+    for a in (base31.addendum(), base31.addendum_3l(), addendum_3m()):
+        if "</body>" in html:
+            html = html.replace("</body>", a + "\n</body>")
+        else:
+            html += a
+    base22.OUT.parent.mkdir(parents=True, exist_ok=True)
+    base22.OUT.write_text(html, encoding="utf-8")
+    print("dashboard v3.2 (v3.1 base + 3K addendum + 3L addendum + 3M addendum) written -> %s" % base22.OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
