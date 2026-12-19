@@ -345,6 +345,30 @@ TRACK_V_FWD_START = (calendar.timegm(time.strptime(TRACK_V_FORWARD_START_UTC, "%
 _TRACK_V_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
 _TRACK_V_IDS_SET = set(TRACK_V_IDS)
 
+# v33 IB1 ENQUEUE TRACK X (owner word AUTHORIZE MICROSTRUCTURE V4; terms per
+# docs/preregistration/v33_micro_prereg_ib1.json sha-logged 49fc4fb, committed BEFORE
+# run R13). Crypto BTCUSDT/ETHUSDT h1 registry bases x 5 device-computable
+# microstructure filter families, N=240 eligible + BH-FDR alpha 0.05 => 2 survivors
+# (MC funding-bottom-tercile on ONE strategy lineage: BTCUSDT h1
+# atr_trail_trend__p1__R3__short, ids V10-000611/V10-000612 differ ONLY in
+# intel_gate - ONE lineage staged as 2 cells, disclosed verbatim, no inflation).
+# Taker/OBI families RESEARCH-ONLY (device stores carry NO taker columns - NEVER
+# staged). Filter: last 8h funding observation at/before entry (predetermined, no
+# lookahead) in the BOTTOM tercile of its trailing-90-obs window - computable from
+# data/universe/funding_history_v10.json which SHIPS in-repo (already used by the
+# cost engine). Own forward_start UNBOUND (lesson-26). Never retroactive; never
+# summed with the historical 8,125,655 replays; per-cell n>=30 verdict gate + FULL
+# B6 + C3 PBO-aware + R14 rider UNCHANGED.
+_TRACK_X_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackx_cells_v33.json"
+_TRACK_X_SPEC = json.loads(_TRACK_X_SPEC_PATH.read_text())
+TRACK_X_IDS = [c["id"] for c in _TRACK_X_SPEC["cells"]]
+TRACK_X_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
+                      for c in _TRACK_X_SPEC["cells"]}
+TRACK_X_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
+TRACK_X_FWD_START = (calendar.timegm(time.strptime(TRACK_X_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_X_FORWARD_START_UTC else None)
+_TRACK_X_IDS_SET = set(TRACK_X_IDS)
+
 # v41.1 CA1 ENQUEUE TRACK T (owner word ENQUEUE TRACK T, 2026-12-18; terms per
 # data/preregistration/v40_track_st_queue.json = the 12 gate+BH survivors of the
 # FROZEN pre-registration v40_ba1_prereg.json sha16 6f1a1100fe92c601, committed
@@ -533,6 +557,8 @@ def _v45_shadow_track(scen: dict, meta: dict) -> str:
         return "track_w"
     if sid in _TRACK_V_IDS_SET:
         return "track_v"
+    if sid in _TRACK_X_IDS_SET:
+        return "track_x"
     if sid in meta.get("track_t", []):
         return "track_t"
     if sid in meta.get("track_t2", []):
@@ -1272,6 +1298,32 @@ def _track_v_keep(cell: dict, sym: str, ts: int, side: int):
     return cc.fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
 
 
+def _track_x_keep(cell: dict, sym: str, ts: int, side: int, ce: "vb.CostEngine"):
+    """v33 IB1 FROZEN entry filter (funding-state microstructure, R15):
+    MC/bot = the last 8h funding observation at/before entry ts (predetermined at
+    period start - no lookahead) is in the BOTTOM tercile of its trailing-90-obs
+    window. Funding source = data/universe/funding_history_v10.json (ships in-repo;
+    the cost engine already loads it - device-computable, R45). Returns
+    True/False/None; None = funding unavailable -> entry DROPPED (conservative).
+    Parity-tested vs the mining run."""
+    if cell["tag"] != "MC" or cell["k"] != "bot":
+        return None  # unknown filter -> drop (fail-closed, disclosed)
+    f = ce.funding.get(sym)
+    if not f:
+        return None
+    fts, rs = f
+    j = int(np.searchsorted(fts, ts, side="right")) - 1
+    if j < 0:
+        return None
+    lo = max(0, j - 89)
+    win = np.asarray(rs[lo: j + 1], dtype=np.float64)
+    if len(win) < 30:
+        return None
+    rate = float(rs[j])
+    pct = float((win < rate).mean())
+    return bool(pct <= 1.0 / 3.0)
+
+
 def _w_ret_cond(series, ts, k, side, dur=3600):
     """C1-corrected (3M IA0): ret over bars fully CLOSED at ts (open-stamped series)."""
     if series is None:
@@ -1451,6 +1503,25 @@ def _track_v_scenarios() -> list[dict]:
     return out
 
 
+def _track_x_scenarios() -> list[dict]:
+    """v33 IB1: Track X cells = registry base scenario copied VERBATIM with ONLY the
+    id changed (Track V/W pattern); the FROZEN funding-state entry filter is applied
+    in the cycle loop. Missing base = cell SKIPPED and logged verbatim."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_X_IDS:
+        cell = TRACK_X_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK X base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
 def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     """One attribution per scenario, precedence A > C (no double-count).
     v38 AD1 RETIRE B (owner word 2026-12-18): Track B selection REMOVED from
@@ -1461,7 +1532,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-                       "track_z": [], "track_w": [], "track_v": [], "track_t": [], "track_t2": [],
+                       "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_t": [], "track_t2": [],
                        "track_u2": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
@@ -1526,6 +1597,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_z in _track_z_scenarios():  # v313l IE1 (own forward_start; own counters)
         if scen_z["id"] not in seen:
             scens.append(scen_z); meta["track_z"].append(scen_z["id"]); seen.add(scen_z["id"])
+    for scen_x in _track_x_scenarios():  # v33 IB1 (own forward_start; own counters)
+        if scen_x["id"] not in seen:
+            scens.append(scen_x); meta["track_x"].append(scen_x["id"]); seen.add(scen_x["id"])
     for scen_v in _track_v_scenarios():  # v33 IA1 (own forward_start; own counters)
         if scen_v["id"] not in seen:
             scens.append(scen_v); meta["track_v"].append(scen_v["id"]); seen.add(scen_v["id"])
@@ -1680,13 +1754,13 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
            len(meta["track_n"]), len(meta.get("track_p", [])), len(meta.get("track_r", [])),
-           len(meta.get("track_z", [])), len(meta.get("track_w", [])), len(meta.get("track_v", [])),
+           len(meta.get("track_z", [])), len(meta.get("track_w", [])), len(meta.get("track_v", [])), len(meta.get("track_x", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -1696,7 +1770,7 @@ def main() -> int:
            TRACK_P_FORWARD_START_UTC or "UNBOUND", TRACK_R_FORWARD_START_UTC or "UNBOUND",
            TRACK_Z_FORWARD_START_UTC or "UNBOUND",
            TRACK_W_FORWARD_START_UTC or "UNBOUND",
-           TRACK_V_FORWARD_START_UTC or "UNBOUND",
+           TRACK_V_FORWARD_START_UTC or "UNBOUND", TRACK_X_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
@@ -1720,6 +1794,7 @@ def main() -> int:
     track_z_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track Z ledger, v313l IE1)
     track_w_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track W ledger, v313l IE3)
     track_v_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track V ledger, v33 IA1)
+    track_x_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track X ledger, v33 IB1)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
     track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
     track_u2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track U2 ledger, v38 3J IB3)
@@ -1989,6 +2064,27 @@ def main() -> int:
             trades = kept
             v_fwd_trades = len(trades)
             track_v_fwd[scen["id"]] = v_fwd_trades
+        x_bound_row = None
+        if scen["id"] in _TRACK_X_IDS_SET:  # v33 IB1: bound Track X to OWN forward_start
+            if TRACK_X_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                x_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_X_FWD_START]
+                x_bound_row = True
+            x_raw_fwd = len(trades)
+            # FROZEN funding-state entry filter (v33 IB1 microstructure survivor, R15):
+            # truthiness pattern (np.bool_ lesson carried); None = unavailable -> dropped
+            cell_x = TRACK_X_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_x_keep(cell_x, scen["symbol"], t[0],
+                                  1 if t[1] == 1 else -1, ce)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            x_fwd_trades = len(trades)
+            track_x_fwd[scen["id"]] = x_fwd_trades
         t_bound_row = None
         if scen["id"] in TRACK_T_IDS:  # v41.1 CA1: bound Track T to OWN forward_start
             if TRACK_T_FWD_START is None:
@@ -2121,6 +2217,16 @@ def main() -> int:
                                    % (cell_v["tag"], cell_v["k"] or "x"))
             m["trades_forward_since_bind"] = v_fwd_trades
             m["trades_forward_raw_pre_filter"] = v_raw_fwd
+        if scen["id"] in _TRACK_X_IDS_SET:
+            m["track_x_bound"] = x_bound_row
+            m["track_x_forward_start_utc"] = TRACK_X_FORWARD_START_UTC or None
+            m["track_x_filter"] = ("v33 IB1 microstructure funding-state filter %s/%s "
+                                   "frozen (trackx_cells_v33.json sha16 eb83f02dc71769c5; "
+                                   "last 8h funding obs at/before entry in bottom tercile "
+                                   "of trailing-90 window; funding file ships in-repo)"
+                                   % (cell_x["tag"], cell_x["k"]))
+            m["trades_forward_since_bind"] = x_fwd_trades
+            m["trades_forward_raw_pre_filter"] = x_raw_fwd
         if scen["id"] in TRACK_T_IDS:
             cell_t = TRACK_T_CELL_BY_ID[scen["id"]]
             m["track_t_bound"] = t_bound_row
@@ -2387,6 +2493,21 @@ def main() -> int:
                            "gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own "
                            "forward_start UNBOUND until first post-patch cycle observed "
                            "verbatim (lesson-26); never summed with historical 8,125,655")
+    out["track_x_trades_forward"] = int(sum(track_x_fwd.values()))
+    out["track_x_cells_forward"] = dict(track_x_fwd)
+    out["track_x_bound_utc"] = TRACK_X_FORWARD_START_UTC or None
+    out["track_x_note"] = ("Track X cells (v33 IB1 ENQUEUE, owner word AUTHORIZE "
+                           "MICROSTRUCTURE V4, prereg 49fc4fb, N=240 eligible + BH "
+                           "alpha 0.05): 2 survivors = ONE strategy lineage (BTCUSDT h1 "
+                           "atr_trail_trend__p1__R3__short; base is a LOSING short "
+                           "PF 0.95 -> filtered PF 1.84 = conditioning value, not base "
+                           "edge; ids 000611/000612 differ ONLY in intel_gate - "
+                           "disclosed, no inflation); taker/OBI families RESEARCH-ONLY "
+                           "(device stores carry no taker columns); entry-side only "
+                           "(R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware "
+                           "+ R14 rider UNCHANGED; own forward_start UNBOUND until "
+                           "first post-patch cycle observed verbatim (lesson-26); never "
+                           "summed with historical 8,125,655")
     out["track_t_trades_forward"] = int(sum(track_t_fwd.values()))
     out["track_t_cells_forward"] = dict(track_t_fwd)
     out["track_t_bound_utc"] = TRACK_T_FORWARD_START_UTC or None

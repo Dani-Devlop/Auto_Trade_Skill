@@ -45,7 +45,9 @@ def addendum_3m() -> str:
 <li>3M_IA1 mining: N={ndecl} (38 NEW families PA..QL, zero-overlap proof) -&gt; BH survivors {nsurv} ({yield_pct:.1f} percent yield) =&gt; Track V {cells_v} cells ENQUEUED (UNBOUND, shared fam_cond parity); near-miss one-leg {len(ia1.get("near_miss_one_leg", []))}</li>
 <li>3M_IA2 atlas v4 (dwell-age, N=24, frozen ref no refit): HONEST ZERO (Track X/Y not consumed); GMM mean dwell {gm.get("mean", 0):.1f}d / HMM {hm.get("mean", 0):.2f}d; expectancy join {ia2.get("expectancy_rows_joined", 0):,} rows (27 families)</li>
 <li>3M_IA3 verification: all staged tracks forward-computable = {str(ver.get("all_computable", False)).lower()} (W {cells_w} + V {cells_v} + Z 2 + U2 4)</li>
-<li>Composition: executor 142 scenarios (A3/B0/E5/F5/G2/K2/H34/L2/M1/N1/P1/R1/Z2/W{cells_w}/V{cells_v} + staging T5/T2-7/U2-4 + C18); pytest 453/0; secret scan CLEAN</li>
+<li>3M_IB1 microstructure v4: crypto BTC/ETH h1 bases (loader-gap amendment disclosed) x 5 device-computable families N=240 + BH =&gt; 2 survivors =&gt; Track X 2 cells ENQUEUED (ONE lineage: funding-bottom-tercile flips a LOSING BTC short PF 0.95 to 1.84 = conditioning value; taker/OBI families RESEARCH-ONLY - device stores carry no taker columns); near-miss 5</li>
+<li>3M_IB2 risk v4 (descriptive): universe exp_R -0.0334, VaR99 4.03R / CVaR99 6.76R (self-catch sign fix disclosed); S_regime_shift drops best GMM state; S_corr_break = theoretical simultaneous-position bound (guard disclosed, single-pos equivalent committed); black-swan x2 shock; 15 forward ledgers CI-ruled</li>
+<li>Composition: executor 144 scenarios (A3/B0/E5/F5/G2/K2/H34/L2/M1/N1/P1/R1/Z2/W{cells_w}/V{cells_v}/X2 + staging T5/T2-7/U2-4 + C18); pytest 458/0; secret scan CLEAN</li>
 <li>Rubric: 77.0 carried UNCHANGED (R54 no inflation; recompute in cycle-4; single blocker remains OWNER ROTATE =&gt; 83.0 in band)</li>
 </ul></section>"""
 

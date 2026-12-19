@@ -1,0 +1,85 @@
+"""PHASE 3M (v33) 3M_IB1 — TRACK X ENQUEUE TESTS (spec frozen / 2 cells / executor-filter
+parity vs the mining run / verbatim base / fail-closed / composition)."""
+import hashlib
+import json
+import pathlib
+import sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import v14_executor as ex  # noqa: E402
+import v39_registry_sync as sync  # noqa: E402
+import v10_battery as vb  # noqa: E402
+
+SPEC = ROOT / "data" / "preregistration" / "trackx_cells_v33.json"
+MINE = ROOT / "data" / "battery" / "v33_ib1_micro.json"
+
+
+def test_spec_frozen():
+    assert SPEC.exists()
+    assert hashlib.sha256(SPEC.read_bytes()).hexdigest()[:16] == "eb83f02dc71769c5"
+    spec = json.loads(SPEC.read_text())
+    assert spec["n_declared"] == 240 and spec["n_survivors"] == 2
+    assert len(ex.TRACK_X_IDS) == 2
+    assert ex.TRACK_X_FWD_START is None  # UNBOUND (lesson-26) at staging
+    assert ex._TRACK_X_SPEC_PATH.resolve() == SPEC.resolve()
+
+
+def test_x_cells_verbatim_registry_base():
+    reg = {s["id"]: s for s in vb.load_registry()}
+    scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
+    assert len(scens) == 144  # 142 + 2 Track X (composition pin, 3M IB1 R44)
+    for cid, cell in ex.TRACK_X_CELL_BY_ID.items():
+        base = {k: v for k, v in reg[cell["sid"]].items() if k != "id"}
+        x = {k: v for k, v in scens[cid].items() if k != "id"}
+        assert base == x, "%s not verbatim vs registry base %s" % (cid, cell["sid"])
+
+
+def test_executor_filter_parity_vs_miner():
+    """FULL parity proof: for each survivor cell, recompute the MC/bot keep mask via
+    the EXECUTOR predicate path on the SAME engine rows and assert n + pf match the
+    mining run EXACTLY."""
+    spec = json.loads(SPEC.read_text())
+    mine_id_by_cid = {c["id"]: c["mine_id"] for c in spec["cells"]}
+    mine = {r["id"]: r for r in json.loads(MINE.read_text())["results_eligible"]}
+    import v35_ab1_walkforward as ab1
+    import v33_micro_ib1 as mi
+    vb.load_series = mi.load_series_singlefile  # amendment-1 loader (BTCUSDT single-file)
+    ce = vb.CostEngine()
+    # battery-CLI-verbatim FUND_P90 init (registered FGATE semantics; miner did the same)
+    for sym_, d_ in ce.funding.items():
+        import numpy as _np
+        vb.FUND_P90[sym_] = float(_np.percentile(_np.abs(d_[1]), 90)) if len(d_[1]) else 0.0
+    ce = vb.CostEngine()
+    checked = 0
+    for cid, cell in ex.TRACK_X_CELL_BY_ID.items():
+        oos = [r for r in ab1.registry_rows(cell["sid"]) if r[13] == 1]
+        kept = []
+        for r in oos:
+            v = ex._track_x_keep(cell, "BTCUSDT", r[0], 1 if r[1] == 1 else -1, ce)
+            if bool(v) is True:
+                kept.append(r)
+        exp = mine[mine_id_by_cid[cid]]["legs"]["filt_oos"]
+        assert len(kept) == exp["n"], "%s keep-count drift %d != %s" % (cid, len(kept), exp["n"])
+        if kept:
+            m = __import__("v27_b1_tracke_gate").pool_metrics(kept)
+            assert m["pf"] == exp["pf"], "%s pf drift %s != %s" % (cid, m["pf"], exp["pf"])
+        checked += 1
+    assert checked == 2, "parity coverage too low: %d" % checked
+
+
+def test_x_unbound_and_failclosed(tmp_path, monkeypatch):
+    assert ex.TRACK_X_FWD_START is None  # UNBOUND (lesson-26)
+    ce = vb.CostEngine()
+    cell = ex.TRACK_X_CELL_BY_ID[ex.TRACK_X_IDS[0]]
+    assert ex._track_x_keep(cell, "BTCUSDT", 0, -1, ce) is None  # pre-series -> dropped
+    assert ex._track_x_keep({"tag": "XX", "k": "yy"}, "BTCUSDT", 1797094434, -1, ce) is None
+
+
+def test_attribution_and_composition():
+    meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
+    assert ex._v45_shadow_track({"id": ex.TRACK_X_IDS[0]}, meta) == "track_x"
+    assert sync.EXPECTED.get("track_x") == 2 and sync.EXPECTED_TOTAL == 128  # 126 + 2 Track X (v33 IB1)

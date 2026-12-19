@@ -13,7 +13,7 @@ th{background:#f6f6f6}
 .footer{margin-top:2rem;font-size:.8rem;color:#555;border-top:1px solid #ddd;padding-top:.5rem}
 </style></head><body>
 <h1>Auto_Trade_Skill — owner dashboard v2.1 (PHASE 3K v36k)</h1>
-<p class="muted">generated_utc 2026-12-19T17:46:26Z | branch main | source=GitHub | supersedes v45.1 dashboard</p>
+<p class="muted">generated_utc 2026-12-19T18:00:15Z | branch main | source=GitHub | supersedes v45.1 dashboard</p>
 <div class="banner"><b>STATUS: pass-set=0 — NO demo or live orders have ever been
 placed (R1). Shadow-demo is simulated fills only (R52). forward_demo_trades=0.
 Historical 8125655 replays NEVER summed with forward counters (never_summed).
@@ -57,7 +57,7 @@ refusal paths executed live | demo activation still LOCKED (R49)</p>
 <tr><td>infra durable+supervised (rebuild deployed+verified)</td><td>10</td><td>40%</td><td>40%</td><td class='muted'>OWNER DEPLOY of rebuild + GA0 post-rebuild verify (GB8 runbook 10 assertions)</td></tr><tr><td>data-integrity+regression</td><td>10</td><td>80%</td><td>90%</td><td class='muted'>device-side selfcheck run on rebuilt container (GB8)</td></tr><tr><td>candidate-surface (&gt;=8 genuine-edge enqueued)</td><td>15</td><td>100%</td><td>100%</td><td class='muted'>none</td></tr><tr><td>forward-evidence pipeline (accrual+sequential+auto-fire+gate-actions)</td><td>15</td><td>80%</td><td>80%</td><td class='muted'>post-rebuild soak + device verify of children incl audit child</td></tr><tr><td>promotion pipeline (auto-dossier+proposal)</td><td>10</td><td>80%</td><td>80%</td><td class='muted'>first live confirm event on device</td></tr><tr><td>demo-execution proven (shadow track record)</td><td>15</td><td>33%</td><td>40%</td><td class='muted'>REAL-DEMO sustained record (&gt;=24h or &gt;=50 signals on REAL broker demo quotes) — device run after rebuild deploy</td></tr><tr><td>live-readiness package (risk/capital/kill/recon/DR/monitor/runbooks)</td><td>15</td><td>80%</td><td>80%</td><td class='muted'>device fire-drill (GB8)</td></tr><tr><td>owner product (dashboard+briefs+audit)</td><td>10</td><td>80%</td><td>90%</td><td class='muted'>device-side dashboard refresh wiring (regenerate on deploy); playbook v6 (lands at HB9 this cycle)</td></tr></table>
 
 <h2>Audit trail tail (HB7 — signed entries)</h2>
-<ul><li>2026-12-19T15:59:29Z | 3L_IA0_rotate | 3L IA0 ROTATE NOW owner-authorized: runbook + device-recovery verify h</li><li>2026-12-19T16:04:45Z | 3L_IE4_risk | 3L IE4 advanced risk v3 run: prereg 956daef committed BEFORE run R13; </li><li>2026-12-19T16:20:17Z | 3L_IE1_regime | 3L IE1 regime atlas v3 run + Track Z enqueue: prereg 13f14a6+c21b26b B</li><li>2026-12-19T16:36:01Z | 3L_IE3_mining | 3L IE3 mining continuation run + Track W enqueue: prereg 9076012 + ame</li><li>2026-12-19T16:37:56Z | 3L_ID1_rubric_production | 3L IE2 portfolio re-verify (refuse stands) + ID1 rubric recompute (77.</li><li>2026-12-19T16:40:25Z | FINAL_cycle1_stop_3L | 3L cycle-1 FINAL closure: all missions IA0-IF2 delivered (device-gated</li></ul>
+<ul><li>2026-12-19T16:04:45Z | 3L_IE4_risk | 3L IE4 advanced risk v3 run: prereg 956daef committed BEFORE run R13; </li><li>2026-12-19T16:20:17Z | 3L_IE1_regime | 3L IE1 regime atlas v3 run + Track Z enqueue: prereg 13f14a6+c21b26b B</li><li>2026-12-19T16:36:01Z | 3L_IE3_mining | 3L IE3 mining continuation run + Track W enqueue: prereg 9076012 + ame</li><li>2026-12-19T16:37:56Z | 3L_ID1_rubric_production | 3L IE2 portfolio re-verify (refuse stands) + ID1 rubric recompute (77.</li><li>2026-12-19T16:40:25Z | FINAL_cycle1_stop_3L | 3L cycle-1 FINAL closure: all missions IA0-IF2 delivered (device-gated</li><li>2026-12-19T17:47:11Z | 3M_IA4_cycle1_close | 3M cycle-1 close: IA0 remediation (47-&gt;37 W v2 + Z C3, prereg-before-r</li></ul>
 
 <h2>Owner words currently authorized (PHASE 3K v36k)</h2>
 <p>KEEP BAR ; AUTHORIZE MASSIVE EXPANSION ; AUTHORIZE PARALLEL SCALE ;
@@ -85,7 +85,9 @@ regenerate on device after the rebuild deploy for live numbers.</div>
 <li>3M_IA1 mining: N=606 (38 NEW families PA..QL, zero-overlap proof) -&gt; BH survivors 46 (7.6 percent yield) =&gt; Track V 46 cells ENQUEUED (UNBOUND, shared fam_cond parity); near-miss one-leg 98</li>
 <li>3M_IA2 atlas v4 (dwell-age, N=24, frozen ref no refit): HONEST ZERO (Track X/Y not consumed); GMM mean dwell 15.6d / HMM 2.49d; expectancy join 591,793 rows (27 families)</li>
 <li>3M_IA3 verification: all staged tracks forward-computable = true (W 37 + V 46 + Z 2 + U2 4)</li>
-<li>Composition: executor 142 scenarios (A3/B0/E5/F5/G2/K2/H34/L2/M1/N1/P1/R1/Z2/W37/V46 + staging T5/T2-7/U2-4 + C18); pytest 453/0; secret scan CLEAN</li>
+<li>3M_IB1 microstructure v4: crypto BTC/ETH h1 bases (loader-gap amendment disclosed) x 5 device-computable families N=240 + BH =&gt; 2 survivors =&gt; Track X 2 cells ENQUEUED (ONE lineage: funding-bottom-tercile flips a LOSING BTC short PF 0.95 to 1.84 = conditioning value; taker/OBI families RESEARCH-ONLY - device stores carry no taker columns); near-miss 5</li>
+<li>3M_IB2 risk v4 (descriptive): universe exp_R -0.0334, VaR99 4.03R / CVaR99 6.76R (self-catch sign fix disclosed); S_regime_shift drops best GMM state; S_corr_break = theoretical simultaneous-position bound (guard disclosed, single-pos equivalent committed); black-swan x2 shock; 15 forward ledgers CI-ruled</li>
+<li>Composition: executor 144 scenarios (A3/B0/E5/F5/G2/K2/H34/L2/M1/N1/P1/R1/Z2/W37/V46/X2 + staging T5/T2-7/U2-4 + C18); pytest 458/0; secret scan CLEAN</li>
 <li>Rubric: 77.0 carried UNCHANGED (R54 no inflation; recompute in cycle-4; single blocker remains OWNER ROTATE =&gt; 83.0 in band)</li>
 </ul></section>
 </body></html>
