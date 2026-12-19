@@ -1,0 +1,33 @@
+{
+  "schema": "v33-remediation-prereg",
+  "phase": "3M (v33) 3M_IA0",
+  "created_utc": "2026-12-19T17:30:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "PHASE 3M (v33): KEEP BAR ; AUTHORIZE 4-CYCLE DEEP RESEARCH ; AUTHORIZE MINING N=500+ ; AUTHORIZE REGIME ATLAS V4 ; AUTHORIZE MICROSTRUCTURE V4 ; AUTHORIZE PORTFOLIO UNLOCK ; AUTHORIZE RISK MODELING V4 ; AUTHORIZE PRODUCTION-READY ; TARGET 80-85% RUBRIC",
+  "commit_before_run": true,
+  "r13_note": "Committed BEFORE any remediation computation (R13). Findings + plan disclosed in docs/bridge/v33_checkpoints/3M_00_phase_open.md (commit e4f719b). No gate/seed/N movement (R10): gate thresholds, seeds, IS/OOS split, BH alpha all IDENTICAL to the 3L runs being corrected; ONLY the feature-completion convention changes, to the convention forward execution actually realizes.",
+  "corrected_conventions": {
+    "C1_completed_bar_index": "For a series with open-time stamps `stamps` and bar duration D (h1=3600, h4=14400, d1=86400), the feature index usable at entry instant T is idx = searchsorted(stamps, T - D + 1, side='right') - 1 — i.e. exactly the bars whose CLOSE time (stamp + D - 1) <= T. Reason: bars are OPEN-stamped (verified: XAUUSD h1 13:00 OHLC == m15 [13:00,14:00) aggregate exact; d1 stamp day-D 00:00 contains day-D OHLC exact), so searchsorted-right-1 selects the INCOMPLETE bar containing T (leak).",
+    "C2_bias_at_entry": "d1 bias for a signal bar i = bias of the last COMPLETED d1 day at the ENTRY instant: idx = C1(d1.stamps, s.ts[i+1]) — the d1 bar whose close time <= the entry bar's open. For intraday trading TFs this is the PRIOR day (matches device forward reality where the live d1 day is partial); for d1-TF strategies the signal day itself is completed before the next-day entry and is correctly included.",
+    "C3_track_z_ref_state": "Track Z executor gate: reference GMM state = state of the last d1 day whose CLOSE time <= entry ts (C1 on the pinned-params reference series). This matches the 3L atlas semantics EXACTLY (atlas gates signal bar day-D by day-D state; entry at D+1 00:00 when day-D is completed) and is computable identically on device from the live completed-bar store."
+  },
+  "scope": {
+    "S1_mine_rerun": "Re-run the 3L IE3 mining grid N=228 (6 bases x 16 families x ks, prereg v313l_mining_prereg_ie3.json sha-verified UNCHANGED) with C1 on ALL entry-side filters and C2-corrected base rows for the ONE bias-d1 base V10-005713 (rows regenerated via the same engine path with bias-at-entry; the 5 bias=any bases use ab1.registry_rows UNCHANGED). Gates VERBATIM v36/v39 (filt.n>=50, pf>=1.5 AND >=1.2*base, dd<=15, cost2x pf>=1.5 expR>0, shuffle.pf<filt.pf, p_t<=0.05), shuffle seed 1234, IS 0.75, BH-FDR alpha 0.05 across ALL 228 with corrected p-values. Output: data/battery/v33_ia0_remediation_mine.json.",
+    "S2_atlas_analysis_no_rerun": "REFINEMENT vs the 3M_00 plan, disclosed: the 3L IE1 atlas SCRIPT is verified SAFE by analysis — it gates each SIGNAL bar (day D) by the reference state of day D, and entries occur at day D+1 00:00 when day-D is completed (state known at entry, no future info). NO atlas re-run is required. The LEAK is in the EXECUTOR's Track Z gate (_track_z_ref_state_at maps the ENTRY ts to the ENTRY day's state — full-day state in historical parity = future info; partial-day state on device = different semantics). Fix = executor gate to C3 + parity test re-derivation vs the EXISTING frozen atlas artifact. The 2 Track Z cells KEEP their staged params iff the corrected-gate parity reproduces the atlas evidence on the SAME cells (tsmom_daily__p0__R4__long, GMM ref-state==2, pinned params sha16 a7b30f6e7a85f0df); else cells are mechanically removed and composition pins updated.",
+    "S3_track_w_spec_v2": "Track W spec v2 = mechanical re-derivation from S1 survivors in prereg enumeration order (bases x families x ks filtered to BH survivors) — NO selection either direction. Cells present in v1 but absent in v2 are REMOVED; cells new in v2 are ADDED; surviving cells carry their CORRECTED filt_oos metrics. Spec sha16 re-pinned; executor TRACK_V/W structures + parity tests + composition pins (executor scenario count, registry-sync EXPECTED_TOTAL, integrity baselines, alerts labels, tg_daily lines, harness pin) updated to the v2 composition. All cells remain UNBOUND (lesson-26) — no counted trade exists, so this is a pre-binding correction, not a counted-history rewrite.",
+    "S4_audit_verdicts_recorded": "Recorded in the remediation checkpoint: U2/T2/T5/F/K/H34/M/N/P/R staging gates are per-bar/replay-side => NOT affected (verdict SAFE); G meta-label per-bar => SAFE; Track E-005713 Class-B annotation (bound, forward honest, historical pool evidence contaminated — disclosed, semantics unchanged R10/R50); Track L2 bound-gate Class-A-family disclosure (forward fail-closed conservative; unchanged); 8.1M honest zero UNAFFECTED (leaks are evidence-inflating; pass-set=0 stands)."
+  },
+  "gates_frozen_unchanged": {
+    "filt_n_min": 50, "filt_pf_min": 1.5, "filt_pf_vs_base": 1.2, "filt_dd_max": 15,
+    "cost2x_pf_min": 1.5, "cost2x_expR_gt": 0, "shuffle_lt_filt": true, "p_t_max": 0.05,
+    "bh_alpha": 0.05, "shuffle_seed": 1234, "is_frac": 0.75
+  },
+  "honesty": {
+    "no_gate_movement": true,
+    "no_fabrication": true,
+    "counters_untouched": true,
+    "no_orders": true,
+    "unbound_only": "all corrected/re-staged cells have n=0 forward (UNBOUND); no counted trade existed under leaky conventions",
+    "enqueue_rule": "Track W spec v2 + Track Z gate fix are staging amendments (separate commits, mechanical); any NEW 3M mining survivors => Track V staging as a SEPARATE commit per prereg enqueue_rule"
+  }
+}
