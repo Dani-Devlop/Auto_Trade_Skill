@@ -1,0 +1,71 @@
+{
+  "schema": "v36k-HB3-mining-prereg",
+  "created_utc": "2026-12-19",
+  "phase": "PHASE 3K (v36) HB3 CANDIDATE EXPANSION — second mining batch, new families",
+  "committed_before_run": true,
+  "disclosure": {
+    "N_total_variants": 120,
+    "universe_symbols": ["EURUSD", "USDJPY", "AUDJPY", "XAUUSD", "SPXUSD", "GBPJPY"],
+    "data": "committed histdata universe data/universe/histdata (2024-2025); device full data UNAVAILABLE (device down 23h+, HB0) — batch runs on the committed sandbox universe, disclosed",
+    "engine": "UNCHANGED v10 engine (load_series/indicators/apply_masks/replay_fast/gate_filter), costs included, no lookahead (R48)",
+    "entry_side_only": "all gates are ENTRY-SIDE filters (R15); exits/params of the base registry families untouched",
+    "honest_zero_allowed": true,
+    "enqueue_cap": 6,
+    "relation_to_hb1": "HB1 (same cycle) mined N=150 families V2/W2/X2/Y/Z -> honest zero. This batch tests NEW conditioning dimensions: d1-trend confirmation, quiet-regime squeeze, momentum-k confirmation, vol-spike squeeze. No variant overlaps HB1 or v45.1 GB3 grids.",
+    "crypto_substitution_disclosure": "same as v45.1 GB3/HB1: FX/metals/index CFD histdata universe used; crypto m1 leads not applicable to these families (disclosed, in writing)"
+  },
+  "hypotheses": {
+    "AA_d1_trend_confirmed_pullback": {
+      "rationale": "hypothesis that h1 pullback_ma entries survive only in the direction of the LAST CLOSED d1 bar vs its EMA (higher-timeframe confirmation one step above the v36k HB1 Z h1-gate)",
+      "base_family": "pullback_ma__p1__be1r_t__long (+ __short twin)",
+      "tf": "h1",
+      "d1_ema_lens": [20, 50],
+      "dirs": ["long", "short"],
+      "symbols": 6,
+      "pooling": "config = (ema_len, dir); pools across the 6 symbols",
+      "lookahead_control": "d1 bar i is usable only when its close time (ts_i + 86400) <= ts_in (closed-bar rule, same semantics as HB1 h1 gate)"
+    },
+    "AB_quiet_regime_squeeze": {
+      "rationale": "hypothesis that squeeze_break entries taken ONLY in quiet regimes (ADX14 below threshold) generalize: volatility contraction precedes expansion (inverse of the HB1 V2 vol-floor conditioning)",
+      "base_family": "squeeze_break__p1__mm__long (+ __short twin)",
+      "adx_max_thresholds": [18, 22],
+      "tfs": ["h1", "h4"],
+      "dirs": ["long", "short"],
+      "symbols": 6,
+      "pooling": "config = (thr, tf, dir); pools across the 6 symbols",
+      "lookahead_control": "ADX14 at the SIGNAL bar (entry is next bar; R15 entry-side, closed-bar values only)"
+    },
+    "AC_momentum_k_confirmed_pullback": {
+      "rationale": "hypothesis that pullback_ma entries survive only when the signal bar's close is on the trade side of its close k bars back (momentum confirmation, k=8)",
+      "base_family": "pullback_ma__p1__be1r_t__long (+ __short twin)",
+      "k": [8],
+      "tfs": ["m15", "m30"],
+      "dirs": ["long", "short"],
+      "symbols": 6,
+      "pooling": "config = (tf, dir); pools across the 6 symbols",
+      "lookahead_control": "uses close[i] vs close[i-k] at the SIGNAL bar (closed values); entry next bar"
+    },
+    "AD_vol_spike_squeeze": {
+      "rationale": "hypothesis that squeeze_break entries survive only above a volatility floor (ATR14/price >= thr): expansion already underway (combines the HB1 V2 floor with the squeeze family, new combo)",
+      "base_family": "squeeze_break__p1__mm__long (+ __short twin)",
+      "tfs_thresholds": {"h1": [0.003, 0.006]},
+      "dirs": ["long", "short"],
+      "symbols": 6,
+      "pooling": "config = (thr, dir); pools across the 6 symbols",
+      "lookahead_control": "ATR14/price at the signal bar (run_variant vol_thr path, unchanged)"
+    }
+  },
+  "gates": {
+    "per_symbol_base_G1": {"win_rate_min": 0.55, "profit_factor_min": 1.5, "max_dd_pct_max": 15.0, "min_n_per_symbol": 50},
+    "config_level_G2": {"min_pooled_n": 200, "min_symbols": 2},
+    "regime_G3": "pooled ADX classes: trend (ADX>=25) >= 25 trades AND range (ADX<20) >= 25 trades (v45 operationalization verbatim)",
+    "oos_G4": {"t_split_frac": 0.7, "oos_min_n": 60, "oos_pf_min": 1.3, "oos_wr_min": 0.52},
+    "multiplicity_G5": {
+      "method": "sign-flip permutation test on pooled mean net_r (one-sided, 1000 shuffles, seed 20261219); non-passing configs assigned p=1.0 (whole family included)",
+      "bh_fdr_q": 0.1,
+      "scope": "ALL 120 tested variants family-wide (not only passing configs)"
+    },
+    "verbatim_source": "gates VERBATIM v45.1 GB3 ladder / v36k HB1 prereg — no bar movement (R10)"
+  },
+  "enqueue_rule": "only full-ladder passers that are computable on the forward feature surface are enqueue-eligible (R45); cap 6; executor patch is a SEPARATE decision documented in the HB3 checkpoint; forward_start of any enqueued cell is UNBOUND until first post-patch cycle observed verbatim (lesson-26); honest zero allowed"
+}
