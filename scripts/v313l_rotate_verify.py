@@ -68,7 +68,8 @@ def checks() -> dict:
             "checked_utc": d.get("checked_utc"),
             "canonical_python": d.get("canonical_python"),
             "cells_seen_in_tail": d.get("cells_seen_in_tail"),
-            "cells_53_ok": d.get("cells_seen_in_tail") == 53,
+            "cells_composition_ok": d.get("cells_seen_in_tail") == 55,  # 53 pre-3L + 2 Track Z (v313l IE1); selfcheck artifact 2026-12-17 still shows 53 until device redeploy
+            "cells_53_ok": d.get("cells_seen_in_tail") == 53,  # legacy pre-3L composition (kept for artifact-lineage clarity)
             "collector_rc": d.get("collector_rc"), "executor_rc": d.get("executor_rc"),
             "fs_degraded": d.get("fs_degraded"),
             "m1_files_today": d.get("m1_files_today"),
@@ -106,7 +107,7 @@ def main() -> int:
     args = ap.parse_args()
     c = checks()
     hb_fresh = all(v.get("fresh") for v in c["heartbeats"].values()) if c["heartbeats"] else False
-    sc_ok = (c["selfcheck"].get("cells_53_ok") and c["selfcheck"].get("collector_rc") == 0
+    sc_ok = ((c["selfcheck"].get("cells_composition_ok") or c["selfcheck"].get("cells_53_ok")) and c["selfcheck"].get("collector_rc") == 0
              and c["selfcheck"].get("executor_rc") == 0 and not c["selfcheck"].get("fs_degraded"))
     inv_ok = c["counters_invariants"].get("historical_is_8125655") and \
         c["counters_invariants"].get("fwd_demo_is_0") and c["counters_invariants"].get("never_summed")
@@ -134,7 +135,7 @@ def main() -> int:
     print("VERDICT: %s" % verdict)
     print("  new device-cadence commits since fd0c036: %d" % c["new_device_cadence_commits_since_fd0c036"])
     print("  heartbeats fresh: %s" % {k: v.get("fresh") for k, v in c["heartbeats"].items()})
-    print("  selfcheck 53-cells ok: %s | broker M1 ok: %s | anomalies: %s"
+    print("  selfcheck composition ok: %s | broker M1 ok: %s | anomalies: %s"
           % (c["selfcheck"].get("cells_53_ok"), c["selfcheck"].get("broker_m1_ok"),
              c["selfcheck"].get("anomalies")))
     print("wrote %s" % dest.relative_to(ROOT))

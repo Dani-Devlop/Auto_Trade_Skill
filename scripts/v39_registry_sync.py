@@ -10,7 +10,7 @@ sends directly). Read-only.
 Expected composition (frozen, mirrors scripts/v14_executor.py constants):
   track_a 3 / track_b 0 / track_e 5 / track_f 5 / track_g 2 / track_k 2 /
   track_h34 1 / track_l2 1 / track_m 1 / track_n 1 / track_p 1 / track_r 1 /
-  track_c 18  => total 41
+  track_z 2 (v313l IE1) / track_c 18  => total 43
 """
 import argparse
 import json
@@ -21,10 +21,12 @@ import time
 EXPECTED = {
     "track_a": 3, "track_b": 0, "track_e": 5, "track_f": 5, "track_g": 2,
     "track_k": 2, "track_h34": 1, "track_l2": 1, "track_m": 1, "track_n": 1,
-    "track_p": 1, "track_r": 1, "track_c": 18,
+    "track_p": 1, "track_r": 1, "track_z": 2, "track_c": 18,
 }
-EXPECTED_TOTAL = 41
-KNOWN_TRACKS = set(EXPECTED)
+EXPECTED_TOTAL = 43
+# staging tracks with CODE counterparts (v40/v43/v38 3J IB3 + v313l IE1) - they appear
+# in counters scenarios_meta post-refresh but their sizes are bind-gated separately
+KNOWN_TRACKS = set(EXPECTED) | {"track_t", "track_t2", "track_u2"}
 
 
 def check(state_root: pathlib.Path, code_repo: pathlib.Path) -> dict:
@@ -56,7 +58,7 @@ def check(state_root: pathlib.Path, code_repo: pathlib.Path) -> dict:
                 report["drifts"].append({"kind": "cell_id_missing_in_code", "track": tr, "id": sid})
     # 4. bind consistency: every non-A counted track with a bind constant in code
     for tr in ("track_f", "track_g", "track_k", "track_h34", "track_l2", "track_m",
-               "track_n", "track_p", "track_r"):
+               "track_n", "track_p", "track_r", "track_z"):
         st_val = counters.get("%s_bound_utc" % tr)
         code_has = ("TRACK_%s_FORWARD_START_UTC" % tr.upper().replace("TRACK_", "")) or ""
         key = "TRACK_%s_FORWARD_START_UTC" % tr.split("_", 1)[1].upper()
