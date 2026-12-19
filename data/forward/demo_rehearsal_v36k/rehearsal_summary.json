@@ -1,0 +1,138 @@
+{
+ "schema": "v36k-HB5-demo-rehearsal",
+ "generated_utc": "2026-12-19T08:47:03Z",
+ "mode": "MOCK_REHEARSAL_R59",
+ "rc": 0,
+ "passed": true,
+ "equity_start": 10000.0,
+ "equity_end": 8144.9607,
+ "peak_equity": 10050.0625,
+ "dd_final_pct": 18.9561,
+ "kill_switch": {
+  "fired": true,
+  "dd_at_fire": 18.9561,
+  "entries_blocked_after_halt": 1,
+  "flatten_after_halt": "ORDER_CLOSE in journal"
+ },
+ "reconcile": {
+  "journal_chain_verified": true,
+  "journal_lines": 37,
+  "n_orders": 8,
+  "n_order_close": 1,
+  "n_exits": 8,
+  "n_halt": 1,
+  "invariant_no_order_after_halt": true,
+  "invariant_every_order_has_risk_approval": true,
+  "mode_all_mock": true,
+  "forward_counters_touched": false
+ },
+ "limits_used": {
+  "risk_frac": 0.0025,
+  "max_concurrent_symbols": 3,
+  "max_entries_per_day": 7,
+  "kill_dd_pct": 15.0
+ },
+ "honesty": {
+  "no_orders": "MOCK-only, structural rc=7; no broker transport exists in the order module",
+  "demo_activation": "STILL LOCKED (R49) \u2014 this rehearsal enables nothing",
+  "counters": "forward counters untouched; never_summed",
+  "outcomes": "deterministic pre-declared arithmetic outcomes (OUTCOMES dict in script header), not market data"
+ },
+ "stages": [
+  {
+   "stage": "SIGNAL",
+   "n": 10
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|XAUUSD|R1"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|XAUUSD|R1",
+   "r": 1.0,
+   "equity": 10025.0
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|XAGUSD|R1"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|XAGUSD|R1",
+   "r": 1.0,
+   "equity": 10050.0625
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|EURUSD|R1"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|EURUSD|R1",
+   "r": -1.0,
+   "equity": 10024.9373
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|XAUUSD|R2"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|XAUUSD|R2",
+   "r": -1.0,
+   "equity": 9999.875
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|SPXUSD|R1"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|SPXUSD|R1",
+   "r": -1.0,
+   "equity": 9499.8813
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|SPXUSD|R2"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|SPXUSD|R2",
+   "r": -1.0,
+   "equity": 9024.8872
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|SPXUSD|R3"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|SPXUSD|R3",
+   "r": -1.0,
+   "equity": 8573.6428
+  },
+  {
+   "stage": "ORDER",
+   "key": "MOCK|SPXUSD|R4"
+  },
+  {
+   "stage": "EXIT",
+   "key": "MOCK|SPXUSD|R4",
+   "r": -1.0,
+   "equity": 8144.9607
+  },
+  {
+   "stage": "KILL_SWITCH",
+   "fired": true,
+   "dd_pct": 18.9561,
+   "flattened": 1
+  },
+  {
+   "stage": "RISK",
+   "key": "MOCK|XAGUSD|R2",
+   "blocked": "kill_switch_halt"
+  }
+ ]
+}
