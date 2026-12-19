@@ -16,7 +16,7 @@ HIST_CONST = 8125655
 # v38 B 34->35 precedent, disclosed in checkpoint 09.
 V39_BASE = {"research_c": 129, "track_e": 5, "track_f": 4, "track_g": 0, "track_k": 1,
             "track_h34": 2, "track_l2": 0, "track_m": 0, "track_n": 0, "track_a": 11,
-            "track_p": 0, "track_r": 0, "track_z": 0}
+            "track_p": 0, "track_r": 0, "track_z": 0, "track_w": 0}
 V37_LAST = {"e": 5, "f": 2, "g": 0, "k": 0, "h34": 0, "l2": 0, "m": 0, "n": 0}
 BIDS = ["V10-022206", "V10-022208", "V10-022211", "V10-022212", "V10-022223",
         "V10-022226", "V10-022227", "V10-026129", "V10-026130", "V10-026133",
@@ -25,7 +25,7 @@ FROZEN_B = 35
 COMPOSITION = {"track_a": 3, "track_b": 0, "track_c": 18, "track_e": 5, "track_f": 5,
                "track_g": 2, "track_h34": 1, "track_k": 2, "track_l2": 1,
                "track_m": 1, "track_n": 1, "track_p": 1, "track_r": 1,
-               "track_z": 2}
+               "track_z": 2, "track_w": 47}
 BINDS = {"track_f_bound_utc": "2026-12-17T09:32:37Z", "track_g_bound_utc": "2026-12-17T13:13:52Z",
          "track_k_bound_utc": "2026-12-17T20:15:24Z", "track_h34_bound_utc": "2026-12-17T20:15:24Z",
          "track_l2_bound_utc": "2026-12-17T21:35:08Z", "track_m_bound_utc": "2026-12-17T21:52:16Z",
@@ -85,7 +85,8 @@ mono = {"track_e_trades_forward": V39_BASE["track_e"], "track_f_trades_forward":
         "track_g_trades_forward": V39_BASE["track_g"], "track_k_trades_forward": V39_BASE["track_k"],
         "track_h34_trades_forward": V39_BASE["track_h34"], "track_l2_trades_forward": V39_BASE["track_l2"],
         "track_m_trades_forward": V39_BASE["track_m"], "track_n_trades_forward": V39_BASE["track_n"],
-        "track_z_trades_forward": V39_BASE["track_z"]}
+        "track_z_trades_forward": V39_BASE["track_z"],
+        "track_w_trades_forward": V39_BASE["track_w"]}
 for k, base in mono.items():
     chk("mono_%s>=%d" % (k.split("_")[1], base), (c.get(k) or 0) >= base, c.get(k))
 chk("mono_vs_v37_last_all", all((c.get("track_%s_trades_forward" % t) or 0) >= v
@@ -134,7 +135,7 @@ _paper = c["forward_paper_trades"]
 _demo = c["forward_demo_trades"]
 _counted_n = sum(int((last.get(sid) or {}).get("n") or 0) for t_ in
                  ("track_a", "track_e", "track_f", "track_g", "track_k", "track_h34",
-                  "track_l2", "track_m", "track_n", "track_p", "track_r", "track_z")
+                  "track_l2", "track_m", "track_n", "track_p", "track_r", "track_z", "track_w")
                  for sid in sm.get(t_, []))
 chk("pass_set_zero_no_orders", _demo == 0 and 0 <= _paper <= _counted_n,
     "demo=%d paper=%d counted_n=%d (AF4 paper-sim semantics)" % (_demo, _paper, _counted_n))
