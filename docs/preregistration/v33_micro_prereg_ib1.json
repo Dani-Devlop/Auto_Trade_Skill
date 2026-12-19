@@ -1,0 +1,62 @@
+{
+  "schema": "v33-micro-prereg-ib1",
+  "phase": "3M (v33) 3M_IB1",
+  "created_utc": "2026-12-19T18:55:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "AUTHORIZE MICROSTRUCTURE V4 ; AUTHORIZE 4-CYCLE DEEP RESEARCH ; KEEP BAR",
+  "commit_before_run": true,
+  "r13_note": "Committed BEFORE any run (R13). Microstructure v4 on FULL crypto data (BTCUSDT/ETHUSDT registry bases, h1) with liquidity/funding-state entry filters under the CORRECTED completed-bar conventions (C1; prereg v33_remediation_prereg_ia0.json lineage). Gates VERBATIM v36/v39 + BH-FDR alpha 0.05 (R10).",
+  "computability_disclosure": {
+    "device_forward_store_columns": "ts,o,h,l,c,v (verified: data/forward/bars/bnc_*_m1_* = 6 columns)",
+    "enqueue_eligible_features": [
+      "Amihud illiquidity |ret|/(c*v) from own o/h/l/c/v (computable on device)",
+      "funding state from data/universe/funding_history_v10.json (ships in-repo; BTCUSDT/ETHUSDT 8h series 2024-10..2026-12, n=2400; already used by the cost engine ce.funding_cost_frac => device-computable)",
+      "volume percentile from own v (computable on device)"
+    ],
+    "research_only_features_NOT_enqueue_eligible": [
+      "taker_buy_base imbalance / OBI persistence (data/altdata/taker BTCUSDT+ETHUSDT m5): device forward stores carry NO taker columns => NOT computable on device => sandbox-descriptive ONLY, disclosed verbatim, never staged",
+      "TRUE funding term-structure slope (multi-tenor perp-vs-dated): no multi-tenor funding data in-repo => NOT computable; the pinned MD family (3-obs funding-series slope) is the honest single-series proxy, disclosed"
+    ]
+  },
+  "bases": {
+    "rule": "ALL registry scenarios with symbol in {BTCUSDT, ETHUSDT} AND tf == 'h1', sorted by scenario id ascending, FIRST 12 per symbol (mechanical cap, no selection)",
+    "expected_n_bases": 24,
+    "oos_split": "engine-intrinsic (trades_to_rows 0.75 span split, r[13])",
+    "funding_coverage_note": "funding series starts 2024-10-02 => funding-filtered rows before that are DROPPED (None) honestly; bases with OOS n<50 cannot reach filt.n>=50 (honest)"
+  },
+  "families_fixed_order": [
+    {"tag": "MA", "name": "amihud_pct", "ks": ["top", "bot"], "eligible": true,
+     "feature": "own tf: amihud = |ret|/(c*v) at C1 bar; trailing-300 percentile (top tercile >= 2/3 / bottom <= 1/3)"},
+    {"tag": "MB", "name": "fund_sign", "ks": ["pos", "neg"], "eligible": true,
+     "feature": "last funding observation (8h) at/before entry ts (predetermined at period start, no lookahead): rate > 0 / < 0; None before series start -> dropped"},
+    {"tag": "MC", "name": "fund_pct", "ks": ["top", "bot"], "eligible": true,
+     "feature": "funding rate trailing-90-obs percentile at entry (top tercile / bottom tercile)"},
+    {"tag": "MD", "name": "fund_slope", "ks": ["up", "dn"], "eligible": true,
+     "feature": "funding series slope over last 3 obs at entry: monotonically rising / falling (single-series proxy for term-structure slope; TRUE multi-tenor slope NOT computable - disclosed)"},
+    {"tag": "ME", "name": "liq_vol_mix", "ks": ["hot", "quiet"], "eligible": true,
+     "feature": "volume trailing-300 pctile AND amihud trailing-300 pctile at C1: hot = both top terciles (active+expensive-liquidity), quiet = both bottom terciles"},
+    {"tag": "TF", "name": "taker_imb_z_RESEARCH", "ks": ["hi", "lo"], "eligible": false,
+     "feature": "RESEARCH ONLY (not device-computable): BTC/ETH m5 taker imbalance z-score vs trailing 288 m5 bars at C1 (>1 / <-1); computed sandbox-side for the record, NEVER staged"},
+    {"tag": "TG", "name": "taker_persist_RESEARCH", "ks": ["buy6", "sell6"], "eligible": false,
+     "feature": "RESEARCH ONLY: last 6 m5 taker-imbalance signs all positive / all negative at C1"}
+  ],
+  "n_declared_eligible": 240,
+  "n_eligible_per_base": 10,
+  "n_research_only_disclosed": "up to 24 x 2 (taker families; BTC/ETH taker m5 coverage 2024-01..2025-12) - computed for the record, excluded from BH and from any staging",
+  "gates": {
+    "note": "VERBATIM v36/v39 (asserted at run time)",
+    "filt_n_min": 50, "filt_pf_min": 1.5, "filt_pf_vs_base": 1.2, "filt_dd_max": 15,
+    "cost2x_pf_min": 1.5, "cost2x_expR_gt": 0, "shuffle_lt_filt": true, "p_t_max": 0.05,
+    "bh_alpha": 0.05, "bh_across": "ALL 240 eligible variants", "shuffle_seed": 1234, "is_frac": 0.75
+  },
+  "conventions": {
+    "C1": "all own-tf feature indexes = completed-bar index (searchsorted(stamps, T-D+1, right)-1); funding obs = last 8h stamp <= entry (predetermined)",
+    "C2": "crypto registry families are bias=any (verified) => base rows via ab1.registry_rows UNCHANGED"
+  },
+  "enqueue_rule": "BH survivors among ELIGIBLE variants => Track X staging SEPARATE commit ONLY (executor cells + C1 predicates + funding-file loader + parity tests; UNBOUND lesson-26; mechanical prereg-enumeration order NO selection). Zero survivors => honest zero, no track consumed. RESEARCH-ONLY variants NEVER staged regardless of outcome.",
+  "honesty": {
+    "no_gate_movement": true, "counters_untouched": true, "no_orders": true,
+    "honest_zero_allowed": true, "historical_not_forward_proof": true,
+    "crypto_regime_concentration": "2024-25 crypto span disclosed"
+  }
+}
