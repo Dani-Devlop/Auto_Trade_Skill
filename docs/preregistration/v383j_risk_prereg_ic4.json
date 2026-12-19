@@ -1,0 +1,17 @@
+{
+    "schema": "v383j-IC4-risk-prereg",
+    "created_utc": "2026-12-19T16:20:00Z",
+    "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+    "owner_words": "PHASE 3J (v38): IC4 ADVANCED RISK: VaR (95%/99%) + CVaR + stress scenarios (black-swan/regime-shift) + Sharpe/Sortino/Calmar for all counted tracks; commit methodology+results. KEEP BAR. No REAL orders; no fabrication.",
+    "commit_before_run": true,
+    "universe": {
+        "counted_tracks": "A/E/F/H34/K/L2/M/N/P/R/T/T2 metrics carried VERBATIM from v36m IB4 (data/battery/v36m_ib4_risk.json) — device pusher silent since 36fc278 (zero new forward trades; counters EXACT 8,125,655 fwd_demo=0 verified 2026-12-19) so counted-track risk numbers are UNCHANGED by construction; Track U2 STAGED UNBOUND (0 counted trades) — listed with bound_utc null, no metrics fabricated",
+        "research_extension": "86 v383j IB1 config pools from the committed data/battery/v383j_ib1_rows.npz (483,038 per-trade rows: ids/ts/net_r/reg-ADX-class); research/mining labels (NOT counted tracks; none forward-eligible except the 2 ENQUEUE configs already staged as Track U2)"
+    },
+    "methodology": {
+        "carried_verbatim": "v36k HB3 / v36m IB4: VaR95/99 historical + parametric (normal), CVaR95/99 (expected shortfall beyond historical VaR), Sharpe/Sortino per-trade (rf=0), S1 max-run DD stress, S2 cost x2 stress, S3 cold-start (first 20 trades), S4 IID shuffle DD (1000 draws seed 20261219), S5 black-swan injection (-10R single trade at equity peak, pre-declared magnitude), annualized Sharpe (per-trade cadence estimate) + Calmar for timestamped pools",
+        "delta_disclosed": "S6 regime-shift worst-state persistence is operationalized on the ADX class column of the committed rows (worst ADX-class subset DD), NOT the v36m GMM-state version — the GMM-state join requires the IC1 atlas machinery; the ADX operationalization is MORE conservative in scope (state = trend/flat/range class at entry, verbatim from the mining rows). Disclosed as a DELTA, not silently substituted",
+        "r_units": "net_r per trade (costs included by construction in the mining engine); equity sim risk_frac 0.01 (RISK engine constant verbatim)"
+    },
+    "gates": {"reporting_only": true, "no_enqueue": true, "never_summed": true, "no_orders": true}
+}
