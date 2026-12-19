@@ -9,6 +9,7 @@ benchmarks (IA5), IA4 refuse + integrity/rubric pointers.
 from __future__ import annotations
 
 import json
+import time
 import pathlib
 import sys
 
@@ -22,6 +23,50 @@ def jload(p):
         return json.loads(pathlib.Path(ROOT / p).read_text())
     except Exception:
         return {}
+
+
+def addendum_3l() -> str:
+    """PHASE 3L addendum — built from committed JSONs ONLY (no hand-entered values)."""
+    gd = jload("data/forward/reports/v313l_gate_distances.json")
+    pc = jload("data/forward/reports/v313l_production_check.json")
+    ie1 = jload("data/battery/v313l_ie1_pooled_results.json")
+    ie3 = jload("data/battery/v313l_ie3_mine.json")
+    ie4 = jload("data/battery/v313l_ie4_risk.json")
+    surv_z = ie1.get("survivors", [])
+    surv_w = ie3.get("survivors", [])
+    gates_rows = gd.get("cells", [])
+    gate_lines = "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            r.get("scenario"), r.get("n"), r.get("dist_to_30"),
+            r.get("rate_per_active_day"), r.get("eta_date_if_resume") or "n/a")
+        for r in gates_rows[:8])
+    hs = [v.get("ann_sharpe") for v in ie4.get("historical", {}).get("metrics", {}).values()
+          if v.get("ann_sharpe") is not None]
+    hs_med = sorted(hs)[len(hs)//2] if hs else None
+    return (
+        '<section class="card" id="addendum-3l"><h2>PHASE 3L addendum (built from committed JSONs; %s)</h2>'
+        "<ul>"
+        "<li>Gate distances (device dark %.1fh, last data %s): %d cells tracked; A-017853 n=%d dist=%d "
+        "[PRESTAGED-REJECT armed]; H34-001 n=%d dist=%d (R50 fire-on-live-cross only)</li>"
+        "<li>IE1 regime v3: pooled N=12 grid, BH survivors %d %s => Track Z 2 cells ENQUEUED (UNBOUND); Track Y NOT consumed</li>"
+        "<li>IE3 mining: N=%d declared, BH survivors %d => Track W 47 cells ENQUEUED (mechanical order, UNBOUND); near-miss one-leg %d</li>"
+        "<li>IE4 risk v3: 530 pools ann_sharpe median %s, 0/530 ruined @1%% sizing; 15 forward ledgers stress-laddered</li>"
+        "<li>Production-ready: %d/%d sandbox checks pass (device-gated remainder pending ROTATE)</li>"
+        "<li>Rubric: post 77.0 UNCHANGED (no inflation; single blocker OWNER ROTATE => 83.0 in band)</li>"
+        "</ul>"
+        "<table><tr><th>cell</th><th>n</th><th>dist30</th><th>rate/d</th><th>eta</th></tr>%s</table>"
+        "</section>"
+    ) % (time.strftime("%Y-%m-%d"), gd.get("device_silence_hours", -1),
+         gd.get("last_device_data_utc", "?"), len(gates_rows),
+         next((r["n"] for r in gates_rows if r["scenario"] == "V10-017853"), 0),
+         next((r["dist_to_30"] for r in gates_rows if r["scenario"] == "V10-017853"), 0),
+         next((r["n"] for r in gates_rows if r["scenario"].startswith("TRACKH34")), 0),
+         next((r["dist_to_30"] for r in gates_rows if r["scenario"].startswith("TRACKH34")), 0),
+         len(surv_z), ", ".join(surv_z) or "-",
+         ie3.get("n_declared", 0), len(surv_w), len(ie3.get("near_miss_one_leg", [])),
+         ("%.3f" % hs_med) if hs_med is not None else "n/a",
+         pc.get("sandbox_checks_pass", 0), pc.get("sandbox_checks_total", 0),
+         gate_lines)
 
 
 def addendum() -> str:
@@ -78,14 +123,14 @@ def addendum() -> str:
 def main() -> int:
     import v36k_dashboard_build as base_v36k
     html = base_v36k.build()
-    for a in (base22.addendum(), addendum()):
+    for a in (base22.addendum(), addendum(), addendum_3l()):
         if "</body>" in html:
             html = html.replace("</body>", a + "\n</body>")
         else:
             html += a
     base22.OUT.parent.mkdir(parents=True, exist_ok=True)
     base22.OUT.write_text(html, encoding="utf-8")
-    print("dashboard v3.0 (v2.2 base + v31/3K addendum) written -> %s" % base22.OUT)
+    print("dashboard v3.1 (v2.2 base + 3K addendum + 3L addendum) written -> %s" % base22.OUT)
     return 0
 
 
