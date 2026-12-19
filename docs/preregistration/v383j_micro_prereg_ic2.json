@@ -1,0 +1,33 @@
+{
+    "schema": "v383j-IC2-microstructure-prereg",
+    "created_utc": "2026-12-19T16:00:00Z",
+    "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+    "owner_words": "PHASE 3J (v38): ADVANCED REGIME/PORTFOLIO RESEARCH; IC2 MICROSTRUCTURE DEEP: corrected funding(ms)/taker/OBI persistence + liquidity premia; pre-reg; gates; enqueue survivors. KEEP BAR. No REAL orders; no fabrication; shadow rc=7.",
+    "commit_before_run": true,
+    "status": "RESEARCH-ONLY (crypto series NOT wired to load_series battery engine — disclosed in every mining prereg since v45 GB3; any positive finding becomes a prereg candidate for a FUTURE cycle requiring collector/executor extension + owner authorization; NO enqueue from this study, disclosed UP FRONT not silently)",
+    "data": {
+        "taker": "data/altdata/taker/{BTCUSDT,ETHUSDT}_m5_2024-01..2025-12.csv.gz (48 month-files; columns ts,o,h,l,c,v,taker_buy_base,quote_vol; Binance Vision store, corrected ms-normalized ts contract per collector)",
+        "funding": "data/universe/funding_history_v10.json (10 USDT-perp symbols x 2400 8h points, 2024-10-02T16:00Z .. 2026-12-11T08:00:00.001Z — source fapi/v1/fundingRate; timestamps already ms-normalized; 'corrected funding(ms)' = these normalized stamps, no re-correction needed)",
+        "price_overlap": "funding return-premia restricted to the taker overlap window (2024-10..2025-12) for BTCUSDT/ETHUSDT using m5 closes aggregated to 8h (left-closed, engine-standard rule)"
+    },
+    "hypotheses": {
+        "H_taker_persistence": "taker buy-share imbalance x_t = taker_buy_base/v is serially persistent (order-flow autocorrelation) on 5m bars; GATE: |ACF1| >= 0.15 pooled per symbol (pre-declared)",
+        "H_taker_signal": "extreme imbalance predicts next-5m return: long when x_t >= 0.60, short when x_t <= 0.40 (thresholds pre-declared, no fitting); trials = 2 symbols x 24 months = 48 + 2 pooled = 50; gate: sign-flip p (1000 shuffles, seed 20261219, one-sided on mean signed bps) + BH-FDR q=0.10 over ALL 50 AND net-of-cost hurdle 2 x 5bp round trip",
+        "H_funding_persistence": "funding rates are serially persistent; GATE: |ACF1| >= 0.2 per symbol (10 symbols, pre-declared)",
+        "H_funding_premia": "funding predicts next-8h return (carry/liquidity premium): corr(funding_t, r_{t->t+8h}) on the overlap window per symbol (BTC/ETH); gate: sign-flip p + |corr| >= 0.05 (pre-declared)"
+    },
+    "gates": {
+        "persistence": {"taker_acf1_min_abs": 0.15, "funding_acf1_min_abs": 0.2},
+        "signal": {"long_x_min": 0.6, "short_x_max": 0.4, "sign_flip_shuffles": 1000, "seed": 20261219,
+                   "bh_fdr_q": 0.1, "cost_round_trip_bps": 10.0,
+                   "trial_count": 50, "scope": "ALL 50 symbol-month trials + 2 pooled (not only passers)"}
+    },
+    "honesty": {
+        "research_only": true,
+        "no_enqueue_in_this_study": true,
+        "crypto_not_wired_disclosure": true,
+        "never_summed": true,
+        "no_orders": true,
+        "obi_note": "true order-book imbalance (OBI) data is NOT in the committed store — taker buy-share is the committed proxy, disclosed as a PROXY, not claimed to be OBI"
+    }
+}
