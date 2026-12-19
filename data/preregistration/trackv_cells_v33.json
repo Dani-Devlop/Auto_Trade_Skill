@@ -1,0 +1,710 @@
+{
+ "schema": "trackv_cells_v1",
+ "phase": "3M (v33) 3M_IA1",
+ "generated_utc": "2026-12-19T18:10:00Z",
+ "source_results": "data/battery/v33_ia1_mine.json",
+ "prereg": "docs/preregistration/v33_mining_prereg_ia1.json (commits 0dfb34f + 2c0e080, N=606)",
+ "n_declared": 606,
+ "n_survivors": 46,
+ "ord_rule": "mining enumeration order (bases prereg order x 38 families fixed order x ks), filtered to BH-FDR survivors - fully mechanical, no selection",
+ "conventions": "C1 completed-bar filters via v33_conventions.fam_cond (single source of truth shared miner/executor); C2 bias-at-entry rows for bias-d1 base V10-005713",
+ "caveats": [
+  "2024-25 historical metals-bull regime concentration disclosed (carried)",
+  "filters inherit base edge (shuffle leg weak at high keep rates - disclosed, carried)",
+  "staging != promotion (R25); per-cell n>=30 forward verdict gates unchanged",
+  "all 46 computable on device (own h1/h4/d1 + XAU/XAG h1 completed-bar stores only)",
+  "corrected conventions match device forward reality (live stores hold completed bars)"
+ ],
+ "cells": [
+  {
+   "id": "TRACKV-001",
+   "mine_id": "FPAabove-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PA",
+   "k": "above",
+   "filt_oos": {
+    "n": 135,
+    "wr": 0.5481,
+    "pf": 1.9241,
+    "exp_R": 0.8734,
+    "dd_pct_at_rung": 4.31
+   },
+   "p_t": 0.002436
+  },
+  {
+   "id": "TRACKV-002",
+   "mine_id": "FPIup-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PI",
+   "k": "up",
+   "filt_oos": {
+    "n": 115,
+    "wr": 0.5826,
+    "pf": 2.1559,
+    "exp_R": 0.9773,
+    "dd_pct_at_rung": 4.01
+   },
+   "p_t": 0.001301
+  },
+  {
+   "id": "TRACKV-003",
+   "mine_id": "FPMk48_top-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PM",
+   "k": "k48_top",
+   "filt_oos": {
+    "n": 72,
+    "wr": 0.7639,
+    "pf": 3.7301,
+    "exp_R": 1.8282,
+    "dd_pct_at_rung": 2.2
+   },
+   "p_t": 1.7e-05
+  },
+  {
+   "id": "TRACKV-004",
+   "mine_id": "FPNk12_neg-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PN",
+   "k": "k12_neg",
+   "filt_oos": {
+    "n": 75,
+    "wr": 0.56,
+    "pf": 2.844,
+    "exp_R": 1.2037,
+    "dd_pct_at_rung": 1.78
+   },
+   "p_t": 0.000724
+  },
+  {
+   "id": "TRACKV-005",
+   "mine_id": "FPNk24_pos-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PN",
+   "k": "k24_pos",
+   "filt_oos": {
+    "n": 118,
+    "wr": 0.5763,
+    "pf": 2.1862,
+    "exp_R": 0.9393,
+    "dd_pct_at_rung": 2.52
+   },
+   "p_t": 0.001217
+  },
+  {
+   "id": "TRACKV-006",
+   "mine_id": "FPNk48_pos-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PN",
+   "k": "k48_pos",
+   "filt_oos": {
+    "n": 108,
+    "wr": 0.5556,
+    "pf": 2.302,
+    "exp_R": 0.9482,
+    "dd_pct_at_rung": 2.3
+   },
+   "p_t": 0.001405
+  },
+  {
+   "id": "TRACKV-007",
+   "mine_id": "FPOabove-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PO",
+   "k": "above",
+   "filt_oos": {
+    "n": 131,
+    "wr": 0.5802,
+    "pf": 2.0202,
+    "exp_R": 0.9812,
+    "dd_pct_at_rung": 3.42
+   },
+   "p_t": 0.001378
+  },
+  {
+   "id": "TRACKV-008",
+   "mine_id": "FPRup-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PR",
+   "k": "up",
+   "filt_oos": {
+    "n": 139,
+    "wr": 0.5468,
+    "pf": 1.947,
+    "exp_R": 0.8825,
+    "dd_pct_at_rung": 3.64
+   },
+   "p_t": 0.001975
+  },
+  {
+   "id": "TRACKV-009",
+   "mine_id": "FPSk6a-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PS",
+   "k": "k6a",
+   "filt_oos": {
+    "n": 126,
+    "wr": 0.5317,
+    "pf": 2.0222,
+    "exp_R": 0.8162,
+    "dd_pct_at_rung": 3.64
+   },
+   "p_t": 0.002516
+  },
+  {
+   "id": "TRACKV-010",
+   "mine_id": "FPWbig_dn-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PW",
+   "k": "big_dn",
+   "filt_oos": {
+    "n": 63,
+    "wr": 0.7143,
+    "pf": 4.296,
+    "exp_R": 1.6338,
+    "dd_pct_at_rung": 1.14
+   },
+   "p_t": 7.2e-05
+  },
+  {
+   "id": "TRACKV-011",
+   "mine_id": "FPXk5a-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PX",
+   "k": "k5a",
+   "filt_oos": {
+    "n": 122,
+    "wr": 0.5574,
+    "pf": 2.0894,
+    "exp_R": 0.9791,
+    "dd_pct_at_rung": 3.71
+   },
+   "p_t": 0.001312
+  },
+  {
+   "id": "TRACKV-012",
+   "mine_id": "FPYk5a-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PY",
+   "k": "k5a",
+   "filt_oos": {
+    "n": 122,
+    "wr": 0.5574,
+    "pf": 2.0894,
+    "exp_R": 0.9791,
+    "dd_pct_at_rung": 3.71
+   },
+   "p_t": 0.001312
+  },
+  {
+   "id": "TRACKV-013",
+   "mine_id": "FPZk5a-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "PZ",
+   "k": "k5a",
+   "filt_oos": {
+    "n": 124,
+    "wr": 0.5484,
+    "pf": 2.0315,
+    "exp_R": 0.9362,
+    "dd_pct_at_rung": 3.47
+   },
+   "p_t": 0.001829
+  },
+  {
+   "id": "TRACKV-014",
+   "mine_id": "FQCup-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "QC",
+   "k": "up",
+   "filt_oos": {
+    "n": 119,
+    "wr": 0.605,
+    "pf": 2.4048,
+    "exp_R": 1.1621,
+    "dd_pct_at_rung": 3.45
+   },
+   "p_t": 0.000187
+  },
+  {
+   "id": "TRACKV-015",
+   "mine_id": "FQDabove-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "QD",
+   "k": "above",
+   "filt_oos": {
+    "n": 132,
+    "wr": 0.5758,
+    "pf": 1.9076,
+    "exp_R": 0.9178,
+    "dd_pct_at_rung": 3.9
+   },
+   "p_t": 0.002684
+  },
+  {
+   "id": "TRACKV-016",
+   "mine_id": "FQLtop-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "QL",
+   "k": "top",
+   "filt_oos": {
+    "n": 83,
+    "wr": 0.6867,
+    "pf": 3.3031,
+    "exp_R": 1.6629,
+    "dd_pct_at_rung": 1.88
+   },
+   "p_t": 1.8e-05
+  },
+  {
+   "id": "TRACKV-017",
+   "mine_id": "FPAabove-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PA",
+   "k": "above",
+   "filt_oos": {
+    "n": 96,
+    "wr": 0.8229,
+    "pf": 9.2595,
+    "exp_R": 3.5227,
+    "dd_pct_at_rung": 2.26
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-018",
+   "mine_id": "FPEob-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PE",
+   "k": "ob",
+   "filt_oos": {
+    "n": 61,
+    "wr": 0.8361,
+    "pf": 6.625,
+    "exp_R": 2.7311,
+    "dd_pct_at_rung": 2.65
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-019",
+   "mine_id": "FPIup-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PI",
+   "k": "up",
+   "filt_oos": {
+    "n": 81,
+    "wr": 0.7901,
+    "pf": 7.8656,
+    "exp_R": 3.4733,
+    "dd_pct_at_rung": 2.26
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-020",
+   "mine_id": "FPMk12_top-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PM",
+   "k": "k12_top",
+   "filt_oos": {
+    "n": 59,
+    "wr": 0.8305,
+    "pf": 11.1566,
+    "exp_R": 2.9394,
+    "dd_pct_at_rung": 1.08
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-021",
+   "mine_id": "FPQt1-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PQ",
+   "k": "t1",
+   "filt_oos": {
+    "n": 69,
+    "wr": 0.8551,
+    "pf": 25.5726,
+    "exp_R": 3.9237,
+    "dd_pct_at_rung": 0.78
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-022",
+   "mine_id": "FPSk6a-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PS",
+   "k": "k6a",
+   "filt_oos": {
+    "n": 104,
+    "wr": 0.8365,
+    "pf": 6.1644,
+    "exp_R": 3.4668,
+    "dd_pct_at_rung": 5.74
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-023",
+   "mine_id": "FPSk9a-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PS",
+   "k": "k9a",
+   "filt_oos": {
+    "n": 94,
+    "wr": 0.8511,
+    "pf": 7.8641,
+    "exp_R": 3.3316,
+    "dd_pct_at_rung": 3.75
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-024",
+   "mine_id": "FPTdn-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PT",
+   "k": "dn",
+   "filt_oos": {
+    "n": 67,
+    "wr": 0.8507,
+    "pf": 6.349,
+    "exp_R": 3.7869,
+    "dd_pct_at_rung": 3.5
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-025",
+   "mine_id": "FPWbig_up-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PW",
+   "k": "big_up",
+   "filt_oos": {
+    "n": 54,
+    "wr": 0.8889,
+    "pf": 8.1048,
+    "exp_R": 4.4442,
+    "dd_pct_at_rung": 2.84
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-026",
+   "mine_id": "FPWbig_dn-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "PW",
+   "k": "big_dn",
+   "filt_oos": {
+    "n": 50,
+    "wr": 0.78,
+    "pf": 9.4362,
+    "exp_R": 3.4122,
+    "dd_pct_at_rung": 0.72
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKV-027",
+   "mine_id": "FQCup-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "QC",
+   "k": "up",
+   "filt_oos": {
+    "n": 97,
+    "wr": 0.8041,
+    "pf": 8.0699,
+    "exp_R": 3.5565,
+    "dd_pct_at_rung": 2.99
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-028",
+   "mine_id": "FQGob-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "QG",
+   "k": "ob",
+   "filt_oos": {
+    "n": 56,
+    "wr": 0.8036,
+    "pf": 6.1484,
+    "exp_R": 2.1631,
+    "dd_pct_at_rung": 1.08
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-029",
+   "mine_id": "FQIup-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "QI",
+   "k": "up",
+   "filt_oos": {
+    "n": 94,
+    "wr": 0.8085,
+    "pf": 6.1414,
+    "exp_R": 3.1105,
+    "dd_pct_at_rung": 3.82
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-030",
+   "mine_id": "FQLtop-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "QL",
+   "k": "top",
+   "filt_oos": {
+    "n": 82,
+    "wr": 0.9024,
+    "pf": 13.3693,
+    "exp_R": 4.5739,
+    "dd_pct_at_rung": 2.26
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-031",
+   "mine_id": "FPJup5-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "PJ",
+   "k": "up5",
+   "filt_oos": {
+    "n": 72,
+    "wr": 0.7361,
+    "pf": 6.1037,
+    "exp_R": 1.3846,
+    "dd_pct_at_rung": 0.8
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-032",
+   "mine_id": "FPQt3-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "PQ",
+   "k": "t3",
+   "filt_oos": {
+    "n": 156,
+    "wr": 0.7372,
+    "pf": 7.36,
+    "exp_R": 1.6902,
+    "dd_pct_at_rung": 1.43
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-033",
+   "mine_id": "FPTdn-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "PT",
+   "k": "dn",
+   "filt_oos": {
+    "n": 88,
+    "wr": 0.7159,
+    "pf": 6.8909,
+    "exp_R": 1.6936,
+    "dd_pct_at_rung": 1.02
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-034",
+   "mine_id": "FPWbig_dn-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "PW",
+   "k": "big_dn",
+   "filt_oos": {
+    "n": 114,
+    "wr": 0.7193,
+    "pf": 6.9923,
+    "exp_R": 1.7138,
+    "dd_pct_at_rung": 1.22
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-035",
+   "mine_id": "FPYk5a-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "PY",
+   "k": "k5a",
+   "filt_oos": {
+    "n": 234,
+    "wr": 0.688,
+    "pf": 5.6731,
+    "exp_R": 1.44,
+    "dd_pct_at_rung": 2.23
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-036",
+   "mine_id": "FPYk10i-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "PY",
+   "k": "k10i",
+   "filt_oos": {
+    "n": 58,
+    "wr": 0.7586,
+    "pf": 8.2665,
+    "exp_R": 1.8082,
+    "dd_pct_at_rung": 0.82
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-037",
+   "mine_id": "FQKtop-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "QK",
+   "k": "top",
+   "filt_oos": {
+    "n": 136,
+    "wr": 0.6985,
+    "pf": 5.5437,
+    "exp_R": 1.353,
+    "dd_pct_at_rung": 1.13
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-038",
+   "mine_id": "FQKbot-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "QK",
+   "k": "bot",
+   "filt_oos": {
+    "n": 60,
+    "wr": 0.7333,
+    "pf": 7.4083,
+    "exp_R": 1.7641,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKV-039",
+   "mine_id": "FPBabove-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "PB",
+   "k": "above",
+   "filt_oos": {
+    "n": 57,
+    "wr": 0.614,
+    "pf": 3.2408,
+    "exp_R": 1.2036,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.000818
+  },
+  {
+   "id": "TRACKV-040",
+   "mine_id": "FPOabove-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "PO",
+   "k": "above",
+   "filt_oos": {
+    "n": 54,
+    "wr": 0.6296,
+    "pf": 3.4322,
+    "exp_R": 1.2969,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.000577
+  },
+  {
+   "id": "TRACKV-041",
+   "mine_id": "FPPabove-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "PP",
+   "k": "above",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6154,
+    "pf": 3.03,
+    "exp_R": 1.1745,
+    "dd_pct_at_rung": 1.22
+   },
+   "p_t": 0.001918
+  },
+  {
+   "id": "TRACKV-042",
+   "mine_id": "FPXk10a-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "PX",
+   "k": "k10a",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6154,
+    "pf": 3.7634,
+    "exp_R": 1.3364,
+    "dd_pct_at_rung": 0.83
+   },
+   "p_t": 0.000405
+  },
+  {
+   "id": "TRACKV-043",
+   "mine_id": "FPYk10a-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "PY",
+   "k": "k10a",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6154,
+    "pf": 3.7634,
+    "exp_R": 1.3364,
+    "dd_pct_at_rung": 0.83
+   },
+   "p_t": 0.000405
+  },
+  {
+   "id": "TRACKV-044",
+   "mine_id": "FPZk10a-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "PZ",
+   "k": "k10a",
+   "filt_oos": {
+    "n": 53,
+    "wr": 0.6415,
+    "pf": 3.4632,
+    "exp_R": 1.3235,
+    "dd_pct_at_rung": 0.83
+   },
+   "p_t": 0.00055
+  },
+  {
+   "id": "TRACKV-045",
+   "mine_id": "FQDabove-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "QD",
+   "k": "above",
+   "filt_oos": {
+    "n": 55,
+    "wr": 0.6364,
+    "pf": 3.4459,
+    "exp_R": 1.2804,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.000547
+  },
+  {
+   "id": "TRACKV-046",
+   "mine_id": "FPTup-V10-V10-005713",
+   "base_sid": "V10-005713",
+   "tag": "PT",
+   "k": "up",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.7647,
+    "pf": 9.5919,
+    "exp_R": 2.047,
+    "dd_pct_at_rung": 0.51
+   },
+   "p_t": 0.0
+  }
+ ]
+}

@@ -68,7 +68,7 @@ def checks() -> dict:
             "checked_utc": d.get("checked_utc"),
             "canonical_python": d.get("canonical_python"),
             "cells_seen_in_tail": d.get("cells_seen_in_tail"),
-            "cells_composition_ok": d.get("cells_seen_in_tail") == 96,  # 57 pre-3L + 2 Track Z (v313l IE1) + 37 Track W v2 (3M IA0 corrected) = 96; device tail will show 106 (v1) until the redeployed device syncs the 3M patch — drift is reported, not assumed away
+            "cells_composition_ok": d.get("cells_seen_in_tail") == 142,  # 59 pre-3L + 2 Z + 37 W v2 (3M IA0) + 46 V (v33 IA1) = 142; device tail will show the pre-3M count until redeploy + sync — drift is reported, not assumed away
             "cells_53_ok": d.get("cells_seen_in_tail") == 53,  # legacy pre-3L composition (kept for artifact-lineage clarity)
             "collector_rc": d.get("collector_rc"), "executor_rc": d.get("executor_rc"),
             "fs_degraded": d.get("fs_degraded"),

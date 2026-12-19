@@ -104,4 +104,4 @@ def test_attribution_and_composition():
     meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
     assert ex._v45_shadow_track({"id": "TRACKZ-001-GS2-XAUUSD"}, meta) == "track_z"
     assert ex.TRACK_Z_FWD_START is None  # UNBOUND (lesson-26) at staging
-    assert sync.EXPECTED.get("track_z") == 2 and sync.EXPECTED_TOTAL == 80  # 43 + 37 Track W v2 (3M IA0)
+    assert sync.EXPECTED.get("track_z") == 2 and sync.EXPECTED_TOTAL == 126  # 43 + 37 W v2 + 46 V (3M)
