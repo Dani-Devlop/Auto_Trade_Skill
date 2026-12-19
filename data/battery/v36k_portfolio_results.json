@@ -1,6 +1,6 @@
 {
  "schema": "v36k-HB4-portfolio-results",
- "generated_utc": "2026-12-19T08:42:48Z",
+ "generated_utc": "2026-12-19T09:33:57Z",
  "prereg": "docs/preregistration/v36k_portfolio_rule_hb4.json @ a785bc7",
  "locked": true,
  "locked_reason": "R53/R58: applies only after owner word CONNECT MT5 AND pass-set>0; today pass-set=0, investable universe EMPTY",
@@ -1306,6 +1306,6 @@
   "demonstration_only_label": true,
   "never_summed": true,
   "mv_approx_label": "mean-variance uses projected-gradient approximation on union-day matrix (prereg-declared)",
-  "elapsed_s": 17.6
+  "elapsed_s": 17.4
  }
 }
