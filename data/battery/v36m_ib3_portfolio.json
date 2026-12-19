@@ -1,0 +1,1425 @@
+{
+ "schema": "v36m-IB3-portfolio-deep-results",
+ "generated_utc": "2026-12-19T11:22:32Z",
+ "prereg": "v36m_portfolio_prereg_ib3.json",
+ "prereg_commit": "ed52583",
+ "locked": true,
+ "locked_reason": "BUILD-ONLY / LOCKED (R53/R58): applies only after owner word CONNECT MT5 AND pass-set>0; today pass-set=0, investable universe EMPTY",
+ "universe": {
+  "n_hb4_series": 54,
+  "n_ib1_pools": 69,
+  "n_total": 123
+ },
+ "full_window_rho": {
+  "pairs": 4576,
+  "excluded_below_20_overlap": 2927,
+  "cluster_rho": 0.5,
+  "clusters": 37,
+  "multi_member": 13
+ },
+ "rolling_90d_rho": {
+  "n_pairs": 4002,
+  "n_persistent_abs_rho_ge_0.5": 88,
+  "top_persistent_pairs": [
+   {
+    "pair": "hb1:W2CFG-AUDJPY<-AUDUSD-k12|hb1:W2CFG-AUDJPY<-AUDUSD-k24",
+    "n_windows": 19,
+    "latest": 0.9254,
+    "mean": 0.9059,
+    "min": 0.8326,
+    "max": 0.9448,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "hb1:W2CFG-CADJPY<-USDCAD-k12|hb1:W2CFG-CADJPY<-USDCAD-k24",
+    "n_windows": 19,
+    "latest": 0.7907,
+    "mean": 0.8503,
+    "min": 0.7664,
+    "max": 0.9403,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "hb1:W2CFG-CHFJPY<-USDJPY-k12|hb1:W2CFG-CHFJPY<-USDJPY-k24",
+    "n_windows": 19,
+    "latest": 0.8967,
+    "mean": 0.8971,
+    "min": 0.8367,
+    "max": 0.9468,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "hb1:W2CFG-EURGBP<-EURUSD-k12|hb1:W2CFG-EURGBP<-EURUSD-k24",
+    "n_windows": 19,
+    "latest": 0.8932,
+    "mean": 0.8247,
+    "min": 0.6408,
+    "max": 0.9385,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "hb1:W2CFG-EURJPY<-EURUSD-k12|hb1:W2CFG-EURJPY<-EURUSD-k24",
+    "n_windows": 19,
+    "latest": 0.7591,
+    "mean": 0.8309,
+    "min": 0.7302,
+    "max": 0.9271,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "hb1:W2CFG-GBPJPY<-GBPUSD-k12|hb1:W2CFG-GBPJPY<-GBPUSD-k24",
+    "n_windows": 19,
+    "latest": 0.8365,
+    "mean": 0.8518,
+    "min": 0.6763,
+    "max": 0.9216,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "hb1:ZCFG-100-long|hb1:ZCFG-150-long",
+    "n_windows": 19,
+    "latest": 0.9378,
+    "mean": 0.9198,
+    "min": 0.7211,
+    "max": 0.9987,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "hb1:ZCFG-100-long|hb1:ZCFG-50-long",
+    "n_windows": 19,
+    "latest": 0.9889,
+    "mean": 0.9068,
+    "min": 0.6554,
+    "max": 0.9954,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "ib1:CB-h1-long-{\"entry_z\": 2.0, \"exit_z|ib1:CB-h1-long-{\"entry_z\": 2.5, \"exit_z",
+    "n_windows": 19,
+    "latest": 0.7006,
+    "mean": 0.7919,
+    "min": 0.6447,
+    "max": 0.8987,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "ib1:CB-h1-short-{\"entry_z\": 2.0, \"exit_z|ib1:CB-h1-short-{\"entry_z\": 2.5, \"exit_z",
+    "n_windows": 19,
+    "latest": 0.8712,
+    "mean": 0.8604,
+    "min": 0.7898,
+    "max": 0.9303,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "ib1:CD-h1-long-{\"squeeze_gate\": false}|ib1:CD-h1-long-{\"squeeze_gate\": true}",
+    "n_windows": 19,
+    "latest": 1.0,
+    "mean": 0.9981,
+    "min": 0.9637,
+    "max": 1.0,
+    "n_windows_abs_rho_ge_0.5": 19
+   },
+   {
+    "pair": "ib1:CD-h1-short-{\"squeeze_gate\": false}|ib1:CD-h1-short-{\"squeeze_gate\": true}",
+    "n_windows": 19,
+    "latest": 1.0,
+    "mean": 0.9965,
+    "min": 0.9333,
+    "max": 1.0,
+    "n_windows_abs_rho_ge_0.5": 19
+   }
+  ]
+ },
+ "cluster_results": [
+  {
+   "members": [
+    "hb1:V2CFG-m15-long-0.0010",
+    "hb1:V2CFG-m15-long-0.0020",
+    "hb1:V2CFG-m15-short-0.0010",
+    "hb1:V2CFG-m15-short-0.0020",
+    "hb1:V2CFG-m30-long-0.0015",
+    "hb1:V2CFG-m30-short-0.0015",
+    "hb1:W2CFG-AUDJPY<-AUDUSD-k12",
+    "hb1:W2CFG-AUDJPY<-AUDUSD-k24",
+    "hb1:W2CFG-CADJPY<-USDCAD-k12",
+    "hb1:W2CFG-CADJPY<-USDCAD-k24",
+    "hb1:W2CFG-CHFJPY<-USDJPY-k12",
+    "hb1:W2CFG-CHFJPY<-USDJPY-k24",
+    "hb1:W2CFG-EURJPY<-EURUSD-k12",
+    "hb1:W2CFG-EURJPY<-EURUSD-k24",
+    "hb1:W2CFG-GBPJPY<-GBPUSD-k12",
+    "hb1:W2CFG-GBPJPY<-GBPUSD-k24",
+    "hb1:X2CFG-london-h1-short",
+    "hb1:X2CFG-london-h4-short",
+    "hb1:X2CFG-ny-h1-short",
+    "hb1:X2CFG-ny-h4-short",
+    "hb1:YCFG-asia-long",
+    "hb1:YCFG-asia-short",
+    "hb1:YCFG-kill_london-long",
+    "hb1:YCFG-kill_london-short",
+    "hb1:YCFG-kill_ny-long",
+    "hb1:YCFG-kill_ny-short",
+    "hb1:ZCFG-100-long",
+    "hb1:ZCFG-100-short",
+    "hb1:ZCFG-150-long",
+    "hb1:ZCFG-150-short",
+    "hb1:ZCFG-50-long",
+    "hb1:ZCFG-50-short",
+    "ib1:CA-h1-long-{\"buy\": 25, \"rsi_n\": 14,",
+    "ib1:CA-h1-long-{\"buy\": 30, \"rsi_n\": 14,",
+    "ib1:CA-h1-short-{\"buy\": 30, \"rsi_n\": 14,",
+    "ib1:CA-h4-long-{\"buy\": 30, \"rsi_n\": 14,",
+    "ib1:CB-h1-long-{\"entry_z\": 2.0, \"exit_z",
+    "ib1:CB-h1-long-{\"entry_z\": 2.5, \"exit_z",
+    "ib1:CB-h1-short-{\"entry_z\": 2.0, \"exit_z",
+    "ib1:CB-h1-short-{\"entry_z\": 2.5, \"exit_z",
+    "ib1:CC-h1-long-{\"exit_n\": 20, \"n_break\"",
+    "ib1:CC-h1-short-{\"exit_n\": 20, \"n_break\"",
+    "ib1:CC-h4-short-{\"exit_n\": 20, \"n_break\"",
+    "ib1:CE-h4-long-{\"range_n\": 20}",
+    "ib1:CE-h4-long-{\"range_n\": 30}",
+    "ib1:CE-h4-long-{\"range_n\": 40}",
+    "ib1:CF-h1-long-{\"buffer_atr\": 0.25, \"sw",
+    "ib1:CF-h1-long-{\"buffer_atr\": 0.5, \"swi",
+    "ib1:CF-h1-short-{\"buffer_atr\": 0.25, \"sw",
+    "ib1:CF-h1-short-{\"buffer_atr\": 0.5, \"swi",
+    "ib1:CH-h4-short-{\"fast\": 10, \"slow\": 30}",
+    "ib1:CH-h4-short-{\"fast\": 20, \"slow\": 60}",
+    "ib1:CL-h1-short-{}-p60",
+    "ib1:CL-h1-short-{}-p75",
+    "ib1:CL-h4-short-{}-p60",
+    "ib1:CL-h4-short-{}-p75",
+    "ib1:CM-h1-long-{}-mon_wed",
+    "ib1:CM-h1-long-{}-thu_fri",
+    "ib1:CM-h1-short-{}-mon_wed",
+    "ib1:CM-h1-short-{}-thu_fri"
+   ],
+   "n_members": 60,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "hb1:V2CFG-m15-long-0.0010": 0.0005,
+      "hb1:V2CFG-m15-long-0.0020": 0.0005,
+      "hb1:V2CFG-m15-short-0.0010": 0.0005,
+      "hb1:V2CFG-m15-short-0.0020": 0.0005,
+      "hb1:V2CFG-m30-long-0.0015": 0.0005,
+      "hb1:V2CFG-m30-short-0.0015": 0.0005,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.0005,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.0005,
+      "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.0005,
+      "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.0005,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.0005,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.0005,
+      "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.0005,
+      "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.0005,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.0005,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.0005,
+      "hb1:X2CFG-london-h1-short": 0.0005,
+      "hb1:X2CFG-london-h4-short": 0.0005,
+      "hb1:X2CFG-ny-h1-short": 0.0005,
+      "hb1:X2CFG-ny-h4-short": 0.0005,
+      "hb1:YCFG-asia-long": 0.0005,
+      "hb1:YCFG-asia-short": 0.0005,
+      "hb1:YCFG-kill_london-long": 0.0005,
+      "hb1:YCFG-kill_london-short": 0.0005,
+      "hb1:YCFG-kill_ny-long": 0.0005,
+      "hb1:YCFG-kill_ny-short": 0.0005,
+      "hb1:ZCFG-100-long": 0.0005,
+      "hb1:ZCFG-100-short": 0.0005,
+      "hb1:ZCFG-150-long": 0.0005,
+      "hb1:ZCFG-150-short": 0.0005,
+      "hb1:ZCFG-50-long": 0.0005,
+      "hb1:ZCFG-50-short": 0.0005,
+      "ib1:CA-h1-long-{\"buy\": 25, \"rsi_n\": 14,": 0.0005,
+      "ib1:CA-h1-long-{\"buy\": 30, \"rsi_n\": 14,": 0.0005,
+      "ib1:CA-h1-short-{\"buy\": 30, \"rsi_n\": 14,": 0.0005,
+      "ib1:CA-h4-long-{\"buy\": 30, \"rsi_n\": 14,": 0.0005,
+      "ib1:CB-h1-long-{\"entry_z\": 2.0, \"exit_z": 0.0005,
+      "ib1:CB-h1-long-{\"entry_z\": 2.5, \"exit_z": 0.0005,
+      "ib1:CB-h1-short-{\"entry_z\": 2.0, \"exit_z": 0.0005,
+      "ib1:CB-h1-short-{\"entry_z\": 2.5, \"exit_z": 0.0005,
+      "ib1:CC-h1-long-{\"exit_n\": 20, \"n_break\"": 0.0005,
+      "ib1:CC-h1-short-{\"exit_n\": 20, \"n_break\"": 0.0005,
+      "ib1:CC-h4-short-{\"exit_n\": 20, \"n_break\"": 0.0005,
+      "ib1:CE-h4-long-{\"range_n\": 20}": 0.0005,
+      "ib1:CE-h4-long-{\"range_n\": 30}": 0.0005,
+      "ib1:CE-h4-long-{\"range_n\": 40}": 0.0005,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.25, \"sw": 0.0005,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.5, \"swi": 0.0005,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.25, \"sw": 0.0005,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.5, \"swi": 0.0005,
+      "ib1:CH-h4-short-{\"fast\": 10, \"slow\": 30}": 0.0005,
+      "ib1:CH-h4-short-{\"fast\": 20, \"slow\": 60}": 0.0005,
+      "ib1:CL-h1-short-{}-p60": 0.0005,
+      "ib1:CL-h1-short-{}-p75": 0.0005,
+      "ib1:CL-h4-short-{}-p60": 0.0005,
+      "ib1:CL-h4-short-{}-p75": 0.0005,
+      "ib1:CM-h1-long-{}-mon_wed": 0.0005,
+      "ib1:CM-h1-long-{}-thu_fri": 0.0005,
+      "ib1:CM-h1-short-{}-mon_wed": 0.0005,
+      "ib1:CM-h1-short-{}-thu_fri": 0.0005
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.5929,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "hb1:V2CFG-m15-long-0.0010": 0.0,
+      "hb1:V2CFG-m15-long-0.0020": 0.0,
+      "hb1:V2CFG-m15-short-0.0010": 0.0,
+      "hb1:V2CFG-m15-short-0.0020": 0.0,
+      "hb1:V2CFG-m30-long-0.0015": 0.0,
+      "hb1:V2CFG-m30-short-0.0015": 0.0,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.0,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.0,
+      "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.0,
+      "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.0,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.001766,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.000764,
+      "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.0,
+      "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.0,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.000214,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.0,
+      "hb1:X2CFG-london-h1-short": 0.0,
+      "hb1:X2CFG-london-h4-short": 0.0,
+      "hb1:X2CFG-ny-h1-short": 0.0,
+      "hb1:X2CFG-ny-h4-short": 0.0,
+      "hb1:YCFG-asia-long": 0.0,
+      "hb1:YCFG-asia-short": 0.0,
+      "hb1:YCFG-kill_london-long": 0.000499,
+      "hb1:YCFG-kill_london-short": 0.0,
+      "hb1:YCFG-kill_ny-long": 0.003854,
+      "hb1:YCFG-kill_ny-short": 0.003046,
+      "hb1:ZCFG-100-long": 0.0,
+      "hb1:ZCFG-100-short": 0.0,
+      "hb1:ZCFG-150-long": 0.00089,
+      "hb1:ZCFG-150-short": 0.0,
+      "hb1:ZCFG-50-long": 0.0,
+      "hb1:ZCFG-50-short": 0.0,
+      "ib1:CA-h1-long-{\"buy\": 25, \"rsi_n\": 14,": 0.0,
+      "ib1:CA-h1-long-{\"buy\": 30, \"rsi_n\": 14,": 0.0,
+      "ib1:CA-h1-short-{\"buy\": 30, \"rsi_n\": 14,": 0.0,
+      "ib1:CA-h4-long-{\"buy\": 30, \"rsi_n\": 14,": 0.024938,
+      "ib1:CB-h1-long-{\"entry_z\": 2.0, \"exit_z": 0.000731,
+      "ib1:CB-h1-long-{\"entry_z\": 2.5, \"exit_z": 0.001894,
+      "ib1:CB-h1-short-{\"entry_z\": 2.0, \"exit_z": 0.0,
+      "ib1:CB-h1-short-{\"entry_z\": 2.5, \"exit_z": 0.0,
+      "ib1:CC-h1-long-{\"exit_n\": 20, \"n_break\"": 0.000411,
+      "ib1:CC-h1-short-{\"exit_n\": 20, \"n_break\"": 0.0,
+      "ib1:CC-h4-short-{\"exit_n\": 20, \"n_break\"": 0.0,
+      "ib1:CE-h4-long-{\"range_n\": 20}": 0.005125,
+      "ib1:CE-h4-long-{\"range_n\": 30}": 0.003234,
+      "ib1:CE-h4-long-{\"range_n\": 40}": 0.003676,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.25, \"sw": 0.001594,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.5, \"swi": 0.002338,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.25, \"sw": 0.0,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.5, \"swi": 0.0,
+      "ib1:CH-h4-short-{\"fast\": 10, \"slow\": 30}": 0.0,
+      "ib1:CH-h4-short-{\"fast\": 20, \"slow\": 60}": 0.0,
+      "ib1:CL-h1-short-{}-p60": 0.0,
+      "ib1:CL-h1-short-{}-p75": 0.0,
+      "ib1:CL-h4-short-{}-p60": 0.0,
+      "ib1:CL-h4-short-{}-p75": 0.0,
+      "ib1:CM-h1-long-{}-mon_wed": 0.000708,
+      "ib1:CM-h1-long-{}-thu_fri": 0.00026,
+      "ib1:CM-h1-short-{}-mon_wed": 0.0,
+      "ib1:CM-h1-short-{}-thu_fri": 0.0
+     },
+     "heat_accepted": 0.0075,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 626,
+      "cvar95_daily_R": -4.613219,
+      "cvar99_daily_R": -7.022615,
+      "worst_day_R": -9.611106
+     }
+    },
+    "risk_parity": {
+     "weights": {
+      "hb1:V2CFG-m15-long-0.0010": 0.007094,
+      "hb1:V2CFG-m15-long-0.0020": 0.014431,
+      "hb1:V2CFG-m15-short-0.0010": 0.004823,
+      "hb1:V2CFG-m15-short-0.0020": 0.008903,
+      "hb1:V2CFG-m30-long-0.0015": 0.010215,
+      "hb1:V2CFG-m30-short-0.0015": 0.005394,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.004872,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.004647,
+      "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.006951,
+      "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.006312,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.007105,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.006789,
+      "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.006903,
+      "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.007393,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.00662,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.006764,
+      "hb1:X2CFG-london-h1-short": 0.025712,
+      "hb1:X2CFG-london-h4-short": 0.095001,
+      "hb1:X2CFG-ny-h1-short": 0.033498,
+      "hb1:X2CFG-ny-h4-short": 0.080651,
+      "hb1:YCFG-asia-long": 0.007452,
+      "hb1:YCFG-asia-short": 0.004755,
+      "hb1:YCFG-kill_london-long": 0.013866,
+      "hb1:YCFG-kill_london-short": 0.009584,
+      "hb1:YCFG-kill_ny-long": 0.014496,
+      "hb1:YCFG-kill_ny-short": 0.01612,
+      "hb1:ZCFG-100-long": 0.010508,
+      "hb1:ZCFG-100-short": 0.005128,
+      "hb1:ZCFG-150-long": 0.011532,
+      "hb1:ZCFG-150-short": 0.005027,
+      "hb1:ZCFG-50-long": 0.009799,
+      "hb1:ZCFG-50-short": 0.005102,
+      "ib1:CA-h1-long-{\"buy\": 25, \"rsi_n\": 14,": 0.13097,
+      "ib1:CA-h1-long-{\"buy\": 30, \"rsi_n\": 14,": 0.044521,
+      "ib1:CA-h1-short-{\"buy\": 30, \"rsi_n\": 14,": 0.026262,
+      "ib1:CA-h4-long-{\"buy\": 30, \"rsi_n\": 14,": 0.060054,
+      "ib1:CB-h1-long-{\"entry_z\": 2.0, \"exit_z": 0.001966,
+      "ib1:CB-h1-long-{\"entry_z\": 2.5, \"exit_z": 0.00428,
+      "ib1:CB-h1-short-{\"entry_z\": 2.0, \"exit_z": 0.001457,
+      "ib1:CB-h1-short-{\"entry_z\": 2.5, \"exit_z": 0.002914,
+      "ib1:CC-h1-long-{\"exit_n\": 20, \"n_break\"": 0.004018,
+      "ib1:CC-h1-short-{\"exit_n\": 20, \"n_break\"": 0.005475,
+      "ib1:CC-h4-short-{\"exit_n\": 20, \"n_break\"": 0.012474,
+      "ib1:CE-h4-long-{\"range_n\": 20}": 0.015976,
+      "ib1:CE-h4-long-{\"range_n\": 30}": 0.017701,
+      "ib1:CE-h4-long-{\"range_n\": 40}": 0.020301,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.25, \"sw": 0.00327,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.5, \"swi": 0.006392,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.25, \"sw": 0.004003,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.5, \"swi": 0.007548,
+      "ib1:CH-h4-short-{\"fast\": 10, \"slow\": 30}": 0.040938,
+      "ib1:CH-h4-short-{\"fast\": 20, \"slow\": 60}": 0.05529,
+      "ib1:CL-h1-short-{}-p60": 0.009827,
+      "ib1:CL-h1-short-{}-p75": 0.011861,
+      "ib1:CL-h4-short-{}-p60": 0.020494,
+      "ib1:CL-h4-short-{}-p75": 0.021978,
+      "ib1:CM-h1-long-{}-mon_wed": 0.00155,
+      "ib1:CM-h1-long-{}-thu_fri": 0.001808,
+      "ib1:CM-h1-short-{}-mon_wed": 0.001692,
+      "ib1:CM-h1-short-{}-thu_fri": 0.001534
+     },
+     "heat_accepted": 0.015,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 626,
+      "cvar95_daily_R": -1.683841,
+      "cvar99_daily_R": -2.672072,
+      "worst_day_R": -3.503036
+     }
+    },
+    "mean_variance": {
+     "weights": {
+      "hb1:V2CFG-m15-long-0.0010": 0.038052,
+      "hb1:V2CFG-m15-long-0.0020": 0.026298,
+      "hb1:V2CFG-m15-short-0.0010": 0.0,
+      "hb1:V2CFG-m15-short-0.0020": 0.0,
+      "hb1:V2CFG-m30-long-0.0015": 0.038052,
+      "hb1:V2CFG-m30-short-0.0015": 0.0,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.038052,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.038052,
+      "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.038052,
+      "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.038052,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.038052,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.038052,
+      "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.038052,
+      "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.038052,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.038052,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.038052,
+      "hb1:X2CFG-london-h1-short": 0.0,
+      "hb1:X2CFG-london-h4-short": 0.0,
+      "hb1:X2CFG-ny-h1-short": 0.0,
+      "hb1:X2CFG-ny-h4-short": 0.0,
+      "hb1:YCFG-asia-long": 0.038052,
+      "hb1:YCFG-asia-short": 0.0,
+      "hb1:YCFG-kill_london-long": 0.038052,
+      "hb1:YCFG-kill_london-short": 0.0,
+      "hb1:YCFG-kill_ny-long": 0.038052,
+      "hb1:YCFG-kill_ny-short": 0.0,
+      "hb1:ZCFG-100-long": 0.025151,
+      "hb1:ZCFG-100-short": 0.0,
+      "hb1:ZCFG-150-long": 0.016155,
+      "hb1:ZCFG-150-short": 0.0,
+      "hb1:ZCFG-50-long": 0.034438,
+      "hb1:ZCFG-50-short": 0.0,
+      "ib1:CA-h1-long-{\"buy\": 25, \"rsi_n\": 14,": 0.000112,
+      "ib1:CA-h1-long-{\"buy\": 30, \"rsi_n\": 14,": 0.00302,
+      "ib1:CA-h1-short-{\"buy\": 30, \"rsi_n\": 14,": 0.0,
+      "ib1:CA-h4-long-{\"buy\": 30, \"rsi_n\": 14,": 0.001955,
+      "ib1:CB-h1-long-{\"entry_z\": 2.0, \"exit_z": 0.038052,
+      "ib1:CB-h1-long-{\"entry_z\": 2.5, \"exit_z": 0.038052,
+      "ib1:CB-h1-short-{\"entry_z\": 2.0, \"exit_z": 0.0,
+      "ib1:CB-h1-short-{\"entry_z\": 2.5, \"exit_z": 0.0,
+      "ib1:CC-h1-long-{\"exit_n\": 20, \"n_break\"": 0.038052,
+      "ib1:CC-h1-short-{\"exit_n\": 20, \"n_break\"": 0.0,
+      "ib1:CC-h4-short-{\"exit_n\": 20, \"n_break\"": 0.0,
+      "ib1:CE-h4-long-{\"range_n\": 20}": 0.022423,
+      "ib1:CE-h4-long-{\"range_n\": 30}": 0.01686,
+      "ib1:CE-h4-long-{\"range_n\": 40}": 0.016447,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.25, \"sw": 0.038052,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.5, \"swi": 0.038052,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.25, \"sw": 0.0,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.5, \"swi": 0.0,
+      "ib1:CH-h4-short-{\"fast\": 10, \"slow\": 30}": 0.0,
+      "ib1:CH-h4-short-{\"fast\": 20, \"slow\": 60}": 0.0,
+      "ib1:CL-h1-short-{}-p60": 0.0,
+      "ib1:CL-h1-short-{}-p75": 0.0,
+      "ib1:CL-h4-short-{}-p60": 0.0,
+      "ib1:CL-h4-short-{}-p75": 0.0,
+      "ib1:CM-h1-long-{}-mon_wed": 0.038052,
+      "ib1:CM-h1-long-{}-thu_fri": 0.038052,
+      "ib1:CM-h1-short-{}-mon_wed": 0.0,
+      "ib1:CM-h1-short-{}-thu_fri": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "hb1:V2CFG-m15-long-0.0010": 0.027763,
+      "hb1:V2CFG-m15-long-0.0020": 0.004142,
+      "hb1:V2CFG-m15-short-0.0010": 0.0,
+      "hb1:V2CFG-m15-short-0.0020": 0.0,
+      "hb1:V2CFG-m30-long-0.0015": 0.023114,
+      "hb1:V2CFG-m30-short-0.0015": 0.0,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.062974,
+      "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.053471,
+      "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.036839,
+      "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.034875,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.045651,
+      "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.041462,
+      "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.053531,
+      "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.043859,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.055347,
+      "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.047326,
+      "hb1:X2CFG-london-h1-short": 0.0,
+      "hb1:X2CFG-london-h4-short": 0.0,
+      "hb1:X2CFG-ny-h1-short": 0.0,
+      "hb1:X2CFG-ny-h4-short": 0.0,
+      "hb1:YCFG-asia-long": 0.007303,
+      "hb1:YCFG-asia-short": 0.0,
+      "hb1:YCFG-kill_london-long": 0.015934,
+      "hb1:YCFG-kill_london-short": 0.0,
+      "hb1:YCFG-kill_ny-long": 0.025713,
+      "hb1:YCFG-kill_ny-short": 0.0,
+      "hb1:ZCFG-100-long": 0.005245,
+      "hb1:ZCFG-100-short": 0.0,
+      "hb1:ZCFG-150-long": 0.004163,
+      "hb1:ZCFG-150-short": 0.0,
+      "hb1:ZCFG-50-long": 0.003627,
+      "hb1:ZCFG-50-short": 0.0,
+      "ib1:CA-h1-long-{\"buy\": 25, \"rsi_n\": 14,": 0.0,
+      "ib1:CA-h1-long-{\"buy\": 30, \"rsi_n\": 14,": 0.001135,
+      "ib1:CA-h1-short-{\"buy\": 30, \"rsi_n\": 14,": 0.0,
+      "ib1:CA-h4-long-{\"buy\": 30, \"rsi_n\": 14,": 6e-06,
+      "ib1:CB-h1-long-{\"entry_z\": 2.0, \"exit_z": 0.064879,
+      "ib1:CB-h1-long-{\"entry_z\": 2.5, \"exit_z": 0.043785,
+      "ib1:CB-h1-short-{\"entry_z\": 2.0, \"exit_z": 0.0,
+      "ib1:CB-h1-short-{\"entry_z\": 2.5, \"exit_z": 0.0,
+      "ib1:CC-h1-long-{\"exit_n\": 20, \"n_break\"": 0.064879,
+      "ib1:CC-h1-short-{\"exit_n\": 20, \"n_break\"": 0.0,
+      "ib1:CC-h4-short-{\"exit_n\": 20, \"n_break\"": 0.0,
+      "ib1:CE-h4-long-{\"range_n\": 20}": 0.002181,
+      "ib1:CE-h4-long-{\"range_n\": 30}": 0.002094,
+      "ib1:CE-h4-long-{\"range_n\": 40}": 0.00165,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.25, \"sw": 0.064879,
+      "ib1:CF-h1-long-{\"buffer_atr\": 0.5, \"swi": 0.032411,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.25, \"sw": 0.0,
+      "ib1:CF-h1-short-{\"buffer_atr\": 0.5, \"swi": 0.0,
+      "ib1:CH-h4-short-{\"fast\": 10, \"slow\": 30}": 0.0,
+      "ib1:CH-h4-short-{\"fast\": 20, \"slow\": 60}": 0.0,
+      "ib1:CL-h1-short-{}-p60": 0.0,
+      "ib1:CL-h1-short-{}-p75": 0.0,
+      "ib1:CL-h4-short-{}-p60": 0.0,
+      "ib1:CL-h4-short-{}-p75": 0.0,
+      "ib1:CM-h1-long-{}-mon_wed": 0.064879,
+      "ib1:CM-h1-long-{}-thu_fri": 0.064879,
+      "ib1:CM-h1-short-{}-mon_wed": 0.0,
+      "ib1:CM-h1-short-{}-thu_fri": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "hb1:W2CFG-EURGBP<-EURUSD-k12",
+    "hb1:W2CFG-EURGBP<-EURUSD-k24"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.015,
+      "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.015
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.9998,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.0,
+      "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.511041,
+      "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.488959
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.9998,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.0,
+      "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.0,
+      "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "hb1:X2CFG-london-h1-long",
+    "hb1:X2CFG-london-h4-long",
+    "hb1:X2CFG-ny-h1-long",
+    "hb1:X2CFG-ny-h4-long",
+    "ib1:CH-h4-long-{\"fast\": 10, \"slow\": 30}",
+    "ib1:CH-h4-long-{\"fast\": 20, \"slow\": 60}",
+    "ib1:CL-h4-long-{}-p60",
+    "ib1:CL-h4-long-{}-p75"
+   ],
+   "n_members": 8,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "hb1:X2CFG-london-h1-long": 0.00375,
+      "hb1:X2CFG-london-h4-long": 0.00375,
+      "hb1:X2CFG-ny-h1-long": 0.00375,
+      "hb1:X2CFG-ny-h4-long": 0.00375,
+      "ib1:CH-h4-long-{\"fast\": 10, \"slow\": 30}": 0.00375,
+      "ib1:CH-h4-long-{\"fast\": 20, \"slow\": 60}": 0.00375,
+      "ib1:CL-h4-long-{}-p60": 0.00375,
+      "ib1:CL-h4-long-{}-p75": 0.00375
+     },
+     "heat_accepted": 0.015,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 470,
+      "cvar95_daily_R": -1.713333,
+      "cvar99_daily_R": -2.669755,
+      "worst_day_R": -3.574105
+     }
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "hb1:X2CFG-london-h1-long": 0.008713,
+      "hb1:X2CFG-london-h4-long": 0.011788,
+      "hb1:X2CFG-ny-h1-long": 0.009637,
+      "hb1:X2CFG-ny-h4-long": 0.009802,
+      "ib1:CH-h4-long-{\"fast\": 10, \"slow\": 30}": 0.022991,
+      "ib1:CH-h4-long-{\"fast\": 20, \"slow\": 60}": 0.02314,
+      "ib1:CL-h4-long-{}-p60": 0.016106,
+      "ib1:CL-h4-long-{}-p75": 0.015783
+     },
+     "heat_accepted": 0.015,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 470,
+      "cvar95_daily_R": -1.634524,
+      "cvar99_daily_R": -2.860062,
+      "worst_day_R": -4.056625
+     }
+    },
+    "risk_parity": {
+     "weights": {
+      "hb1:X2CFG-london-h1-long": 0.062174,
+      "hb1:X2CFG-london-h4-long": 0.255292,
+      "hb1:X2CFG-ny-h1-long": 0.081672,
+      "hb1:X2CFG-ny-h4-long": 0.202707,
+      "ib1:CH-h4-long-{\"fast\": 10, \"slow\": 30}": 0.095595,
+      "ib1:CH-h4-long-{\"fast\": 20, \"slow\": 60}": 0.125537,
+      "ib1:CL-h4-long-{}-p60": 0.077249,
+      "ib1:CL-h4-long-{}-p75": 0.099774
+     },
+     "heat_accepted": 0.015,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 470,
+      "cvar95_daily_R": -1.371611,
+      "cvar99_daily_R": -2.234415,
+      "worst_day_R": -3.199505
+     }
+    },
+    "mean_variance": {
+     "weights": {
+      "hb1:X2CFG-london-h1-long": 0.009718,
+      "hb1:X2CFG-london-h4-long": 0.0,
+      "hb1:X2CFG-ny-h1-long": 0.00194,
+      "hb1:X2CFG-ny-h4-long": 0.0,
+      "ib1:CH-h4-long-{\"fast\": 10, \"slow\": 30}": 0.032157,
+      "ib1:CH-h4-long-{\"fast\": 20, \"slow\": 60}": 0.020017,
+      "ib1:CL-h4-long-{}-p60": 0.019901,
+      "ib1:CL-h4-long-{}-p75": 0.0
+     },
+     "heat_accepted": 0.0075,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 470,
+      "cvar95_daily_R": -1.9174,
+      "cvar99_daily_R": -3.139556,
+      "worst_day_R": -3.726618
+     }
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "hb1:X2CFG-london-h1-long": 0.017716,
+      "hb1:X2CFG-london-h4-long": 0.001422,
+      "hb1:X2CFG-ny-h1-long": 0.011356,
+      "hb1:X2CFG-ny-h4-long": 0.001875,
+      "ib1:CH-h4-long-{\"fast\": 10, \"slow\": 30}": 0.019774,
+      "ib1:CH-h4-long-{\"fast\": 20, \"slow\": 60}": 0.011541,
+      "ib1:CL-h4-long-{}-p60": 0.021214,
+      "ib1:CL-h4-long-{}-p75": 0.012462
+     },
+     "heat_accepted": 0.0075,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 470,
+      "cvar95_daily_R": -2.072299,
+      "cvar99_daily_R": -3.369927,
+      "worst_day_R": -4.103111
+     }
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CD-h1-long-{\"squeeze_gate\": false}",
+    "ib1:CD-h1-long-{\"squeeze_gate\": true}"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CD-h1-long-{\"squeeze_gate\": false}": 0.015,
+      "ib1:CD-h1-long-{\"squeeze_gate\": true}": 0.015
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CD-h1-long-{\"squeeze_gate\": false}": 0.0,
+      "ib1:CD-h1-long-{\"squeeze_gate\": true}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CD-h1-long-{\"squeeze_gate\": false}": 0.498846,
+      "ib1:CD-h1-long-{\"squeeze_gate\": true}": 0.501154
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CD-h1-long-{\"squeeze_gate\": false}": 0.0,
+      "ib1:CD-h1-long-{\"squeeze_gate\": true}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CD-h1-long-{\"squeeze_gate\": false}": 0.0,
+      "ib1:CD-h1-long-{\"squeeze_gate\": true}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CD-h1-short-{\"squeeze_gate\": false}",
+    "ib1:CD-h1-short-{\"squeeze_gate\": true}"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CD-h1-short-{\"squeeze_gate\": false}": 0.015,
+      "ib1:CD-h1-short-{\"squeeze_gate\": true}": 0.015
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CD-h1-short-{\"squeeze_gate\": false}": 0.0,
+      "ib1:CD-h1-short-{\"squeeze_gate\": true}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CD-h1-short-{\"squeeze_gate\": false}": 0.498313,
+      "ib1:CD-h1-short-{\"squeeze_gate\": true}": 0.501687
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CD-h1-short-{\"squeeze_gate\": false}": 0.0,
+      "ib1:CD-h1-short-{\"squeeze_gate\": true}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CD-h1-short-{\"squeeze_gate\": false}": 0.0,
+      "ib1:CD-h1-short-{\"squeeze_gate\": true}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CE-h4-short-{\"range_n\": 20}",
+    "ib1:CE-h4-short-{\"range_n\": 30}",
+    "ib1:CE-h4-short-{\"range_n\": 40}",
+    "ib1:CJ-AUDJPY<-k2",
+    "ib1:CJ-AUDJPY<-k4",
+    "ib1:CJ-CHFJPY<-k2",
+    "ib1:CJ-CHFJPY<-k4",
+    "ib1:CJ-EURJPY<-k2",
+    "ib1:CJ-EURJPY<-k4"
+   ],
+   "n_members": 9,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CE-h4-short-{\"range_n\": 20}": 0.003333333333333333,
+      "ib1:CE-h4-short-{\"range_n\": 30}": 0.003333333333333333,
+      "ib1:CE-h4-short-{\"range_n\": 40}": 0.003333333333333333,
+      "ib1:CJ-AUDJPY<-k2": 0.003333333333333333,
+      "ib1:CJ-AUDJPY<-k4": 0.003333333333333333,
+      "ib1:CJ-CHFJPY<-k2": 0.003333333333333333,
+      "ib1:CJ-CHFJPY<-k4": 0.003333333333333333,
+      "ib1:CJ-EURJPY<-k2": 0.003333333333333333,
+      "ib1:CJ-EURJPY<-k4": 0.003333333333333333
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.9592,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CE-h4-short-{\"range_n\": 20}": 0.0,
+      "ib1:CE-h4-short-{\"range_n\": 30}": 0.0,
+      "ib1:CE-h4-short-{\"range_n\": 40}": 0.0,
+      "ib1:CJ-AUDJPY<-k2": 0.004738,
+      "ib1:CJ-AUDJPY<-k4": 0.003346,
+      "ib1:CJ-CHFJPY<-k2": 0.003156,
+      "ib1:CJ-CHFJPY<-k4": 0.002489,
+      "ib1:CJ-EURJPY<-k2": 0.004648,
+      "ib1:CJ-EURJPY<-k4": 0.004781
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CE-h4-short-{\"range_n\": 20}": 0.116739,
+      "ib1:CE-h4-short-{\"range_n\": 30}": 0.135847,
+      "ib1:CE-h4-short-{\"range_n\": 40}": 0.150925,
+      "ib1:CJ-AUDJPY<-k2": 0.095497,
+      "ib1:CJ-AUDJPY<-k4": 0.084601,
+      "ib1:CJ-CHFJPY<-k2": 0.092742,
+      "ib1:CJ-CHFJPY<-k4": 0.090211,
+      "ib1:CJ-EURJPY<-k2": 0.115157,
+      "ib1:CJ-EURJPY<-k4": 0.118282
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.9166,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CE-h4-short-{\"range_n\": 20}": 0.0,
+      "ib1:CE-h4-short-{\"range_n\": 30}": 0.0,
+      "ib1:CE-h4-short-{\"range_n\": 40}": 0.0,
+      "ib1:CJ-AUDJPY<-k2": 0.168869,
+      "ib1:CJ-AUDJPY<-k4": 0.168869,
+      "ib1:CJ-CHFJPY<-k2": 0.168869,
+      "ib1:CJ-CHFJPY<-k4": 0.168869,
+      "ib1:CJ-EURJPY<-k2": 0.168869,
+      "ib1:CJ-EURJPY<-k4": 0.155655
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CE-h4-short-{\"range_n\": 20}": 0.0,
+      "ib1:CE-h4-short-{\"range_n\": 30}": 0.0,
+      "ib1:CE-h4-short-{\"range_n\": 40}": 0.0,
+      "ib1:CJ-AUDJPY<-k2": 0.153648,
+      "ib1:CJ-AUDJPY<-k4": 0.182368,
+      "ib1:CJ-CHFJPY<-k2": 0.174395,
+      "ib1:CJ-CHFJPY<-k4": 0.205712,
+      "ib1:CJ-EURJPY<-k2": 0.144734,
+      "ib1:CJ-EURJPY<-k4": 0.139142
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CH-h1-long-{\"fast\": 10, \"slow\": 30}",
+    "ib1:CH-h1-long-{\"fast\": 20, \"slow\": 60}"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CH-h1-long-{\"fast\": 10, \"slow\": 30}": 0.015,
+      "ib1:CH-h1-long-{\"fast\": 20, \"slow\": 60}": 0.015
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.8187,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CH-h1-long-{\"fast\": 10, \"slow\": 30}": 0.00937,
+      "ib1:CH-h1-long-{\"fast\": 20, \"slow\": 60}": 0.01422
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.8185,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CH-h1-long-{\"fast\": 10, \"slow\": 30}": 0.403625,
+      "ib1:CH-h1-long-{\"fast\": 20, \"slow\": 60}": 0.596375
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.8185,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CH-h1-long-{\"fast\": 10, \"slow\": 30}": 0.024498,
+      "ib1:CH-h1-long-{\"fast\": 20, \"slow\": 60}": 0.024893
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.8187,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CH-h1-long-{\"fast\": 10, \"slow\": 30}": 0.032155,
+      "ib1:CH-h1-long-{\"fast\": 20, \"slow\": 60}": 0.02235
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.8286,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CH-h1-short-{\"fast\": 10, \"slow\": 30}",
+    "ib1:CH-h1-short-{\"fast\": 20, \"slow\": 60}"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CH-h1-short-{\"fast\": 10, \"slow\": 30}": 0.015,
+      "ib1:CH-h1-short-{\"fast\": 20, \"slow\": 60}": 0.015
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.2614,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CH-h1-short-{\"fast\": 10, \"slow\": 30}": 0.0,
+      "ib1:CH-h1-short-{\"fast\": 20, \"slow\": 60}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CH-h1-short-{\"fast\": 10, \"slow\": 30}": 0.382742,
+      "ib1:CH-h1-short-{\"fast\": 20, \"slow\": 60}": 0.617258
+     },
+     "heat_accepted": null,
+     "p_ruin": 0.2614,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CH-h1-short-{\"fast\": 10, \"slow\": 30}": 0.0,
+      "ib1:CH-h1-short-{\"fast\": 20, \"slow\": 60}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CH-h1-short-{\"fast\": 10, \"slow\": 30}": 0.0,
+      "ib1:CH-h1-short-{\"fast\": 20, \"slow\": 60}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CI-m15-long-{\"buffer_atr\": 0.1}",
+    "ib1:CI-m15-long-{\"buffer_atr\": 0.25}"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.1}": 0.015,
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.25}": 0.015
+     },
+     "heat_accepted": 0.0075,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 387,
+      "cvar95_daily_R": -3.619596,
+      "cvar99_daily_R": -4.502109,
+      "worst_day_R": -5.265744
+     }
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.1}": 0.0,
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.25}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.1}": 0.517833,
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.25}": 0.482167
+     },
+     "heat_accepted": 0.0075,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 387,
+      "cvar95_daily_R": -3.616059,
+      "cvar99_daily_R": -4.502109,
+      "worst_day_R": -5.265744
+     }
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.1}": 0.0,
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.25}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.1}": 0.0,
+      "ib1:CI-m15-long-{\"buffer_atr\": 0.25}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CI-m15-short-{\"buffer_atr\": 0.1}",
+    "ib1:CI-m15-short-{\"buffer_atr\": 0.25}"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.1}": 0.015,
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.25}": 0.015
+     },
+     "heat_accepted": 0.0075,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 335,
+      "cvar95_daily_R": -4.354525,
+      "cvar99_daily_R": -5.032269,
+      "worst_day_R": -5.661686
+     }
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.1}": 0.0,
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.25}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.1}": 0.511489,
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.25}": 0.488511
+     },
+     "heat_accepted": 0.0075,
+     "p_ruin": 0.0,
+     "verdict": "accepted",
+     "cvar": {
+      "n_days": 335,
+      "cvar95_daily_R": -4.355984,
+      "cvar99_daily_R": -5.038481,
+      "worst_day_R": -5.673882
+     }
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.1}": 0.0,
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.25}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.1}": 0.0,
+      "ib1:CI-m15-short-{\"buffer_atr\": 0.25}": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CJ-SPXUSD<-k2",
+    "ib1:CJ-SPXUSD<-k4"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CJ-SPXUSD<-k2": 0.015,
+      "ib1:CJ-SPXUSD<-k4": 0.015
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CJ-SPXUSD<-k2": 0.002801,
+      "ib1:CJ-SPXUSD<-k4": 0.001682
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CJ-SPXUSD<-k2": 0.528339,
+      "ib1:CJ-SPXUSD<-k4": 0.471661
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CJ-SPXUSD<-k2": 0.054226,
+      "ib1:CJ-SPXUSD<-k4": 0.040867
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CJ-SPXUSD<-k2": 0.054226,
+      "ib1:CJ-SPXUSD<-k4": 0.040867
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CJ-XAGUSD<-k2",
+    "ib1:CJ-XAGUSD<-k4",
+    "ib1:CJ-XAUUSD<-k2",
+    "ib1:CJ-XAUUSD<-k4"
+   ],
+   "n_members": 4,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CJ-XAGUSD<-k2": 0.0075,
+      "ib1:CJ-XAGUSD<-k4": 0.0075,
+      "ib1:CJ-XAUUSD<-k2": 0.0075,
+      "ib1:CJ-XAUUSD<-k4": 0.0075
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CJ-XAGUSD<-k2": 0.005151,
+      "ib1:CJ-XAGUSD<-k4": 0.004428,
+      "ib1:CJ-XAUUSD<-k2": 0.008371,
+      "ib1:CJ-XAUUSD<-k4": 0.007112
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CJ-XAGUSD<-k2": 0.237697,
+      "ib1:CJ-XAGUSD<-k4": 0.233747,
+      "ib1:CJ-XAUUSD<-k2": 0.26663,
+      "ib1:CJ-XAUUSD<-k4": 0.261925
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CJ-XAGUSD<-k2": 0.136391,
+      "ib1:CJ-XAGUSD<-k4": 0.121241,
+      "ib1:CJ-XAUUSD<-k2": 0.176143,
+      "ib1:CJ-XAUUSD<-k4": 0.155088
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CJ-XAGUSD<-k2": 0.136391,
+      "ib1:CJ-XAGUSD<-k4": 0.121241,
+      "ib1:CJ-XAUUSD<-k2": 0.176143,
+      "ib1:CJ-XAUUSD<-k4": 0.155088
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    }
+   }
+  },
+  {
+   "members": [
+    "ib1:CL-h1-long-{}-p60",
+    "ib1:CL-h1-long-{}-p75"
+   ],
+   "n_members": 2,
+   "label": "DEMONSTRATION-ONLY",
+   "schemes": {
+    "equal_risk": {
+     "weights": {
+      "ib1:CL-h1-long-{}-p60": 0.015,
+      "ib1:CL-h1-long-{}-p75": 0.015
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "quarter_Kelly": {
+     "weights": {
+      "ib1:CL-h1-long-{}-p60": 0.004965,
+      "ib1:CL-h1-long-{}-p75": 0.006257
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "risk_parity": {
+     "weights": {
+      "ib1:CL-h1-long-{}-p60": 0.43209,
+      "ib1:CL-h1-long-{}-p75": 0.56791
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "mean_variance": {
+     "weights": {
+      "ib1:CL-h1-long-{}-p60": 0.053113,
+      "ib1:CL-h1-long-{}-p75": 0.038753
+     },
+     "heat_accepted": null,
+     "p_ruin": 1.0,
+     "verdict": "floor_violation_NOT_LIVEABLE",
+     "cvar": null
+    },
+    "cvar95_optimal": {
+     "weights": {
+      "ib1:CL-h1-long-{}-p60": 0.0,
+      "ib1:CL-h1-long-{}-p75": 0.0
+     },
+     "heat_accepted": null,
+     "p_ruin": null,
+     "verdict": "zero_weights",
+     "cvar": null
+    }
+   }
+  }
+ ],
+ "investable": {
+  "investable_clusters": 0,
+  "reason": "pass-set=0 (honest refuse; device FULL ledgers PENDING_DEVICE per IA1-IA5 a681fdb); portfolio rule LOCKED R53/R58",
+  "confirmed_candidates": 0
+ },
+ "honesty": {
+  "demonstration_only": true,
+  "investable_universe_empty": true,
+  "real_demo_record_exists": false,
+  "rc7_guard": true,
+  "ruin_bootstrap_n": 10000,
+  "ruin_chunking": "10 x 1000 with one RandomState (iid semantics preserved, disclosed)",
+  "cvar_optimal_method": "empirical worst-5%-day subgradient projected gradient (deterministic)",
+  "no_orders": true,
+  "never_summed": true
+ }
+}
