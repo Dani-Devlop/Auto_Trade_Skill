@@ -1,0 +1,47 @@
+{
+  "schema": "v33-regime-prereg-ia2",
+  "phase": "3M (v33) 3M_IA2",
+  "created_utc": "2026-12-19T18:25:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "AUTHORIZE REGIME ATLAS V4 ; AUTHORIZE 4-CYCLE DEEP RESEARCH ; KEEP BAR",
+  "commit_before_run": true,
+  "r13_note": "Committed BEFORE any run (R13). Extends the 3L IE1 regime-atlas program with a NEW hypothesis class (dwell-age gating) on the SAME frozen reference states (no refit). Gates VERBATIM v383j ladder (R10 no movement) - asserted at run time.",
+  "reference_frozen": {
+    "artifact": "data/battery/v313k_ia1_states.npz",
+    "sha16": "2db0980e7130ae1f",
+    "note": "XAUUSD_d1 gmm/hmm state sequences + ts; asserted UNCHANGED at run time; models are NEVER refit on device or in sandbox (3L IE1 lineage)",
+    "semantics_verified": "3M IA0 remediation analysis (prereg v33_remediation_prereg_ia0.json): the 3L atlas pattern gates each SIGNAL bar day-D by the reference state of day D; entries occur at day D+1 00:00 when day-D is completed => state known at entry, NO lookahead. Age uses states of days <= D (completed) only."
+  },
+  "new_hypothesis_class": {
+    "name": "dwell-age gating",
+    "definition": "ref_state_age at day D = number of consecutive days ending at D carrying the same reference state (>=1). Classes: fresh = age < 5 days; mature = age >= 5 days. k=5 pinned zero-dof (1 trading week).",
+    "rationale": "R65 dwell+transition: state age carries regime-persistence information the 3L state-level gate ignored; fresh states may precede continuation or reversal differently than mature states."
+  },
+  "grid": {
+    "models": ["gmm", "hmm"],
+    "cfgs": ["base", "hc126"],
+    "cfg_note": "tsmom_daily__p0__R4__long registry family verbatim; hc126 = horizon_cap 126 override (3L IE1 verbatim)",
+    "states": [0, 1, 2],
+    "age_classes": ["fresh", "mature"],
+    "pool": "POOLEDMETALS = {XAUUSD, XAGUSD} (exactly the 2 G1 base-pass symbols, 3L IE1 verbatim)",
+    "n_total_pooled_variants": 24
+  },
+  "gates": {
+    "source": "docs/preregistration/v383j_regime_prereg_ic1.json VERBATIM (asserted at run time)",
+    "G1_per_symbol_base": {"win_rate_min": 0.55, "profit_factor_min": 1.5, "max_dd_pct_max": 15.0, "min_n_per_symbol": 50, "require_both_symbols": true},
+    "G2_pooled": {"min_pooled_n": 200, "min_symbols": 2},
+    "G3_adx_classes": {"trend_min": 25, "range_min": 25},
+    "G4_oos": {"t_split_frac": 0.7, "oos_min_n": 60, "oos_pf_min": 1.3, "oos_wr_min": 0.52},
+    "G5_multiplicity": {"perm_shuffles": 1000, "seed": 20261219, "bh_fdr_q": 0.10, "across": "ALL 24 variants"}
+  },
+  "f3_completeness": "24/24 verdicts COMPLETE asserted (F-3)",
+  "descriptive_deliverables": {
+    "dwell_transition_refresh": "dwell stats + row-normalized transition matrices recomputed from the FROZEN state sequences (no refit) for both models",
+    "regime_conditional_expectancy_all_families": "ALL families in the committed mining row ledgers (data/battery/v36m_ib1_rows.npz + data/battery/v383j_ib1_rows.npz - the CA..CM and CN..DC family rows, 3K/3J lineage) joined vs the reference states (both models) - n + expectancy_R per (family, model, state); disclosed: these ledgers are the rows individually stored in-repo, not the full 8.1M replay set"
+  },
+  "enqueue_rule": "GMM-leg survivors => Track X staging SEPARATE commit ONLY; HMM-leg survivors => Track Y staging SEPARATE commit ONLY; UNBOUND lesson-26; mechanical order NO selection; zero survivors => honest zero, tracks NOT consumed.",
+  "honesty": {
+    "no_gate_movement": true, "counters_untouched": true, "no_orders": true,
+    "honest_zero_allowed": true, "historical_not_forward_proof": true
+  }
+}
