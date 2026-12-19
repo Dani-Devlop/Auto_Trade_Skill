@@ -196,10 +196,11 @@ def main() -> int:
         fr = np.array([x["r"] for x in ser], dtype=np.float64)
         fmap = {int(a): b for a, b in zip(ft, fr)}
         rows_f, rows_r = [], []
-        for a, b in zip(bucket_ts[:-1], bucket_ts[1:]):
-            if a in fmap:
-                rows_f.append(fmap[a])
-                rows_r.append(px[b] / px[a] - 1.0)
+        for i in range(len(bucket_ts) - 1):
+            a, b = int(bucket_ts[i]), int(bucket_ts[i + 1])
+            if a * 28800 in fmap:  # bucket INDEX -> bucket START ts (seconds); funding stamps are 8h boundaries
+                rows_f.append(fmap[a * 28800])
+                rows_r.append(px[i + 1] / px[i] - 1.0)
         f = np.array(rows_f)
         r8 = np.array(rows_r) * 1e4
         if len(f) > 100:
