@@ -205,6 +205,23 @@ def load_series_safe(symbol: str, tf: str, report: bool = False):
 
 
 # -------------------------------------------------------------- accuracy ---
+def validate_features(Z: np.ndarray, min_var: float = 1e-12) -> None:
+    """Pre-fit guard for EM models (3K IA5/IA8 accuracy hardening).
+
+    DISCLOSED FINDING: the IC1-lineage DiagGMM EM silently propagates NaN
+    weights when fed constant (zero-variance) features — a latent edge case
+    never triggered in committed runs (all committed fits used real features).
+    v313k harnesses call this BEFORE fit; it raises instead of propagating NaN.
+    """
+    Z = np.asarray(Z, dtype=np.float64)
+    if Z.ndim != 2 or Z.shape[0] < 3:
+        raise ValueError("features must be 2-D with >=3 rows, got %s" % (Z.shape,))
+    if not np.isfinite(Z).all():
+        raise ValueError("features contain NaN/inf — EM would propagate NaN")
+    if float(Z.var(axis=0).min()) < min_var:
+        raise ValueError("zero-variance feature column — EM would collapse (NaN)")
+
+
 def kahan_sum(x: Sequence[float]) -> float:
     """Kahan-compensated summation (per-TRADE scale: n ~ 1e2-1e4, fast enough)."""
     s = 0.0
