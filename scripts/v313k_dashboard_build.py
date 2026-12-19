@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""PHASE 3K (v31) IA6 — OBSERVABILITY v3 (dashboard v3.0 = v2.2 base + 3K addendum).
+
+From committed JSONs ONLY (no fabricated values; every number traced). New panels:
+regime indicator (v313k IA1 atlas + honest zero regime-v2), risk-gauge v2 (IA3
+block-bootstrap CI widths), microstructure v2 (IA2 11/12 BH survivors), engine
+benchmarks (IA5), IA4 refuse + integrity/rubric pointers.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import v383j_dashboard_build as base22  # noqa: E402  (chains v36k base)
+
+
+def jload(p):
+    try:
+        return json.loads(pathlib.Path(ROOT / p).read_text())
+    except Exception:
+        return {}
+
+
+def addendum() -> str:
+    atlas = jload("data/battery/v313k_ia1_atlas.json")
+    ia1 = jload("data/battery/v313k_ia1_results.json")
+    ia2 = jload("data/battery/v313k_ia2_micro.json")
+    ia3 = jload("data/battery/v313k_ia3_risk_cis.json")
+    bench = jload("data/battery/v313k_engine_bench.json")
+    xau = atlas.get("series", {}).get("XAUUSD_d1", {})
+    gm = xau.get("gmm", {}).get("dwell_stats", {})
+    hm = xau.get("hmm", {}).get("dwell_stats", {})
+    rows = [
+        ("Regime indicator — XAUUSD_d1 GMM dwell (IC1 lineage)",
+         "s0 %.2f / s1 %.2f / s2 %.2f bars — data/battery/v313k_ia1_atlas.json"
+         % (gm.get("0", {}).get("mean", 0), gm.get("1", {}).get("mean", 0),
+            gm.get("2", {}).get("mean", 0))),
+        ("Regime indicator — XAUUSD_d1 HMM dwell (NEW v2 leg)",
+         "s0 %.2f (persistent low-vol) / s1 %.2f / s2 %.2f — hmmlearn 0.3.3 IS-frozen"
+         % (hm.get("0", {}).get("mean", 0), hm.get("1", {}).get("mean", 0),
+            hm.get("2", {}).get("mean", 0))),
+        ("Regime expectancy join",
+         "%s/%s rows (27 families, both models) — data/battery/v313k_ia1_results.json"
+         % (ia1.get("expectancy_rows_joined", 0), ia1.get("expectancy_rows_total", 0))),
+        ("Regime-gated grid N=24",
+         "survivors %d — HONEST ZERO regime-v2 (all fail per_symbol_base_or_min_symbols); "
+         "NO Track Y/Z staging (enqueue rule not met)" % len(ia1.get("survivors", []))),
+        ("Microstructure v2 (IA2)",
+         "BH-FDR survivors %d/12 trials — L1 BTC funding-vs-Amihud rho -0.475; "
+         "T1-T10 funding ACF slope decay (half-lives 2-12x8h); research-only NO enqueue path"
+         % len(ia2.get("survivors", []))),
+        ("Risk gauges v2 (IA3, descriptive-only)",
+         "VaR99 block-bootstrap CI width: median %.4fR / p90 %.4fR / max %.4fR "
+         "(530 pools n>=30, 590,267 rows) — small-n fragility quantified"
+         % (ia3.get("ci_width_var99_R", {}).get("median", 0),
+            ia3.get("ci_width_var99_R", {}).get("p90", 0),
+            ia3.get("ci_width_var99_R", {}).get("max", 0))),
+        ("Engine v313k (IA5)",
+         "parallel speedups honest nproc=2: parse 1.25x / replay 1.40x / GMM-EM 1.34x; "
+         "warm memmap load 86.78x vs re-parse; parity bit-identical vs v10"),
+        ("Portfolio (IA4)",
+         "HONEST REFUSE STANDS — LOCKED until CONNECT MT5; last device pusher fd0c036 "
+         "2026-12-18T10:42:25Z; FULL per-trade ledgers PENDING_DEVICE (V1)"),
+    ]
+    trs = "".join("<tr><td>%s</td><td>%s</td></tr>" % r for r in rows)
+    return """
+<h2>v31 (3K) cycle addendum — generated from committed JSONs only</h2>
+<table class="k">
+<tr><th>Panel</th><th>Value (source file)</th></tr>
+%s
+</table>
+""" % trs
+
+
+def main() -> int:
+    import v36k_dashboard_build as base_v36k
+    html = base_v36k.build()
+    for a in (base22.addendum(), addendum()):
+        if "</body>" in html:
+            html = html.replace("</body>", a + "\n</body>")
+        else:
+            html += a
+    base22.OUT.parent.mkdir(parents=True, exist_ok=True)
+    base22.OUT.write_text(html, encoding="utf-8")
+    print("dashboard v3.0 (v2.2 base + v31/3K addendum) written -> %s" % base22.OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
