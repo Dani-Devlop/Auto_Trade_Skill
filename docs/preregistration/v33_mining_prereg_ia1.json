@@ -1,75 +1,428 @@
 {
-  "schema": "v33-mining-prereg-ia1",
-  "phase": "3M (v33) 3M_IA1",
-  "created_utc": "2026-12-19T17:55:00Z",
-  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
-  "owner_words": "AUTHORIZE 4-CYCLE DEEP RESEARCH ; AUTHORIZE MINING N=500+ ; KEEP BAR",
-  "commit_before_run": true,
-  "r13_note": "Committed BEFORE any run (R13). Continues the 3L/3J mining program on the SAME 6 registry bases with 38 ENTIRELY NEW filter families (tags PA..QL) under the CORRECTED completed-bar conventions (prereg v33_remediation_prereg_ia0.json commit 1a448c0: C1 completed-bar index, C2 bias-at-entry base rows for the one bias-d1 base). Gates/seed/IS/BH VERBATIM v36/v39 (R10 no movement).",
-  "bases_registry": ["V10-017853", "V10-017850", "V10-024378", "V10-002209", "V10-005713", "V10-016567"],
-  "bases_note": "SAME 6 bases as 3L IE3 for lineage; V10-005713 rows regenerated under C2 (self-parity asserted); V10-016567 small base (49 OOS rows) cannot reach filt.n>=50 - included mechanically, honest",
-  "n_declared": 576,
-  "n_per_base": 96,
-  "families_fixed_order": [
-    {"tag": "PA", "name": "ema8_vs_ema21_h1", "ks": ["above", "below"], "feature": "own h1: ema8 vs ema21 at C1 bar (above: e8>e21)"},
-    {"tag": "PB", "name": "px_vs_ema100_h1", "ks": ["above", "below"], "feature": "own h1: close vs ema100 at C1 bar"},
-    {"tag": "PC", "name": "rsi14_h1", "ks": ["os", "ob", "mid"], "feature": "own h1 rsi14 at C1 bar (os<30, ob>70, mid=else)"},
-    {"tag": "PD", "name": "stoch14_h1", "ks": ["os", "ob", "mid"], "feature": "own h1 stoch %K(14) at C1 bar (os<20, ob>80, mid=else)"},
-    {"tag": "PE", "name": "cci14_h1", "ks": ["os", "ob", "mid"], "feature": "own h1 CCI(14) at C1 bar (os<-100, ob>+100, mid=else)"},
-    {"tag": "PF", "name": "macd_hist_h1", "ks": ["pos", "neg"], "feature": "own h1 MACD(12,26) hist (ema12-ema26 minus signal9) at C1 bar"},
-    {"tag": "PG", "name": "bb20_h1", "ks": ["below", "above", "inside"], "feature": "own h1 close vs Bollinger(20,2) bands at C1 bar"},
-    {"tag": "PH", "name": "atr_h1_vs_h4", "ks": ["gt", "lt"], "feature": "atr14(h1)/atr14(h4) ratio at C1 bars (>1 / <1)"},
-    {"tag": "PI", "name": "d1_dir", "ks": ["up", "dn"], "feature": "own d1 LAST COMPLETED day (C1): close>open (up) / close<open (dn)"},
-    {"tag": "PJ", "name": "consec_bars_h1", "ks": ["up3", "dn3", "up5", "dn5"], "feature": "own h1: last 3/5 CLOSED bars all rising/falling closes at C1"},
-    {"tag": "PK", "name": "swings_h1", "ks": ["rise", "fall"], "feature": "own h1: h[j]>h[j-1] and l[j]>l[j-1] (rise) / h[j]<h[j-1] and l[j]<l[j-1] (fall) at C1"},
-    {"tag": "PL", "name": "volz_h1", "ks": ["w100_hi", "w100_lo", "w200_hi", "w200_lo"], "feature": "own h1 volume z-score vs trailing 100/200-bar window ending C1 (hi: z>1, lo: z<-1)"},
-    {"tag": "PM", "name": "retpct_h1", "ks": ["k12_top", "k12_bot", "k24_top", "k24_bot", "k48_top", "k48_bot"], "feature": "own h1 ret(k) percentile vs trailing 300 rets ending C1 (top tercile / bottom tercile)"},
-    {"tag": "PN", "name": "spread_xau_xag_h1", "ks": ["k12_pos", "k12_neg", "k24_pos", "k24_neg", "k48_pos", "k48_neg"], "feature": "XAG h1 ret(k) minus XAU h1 ret(k), both at C1 of their own series (pos/neg)"},
-    {"tag": "PO", "name": "h4_close_vs_ema50", "ks": ["above", "below"], "feature": "own h4 close vs ema50 at C1 bar"},
-    {"tag": "PP", "name": "d1_close_vs_ema20", "ks": ["above", "below"], "feature": "own d1 last COMPLETED close (C1) vs its ema20"},
-    {"tag": "PQ", "name": "wom", "ks": ["t1", "t2", "t3"], "feature": "UTC day-of-month tercile of entry (1-10 / 11-20 / 21-31)"},
-    {"tag": "PR", "name": "donch20_mid_h1", "ks": ["up", "lo"], "feature": "own h1 Donchian(20) mid-position at C1 (up: pos>=0.5, lo: pos<0.5; distinct from 3L DC extremes 0.3/0.7)"},
-    {"tag": "PS", "name": "mom_h1_k69", "ks": ["k6a", "k6i", "k9a", "k9i"], "feature": "own h1 ret(6/9) aligned (side*ret>0) / inverse; ks 6/9 only - O1 used 12/24/48/96 (no primitive overlap)"},
-    {"tag": "PT", "name": "adx_slope_h1", "ks": ["up", "dn"], "feature": "own h1 adx14 rising/falling vs 10 bars earlier at C1"},
-    {"tag": "PU", "name": "atrpct_ext_h1", "ks": ["p10", "p90"], "feature": "own h1 atr/c trailing-300 percentile at C1 (<0.10 / >0.90; distinct from 3L VP terciles)"},
-    {"tag": "PV", "name": "bbw_ext_h1", "ks": ["sq", "ex"], "feature": "own h1 bollinger width percentile (ind bb_width_pct) at C1 (<10 squeeze / >90 expand)"},
-    {"tag": "PW", "name": "gap_med_d1", "ks": ["big_up", "big_dn"], "feature": "own d1: |entry-day open - prior close| > trailing-20 completed-gap median AND gap sign (prior close + entry-day open only, GP-safe semantics)"},
-    {"tag": "PX", "name": "mom_d1_k510", "ks": ["k5a", "k5i", "k10a", "k10i"], "feature": "own d1 ret(5/10) at C1 aligned/inverse (M2 used k20 only)"},
-    {"tag": "PY", "name": "xau_d1_mom", "ks": ["k5a", "k5i", "k10a", "k10i"], "feature": "XAUUSD d1 ret(5/10) at C1 aligned/inverse (LLX used XAU h1)"},
-    {"tag": "PZ", "name": "xag_d1_mom", "ks": ["k5a", "k5i", "k10a", "k10i"], "feature": "XAGUSD d1 ret(5/10) at C1 aligned/inverse (LLA used XAG h1)"},
-    {"tag": "QA", "name": "range_pct_h1", "ks": ["top", "bot"], "feature": "own h1 (h-l)/c trailing-300 percentile at C1 (top/bottom tercile)"},
-    {"tag": "QB", "name": "vol_pct_h1", "ks": ["top", "bot"], "feature": "own h1 volume trailing-300 percentile at C1 (top/bottom tercile; distinct from 3L VS MA-ratio)"},
-    {"tag": "QC", "name": "ema50_slope_h1", "ks": ["up", "dn"], "feature": "own h1 ema50 slope over span 12 at C1 (3L E5 used span 6 aligned-only)"},
-    {"tag": "QD", "name": "ema200_pos_h1", "ks": ["above", "below"], "feature": "own h1 close vs ema200 at C1 bar"},
-    {"tag": "QE", "name": "rsi2_h1", "ks": ["os", "ob"], "feature": "own h1 rsi2 (ind) at C1 bar (os<5, ob>95)"},
-    {"tag": "QF", "name": "stoch14_h4", "ks": ["os", "ob"], "feature": "own h4 stoch %K(14) at C1 bar (os<20, ob>80)"},
-    {"tag": "QG", "name": "cci14_h4", "ks": ["os", "ob"], "feature": "own h4 CCI(14) at C1 bar (os<-100, ob>+100)"},
-    {"tag": "QH", "name": "macd_hist_h4", "ks": ["pos", "neg"], "feature": "own h4 MACD(12,26) hist at C1 bar"},
-    {"tag": "QI", "name": "h1_ema20_slope", "ks": ["up", "dn"], "feature": "own h1 ema20 slope over span 6 at C1"},
-    {"tag": "QJ", "name": "d1_close_vs_ema50", "ks": ["above", "below"], "feature": "own d1 last COMPLETED close (C1) vs its ema50"},
-    {"tag": "QK", "name": "range_pct_h4", "ks": ["top", "bot"], "feature": "own h4 (h-l)/c trailing-300 percentile at C1"},
-    {"tag": "QL", "name": "d1_retpct", "ks": ["top", "bot"], "feature": "own d1 ret(10) percentile vs trailing-120 d1 rets ending C1 (top/bottom tercile)"}
-  ],
-  "zero_overlap_proof": {
-    "method": "all 38 family tags are NEW (PA..QL never used in ANY prior prereg - programmatically asserted at run time against every committed prereg families list); all (family, k, base) cells therefore new by construction; PS ks 6/9 chosen to avoid O1's 12/24/48/96; PR uses mid 0.5 vs DC's 0.3/0.7 extremes; PU uses p10/p90 vs VP's terciles; QB uses raw-volume pctile vs VS MA-ratio",
-    "prior_prereg_files_checked": "docs/preregistration/*.json + data/preregistration/*.json"
+ "schema": "v33-mining-prereg-ia1",
+ "phase": "3M (v33) 3M_IA1",
+ "created_utc": "2026-12-19T17:55:00Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "owner_words": "AUTHORIZE 4-CYCLE DEEP RESEARCH ; AUTHORIZE MINING N=500+ ; KEEP BAR",
+ "commit_before_run": true,
+ "r13_note": "Committed BEFORE any run (R13). Continues the 3L/3J mining program on the SAME 6 registry bases with 38 ENTIRELY NEW filter families (tags PA..QL) under the CORRECTED completed-bar conventions (prereg v33_remediation_prereg_ia0.json commit 1a448c0: C1 completed-bar index, C2 bias-at-entry base rows for the one bias-d1 base). Gates/seed/IS/BH VERBATIM v36/v39 (R10 no movement).",
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567"
+ ],
+ "bases_note": "SAME 6 bases as 3L IE3 for lineage; V10-005713 rows regenerated under C2 (self-parity asserted); V10-016567 small base (49 OOS rows) cannot reach filt.n>=50 - included mechanically, honest",
+ "n_declared": 606,
+ "n_per_base": 101,
+ "families_fixed_order": [
+  {
+   "tag": "PA",
+   "name": "ema8_vs_ema21_h1",
+   "ks": [
+    "above",
+    "below"
+   ],
+   "feature": "own h1: ema8 vs ema21 at C1 bar (above: e8>e21)"
   },
-  "conventions": {
-    "C1": "ALL feature indexes = completed-bar index (searchsorted(stamps, T-D+1, right)-1); math verbatim-faithful, no bar containing the entry is ever read",
-    "C2": "bias-d1 base V10-005713 rows regenerated at entry-instant bias (v33_remediation_prereg_ia0 lineage)",
-    "windows_end_at_C1": "every trailing window (300/120/20/100/200/50 bars) ENDS at the C1 index"
+  {
+   "tag": "PB",
+   "name": "px_vs_ema100_h1",
+   "ks": [
+    "above",
+    "below"
+   ],
+   "feature": "own h1: close vs ema100 at C1 bar"
   },
-  "gates": {
-    "note": "VERBATIM v36/v39 + 3L IE3 identity asserted at run time (R10)",
-    "filt_n_min": 50, "filt_pf_min": 1.5, "filt_pf_vs_base": 1.2, "filt_dd_max": 15,
-    "cost2x_pf_min": 1.5, "cost2x_expR_gt": 0, "shuffle_lt_filt": true, "p_t_max": 0.05,
-    "bh_alpha": 0.05, "shuffle_seed": 1234, "is_frac": 0.75
+  {
+   "tag": "PC",
+   "name": "rsi14_h1",
+   "ks": [
+    "os",
+    "ob",
+    "mid"
+   ],
+   "feature": "own h1 rsi14 at C1 bar (os<30, ob>70, mid=else)"
   },
-  "computability": "ALL 38 families computable on device from own h1/h4/d1 + XAUUSD/XAGUSD h1 completed-bar stores (R45-safe; no COT/crypto/UPX dependence)",
-  "enqueue_rule": "BH-FDR survivors => Track V staging as a SEPARATE commit ONLY (executor cells + C1 predicates + parity tests vs this run; UNBOUND lesson-26; mechanical prereg-enumeration order, NO selection). Zero survivors => honest zero, no track consumed.",
-  "honesty": {
-    "no_gate_movement": true, "counters_untouched": true, "no_orders": true,
-    "historical_not_forward_proof": true,
-    "regime_concentration_risk": "2024-25 span disclosed (metals bull); forward SPRT judges"
+  {
+   "tag": "PD",
+   "name": "stoch14_h1",
+   "ks": [
+    "os",
+    "ob",
+    "mid"
+   ],
+   "feature": "own h1 stoch %K(14) at C1 bar (os<20, ob>80, mid=else)"
+  },
+  {
+   "tag": "PE",
+   "name": "cci14_h1",
+   "ks": [
+    "os",
+    "ob",
+    "mid"
+   ],
+   "feature": "own h1 CCI(14) at C1 bar (os<-100, ob>+100, mid=else)"
+  },
+  {
+   "tag": "PF",
+   "name": "macd_hist_h1",
+   "ks": [
+    "pos",
+    "neg"
+   ],
+   "feature": "own h1 MACD(12,26) hist (ema12-ema26 minus signal9) at C1 bar"
+  },
+  {
+   "tag": "PG",
+   "name": "bb20_h1",
+   "ks": [
+    "below",
+    "above",
+    "inside"
+   ],
+   "feature": "own h1 close vs Bollinger(20,2) bands at C1 bar"
+  },
+  {
+   "tag": "PH",
+   "name": "atr_h1_vs_h4",
+   "ks": [
+    "gt",
+    "lt"
+   ],
+   "feature": "atr14(h1)/atr14(h4) ratio at C1 bars (>1 / <1)"
+  },
+  {
+   "tag": "PI",
+   "name": "d1_dir",
+   "ks": [
+    "up",
+    "dn"
+   ],
+   "feature": "own d1 LAST COMPLETED day (C1): close>open (up) / close<open (dn)"
+  },
+  {
+   "tag": "PJ",
+   "name": "consec_bars_h1",
+   "ks": [
+    "up3",
+    "dn3",
+    "up5",
+    "dn5"
+   ],
+   "feature": "own h1: last 3/5 CLOSED bars all rising/falling closes at C1"
+  },
+  {
+   "tag": "PK",
+   "name": "swings_h1",
+   "ks": [
+    "rise",
+    "fall"
+   ],
+   "feature": "own h1: h[j]>h[j-1] and l[j]>l[j-1] (rise) / h[j]<h[j-1] and l[j]<l[j-1] (fall) at C1"
+  },
+  {
+   "tag": "PL",
+   "name": "volz_h1",
+   "ks": [
+    "w100_hi",
+    "w100_lo",
+    "w200_hi",
+    "w200_lo"
+   ],
+   "feature": "own h1 volume z-score vs trailing 100/200-bar window ending C1 (hi: z>1, lo: z<-1)"
+  },
+  {
+   "tag": "PM",
+   "name": "retpct_h1",
+   "ks": [
+    "k12_top",
+    "k12_bot",
+    "k24_top",
+    "k24_bot",
+    "k48_top",
+    "k48_bot"
+   ],
+   "feature": "own h1 ret(k) percentile vs trailing 300 rets ending C1 (top tercile / bottom tercile)"
+  },
+  {
+   "tag": "PN",
+   "name": "spread_xau_xag_h1",
+   "ks": [
+    "k12_pos",
+    "k12_neg",
+    "k24_pos",
+    "k24_neg",
+    "k48_pos",
+    "k48_neg"
+   ],
+   "feature": "XAG h1 ret(k) minus XAU h1 ret(k), both at C1 of their own series (pos/neg)"
+  },
+  {
+   "tag": "PO",
+   "name": "h4_close_vs_ema50",
+   "ks": [
+    "above",
+    "below"
+   ],
+   "feature": "own h4 close vs ema50 at C1 bar"
+  },
+  {
+   "tag": "PP",
+   "name": "d1_close_vs_ema20",
+   "ks": [
+    "above",
+    "below"
+   ],
+   "feature": "own d1 last COMPLETED close (C1) vs its ema20"
+  },
+  {
+   "tag": "PQ",
+   "name": "wom",
+   "ks": [
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "feature": "UTC day-of-month tercile of entry (1-10 / 11-20 / 21-31)"
+  },
+  {
+   "tag": "PR",
+   "name": "donch20_mid_h1",
+   "ks": [
+    "up",
+    "lo"
+   ],
+   "feature": "own h1 Donchian(20) mid-position at C1 (up: pos>=0.5, lo: pos<0.5; distinct from 3L DC extremes 0.3/0.7)"
+  },
+  {
+   "tag": "PS",
+   "name": "mom_h1_k69",
+   "ks": [
+    "k6a",
+    "k6i",
+    "k9a",
+    "k9i"
+   ],
+   "feature": "own h1 ret(6/9) aligned (side*ret>0) / inverse; ks 6/9 only - O1 used 12/24/48/96 (no primitive overlap)"
+  },
+  {
+   "tag": "PT",
+   "name": "adx_slope_h1",
+   "ks": [
+    "up",
+    "dn"
+   ],
+   "feature": "own h1 adx14 rising/falling vs 10 bars earlier at C1"
+  },
+  {
+   "tag": "PU",
+   "name": "atrpct_ext_h1",
+   "ks": [
+    "p10",
+    "p90"
+   ],
+   "feature": "own h1 atr/c trailing-300 percentile at C1 (<0.10 / >0.90; distinct from 3L VP terciles)"
+  },
+  {
+   "tag": "PV",
+   "name": "bbw_ext_h1",
+   "ks": [
+    "sq",
+    "ex"
+   ],
+   "feature": "own h1 bollinger width percentile (ind bb_width_pct) at C1 (<10 squeeze / >90 expand)"
+  },
+  {
+   "tag": "PW",
+   "name": "gap_med_d1",
+   "ks": [
+    "big_up",
+    "big_dn"
+   ],
+   "feature": "own d1: |entry-day open - prior close| > trailing-20 completed-gap median AND gap sign (prior close + entry-day open only, GP-safe semantics)"
+  },
+  {
+   "tag": "PX",
+   "name": "mom_d1_k510",
+   "ks": [
+    "k5a",
+    "k5i",
+    "k10a",
+    "k10i"
+   ],
+   "feature": "own d1 ret(5/10) at C1 aligned/inverse (M2 used k20 only)"
+  },
+  {
+   "tag": "PY",
+   "name": "xau_d1_mom",
+   "ks": [
+    "k5a",
+    "k5i",
+    "k10a",
+    "k10i"
+   ],
+   "feature": "XAUUSD d1 ret(5/10) at C1 aligned/inverse (LLX used XAU h1)"
+  },
+  {
+   "tag": "PZ",
+   "name": "xag_d1_mom",
+   "ks": [
+    "k5a",
+    "k5i",
+    "k10a",
+    "k10i"
+   ],
+   "feature": "XAGUSD d1 ret(5/10) at C1 aligned/inverse (LLA used XAG h1)"
+  },
+  {
+   "tag": "QA",
+   "name": "range_pct_h1",
+   "ks": [
+    "top",
+    "bot"
+   ],
+   "feature": "own h1 (h-l)/c trailing-300 percentile at C1 (top/bottom tercile)"
+  },
+  {
+   "tag": "QB",
+   "name": "vol_pct_h1",
+   "ks": [
+    "top",
+    "bot"
+   ],
+   "feature": "own h1 volume trailing-300 percentile at C1 (top/bottom tercile; distinct from 3L VS MA-ratio)"
+  },
+  {
+   "tag": "QC",
+   "name": "ema50_slope_h1",
+   "ks": [
+    "up",
+    "dn"
+   ],
+   "feature": "own h1 ema50 slope over span 12 at C1 (3L E5 used span 6 aligned-only)"
+  },
+  {
+   "tag": "QD",
+   "name": "ema200_pos_h1",
+   "ks": [
+    "above",
+    "below"
+   ],
+   "feature": "own h1 close vs ema200 at C1 bar"
+  },
+  {
+   "tag": "QE",
+   "name": "rsi2_h1",
+   "ks": [
+    "os",
+    "ob"
+   ],
+   "feature": "own h1 rsi2 (ind) at C1 bar (os<5, ob>95)"
+  },
+  {
+   "tag": "QF",
+   "name": "stoch14_h4",
+   "ks": [
+    "os",
+    "ob"
+   ],
+   "feature": "own h4 stoch %K(14) at C1 bar (os<20, ob>80)"
+  },
+  {
+   "tag": "QG",
+   "name": "cci14_h4",
+   "ks": [
+    "os",
+    "ob"
+   ],
+   "feature": "own h4 CCI(14) at C1 bar (os<-100, ob>+100)"
+  },
+  {
+   "tag": "QH",
+   "name": "macd_hist_h4",
+   "ks": [
+    "pos",
+    "neg"
+   ],
+   "feature": "own h4 MACD(12,26) hist at C1 bar"
+  },
+  {
+   "tag": "QI",
+   "name": "h1_ema20_slope",
+   "ks": [
+    "up",
+    "dn"
+   ],
+   "feature": "own h1 ema20 slope over span 6 at C1"
+  },
+  {
+   "tag": "QJ",
+   "name": "d1_close_vs_ema50",
+   "ks": [
+    "above",
+    "below"
+   ],
+   "feature": "own d1 last COMPLETED close (C1) vs its ema50"
+  },
+  {
+   "tag": "QK",
+   "name": "range_pct_h4",
+   "ks": [
+    "top",
+    "bot"
+   ],
+   "feature": "own h4 (h-l)/c trailing-300 percentile at C1"
+  },
+  {
+   "tag": "QL",
+   "name": "d1_retpct",
+   "ks": [
+    "top",
+    "bot"
+   ],
+   "feature": "own d1 ret(10) percentile vs trailing-120 d1 rets ending C1 (top/bottom tercile)"
   }
+ ],
+ "zero_overlap_proof": {
+  "method": "all 38 family tags are NEW (PA..QL never used in ANY prior prereg - programmatically asserted at run time against every committed prereg families list); all (family, k, base) cells therefore new by construction; PS ks 6/9 chosen to avoid O1's 12/24/48/96; PR uses mid 0.5 vs DC's 0.3/0.7 extremes; PU uses p10/p90 vs VP's terciles; QB uses raw-volume pctile vs VS MA-ratio",
+  "prior_prereg_files_checked": "docs/preregistration/*.json + data/preregistration/*.json"
+ },
+ "conventions": {
+  "C1": "ALL feature indexes = completed-bar index (searchsorted(stamps, T-D+1, right)-1); math verbatim-faithful, no bar containing the entry is ever read",
+  "C2": "bias-d1 base V10-005713 rows regenerated at entry-instant bias (v33_remediation_prereg_ia0 lineage)",
+  "windows_end_at_C1": "every trailing window (300/120/20/100/200/50 bars) ENDS at the C1 index"
+ },
+ "gates": {
+  "note": "VERBATIM v36/v39 + 3L IE3 identity asserted at run time (R10)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_frac": 0.75
+ },
+ "computability": "ALL 38 families computable on device from own h1/h4/d1 + XAUUSD/XAGUSD h1 completed-bar stores (R45-safe; no COT/crypto/UPX dependence)",
+ "enqueue_rule": "BH-FDR survivors => Track V staging as a SEPARATE commit ONLY (executor cells + C1 predicates + parity tests vs this run; UNBOUND lesson-26; mechanical prereg-enumeration order, NO selection). Zero survivors => honest zero, no track consumed.",
+ "honesty": {
+  "no_gate_movement": true,
+  "counters_untouched": true,
+  "no_orders": true,
+  "historical_not_forward_proof": true,
+  "regime_concentration_risk": "2024-25 span disclosed (metals bull); forward SPRT judges"
+ },
+ "amendments": [
+  {
+   "n": 1,
+   "utc": "2026-12-19T18:00:00Z",
+   "note": "PRE-RUN self-catch by the grid-count check (3L IE3 precedent verbatim): draft declared N=576 (96/base) but the committed family ks lists mechanically enumerate 101/base = N=606 (PM upgraded 4->6 ks, PN 4->6 ks, PQ 2->3 terciles during prereg authorship while the header count kept the draft value). n_declared corrected 576 -> 606; families/ks/gates/seed/alpha UNCHANGED; no computation had run (R13-honest)."
+  }
+ ]
 }
