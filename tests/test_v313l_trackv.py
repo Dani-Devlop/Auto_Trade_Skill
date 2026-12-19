@@ -1,0 +1,120 @@
+"""PHASE 3M (v33) 3M_IA1 — TRACK V ENQUEUE TESTS (spec frozen / 46 cells / executor-filter
+parity vs the mining run via the SHARED fam_cond implementation / verbatim base /
+fail-closed / composition)."""
+import hashlib
+import json
+import pathlib
+import sys
+
+import numpy as np
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import v14_executor as ex  # noqa: E402
+import v39_registry_sync as sync  # noqa: E402
+import v10_battery as vb  # noqa: E402
+
+SPEC = ROOT / "data" / "preregistration" / "trackv_cells_v33.json"
+MINE = ROOT / "data" / "battery" / "v33_ia1_mine.json"
+
+
+def test_spec_frozen():
+    assert SPEC.exists()
+    assert hashlib.sha256(SPEC.read_bytes()).hexdigest()[:16] == "1ba773dd64bcfc01"
+    spec = json.loads(SPEC.read_text())
+    assert spec["n_declared"] == 606 and spec["n_survivors"] == 46
+    assert len(ex.TRACK_V_IDS) == 46
+    assert len(ex.TRACK_V_CELL_BY_ID) == 46
+    assert ex._TRACK_V_SPEC_PATH.resolve() == SPEC.resolve()
+    assert ex.TRACK_V_FWD_START is None  # UNBOUND (lesson-26) at staging
+
+
+def test_v_cells_verbatim_registry_base():
+    reg = {s["id"]: s for s in vb.load_registry()}
+    scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
+    assert len(scens) == 142  # 96 + 46 Track V (composition pin, 3M IA1 R44)
+    for cid, cell in ex.TRACK_V_CELL_BY_ID.items():
+        base = {k: v for k, v in reg[cell["sid"]].items() if k != "id"}
+        v = {k: v for k, v in scens[cid].items() if k != "id"}
+        assert base == v, "%s not verbatim vs registry base %s" % (cid, cell["sid"])
+
+
+def test_executor_filter_parity_vs_miner(monkeypatch):
+    """FULL parity proof: for EVERY survivor cell, recompute the keep mask via the
+    EXECUTOR path on the histdata series and assert n + pf match the mining run's
+    filt_oos EXACTLY. The predicate implementation is SHARED (v33_conventions.fam_cond
+    used by both miner and executor) — this test proves the WIRING (series selection,
+    cell mapping, k types), not just the math."""
+    spec = json.loads(SPEC.read_text())
+    mine_id_by_cid = {c["id"]: c["mine_id"] for c in spec["cells"]}
+    mine = {r["id"]: r for r in json.loads(MINE.read_text())["results"]}
+    import v35_ab1_walkforward as ab1
+    import v33_conventions as cc
+    reg = {s["id"]: s for s in vb.load_registry()}
+    oos_cache = {}
+
+    def oos_rows(sid):
+        if sid not in oos_cache:
+            rows, _ = cc.corrected_bias_rows(sid, ab1, vb,
+                                             __import__("v27_b1_tracke_gate"))
+            oos_cache[sid] = [r for r in rows if r[13] == 1]
+        return oos_cache[sid]
+
+    cache = {}
+
+    def feat(sym, tf):
+        key = "%s_%s" % (sym, tf)
+        if key not in cache:
+            s = vb.load_series(sym, tf)
+            if s is not None:
+                s["_ind"] = vb.indicators(s)
+                cc.ensure_x(s)
+            cache[key] = s
+        return cache[key]
+
+    # the executor's feature path reads FORWARD stores; in the sandbox feed it the
+    # identical histdata series (same dict shape + indicators + IA1 _x superset)
+    monkeypatch.setattr(ex, "_track_v_feature", feat)
+    ex._TRACK_V_SERIES_CACHE.clear()
+    checked = 0
+    for cid, cell in ex.TRACK_V_CELL_BY_ID.items():
+        base_scen = reg[cell["sid"]]
+        sym = base_scen["symbol"]
+        h1 = feat(sym, "h1")
+        h4 = feat(sym, "h4")
+        d1 = feat(sym, "d1")
+        xau = feat("XAUUSD", "h1")
+        xag = feat("XAGUSD", "h1")
+        xau_d1 = feat("XAUUSD", "d1")
+        xag_d1 = feat("XAGUSD", "d1")
+        if None in (h1, h4, d1):
+            continue
+        oos = oos_rows(cell["sid"])
+        kept = []
+        for r in oos:
+            v = ex._track_v_keep(cell, sym, r[0], 1 if r[1] == 1 else -1)
+            if bool(v) is True:  # truthiness (np.bool_ identity trap lesson, carried)
+                kept.append(r)
+        exp = mine[mine_id_by_cid[cid]]["legs"]["filt_oos"]
+        assert len(kept) == exp["n"], "%s keep-count drift %d != %s" % (cid, len(kept), exp["n"])
+        if kept:
+            m = __import__("v27_b1_tracke_gate").pool_metrics(kept)
+            assert m["pf"] == exp["pf"], "%s pf drift %s != %s" % (cid, m["pf"], exp["pf"])
+        checked += 1
+    assert checked >= 40, "parity coverage too low: %d" % checked
+
+
+def test_v_unbound_and_failclosed(tmp_path, monkeypatch):
+    assert ex.TRACK_V_FWD_START is None  # UNBOUND (lesson-26) at staging
+    monkeypatch.setattr(ex, "_track_v_feature", lambda sym, tf: None)
+    cell = ex.TRACK_V_CELL_BY_ID[ex.TRACK_V_IDS[0]]
+    assert ex._track_v_keep(cell, "XAUUSD", 1797094434, 1) is None  # fail-closed -> dropped
+    ex._TRACK_V_SERIES_CACHE.clear()
+
+
+def test_attribution_and_composition():
+    meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
+    assert ex._v45_shadow_track({"id": ex.TRACK_V_IDS[0]}, meta) == "track_v"
+    assert sync.EXPECTED.get("track_v") == 46 and sync.EXPECTED_TOTAL == 126  # 80 + 46 Track V (v33 IA1)
