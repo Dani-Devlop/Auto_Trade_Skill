@@ -48,7 +48,7 @@ def addendum_3m() -> str:
 <li>3M_IB1 microstructure v4: crypto BTC/ETH h1 bases (loader-gap amendment disclosed) x 5 device-computable families N=240 + BH =&gt; 2 survivors =&gt; Track X 2 cells ENQUEUED (ONE lineage: funding-bottom-tercile flips a LOSING BTC short PF 0.95 to 1.84 = conditioning value; taker/OBI families RESEARCH-ONLY - device stores carry no taker columns); near-miss 5</li>
 <li>3M_IB2 risk v4 (descriptive): universe exp_R -0.0334, VaR99 4.03R / CVaR99 6.76R (self-catch sign fix disclosed); S_regime_shift drops best GMM state; S_corr_break = theoretical simultaneous-position bound (guard disclosed, single-pos equivalent committed); black-swan x2 shock; 15 forward ledgers CI-ruled</li>
 <li>Composition: executor 144 scenarios (A3/B0/E5/F5/G2/K2/H34/L2/M1/N1/P1/R1/Z2/W{cells_w}/V{cells_v}/X2 + staging T5/T2-7/U2-4 + C18); pytest 458/0; secret scan CLEAN</li>
-<li>Rubric: 77.0 carried UNCHANGED (R54 no inflation; recompute in cycle-4; single blocker remains OWNER ROTATE =&gt; 83.0 in band)</li>
+<li>Rubric cycle-4 recompute: post 77.0 UNCHANGED (R54 no inflation; below 80-85 band by 3.0; SINGLE blocker OWNER ROTATE =&gt; infra 0.40-&gt;1.00 = +6.0 =&gt; 83.0 IN BAND; then soak+shadow+fire-drill path to 91.0-95.0 ceiling; all six open components device-side, missing+plan committed)</li>
 </ul></section>"""
 
 

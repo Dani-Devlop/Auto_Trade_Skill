@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-19T15:55:51Z",
+ "generated_utc": "2026-12-19T18:02:29Z",
  "phase": "3L IC1/IC4 gate-fire monitoring + gate distances daily",
  "last_device_data_utc": "2026-12-18T10:42:25Z",
  "last_device_data_source": "git(cells_v14.jsonl)",
- "device_silence_hours": 29.22,
+ "device_silence_hours": 31.33,
  "device_dark_note": "no accrual while device dark; ETA date = resume date + days_needed (DEVICE-ACTIVE days); day-for-day slip per dark day",
  "min_n_gate": 30,
  "r50_note": "pre-staged gates fire ONLY on live cross; this monitor NEVER pre-applies a verdict (R50); no promotion; no orders",
