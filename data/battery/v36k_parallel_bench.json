@@ -1,0 +1,25 @@
+{
+ "schema": "v36k-HB2-parallel-bench",
+ "generated_utc": "2026-12-19T08:31:49Z",
+ "machine": {
+  "cpu_count_os": 2,
+  "affinity_cpus": 2,
+  "python": "3.13.5"
+ },
+ "workers": 2,
+ "grid_N": 150,
+ "sequential_s": 4.72,
+ "parallel_s": 3.38,
+ "speedup_x": 1.4,
+ "parity_sequential_vs_parallel": true,
+ "parity_parallel_vs_committed_HB1": true,
+ "parity_mismatches": [],
+ "r56_target": "2-4x on 8-core \u2014 THIS RUN IS 2-core; 8-core device verification PENDING_DEVICE_RUN via --workers 8",
+ "honesty": {
+  "verdict_assembly_not_repeated": true,
+  "hb1_verdicts_remain_authoritative": true,
+  "no_enqueue": true,
+  "no_orders": true
+ },
+ "total_wall_s": 19.46
+}
