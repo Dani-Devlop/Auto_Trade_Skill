@@ -29,7 +29,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import v36k_audit as aud  # noqa: E402
 
 ALLOWED_PREFIXES = ("3K_IA", "3K_IB", "3K_IC", "3K_ID", "3K_IE", "FINAL_", "3K checkpoint",
-                    "3L_IA", "3L_IB", "3L_IC", "3L_ID", "3L_IE", "3L_IF", "3L checkpoint")
+                    "3L_IA", "3L_IB", "3L_IC", "3L_ID", "3L_IE", "3L_IF", "3L checkpoint",
+                    "3M_IA", "3M_IB", "3M_IC", "3M_ID", "3M_IE", "3M checkpoint")
 SECRET_PATTERNS = (
     r"ghp_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"xoxb-",
     r"AKIA[0-9A-Z]{16}", r"\bbot[0-9]{6,}:[A-Za-z0-9_-]{30,}",
