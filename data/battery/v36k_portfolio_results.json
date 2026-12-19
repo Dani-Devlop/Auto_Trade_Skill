@@ -1,0 +1,1311 @@
+{
+ "schema": "v36k-HB4-portfolio-results",
+ "generated_utc": "2026-12-19T08:42:48Z",
+ "prereg": "docs/preregistration/v36k_portfolio_rule_hb4.json @ a785bc7",
+ "locked": true,
+ "locked_reason": "R53/R58: applies only after owner word CONNECT MT5 AND pass-set>0; today pass-set=0, investable universe EMPTY",
+ "universe": {
+  "daily_series": 54,
+  "pairs_with_rho": 621,
+  "pairs_excluded_below_overlap": 810,
+  "min_overlap_days": 20
+ },
+ "clusters": [
+  [
+   "fwd:TRACKF-003-PEF-CHFJPY"
+  ],
+  [
+   "fwd:TRACKF-005-PEF-USDJPY"
+  ],
+  [
+   "fwd:TRACKH34-001-REGDIV-XAGUSD"
+  ],
+  [
+   "fwd:TRACKK-001-ML-SHORT-XAUUSD"
+  ],
+  [
+   "fwd:V10-017311"
+  ],
+  [
+   "fwd:V10-017853"
+  ],
+  [
+   "fwd:V10-019296"
+  ],
+  [
+   "fwd:V10-019311"
+  ],
+  [
+   "fwd:V10-022762"
+  ],
+  [
+   "fwd:V10-022771"
+  ],
+  [
+   "fwd:V10-022775"
+  ],
+  [
+   "fwd:V10-022785"
+  ],
+  [
+   "fwd:V10-022790"
+  ],
+  [
+   "fwd:V10-022791"
+  ],
+  [
+   "fwd:V10-024378"
+  ],
+  [
+   "hb1:V2CFG-m15-long-0.0010",
+   "hb1:V2CFG-m15-long-0.0020",
+   "hb1:V2CFG-m15-short-0.0010",
+   "hb1:V2CFG-m15-short-0.0020",
+   "hb1:V2CFG-m30-long-0.0015",
+   "hb1:V2CFG-m30-short-0.0015",
+   "hb1:YCFG-asia-long",
+   "hb1:YCFG-asia-short",
+   "hb1:YCFG-kill_london-long",
+   "hb1:YCFG-kill_london-short",
+   "hb1:YCFG-kill_ny-long",
+   "hb1:YCFG-kill_ny-short",
+   "hb1:ZCFG-100-long",
+   "hb1:ZCFG-100-short",
+   "hb1:ZCFG-150-long",
+   "hb1:ZCFG-150-short",
+   "hb1:ZCFG-50-long",
+   "hb1:ZCFG-50-short"
+  ],
+  [
+   "hb1:W2CFG-AUDJPY<-AUDUSD-k12",
+   "hb1:W2CFG-AUDJPY<-AUDUSD-k24",
+   "hb1:W2CFG-CADJPY<-USDCAD-k12",
+   "hb1:W2CFG-CADJPY<-USDCAD-k24",
+   "hb1:W2CFG-CHFJPY<-USDJPY-k12",
+   "hb1:W2CFG-CHFJPY<-USDJPY-k24",
+   "hb1:W2CFG-EURJPY<-EURUSD-k12",
+   "hb1:W2CFG-EURJPY<-EURUSD-k24",
+   "hb1:W2CFG-GBPJPY<-GBPUSD-k12",
+   "hb1:W2CFG-GBPJPY<-GBPUSD-k24"
+  ],
+  [
+   "hb1:W2CFG-EURGBP<-EURUSD-k12",
+   "hb1:W2CFG-EURGBP<-EURUSD-k24"
+  ],
+  [
+   "hb1:X2CFG-london-h1-long",
+   "hb1:X2CFG-london-h4-long",
+   "hb1:X2CFG-ny-h1-long",
+   "hb1:X2CFG-ny-h4-long"
+  ],
+  [
+   "hb1:X2CFG-london-h1-short",
+   "hb1:X2CFG-london-h4-short",
+   "hb1:X2CFG-ny-h1-short",
+   "hb1:X2CFG-ny-h4-short"
+  ],
+  [
+   "shadow_mock"
+  ]
+ ],
+ "demonstration": {
+  "C01_fwd:TRACKF-003-PEF-CHFJPY": {
+   "members": [
+    "fwd:TRACKF-003-PEF-CHFJPY"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:TRACKF-003-PEF-CHFJPY": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:TRACKF-003-PEF-CHFJPY": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:TRACKF-003-PEF-CHFJPY": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:TRACKF-003-PEF-CHFJPY": {
+      "f_star_daily": -5.163051,
+      "quarter_heat": -1.290763
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C02_fwd:TRACKF-005-PEF-USDJPY": {
+   "members": [
+    "fwd:TRACKF-005-PEF-USDJPY"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:TRACKF-005-PEF-USDJPY": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:TRACKF-005-PEF-USDJPY": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:TRACKF-005-PEF-USDJPY": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:TRACKF-005-PEF-USDJPY": {
+      "f_star_daily": -0.886854,
+      "quarter_heat": -0.221714
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C03_fwd:TRACKH34-001-REGDIV-XAGUSD": {
+   "members": [
+    "fwd:TRACKH34-001-REGDIV-XAGUSD"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:TRACKH34-001-REGDIV-XAGUSD": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:TRACKH34-001-REGDIV-XAGUSD": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:TRACKH34-001-REGDIV-XAGUSD": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:TRACKH34-001-REGDIV-XAGUSD": {
+      "f_star_daily": 0.0,
+      "quarter_heat": 0.0
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C04_fwd:TRACKK-001-ML-SHORT-XAUUSD": {
+   "members": [
+    "fwd:TRACKK-001-ML-SHORT-XAUUSD"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:TRACKK-001-ML-SHORT-XAUUSD": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:TRACKK-001-ML-SHORT-XAUUSD": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:TRACKK-001-ML-SHORT-XAUUSD": 0.5
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:TRACKK-001-ML-SHORT-XAUUSD": {
+      "f_star_daily": 0.0,
+      "quarter_heat": 0.0
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C05_fwd:V10-017311": {
+   "members": [
+    "fwd:V10-017311"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-017311": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-017311": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-017311": 0.5
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-017311": {
+      "f_star_daily": 0.296756,
+      "quarter_heat": 0.001429
+     }
+    },
+    "heat_k": 0.001429,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C06_fwd:V10-017853": {
+   "members": [
+    "fwd:V10-017853"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-017853": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-017853": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-017853": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-017853": {
+      "f_star_daily": -0.023563,
+      "quarter_heat": -0.005891
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C07_fwd:V10-019296": {
+   "members": [
+    "fwd:V10-019296"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-019296": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-019296": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-019296": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-019296": {
+      "f_star_daily": -0.010094,
+      "quarter_heat": -0.002524
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C08_fwd:V10-019311": {
+   "members": [
+    "fwd:V10-019311"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-019311": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-019311": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-019311": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-019311": {
+      "f_star_daily": -0.563425,
+      "quarter_heat": -0.140856
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C09_fwd:V10-022762": {
+   "members": [
+    "fwd:V10-022762"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-022762": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-022762": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-022762": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-022762": {
+      "f_star_daily": -0.039847,
+      "quarter_heat": -0.009962
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C10_fwd:V10-022771": {
+   "members": [
+    "fwd:V10-022771"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-022771": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-022771": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-022771": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-022771": {
+      "f_star_daily": -1.829066,
+      "quarter_heat": -0.457267
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C11_fwd:V10-022775": {
+   "members": [
+    "fwd:V10-022775"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-022775": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-022775": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-022775": 0.5
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-022775": {
+      "f_star_daily": 0.036802,
+      "quarter_heat": 0.001429
+     }
+    },
+    "heat_k": 0.001429,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C12_fwd:V10-022785": {
+   "members": [
+    "fwd:V10-022785"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-022785": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-022785": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-022785": 0.5
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-022785": {
+      "f_star_daily": 0.0,
+      "quarter_heat": 0.0
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C13_fwd:V10-022790": {
+   "members": [
+    "fwd:V10-022790"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-022790": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-022790": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-022790": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-022790": {
+      "f_star_daily": 0.0,
+      "quarter_heat": 0.0
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C14_fwd:V10-022791": {
+   "members": [
+    "fwd:V10-022791"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-022791": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-022791": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-022791": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-022791": {
+      "f_star_daily": 0.0,
+      "quarter_heat": 0.0
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C15_fwd:V10-024378": {
+   "members": [
+    "fwd:V10-024378"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "fwd:V10-024378": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "fwd:V10-024378": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "fwd:V10-024378": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "fwd:V10-024378": {
+      "f_star_daily": 0.0,
+      "quarter_heat": 0.0
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C16_hb1:V2CFG-m15-long-0.0010|hb1:V2CFG-m15-long-0.0020+16": {
+   "members": [
+    "hb1:V2CFG-m15-long-0.0010",
+    "hb1:V2CFG-m15-long-0.0020",
+    "hb1:V2CFG-m15-short-0.0010",
+    "hb1:V2CFG-m15-short-0.0020",
+    "hb1:V2CFG-m30-long-0.0015",
+    "hb1:V2CFG-m30-short-0.0015",
+    "hb1:YCFG-asia-long",
+    "hb1:YCFG-asia-short",
+    "hb1:YCFG-kill_london-long",
+    "hb1:YCFG-kill_london-short",
+    "hb1:YCFG-kill_ny-long",
+    "hb1:YCFG-kill_ny-short",
+    "hb1:ZCFG-100-long",
+    "hb1:ZCFG-100-short",
+    "hb1:ZCFG-150-long",
+    "hb1:ZCFG-150-short",
+    "hb1:ZCFG-50-long",
+    "hb1:ZCFG-50-short"
+   ],
+   "n_members": 18,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "hb1:V2CFG-m15-long-0.0010": 7.936507936507937e-05,
+     "hb1:V2CFG-m15-long-0.0020": 7.936507936507937e-05,
+     "hb1:V2CFG-m15-short-0.0010": 7.936507936507937e-05,
+     "hb1:V2CFG-m15-short-0.0020": 7.936507936507937e-05,
+     "hb1:V2CFG-m30-long-0.0015": 7.936507936507937e-05,
+     "hb1:V2CFG-m30-short-0.0015": 7.936507936507937e-05,
+     "hb1:YCFG-asia-long": 7.936507936507937e-05,
+     "hb1:YCFG-asia-short": 7.936507936507937e-05,
+     "hb1:YCFG-kill_london-long": 7.936507936507937e-05,
+     "hb1:YCFG-kill_london-short": 7.936507936507937e-05,
+     "hb1:YCFG-kill_ny-long": 7.936507936507937e-05,
+     "hb1:YCFG-kill_ny-short": 7.936507936507937e-05,
+     "hb1:ZCFG-100-long": 7.936507936507937e-05,
+     "hb1:ZCFG-100-short": 7.936507936507937e-05,
+     "hb1:ZCFG-150-long": 7.936507936507937e-05,
+     "hb1:ZCFG-150-short": 7.936507936507937e-05,
+     "hb1:ZCFG-50-long": 7.936507936507937e-05,
+     "hb1:ZCFG-50-short": 7.936507936507937e-05
+    },
+    "heat_accepted": null,
+    "p_ruin": 0.998,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "risk_parity": {
+    "weights": {
+     "hb1:V2CFG-m15-long-0.0010": 0.043196,
+     "hb1:V2CFG-m15-long-0.0020": 0.08787,
+     "hb1:V2CFG-m15-short-0.0010": 0.029369,
+     "hb1:V2CFG-m15-short-0.0020": 0.054215,
+     "hb1:V2CFG-m30-long-0.0015": 0.062196,
+     "hb1:V2CFG-m30-short-0.0015": 0.032845,
+     "hb1:YCFG-asia-long": 0.045374,
+     "hb1:YCFG-asia-short": 0.028952,
+     "hb1:YCFG-kill_london-long": 0.084429,
+     "hb1:YCFG-kill_london-short": 0.058364,
+     "hb1:YCFG-kill_ny-long": 0.088271,
+     "hb1:YCFG-kill_ny-short": 0.098157,
+     "hb1:ZCFG-100-long": 0.063979,
+     "hb1:ZCFG-100-short": 0.031225,
+     "hb1:ZCFG-150-long": 0.070214,
+     "hb1:ZCFG-150-short": 0.030611,
+     "hb1:ZCFG-50-long": 0.059663,
+     "hb1:ZCFG-50-short": 0.031069
+    },
+    "heat_accepted": null,
+    "p_ruin": 0.971,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "mean_variance": {
+    "weights": {
+     "hb1:V2CFG-m15-long-0.0010": 0.0,
+     "hb1:V2CFG-m15-long-0.0020": 0.0,
+     "hb1:V2CFG-m15-short-0.0010": 0.114578,
+     "hb1:V2CFG-m15-short-0.0020": 0.114578,
+     "hb1:V2CFG-m30-long-0.0015": 0.0,
+     "hb1:V2CFG-m30-short-0.0015": 0.114578,
+     "hb1:YCFG-asia-long": 0.0,
+     "hb1:YCFG-asia-short": 0.114578,
+     "hb1:YCFG-kill_london-long": 0.0,
+     "hb1:YCFG-kill_london-short": 0.114578,
+     "hb1:YCFG-kill_ny-long": 0.0,
+     "hb1:YCFG-kill_ny-short": 0.083373,
+     "hb1:ZCFG-100-long": 0.0,
+     "hb1:ZCFG-100-short": 0.114578,
+     "hb1:ZCFG-150-long": 0.0,
+     "hb1:ZCFG-150-short": 0.114578,
+     "hb1:ZCFG-50-long": 0.0,
+     "hb1:ZCFG-50-short": 0.114578
+    },
+    "heat_accepted": null,
+    "p_ruin": 1.0,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "hb1:V2CFG-m15-long-0.0010": {
+      "f_star_daily": -0.007099,
+      "quarter_heat": -0.001775
+     },
+     "hb1:V2CFG-m15-long-0.0020": {
+      "f_star_daily": -0.009561,
+      "quarter_heat": -0.00239
+     },
+     "hb1:V2CFG-m15-short-0.0010": {
+      "f_star_daily": -0.005709,
+      "quarter_heat": -0.001427
+     },
+     "hb1:V2CFG-m15-short-0.0020": {
+      "f_star_daily": -0.007432,
+      "quarter_heat": -0.001858
+     },
+     "hb1:V2CFG-m30-long-0.0015": {
+      "f_star_daily": -0.003374,
+      "quarter_heat": -0.000844
+     },
+     "hb1:V2CFG-m30-short-0.0015": {
+      "f_star_daily": -0.004434,
+      "quarter_heat": -0.001109
+     },
+     "hb1:YCFG-asia-long": {
+      "f_star_daily": -0.003503,
+      "quarter_heat": -0.000876
+     },
+     "hb1:YCFG-asia-short": {
+      "f_star_daily": -0.003059,
+      "quarter_heat": -0.000765
+     },
+     "hb1:YCFG-kill_london-long": {
+      "f_star_daily": 0.001997,
+      "quarter_heat": 0.000499
+     },
+     "hb1:YCFG-kill_london-short": {
+      "f_star_daily": -0.009936,
+      "quarter_heat": -0.002484
+     },
+     "hb1:YCFG-kill_ny-long": {
+      "f_star_daily": 0.015623,
+      "quarter_heat": 0.001429
+     },
+     "hb1:YCFG-kill_ny-short": {
+      "f_star_daily": 0.01225,
+      "quarter_heat": 0.001429
+     },
+     "hb1:ZCFG-100-long": {
+      "f_star_daily": -0.001141,
+      "quarter_heat": -0.000285
+     },
+     "hb1:ZCFG-100-short": {
+      "f_star_daily": -0.004014,
+      "quarter_heat": -0.001004
+     },
+     "hb1:ZCFG-150-long": {
+      "f_star_daily": 0.003562,
+      "quarter_heat": 0.000891
+     },
+     "hb1:ZCFG-150-short": {
+      "f_star_daily": -0.00285,
+      "quarter_heat": -0.000713
+     },
+     "hb1:ZCFG-50-long": {
+      "f_star_daily": -0.003029,
+      "quarter_heat": -0.000757
+     },
+     "hb1:ZCFG-50-short": {
+      "f_star_daily": -0.00356,
+      "quarter_heat": -0.00089
+     }
+    },
+    "heat_k": 0.004248,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C17_hb1:W2CFG-AUDJPY<-AUDUSD-k12|hb1:W2CFG-AUDJPY<-AUDUSD-k24+8": {
+   "members": [
+    "hb1:W2CFG-AUDJPY<-AUDUSD-k12",
+    "hb1:W2CFG-AUDJPY<-AUDUSD-k24",
+    "hb1:W2CFG-CADJPY<-USDCAD-k12",
+    "hb1:W2CFG-CADJPY<-USDCAD-k24",
+    "hb1:W2CFG-CHFJPY<-USDJPY-k12",
+    "hb1:W2CFG-CHFJPY<-USDJPY-k24",
+    "hb1:W2CFG-EURJPY<-EURUSD-k12",
+    "hb1:W2CFG-EURJPY<-EURUSD-k24",
+    "hb1:W2CFG-GBPJPY<-GBPUSD-k12",
+    "hb1:W2CFG-GBPJPY<-GBPUSD-k24"
+   ],
+   "n_members": 10,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.00014285714285714287,
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.00014285714285714287,
+     "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.00014285714285714287,
+     "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.00014285714285714287,
+     "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.00014285714285714287,
+     "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.00014285714285714287,
+     "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.00014285714285714287,
+     "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.00014285714285714287,
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.00014285714285714287,
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.00014285714285714287
+    },
+    "heat_accepted": null,
+    "p_ruin": 1.0,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "risk_parity": {
+    "weights": {
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.0757,
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.072215,
+     "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.107999,
+     "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.098073,
+     "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.110411,
+     "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.10549,
+     "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.107259,
+     "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.114881,
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.102865,
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.105107
+    },
+    "heat_accepted": null,
+    "p_ruin": 1.0,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "mean_variance": {
+    "weights": {
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k12": 0.0,
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k24": 0.0,
+     "hb1:W2CFG-CADJPY<-USDCAD-k12": 0.0,
+     "hb1:W2CFG-CADJPY<-USDCAD-k24": 0.0,
+     "hb1:W2CFG-CHFJPY<-USDJPY-k12": 0.022436,
+     "hb1:W2CFG-CHFJPY<-USDJPY-k24": 0.010631,
+     "hb1:W2CFG-EURJPY<-EURUSD-k12": 0.0,
+     "hb1:W2CFG-EURJPY<-EURUSD-k24": 0.0,
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k12": 0.003136,
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k24": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": 1.0,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k12": {
+      "f_star_daily": -0.003764,
+      "quarter_heat": -0.000941
+     },
+     "hb1:W2CFG-AUDJPY<-AUDUSD-k24": {
+      "f_star_daily": -0.005689,
+      "quarter_heat": -0.001422
+     },
+     "hb1:W2CFG-CADJPY<-USDCAD-k12": {
+      "f_star_daily": -0.001566,
+      "quarter_heat": -0.000392
+     },
+     "hb1:W2CFG-CADJPY<-USDCAD-k24": {
+      "f_star_daily": -0.001374,
+      "quarter_heat": -0.000343
+     },
+     "hb1:W2CFG-CHFJPY<-USDJPY-k12": {
+      "f_star_daily": 0.007073,
+      "quarter_heat": 0.001429
+     },
+     "hb1:W2CFG-CHFJPY<-USDJPY-k24": {
+      "f_star_daily": 0.003057,
+      "quarter_heat": 0.000764
+     },
+     "hb1:W2CFG-EURJPY<-EURUSD-k12": {
+      "f_star_daily": -0.003463,
+      "quarter_heat": -0.000866
+     },
+     "hb1:W2CFG-EURJPY<-EURUSD-k24": {
+      "f_star_daily": -0.00399,
+      "quarter_heat": -0.000998
+     },
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k12": {
+      "f_star_daily": 0.000857,
+      "quarter_heat": 0.000214
+     },
+     "hb1:W2CFG-GBPJPY<-GBPUSD-k24": {
+      "f_star_daily": -0.00088,
+      "quarter_heat": -0.00022
+     }
+    },
+    "heat_k": 0.002407,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C18_hb1:W2CFG-EURGBP<-EURUSD-k12|hb1:W2CFG-EURGBP<-EURUSD-k24": {
+   "members": [
+    "hb1:W2CFG-EURGBP<-EURUSD-k12",
+    "hb1:W2CFG-EURGBP<-EURUSD-k24"
+   ],
+   "n_members": 2,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.0007142857142857143,
+     "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.0007142857142857143
+    },
+    "heat_accepted": null,
+    "p_ruin": 1.0,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "risk_parity": {
+    "weights": {
+     "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.511041,
+     "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.488959
+    },
+    "heat_accepted": null,
+    "p_ruin": 1.0,
+    "verdict": "floor_violation_NOT_LIVEABLE"
+   },
+   "mean_variance": {
+    "weights": {
+     "hb1:W2CFG-EURGBP<-EURUSD-k12": 0.0,
+     "hb1:W2CFG-EURGBP<-EURUSD-k24": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "zero_weights"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "hb1:W2CFG-EURGBP<-EURUSD-k12": {
+      "f_star_daily": -0.013565,
+      "quarter_heat": -0.003391
+     },
+     "hb1:W2CFG-EURGBP<-EURUSD-k24": {
+      "f_star_daily": -0.021776,
+      "quarter_heat": -0.005444
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C19_hb1:X2CFG-london-h1-long|hb1:X2CFG-london-h4-long+2": {
+   "members": [
+    "hb1:X2CFG-london-h1-long",
+    "hb1:X2CFG-london-h4-long",
+    "hb1:X2CFG-ny-h1-long",
+    "hb1:X2CFG-ny-h4-long"
+   ],
+   "n_members": 4,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "hb1:X2CFG-london-h1-long": 0.00035714285714285714,
+     "hb1:X2CFG-london-h4-long": 0.00035714285714285714,
+     "hb1:X2CFG-ny-h1-long": 0.00035714285714285714,
+     "hb1:X2CFG-ny-h4-long": 0.00035714285714285714
+    },
+    "heat_accepted": 0.0075,
+    "p_ruin": 0.0,
+    "verdict": "accepted"
+   },
+   "risk_parity": {
+    "weights": {
+     "hb1:X2CFG-london-h1-long": 0.103572,
+     "hb1:X2CFG-london-h4-long": 0.423911,
+     "hb1:X2CFG-ny-h1-long": 0.13591,
+     "hb1:X2CFG-ny-h4-long": 0.336607
+    },
+    "heat_accepted": 0.015,
+    "p_ruin": 0.0,
+    "verdict": "accepted"
+   },
+   "mean_variance": {
+    "weights": {
+     "hb1:X2CFG-london-h1-long": 0.028035,
+     "hb1:X2CFG-london-h4-long": 0.00225,
+     "hb1:X2CFG-ny-h1-long": 0.01797,
+     "hb1:X2CFG-ny-h4-long": 0.002967
+    },
+    "heat_accepted": 0.0075,
+    "p_ruin": 0.0,
+    "verdict": "accepted"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "hb1:X2CFG-london-h1-long": {
+      "f_star_daily": 0.035272,
+      "quarter_heat": 0.001429
+     },
+     "hb1:X2CFG-london-h4-long": {
+      "f_star_daily": 0.04759,
+      "quarter_heat": 0.001429
+     },
+     "hb1:X2CFG-ny-h1-long": {
+      "f_star_daily": 0.03903,
+      "quarter_heat": 0.001429
+     },
+     "hb1:X2CFG-ny-h4-long": {
+      "f_star_daily": 0.039459,
+      "quarter_heat": 0.001429
+     }
+    },
+    "heat_k": 0.005716,
+    "heat_accepted": 0.005716,
+    "p_ruin": 0.0,
+    "verdict": "accepted"
+   }
+  },
+  "C20_hb1:X2CFG-london-h1-short|hb1:X2CFG-london-h4-short+2": {
+   "members": [
+    "hb1:X2CFG-london-h1-short",
+    "hb1:X2CFG-london-h4-short",
+    "hb1:X2CFG-ny-h1-short",
+    "hb1:X2CFG-ny-h4-short"
+   ],
+   "n_members": 4,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "hb1:X2CFG-london-h1-short": 0.00035714285714285714,
+     "hb1:X2CFG-london-h4-short": 0.00035714285714285714,
+     "hb1:X2CFG-ny-h1-short": 0.00035714285714285714,
+     "hb1:X2CFG-ny-h4-short": 0.00035714285714285714
+    },
+    "heat_accepted": 0.015,
+    "p_ruin": 0.0,
+    "verdict": "accepted"
+   },
+   "risk_parity": {
+    "weights": {
+     "hb1:X2CFG-london-h1-short": 0.10959,
+     "hb1:X2CFG-london-h4-short": 0.405269,
+     "hb1:X2CFG-ny-h1-short": 0.142452,
+     "hb1:X2CFG-ny-h4-short": 0.342689
+    },
+    "heat_accepted": 0.015,
+    "p_ruin": 0.0,
+    "verdict": "accepted"
+   },
+   "mean_variance": {
+    "weights": {
+     "hb1:X2CFG-london-h1-short": 0.0,
+     "hb1:X2CFG-london-h4-short": 0.0,
+     "hb1:X2CFG-ny-h1-short": 0.0,
+     "hb1:X2CFG-ny-h4-short": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "zero_weights"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "hb1:X2CFG-london-h1-short": {
+      "f_star_daily": -0.034229,
+      "quarter_heat": -0.008557
+     },
+     "hb1:X2CFG-london-h4-short": {
+      "f_star_daily": -0.149056,
+      "quarter_heat": -0.037264
+     },
+     "hb1:X2CFG-ny-h1-short": {
+      "f_star_daily": -0.024688,
+      "quarter_heat": -0.006172
+     },
+     "hb1:X2CFG-ny-h4-short": {
+      "f_star_daily": -0.024639,
+      "quarter_heat": -0.00616
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  },
+  "C21_shadow_mock": {
+   "members": [
+    "shadow_mock"
+   ],
+   "n_members": 1,
+   "heat_cluster_demo": 0.001429,
+   "equal_risk": {
+    "weights": {
+     "shadow_mock": 0.0014285714285714286
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "risk_parity": {
+    "weights": {
+     "shadow_mock": 1.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "mean_variance": {
+    "weights": {
+     "shadow_mock": 0.0
+    },
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "insufficient_days"
+   },
+   "quarter_kelly": {
+    "per_member": {
+     "shadow_mock": {
+      "f_star_daily": -0.092789,
+      "quarter_heat": -0.023197
+     }
+    },
+    "heat_k": 0.0,
+    "heat_accepted": null,
+    "p_ruin": null,
+    "verdict": "below_floor_no_position"
+   }
+  }
+ },
+ "forward_ledger_gate": {
+  "tracks": [
+   "fwd:TRACKF-003-PEF-CHFJPY",
+   "fwd:TRACKF-005-PEF-USDJPY",
+   "fwd:TRACKH34-001-REGDIV-XAGUSD",
+   "fwd:TRACKK-001-ML-SHORT-XAUUSD",
+   "fwd:V10-017311",
+   "fwd:V10-017853",
+   "fwd:V10-019296",
+   "fwd:V10-019311",
+   "fwd:V10-022762",
+   "fwd:V10-022771",
+   "fwd:V10-022775",
+   "fwd:V10-022785",
+   "fwd:V10-022790",
+   "fwd:V10-022791",
+   "fwd:V10-024378"
+  ],
+  "n_trades_each": "0-2 at snapshot",
+  "p_ruin_at_demo_cap": null,
+  "verdict": "insufficient_days"
+ },
+ "honesty": {
+  "no_orders": true,
+  "build_only": true,
+  "rc7_guard": true,
+  "demonstration_only_label": true,
+  "never_summed": true,
+  "mv_approx_label": "mean-variance uses projected-gradient approximation on union-day matrix (prereg-declared)",
+  "elapsed_s": 17.6
+ }
+}
