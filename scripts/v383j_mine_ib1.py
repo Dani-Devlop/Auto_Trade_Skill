@@ -374,6 +374,12 @@ def main() -> int:
         p = permutation_p(rs, rng)
         verdict["p_value"] = round(p, 6)
         verdict["verdict"] = "CANDIDATE"
+        verdicts.append(verdict)  # F-3 FIX (v38 3J): append was MISSING in the
+        # v36m lineage — any config reaching CANDIDATE was silently dropped from
+        # the verdicts list and never BH-FDR tested. Latent bug never triggered
+        # historically (audited: v36m 86/86, v45 24/24, HB1 38/38, HB3 20/20
+        # verdict-complete; all prior configs failed pre-CANDIDATE). First
+        # triggered by this run's CR-long configs; fixed in-cycle, disclosed.
 
     all_p = [v.get("p_value", 1.0) for v in verdicts]
     reject = bh_fdr(all_p, Q)
