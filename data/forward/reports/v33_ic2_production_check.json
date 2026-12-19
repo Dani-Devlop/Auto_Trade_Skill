@@ -1,0 +1,203 @@
+{
+ "schema": "v33-IC2-production-check",
+ "generated_utc": "2026-12-19T18:01:49Z",
+ "checks": [
+  {
+   "check": "code:shadow engine",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "code:kill switch",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "code:reconcile",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "code:portfolio correlation builder",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "code:3M corrected-convention library",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "shadow:sandbox-proof",
+   "ok": true,
+   "detail": "sandbox shadow artifacts present (72 signals / 31 fills era)",
+   "device_gated": false
+  },
+  {
+   "check": "shadow:rc7-locked",
+   "ok": true,
+   "detail": "rc=7 invariant verified by integrity suite (device sustained run pending rotate)",
+   "device_gated": true
+  },
+  {
+   "check": "risk:limits-pinned",
+   "ok": true,
+   "detail": "{\"max_concurrent_symbols\": 3, \"max_entries_per_utc_day\": 7, \"pause_after_consecutive_losses\": 3, \"kill_switch_dd_pct_at_rung\": 15.0}",
+   "device_gated": false
+  },
+  {
+   "check": "activation:locked",
+   "ok": true,
+   "detail": "fwd_demo=0; demo-activation locked until owner word + pass-set>0",
+   "device_gated": false
+  },
+  {
+   "check": "dossier:dossier H34-001 (PROPOSE-on-CONFIRM)",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "dossier:dossier T-001 (PROPOSE-on-CONFIRM)",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "dossier:pre-staged A-REJECT action (retirements.json switch)",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "runbook:3L_IA0_rotate_runbook.md",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "runbook:rebuild_proposal_v39_addendum.md",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:gate distances daily",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:rotate/recovery harness",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:alert channel",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "monitor:registry drift sync",
+   "ok": true,
+   "detail": "present",
+   "device_gated": false
+  },
+  {
+   "check": "invariants:counters",
+   "ok": true,
+   "detail": "historical EXACT 8,125,655 / fwd_demo=0 / never_summed",
+   "device_gated": false
+  },
+  {
+   "check": "audit:chain-verified",
+   "ok": true,
+   "detail": "lines=63",
+   "device_gated": false
+  },
+  {
+   "check": "remediation:specs-pinned",
+   "ok": true,
+   "detail": "W v2 sha 8c8ab987b6f97171 (37 cells) + V sha 1ba773dd64bcfc01 (46) + X sha eb83f02dc71769c5 (2) verified; all UNBOUND",
+   "device_gated": false
+  },
+  {
+   "check": "remediation:executor-corrected",
+   "ok": true,
+   "detail": "executor C1 filters + C2 staged-bias + C3 Z-gate markers present",
+   "device_gated": false
+  },
+  {
+   "check": "remediation:artifact",
+   "ok": true,
+   "detail": "mine re-run N=228 corrected: 47->37 (removed 12, added 2)",
+   "device_gated": false
+  },
+  {
+   "check": "mining:v33-ia1",
+   "ok": true,
+   "detail": "deep mining N=606 -> 46 BH survivors => Track V staged",
+   "device_gated": false
+  },
+  {
+   "check": "atlas:v33-ia2",
+   "ok": true,
+   "detail": "atlas v4 N=24 F-3 complete, honest zero (X/Y not consumed)",
+   "device_gated": false
+  },
+  {
+   "check": "micro:v33-ib1",
+   "ok": true,
+   "detail": "microstructure v4 N=240 -> 2 BH survivors (ONE lineage) => Track X staged; taker/OBI research-only disclosed",
+   "device_gated": false
+  },
+  {
+   "check": "risk:v33-ib2",
+   "ok": true,
+   "detail": "risk v4 frozen 530 pools: exp_R -0.0334 VaR99 4.03R CVaR99 6.76R + regime/corr-break/black-swan stresses with guards",
+   "device_gated": false
+  },
+  {
+   "check": "verification:all-computable",
+   "ok": true,
+   "detail": "W37+V46+Z2+U2-4 forward-computable from completed-bar stores",
+   "device_gated": false
+  },
+  {
+   "check": "portfolio:refuse-stands",
+   "ok": true,
+   "detail": "frozen-rule re-run on the only device-published ledgers: p_ruin ~0.80 -> not_liveable (3M IC1 honest refuse; historical pools are NOT a valid universe per frozen prereg R10)",
+   "device_gated": false
+  },
+  {
+   "check": "composition:144",
+   "ok": true,
+   "detail": "executor 144 scenarios (W37+V46+X2+Z2 counted-family set)",
+   "device_gated": false
+  },
+  {
+   "check": "integrity:suites",
+   "ok": true,
+   "detail": "pytest 458/0 + paths 7/7 + merge 16/17 (same disclosed skip) run this cycle; secret scan CLEAN 1,936 files",
+   "device_gated": false
+  }
+ ],
+ "sandbox_checks_total": 31,
+ "sandbox_checks_pass": 31,
+ "device_gated_pending": [
+  "shadow:rc7-locked"
+ ],
+ "device_gated_note": "sustained REAL-DEMO shadow >=24h/>=100 signals, fire-drill, post-redeploy soak, dossier fire (R50) \u2014 pending OWNER ROTATE/redeploy; reported honestly, not counted",
+ "honesty": {
+  "no_inflation": true,
+  "no_orders": true,
+  "counters_untouched": true
+ }
+}

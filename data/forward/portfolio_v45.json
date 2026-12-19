@@ -1,6 +1,6 @@
 {
  "schema": "v45.1-GB4-portfolio",
- "generated_utc": "2026-12-18T18:22:14Z",
+ "generated_utc": "2026-12-19T18:01:04Z",
  "state_root": "/home/z/my-project/repo-work/Auto_Trade_Skill/data/forward",
  "mode": "demo",
  "r53_note": "BUILD-ONLY; weights are a document until owner-authorized demo/live; sizing-only; counters untouched",
@@ -50,7 +50,7 @@
  },
  "heat_accepted": null,
  "heat_cap": 0.03,
- "p_ruin_at_accepted_heat": 0.813,
+ "p_ruin_at_accepted_heat": 0.798,
  "ruin": {
   "RUIN_DD": 0.15,
   "RUIN_P_MAX": 0.01,
