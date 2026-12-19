@@ -1,0 +1,109 @@
+{
+ "schema": "v33-IA3-verification",
+ "generated_utc": "2026-12-19T17:45:04Z",
+ "checks": [
+  {
+   "track": "track_w",
+   "spec_present": true,
+   "n_cells": 37,
+   "n_cells_expected": 37,
+   "cells_match": true,
+   "base_symbols": [
+    "XAGUSD",
+    "XAUUSD"
+   ],
+   "feature_universe": [
+    "own h1",
+    "own h4",
+    "own d1",
+    "XAUUSD h1",
+    "XAGUSD h1"
+   ],
+   "predicate_impl": "v33_conventions (C1) via _track_w_keep",
+   "series_presence_histdata": {
+    "XAGUSD_h1": true,
+    "XAGUSD_h4": true,
+    "XAGUSD_d1": true,
+    "XAUUSD_h1": true,
+    "XAUUSD_h4": true,
+    "XAUUSD_d1": true
+   },
+   "device_computable": true
+  },
+  {
+   "track": "track_v",
+   "spec_present": true,
+   "n_cells": 46,
+   "n_cells_expected": 46,
+   "cells_match": true,
+   "base_symbols": [
+    "XAGUSD",
+    "XAUUSD"
+   ],
+   "feature_universe": [
+    "own h1",
+    "own h4",
+    "own d1",
+    "XAUUSD h1",
+    "XAGUSD h1",
+    "XAUUSD d1",
+    "XAGUSD d1"
+   ],
+   "predicate_impl": "v33_conventions.fam_cond (C1) via _track_v_keep (shared with miner)",
+   "series_presence_histdata": {
+    "XAGUSD_h1": true,
+    "XAGUSD_h4": true,
+    "XAGUSD_d1": true,
+    "XAUUSD_h1": true,
+    "XAUUSD_h4": true,
+    "XAUUSD_d1": true
+   },
+   "device_computable": true
+  },
+  {
+   "track": "track_z",
+   "spec_present": true,
+   "n_cells": 2,
+   "n_cells_expected": 2,
+   "cells_match": true,
+   "base_symbols": [],
+   "feature_universe": [
+    "XAUUSD d1 (pinned-params GMM ref states, NO refit)"
+   ],
+   "predicate_impl": "_track_z_ref_state_at C3 (last completed d1 day at entry)",
+   "series_presence_histdata": {
+    "XAUUSD_h1": true,
+    "XAUUSD_d1": true,
+    "XAGUSD_h1": true,
+    "XAGUSD_d1": true
+   },
+   "device_computable": true
+  },
+  {
+   "track": "track_u2",
+   "spec_present": true,
+   "n_cells": 4,
+   "n_cells_expected": 4,
+   "cells_match": true,
+   "base_symbols": [],
+   "feature_universe": [
+    "own d1 replay + per-bar atr/c trailing percentile gate (replay-side)"
+   ],
+   "predicate_impl": "_track_u2_vol_thr (per-bar, R48 past-data-only)",
+   "series_presence_histdata": {
+    "XAUUSD_h1": true,
+    "XAUUSD_d1": true,
+    "XAGUSD_h1": true,
+    "XAGUSD_d1": true
+   },
+   "device_computable": true
+  }
+ ],
+ "all_computable": true,
+ "convention_note": "ALL corrected-convention tracks (W v2 / V / Z C3) compute features from COMPLETED bars only - the device forward stores hold completed bars, so forward semantics == verified historical semantics (3M IA0)",
+ "honesty": {
+  "no_fabrication": true,
+  "counters_untouched": true,
+  "no_orders": true
+ }
+}
