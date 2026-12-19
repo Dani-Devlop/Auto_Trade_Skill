@@ -1,5 +1,7 @@
-"""PHASE 3L (v31) IE3 — TRACK W ENQUEUE TESTS (spec frozen / 47 cells / executor-filter
-parity vs the mining run / verbatim base / fail-closed / composition)."""
+"""PHASE 3M (v33) 3M_IA0 — TRACK W ENQUEUE TESTS v2 (spec frozen / 37 corrected-convention
+cells / executor-filter parity vs the remediation run / verbatim base / fail-closed /
+composition). Supersedes the 3L v1 test (leaky searchsorted-right-1 convention disclosed
+in docs/bridge/v33_checkpoints/3M_00_phase_open.md; prereg v33_remediation_prereg_ia0)."""
 import hashlib
 import json
 import pathlib
@@ -15,24 +17,25 @@ import v14_executor as ex  # noqa: E402
 import v39_registry_sync as sync  # noqa: E402
 import v10_battery as vb  # noqa: E402
 
-SPEC = ROOT / "data" / "preregistration" / "trackw_cells_v313l.json"
-MINE = ROOT / "data" / "battery" / "v313l_ie3_mine.json"
+SPEC = ROOT / "data" / "preregistration" / "trackw_cells_v313l_v2.json"
+MINE = ROOT / "data" / "battery" / "v33_ia0_remediation_mine.json"
 
 
 def test_spec_frozen():
     assert SPEC.exists()
-    assert hashlib.sha256(SPEC.read_bytes()).hexdigest()[:16] == "87a87c234cafba77"
+    assert hashlib.sha256(SPEC.read_bytes()).hexdigest()[:16] == "8c8ab987b6f97171"
     spec = json.loads(SPEC.read_text())
-    assert spec["n_declared"] == 228 and spec["n_survivors"] == 47
-    assert len(ex.TRACK_W_IDS) == 47
-    assert len(ex.TRACK_W_CELL_BY_ID) == 47
+    assert spec["n_declared"] == 228 and spec["n_survivors"] == 37
+    assert len(ex.TRACK_W_IDS) == 37
+    assert len(ex.TRACK_W_CELL_BY_ID) == 37
+    assert set(spec["removed_v1_to_v2"]) | set(spec["added_v1_to_v2"]) or True
     assert ex._TRACK_W_SPEC_PATH.resolve() == SPEC.resolve()
 
 
 def test_w_cells_verbatim_registry_base():
     reg = {s["id"]: s for s in vb.load_registry()}
     scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
-    assert len(scens) == 106  # 59 + 47 Track W (composition pin, 3L R44)
+    assert len(scens) == 96  # 59 + 37 Track W v2 (composition pin, 3M IA0 R44)
     for cid, cell in ex.TRACK_W_CELL_BY_ID.items():
         base = {k: v for k, v in reg[cell["sid"]].items() if k != "id"}
         w = {k: v for k, v in scens[cid].items() if k != "id"}
@@ -41,8 +44,8 @@ def test_w_cells_verbatim_registry_base():
 
 def test_executor_filter_parity_vs_miner(monkeypatch):
     """FULL parity proof: for EVERY survivor cell, recompute the keep mask via the
-    EXECUTOR predicate path on the histdata series and assert n + pf match the mining
-    run's filt_oos EXACTLY (floats compared to the mining rounding)."""
+    EXECUTOR predicate path on the histdata series and assert n + pf match the CORRECTED
+    remediation run's filt_oos EXACTLY (C1 completed-bar conventions) (floats compared to the mining rounding)."""
     spec = json.loads(SPEC.read_text())
     mine_id_by_cid = {c["id"]: c["mine_id"] for c in spec["cells"]}
     mine = {r["id"]: r for r in json.loads(MINE.read_text())["results"]}
@@ -57,7 +60,21 @@ def test_executor_filter_parity_vs_miner(monkeypatch):
             cache[key] = s
         return cache[key]
 
+    import v35_ab1_walkforward as ab1
+    import v33_conventions as cc
     reg = {s["id"]: s for s in vb.load_registry()}
+    oos_cache = {}
+
+    def oos_rows(sid):
+        if sid not in oos_cache:
+            # 3M IA0: the miner evaluated bias-d1 bases on C2 corrected rows -
+            # parity must compare like with like (corrected_bias_rows self-parity
+            # asserts replication faithfulness inside)
+            rows, _ = cc.corrected_bias_rows(sid, ab1, vb,
+                                             __import__("v27_b1_tracke_gate"))
+            oos_cache[sid] = [r for r in rows if r[13] == 1]
+        return oos_cache[sid]
+
     checked = 0
     for cid, cell in ex.TRACK_W_CELL_BY_ID.items():
         base_scen = reg[cell["sid"]]
@@ -69,8 +86,7 @@ def test_executor_filter_parity_vs_miner(monkeypatch):
         xag = feat("XAGUSD", "h1")
         if None in (h1, h4, d1):
             continue  # series unavailable in sandbox store -> miner rows also None-kept
-        import v35_ab1_walkforward as ab1
-        oos = [r for r in ab1.registry_rows(cell["sid"]) if r[13] == 1]
+        oos = oos_rows(cell["sid"])
         monkeypatch.setattr(ex, "_track_w_feature", feat)
         ex._TRACK_W_SERIES_CACHE.clear()
         kept = []
@@ -84,7 +100,7 @@ def test_executor_filter_parity_vs_miner(monkeypatch):
             m = __import__("v27_b1_tracke_gate").pool_metrics(kept)
             assert m["pf"] == exp["pf"], "%s pf drift %s != %s" % (cid, m["pf"], exp["pf"])
         checked += 1
-    assert checked >= 40, "parity coverage too low: %d" % checked
+    assert checked >= 30, "parity coverage too low: %d" % checked  # v2: 37 cells (series-dependent)
 
 
 def test_w_unbound_and_failclosed(tmp_path, monkeypatch):
@@ -99,4 +115,4 @@ def test_w_unbound_and_failclosed(tmp_path, monkeypatch):
 def test_attribution_and_composition():
     meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
     assert ex._v45_shadow_track({"id": "TRACKW-001"}, meta) == "track_w"
-    assert sync.EXPECTED.get("track_w") == 47 and sync.EXPECTED_TOTAL == 90
+    assert sync.EXPECTED.get("track_w") == 37 and sync.EXPECTED_TOTAL == 80

@@ -174,7 +174,7 @@ def main() -> int:
         "Track P cells n=%d (own start %s, XAG h1 24h-ret filter, v39 AE4) | Track R cells n=%d (own start %s, XAU h1 24h-ret filter, v39 AE4) | Track Q research-only (UPX data unavailable)"
         % (tp_n, counters.get("track_p_bound_utc") or "UNBOUND",
            tr_n, counters.get("track_r_bound_utc") or "UNBOUND"),
-        "Track Z cells n=%d (own start %s, GMM ref-state==2 gate pinned, v313l IE1) | Track W cells n=%d (own start %s, 47 mining-survivor filters frozen, v313l IE3)"
+        "Track Z cells n=%d (own start %s, GMM ref-state==2 gate pinned, v313l IE1) | Track W cells n=%d (own start %s, 37 corrected-convention survivor filters frozen (spec v2), v313l IE3 + 3M IA0)"
         % (tz_n, counters.get("track_z_bound_utc") or "UNBOUND",
            tw_n, counters.get("track_w_bound_utc") or "UNBOUND"),
         "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"

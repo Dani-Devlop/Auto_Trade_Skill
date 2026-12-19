@@ -80,8 +80,11 @@ def test_gate_helper_failclosed(tmp_path, monkeypatch):
 
 
 def test_gate_helper_state_from_synthetic(tmp_path, monkeypatch):
-    """With a synthetic d1 series the helper returns the pinned-model state; entries
-    before the first bar return -1 (no lookahead)."""
+    """With a synthetic d1 series the helper returns the pinned-model state of the
+    last COMPLETED day at the entry ts (3M IA0 C3: the ENTRY day's own state is
+    NOT computable at entry — the 3M_00 disclosure fix; matches the 3L atlas
+    semantics: signal bar day-D state consumed by the D+1 00:00 entry). Entries
+    before the first completed bar return -1 (fail-closed)."""
     import v10_battery as vb
     ex._TRACK_Z_STATE_CACHE.clear()
     s = vb.load_series("XAUUSD", "d1")
@@ -89,7 +92,10 @@ def test_gate_helper_state_from_synthetic(tmp_path, monkeypatch):
     ts_first, ts_mid = int(s["ts"][0]), int(s["ts"][s["n"] // 2])
     st_mid = ex._track_z_ref_state_at(ts_mid)
     frozen = np.load(STATES, allow_pickle=True)["XAUUSD_d1_gmm"].astype(np.int64)
-    assert st_mid == int(frozen[s["n"] // 2])
+    # independent C1 expectation: last stamp strictly <= ts_mid - 86399
+    j_exp = int(np.searchsorted(s["ts"], ts_mid - 86399, side="right")) - 1
+    assert j_exp == s["n"] // 2 - 1  # a d1 stamp entry -> previous day
+    assert st_mid == int(frozen[j_exp])
     assert ex._track_z_ref_state_at(ts_first - 86400) == -1
     ex._TRACK_Z_STATE_CACHE.clear()
 
@@ -98,4 +104,4 @@ def test_attribution_and_composition():
     meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
     assert ex._v45_shadow_track({"id": "TRACKZ-001-GS2-XAUUSD"}, meta) == "track_z"
     assert ex.TRACK_Z_FWD_START is None  # UNBOUND (lesson-26) at staging
-    assert sync.EXPECTED.get("track_z") == 2 and sync.EXPECTED_TOTAL == 90  # 43 + 47 Track W (v313l IE3)
+    assert sync.EXPECTED.get("track_z") == 2 and sync.EXPECTED_TOTAL == 80  # 43 + 37 Track W v2 (3M IA0)
