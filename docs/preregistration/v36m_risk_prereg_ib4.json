@@ -1,0 +1,22 @@
+{
+  "schema": "v36m-IB4-risk-prereg",
+  "created_utc": "2026-12-19T11:44:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "PHASE 3K (v36) MASSIVE: AUTHORIZE ADVANCED RISK MODELING — VaR (95/99) + CVaR + stress scenarios (black-swan/regime-shift) + Sharpe/Sortino/Calmar for ALL counted tracks; commit methodology+results. KEEP BAR; no REAL orders; no fabrication.",
+  "commit_before_run": true,
+  "extends": "scripts/v36k_risk_metrics.py (v36k HB3, methodology block committed da87cbc lineage) — base metrics VERBATIM (VaR95/99 hist+param, CVaR95/99, Sharpe/Sortino per-trade, S1-S4 stresses); this prereg ADDS:",
+  "additions": {
+    "universe_extension": "IB1 config pools: per-trade net-R rows for the 69 data-bearing IB1 configs (committed v36m_ib1_rows.npz, deterministic store of committed v36m_ib1_results.json), joined with timestamps -> annualized Sharpe + Calmar computable; existing 71 HB3 series + 3 pools kept verbatim",
+    "S5_black_swan": "inject one synthetic -10R trade at the equity peak (gap-through-stop, worst-case fill): report max DD pct of the shocked path and the terminal multiple; pre-declared magnitude -10R",
+    "S6_regime_shift": "worst-state persistence: using the IB2 IS-frozen GMM state series (import scripts/v36m_regime_ib2.py machinery, seed 20261219, same frozen-centroid semantics), restrict each IB1 config's trades to the state with the LOWEST expectancy for that config, rebuild the equity path and report max DD pct + terminal multiple (scenario: market stays in the bad regime); states recomputed deterministically — no new fitting choices",
+    "annualized_metrics": "Sharpe annualized (per-trade Sharpe x sqrt(trades-per-year)) + Calmar (annualized return / max DD) for every series with timestamps",
+    "risk_gauges": "worst-case summary table refreshed over the EXTENDED universe"
+  },
+  "conventions": {
+    "risk_convention": "per-trade net R; equity compounds 1% risk/trade (v36k HB3 verbatim)",
+    "honest_labels": "MOCK/provenance labels carried verbatim (shadow = MOCK_SANDBOX_VALIDATION_R52; forward ledgers = their committed provenance); forward counters NEVER summed",
+    "interpretation_guard": "all figures are HISTORICAL-DEMONSTRATION statistics on committed data; not forecasts; not forward-eligible claims"
+  },
+  "outputs": "data/battery/v36m_ib4_risk.json + checkpoint docs/bridge/v36_checkpoints/IB4_risk_modeling.md",
+  "honesty": "no invented data; rc=7 untouched; no orders; counters untouched"
+}
