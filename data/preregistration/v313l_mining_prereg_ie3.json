@@ -5,7 +5,7 @@
  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
  "commit_before_run": true,
  "owner_words": "DEEP RESEARCH (REGIME + PORTFOLIO + MINING) \u2014 the v38 fork default 'mining STOP-until-new-surface' is superseded THIS CYCLE by the explicit owner word (disclosed lineage); R55 N-disclosure honored (N=216 declared mechanically below, zero degrees of freedom at run time)",
- "n_declared": 216,
+ "n_declared": 228,
  "shuffle_seed": 1234,
  "is_frac": 0.75,
  "bases_registry": [
@@ -192,6 +192,12 @@
    "utc": "2026-12-19",
    "before_run": true,
    "what": "pre-run pinning (zero dof): R6 ks -> [2,6] (h4 ret side-aligned, k=2 and k=6; name count fixed 2); feature sources pinned - ADX = own h1 series ind adx14; VP = own h1 atr/c trailing percentile over 300 h1 bars; VS/AT = own h1 volume/atr-c with MA20/MA50 windows on own h1; E5 span=6 on own h1 EMA50; M2 k=20 on own d1; DC = Donchian20 position on own h1 closes; GP = entry-day d1 open vs prior completed d1 close; DOW from entry ts UTC. No gate/seed/N change."
+  },
+  {
+   "n": 2,
+   "utc": "2026-12-19",
+   "before_run": true,
+   "what": "arithmetic correction BEFORE run (self-caught by the run's own grid assert, nothing executed): the fixed family list mechanically enumerates 38 variants per base (36 was a draft miscount), so n_declared 216 -> 228. Family list, gates, seed, alpha UNCHANGED. N disclosure = 228 (>=200 owner requirement)."
   }
  ]
 }
