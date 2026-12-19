@@ -1,0 +1,29 @@
+{
+  "schema": "v33-risk-prereg-ib2",
+  "phase": "3M (v33) 3M_IB2",
+  "created_utc": "2026-12-19T19:05:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "AUTHORIZE RISK MODELING V4 ; AUTHORIZE 4-CYCLE DEEP RESEARCH ; KEEP BAR",
+  "commit_before_run": true,
+  "r13_note": "Committed BEFORE any run (R13). DESCRIPTIVE-ONLY (no gates, no BH-FDR, no enqueue) — extends 3L IE4 risk v3 on the SAME frozen universe.",
+  "universe_frozen": {
+    "pools": "docs/preregistration/v313k_risk_prereg_ia3.json universe_frozen.pools (530 [id, n] pairs) EXACT assert at run time",
+    "rows_sources": "data/battery/v36m_ib1_rows.npz + data/battery/v383j_ib1_rows.npz (same loader as 3K IA3 / 3L IE4)",
+    "forward_ledgers": "data/forward/trades/*.npz (all, same CI rule)"
+  },
+  "v4_metrics": {
+    "var_cvar": "historical VaR 95/99 (loss-tail percentile of per-trade R) + CVaR 95/99 (expected shortfall = mean of losses beyond VaR); point estimates, CI only n>=10 (block max(10,n//20), 2000 reps, seed 20261219 — IE4 rule verbatim); n<10 -> point + small_n_flag",
+    "ratios_recompute_disclosed": "annualized Sharpe/Sortino/Calmar RECOMPUTED with the IE4 formulas VERBATIM on the same rows (recompute of a frozen universe disclosed — not new methodology)",
+    "stress_scenarios_NEW": {
+      "S_regime_shift": "join every pool row to the FROZEN XAUUSD_d1 GMM reference state of its entry day (3L IE1 join pattern, no lookahead); identify the state with the HIGHEST total expectancy across the universe (deterministic); recompute universe metrics EXCLUDING that state's rows (regime-shift stress: portfolio without its best regime)",
+      "S_corr_break": "aggregate all pool rows by UTC entry DAY (cross-pool same-day losses = correlation-break proxy); take the worst 5 percent of days by summed R; portfolio stress = sum of those days' losses applied as a consecutive block (max DD of that stacked block at 1 percent sizing)",
+      "S_black_swan": "worst single UTC day's pooled loss x 2 (shock multiplier 2.0 pinned) applied on top of the S_corr_break block (deterministic compound shock)"
+    },
+    "stress_carried": "S_tail_k 1.5/2/3 + S_drop_best from IE4 CARRIED VERBATIM (not re-run)"
+  },
+  "honesty": {
+    "descriptive_only": true, "no_gates": true, "no_enqueue": true,
+    "counters_untouched": true, "no_orders": true,
+    "interpretation_guard": "forward ledger spans are short (days) — annualized extrapolations are NOT track-quality evidence (IE4 guard carried verbatim)"
+  }
+}
