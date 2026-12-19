@@ -1,0 +1,47 @@
+{
+  "schema": "prereg_v1",
+  "phase": "3L IE1 (v31) — DEEP REGIME ATLAS v3: market-wide reference-state POOLED variants",
+  "created_utc": "2026-12-19",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "commit_before_run": true,
+  "why": "3K IA1 honest zero regime-v2: 24/24 state-gated variants failed per_symbol_base_or_min_symbols — the XAGUSD GMM s1 slice passed alone but the XAUUSD twin failed, so pooled never reached. v3 directly attacks that failure mode with a NEW pre-declared hypothesis class: ONE market-wide reference state series (metals lead XAUUSD_d1) gating a POOLED evaluation across BOTH G1 base-pass metal symbols. Gate THRESHOLDS unchanged (R10); variant CONSTRUCTION is the new science.",
+  "reference_state_frozen": {
+    "source": "data/battery/v313k_ia1_states.npz (sha16 2db0980e7130ae1f) — the 3K IA1 prereg'd artifact, NOT refit",
+    "reference_series": "XAUUSD_d1",
+    "keys": ["XAUUSD_d1_gmm", "XAUUSD_d1_hmm", "XAUUSD_d1_ts"],
+    "models": ["hmm", "gmm"],
+    "t_split_rule": "ts[0] + 0.7*(ts[-1]-ts[0]) computed from the frozen ts array (G4 t_split_frac 0.7 verbatim)"
+  },
+  "pool_group_frozen": {
+    "metals": ["XAUUSD", "XAGUSD"],
+    "note": "exactly the 2 G1 base-pass symbols of the v383j/3K grids (carried, not recomputed); other families get market-wide expectancy DESCRIPTIVE only (metals-rows join vs reference states)"
+  },
+  "grid_frozen": {
+    "rule": "2 models (hmm, gmm) x 2 ENQUEUE configs (v383j CRCFG d1 tsmom_daily long: base + horizon_cap=126) x 3 states x POOLEDMETALS = N=12",
+    "id_scheme": "RG3-<MODEL>-<base|hc126>-POOLEDMETALS-long-s<state>",
+    "variant_construction": "entry-side state mask VERBATIM (IC1 run_state_gated pattern): dirr zeroed where reference-state-at-entry != s (searchsorted right on frozen reference ts); trades POOLED across XAUUSD + XAGUSD; rows carry (ts_in, net_r, reg, sym)"
+  },
+  "gates_unchanged_r10": {
+    "G1_per_symbol_base": "WR>=0.55 PF>=1.5 DD<=15 n>=50 per symbol — carried (base-pass status of XAUUSD/XAGUSD from v383j/3K, not recomputed)",
+    "G2_config_pooled": "pooled n>=200 AND min_symbols=2 operationalized STRICTER-OR-EQUAL: BOTH symbols' slices must individually satisfy G1 thresholds (WR>=0.55/PF>=1.5/DD<=15/n>=50) — pooled evaluation never relaxes a per-symbol bar",
+    "G3_regime": "pooled ADX classes: trend (ADX>=25) >=25 trades AND range (ADX<20) >=25 trades (v45 operationalization verbatim)",
+    "G4_oos": "t_split_frac 0.7, OOS n>=60, OOS PF>=1.3, OOS WR>=0.52 on the pooled row series",
+    "G5_multiplicity": "sign-flip permutation on pooled mean net_r (one-sided, 1000 shuffles, seed 20261219); non-passing configs p=1.0 (whole family included); BH-FDR q=0.10 over ALL 12 variants"
+  },
+  "f3_completeness": "12/12 verdict rows COMPLETE before BH-FDR (assert, fail-closed)",
+  "descriptive_expectancy": "market-wide view: ALL rows-store families, metals rows joined vs XAUUSD_d1 reference states (both models), dwell+transition reported for the reference series from the frozen artifact (v3K per-symbol expectancy carried VERBATIM, not re-run)",
+  "determinism": {"seed": 20261219, "engine": "scripts/v10_battery.py UNCHANGED; parallel via v313k_engine (2 workers)"},
+  "disclosure": {
+    "N_total_pooled_variants": 12,
+    "N_per_model": {"HMM": 6, "GMM": 6},
+    "bars_lowering": "NONE — thresholds identical to v383j/3K; pooled construction only",
+    "known_risk_pre_declared": "tsmom d1 base trade counts may make n>=200 pooled + both-symbols-G1 slices unreachable — honest zero regime-v3 is an allowed outcome"
+  },
+  "enqueue_rule": "survivors (G2+G3+G4+G5-BH reject q=0.10) => Track Y (HMM-gated) / Track Z (GMM-gated) STAGING decision as a SEPARATE commit (spec+builder+entry gate+own forward_start UNBOUND lesson-26); NO enqueue inside the run script; zero survivors => honest zero regime-v3 documented, no tracks consumed",
+  "outputs": {
+    "atlas": "data/battery/v313l_ie1_reference_atlas.json",
+    "results": "data/battery/v313l_ie1_pooled_results.json"
+  },
+  "script": "scripts/v313l_regime_ie1.py",
+  "no_orders": true
+}
