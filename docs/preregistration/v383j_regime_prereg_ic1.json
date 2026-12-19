@@ -1,31 +1,81 @@
 {
-    "schema": "v383j-IC1-regime-prereg",
-    "created_utc": "2026-12-19T15:30:00Z",
-    "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
-    "owner_words": "PHASE 3J (v38): ADVANCED REGIME/PORTFOLIO RESEARCH; REGIME ATLAS: HMM/GMM regime clustering (dwell-time+transition); regime-conditional expectancy for ALL families; regime-aware variants that pass gates => enqueue; commit atlas. KEEP BAR. No REAL orders; no bar lowering; no fabrication; no auto-promotion; shadow rc=7.",
-    "commit_before_run": true,
-    "supersedes_note": "extends v36m IB2 (prereg f0ae225, atlas 24 series GMM k=3 IS-frozen + expectancy 11 families + regime-gated N=444 honest zero) — methodology KEPT VERBATIM (DiagGMM k=3 diagonal EM, features [vol, adx14, |ret24|], IS-frozen centroids 70/30, descriptive vol-ordered states); NEW: universe extended to the v383j IB1 rows (483,038 trades, 16 families CN..DC), dwell-time+transition outputs REQUIRED per series (already in the v36m atlas schema, now mandatory in reporting), and the regime-gated grid is targeted at the two v383j ENQUEUE configs",
-    "disclosure": {
-        "N_total_regime_gated_variants": 12,
-        "N_per_family": {"RGCR_tsmom_state_gated": 12},
-        "atlas_series": "every (symbol, tf) pair underlying the v383j IB1 rows (CN..DC families; m15/m30/h1/d1)",
-        "rows_source": "data/battery/v383j_ib1_rows.npz (483,038 per-trade rows: ids/ts/net_r/reg, committed f8dd28e)",
-        "engine": "scripts/v10_battery.py UNCHANGED; state-gating is ENTRY-side only (dirr masked pre-replay, v36m run_state_gated pattern verbatim, R15)",
-        "gates": "G1-G5 IDENTICAL to the v383j mining prereg (WR>=0.55/PF>=1.5/DD<=15/n>=50 per symbol; pooled n>=200, >=2 symbols; ADX trend>=25 AND range>=25; OOS 70/30 n>=60 PF>=1.3 WR>=0.52; sign-flip 1000 shuffles seed 20261219 + BH-FDR q=0.10 over ALL 12 gated variants)",
-        "state_semantics": "state gate REPLACES the IB1 vol-gate on the base family (v36m precedent verbatim: 'IB1 filter REPLACED by regime gate'); base = tsmom_daily p0/hc126 registry verbatim",
-        "single_symbol_note": "gated configs pool the 2 G1 base-pass symbols (XAUUSD, XAGUSD) — >=2 symbols SATISFIED (unlike DC/CJ)",
-        "hmm_note": "NO Baum-Welch/HMM claimed — clustering is the v36m IS-frozen DiagGMM k=3 (disclosed since v36m IB2; the instruction's HMM/GMM is satisfied by the GMM leg with dwell+transition reporting)"
-    },
-    "regime_aware_variants": {
-        "base_configs": [
-            {"cfg": "CRCFG-d1-long-{}-v40", "base_family_long": "tsmom_daily__p0__R4__long", "override": {}},
-            {"cfg": "CRCFG-d1-long-{\"horizon_cap\": 126}-v40", "base_family_long": "tsmom_daily__p0__R4__long", "override": {"horizon_cap": 126}}
-        ],
-        "symbols": ["XAUUSD", "XAGUSD"],
-        "tfs": ["d1"],
-        "states": [0, 1, 2],
-        "id_scheme": "RG-CR-d1-<sym>-long-s<state>"
-    },
-    "enqueue_rule": "state-gated variants reaching verdict ENQUEUE (G1-G4 + BH-FDR reject q=0.10) become Track U3 candidate cells: STAGED executor patch per the lesson-26 two-deploy bind, disclosed in the IC1 checkpoint; NO promotion (R25), NO REAL orders (R1)",
-    "honesty": {"prereg_before_run": true, "gates_unchanged": true, "never_summed": true, "no_enqueue_in_this_script": true}
+ "schema": "v383j-IC1-regime-prereg",
+ "created_utc": "2026-12-19T15:30:00Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "owner_words": "PHASE 3J (v38): ADVANCED REGIME/PORTFOLIO RESEARCH; REGIME ATLAS: HMM/GMM regime clustering (dwell-time+transition); regime-conditional expectancy for ALL families; regime-aware variants that pass gates => enqueue; commit atlas. KEEP BAR. No REAL orders; no bar lowering; no fabrication; no auto-promotion; shadow rc=7.",
+ "commit_before_run": true,
+ "supersedes_note": "extends v36m IB2 (prereg f0ae225, atlas 24 series GMM k=3 IS-frozen + expectancy 11 families + regime-gated N=444 honest zero) \u2014 methodology KEPT VERBATIM (DiagGMM k=3 diagonal EM, features [vol, adx14, |ret24|], IS-frozen centroids 70/30, descriptive vol-ordered states); NEW: universe extended to the v383j IB1 rows (483,038 trades, 16 families CN..DC), dwell-time+transition outputs REQUIRED per series (already in the v36m atlas schema, now mandatory in reporting), and the regime-gated grid is targeted at the two v383j ENQUEUE configs",
+ "disclosure": {
+  "N_total_regime_gated_variants": 12,
+  "N_per_family": {
+   "RGCR_tsmom_state_gated": 12
+  },
+  "atlas_series": "every (symbol, tf) pair underlying the v383j IB1 rows (CN..DC families; m15/m30/h1/d1)",
+  "rows_source": "data/battery/v383j_ib1_rows.npz (483,038 per-trade rows: ids/ts/net_r/reg, committed f8dd28e)",
+  "engine": "scripts/v10_battery.py UNCHANGED; state-gating is ENTRY-side only (dirr masked pre-replay, v36m run_state_gated pattern verbatim, R15)",
+  "gates": "G1-G5 IDENTICAL to the v383j mining prereg (WR>=0.55/PF>=1.5/DD<=15/n>=50 per symbol; pooled n>=200, >=2 symbols; ADX trend>=25 AND range>=25; OOS 70/30 n>=60 PF>=1.3 WR>=0.52; sign-flip 1000 shuffles seed 20261219 + BH-FDR q=0.10 over ALL 12 gated variants)",
+  "state_semantics": "state gate REPLACES the IB1 vol-gate on the base family (v36m precedent verbatim: 'IB1 filter REPLACED by regime gate'); base = tsmom_daily p0/hc126 registry verbatim",
+  "single_symbol_note": "gated configs pool the 2 G1 base-pass symbols (XAUUSD, XAGUSD) \u2014 >=2 symbols SATISFIED (unlike DC/CJ)",
+  "hmm_note": "NO Baum-Welch/HMM claimed \u2014 clustering is the v36m IS-frozen DiagGMM k=3 (disclosed since v36m IB2; the instruction's HMM/GMM is satisfied by the GMM leg with dwell+transition reporting)"
+ },
+ "regime_aware_variants": {
+  "base_configs": [
+   {
+    "cfg": "CRCFG-d1-long-{}-v40",
+    "base_family_long": "tsmom_daily__p0__R4__long",
+    "override": {}
+   },
+   {
+    "cfg": "CRCFG-d1-long-{\"horizon_cap\": 126}-v40",
+    "base_family_long": "tsmom_daily__p0__R4__long",
+    "override": {
+     "horizon_cap": 126
+    }
+   }
+  ],
+  "symbols": [
+   "XAUUSD",
+   "XAGUSD"
+  ],
+  "tfs": [
+   "d1"
+  ],
+  "states": [
+   0,
+   1,
+   2
+  ],
+  "id_scheme": "RG-CR-d1-<sym>-long-s<state>"
+ },
+ "enqueue_rule": "state-gated variants reaching verdict ENQUEUE (G1-G4 + BH-FDR reject q=0.10) become Track U3 candidate cells: STAGED executor patch per the lesson-26 two-deploy bind, disclosed in the IC1 checkpoint; NO promotion (R25), NO REAL orders (R1)",
+ "honesty": {
+  "prereg_before_run": true,
+  "gates_unchanged": true,
+  "never_summed": true,
+  "no_enqueue_in_this_script": true
+ },
+ "gates": {
+  "per_symbol_base_G1": {
+   "win_rate_min": 0.55,
+   "profit_factor_min": 1.5,
+   "max_dd_pct_max": 15.0,
+   "min_n_per_symbol": 50
+  },
+  "config_level_G2": {
+   "min_pooled_n": 200,
+   "min_symbols": 2
+  },
+  "regime_G3": "pooled ADX classes: trend (ADX>=25) >= 25 trades AND range (ADX<20) >= 25 trades (v45 operationalization verbatim)",
+  "oos_G4": {
+   "t_split_frac": 0.7,
+   "oos_min_n": 60,
+   "oos_pf_min": 1.3,
+   "oos_wr_min": 0.52
+  },
+  "multiplicity_G5": {
+   "method": "sign-flip permutation test on pooled mean net_r (one-sided, 1000 shuffles, seed 20261219); non-passing configs assigned p=1.0 (whole family included)",
+   "bh_fdr_q": 0.1,
+   "scope": "ALL 12 regime-gated variants (not only passers)"
+  }
+ }
 }
