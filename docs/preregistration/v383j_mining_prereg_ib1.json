@@ -1,0 +1,222 @@
+{
+    "schema": "v383j-IB1-mining-prereg",
+    "created_utc": "2026-12-19T14:00:00Z",
+    "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+    "owner_words": "PHASE 3J (v38) MASSIVE PRODUCTION PUSH: MASSIVE MINING (200+); ADVANCED REGIME/PORTFOLIO RESEARCH; PORTFOLIO UNLOCK; PRODUCTION-READY VERIFICATION; TARGET 80-85%; KEEP BAR; CONTINUE ACCRUAL. No REAL orders; no bar lowering; no fabrication; no auto-promotion; shadow rc=7.",
+    "commit_before_run": true,
+    "naming_note": "Repo history already used the tag 'v38' for the earlier AD1-AD8 cycle (docs/bridge/v38_checkpoints 01-05, scripts/v38_ad*, data/battery/v38_ad*). This PHASE 3J (v38) cycle therefore prefixes new artifacts v383j_ (and 3J_ inside v38_checkpoints) to avoid collision; checkpoint files carry the 3J prefix as instructed.",
+    "supersedes_note": "extends v45 GB3 (V/W/X, N=80), v36k HB1 (V2/W2/X2/Y/Z, N=150), v36k HB3 (AA/AB/AC/AD, N=120) and v36m IB1 (CA/CB/CC/CD/CE/CF/CG/CH/CI/CJ/CL/CM, N=500); every family below uses a primitive NEVER mined in any prior cycle (CN..DC families: supertrend, kama_er, ewmac_set, triple_screen, tsmom_daily, nhnl_bounce, range_fade, shadow_tail, impulse_pullback, second_entry, ob_retest, fvg_retrace, sr_test_hold, session_momentum) OR a (primitive, filter) pair never mined before (CR/DB vol-percentile gates, DC cross-asset lead-lag on kama_er) - zero grid-cell overlap with all prior cycles by construction, verified by primitive/param/tf/filter enumeration against the four prior prereg JSONs",
+    "disclosure": {
+        "N_total_variants": 294,
+        "N_per_family": {
+            "CN_supertrend_trend": 32,
+            "CO_kama_er_trend": 32,
+            "CP_ewmac_set_h1": 16,
+            "CQ_triple_screen_h1": 16,
+            "CR_tsmom_d1_volgate": 24,
+            "CS_nhnl_bounce_h1": 12,
+            "CT_range_fade_m30": 12,
+            "CU_shadow_tail_h1": 12,
+            "CV_impulse_pullback_mt": 32,
+            "CW_second_entry_m15": 12,
+            "CX_ob_retest_mt": 24,
+            "CY_fvg_retrace_mt": 24,
+            "CZ_sr_test_hold_h1": 16,
+            "DA_session_momentum_idx": 12,
+            "DB_impulse_m30_volgate": 12,
+            "DC_kama_leadlag_cross": 6
+        },
+        "cycle_mining_history": "v45 GB3 (80) + v36k HB1 (150) + v36k HB3 (120) + v36m IB1 (500) = 850 prior variants, all honest zero; this cycle adds 294 (running total 1144)",
+        "data_window": "data/universe/histdata committed store, years 2024-2025 (FX/metals/index CFD M1-derived bars; d1 series 625-627 bars per symbol)",
+        "engine": "scripts/v10_battery.py UNCHANGED (load_series/indicators/apply_masks/replay_fast/gate_filter); entry-side filters only (R15)",
+        "costs": "v10 CostEngine verbatim (spread+commission+slip+swap; funding for crypto when applicable); costs INCLUDED in every metric (net_r)",
+        "crypto_note": "Crypto series not wired to load_series in this environment (binance_vision manifest store only) - FX/metals/index universe substituted, in writing, as in v45 GB3 / v36k HB1-HB3 / v36m IB1 (disclosed, not silent). Crypto microstructure surfaces (taker imbalance, funding) are studied separately in IC2 as research-only, not via this battery grid",
+        "device_data_note": "device full data remains unavailable (zero device pusher commits since 36fc278 2026-12-18T10:37:23Z; owner states device HEALTHY but the GitHub pusher leg is not committing) - runs on the committed histdata universe, same as all four prior mining cycles (disclosed)",
+        "shuffle_attribution_map": "shuffle-attribution := pre-declared sign-flip permutation test on pooled mean net_r (v45 GB3 verbatim: 1000 shuffles, seed 20261219, one-sided); P1-P5 mapping := five pre-declared gate stages G1-G5 below; forward promotion gates P1 SPRT / P5 FULL-B6 NOT touched (R10)",
+        "zero_overlap_methodology": "primitive-set check: {supertrend, kama_er, ewmac_set, triple_screen, tsmom_daily, nhnl_bounce, range_fade, shadow_tail, impulse_pullback, second_entry, ob_retest, fvg_retrace, sr_test_hold, session_momentum} all disjoint from prior-cycle primitives {pullback_ma, squeeze_break, rsi_extreme, zscore_mr, donchian_adapt, inside_bar_break, failure_fade, sweep_reclaim, nr_breakout, ma_cross, orb_session}; (primitive, filter) pairs CR/DB (vol-percentile on tsmom_daily / impulse_pullback) and DC (kama_er lead-lag) are new pairs; override param sets are registry-verbatim p1 twins or pre-declared perturbations never grid-tested in prior cycles"
+    },
+    "hypotheses": {
+        "CN_supertrend_trend": {
+            "rationale": "supertrend ATR-line trend-following on intraday bars; hypothesis that regime-flip entries on the supertrend line generalize across metals/FX/majors at m15/h1 with tight trailing risk",
+            "base_family_long": "supertrend__p0__R3__long",
+            "base_family_short": "supertrend__p0__R3__short",
+            "override_params": [{}, {"atr_n": 20, "mult": 2.5}],
+            "tfs": ["m15", "h1"],
+            "symbols": ["XAUUSD", "EURUSD", "USDJPY", "AUDJPY"],
+            "filter": "none"
+        },
+        "CO_kama_er_trend": {
+            "rationale": "adaptive KAMA efficiency-ratio trend entries; hypothesis that ER-adaptive exposure times the trend better than fixed MAs on crosses/metals",
+            "base_family_long": "kama_er__p0__R3__long",
+            "base_family_short": "kama_er__p0__R3__short",
+            "override_params": [{}, {"n": 20, "fast": 2, "slow": 60}],
+            "tfs": ["m30", "h1"],
+            "symbols": ["GBPUSD", "USDCHF", "NZDUSD", "XAGUSD"],
+            "filter": "none"
+        },
+        "CP_ewmac_set_h1": {
+            "rationale": "multi-horizon EWMAC forecast blend (8/16/32/64) on h1; hypothesis that horizon-blended momentum with vol targeting beats single-horizon on h1 (p1 base, NOT forecast_scaled - distinct from p0)",
+            "base_family_long": "ewmac_set__p1__R3__long",
+            "base_family_short": "ewmac_set__p1__R3__short",
+            "override_params": [{}, {"vol_n": 64}],
+            "tfs": ["h1"],
+            "symbols": ["XAUUSD", "SPXUSD", "EURJPY", "AUDUSD"],
+            "filter": "none"
+        },
+        "CQ_triple_screen_h1": {
+            "rationale": "Elder triple-screen (weekly EMA + daily stochastic + h1 trigger) - inherently multi-timeframe; hypothesis that triple-alignment entries survive costs on h1; set2 = registry p1 fade mode",
+            "base_family_long": "triple_screen__p0__R3__long",
+            "base_family_short": "triple_screen__p0__R3__short",
+            "override_params": [{}, {"mode": "fade"}],
+            "tfs": ["h1"],
+            "symbols": ["EURUSD", "GBPJPY", "XAUUSD", "USDCAD"],
+            "filter": "none"
+        },
+        "CR_tsmom_d1_volgate": {
+            "rationale": "daily time-series momentum (12m/1m skip) gated by a trailing vol-percentile meta-label (only trade when scale-free vol is above its trailing 40th percentile); hypothesis that vol-gated TSMOM improves expectancy (regime source)",
+            "base_family_long": "tsmom_daily__p0__R4__long",
+            "base_family_short": "tsmom_daily__p0__R4__short",
+            "override_params": [{}, {"horizon_cap": 126}],
+            "tfs": ["d1"],
+            "symbols": ["XAUUSD", "XAGUSD", "EURUSD", "USDJPY", "GBPUSD", "SPXUSD"],
+            "filter": "vol_percentile_40 (trailing 500-bar percentile of ATR14/price, current bar included - past data only, no lookahead R48)"
+        },
+        "CS_nhnl_bounce_h1": {
+            "rationale": "new-high/new-low bounce continuation on h1; hypothesis that N/H-N/L breakouts hold better on metals/JPY crosses with wider channel (set2 nhnl_n 55)",
+            "base_family_long": "nhnl_bounce__p0__R2__long",
+            "base_family_short": "nhnl_bounce__p0__R2__short",
+            "override_params": [{}, {"nhnl_n": 55}],
+            "tfs": ["h1"],
+            "symbols": ["XAGUSD", "GBPJPY", "EURAUD"],
+            "filter": "none"
+        },
+        "CT_range_fade_m30": {
+            "rationale": "range-edge fade on m30 for low-vol range pairs; hypothesis that fading tested range edges with overlap confirmation (set2) survives costs on quiet crosses",
+            "base_family_long": "range_fade__p0__R2__long",
+            "base_family_short": "range_fade__p0__R2__short",
+            "override_params": [{}, {"overlap_min": 0.6}],
+            "tfs": ["m30"],
+            "symbols": ["USDCAD", "NZDUSD", "EURGBP"],
+            "filter": "none"
+        },
+        "CU_shadow_tail_h1": {
+            "rationale": "shadow-tail rejection reversal on h1; hypothesis that wick-rejection entries at S/R (p1 body_pct 0.25) cluster around real turning points",
+            "base_family_long": "shadow_tail__p0__R2__long",
+            "base_family_short": "shadow_tail__p0__R2__short",
+            "override_params": [{}, {"body_pct": 0.25}],
+            "tfs": ["h1"],
+            "symbols": ["XAUUSD", "EURJPY", "NSXUSD"],
+            "filter": "none"
+        },
+        "CV_impulse_pullback_mt": {
+            "rationale": "impulse-leg pullback continuation on two intraday timeframes; hypothesis that ATR-defined impulse origins act as magnet supports/resistances",
+            "base_family_long": "impulse_pullback__p0__R2__long",
+            "base_family_short": "impulse_pullback__p0__R2__short",
+            "override_params": [{}, {"impulse_atr": 2.5}],
+            "tfs": ["m15", "h1"],
+            "symbols": ["GBPUSD", "AUDJPY", "XAGUSD", "USDCHF"],
+            "filter": "none"
+        },
+        "CW_second_entry_m15": {
+            "rationale": "second-entry continuation after first failed attempt on m15; hypothesis that failed-first-attempt re-entries with trend EMA agree have better expectancy; set2 = registry p1 LDN_NY session gate (session source)",
+            "base_family_long": "second_entry__p0__R2__long",
+            "base_family_short": "second_entry__p0__R2__short",
+            "override_params": [{}, {"session_gate": "LDN_NY"}],
+            "tfs": ["m15"],
+            "symbols": ["EURUSD", "GBPUSD", "USDJPY"],
+            "filter": "none"
+        },
+        "CX_ob_retest_mt": {
+            "rationale": "order-block displacement retest on m15/h1; hypothesis that displacement-leg origin retests (set2 displacement_atr 1.8) mark institutional zones",
+            "base_family_long": "ob_retest__p0__R2__long",
+            "base_family_short": "ob_retest__p0__R2__short",
+            "override_params": [{}, {"displacement_atr": 1.8}],
+            "tfs": ["m15", "h1"],
+            "symbols": ["XAUUSD", "EURUSD", "SPXUSD"],
+            "filter": "none"
+        },
+        "CY_fvg_retrace_mt": {
+            "rationale": "fair-value-gap retrace fill on m15/h1; hypothesis that unfilled imbalance zones (set2 displacement_atr 2.0) act as re-entry magnets",
+            "base_family_long": "fvg_retrace__p0__R2__long",
+            "base_family_short": "fvg_retrace__p0__R2__short",
+            "override_params": [{}, {"displacement_atr": 2.0}],
+            "tfs": ["m15", "h1"],
+            "symbols": ["XAUUSD", "EURUSD", "SPXUSD"],
+            "filter": "none"
+        },
+        "CZ_sr_test_hold_h1": {
+            "rationale": "support/resistance test-and-hold on h1; hypothesis that tolerance-bounded S/R holds (set2 limit_entry) beat market entries on majors/metals",
+            "base_family_long": "sr_test_hold__p0__R2__long",
+            "base_family_short": "sr_test_hold__p0__R2__short",
+            "override_params": [{}, {"limit_entry": true}],
+            "tfs": ["h1"],
+            "symbols": ["USDJPY", "CHFJPY", "GBPCHF", "XAUUSD"],
+            "filter": "none"
+        },
+        "DA_session_momentum_idx": {
+            "rationale": "index-CFD session-open momentum on m15; hypothesis that first-hour index momentum persists intraday (set2 = registry p1 sign_agree)",
+            "base_family_long": "session_momentum__p0__R2__long",
+            "base_family_short": "session_momentum__p0__R2__short",
+            "override_params": [{}, {"sign_agree": true}],
+            "tfs": ["m15"],
+            "symbols": ["SPXUSD", "NSXUSD", "JPXJPY"],
+            "filter": "none"
+        },
+        "DB_impulse_m30_volgate": {
+            "rationale": "impulse-leg pullback on m30 gated by trailing vol-percentile meta-label (60th percentile); hypothesis that impulse resolution requires elevated vol (regime source, NEW (primitive, filter) pair)",
+            "base_family_long": "impulse_pullback__p0__R2__long",
+            "base_family_short": "impulse_pullback__p0__R2__short",
+            "override_params": [{}, {"impulse_atr": 2.5}],
+            "tfs": ["m30"],
+            "symbols": ["EURUSD", "XAUUSD", "GBPJPY"],
+            "filter": "vol_percentile_60 (trailing 500-bar percentile of ATR14/price, current bar included - past data only, no lookahead R48)"
+        },
+        "DC_kama_leadlag_cross": {
+            "rationale": "cross-asset lead-lag on KAMA trend entries: target long entries only when the lead instrument's h1 k-bar return is positive at entry; pairs chosen disjoint from v45 W / v36k W2 / v36m CJ pair sets (cross-asset source)",
+            "base_family_long": "kama_er__p0__R3__long",
+            "base_family_short": null,
+            "pairs": [
+                {"target": "XAGUSD", "lead": "XAUUSD"},
+                {"target": "EURJPY", "lead": "EURUSD"},
+                {"target": "GBPJPY", "lead": "GBPUSD"}
+            ],
+            "tfs": ["h1"],
+            "k": [6, 12],
+            "filter": "lead k-bar h1 return > 0 at entry (k in {6, 12})"
+        }
+    },
+    "gates": {
+        "per_symbol_base_G1": {
+            "win_rate_min": 0.55,
+            "profit_factor_min": 1.5,
+            "max_dd_pct_max": 15.0,
+            "min_n_per_symbol": 50
+        },
+        "config_level_G2": {
+            "min_pooled_n": 200,
+            "min_symbols": 2
+        },
+        "regime_G3": "pooled ADX classes: trend (ADX>=25) >= 25 trades AND range (ADX<20) >= 25 trades (v45 operationalization verbatim)",
+        "oos_G4": {
+            "t_split_frac": 0.7,
+            "oos_min_n": 60,
+            "oos_pf_min": 1.3,
+            "oos_wr_min": 0.52
+        },
+        "multiplicity_G5": {
+            "method": "sign-flip permutation test on pooled mean net_r (one-sided, 1000 shuffles, seed 20261219); non-passing configs assigned p=1.0 (whole family included)",
+            "bh_fdr_q": 0.1,
+            "scope": "ALL 294 tested variants family-wide (not only passers)"
+        }
+    },
+    "enqueue_rule": "ONLY variants reaching verdict ENQUEUE (G1-G4 pass AND BH-FDR reject at q=0.10) become enqueue candidates; enqueue itself is a separate IB3 executor-patch decision documented in the IB1 checkpoint with verbatim scenario-count verification (R45/R25/R10); NO enqueue inside the mining script",
+    "honesty": {
+        "engine_unchanged": true,
+        "costs_included": true,
+        "never_summed": true,
+        "no_enqueue_in_this_script": true,
+        "dc_single_symbol_disclosure": "DC configs are single-symbol by construction (one lead-target pair per config); the committed prereg config gate (>=2 symbols) cannot be met by DC - metrics disclosed verbatim, verdicts FAIL at G2; no weakening applied (v36m CJ precedent verbatim)",
+        "prereg_before_run": true,
+        "bh_fdr_scope": "ALL 294 variants family-wide"
+    }
+}
