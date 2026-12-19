@@ -1,0 +1,574 @@
+{
+ "schema": "v36m-IB2-regime-results",
+ "generated_utc": "2026-12-19T14:12:05Z",
+ "prereg": "v383j_regime_prereg_ic1.json",
+ "disclosed_N": 12,
+ "run_variants": 12,
+ "configs": 6,
+ "elapsed_s": 41.6,
+ "seed": 20261219,
+ "fail_stage_counts": {
+  "per_symbol_base_or_min_symbols": 6
+ },
+ "survivors": [],
+ "candidates": [],
+ "regime_conditional_expectancy_by_family": {
+  "CN": {
+   "s0": {
+    "n": 14119,
+    "expectancy_R": -0.095849
+   },
+   "s1": {
+    "n": 9474,
+    "expectancy_R": 0.012387
+   },
+   "s2": {
+    "n": 2051,
+    "expectancy_R": -0.036116
+   }
+  },
+  "CO": {
+   "s0": {
+    "n": 132239,
+    "expectancy_R": -0.143292
+   },
+   "s1": {
+    "n": 130325,
+    "expectancy_R": -0.02967
+   },
+   "s2": {
+    "n": 27338,
+    "expectancy_R": 0.027648
+   }
+  },
+  "CP": {
+   "s0": {
+    "n": 41214,
+    "expectancy_R": 0.021013
+   },
+   "s1": {
+    "n": 32330,
+    "expectancy_R": 0.040638
+   },
+   "s2": {
+    "n": 8354,
+    "expectancy_R": 0.06525
+   }
+  },
+  "CQ": {
+   "s0": {
+    "n": 530,
+    "expectancy_R": 0.03757
+   },
+   "s1": {
+    "n": 552,
+    "expectancy_R": 0.031727
+   },
+   "s2": {
+    "n": 154,
+    "expectancy_R": -0.004086
+   }
+  },
+  "CR": {
+   "s0": {
+    "n": 380,
+    "expectancy_R": 0.768348
+   },
+   "s1": {
+    "n": 1406,
+    "expectancy_R": 0.368662
+   },
+   "s2": {
+    "n": 1080,
+    "expectancy_R": 0.544911
+   }
+  },
+  "CS": {
+   "s0": {
+    "n": 2331,
+    "expectancy_R": -0.082698
+   },
+   "s1": {
+    "n": 2805,
+    "expectancy_R": -0.221026
+   },
+   "s2": {
+    "n": 744,
+    "expectancy_R": -0.216576
+   }
+  },
+  "CT": {
+   "s0": {
+    "n": 388,
+    "expectancy_R": -0.166655
+   },
+   "s1": {
+    "n": 540,
+    "expectancy_R": -0.125017
+   },
+   "s2": {
+    "n": 222,
+    "expectancy_R": -0.244929
+   }
+  },
+  "CU": {
+   "s0": {
+    "n": 1255,
+    "expectancy_R": 0.043273
+   },
+   "s1": {
+    "n": 1188,
+    "expectancy_R": -0.170067
+   },
+   "s2": {
+    "n": 481,
+    "expectancy_R": -0.23521
+   }
+  },
+  "CV": {
+   "s0": {
+    "n": 476,
+    "expectancy_R": -0.151117
+   },
+   "s1": {
+    "n": 1396,
+    "expectancy_R": -0.070287
+   },
+   "s2": {
+    "n": 787,
+    "expectancy_R": -0.02408
+   }
+  },
+  "CW": {
+   "s0": {
+    "n": 4430,
+    "expectancy_R": -0.069814
+   },
+   "s1": {
+    "n": 10892,
+    "expectancy_R": -0.047451
+   },
+   "s2": {
+    "n": 2868,
+    "expectancy_R": -0.075706
+   }
+  },
+  "CX": {
+   "s0": {
+    "n": 770,
+    "expectancy_R": -0.127091
+   },
+   "s1": {
+    "n": 1120,
+    "expectancy_R": 0.092712
+   },
+   "s2": {
+    "n": 280,
+    "expectancy_R": -0.05311
+   }
+  },
+  "CY": {
+   "s0": {
+    "n": 198,
+    "expectancy_R": -0.12654
+   },
+   "s1": {
+    "n": 367,
+    "expectancy_R": -0.190015
+   },
+   "s2": {
+    "n": 108,
+    "expectancy_R": 0.049767
+   }
+  },
+  "CZ": {
+   "s0": {
+    "n": 10360,
+    "expectancy_R": -0.040819
+   },
+   "s1": {
+    "n": 8436,
+    "expectancy_R": -0.13251
+   },
+   "s2": {
+    "n": 3462,
+    "expectancy_R": -0.075588
+   }
+  },
+  "DB": {
+   "s0": {
+    "n": 62,
+    "expectancy_R": -0.493815
+   },
+   "s1": {
+    "n": 299,
+    "expectancy_R": -0.20122
+   },
+   "s2": {
+    "n": 228,
+    "expectancy_R": -0.021224
+   }
+  }
+ },
+ "variants": [
+  {
+   "id": "RG-CR-d1-XAUUSD-long-s0",
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s0",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAUUSD",
+   "tf": "d1",
+   "state": 0,
+   "n": 47,
+   "win_rate": 0.787234,
+   "profit_factor": 14.703502,
+   "expectancy_R": 2.926063,
+   "max_dd_pct": 5.8726,
+   "reg_counts": {
+    "0": 7,
+    "1": 40,
+    "2": 0
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAUUSD-long-s1",
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s1",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAUUSD",
+   "tf": "d1",
+   "state": 1,
+   "n": 85,
+   "win_rate": 0.964706,
+   "profit_factor": 105.088875,
+   "expectancy_R": 3.686316,
+   "max_dd_pct": 1.9968,
+   "reg_counts": {
+    "0": 17,
+    "1": 9,
+    "2": 59
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAUUSD-long-s2",
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s2",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAUUSD",
+   "tf": "d1",
+   "state": 2,
+   "n": 120,
+   "win_rate": 0.733333,
+   "profit_factor": 8.723179,
+   "expectancy_R": 1.582804,
+   "max_dd_pct": 6.8061,
+   "reg_counts": {
+    "0": 9,
+    "1": 89,
+    "2": 22
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAGUSD-long-s0",
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s0",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAGUSD",
+   "tf": "d1",
+   "state": 0,
+   "n": 93,
+   "win_rate": 0.451613,
+   "profit_factor": 3.211876,
+   "expectancy_R": 1.236781,
+   "max_dd_pct": 40.7073,
+   "reg_counts": {
+    "0": 6,
+    "1": 0,
+    "2": 87
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAGUSD-long-s1",
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s1",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAGUSD",
+   "tf": "d1",
+   "state": 1,
+   "n": 116,
+   "win_rate": 0.758621,
+   "profit_factor": 13.131802,
+   "expectancy_R": 2.79109,
+   "max_dd_pct": 14.3803,
+   "reg_counts": {
+    "0": 39,
+    "1": 57,
+    "2": 20
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAGUSD-long-s2",
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s2",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAGUSD",
+   "tf": "d1",
+   "state": 2,
+   "n": 42,
+   "win_rate": 0.666667,
+   "profit_factor": 6.749406,
+   "expectancy_R": 1.598407,
+   "max_dd_pct": 7.7696,
+   "reg_counts": {
+    "0": 0,
+    "1": 42,
+    "2": 0
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAUUSD-long-s0",
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s0",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAUUSD",
+   "tf": "d1",
+   "state": 0,
+   "n": 47,
+   "win_rate": 0.787234,
+   "profit_factor": 14.703502,
+   "expectancy_R": 2.926063,
+   "max_dd_pct": 5.8726,
+   "reg_counts": {
+    "0": 7,
+    "1": 40,
+    "2": 0
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAUUSD-long-s1",
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s1",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAUUSD",
+   "tf": "d1",
+   "state": 1,
+   "n": 85,
+   "win_rate": 0.964706,
+   "profit_factor": 105.088875,
+   "expectancy_R": 3.686316,
+   "max_dd_pct": 1.9968,
+   "reg_counts": {
+    "0": 17,
+    "1": 9,
+    "2": 59
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAUUSD-long-s2",
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s2",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAUUSD",
+   "tf": "d1",
+   "state": 2,
+   "n": 120,
+   "win_rate": 0.733333,
+   "profit_factor": 8.723179,
+   "expectancy_R": 1.582804,
+   "max_dd_pct": 6.8061,
+   "reg_counts": {
+    "0": 9,
+    "1": 89,
+    "2": 22
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAGUSD-long-s0",
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s0",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAGUSD",
+   "tf": "d1",
+   "state": 0,
+   "n": 93,
+   "win_rate": 0.451613,
+   "profit_factor": 3.211876,
+   "expectancy_R": 1.236781,
+   "max_dd_pct": 40.7073,
+   "reg_counts": {
+    "0": 6,
+    "1": 0,
+    "2": 87
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAGUSD-long-s1",
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s1",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAGUSD",
+   "tf": "d1",
+   "state": 1,
+   "n": 116,
+   "win_rate": 0.758621,
+   "profit_factor": 13.131802,
+   "expectancy_R": 2.79109,
+   "max_dd_pct": 14.3803,
+   "reg_counts": {
+    "0": 39,
+    "1": 57,
+    "2": 20
+   }
+  },
+  {
+   "id": "RG-CR-d1-XAGUSD-long-s2",
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s2",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbol": "XAGUSD",
+   "tf": "d1",
+   "state": 2,
+   "n": 42,
+   "win_rate": 0.666667,
+   "profit_factor": 6.749406,
+   "expectancy_R": 1.598407,
+   "max_dd_pct": 7.7696,
+   "reg_counts": {
+    "0": 0,
+    "1": 42,
+    "2": 0
+   }
+  }
+ ],
+ "verdicts": [
+  {
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s0",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbols": {
+    "XAGUSD": {
+     "n": 93,
+     "win_rate": 0.451613,
+     "profit_factor": 3.211876,
+     "max_dd_pct": 40.7073
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    12,
+    0,
+    174
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s1",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbols": {
+    "XAGUSD": {
+     "n": 116,
+     "win_rate": 0.758621,
+     "profit_factor": 13.131802,
+     "max_dd_pct": 14.3803
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [
+    "XAGUSD"
+   ],
+   "reg_counts_pooled": [
+    78,
+    114,
+    40
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "RGCFG-CR-d1-XAGUSD-long-s2",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbols": {
+    "XAGUSD": {
+     "n": 42,
+     "win_rate": 0.666667,
+     "profit_factor": 6.749406,
+     "max_dd_pct": 7.7696
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    0,
+    84,
+    0
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s0",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbols": {
+    "XAUUSD": {
+     "n": 47,
+     "win_rate": 0.787234,
+     "profit_factor": 14.703502,
+     "max_dd_pct": 5.8726
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [],
+   "reg_counts_pooled": [
+    14,
+    80,
+    0
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s1",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbols": {
+    "XAUUSD": {
+     "n": 85,
+     "win_rate": 0.964706,
+     "profit_factor": 105.088875,
+     "max_dd_pct": 1.9968
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [
+    "XAUUSD"
+   ],
+   "reg_counts_pooled": [
+    34,
+    18,
+    118
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  },
+  {
+   "cfg": "RGCFG-CR-d1-XAUUSD-long-s2",
+   "fam": "RGCR_tsmom_state_gated",
+   "symbols": {
+    "XAUUSD": {
+     "n": 120,
+     "win_rate": 0.733333,
+     "profit_factor": 8.723179,
+     "max_dd_pct": 6.8061
+    }
+   },
+   "verdict": "FAIL",
+   "base_pass_symbols": [
+    "XAUUSD"
+   ],
+   "reg_counts_pooled": [
+    18,
+    178,
+    44
+   ],
+   "fail_stage": "per_symbol_base_or_min_symbols",
+   "bh_fdr_reject": false
+  }
+ ],
+ "honesty": {
+  "engine_unchanged": true,
+  "costs_included": true,
+  "never_summed": true,
+  "no_enqueue_in_this_script": true,
+  "gates_identical_to_v45_GB3": true,
+  "is_frozen_centroids_disclosed": true,
+  "cj_excluded_disclosed": true
+ }
+}
