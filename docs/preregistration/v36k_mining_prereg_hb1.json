@@ -1,0 +1,99 @@
+{
+  "schema": "v36k-HB1-mining-prereg",
+  "created_utc": "2026-12-19T00:00:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "PHASE 3K (v36): AUTHORIZE MASSIVE EXPANSION — mine N=100-200 candidate hypotheses per cycle; shuffle-attribution + BH-FDR + P1-P5; pre-reg survivors (Track V/W/X/Y/Z); enqueue gate-passing; disclose N. KEEP BAR. No REAL orders; no bar lowering; no fabrication; no auto-promotion; demo LOCKED.",
+  "commit_before_run": true,
+  "naming_note": "Repo history already used the tag 'v36' for an earlier cycle (docs/bridge/v36_checkpoints 01-99, scripts/v36_*.py). This PHASE 3K cycle therefore prefixes new artifacts v36k_ to avoid collision; checkpoints live in docs/bridge/v36_checkpoints/ with HB prefix as instructed.",
+  "disclosure": {
+    "N_total_variants": 150,
+    "N_track_v2": 36,
+    "N_track_w2": 12,
+    "N_track_x2": 48,
+    "N_track_y": 24,
+    "N_track_z": 30,
+    "data_window": "data/universe/histdata committed store, years 2024-2025 (FX/metals/index CFD M1-derived bars; EURCHF 2024 only)",
+    "engine": "scripts/v10_battery.py UNCHANGED (load_series/indicators/apply_masks/replay_fast/gate_filter); entry-side filters only (R15)",
+    "costs": "v10 CostEngine verbatim (spread+commission+slip+swap tables, funding for crypto when applicable); costs INCLUDED in every metric (net_r)",
+    "crypto_note": "Crypto series not wired to load_series in this environment (binance_vision manifest store only) — FX/metals/index universe substituted, in writing, as in v45 GB3 (disclosed, not silent)",
+    "shuffle_attribution_map": "shuffle-attribution := pre-declared sign-flip permutation test on pooled mean net_r (v45 GB3 verbatim: 1000 shuffles, seed 20261219, one-sided); P1-P5 mapping := five pre-declared gate stages G1 per-symbol base, G2 config pooling, G3 regime coverage, G4 OOS split, G5 multiplicity (BH-FDR); the forward promotion gates P1 SPRT / P5 FULL-B6 are NOT touched (R10)"
+  },
+  "hypotheses": {
+    "V2_vol_regime_pullback_ext": {
+      "rationale": "extends v45 Track V to a wider universe and m30: hypothesis that pullback_ma entries conditioned on scale-free volatility floor (ATR14/price >= thr) generalize across majors, crosses, metals and index CFDs on m15/m30",
+      "base_family": "pullback_ma__p1__be1r_t__long (+ __short twin)",
+      "tfs_thresholds": { "m15": [0.001, 0.002], "m30": [0.0015] },
+      "symbols": ["EURUSD", "USDJPY", "AUDJPY", "XAUUSD", "SPXUSD", "GBPJPY"],
+      "dirs": ["long", "short"],
+      "pooling": "config = (tf, thr, dir); pools across the 6 symbols"
+    },
+    "W2_leadlag_comovement_ext": {
+      "rationale": "extends v45 Track W to six new comovement pairs: hypothesis that target-symbol pullback entries survive only when the lead symbol moved in trade direction over the prior k h1 bars",
+      "base_family": "pullback_ma__p1__be1r_t__long (target, long only)",
+      "pairs": [
+        { "target": "EURJPY", "lead": "EURUSD" },
+        { "target": "GBPJPY", "lead": "GBPUSD" },
+        { "target": "CHFJPY", "lead": "USDJPY" },
+        { "target": "AUDJPY", "lead": "AUDUSD" },
+        { "target": "CADJPY", "lead": "USDCAD" },
+        { "target": "EURGBP", "lead": "EURUSD" }
+      ],
+      "k": [12, 24],
+      "pooling": "SINGLE-SYMBOL BY CONSTRUCTION — config gate (>=2 symbols) cannot be met; disclosed verbatim, verdicts FAIL; no weakening (same honesty note as v45 W)"
+    },
+    "X2_session_squeeze_ext": {
+      "rationale": "extends v45 Track X to h4 and index CFDs: hypothesis that squeeze_break resolves directionally within london/ny sessions on h1/h4",
+      "base_family": "squeeze_break__p1__mm__long (+ __short twin)",
+      "sessions": ["london", "ny"],
+      "tfs": ["h1", "h4"],
+      "symbols": ["XAUUSD", "XAGUSD", "GBPJPY", "EURJPY", "SPXUSD", "NSXUSD"],
+      "dirs": ["long", "short"],
+      "pooling": "config = (session, tf, dir); pools across the 6 symbols"
+    },
+    "Y_hourbucket_metalabel_pullback": {
+      "rationale": "meta-label hypothesis: pullback_ma entries carry hour-of-day-dependent edge; restricting entries to pre-declared UTC hour buckets (asia 0-9, kill_london 7-10, kill_ny 12-15) improves per-config expectancy",
+      "base_family": "pullback_ma__p1__be1r_t__long (+ __short twin)",
+      "session_buckets": ["asia", "kill_london", "kill_ny"],
+      "tf": "m15",
+      "symbols": ["EURUSD", "GBPUSD", "USDJPY", "AUDJPY"],
+      "dirs": ["long", "short"],
+      "pooling": "config = (bucket, dir); pools across the 4 symbols"
+    },
+    "Z_mtf_h1_trend_confirmed_pullback": {
+      "rationale": "multi-timeframe hypothesis: m15 pullback entries kept only when the last CLOSED h1 bar agrees in direction with a longer h1 EMA (len 50/100/150); all filter info known at entry time (closed bars only, no lookahead R48)",
+      "base_family": "pullback_ma__p1__be1r_t__long (+ __short twin)",
+      "tf": "m15",
+      "h1_trend_lens": [50, 100, 150],
+      "symbols": ["XAUUSD", "XAGUSD", "EURUSD", "SPXUSD", "USDJPY"],
+      "dirs": ["long", "short"],
+      "closed_bar_rule": "h1 bar i usable at ts_in iff h1_ts[i] + 3600 <= ts_in (searchsorted right on ts_in-3600); warmup len bars required",
+      "pooling": "config = (trend_len, dir); pools across the 5 symbols"
+    }
+  },
+  "gates": {
+    "per_symbol_base_G1": {
+      "win_rate_min": 0.55,
+      "profit_factor_min": 1.5,
+      "max_dd_pct_max": 15.0,
+      "min_n_per_symbol": 50
+    },
+    "config_level_G2": { "min_pooled_n": 200, "min_symbols": 2 },
+    "regime_G3": "pooled ADX classes: trend (ADX>=25) >= 25 trades AND range (ADX<20) >= 25 trades (v45 operationalization verbatim)",
+    "oos_G4": { "t_split_frac": 0.7, "oos_min_n": 60, "oos_pf_min": 1.3, "oos_wr_min": 0.52 },
+    "multiplicity_G5": {
+      "method": "sign-flip permutation test on pooled mean net_r (one-sided, 1000 shuffles, seed 20261219); non-passing configs assigned p=1.0 (whole family included)",
+      "bh_fdr_q": 0.1,
+      "scope": "ALL 150 tested variants family-wide (not only passers)"
+    },
+    "enqueue_rule": "config passes G1 on EVERY symbol in its grid AND G2 AND G3 AND G4 AND BH-FDR reject; else NO enqueue (R45)",
+    "enqueue_cap": 6,
+    "forward_start_semantics": "any enqueued candidate gets its own forward_start UNBOUND at enqueue time (lesson-26); forward counters remain per-track and NEVER summed with historical replays"
+  },
+  "honesty": {
+    "no_bar_lowering": "gates identical to committed v45 GB3 prereg (R10)",
+    "no_fabrication": "every metric computed from committed histdata store via UNCHANGED engine; errors recorded as errors",
+    "honest_zero_allowed": "if zero configs pass the full ladder, results are disclosed verbatim and 0 candidates enqueued",
+    "no_orders": "this prereg and its runner place no orders of any kind (R1/R52)",
+    "reproducibility": "deterministic: fixed seed, fixed grid, committed engine, committed data"
+  }
+}
