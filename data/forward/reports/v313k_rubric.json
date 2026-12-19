@@ -1,9 +1,9 @@
 {
  "schema": "v313k-rubric",
- "generated_utc": "2026-12-19T00:00:00Z",
- "computed_at_commit": "pinned at 3K IA10 commit",
+ "generated_utc": "2026-12-19T16:36:54Z",
+ "computed_at_commit": "3L (recompute 2026-12-19)",
  "supersedes": "data/forward/reports/v383j_rubric.json (post 76.0)",
- "r54_note": "3K recompute: pre 75.0 -> post 77.0. The ONLY bump is data-integrity 0.90->1.00 (+1.0) tied to the 3J plan's own pre-declared unlock 'new pytest (+1.0 data-integrity)' \u2014 satisfied by 58 new tests, 437/0 canonical (verbatim evidence in the component). ALL other components UNCHANGED: their unlocks are DEVICE-side (deploy/selfcheck/fire-drill/REAL-DEMO), none executed (device silent >48h). In-band FALSE (77.0 < 80) reported honestly.",
+ "r54_note": "3L recompute: post UNCHANGED 77.0 (3K: 75.0->77.0 via the pre-declared data-integrity unlock). NO inflation: every remaining component's unlock is device-side; 3L artifacts recorded as lineage evidence only. Scorer v313k_rubric_score.py --check weights 100 OK.",
  "weights_verbatim": true,
  "target": {
   "band": [
@@ -112,5 +112,12 @@
   "SINGLE BLOCKING DEPENDENCY: OWNER DEPLOY (Railway dashboard deploy of deploy/Dockerfile; word DEPLOY REBUILD effective) \u2014 +6.0 (infra 0.40->1.00) -> 83.0 IN BAND",
   "then device pendings: soak+accrual+auto-fire (+3.0 forward-evidence 0.80->1.00) and REAL-DEMO shadow sustained (+4.95 demo-exec 0.40->0.73) -> 91.0",
   "then fire-drill (+3.0 readiness 0.80->1.00) + dashboard wiring (+1.0 owner product 0.90->1.00) -> 94.95 ceiling (data-integrity now COMPLETE at 1.00)"
- ]
+ ],
+ "evidence_v313l": {
+  "note": "3L recompute (owner word RUBRIC 80-85%): post UNCHANGED 77.0 \u2014 no component's pre-declared unlock is sandbox-side; all six open components are device-gated (infra/forward-evidence/promotion/demo-exec/readiness/owner-product). 3L sandbox evidence ADDED (lineage, not score changes): gate monitor v313l_gate_distances.json (A pre-staged REJECT armed, dist 19), rotate verify harness DEVICE_STILL_DARK, Track Z 2 + Track W 47 ENQUEUED (candidate-surface evidence, component already 1.00), risk v3 (530 pools + 15 forward ledgers), production-ready verification v313l_production_check.json, pytest 448/0 + paths 7/7 + merge 16/17.",
+  "missing_list": [
+   "SINGLE BLOCKING DEPENDENCY (3L wording): OWNER ROTATE/REDEPLOY via Railway dashboard (source deploy/Dockerfile, KEEP /root volume; word ROTATE NOW / REBUILD NOW effective) - +6.0 (infra 0.40->1.00) -> 83.0 IN BAND",
+   "then device pendings: soak (+3.0 forward-evidence), REAL-DEMO shadow sustained >=24h/>=100 signals (+4.95 demo-exec), fire-drill (+3.0 readiness), dashboard wiring (+1.0 owner product), dossier fire (+1.0 promotion) -> ceiling path unchanged"
+  ]
+ }
 }
