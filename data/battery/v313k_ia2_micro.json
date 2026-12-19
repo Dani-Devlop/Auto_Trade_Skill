@@ -1,0 +1,408 @@
+{
+ "schema": "v313k-IA2-microstructure-v2",
+ "generated_utc": "2026-12-19T15:12:45Z",
+ "prereg": "docs/preregistration/v313k_micro_prereg_ia2.json",
+ "prereg_commit": "0aa562c",
+ "research_only": true,
+ "no_enqueue_path": true,
+ "carried_verbatim": "3J IC2 taker persistence (e8e3fed) NOT re-run",
+ "disclosed_N": 12,
+ "liquidity_premia": {
+  "BTCUSDT": {
+   "n_weeks": 66,
+   "rho": -0.475003,
+   "p": 0.000999,
+   "illiq_weekly_med": 0.17135658,
+   "funding_weekly_med_bp": 0.5484
+  },
+  "ETHUSDT": {
+   "n_weeks": 66,
+   "rho": -0.154786,
+   "p": 0.213786,
+   "illiq_weekly_med": 0.01084728,
+   "funding_weekly_med_bp": 0.5005
+  }
+ },
+ "term_structure_slope_proxy": {
+  "ADAUSDT": {
+   "slope": -0.02994,
+   "ci95": [
+    -0.094958,
+    -0.029248
+   ],
+   "half_life_lags": 2,
+   "acf1_12": {
+    "1": 0.5813,
+    "2": 0.4302,
+    "3": 0.3992,
+    "4": 0.3843,
+    "5": 0.3521,
+    "6": 0.3491,
+    "7": 0.3328,
+    "8": 0.2963,
+    "9": 0.2737,
+    "10": 0.31,
+    "11": 0.3148,
+    "12": 0.2926
+   }
+  },
+  "AVAXUSDT": {
+   "slope": -0.027722,
+   "ci95": [
+    -0.072486,
+    -0.024866
+   ],
+   "half_life_lags": 2,
+   "acf1_12": {
+    "1": 0.5907,
+    "2": 0.4602,
+    "3": 0.4084,
+    "4": 0.3659,
+    "5": 0.3167,
+    "6": 0.3005,
+    "7": 0.2536,
+    "8": 0.2537,
+    "9": 0.2484,
+    "10": 0.2583,
+    "11": 0.2545,
+    "12": 0.2455
+   }
+  },
+  "BNBUSDT": {
+   "slope": -0.028676,
+   "ci95": [
+    -0.078911,
+    -0.026615
+   ],
+   "half_life_lags": 2,
+   "acf1_12": {
+    "1": 0.6153,
+    "2": 0.4923,
+    "3": 0.4805,
+    "4": 0.4669,
+    "5": 0.4793,
+    "6": 0.4623,
+    "7": 0.4299,
+    "8": 0.3924,
+    "9": 0.3787,
+    "10": 0.3741,
+    "11": 0.3925,
+    "12": 0.3502
+   }
+  },
+  "BTCUSDT": {
+   "slope": -0.016096,
+   "ci95": [
+    -0.051246,
+    -0.019653
+   ],
+   "half_life_lags": 12,
+   "acf1_12": {
+    "1": 0.6942,
+    "2": 0.6082,
+    "3": 0.5959,
+    "4": 0.5751,
+    "5": 0.5618,
+    "6": 0.5412,
+    "7": 0.5088,
+    "8": 0.5031,
+    "9": 0.5155,
+    "10": 0.5012,
+    "11": 0.5009,
+    "12": 0.4844
+   }
+  },
+  "DOGEUSDT": {
+   "slope": -0.022229,
+   "ci95": [
+    -0.088914,
+    -0.021821
+   ],
+   "half_life_lags": 2,
+   "acf1_12": {
+    "1": 0.6006,
+    "2": 0.4828,
+    "3": 0.4791,
+    "4": 0.4207,
+    "5": 0.3977,
+    "6": 0.4046,
+    "7": 0.3677,
+    "8": 0.3411,
+    "9": 0.3613,
+    "10": 0.3643,
+    "11": 0.3484,
+    "12": 0.3595
+   }
+  },
+  "DOTUSDT": {
+   "slope": -0.049729,
+   "ci95": [
+    -0.114787,
+    -0.030632
+   ],
+   "half_life_lags": 2,
+   "acf1_12": {
+    "1": 0.5881,
+    "2": 0.4978,
+    "3": 0.4776,
+    "4": 0.4122,
+    "5": 0.345,
+    "6": 0.2714,
+    "7": 0.2605,
+    "8": 0.214,
+    "9": 0.1965,
+    "10": 0.1919,
+    "11": 0.1788,
+    "12": 0.1522
+   }
+  },
+  "ETHUSDT": {
+   "slope": -0.017075,
+   "ci95": [
+    -0.063642,
+    -0.019916
+   ],
+   "half_life_lags": 7,
+   "acf1_12": {
+    "1": 0.6925,
+    "2": 0.5971,
+    "3": 0.5696,
+    "4": 0.5493,
+    "5": 0.5331,
+    "6": 0.5052,
+    "7": 0.4838,
+    "8": 0.4729,
+    "9": 0.4782,
+    "10": 0.4543,
+    "11": 0.4414,
+    "12": 0.4353
+   }
+  },
+  "LINKUSDT": {
+   "slope": -0.029618,
+   "ci95": [
+    -0.083761,
+    -0.028486
+   ],
+   "half_life_lags": 2,
+   "acf1_12": {
+    "1": 0.5782,
+    "2": 0.4464,
+    "3": 0.4446,
+    "4": 0.4106,
+    "5": 0.3794,
+    "6": 0.3788,
+    "7": 0.3413,
+    "8": 0.3178,
+    "9": 0.3198,
+    "10": 0.3135,
+    "11": 0.2975,
+    "12": 0.3055
+   }
+  },
+  "SOLUSDT": {
+   "slope": -0.056597,
+   "ci95": [
+    -0.167188,
+    -0.034289
+   ],
+   "half_life_lags": 3,
+   "acf1_12": {
+    "1": 0.6691,
+    "2": 0.5279,
+    "3": 0.4393,
+    "4": 0.3738,
+    "5": 0.3116,
+    "6": 0.2704,
+    "7": 0.2221,
+    "8": 0.1973,
+    "9": 0.19,
+    "10": 0.1918,
+    "11": 0.1954,
+    "12": 0.1817
+   }
+  },
+  "XRPUSDT": {
+   "slope": -0.013595,
+   "ci95": [
+    -0.043386,
+    -0.01815
+   ],
+   "half_life_lags": 2,
+   "acf1_12": {
+    "1": 0.6201,
+    "2": 0.4887,
+    "3": 0.4217,
+    "4": 0.3985,
+    "5": 0.4058,
+    "6": 0.4133,
+    "7": 0.3745,
+    "8": 0.36,
+    "9": 0.3736,
+    "10": 0.3583,
+    "11": 0.3752,
+    "12": 0.3892
+   }
+  }
+ },
+ "trials": [
+  {
+   "trial": "L-BTCUSDT",
+   "n_weeks": 66,
+   "spearman_rho": -0.475003,
+   "p_value": 0.000999,
+   "gate_rho_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "L-ETHUSDT",
+   "n_weeks": 66,
+   "spearman_rho": -0.154786,
+   "p_value": 0.213786,
+   "gate_rho_pass": false,
+   "bh_fdr_reject": false
+  },
+  {
+   "trial": "T-ADAUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.02994,
+   "bootstrap_ci95": [
+    -0.094958,
+    -0.029248
+   ],
+   "half_life_lags": 2,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-AVAXUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.027722,
+   "bootstrap_ci95": [
+    -0.072486,
+    -0.024866
+   ],
+   "half_life_lags": 2,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-BNBUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.028676,
+   "bootstrap_ci95": [
+    -0.078911,
+    -0.026615
+   ],
+   "half_life_lags": 2,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-BTCUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.016096,
+   "bootstrap_ci95": [
+    -0.051246,
+    -0.019653
+   ],
+   "half_life_lags": 12,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-DOGEUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.022229,
+   "bootstrap_ci95": [
+    -0.088914,
+    -0.021821
+   ],
+   "half_life_lags": 2,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-DOTUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.049729,
+   "bootstrap_ci95": [
+    -0.114787,
+    -0.030632
+   ],
+   "half_life_lags": 2,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-ETHUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.017075,
+   "bootstrap_ci95": [
+    -0.063642,
+    -0.019916
+   ],
+   "half_life_lags": 7,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-LINKUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.029618,
+   "bootstrap_ci95": [
+    -0.083761,
+    -0.028486
+   ],
+   "half_life_lags": 2,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-SOLUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.056597,
+   "bootstrap_ci95": [
+    -0.167188,
+    -0.034289
+   ],
+   "half_life_lags": 3,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  },
+  {
+   "trial": "T-XRPUSDT",
+   "n_obs": 2400,
+   "log_acf_slope_lags1_24": -0.013595,
+   "bootstrap_ci95": [
+    -0.043386,
+    -0.01815
+   ],
+   "half_life_lags": 2,
+   "gate_pass": true,
+   "bh_fdr_reject": true
+  }
+ ],
+ "bh_fdr_q": 0.1,
+ "survivors": [
+  "L-BTCUSDT",
+  "T-ADAUSDT",
+  "T-AVAXUSDT",
+  "T-BNBUSDT",
+  "T-BTCUSDT",
+  "T-DOGEUSDT",
+  "T-DOTUSDT",
+  "T-ETHUSDT",
+  "T-LINKUSDT",
+  "T-SOLUSDT",
+  "T-XRPUSDT"
+ ],
+ "honesty": {
+  "prereg_before_run": true,
+  "amihud_is_proxy_disclosed": true,
+  "single_tenor_no_true_curve_disclosed": true,
+  "slope_p_mapping_disclosed": "gate_pass -> 0.001 (minimal expressible p), else 1.0; one family-wide BH-FDR",
+  "counters_untouched": true,
+  "no_orders": true
+ }
+}
