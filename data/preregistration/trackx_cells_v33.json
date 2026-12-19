@@ -1,0 +1,50 @@
+{
+ "schema": "trackx_cells_v1",
+ "phase": "3M (v33) 3M_IB1",
+ "generated_utc": "2026-12-19T18:00:00Z",
+ "source_results": "data/battery/v33_ib1_micro.json",
+ "prereg": "docs/preregistration/v33_micro_prereg_ib1.json (commit 49fc4fb, BEFORE run)",
+ "n_declared": 240,
+ "n_survivors": 2,
+ "ord_rule": "micro mining enumeration order (bases sorted by id x eligible families x ks) filtered to BH-FDR survivors - mechanical, no selection",
+ "lineage_disclosure": "BOTH survivors sit on ONE strategy cell (BTCUSDT h1 atr_trail_trend__p1__R3__short; registry ids V10-000611/V10-000612 carry the same strategy) => ONE filter+strategy lineage staged as 2 cells - no inflation, disclosed verbatim (3L Track Z precedent)",
+ "conventions": "C1 completed-bar; funding obs = last 8h stamp <= entry (predetermined, no lookahead); device-computable (funding file ships in-repo, already used by cost engine)",
+ "caveats": [
+  "crypto 2024-25 span disclosed",
+  "base strategy is a LOSING short (PF 0.95) - the filter conditioning flips it to PF 1.84 (conditioning value, not base edge)",
+  "staging != promotion (R25); per-cell n>=30 forward verdict gates unchanged",
+  "computable on device (funding file + own series only)"
+ ],
+ "cells": [
+  {
+   "id": "TRACKX-001",
+   "mine_id": "FMCbot-V10-000611",
+   "base_sid": "V10-000611",
+   "tag": "MC",
+   "k": "bot",
+   "filt_oos": {
+    "n": 177,
+    "wr": 0.4294,
+    "pf": 1.8371,
+    "exp_R": 0.5564,
+    "dd_pct_at_rung": 3.81
+   },
+   "p_t": 9.7e-05
+  },
+  {
+   "id": "TRACKX-002",
+   "mine_id": "FMCbot-V10-000612",
+   "base_sid": "V10-000612",
+   "tag": "MC",
+   "k": "bot",
+   "filt_oos": {
+    "n": 177,
+    "wr": 0.4294,
+    "pf": 1.8371,
+    "exp_R": 0.5564,
+    "dd_pct_at_rung": 3.81
+   },
+   "p_t": 9.7e-05
+  }
+ ]
+}
