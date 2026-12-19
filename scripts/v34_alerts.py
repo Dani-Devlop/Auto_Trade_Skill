@@ -44,7 +44,7 @@ def counted_ids(counters):
     ids = set()
     for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k",
                "track_h34", "track_l2", "track_m", "track_n",
-               "track_p", "track_r"):  # l2/m/n added v36; p/r added v39.1 AE4 (AF7)
+               "track_p", "track_r", "track_z"):  # l2/m/n added v36; p/r v39.1 AE4; z v313l IE1
         ids.update(meta.get(tr) or [])
     return ids
 
@@ -231,6 +231,7 @@ def daily_report(env, st):
         for tr, label in (("track_k", "K"), ("track_h34", "H34"), ("track_g", "G"),
                           ("track_f", "F"), ("track_l2", "L2"), ("track_m", "M"),
                           ("track_n", "N"), ("track_p", "P"), ("track_r", "R"),
+                          ("track_z", "Z"),
                           ("track_a", "A"), ("track_e", "E"), ("track_b", "B")):
             if sc in (counters.get("scenarios_meta") or {}).get(tr, []):
                 track = label

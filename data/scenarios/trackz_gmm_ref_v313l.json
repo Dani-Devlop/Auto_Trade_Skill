@@ -1,0 +1,108 @@
+{
+ "schema": "trackz_gmm_ref_v1",
+ "generated_utc": "2026-12-19T16:12:56Z",
+ "provenance": {
+  "prereg": "docs/preregistration/v313l_regime_prereg_ie1.json (commits 13f14a6 + amendment c21b26b)",
+  "frozen_states_artifact": "data/battery/v313k_ia1_states.npz (sha16 2db0980e7130ae1f)",
+  "refit_reproduction_check": "625/625 bars identical to frozen sequence (deterministic DiagGMM seed 20261219)",
+  "run_output": "data/battery/v313l_ie1_pooled_results.json",
+  "survivors": [
+   "RG3-GMM-base-POOLEDMETALS-long-s2",
+   "RG3-GMM-hc126-POOLEDMETALS-long-s2"
+  ],
+  "lineage_note": "both survivors are ONE underlying strategy (tsmom_daily d1 long metals, GMM ref-state s2) with two exit variants (base vs horizon_cap=126) - counted as ONE staged candidate family, no inflation (disclosed)"
+ },
+ "reference": {
+  "symbol": "XAUUSD",
+  "tf": "d1",
+  "source_rule": "device forward d1 series (load_forward_series); histdata store for audit"
+ },
+ "features": [
+  "atr_over_close",
+  "adx14",
+  "abs_ret_24bars"
+ ],
+ "feature_math": {
+  "atr_over_close": "ind['atr']/s['c'] (nan->nan)",
+  "adx14": "ind['adx14']",
+  "abs_ret_24bars": "|c[j]/c[j-24]-1| (first 24 bars nan)"
+ },
+ "normalization": {
+  "mu": [
+   0.012874559230040796,
+   25.8822463554381,
+   0.038311890834827056
+  ],
+  "sd": [
+   0.0034737079398896456,
+   11.28516176014271,
+   0.02826891465919881
+  ],
+  "sd_floor": 1e-12
+ },
+ "gmm": {
+  "k": 3,
+  "reg_covar": 1e-06,
+  "max_iter": 100,
+  "tol": 0.0001,
+  "seed": 20261219,
+  "weights": [
+   0.5739175582762546,
+   0.21225382903095907,
+   0.2138286126927936
+  ],
+  "means_zspace": [
+   [
+    -0.29050008717883014,
+    -0.5971761774464553,
+    -0.5875448565282927
+   ],
+   [
+    -0.6277694353705766,
+    0.5321704583908181,
+    0.7783821212803935
+   ],
+   [
+    1.402850457387975,
+    1.074574039632003,
+    0.8043251161741375
+   ]
+  ],
+  "vars_zspace": [
+   [
+    0.3281896812753041,
+    0.24278143398969385,
+    0.2725427464406967
+   ],
+   [
+    0.0576173372614649,
+    0.31487493021730606,
+    0.34116612832938764
+   ],
+   [
+    1.152905110343262,
+    1.319466087719523,
+    1.4315881463695885
+   ]
+  ]
+ },
+ "state_remap_orig_component_to_state": {
+  "1": 0,
+  "0": 1,
+  "2": 2
+ },
+ "state_order_rule": "vol-ordered (state 0 = lowest IS vol mean of feature0 ... state 2 = highest)",
+ "is_window": {
+  "t_split_epoch": 1748217600,
+  "rule": "ts[0]+0.7*(ts[-1]-ts[0]) on the 2024-25 XAUUSD_d1 histdata series (audit only; device assigns states with the PINNED params above, no refit)"
+ },
+ "entry_gate": {
+  "keep_state": 2,
+  "unknown_or_missing": "drop (conservative, disclosed; state=-1 dropped)",
+  "side": "entry-side only (R15)"
+ },
+ "no_lookahead": "state at bar j uses features up to bar j close; engine entries at bar j close (klass daily); XAGUSD entries map to reference state at-or-before entry ts (searchsorted right -1)",
+ "verdict_gates_unchanged": "per-cell n>=30 + FULL B6 + C3 PBO-aware + R14 rider; forward accrual per-cell; pooled research evidence was the STAGING rationale only",
+ "sha_self": null,
+ "assignment_formula": "argmin_k [ 0.5*sum((z-mu_k)^2/var_k) + 0.5*sum(log(2*pi*var_k)) - log w_k ] = argmax DiagGMM._log_resp (the per-component log-det is REQUIRED; dropping it mismatches predict on 48/601 finite bars - in-cycle self-catch, caught by parity test before any counted trade existed, disclosed)"
+}
