@@ -55,8 +55,21 @@ def record(action: str, note: str, refs: list, commit: str = "",
            actor: str = "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>") -> dict:
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     entries = _read_entries()
-    seq = entries[-1]["seq"] + 1 if entries else 0
-    prev = entries[-1]["sha"] if entries else GENESIS
+    if entries:
+        last = entries[-1]
+        # v313k fail-closed: refuse to append if the tail entry is not chained
+        # (3J defect pattern: plain tail entries silently broke the chain and
+        # record() crashed KeyError('seq') — disclosed+repaired by
+        # scripts/v313k_audit_repair.py at 3K open).
+        if not ("seq" in last and "prev" in last and "sha" in last):
+            raise SystemExit(
+                "FATAL: ledger tail entry lacks chain fields (seq/prev/sha); "
+                "run scripts/v313k_audit_repair.py --apply first (disclosed repair)")
+        seq = last["seq"] + 1
+        prev = last["sha"]
+    else:
+        seq = 0
+        prev = GENESIS
     core = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "action": action, "actor": actor,
             "note": note, "refs": refs, "commit": commit}

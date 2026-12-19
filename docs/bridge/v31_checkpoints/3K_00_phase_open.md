@@ -52,3 +52,14 @@ GitHub-as-transport / never fake device access; R52 shadow sustained = DEVICE PE
 rubric; R55 disclose N + BH-FDR; R16 ops locked; R49 demo activation locked; secrets never printed.
 
 No orders; counters untouched; secrets scrubbed. STOP after cycle-1.
+
+## ADDENDUM (2026-12-19, post-open): AUDIT CHAIN DEFECT DISCLOSED + REPAIRED
+- DEFECT (verbatim): 3J appended entries at ledger indices 32..38 (3J_IA0-IA4 ... FINAL_cycle1_stop_3J)
+  as PLAIN JSONL WITHOUT chain fields (seq/prev/sha). v36k_audit.py verify() = "chain break at 32";
+  record() KeyError('seq') at first 3K append. The 3J "audit chain 38 verified" claim therefore held
+  only for the first 32 entries — the tail was unchained.
+- REPAIR: scripts/v313k_audit_repair.py (--apply): every entry's CORE content fields preserved
+  byte-identical; ONLY chain fields added per the same sha256 scheme; disclosure entry appended
+  (seq 39). Post-repair verify: OK, 40 entries. Repair tool kept in repo as evidence.
+- HARDENING: v36k_audit.record() now FAIL-CLOSED if the ledger tail lacks chain fields (regression
+  guard; test added in 3K IA8). Counters untouched; no orders.
