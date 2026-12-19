@@ -1,0 +1,55 @@
+{
+ "generated_utc": "2026-12-19T15:57:09Z",
+ "phase": "3L IA0/IA1 rotate-verify harness (ROTATE NOW owner-authorized)",
+ "transport": "GitHub-as-transport (R51); sandbox never touches device",
+ "last_known_device_commit": "fd0c036",
+ "verdict": "DEVICE_STILL_DARK",
+ "rotate_pending_owner": true,
+ "owner_rotate_step": "Railway dashboard -> Deployments -> Redeploy latest; if rebuild: source deploy/Dockerfile, KEEP /root volume; supervised sshd/noVNC/pipeline (boot_restore.sh)",
+ "checks": {
+  "new_device_cadence_commits_since_fd0c036": 0,
+  "new_commits_head": "",
+  "heartbeats": {
+   "collector_heartbeat.json": {
+    "utc": "2026-12-18T10:25:19Z",
+    "age_s": 106311.0,
+    "fresh": false
+   },
+   "forward_service_heartbeat.json": {
+    "utc": "2026-12-18T10:29:30Z",
+    "age_s": 106060.0,
+    "fresh": false
+   }
+  },
+  "selfcheck": {
+   "checked_utc": "2026-12-17T21:53:57Z",
+   "canonical_python": "3.8.15 1.19.5",
+   "cells_seen_in_tail": 53,
+   "cells_53_ok": true,
+   "collector_rc": 0,
+   "executor_rc": 0,
+   "fs_degraded": false,
+   "m1_files_today": 17,
+   "broker_m1_max_age_s": 3297,
+   "broker_m1_ok": true,
+   "anomalies": [
+    "broker M1 stale (max age 3297s)"
+   ]
+  },
+  "shadow": {
+   "dir_exists": true,
+   "subdirs": [
+    "validation",
+    "validation_1219"
+   ]
+  },
+  "counters_invariants": {
+   "historical_replays_total_all_phases": 8125655,
+   "historical_is_8125655": true,
+   "forward_demo_trades": 0,
+   "fwd_demo_is_0": true,
+   "never_summed": true
+  }
+ },
+ "r_limits": "no REAL orders; rc=7 shadow locked; no fabrication; R50 fire-on-live-cross only"
+}

@@ -4,7 +4,8 @@
 Wraps the v36k sha256-chained ledger (data/forward/audit/v36k_ledger.jsonl) with automation:
   - rationale MANDATORY (--rationale; appended to the note verbatim);
   - commit sha AUTO-pinned from git HEAD (no manual sha copying, no stale refs);
-  - action taxonomy ENFORCED (3K_* mission ids + FINAL_* closures; no free-form actions);
+  - action taxonomy ENFORCED (3K_*/3L_* mission ids + FINAL_* closures; no free-form
+    actions; 3L_* added PHASE 3L v31 — taxonomy is additive, 3K entries unchanged);
   - SCRUB GUARD: rejects notes containing secret-looking tokens (ghp_/github_pat_/xoxb-/AKIA/
     bot-token shapes / password=) before they ever reach the ledger;
   - chain verified after every append (fail-closed on any break).
@@ -27,7 +28,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import v36k_audit as aud  # noqa: E402
 
-ALLOWED_PREFIXES = ("3K_IA", "3K_IB", "3K_IC", "3K_ID", "3K_IE", "FINAL_", "3K checkpoint")
+ALLOWED_PREFIXES = ("3K_IA", "3K_IB", "3K_IC", "3K_ID", "3K_IE", "FINAL_", "3K checkpoint",
+                    "3L_IA", "3L_IB", "3L_IC", "3L_ID", "3L_IE", "3L_IF", "3L checkpoint")
 SECRET_PATTERNS = (
     r"ghp_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"xoxb-",
     r"AKIA[0-9A-Z]{16}", r"\bbot[0-9]{6,}:[A-Za-z0-9_-]{30,}",
