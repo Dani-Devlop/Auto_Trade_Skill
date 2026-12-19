@@ -29,3 +29,24 @@ Equity path (pre-declared arithmetic, not market data): 10000 → 10050.06 peak 
 - R59 satisfied in MOCK only; R49 unchanged (demo switch stays LOCKED; this rehearsal enables nothing); R52 (no real fills; counters untouched; never_summed); R25 (no promotion implied).
 - The rehearsal is deterministic and re-runnable: `/usr/bin/python3 scripts/v36k_demo_rehearsal.py` (rc=0 expected; parity with committed summary asserted by tests).
 - Bridge v1 (mt5_bridge_v1) remains data-only; the order module contains no broker client import — grep-verifiable.
+
+## Cycle-1 final pass re-run (2026-12-19, this checkpoint's commit)
+
+Re-executed verbatim at HEAD with three live proofs:
+
+1. **Rehearsal re-run**: rc=0, PASSED — identical trace (10 signals → 8 fills,
+   kill-switch FIRED at DD 18.9561% ≥ 15%, ORDER_CLOSE ×1, 1 entry blocked
+   post-halt, invariants hold, chain verified 37 lines, all `mode=MOCK`,
+   `forward_counters_touched=false`). `rehearsal_summary.json` regenerated.
+2. **rc=7 refusal re-proven live**: `ATS_ALLOW_REAL_ORDERS=1` →
+   `FATAL rc=7: ATS_ALLOW_REAL_ORDERS set (R59 rehearsal is MOCK-ONLY)`
+   exit 7.
+3. **Tamper-evidence negative control (NEW)**: copy of the rehearsal journal
+   with a +0.01 pnl mutation on line 6 → `journal_verify` FAILS
+   (`sha mismatch at line 5`) — the chain detects a single-value tamper on a
+   COPY; the committed artifact itself untouched. This completes the
+   reconcile leg's tamper-evidence proof alongside the invariants above.
+
+Pipeline chain proven: SIGNAL → RISK → ORDER(mock) → JOURNAL(sha256) →
+KILL-SWITCH HALT + flatten → RECONCILE(invariants + chain + tamper-detect).
+rc=7 LOCKED throughout; demo activation STILL LOCKED (R49).
