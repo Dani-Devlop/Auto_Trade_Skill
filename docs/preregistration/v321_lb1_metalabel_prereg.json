@@ -5,6 +5,13 @@
   "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
   "owner_words": "DEEP RESEARCH (meta-label+regime+microstructure) ; KEEP BAR ; TARGET 80-85%",
   "commit_before_run": true,
+  "amendment_1_pre_run": {
+    "utc": "2026-12-20T08:50:00Z",
+    "self_caught": "runtime assert 'tf==h1' fired during series LOADING, BEFORE any trial evaluation (zero computation beyond load) — 3M amendment precedent 2c0e080 applied",
+    "discovery": "drafted on the Track-A h1 label without checking ab1.SCENS; actual bases are mixed-TF: V10-017853 XAUUSD m15 / V10-017850 XAGUSD h4 / V10-024378 XAGUSD m30 / V10-002209 XAUUSD m30 / V10-005713 XAUUSD h4 (bias-d1) / V10-016567 XAUUSD m15",
+    "change": "horizon H generalized from '24 h1 bars' to H = ceil(86400 / tf_seconds) per base (m15->96, m30->48, h4->6): SAME 1-trading-day principle, correct units per base; ATR14-at-signal-bar-C1 units unchanged (own series); purge 64 BASE bars unchanged (per-base tf); theta grid unchanged; gates UNCHANGED (R10 no movement); N UNCHANGED (18)",
+    "everything_else": "unchanged"
+  },
   "r13_note": "Committed BEFORE any run (R13). Owner names bases G/T/H34. Base-substitution disclosure (verbatim, no spin): Track G-ARCHITECTURE is honored here (G = ML meta-label arch: logistic P(win) filter over engine signals - Track K v34 lineage); Track T and Track H34 HISTORICAL SIGNAL ROWS are NOT in-repo (G/H34 base engines require metals m15 depth: sandbox metals m15 = 2721 bars only, device-side full depth; T base generator not in-repo) => per R45/R71 the study runs on the 6 registry bases that DO have in-repo engine-exact rows (the campaign's strongest bases: produced counted A/E cells + all 3L/3M mining). G/T/H34 meta-label variants on FULL device depth are PENDING_DEVICE_SYNC - disclosed, never faked.",
   "bases_registry": ["V10-017853", "V10-017850", "V10-024378", "V10-002209", "V10-005713", "V10-016567"],
   "bases_note": "SAME 6 bases as 3L IE3 / 3M IA1 for lineage; C2-corrected rows for the bias-d1 base V10-005713 (v33_conventions.corrected_bias_rows, self-parity asserted); V10-016567 small base included mechanically, honest",
@@ -26,7 +33,7 @@
       "unit": "ATR14 of the OWN base series at the SIGNAL bar C1 index (completed bar, vb.indicators)",
       "entry": "engine convention: open of the bar AFTER the signal bar (entry_ts = own_ts[i+1], entry_px = own_o[i+1]; exact-stamp match asserted)",
       "path": "own series bars i+1 .. i+H inclusive (h/l for barriers, close for horizontal)",
-      "horizon_H": "ceil(86400 / tf_seconds) bars = 24 bars for h1 bases (1 trading day); all 6 bases asserted tf=h1 at runtime",
+      "horizon_H": "ceil(86400 / tf_seconds) bars per base (amendment 1 pre-run: m15->96, m30->48, h4->6) = 1 trading day in base-TF bars; mixed-TF bases disclosed",
       "PT_first": "+1 if PT hit before SL within H (long: high>=PT; short mirrored)",
       "SL_first": "0 if SL hit before PT (long: low<=SL; short mirrored)",
       "same_bar_both": "SL resolved FIRST (conservative, pinned)",
