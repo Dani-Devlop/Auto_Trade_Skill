@@ -1,0 +1,468 @@
+{
+ "schema": "v46-3L-IB1-mining-prereg",
+ "phase": "PHASE 3L (v33) cycle-1 \u2014 owner words: MASSIVE MINING (500+ candidates); KEEP BAR; R10/R13/R45/R54 carried",
+ "created_utc": "2026-12-20T09:20:39Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "commit_before_run": true,
+ "owner_words_verbatim": [
+  "MASSIVE MINING (500+ candidates)",
+  "KEEP BAR",
+  "DEEP REGIME RESEARCH",
+  "FIRST-CONFIRM DELIVERY"
+ ],
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567"
+ ],
+ "bases_note": "SAME 6 registry bases as 3M IA1 (XAUUSD m15 / XAGUSD h4 / XAGUSD m30 / XAUUSD m30 / XAUUSD h4 / XAUUSD m15); rows from engine-exact registry replay under C2-corrected bias (v33_conventions.corrected_bias_rows, self-parity asserted).",
+ "n_declared": 612,
+ "n_per_base": 102,
+ "grid_arithmetic": "51 families x 2 ks x 6 bases = 612 (asserted in run)",
+ "tag_allocation_note": "Tags RA..RZ + SA..SZ minus SE. SE collides with v313l_mining_prereg_ie3.json (zero-overlap proof would fail) => SE skipped. Zero-collision asserted at run time against ALL prior preregs (walk families_fixed_order/families).",
+ "families_fixed_order": [
+  {
+   "tag": "RA",
+   "name": "h1 close vs rolling-24 median close",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "RB",
+   "name": "h1 bar range vs median(20) range (tight/wide)",
+   "ks": [
+    "tight",
+    "wide"
+   ]
+  },
+  {
+   "tag": "RC",
+   "name": "h1 same-sign close streak >=3",
+   "ks": [
+    "up3",
+    "dn3"
+   ]
+  },
+  {
+   "tag": "RD",
+   "name": "d1 ATR14 percentile(120)",
+   "ks": [
+    "top",
+    "bot"
+   ]
+  },
+  {
+   "tag": "RE",
+   "name": "h4 EMA21 5-bar slope with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "RF",
+   "name": "d1 close vs d1 EMA8",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "RG",
+   "name": "h1 RSI14 neutral band 40-60",
+   "ks": [
+    "neutral",
+    "edge"
+   ]
+  },
+  {
+   "tag": "RH",
+   "name": "h1 body dominance |c-o|/(h-l)",
+   "ks": [
+    "body",
+    "doji"
+   ]
+  },
+  {
+   "tag": "RI",
+   "name": "h1 wick asymmetry upper/lower >=2x",
+   "ks": [
+    "uprej",
+    "dnrej"
+   ]
+  },
+  {
+   "tag": "RJ",
+   "name": "h1 EMA8-EMA21 stack",
+   "ks": [
+    "bull",
+    "bear"
+   ]
+  },
+  {
+   "tag": "RK",
+   "name": "d1 Donchian(20) position quintile",
+   "ks": [
+    "hi",
+    "lo"
+   ]
+  },
+  {
+   "tag": "RL",
+   "name": "h4 ADX14 10-bar slope",
+   "ks": [
+    "up",
+    "dn"
+   ]
+  },
+  {
+   "tag": "RM",
+   "name": "XAU/XAG h1 ratio 5-bar momentum with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "RN",
+   "name": "XAU d1 3-bar momentum with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "RO",
+   "name": "XAG d1 3-bar momentum with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "RP",
+   "name": "h1 distance-to-EMA50 in ATR units",
+   "ks": [
+    "ext",
+    "near"
+   ]
+  },
+  {
+   "tag": "RQ",
+   "name": "h1 20-bar return percentile(300)",
+   "ks": [
+    "top",
+    "bot"
+   ]
+  },
+  {
+   "tag": "RR",
+   "name": "h4+d1 dual EMA20 confluence with side",
+   "ks": [
+    "both",
+    "else"
+   ]
+  },
+  {
+   "tag": "RS",
+   "name": "h1 hour 12-15 UTC (EU overlap)",
+   "ks": [
+    "eu",
+    "else"
+   ]
+  },
+  {
+   "tag": "RT",
+   "name": "day Tue/Wed (mid-week)",
+   "ks": [
+    "mid",
+    "else"
+   ]
+  },
+  {
+   "tag": "RU",
+   "name": "h1 ADX14 transitional band 20-30",
+   "ks": [
+    "in",
+    "out"
+   ]
+  },
+  {
+   "tag": "RV",
+   "name": "h1 close location in own bar range",
+   "ks": [
+    "near_hi",
+    "near_lo"
+   ]
+  },
+  {
+   "tag": "RW",
+   "name": "d1 same-sign day streak >=2",
+   "ks": [
+    "up2",
+    "dn2"
+   ]
+  },
+  {
+   "tag": "RX",
+   "name": "h4 close vs h4 EMA200",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "RY",
+   "name": "h1 MACD hist 3-bar slope",
+   "ks": [
+    "up",
+    "dn"
+   ]
+  },
+  {
+   "tag": "RZ",
+   "name": "h1 true range vs ATR14 (shock/calm)",
+   "ks": [
+    "shock",
+    "calm"
+   ]
+  },
+  {
+   "tag": "SA",
+   "name": "d1 EMA20 5-bar slope with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "SB",
+   "name": "h1 close vs h1 EMA200",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "SC",
+   "name": "h1 open vs prior h1 close gap |.|>0.3 ATR with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "SD",
+   "name": "h4 RSI14 os/ob (30/70)",
+   "ks": [
+    "os",
+    "ob"
+   ]
+  },
+  {
+   "tag": "SF",
+   "name": "XAG vs XAU h1 12-bar ret sign confirm/diverge",
+   "ks": [
+    "confirm",
+    "diverge"
+   ]
+  },
+  {
+   "tag": "SG",
+   "name": "d1 HH+HL 2-day sequence",
+   "ks": [
+    "hhll",
+    "llll"
+   ]
+  },
+  {
+   "tag": "SH",
+   "name": "h1 close vs h4 EMA50",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "SI",
+   "name": "h1 close vs d1 EMA20 at h1 entry instant",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "SJ",
+   "name": "h4 close vs d1 EMA20 at h4 instant",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "SK",
+   "name": "d1 close position in day range tercile",
+   "ks": [
+    "hi",
+    "lo"
+   ]
+  },
+  {
+   "tag": "SL",
+   "name": "dual-TF momentum align h1 ret3 & h4 ret6 with side",
+   "ks": [
+    "both",
+    "else"
+   ]
+  },
+  {
+   "tag": "SM",
+   "name": "XAU/XAG d1 ratio percentile(60)",
+   "ks": [
+    "hi",
+    "lo"
+   ]
+  },
+  {
+   "tag": "SN",
+   "name": "h1 fresh EMA21 cross this bar",
+   "ks": [
+    "up",
+    "dn"
+   ]
+  },
+  {
+   "tag": "SO",
+   "name": "h4 Donchian(40) position tercile",
+   "ks": [
+    "hi",
+    "lo"
+   ]
+  },
+  {
+   "tag": "SP",
+   "name": "h1 ret(2) vs ret(6) sign flip",
+   "ks": [
+    "flip",
+    "same"
+   ]
+  },
+  {
+   "tag": "SQ",
+   "name": "h1 24-bar return sign",
+   "ks": [
+    "up",
+    "dn"
+   ]
+  },
+  {
+   "tag": "SR",
+   "name": "h1 10-bar median slope with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "SS",
+   "name": "h1 within 0.25 ATR of rolling 48-bar high/low",
+   "ks": [
+    "near_hi",
+    "near_lo"
+   ]
+  },
+  {
+   "tag": "ST",
+   "name": "d1 EMA8-EMA21 stack",
+   "ks": [
+    "up",
+    "dn"
+   ]
+  },
+  {
+   "tag": "SU",
+   "name": "h1 close vs h4 EMA8",
+   "ks": [
+    "above",
+    "below"
+   ]
+  },
+  {
+   "tag": "SV",
+   "name": "h1 vs h4 ATR percentile alignment",
+   "ks": [
+    "align",
+    "split"
+   ]
+  },
+  {
+   "tag": "SW",
+   "name": "d1 BB-width percentile(120) squeeze/expansion",
+   "ks": [
+    "squeeze",
+    "expand"
+   ]
+  },
+  {
+   "tag": "SX",
+   "name": "h1 displacement from UTC day-open vs 0.5 ATR with side",
+   "ks": [
+    "with",
+    "against"
+   ]
+  },
+  {
+   "tag": "SY",
+   "name": "h1 hour 18-21 UTC (late NY)",
+   "ks": [
+    "lateny",
+    "else"
+   ]
+  },
+  {
+   "tag": "SZ",
+   "name": "d1 EMA20-EMA50 cross state",
+   "ks": [
+    "bull",
+    "bear"
+   ]
+  }
+ ],
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 + 3L IE3 + 3M IA1 identity asserted at run time, R10)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_frac": 0.75
+ },
+ "conventions": "C1 completed-bar feature windows (windows end at the last COMPLETED bar containing the filter timestamp; searchsorted-right-1 on stamps, v33_conventions.fidx/fidx_bisect). C2 bias-at-entry rows for the bias-d1 base (self-parity asserted). No lookahead: every predicate uses data with close-time <= filter ts only; R15 leak class structurally excluded.",
+ "computability": {
+  "metals_volume_note": "Metals series carry NO volume (histdata; v=0 verified XAUUSD h1/d1, XAGUSD h4) => ALL volume-dependent families are EXCLUDED FROM THE GRID by design (disclosed, not run as guaranteed-fail padding). Funding/taker/OBI/term-structure are NOT metals-computable; those run separately in 3L_ID on crypto bases.",
+  "forward_computable": "Every predicate uses own-tf h1/h4/d1 OHLC + XAU/XAG h1/d1 OHLC + indicator subsets (atr/rsi14/adx14/ema/bollinger/macd) ALL computable on device from bridge M1 aggregates (R45). Executor parity by construction: predicates live in v46_families.fam_cond (single source of truth) \u2014 the SAME implementation the executor Track Y staging calls."
+ },
+ "enqueue_rule": "Survivors => Track Y staging SEPARATE commit ONLY (mechanical prereg order, NO selection either direction), cells UNBOUND (lesson-26: FWD_START None => trades=[]); R45 forward-computability verified per survivor before staging; registry/base/pins synced; counters monotonic; NO promotion (R25/R50).",
+ "owner_words": [
+  "MASSIVE MINING (500+ candidates)",
+  "KEEP BAR"
+ ],
+ "honesty": {
+  "no_selection_in_grid": true,
+  "gates_frozen": true,
+  "honest_zero_allowed": true,
+  "no_orders": true,
+  "counters_untouched": true
+ },
+ "r13_note": "This prereg is committed BEFORE the run; the run script asserts prereg sha16 and N==612 before any evaluation."
+}
