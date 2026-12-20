@@ -1,0 +1,79 @@
+{
+ "schema": "v46-IA-probe",
+ "generated_utc": "2026-12-20T09:17:35Z",
+ "phase": "PHASE 3L (v33) cycle-1 \u2014 IA0..IA5 (sandbox-first R71, R51 GitHub-as-transport)",
+ "ia0_rebuild": {
+  "owner_word": "DEPLOY REBUILD (owner dashboard) \u2014 Railway deploy of deploy/Dockerfile, KEEP /root",
+  "status": "PENDING_OWNER",
+  "runbook": "deploy/REBUILD_RUNBOOK_v44.md + deploy/rollback.md (<10min documented)",
+  "origin_head": "30b409a",
+  "local_head": "30b409a",
+  "ahead": 0,
+  "behind": 0,
+  "device_report_seen_since_2W_close": false,
+  "note": "device pushes would surface as behind>0; none seen \u2014 device DARK"
+ },
+ "ia1_health": {
+  "status": "UNVERIFIABLE_SANDBOX (device dark)",
+  "last_device_data_utc": "2026-12-18T10:42:25Z",
+  "device_silence_hours": 46.59,
+  "heartbeat_age_hours": 59.35,
+  "selfcheck_latest_keys": [
+   "anomalies",
+   "broker_m1_max_age_s",
+   "canonical_python",
+   "cells_seen_in_tail",
+   "checked_utc",
+   "collector_rc",
+   "counters",
+   "disk_free_gb",
+   "executor_rc",
+   "fs_degraded",
+   "gaps_today",
+   "heartbeat_age_s",
+   "interpreter",
+   "m1_files_today"
+  ],
+  "expected_on_recovery": [
+   "supervised sshd/noVNC/pipeline",
+   "GitHub-at-boot applies latest HEAD",
+   "composition 147 scenarios",
+   "Track V/W/X/Z/AG binds",
+   "gate-actions",
+   "shadow child (rc=7)",
+   "pusher",
+   ":15557",
+   "broker M1",
+   "MT5 login"
+  ]
+ },
+ "ia2_ia5_shadow": {
+  "status": "PENDING_DEVICE (R52 \u2014 REAL broker demo quotes required; sandbox does NOT substitute; no substitute counted)",
+  "sandbox_provenance_only": {
+   "validation_1219": {
+    "generated_utc": "2026-12-19T09:32:50Z",
+    "n": 27,
+    "positions_open": 0,
+    "equity": 3019.5356,
+    "max_dd_pct": 0.254,
+    "halted": false,
+    "signals_total": null,
+    "fills_total": null
+   },
+   "validation": {
+    "generated_utc": "2026-12-18T18:05:43Z",
+    "n": 31,
+    "positions_open": 0,
+    "equity": 2978.6917,
+    "max_dd_pct": 0.7103,
+    "halted": false
+   }
+  },
+  "criteria": ">=24h OR >=100 signals on device shadow child; rc=7 locked; sha256-chain journal"
+ },
+ "honesty": {
+  "no_fake_device_access": true,
+  "counters_untouched": true,
+  "no_orders": true
+ }
+}
