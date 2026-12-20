@@ -41,3 +41,10 @@ irreversible. Acceptance is always an explicit owner word.
 
 ## Trace
 docs/bridge/v38_checkpoints (v36m IB9 ladder), inbox/state.json, 3K IA12 checkpoint, 3K IA13 forks.
+
+## 2W update (2026-12-20)
+
+- Honest zeros this cycle: LB2 regime atlas v4 0/24 BH (finer slice of an already-strict
+  gate — sample-size consequence, disclosed); LC portfolio refuse re-affirmed at 10k MC
+  (insufficient evidence, not negative evidence). Both are results, not discipline
+  failures — acceptance options unchanged and live at day-30 (2027-01-11).

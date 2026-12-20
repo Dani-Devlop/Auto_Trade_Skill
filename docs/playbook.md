@@ -71,3 +71,29 @@ trustworthy. Historical replays are NEVER summed with forward counters.
 `docs/dashboard/index.html` — one page: per-track accrual, P1 boundaries + ETA, ruin
 gauge, health, integrity. Regenerated each fetch. `data/forward/reports/` holds the raw
 monitor artifacts. Every checkpoint in `docs/bridge/v32_checkpoints/` links evidence.
+
+---
+
+## 6. PHASE 2W (v32.1) addendum — 2026-12-20 (cycle-1)
+
+- **Device**: dark 45.5h+ (last artifact 2026-12-18T10:42Z). ROTATE/REBUILD = OWNER
+  dashboard action, pending. All device-side items OWNER-PENDING, never faked.
+- **New enqueued**: Track AG — 3 cells (spec sha16 9b38e6680cbc206b) from the 2W LB1
+  meta-label + triple-barrier study (N=18 mechanical; gates verbatim; BH alpha 0.05;
+  deterministic re-run parity EXACT). UNBOUND (lesson-26) — accrues only after device
+  deploy + bind observation. Forward keep-rule = features+model only (TB labels
+  train-only => forward-computable). Composition 147.
+- **LB2-LB6**: verified at HEAD, no inflation. LB2 regime atlas v4 = honest zero
+  (0/24 BH) — new regime variant classes need AUTHORIZE NEW HYPOTHESIS. LB3 micro
+  Track X stands. LB4 parallel 1.4x @2-core (8-core device-run pending). LB5 memmap
+  delivered. LB6 pytest 463/0.
+- **Portfolio**: HONEST REFUSE re-affirmed at 10,000-rep MC (p_ruin 0.9096 at cap;
+  ladder all above the 0.01 rule). Unlock = FULL device ledgers + 20-overlap-day
+  accrual + pass-set>0. Sizing stays a document (R53).
+- **Gate watch**: NO GATE FIRED (0 cells at live n>=30). Distances: A-017853 n=11
+  dist=19 (auto-REJECT armed, fires ONLY at live cross), H34-001 dist=28 (dossier
+  ready PROPOSE-on-CONFIRM), F dist=28, K dist=29, E-024378 n=5 dist=25. ETAs slip
+  day-for-day while the device is dark.
+- **Rubric**: 77.0 unchanged (see LD7 recompute this cycle; single blocker = owner
+  ROTATE/redeploy -> infra 0.40->1.00 => 83.0 in band).
+- **STOP**: after cycle-1 the campaign stops; awaiting owner words.

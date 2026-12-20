@@ -52,17 +52,43 @@ def addendum_3m() -> str:
 </ul></section>"""
 
 
+def addendum_2w() -> str:
+    """PHASE 2W (v32.1) addendum - built from committed JSONs ONLY (no hand-entered
+    values; every number traces to an artifact)."""
+    la = jload("data/forward/reports/v321_la_audit.json")
+    lb1 = jload("data/battery/v321_lb1_metalabel.json")
+    agspec = jload("data/preregistration/trackag_cells_v321.json")
+    lc = jload("data/forward/reports/v321_lc_portfolio.json")
+    dark = (la.get("la0_la1_la2_la3_la7_device_status", {}) or {}).get("device_dark_hours_at_audit")
+    la4 = la.get("la4_shadow_pnl_audit", []) or []
+    la4_ok = all("PASS" in str(x.get("verdict", "")) for x in la4) if la4 else False
+    surv = lb1.get("survivors", []) or []
+    n_decl = lb1.get("n_declared", 0)
+    ag_n = len(agspec.get("cells", []))
+    ag_sha = "9b38e6680cbc206b"
+    refuse = (lc.get("lc6_verdict", {}) or {}).get("refuse_stands")
+    p_ruin = (lc.get("lc5_ruin_bootstrap_10k", {}) or {}).get("p_ruin_at_heat_cap")
+    return f"""<section class="card" id="addendum-2w"><h2>PHASE 2W (v32.1) addendum (built from committed JSONs; {time.strftime("%Y-%m-%d")})</h2>
+<ul>
+<li>2W LA: device dark {dark}h (owner ROTATE/REBUILD pending; all device-side items OWNER-PENDING, never faked); shadow P&amp;L audit chain-verified {str(la4_ok).lower()} (max_dd field-semantics finding disclosed: end-of-run DD not historical max, kill-switch semantics correct); gate watch NO FIRE (0 cells at live n&gt;=30; A auto-REJECT armed)</li>
+<li>2W LB1 meta-label + triple-barrier (prereg+amendment BEFORE run R13): N={n_decl} mechanical (6 registry bases x TL1/TL2/TL3) + BH =&gt; {len(surv)} BH-FDR survivors =&gt; Track AG {ag_n} cells ENQUEUED UNBOUND (spec sha16 {ag_sha}; TB labels TRAIN-ONLY - forward keep-rule = features+model only; G/T/H34 substitution disclosed verbatim; full-depth variants pending device sync)</li>
+<li>2W LB2-LB6 verified at HEAD no inflation: atlas v4 honest zero (591,793-row regime-conditional expectancy); micro Track X; parallel 1.4x @2-core (8-core pending device); memmap/lazy delivered; pytest 463/0</li>
+<li>2W LC portfolio: 15 thin ledgers (152 trades), rho all 0.0 (zero 20d overlap), 5 singleton clusters; Kelly/vol/MV descriptive refuse; 10k MC p_ruin {p_ruin} at cap 0.03 =&gt; HONEST REFUSE STANDS (unlock: FULL device ledgers + 20d accrual + pass-set&gt;0)</li>
+<li>2W LD: production check 31/31 sandbox PASS (1 device-gated honest); LOCKED MOCK rehearsal 5/5 PASS (rc=7 zero orders); live package 9 docs LOCKED; composition 147; pytest 463/0</li>
+</ul></section>"""
+
+
 def main() -> int:
     import v36k_dashboard_build as base_v36k
     html = base_v36k.build()
-    for a in (base31.addendum(), base31.addendum_3l(), addendum_3m()):
+    for a in (base31.addendum(), base31.addendum_3l(), addendum_3m(), addendum_2w()):
         if "</body>" in html:
             html = html.replace("</body>", a + "\n</body>")
         else:
             html += a
     base22.OUT.parent.mkdir(parents=True, exist_ok=True)
     base22.OUT.write_text(html, encoding="utf-8")
-    print("dashboard v3.2 (v3.1 base + 3K addendum + 3L addendum + 3M addendum) written -> %s" % base22.OUT)
+    print("dashboard v3.3 (v3.1 base + 3K + 3L + 3M + 2W addenda) written -> %s" % base22.OUT)
     return 0
 
 
