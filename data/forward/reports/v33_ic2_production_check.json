@@ -1,6 +1,6 @@
 {
  "schema": "v33-IC2-production-check",
- "generated_utc": "2026-12-20T08:40:01Z",
+ "generated_utc": "2026-12-20T09:43:04Z",
  "checks": [
   {
    "check": "code:shadow engine",
@@ -119,7 +119,7 @@
   {
    "check": "audit:chain-verified",
    "ok": true,
-   "detail": "lines=71",
+   "detail": "lines=75",
    "device_gated": false
   },
   {
@@ -177,15 +177,15 @@
    "device_gated": false
   },
   {
-   "check": "composition:147",
+   "check": "composition:206",
    "ok": true,
-   "detail": "executor 147 scenarios (W37+V46+X2+AG3+Z2 counted-family set)",
+   "detail": "executor 206 scenarios (W37+V46+X2+AG3+Y59+Z2 counted-family set)",
    "device_gated": false
   },
   {
    "check": "integrity:suites",
    "ok": true,
-   "detail": "pytest 463/0 (458+5 AG) + paths 7/7 + merge 16/17 (same disclosed skip) run this cycle; secret scan CLEAN 1,941 files",
+   "detail": "pytest 468/0 (458+5 AG+5 Y) + paths 7/7 + merge 16/17 (same disclosed skip) run this cycle; secret scan CLEAN tracked files",
    "device_gated": false
   }
  ],
