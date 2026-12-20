@@ -97,3 +97,43 @@ monitor artifacts. Every checkpoint in `docs/bridge/v32_checkpoints/` links evid
 - **Rubric**: 77.0 unchanged (see LD7 recompute this cycle; single blocker = owner
   ROTATE/redeploy -> infra 0.40->1.00 => 83.0 in band).
 - **STOP**: after cycle-1 the campaign stops; awaiting owner words.
+
+---
+
+## 7. PHASE 3L (v33) cycle-1 addendum — 2026-12-20
+
+- **Device**: dark ~46.6h (last data 2026-12-18T10:42:25Z; HEAD==origin 0/0).
+  REBUILD = OWNER dashboard action (deploy/Dockerfile via Railway, KEEP /root);
+  runbook armed. Sustained REAL-DEMO shadow stays PENDING_DEVICE (R52 — sandbox
+  does not substitute; nothing counted).
+- **New enqueued**: Track Y — 59 cells (spec sha16 05f4f1fb60e88936) from the
+  3L_IB1 MASSIVE MINING run (owner word 500+): prereg 5b2115b33df399f1 committed
+  BEFORE the run; N=612 = 51 NEW families (RA..SZ minus SE; zero-collision vs 61
+  prior tags) x 2 ks x 6 SAME metals registry bases; gates verbatim frozen; BH
+  alpha 0.05 across ALL 612; seed 1234. Metals carry NO volume => no volume
+  predicate in the grid. Diversity: 35 families / 7 classes, max 3 cells per
+  family. Composition 147 -> 206; registry 131 -> 190; pytest 468/0.
+- **Regime (IC)**: h1 regimes on metals are TRANSIENT (median dwell 4 bars; 0
+  long-lived states); vol-break precedes transitions with 2.6-6.0x lift (committed
+  transition model, descriptive). NEW cross-TF vol-confluence class (36 variants,
+  prereg'd): 1 BH survivor — RESEARCH-ONLY because the GMM/HMM model params are
+  not committed (R45) => 0 regime-aware cells enqueued (honest). Path to staging =
+  AUTHORIZE NEW HYPOTHESIS + model commit + parity.
+- **Microstructure (ID)**: 4 NEW funding/liquidity families on 24 crypto bases,
+  N=192 => 0 BH survivors (honest zero). Taker imbalance profile (research-only):
+  hourly autocorr ~0 — no exploitable 1h persistence. OBI depth + true funding
+  term-structure remain NOT computable (disclosed).
+- **Portfolio (IE)**: HONEST REFUSE STANDS (10k MC p_ruin 0.9096 > 0.01 frozen
+  rule; rho 0.0, 5 singletons, 152 thin trades). Unlock conditions unchanged.
+- **Risk (IF)**: VaR95/99 + CVaR95/99 + stress trio + Sharpe/Sortino/Calmar
+  re-verified; universe exp_R -0.0334 net-negative (interpretation guard). IF5
+  risk-budget allocation: 7/15 ledgers usable, weights DESCRIPTIVE-ONLY (R53
+  build-only; live sizing REFUSED by the ruin gate).
+- **Observability**: dashboard v3.4 (3L cycle-1 addendum, committed-JSONs-only);
+  playbook v12 (this section); production check 31/31 sandbox PASS; MOCK
+  rehearsal 5/5 (rc=7 zero orders); rubric 77.0 UNCHANGED (R54 — single blocker
+  OWNER ROTATE => 83.0 in band).
+- **Gate watch**: NO GATE FIRED (0 cells at live n>=30); 16 cells watched;
+  distances re-run; A auto-REJECT armed (fires ONLY at the live n>=30
+  checkpoint); day-for-day ETA slip while dark. Day-30 = 2027-01-11 ladder held.
+- **STOP**: after cycle-1 the campaign stops; awaiting owner words.
