@@ -35,3 +35,11 @@ cycle -> U2 binds -> accrue toward n>=30. Ask for: DEPLOY REBUILD, then CONNECT 
 ## Trace
 data/battery/v383j_ib1_results.json; docs/preregistration/*.json; inbox/state.json (counters);
 docs/bridge/v31_checkpoints/3K_00..IA4; scripts/v313k_regime_ia1.py (gates assert-equal).
+
+## 2W update (2026-12-20)
+
+- Track AG (3 cells, 2W LB1 meta-label survivors) is now in the enqueued set — UNBOUND,
+  zero counted impact until device deploy + bind. Promotion path UNCHANGED: n>=30 + all
+  gates + dossier + owner words. No bar movement.
+- Portfolio refuse re-affirmed at 10k MC — promotion to demo remains blocked by
+  pass-set=0 AND the ruin gate on current evidence.
