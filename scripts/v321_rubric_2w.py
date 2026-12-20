@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""PHASE 2W (v32.1) LD7 — RUBRIC RECOMPUTE (R54 no-inflation).
+
+Starts from the CANONICAL v313k rubric component states (post 77.0, target band
+80-85) and applies ONLY the 2W evidence, honestly:
+  - NO component unlock is sandbox-side; every open unlock remains device-gated
+    (3L/3M precedent carried verbatim). 2W artifacts are recorded as LINEAGE
+    evidence (candidate-surface AG cells, LC 10k refuse, LA audits, LB
+    verifications, LD production/MOCK, pytest 463) — they do NOT move scores.
+  - data-integrity re-verified COMPLETE at 1.00 (canonical pytest 463/0 this
+    cycle + secret scan CLEAN + audit chain verified).
+Asserts weights 100 and post 77.0; writes data/forward/reports/v321_rubric.json.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SRC = ROOT / "data" / "forward" / "reports" / "v313k_rubric.json"
+OUT = ROOT / "data" / "forward" / "reports" / "v321_rubric.json"
+
+src = json.loads(SRC.read_text())
+comps = []
+for c in src["components"]:
+    nc = dict(c)
+    nc["pre_fraction"] = c["post_fraction"]  # 2W opened at the 3M state
+    comps.append(nc)
+
+post_total = sum(c["weight"] * c["post_fraction"] for c in comps)
+assert abs(sum(c["weight"] for c in comps) - 100) < 1e-9, "weights drift"
+assert abs(post_total - 77.0) < 1e-9, "post drift: %r" % post_total
+
+lineage_2w = [
+    "2W LA: device dark 45.5h+ verified from committed artifacts (owner ROTATE/REBUILD pending); shadow P&L audit chain-verified BOTH runs + max_dd field-semantics finding disclosed; gate watch NO FIRE (0 cells at live n>=30); secret scan CLEAN 1,941; audit chain 66->72 verified",
+    "2W LB1: meta-label + triple-barrier (prereg 472a965 + amendment a0236d2 BEFORE run R13; deterministic re-run parity EXACT): N=18 + BH alpha 0.05 => 3 BH-FDR survivors => Track AG 3 cells ENQUEUED UNBOUND (spec sha16 9b38e6680cbc206b; TB labels train-only => forward keep-rule features+model only; FULL executor-vs-miner parity; composition 147; canonical pytest 463/0) - candidate-surface LINEAGE (component already 1.00)",
+    "2W LB2-LB6: verified at HEAD no re-run inflation (atlas v4 honest zero 0/24 + 591,793-row regime-conditional expectancy; micro Track X; parallel 1.4x @2-core 8-core pending device; memmap/lazy delivered)",
+    "2W LC: portfolio honest refuse re-affirmed at 10,000-rep MC (p_ruin 0.9096 at cap 0.03; ladder all above 0.01 rule; 15 thin ledgers 152 trades; rho all 0.0; Kelly/vol/MV descriptive refuse) - promotion UNCHANGED",
+    "2W LD: production check 31/31 sandbox PASS (1 device-gated honest; composition pin 147); LOCKED MOCK rehearsal 5/5 PASS (rc=7 zero orders); live package 9 docs verified LOCKED; dashboard v3.3; playbook v11 + 2W; briefs refreshed",
+]
+
+out = {
+    "schema": "v321-rubric",
+    "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    "computed_at_commit": "2W LD7 (this commit)",
+    "supersedes": "v313k-rubric (canonical 77.0) as evidence base; scores UNCHANGED",
+    "r54_note": "2W recompute: post 77.0 UNCHANGED (R54 no inflation). NO component unlock is sandbox-side; all open unlocks remain device-gated. 2W evidence recorded as lineage only. Owner band 80-85: NOT reached - single blocker OWNER ROTATE/redeploy => infra 0.40->1.00 = +6.0 => 83.0 IN BAND; then soak+accrual+auto-fire +3.0 => 86.0, REAL-DEMO shadow sustained +4.95 => 90.95, fire-drill +3.0 + dashboard wiring +1.0 => 94.95 ceiling.",
+    "weights_verbatim": src.get("weights_verbatim", "infra 10 | data-integrity 10 | candidate-surface 15 | forward-evidence 15 | promotion 10 | demo-execution 15 | live-readiness 15 | owner-product 10"),
+    "target": src.get("target"),
+    "components": comps,
+    "post_total": round(post_total, 2),
+    "missing_list_plan": src.get("missing_list_plan"),
+    "evidence_2w_lineage": lineage_2w,
+}
+OUT.write_text(json.dumps(out, indent=1) + "\n")
+print(json.dumps({"post_total": out["post_total"], "components": len(comps),
+                  "verdict": "77.0 UNCHANGED - below owner band by 3.0; single blocker OWNER ROTATE"},
+                 indent=1))
