@@ -1,0 +1,75 @@
+{
+  "schema": "v321-lb1-metalabel-prereg",
+  "phase": "2W (v32.1) LB1",
+  "created_utc": "2026-12-20T08:40:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "owner_words": "DEEP RESEARCH (meta-label+regime+microstructure) ; KEEP BAR ; TARGET 80-85%",
+  "commit_before_run": true,
+  "r13_note": "Committed BEFORE any run (R13). Owner names bases G/T/H34. Base-substitution disclosure (verbatim, no spin): Track G-ARCHITECTURE is honored here (G = ML meta-label arch: logistic P(win) filter over engine signals - Track K v34 lineage); Track T and Track H34 HISTORICAL SIGNAL ROWS are NOT in-repo (G/H34 base engines require metals m15 depth: sandbox metals m15 = 2721 bars only, device-side full depth; T base generator not in-repo) => per R45/R71 the study runs on the 6 registry bases that DO have in-repo engine-exact rows (the campaign's strongest bases: produced counted A/E cells + all 3L/3M mining). G/T/H34 meta-label variants on FULL device depth are PENDING_DEVICE_SYNC - disclosed, never faked.",
+  "bases_registry": ["V10-017853", "V10-017850", "V10-024378", "V10-002209", "V10-005713", "V10-016567"],
+  "bases_note": "SAME 6 bases as 3L IE3 / 3M IA1 for lineage; C2-corrected rows for the bias-d1 base V10-005713 (v33_conventions.corrected_bias_rows, self-parity asserted); V10-016567 small base included mechanically, honest",
+  "novelty": {
+    "label_source": "TRIPLE-BARRIER labeling (PT/SL/horizontal) - NEW: never used in ANY committed prereg or run (grep proof at runtime: only learned-book notes mention it); campaign used engine fixed-R outcomes exclusively",
+    "cv": "PURGED walk-forward (embargo 64 base bars between train tail and validation head, applied INSIDE 5-fold CV and at final fit boundary) - v34 Track K used contiguous folds WITHOUT embargo; purge is new",
+    "method_class": "meta-label filter predicting P(triple-barrier win); forward keep-rule uses FEATURES+MODEL only (TB labels are train-only, never needed forward) => forward-computable (R45)",
+    "lineage": "Track K (v34 Z2) = meta-label on engine-R labels, no purge, pre-C1 conventions; LB1 = TB labels + purged CV + C1/C2-corrected features. Tags TL1/TL2/TL3 NEW vs every prior prereg (asserted at runtime)"
+  },
+  "n_declared": 18,
+  "grid": {
+    "mechanical": "6 bases x 3 barrier configs = 18 trials, prereg enumeration order, NO selection",
+    "barrier_configs": [
+      {"tag": "TL1", "pt_atr": 1.0, "sl_atr": 1.0},
+      {"tag": "TL2", "pt_atr": 1.5, "sl_atr": 1.5},
+      {"tag": "TL3", "pt_atr": 2.0, "sl_atr": 2.0}
+    ],
+    "barrier_semantics": {
+      "unit": "ATR14 of the OWN base series at the SIGNAL bar C1 index (completed bar, vb.indicators)",
+      "entry": "engine convention: open of the bar AFTER the signal bar (entry_ts = own_ts[i+1], entry_px = own_o[i+1]; exact-stamp match asserted)",
+      "path": "own series bars i+1 .. i+H inclusive (h/l for barriers, close for horizontal)",
+      "horizon_H": "ceil(86400 / tf_seconds) bars = 24 bars for h1 bases (1 trading day); all 6 bases asserted tf=h1 at runtime",
+      "PT_first": "+1 if PT hit before SL within H (long: high>=PT; short mirrored)",
+      "SL_first": "0 if SL hit before PT (long: low<=SL; short mirrored)",
+      "same_bar_both": "SL resolved FIRST (conservative, pinned)",
+      "horizontal": "neither barrier within H => label = sign(close[i+H] - entry); meta-label y=1 iff label>0"
+    }
+  },
+  "features": {
+    "note": "5 features, ALL computed at the SIGNAL bar C1 completed-bar index (C1: searchsorted(stamps, T-D+1, right)-1) or at ENTRY instant for d1 (C2); no containing-bar read anywhere; identical feature family shape to the Track G arch (f1..f5, v34 lineage) under corrected conventions",
+    "f1_side": "+1 long / -1 short (from row dir)",
+    "f2_vol_ratio": "atr14/atr100 at C1 (vg.prim.atr for atr100), fallback 1.0 when non-finite",
+    "f3_rsi_side_aware": "long: clip((rsi14-30)/20,0,3)/3 ; short: clip((70-rsi14)/20,0,3)/3 (G-arch f5 verbatim)",
+    "f4_d1_bias_at_entry": "C2: last COMPLETED d1 day at entry instant; +1 if that day closed above its ema20 else -1 (v33_conventions semantics)",
+    "f5_d1_slope_x_side": "sign(d1.close[C1(entry)] - d1.close[C1(entry)-5]) * side (5-day d1 momentum; NO h4 dependency - metals h4 absent in sandbox, d1 present both sides)"
+  },
+  "meta_model": {
+    "family": "logistic regression via vg.logistic_fit (same as Track K/G arch; deterministic Newton, l2=1e-3, iters=20)",
+    "standardize": "train-split stats only (mean/std; std<1e-9 -> 1.0)",
+    "labels": "triple-barrier y (train-only)",
+    "purge_bars": 64,
+    "is_frac": 0.75,
+    "train_scope": "IS rows only (row oos flag == 0); filter applied to OOS rows only; gates evaluated on OOS (campaign evidence semantics)",
+    "theta_selection": "5-fold contiguous folds over IS rows; fold k validation = contiguous block; train = IS rows outside [fold_start-64, fold_end+64] (embargo INSIDE CV); at each theta in {0.45,0.50,0.55}: fit on train (y=TB), predict fold, keep p>=theta, mean ENGINE-R expectancy of kept; theta = argmax mean expectancy (ties -> lower theta); identical selection pattern to v34 Track K but with purge + TB labels",
+    "theta_grid": [0.45, 0.5, 0.55],
+    "final_fit": "logistic on ALL IS rows (standardized by IS stats); OOS keep rule: p_oos >= theta_selected"
+  },
+  "gates": {
+    "note": "VERBATIM v36/v39 + 3M IA1 identity asserted at run time (R10)",
+    "filt_n_min": 50,
+    "filt_pf_min": 1.5,
+    "filt_pf_vs_base": 1.2,
+    "filt_dd_max": 15,
+    "cost2x_pf_min": 1.5,
+    "cost2x_expR_gt": 0,
+    "shuffle_lt_filt": true,
+    "p_t_max": 0.05,
+    "bh_alpha": 0.05,
+    "shuffle_seed": 1234
+  },
+  "bh_note": "BH-FDR alpha 0.05 across ALL 18 trials (p_t on filtered OOS engine-R pnl); survivors = PASS gates AND BH-reject",
+  "enqueue_rule": "survivors => Track AG SEPARATE commit ONLY (spec sha16-pinned JSON + executor _track_ag_keep FEATURES+MODEL forward rule + parity test + registry-sync/alerts/tg_daily/rotate-verify pins + tests); mechanical prereg-enumeration order, NO selection either direction, cells UNBOUND (lesson-26); honest zero allowed; counters untouched; no orders",
+  "computability": "ALL features device-computable from own h1 (completed bars) + own d1 (completed days) - device forward stores completed bars (6 cols) => forward keep-rule = features+model only (R45-safe); TB labels never needed forward; ATR/RSI/EMA primitives already device-side (vb.indicators/vg.prim)",
+  "determinism": "no RNG except shuffle seed 1234 (pinned); logistic_fit deterministic; float64 throughout; exact-stamp asserts",
+  "honest_zero_allowed": true,
+  "counters_untouched": true,
+  "no_orders": true
+}
