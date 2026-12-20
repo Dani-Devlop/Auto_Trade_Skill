@@ -1,0 +1,125 @@
+"""PHASE 3N (v39) cycle-1 — 3N_IB3 TRACK AC ENQUEUE TESTS (spec frozen / 25 cells /
+executor-filter parity vs the mining run via the SHARED v49_families.fam_cond
+implementation / verbatim base / fail-closed / composition)."""
+import hashlib
+import json
+import pathlib
+import sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import v14_executor as ex  # noqa: E402
+import v39_registry_sync as sync  # noqa: E402
+import v10_battery as vb  # noqa: E402
+
+SPEC = ROOT / "data" / "preregistration" / "trackac_cells_v49.json"
+MINE = ROOT / "data" / "battery" / "v49_nib1_mine.json"
+
+
+def test_spec_frozen():
+    assert SPEC.exists()
+    assert hashlib.sha256(SPEC.read_bytes()).hexdigest()[:16] == "6147c0e319f0ff99"
+    spec = json.loads(SPEC.read_text())
+    assert spec["n_declared"] == 576 and spec["n_survivors"] == 25
+    assert len(ex.TRACK_AC_IDS) == 25
+    assert len(ex.TRACK_AC_CELL_BY_ID) == 25
+    assert ex._TRACK_AC_SPEC_PATH.resolve() == SPEC.resolve()
+    assert ex.TRACK_AC_FWD_START is None  # UNBOUND (lesson-26) at staging
+    assert len({c["mine_id"] for c in spec["cells"]}) == 25  # no duplicate lineage
+    assert ex._TRACK_AC_SPEC["prereg"].startswith("docs/preregistration/v49_mining_prereg_nib1.json")
+
+
+def test_ac_cells_verbatim_registry_base():
+    reg = {s["id"]: s for s in vb.load_registry()}
+    scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
+    assert len(scens) == 242  # 217 + 25 AC (composition pin, through 3N v39 IB3 R44)
+    for cid, cell in ex.TRACK_AC_CELL_BY_ID.items():
+        base = {k: v for k, v in reg[cell["sid"]].items() if k != "id"}
+        v = {k: v for k, v in scens[cid].items() if k != "id"}
+        assert base == v, "%s not verbatim vs registry base %s" % (cid, cell["sid"])
+
+
+def test_executor_filter_parity_vs_miner(monkeypatch):
+    """FULL parity proof: for EVERY survivor cell, recompute the keep mask via the
+    EXECUTOR path on the histdata series and assert n + pf match the mining run's
+    filt_oos EXACTLY. The predicate implementation is SHARED (v49_families.fam_cond
+    used by both miner and executor) — this test proves the WIRING (series selection,
+    cell mapping, k types), not just the math."""
+    spec = json.loads(SPEC.read_text())
+    mine_id_by_cid = {c["id"]: c["mine_id"] for c in spec["cells"]}
+    mine = {r["id"]: r for r in json.loads(MINE.read_text())["results"]}
+    import v35_ab1_walkforward as ab1
+    import v33_conventions as cc
+    reg = {s["id"]: s for s in vb.load_registry()}
+    oos_cache = {}
+
+    def oos_rows(sid):
+        if sid not in oos_cache:
+            rows, _ = cc.corrected_bias_rows(sid, ab1, vb,
+                                             __import__("v27_b1_tracke_gate"))
+            oos_cache[sid] = [r for r in rows if r[13] == 1]
+        return oos_cache[sid]
+
+    cache = {}
+
+    def feat(sym, tf):
+        key = "%s_%s" % (sym, tf)
+        if key not in cache:
+            s = vb.load_series(sym, tf)
+            if s is not None:
+                s["_ind"] = vb.indicators(s)
+                cc.ensure_x(s)
+            cache[key] = s
+        return cache[key]
+
+    # the executor's feature path reads FORWARD stores; in the sandbox feed it the
+    # identical histdata series (same dict shape + indicators + _x superset)
+    monkeypatch.setattr(ex, "_track_ac_feature", feat)
+    ex._TRACK_AC_SERIES_CACHE.clear()
+    checked = 0
+    for cid, cell in ex.TRACK_AC_CELL_BY_ID.items():
+        base_scen = reg[cell["sid"]]
+        sym = base_scen["symbol"]
+        h1 = feat(sym, "h1")
+        h4 = feat(sym, "h4")
+        d1 = feat(sym, "d1")
+        if None in (h1, h4, d1):
+            continue
+        oos = oos_rows(cell["sid"])
+        kept = []
+        for r in oos:
+            v = ex._track_ac_keep(cell, sym, r[0], 1 if r[1] == 1 else -1)
+            if bool(v) is True:  # truthiness (np.bool_ identity trap lesson, carried)
+                kept.append(r)
+        exp = mine[mine_id_by_cid[cid]]["legs"]["filt_oos"]
+        assert len(kept) == exp["n"], "%s keep-count drift %d != %s" % (cid, len(kept), exp["n"])
+        if kept:
+            m = __import__("v27_b1_tracke_gate").pool_metrics(kept)
+            assert m["pf"] == exp["pf"], "%s pf drift %s != %s" % (cid, m["pf"], exp["pf"])
+        checked += 1
+    assert checked >= 24, "parity coverage too low: %d" % checked
+
+
+def test_ac_unbound_and_failclosed(tmp_path, monkeypatch):
+    assert ex.TRACK_AC_FWD_START is None  # UNBOUND (lesson-26) at staging
+    monkeypatch.setattr(ex, "_track_ac_feature", lambda sym, tf: None)
+    cell = ex.TRACK_AC_CELL_BY_ID[ex.TRACK_AC_IDS[0]]
+    assert ex._track_ac_keep(cell, "XAUUSD", 1797094434, 1) is None  # fail-closed -> dropped
+    assert ex._track_ac_keep({"tag": "ZZ", "k": "zz", "sid": "V10-017853"},
+                             "XAUUSD", 1797094434, 1) is None  # unknown tag -> dropped
+    assert ex._track_ac_keep({"tag": "UG", "k": "bogus", "sid": "V10-017853"},
+                             "XAUUSD", 1797094434, 1) is None  # unknown k -> dropped
+    ex._TRACK_AC_SERIES_CACHE.clear()
+
+
+def test_ac_attribution_and_registry_pins():
+    meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
+    assert ex._v45_shadow_track({"id": ex.TRACK_AC_IDS[0]}, meta) == "track_ac"
+    assert sync.EXPECTED.get("track_ac") == 25 and sync.EXPECTED_TOTAL == 226  # 201 + 25 AC (3N v39 IB1)
+    counters = {"scenarios_meta": {tr: [] for tr in sync.EXPECTED}}
+    counters["scenarios_meta"]["track_ac"] = list(ex.TRACK_AC_IDS)
+    import v34_alerts as alerts
+    assert ex.TRACK_AC_IDS[0] in alerts.counted_ids(counters)  # counted-set pin
