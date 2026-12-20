@@ -1,0 +1,336 @@
+{
+ "schema": "v48-3M-MC-regime-prereg",
+ "phase": "PHASE 3M (v38) cycle-1 \u2014 3M_MC DEEP REGIME RESEARCH (owner word DEEP REGIME RESEARCH)",
+ "commit_before_run": true,
+ "generated_utc": "2026-12-20T11:42:00Z",
+ "n_declared": 48,
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567"
+ ],
+ "class": "deterministic ATR-state transition-timing gating (state/age defined from own h1 rolling ATR14 pctile(300); thresholds 1/3 and 2/3 frozen; windows F in {4,12}; modes fresh/stale)",
+ "state_def": "state(i)=-1 if pct<=1/3, +1 if pct>=2/3, else 0; age(i)=consecutive same-state bars ending at i, 0-state resets age=0; pct from v33_conventions.pctile_lt over trailing 300 ATR values INCLUDING current bar (same convention as 3L RD/SW)",
+ "variant_rule": "keep row iff state matches declared state AND (fresh: 1<=age<F; stale: age>=F); None (drop) if j<299 or pctile unavailable (fail-closed)",
+ "novelty_disclosure": {
+  "vs_3M_IA2": "IA2 = dwell-age gating on FROZEN GMM/HMM states (model params not committed => survivors RESEARCH-ONLY); MC = DETERMINISTIC rolling-ATR-pctile states with transition-timing windows \u2014 different state definition, computable, no gate re-shop",
+  "vs_3L_IC2": "IC2 = cross-TF vol-semantics CONFLUENCE on frozen states (h1 x d1 pair); MC = single-TF h1 state + AGE-based timing (freshness) \u2014 different predicate, no confluence",
+  "vs_ATR_pctile_families": "RD/SV/TS use ATR/std percentiles as LEVEL filters; MC uses percentile CLASS membership + dwell-AGE TIMING \u2014 the age dimension is the new surface (motivated by 3L IC1 transient-dwell finding + IC3 transition lift)"
+ },
+ "motivation": "3L IC1: XAUUSD h1 median dwell 4 bars, 0 long-lived states >=24 => h1 regimes TRANSIENT (timing matters); 3L IC3: vol-break lead-lag lift 2.6-6.0x => transition windows carry information",
+ "computability_disclosure": "R45: own h1 OHLC + atr14 ONLY (v10_battery.indicators); deterministic; ALL device-computable from bridge M1 aggregates; no frozen model params anywhere",
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 + 3L IE3 + 3M IA1 identity asserted at run time, R10)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1,
+  "is_fraction": 0.75
+ },
+ "variants_fixed_order": [
+  {
+   "sid": "V10-017853",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-017853",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-017853",
+   "state": "hi",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-017853",
+   "state": "hi",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-017853",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-017853",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-017853",
+   "state": "lo",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-017853",
+   "state": "lo",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-017850",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-017850",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-017850",
+   "state": "hi",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-017850",
+   "state": "hi",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-017850",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-017850",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-017850",
+   "state": "lo",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-017850",
+   "state": "lo",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-024378",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-024378",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-024378",
+   "state": "hi",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-024378",
+   "state": "hi",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-024378",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-024378",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-024378",
+   "state": "lo",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-024378",
+   "state": "lo",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-002209",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-002209",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-002209",
+   "state": "hi",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-002209",
+   "state": "hi",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-002209",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-002209",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-002209",
+   "state": "lo",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-002209",
+   "state": "lo",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-005713",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-005713",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-005713",
+   "state": "hi",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-005713",
+   "state": "hi",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-005713",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-005713",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-005713",
+   "state": "lo",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-005713",
+   "state": "lo",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-016567",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-016567",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-016567",
+   "state": "hi",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-016567",
+   "state": "hi",
+   "mode": "stale",
+   "F": 12
+  },
+  {
+   "sid": "V10-016567",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 4
+  },
+  {
+   "sid": "V10-016567",
+   "state": "lo",
+   "mode": "fresh",
+   "F": 12
+  },
+  {
+   "sid": "V10-016567",
+   "state": "lo",
+   "mode": "stale",
+   "F": 4
+  },
+  {
+   "sid": "V10-016567",
+   "state": "lo",
+   "mode": "stale",
+   "F": 12
+  }
+ ],
+ "grid_note": "mechanical enumeration: bases x states x modes x F (order above); NO selection either direction; survivors = BH-FDR over ALL 48; if survivors: Track AB staging SEPARATE commit ONLY (UNBOUND lesson-26)",
+ "honesty": {
+  "no_enqueue_in_prereg": true,
+  "counters_untouched": true,
+  "no_orders": true
+ }
+}
