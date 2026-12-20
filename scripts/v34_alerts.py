@@ -44,7 +44,7 @@ def counted_ids(counters):
     ids = set()
     for tr in ("track_a", "track_b", "track_e", "track_f", "track_g", "track_k",
                "track_h34", "track_l2", "track_m", "track_n",
-               "track_p", "track_r", "track_z", "track_w", "track_v", "track_x", "track_ag"):  # ... v v33 IA1; x v33 IB1; ag 2W LB1
+               "track_p", "track_r", "track_z", "track_w", "track_v", "track_x", "track_ag", "track_y"):  # ... v v33 IA1; x v33 IB1; ag 2W LB1; y 3L IB1
         ids.update(meta.get(tr) or [])
     return ids
 
