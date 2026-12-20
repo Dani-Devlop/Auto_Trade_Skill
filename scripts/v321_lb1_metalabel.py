@@ -284,7 +284,13 @@ def main() -> int:
         if p_t is None or p_t > gf["p_t_max"]:
             fails.append("p_t>0.05")
         rec = {"id": v["id"], "legs": legs, "fails": fails,
-               "verdict": "PASS_pending_BH" if not fails else "FAIL"}
+               "verdict": "PASS_pending_BH" if not fails else "FAIL",
+               "model": {"theta": theta, "w": [float(x) for x in w],
+                         "mu": [float(x) for x in mu], "sd": [float(x) for x in sd],
+                         "symbol": b["symbol"], "tf": b["tf"], "H": b["hb"],
+                         "pt_k": v["pt_k"], "sl_k": v["sl_k"],
+                         "feature_order": ["f1_side", "f2_atr14_100", "f3_rsi_side_aware",
+                                           "f4_d1_ema20_bias_at_entry", "f5_d1_slope5_x_side"]}}
         results.append(rec)
         if len(fails) == 1:
             near_miss.append({"id": v["id"], "fails": fails})
@@ -311,6 +317,7 @@ def main() -> int:
             else:
                 rec["verdict"] = "FAIL_BH_FDR"
                 rec["fails"].append("BH-FDR")
+    models = {r["id"]: r["model"] for r in results if r["verdict"] == "PASS_BH_FDR"}
 
     out = {
         "schema": "v321-LB1-metalabel",
@@ -325,6 +332,7 @@ def main() -> int:
         "amendment_1": prereg.get("amendment_1_pre_run"),
         "bases_substitution_disclosure": prereg["r13_note"],
         "survivors": survivors,
+        "models": models,
         "near_miss_one_leg": near_miss,
         "results": results,
         "honesty": {"no_enqueue_in_script": True, "counters_untouched": True, "no_orders": True,

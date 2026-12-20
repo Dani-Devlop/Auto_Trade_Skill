@@ -1,0 +1,115 @@
+"""PHASE 2W (v32.1) LB1 — TRACK AG ENQUEUE TESTS (spec frozen / 3 cells / executor
+meta-label keep-rule parity vs the mining run / verbatim base / fail-closed /
+UNBOUND / composition + registry pins)."""
+import hashlib
+import json
+import pathlib
+import sys
+
+import numpy as np
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import v14_executor as ex  # noqa: E402
+import v39_registry_sync as sync  # noqa: E402
+import v10_battery as vb  # noqa: E402
+
+SPEC = ROOT / "data" / "preregistration" / "trackag_cells_v321.json"
+SPEC_SHA16 = "9b38e6680cbc206b"
+MINE = ROOT / "data" / "battery" / "v321_lb1_metalabel.json"
+
+
+def test_spec_frozen():
+    assert SPEC.exists()
+    assert hashlib.sha256(SPEC.read_bytes()).hexdigest()[:16] == SPEC_SHA16
+    spec = json.loads(SPEC.read_text())
+    assert spec["n_declared"] == 18 and spec["n_survivors"] == 3
+    assert len(ex.TRACK_AG_IDS) == 3
+    assert len(ex.TRACK_AG_CELL_BY_ID) == 3
+    assert ex._TRACK_AG_SPEC_PATH.resolve() == SPEC.resolve()
+    assert ex.TRACK_AG_FWD_START is None  # UNBOUND (lesson-26) at staging
+    for c in spec["cells"]:
+        assert len(c["w"]) == 5 and len(c["mu"]) == 5 and len(c["sd"]) == 5
+        assert c["feature_order"][0] == "f1_side"
+
+
+def test_ag_cells_verbatim_registry_base():
+    reg = {s["id"]: s for s in vb.load_registry()}
+    scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
+    assert len(scens) == 147  # 144 (96+46V+2X) + 3 AG (composition pin, 2W LB1 R44)
+    for cid, cell in ex.TRACK_AG_CELL_BY_ID.items():
+        base = {k: v for k, v in reg[cell["base_sid"]].items() if k != "id"}
+        v = {k: v for k, v in scens[cid].items() if k != "id"}
+        assert base == v, "%s not verbatim vs registry base %s" % (cid, cell["base_sid"])
+
+
+def test_executor_filter_parity_vs_miner(monkeypatch):
+    """FULL parity proof: for EVERY survivor cell, recompute the keep mask via the
+    EXECUTOR path (frozen w/mu/sd/theta features+model rule) on the histdata series
+    and assert keep-count + pf match the mining run's filt_oos EXACTLY. The TB
+    labels are TRAIN-ONLY - this test proves the FORWARD rule (features+model)
+    reproduces the miner's filtered set on the same rows."""
+    spec = json.loads(SPEC.read_text())
+    mine_by_id = {r["id"]: r for r in json.loads(MINE.read_text())["results"]}
+    import v35_ab1_walkforward as ab1
+    import v33_conventions as cc
+    reg = {s["id"]: s for s in vb.load_registry()}
+    oos_cache = {}
+
+    def oos_rows(sid):
+        if sid not in oos_cache:
+            rows, _ = cc.corrected_bias_rows(sid, ab1, vb,
+                                             __import__("v27_b1_tracke_gate"))
+            oos_cache[sid] = [r for r in rows if r[13] == 1]
+        return oos_cache[sid]
+
+    cache = {}
+
+    def feat(sym, tf):
+        key = "%s_%s" % (sym, tf)
+        if key not in cache:
+            s = vb.load_series(sym, tf)
+            if s is not None:
+                s["_ind"] = vb.indicators(s)
+            cache[key] = s
+        return cache[key]
+
+    # the executor's feature path reads FORWARD stores; in the sandbox feed it the
+    # identical histdata series (same dict shape + indicators)
+    monkeypatch.setattr(ex, "_track_ag_feature", feat)
+    ex._TRACK_AG_SERIES_CACHE.clear()
+    checked = 0
+    for cid, cell in ex.TRACK_AG_CELL_BY_ID.items():
+        base_scen = reg[cell["base_sid"]]
+        sym = base_scen["symbol"]
+        oos = oos_rows(cell["base_sid"])
+        kept = []
+        for r in oos:
+            v = ex._track_ag_keep(cell, sym, r[0], 1 if r[1] == 1 else -1)
+            assert v is not None, "%s: feature unavailable on full histdata series" % cid
+            if bool(v) is True:  # truthiness (np.bool_ identity trap lesson, carried)
+                kept.append(r)
+        exp = mine_by_id[cell["mine_id"]]["legs"]["filt_oos"]
+        assert len(kept) == exp["n"], "%s keep-count drift %d != %s" % (cid, len(kept), exp["n"])
+        if kept:
+            m = __import__("v27_b1_tracke_gate").pool_metrics(kept)
+            assert m["pf"] == exp["pf"], "%s pf drift %s != %s" % (cid, m["pf"], exp["pf"])
+        checked += 1
+    assert checked == 3, "parity coverage too low: %d" % checked
+    ex._TRACK_AG_SERIES_CACHE.clear()
+
+
+def test_ag_unbound_and_failclosed(monkeypatch):
+    assert ex.TRACK_AG_FWD_START is None  # UNBOUND (lesson-26) at staging
+    monkeypatch.setattr(ex, "_track_ag_feature", lambda sym, tf: None)
+    cell = ex.TRACK_AG_CELL_BY_ID[ex.TRACK_AG_IDS[0]]
+    assert ex._track_ag_keep(cell, "XAGUSD", 1797094434, 1) is None  # fail-closed -> dropped
+    ex._TRACK_AG_SERIES_CACHE.clear()
+
+
+def test_attribution_and_composition():
+    meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
+    assert ex._v45_shadow_track({"id": ex.TRACK_AG_IDS[0]}, meta) == "track_ag"
+    assert sync.EXPECTED.get("track_ag") == 3 and sync.EXPECTED_TOTAL == 131  # 128 + 3 AG (2W LB1)
