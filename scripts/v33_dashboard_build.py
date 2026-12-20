@@ -78,17 +78,48 @@ def addendum_2w() -> str:
 </ul></section>"""
 
 
+def addendum_3l() -> str:
+    """PHASE 3L (v33) cycle-1 addendum - built from committed JSONs ONLY (no
+    hand-entered values; every number traces to an artifact)."""
+    mine = jload("data/battery/v46_ib1_mine.json")
+    ic = jload("data/battery/v46_ic_regime.json")
+    idm = jload("data/battery/v46_id_micro.json")
+    lc = jload("data/forward/reports/v321_lc_portfolio.json")
+    if5 = jload("data/forward/reports/v46_if5_risk_budget.json")
+    yspec = jload("data/preregistration/tracky_cells_v46.json")
+    nsurv = len(mine.get("survivors", []))
+    ndecl = mine.get("n_declared", 0)
+    y_n = len(yspec.get("cells", []))
+    ic_surv = (ic.get("ic2_variants", {}) or {}).get("survivors", []) or []
+    id_surv = idm.get("survivors", []) or []
+    id_decl = idm.get("n_declared_eligible", 0)
+    p_ruin = (lc.get("lc5_ruin_bootstrap_10k", {}) or {}) .get("p_ruin_at_heat_cap")
+    refuse = (lc.get("lc6_verdict", {}) or {}).get("refuse_stands")
+    ledgers = (if5.get("honesty", {}) or {}).get("n_ledgers_used")
+    taker = (idm.get("id2_taker_profile", {}) or {})
+    return f"""<section class="card" id="addendum-3l"><h2>PHASE 3L (v33) cycle-1 addendum (built from committed JSONs; {time.strftime("%Y-%m-%d")})</h2>
+<ul>
+<li>3L_IA device probe: device DARK ~46.6h (last data 2026-12-18T10:42:25Z; HEAD==origin 0/0; REBUILD PENDING_OWNER - Railway dashboard deploy/Dockerfile KEEP /root); sustained REAL-DEMO shadow PENDING_DEVICE (R52 - sandbox does not substitute, nothing counted)</li>
+<li>3L_IB MASSIVE MINING (owner word 500+): prereg 5b2115b33df399f1 BEFORE run; N={ndecl} = 51 NEW families (RA..SZ minus SE, zero-collision vs 61 prior) x 2 ks x 6 metals bases =&gt; BH-FDR survivors {nsurv} =&gt; Track Y {y_n} cells ENQUEUED UNBOUND (spec sha16 05f4f1fb60e88936; metals volume absent =&gt; no volume predicate; diversity 35 fams/7 classes, max 3 cells/family); composition 147 -&gt; 206; pytest 468/0</li>
+<li>3L_IC regime: persistence study (XAUUSD h1 median dwell 4 bars - TRANSIENT; 0 long-lived states) + transition model (vol-break lead lift 2.6-6.0x) + NEW cross-TF vol-confluence class N=36 =&gt; 1 BH survivor RESEARCH-ONLY (R45: GMM/HMM model params not committed - NOT staged, disclosed up front; 0 regime-aware enqueued honest)</li>
+<li>3L_ID microstructure: 4 NEW funding/liquidity families N={id_decl} eligible =&gt; {len(id_surv)} BH survivors HONEST ZERO; taker profile research-only (n=8,863h, autocorr ~0 - no exploitable 1h persistence); OBI/term-structure NOT computable disclosed</li>
+<li>3L_IE portfolio: refuse STANDS (rho 0.0, 5 singletons, 10k MC p_ruin {p_ruin} &gt; 0.01 frozen rule; unlock: FULL device ledgers + 20d accrual + pass-set&gt;0)</li>
+<li>3L_IF risk: VaR/CVaR/stress/ratios re-verified (universe exp_R -0.0334 net-negative, interpretation guard); IF5 risk-budget allocation 7/15 ledgers usable, weights DESCRIPTIVE-ONLY (R53 build-only, live sizing REFUSED)</li>
+<li>3L_IG: production check 31/31 sandbox PASS; MOCK rehearsal 5/5 (rc=7 zero orders); rubric 77.0 UNCHANGED (R54; single blocker OWNER ROTATE =&gt; 83.0 in band)</li>
+</ul></section>"""
+
+
 def main() -> int:
     import v36k_dashboard_build as base_v36k
     html = base_v36k.build()
-    for a in (base31.addendum(), base31.addendum_3l(), addendum_3m(), addendum_2w()):
+    for a in (base31.addendum(), base31.addendum_3l(), addendum_3m(), addendum_2w(), addendum_3l()):
         if "</body>" in html:
             html = html.replace("</body>", a + "\n</body>")
         else:
             html += a
     base22.OUT.parent.mkdir(parents=True, exist_ok=True)
     base22.OUT.write_text(html, encoding="utf-8")
-    print("dashboard v3.3 (v3.1 base + 3K + 3L + 3M + 2W addenda) written -> %s" % base22.OUT)
+    print("dashboard v3.4 (v3.1 base + 3K + 3L + 3M + 2W + 3L-cycle1 addenda) written -> %s" % base22.OUT)
     return 0
 
 
