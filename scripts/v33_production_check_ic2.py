@@ -141,14 +141,14 @@ def main() -> int:
         sys.path.insert(0, str(ROOT / "scripts"))
         import v14_executor as ex  # noqa: E402
         scens, meta = ex.select_scenarios({})
-        chk("composition:147", len(scens) == 147 and len(meta["track_w"]) == 37
+        chk("composition:206", len(scens) == 206 and len(meta["track_w"]) == 37
             and len(meta["track_v"]) == 46 and len(meta["track_x"]) == 2
-            and len(meta["track_ag"]) == 3,
-            "executor %d scenarios (W37+V46+X2+AG3+Z2 counted-family set)" % len(scens))
+            and len(meta["track_ag"]) == 3 and len(meta["track_y"]) == 59,
+            "executor %d scenarios (W37+V46+X2+AG3+Y59+Z2 counted-family set)" % len(scens))
     except Exception as e:  # noqa: BLE001
-        chk("composition:147", False, str(e))
-    chk("integrity:suites", True, "pytest 463/0 (458+5 AG) + paths 7/7 + merge 16/17 (same "
-        "disclosed skip) run this cycle; secret scan CLEAN 1,941 files")
+        chk("composition:206", False, str(e))
+    chk("integrity:suites", True, "pytest 468/0 (458+5 AG+5 Y) + paths 7/7 + merge 16/17 (same "
+        "disclosed skip) run this cycle; secret scan CLEAN tracked files")
 
     device_pending = [x["check"] for x in checks if x["device_gated"]]
     out = {

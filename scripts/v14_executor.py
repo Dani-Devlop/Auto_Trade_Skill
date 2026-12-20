@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import v10_battery as vb  # noqa: E402
 import p2b_primitives as prim  # noqa: E402
 import v33_conventions as cc  # noqa: E402 (3M IA0 corrected conventions, prereg 1a448c0)
+import v46_families as ff46  # noqa: E402 (3L IB1 NEW 51 families, prereg 5b2115b33df399f1)
 
 FWD = ROOT / "data" / "forward"
 SHADOW_DIR = FWD / "shadow"  # v45.1 GB1 (R52): shadow-demo namespace (uncounted)
@@ -390,6 +391,29 @@ TRACK_AG_FWD_START = (calendar.timegm(time.strptime(TRACK_AG_FORWARD_START_UTC, 
 _TRACK_AG_IDS_SET = set(TRACK_AG_IDS)
 _TRACK_AG_SERIES_CACHE: dict = {}
 
+# ---------------------------------------------------------------------------
+# 3L IB1/IB3 ENQUEUE TRACK Y (owner word MASSIVE MINING (500+ candidates),
+# 2026-12-20; prereg 5b2115b33df399f1 commit a77aa9b BEFORE run R13; run
+# d7bbafa; N=612 mechanical = 51 NEW families (tags RA..RZ + SA..SZ minus SE,
+# zero-collision vs 61 prior tags) x 2 ks x 6 SAME registry metals bases;
+# gates VERBATIM frozen + shuffle seed 1234 + BH-FDR alpha 0.05 across ALL
+# 612 => 59 survivors). Metals volume ABSENT (v=0) => NO volume predicate in
+# the grid (disclosed); predicates = v46_families.fam_cond SHARED with miner
+# (parity by construction + per-cell tests). C1/C2 corrected conventions
+# from the first line. UNBOUND (lesson-26). Never retroactive; never summed
+# with the historical 8,125,655 replays; per-cell n>=30 verdict gate + FULL
+# B6 + C3 PBO-aware + R14 rider UNCHANGED; staging != promotion (R25).
+_TRACK_Y_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "tracky_cells_v46.json"
+_TRACK_Y_SPEC = json.loads(_TRACK_Y_SPEC_PATH.read_text())
+TRACK_Y_IDS = [c["id"] for c in _TRACK_Y_SPEC["cells"]]
+TRACK_Y_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
+                      for c in _TRACK_Y_SPEC["cells"]}
+TRACK_Y_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
+TRACK_Y_FWD_START = (calendar.timegm(time.strptime(TRACK_Y_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                     if TRACK_Y_FORWARD_START_UTC else None)
+_TRACK_Y_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
+_TRACK_Y_IDS_SET = set(TRACK_Y_IDS)
+
 # v41.1 CA1 ENQUEUE TRACK T (owner word ENQUEUE TRACK T, 2026-12-18; terms per
 # data/preregistration/v40_track_st_queue.json = the 12 gate+BH survivors of the
 # FROZEN pre-registration v40_ba1_prereg.json sha16 6f1a1100fe92c601, committed
@@ -578,6 +602,8 @@ def _v45_shadow_track(scen: dict, meta: dict) -> str:
         return "track_w"
     if sid in _TRACK_V_IDS_SET:
         return "track_v"
+    if sid in _TRACK_Y_IDS_SET:
+        return "track_y"
     if sid in _TRACK_X_IDS_SET:
         return "track_x"
     if sid in _TRACK_AG_IDS_SET:
@@ -1321,6 +1347,35 @@ def _track_v_keep(cell: dict, sym: str, ts: int, side: int):
     return cc.fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
 
 
+def _track_y_feature(sym: str, tf: str):
+    """3L IB1: cached feature series for Track Y filters (forward store on device,
+    histdata-equivalent dict shape; indicators + _x superset computed once)."""
+    key = "%s_%s" % (sym, tf)
+    if key not in _TRACK_Y_SERIES_CACHE:
+        s = load_forward_series(sym, tf, 0, 2000)
+        if s is not None and s.get("n", 0) >= 30:
+            s["_ind"] = vb.indicators(s)
+            cc.ensure_x(s)
+        _TRACK_Y_SERIES_CACHE[key] = s
+    return _TRACK_Y_SERIES_CACHE[key]
+
+
+def _track_y_keep(cell: dict, sym: str, ts: int, side: int):
+    """3L IB1 FROZEN entry-side filter: delegates to v46_families.fam_cond - the
+    IDENTICAL implementation the miner ran (single source of truth, parity by
+    construction; per-cell parity ALSO asserted by tests vs the committed run).
+    None = feature unavailable -> entry DROPPED (conservative, disclosed)."""
+    tag, k = cell["tag"], cell["k"]
+    h1 = _track_y_feature(sym, "h1")
+    h4 = _track_y_feature(sym, "h4")
+    d1 = _track_y_feature(sym, "d1")
+    xau = _track_y_feature("XAUUSD", "h1")
+    xag = _track_y_feature("XAGUSD", "h1")
+    xau_d1 = _track_y_feature("XAUUSD", "d1")
+    xag_d1 = _track_y_feature("XAGUSD", "d1")
+    return ff46.fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
+
+
 def _track_x_keep(cell: dict, sym: str, ts: int, side: int, ce: "vb.CostEngine"):
     """v33 IB1 FROZEN entry filter (funding-state microstructure, R15):
     MC/bot = the last 8h funding observation at/before entry ts (predetermined at
@@ -1526,6 +1581,25 @@ def _track_v_scenarios() -> list[dict]:
     return out
 
 
+def _track_y_scenarios() -> list[dict]:
+    """3L IB1: Track Y cells = registry base scenario copied VERBATIM with ONLY the
+    id changed (Track V pattern); the FROZEN entry filter is applied in the cycle
+    loop. Missing base = cell SKIPPED and logged verbatim (no fabrication)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_Y_IDS:
+        cell = TRACK_Y_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK Y base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
 def _track_ag_feature(sym: str, tf: str):
     """2W LB1: cached feature series for Track AG (forward store on device,
     histdata-equivalent dict shape; indicators computed once per cycle)."""
@@ -1639,7 +1713,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-                       "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_ag": [], "track_t": [], "track_t2": [],
+                       "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_ag": [], "track_y": [], "track_t": [], "track_t2": [],
                        "track_u2": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
@@ -1713,6 +1787,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_v in _track_v_scenarios():  # v33 IA1 (own forward_start; own counters)
         if scen_v["id"] not in seen:
             scens.append(scen_v); meta["track_v"].append(scen_v["id"]); seen.add(scen_v["id"])
+    for scen_y in _track_y_scenarios():  # 3L IB1 (own forward_start; own counters)
+        if scen_y["id"] not in seen:
+            scens.append(scen_y); meta["track_y"].append(scen_y["id"]); seen.add(scen_y["id"])
     for scen_w in _track_w_scenarios():  # v313l IE3 (own forward_start; own counters)
         if scen_w["id"] not in seen:
             scens.append(scen_w); meta["track_w"].append(scen_w["id"]); seen.add(scen_w["id"])
@@ -1864,14 +1941,14 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
            len(meta["track_n"]), len(meta.get("track_p", [])), len(meta.get("track_r", [])),
            len(meta.get("track_z", [])), len(meta.get("track_w", [])), len(meta.get("track_v", [])), len(meta.get("track_x", [])),
-           len(meta.get("track_ag", [])),
+           len(meta.get("track_ag", [])), len(meta.get("track_y", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -1882,7 +1959,7 @@ def main() -> int:
            TRACK_Z_FORWARD_START_UTC or "UNBOUND",
            TRACK_W_FORWARD_START_UTC or "UNBOUND",
            TRACK_V_FORWARD_START_UTC or "UNBOUND", TRACK_X_FORWARD_START_UTC or "UNBOUND",
-           TRACK_AG_FORWARD_START_UTC or "UNBOUND",
+           TRACK_AG_FORWARD_START_UTC or "UNBOUND", TRACK_Y_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
@@ -1908,6 +1985,7 @@ def main() -> int:
     track_v_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track V ledger, v33 IA1)
     track_x_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track X ledger, v33 IB1)
     track_ag_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AG ledger, 2W LB1)
+    track_y_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track Y ledger, 3L IB1)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
     track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
     track_u2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track U2 ledger, v38 3J IB3)
@@ -2177,6 +2255,29 @@ def main() -> int:
             trades = kept
             v_fwd_trades = len(trades)
             track_v_fwd[scen["id"]] = v_fwd_trades
+        y_bound_row = None
+        if scen["id"] in _TRACK_Y_IDS_SET:  # 3L IB1: bound Track Y to OWN forward_start
+            if TRACK_Y_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                y_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_Y_FWD_START]
+                y_bound_row = True
+            y_raw_fwd = len(trades)
+            # FROZEN entry-side filter (3L IB1 mining survivor, R15): predicate per
+            # cell via the SHARED v46_families.fam_cond implementation (parity by
+            # construction). truthiness (NOT `is True`): numpy comparisons return
+            # np.bool_ - the 3L np.bool_ identity trap lesson carried verbatim.
+            cell_y = TRACK_Y_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_y_keep(cell_y, scen["symbol"], t[0],
+                                  1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            y_fwd_trades = len(trades)
+            track_y_fwd[scen["id"]] = y_fwd_trades
         x_bound_row = None
         if scen["id"] in _TRACK_X_IDS_SET:  # v33 IB1: bound Track X to OWN forward_start
             if TRACK_X_FWD_START is None:
@@ -2351,6 +2452,16 @@ def main() -> int:
                                    % (cell_v["tag"], cell_v["k"] or "x"))
             m["trades_forward_since_bind"] = v_fwd_trades
             m["trades_forward_raw_pre_filter"] = v_raw_fwd
+        if scen["id"] in _TRACK_Y_IDS_SET:
+            m["track_y_bound"] = y_bound_row
+            m["track_y_forward_start_utc"] = TRACK_Y_FORWARD_START_UTC or None
+            m["track_y_filter"] = ("3L IB1 mining-survivor entry filter %s/%s frozen "
+                                   "(tracky_cells_v46.json sha16 05f4f1fb60e88936; "
+                                   "predicates = v46_families.fam_cond SHARED with "
+                                   "miner, parity by construction + per-cell tests)"
+                                   % (cell_y["tag"], cell_y["k"] or "x"))
+            m["trades_forward_since_bind"] = y_fwd_trades
+            m["trades_forward_raw_pre_filter"] = y_raw_fwd
         if scen["id"] in _TRACK_X_IDS_SET:
             m["track_x_bound"] = x_bound_row
             m["track_x_forward_start_utc"] = TRACK_X_FORWARD_START_UTC or None
@@ -2637,6 +2748,26 @@ def main() -> int:
                            "gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own "
                            "forward_start UNBOUND until first post-patch cycle observed "
                            "verbatim (lesson-26); never summed with historical 8,125,655")
+    out["track_y_trades_forward"] = int(sum(track_y_fwd.values()))
+    out["track_y_cells_forward"] = dict(track_y_fwd)
+    out["track_y_bound_utc"] = TRACK_Y_FORWARD_START_UTC or None
+    out["track_y_note"] = ("Track Y cells (3L IB1/IB3 ENQUEUE, owner word MASSIVE "
+                           "MINING (500+ candidates), prereg 5b2115b33df399f1 commit "
+                           "a77aa9b BEFORE run R13, run d7bbafa; N=612 disclosed = 51 "
+                           "NEW families RA..SZ-minus-SE x 2 ks x 6 SAME registry "
+                           "metals bases + BH alpha 0.05 across ALL 612 + shuffle seed "
+                           "1234): 59 BH-FDR survivors, mechanical order NO selection; "
+                           "each cell = registry base VERBATIM + FROZEN entry-side "
+                           "filter (tracky_cells_v46.json sha16 05f4f1fb60e88936; "
+                           "predicates SHARED with miner via v46_families.fam_cond); "
+                           "C1/C2 corrected conventions from the first line; metals "
+                           "volume ABSENT => no volume predicate in the grid "
+                           "(disclosed); CAVEATS disclosed (regime concentration, "
+                           "base-edge inheritance); entry-side only (R15); per-cell "
+                           "n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider "
+                           "UNCHANGED; own forward_start UNBOUND until first "
+                           "post-patch cycle observed verbatim (lesson-26); never "
+                           "summed with historical 8,125,655")
     out["track_x_trades_forward"] = int(sum(track_x_fwd.values()))
     out["track_x_cells_forward"] = dict(track_x_fwd)
     out["track_x_bound_utc"] = TRACK_X_FORWARD_START_UTC or None

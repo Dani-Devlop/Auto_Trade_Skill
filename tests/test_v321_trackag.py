@@ -38,7 +38,7 @@ def test_spec_frozen():
 def test_ag_cells_verbatim_registry_base():
     reg = {s["id"]: s for s in vb.load_registry()}
     scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
-    assert len(scens) == 147  # 144 (96+46V+2X) + 3 AG (composition pin, 2W LB1 R44)
+    assert len(scens) == 206  # 147 + 59 Y (composition pin, 2W LB1 R44 + 3L IB1 R44)
     for cid, cell in ex.TRACK_AG_CELL_BY_ID.items():
         base = {k: v for k, v in reg[cell["base_sid"]].items() if k != "id"}
         v = {k: v for k, v in scens[cid].items() if k != "id"}
@@ -112,4 +112,4 @@ def test_ag_unbound_and_failclosed(monkeypatch):
 def test_attribution_and_composition():
     meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
     assert ex._v45_shadow_track({"id": ex.TRACK_AG_IDS[0]}, meta) == "track_ag"
-    assert sync.EXPECTED.get("track_ag") == 3 and sync.EXPECTED_TOTAL == 131  # 128 + 3 AG (2W LB1)
+    assert sync.EXPECTED.get("track_ag") == 3 and sync.EXPECTED_TOTAL == 190  # 131 + 59 Y (3L IB1)
