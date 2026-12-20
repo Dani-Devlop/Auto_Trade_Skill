@@ -1,6 +1,6 @@
 {
  "schema": "v33-IB2-risk-v4",
- "generated_utc": "2026-12-20T11:26:03Z",
+ "generated_utc": "2026-12-20T12:32:14Z",
  "prereg": "docs/preregistration/v33_risk_prereg_ib2.json",
  "prereg_sha16": "bb51581e94ba4cc8",
  "universe": {
@@ -9614,6 +9614,22 @@
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
+  "TRACKG-002-ML-XAGUSD": {
+   "n": 1,
+   "ann_sharpe": null,
+   "ann_sortino": null,
+   "calmar": null,
+   "max_dd_pct": 0.0,
+   "exp_R": 1.998954,
+   "var95": -1.998954,
+   "cvar95": -1.998954,
+   "var99": -1.998954,
+   "cvar99": -1.998954,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
   "TRACKH34-001-REGDIV-XAGUSD": {
    "n": 2,
    "ann_sharpe": -40.2582,
@@ -9634,13 +9650,13 @@
    "n": 1,
    "ann_sharpe": null,
    "ann_sortino": null,
-   "calmar": null,
-   "max_dd_pct": 0.0,
-   "exp_R": 4.880064,
-   "var95": -4.880064,
-   "cvar95": -4.880064,
-   "var99": -4.880064,
-   "cvar99": -4.880064,
+   "calmar": -85.7066,
+   "max_dd_pct": 1.1668,
+   "exp_R": -1.166772,
+   "var95": 1.166772,
+   "cvar95": 1.166772,
+   "var99": 1.166772,
+   "cvar99": 1.166772,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
@@ -9663,18 +9679,18 @@
    }
   },
   "V10-017853": {
-   "n": 11,
-   "ann_sharpe": -22.6948,
-   "ann_sortino": -45.3225,
+   "n": 14,
+   "ann_sharpe": -12.3914,
+   "ann_sortino": -17.0059,
    "calmar": -3.5402,
    "max_dd_pct": 28.2467,
-   "exp_R": -1.960026,
-   "var95": 7.578731,
+   "exp_R": -1.614954,
+   "var95": 7.443959,
    "cvar95": 8.027973,
-   "var99": 7.938125,
+   "var99": 7.91117,
    "cvar99": 8.027973,
    "cvar99_ci95": [
-    2.587,
+    2.1968,
     4.309
    ],
    "small_n_flag": false,
@@ -9719,19 +9735,19 @@
    }
   },
   "V10-022762": {
-   "n": 44,
-   "ann_sharpe": -47.1435,
-   "ann_sortino": -49.9013,
-   "calmar": -1.3817,
-   "max_dd_pct": 72.3759,
-   "exp_R": -2.8333,
-   "var95": 9.108734,
-   "cvar95": 10.991142,
-   "var99": 11.953475,
+   "n": 27,
+   "ann_sharpe": -55.0885,
+   "ann_sortino": -56.6063,
+   "calmar": -1.5948,
+   "max_dd_pct": 62.7052,
+   "exp_R": -3.525269,
+   "var95": 10.544053,
+   "cvar95": 11.846941,
+   "var99": 12.2122,
    "cvar99": 12.607897,
    "cvar99_ci95": [
-    0.0983,
-    2.2806
+    -0.2263,
+    1.0305
    ],
    "small_n_flag": false,
    "S_regime_shift": {

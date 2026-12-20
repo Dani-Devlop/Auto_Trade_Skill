@@ -1,6 +1,6 @@
 {
  "schema": "v321-LC-portfolio",
- "generated_utc": "2026-12-20T11:26:00Z",
+ "generated_utc": "2026-12-20T12:31:09Z",
  "lc1_ledger_inventory": {
   "device_published_ledgers": [
    {
@@ -10,6 +10,10 @@
    {
     "file": "TRACKF-005-PEF-USDJPY.npz",
     "n": 2
+   },
+   {
+    "file": "TRACKG-002-ML-XAGUSD.npz",
+    "n": 1
    },
    {
     "file": "TRACKH34-001-REGDIV-XAGUSD.npz",
@@ -25,7 +29,7 @@
    },
    {
     "file": "V10-017853.npz",
-    "n": 11
+    "n": 14
    },
    {
     "file": "V10-019296.npz",
@@ -37,7 +41,7 @@
    },
    {
     "file": "V10-022762.npz",
-    "n": 44
+    "n": 27
    },
    {
     "file": "V10-022771.npz",
@@ -64,21 +68,27 @@
     "n": 5
    }
   ],
-  "total_trades": 152,
+  "total_trades": 139,
   "full_device_ledgers": "UNAVAILABLE (device dark since 2026-12-18T10:42Z; owner ROTATE/REBUILD pending; LC1 pull blocked R71)",
   "frozen_530_pool_historical": "NOT a valid universe input per frozen prereg verbatim (3M IC1 precedent); research-only"
  },
  "lc2_correlation": {
   "rho": {
    "TRACKF-003|TRACKF-005": 0.0,
+   "TRACKF-003|TRACKG-002": 0.0,
    "TRACKF-003|TRACKH34-001": 0.0,
    "TRACKF-003|TRACKK-001": 0.0,
    "TRACKF-003|forward_cells": 0.0,
    "TRACKF-003|shadow": 0.0,
+   "TRACKF-005|TRACKG-002": 0.0,
    "TRACKF-005|TRACKH34-001": 0.0,
    "TRACKF-005|TRACKK-001": 0.0,
    "TRACKF-005|forward_cells": 0.0,
    "TRACKF-005|shadow": 0.0,
+   "TRACKG-002|TRACKH34-001": 0.0,
+   "TRACKG-002|TRACKK-001": 0.0,
+   "TRACKG-002|forward_cells": 0.0,
+   "TRACKG-002|shadow": 0.0,
    "TRACKH34-001|TRACKK-001": 0.0,
    "TRACKH34-001|forward_cells": 0.0,
    "TRACKH34-001|shadow": 0.0,
@@ -90,6 +100,7 @@
   "tracks": [
    "TRACKF-003",
    "TRACKF-005",
+   "TRACKG-002",
    "TRACKH34-001",
    "TRACKK-001",
    "forward_cells",
@@ -102,6 +113,9 @@
   ],
   [
    "TRACKF-005"
+  ],
+  [
+   "TRACKG-002"
   ],
   [
    "TRACKH34-001"
@@ -120,50 +134,54 @@
   "kelly_descriptive": {
    "TRACKF-003": 0.0,
    "TRACKF-005": 0.0,
+   "TRACKG-002": 0.0,
    "TRACKH34-001": 0.0,
    "TRACKK-001": 0.0,
    "forward_cells": 0.0,
    "shadow": 0.0
   },
   "risk_parity_inverse_vol": {
-   "TRACKF-003": 0.437722,
-   "TRACKF-005": 0.416197,
+   "TRACKF-003": 0.437749,
+   "TRACKF-005": 0.416222,
+   "TRACKG-002": 0.0,
    "TRACKH34-001": 0.0,
    "TRACKK-001": 0.0,
-   "forward_cells": 0.003788,
-   "shadow": 0.142293
+   "forward_cells": 0.003727,
+   "shadow": 0.142302
   },
   "mean_var_max_sharpe": {
-   "TRACKF-003": 0.166667,
-   "TRACKF-005": 0.166667,
-   "TRACKH34-001": 0.166667,
-   "TRACKK-001": 0.166667,
-   "forward_cells": 0.166667,
-   "shadow": 0.166667
+   "TRACKF-003": 0.142857,
+   "TRACKF-005": 0.142857,
+   "TRACKG-002": 0.142857,
+   "TRACKH34-001": 0.142857,
+   "TRACKK-001": 0.142857,
+   "forward_cells": 0.142857,
+   "shadow": 0.142857
   },
   "frozen_v45_equal_risk_at_heat_cap": {
-   "TRACKF-003": 0.005,
-   "TRACKF-005": 0.005,
-   "TRACKH34-001": 0.005,
-   "TRACKK-001": 0.005,
-   "forward_cells": 0.005,
-   "shadow": 0.005
+   "TRACKF-003": 0.004286,
+   "TRACKF-005": 0.004286,
+   "TRACKG-002": 0.004286,
+   "TRACKH34-001": 0.004286,
+   "TRACKK-001": 0.004286,
+   "forward_cells": 0.004286,
+   "shadow": 0.004286
   }
  },
  "lc5_ruin_bootstrap_10k": {
   "n_reps": 10000,
   "seed": 20261220,
   "semantics": "SAME iid-daily-resample as v45 ruine_bootstrap, verbatim; 10k reps descriptive upgrade (1000 -> 10000), NOT a gate re-shop",
-  "p_ruin_at_heat_cap": 0.9212,
+  "p_ruin_at_heat_cap": 0.9045,
   "ladder_heat_to_p_ruin": {
-   "0.03": 0.9212,
-   "0.015": 0.8709,
-   "0.0075": 0.8873
+   "0.03": 0.9045,
+   "0.015": 0.8377,
+   "0.0075": 0.867
   },
   "heat_acceptable_per_frozen_rule": null,
   "v45_1000rep_reference": {
    "heat_accepted": null,
-   "p_ruin_at_accepted_heat": 0.888,
+   "p_ruin_at_accepted_heat": 0.864,
    "not_liveable": true
   }
  },
@@ -175,7 +193,7 @@
    "sustained accrual through the 20-overlap-day rule",
    "pass-set > 0 universe (owner CONNECT MT5 word) \u2014 structurally empty today"
   ],
-  "honest_note": "6 clusters (incl. shadow singleton when a root shadow journal exists - uncounted sizing-only input per v45 design), rho all 0.0 (zero 20-day overlap), 152 thin trades: the ruin gate correctly REJECTS sizing on insufficient evidence"
+  "honest_note": "7 clusters (incl. shadow singleton when a root shadow journal exists - uncounted sizing-only input per v45 design), rho all 0.0 (zero 20-day overlap), 139 thin trades: the ruin gate correctly REJECTS sizing on insufficient evidence"
  },
  "honesty": {
   "counters_untouched": true,
