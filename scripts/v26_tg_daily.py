@@ -131,6 +131,7 @@ def main() -> int:
     tw_ids = counters.get("scenarios_meta", {}).get("track_w", [])  # v313l IE3
     tv_ids = counters.get("scenarios_meta", {}).get("track_v", [])  # v33 IA1
     tx_ids = counters.get("scenarios_meta", {}).get("track_x", [])  # v33 IB1
+    tag_ids = counters.get("scenarios_meta", {}).get("track_ag", [])  # 2W LB1
     th_ids = counters.get("scenarios_meta", {}).get("track_h34", [])  # v34.1 Z2
     ta_n = sum(int(cells.get(s, {}).get("n") or 0) for s in ta_ids)
     tb_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tb_ids)
@@ -148,6 +149,7 @@ def main() -> int:
     tw_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tw_ids)  # v313l IE3
     tv_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tv_ids)  # v33 IA1
     tx_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tx_ids)  # v33 IB1
+    tag_n = sum(int(cells.get(s, {}).get("n") or 0) for s in tag_ids)  # 2W LB1
     fwd_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in ta_ids + tb_ids)
     f_bars = sum(int(cells.get(s, {}).get("forward_bars") or 0) for s in tf_ids)
 
@@ -184,6 +186,8 @@ def main() -> int:
         "Track V cells n=%d (own start %s, 46 corrected-convention mining survivors (N=606, families PA..QL), v33 IA1) | Track X cells n=%d (own start %s, funding-state micro survivors (N=240), v33 IB1)"
         % (tv_n, counters.get("track_v_bound_utc") or "UNBOUND",
            tx_n, counters.get("track_x_bound_utc") or "UNBOUND"),
+        "Track AG cells n=%d (own start %s, meta-label triple-barrier survivors (N=18, TB labels train-only), 2W LB1)"
+        % (tag_n, counters.get("track_ag_bound_utc") or "UNBOUND"),
         "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"
         % (counters.get("forward_paper_trades", 0), counters.get("research_trades", 0)),
         "Track A projection to n200: %s" % project_n200(ta_n, age_s),

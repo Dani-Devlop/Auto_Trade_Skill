@@ -1,0 +1,159 @@
+{
+ "schema": "v321-trackag-cells",
+ "phase": "2W (v32.1) LB1",
+ "created_utc": "2026-12-20T08:35:00Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "prereg": "docs/preregistration/v321_lb1_metalabel_prereg.json",
+ "prereg_commits": [
+  "472a965",
+  "a0236d2 (amendment 1 pre-run)"
+ ],
+ "run_commit": "a35163e",
+ "run_artifact": "data/battery/v321_lb1_metalabel.json",
+ "n_declared": 18,
+ "n_survivors": 3,
+ "enqueue_rule": "mechanical prereg-enumeration order (survivors in grid order: base-major, tag-minor; asserted above), NO selection either direction; UNBOUND (lesson-26) at staging; own counters namespace",
+ "forward_keep_rule": "features f1-f5 at the signal bar (C1 EXACT-stamp on own tf series; ATR14/ATR100/RSI14 engine primitives) + d1 at ENTRY instant (C2 last completed day; ema20 bias + 5-day slope x side) -> p = sigmoid(((X-mu)/sd) @ w) >= theta; TB labels TRAIN-ONLY never forward; any unavailable feature/model input -> entry DROPPED (conservative fail-closed)",
+ "feature_order": [
+  "f1_side",
+  "f2_atr14_100",
+  "f3_rsi_side_aware",
+  "f4_d1_ema20_bias_at_entry",
+  "f5_d1_slope5_x_side"
+ ],
+ "interpretation_guard": "historical-replay evidence NOT forward proof; meta-label filter params frozen NO refit on device",
+ "cells": [
+  {
+   "id": "TRACKAG-001-AG-TL1-V10-024378",
+   "mine_id": "AG-TL1-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "TL1",
+   "pt_k": 1.0,
+   "sl_k": 1.0,
+   "theta": 0.45,
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "H": 48,
+   "w": [
+    0.0,
+    0.3166088017329499,
+    0.16994167583336028,
+    0.1506445233885463,
+    -0.2397287342505834
+   ],
+   "mu": [
+    1.0,
+    1.074300749274695,
+    0.7062406977808036,
+    0.422360248447205,
+    0.32712215320910976
+   ],
+   "sd": [
+    1.0,
+    0.21077601929854875,
+    0.14945280614878276,
+    0.9029953711993183,
+    0.9416899260136607
+   ],
+   "feature_order": [
+    "f1_side",
+    "f2_atr14_100",
+    "f3_rsi_side_aware",
+    "f4_d1_ema20_bias_at_entry",
+    "f5_d1_slope5_x_side"
+   ],
+   "filt_ref": {
+    "n": 194,
+    "pf": 6.4638
+   }
+  },
+  {
+   "id": "TRACKAG-002-AG-TL1-V10-002209",
+   "mine_id": "AG-TL1-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "TL1",
+   "pt_k": 1.0,
+   "sl_k": 1.0,
+   "theta": 0.45,
+   "symbol": "XAUUSD",
+   "tf": "m30",
+   "H": 48,
+   "w": [
+    0.0,
+    0.15333483005759324,
+    0.34335026962269716,
+    0.1022169141965075,
+    -0.019361913909600376
+   ],
+   "mu": [
+    1.0,
+    0.9606302089527583,
+    0.58478926283423,
+    0.45077720207253885,
+    0.17098445595854922
+   ],
+   "sd": [
+    1.0,
+    0.18466052732331045,
+    0.11583234269058777,
+    0.875049616416178,
+    0.9693689869801924
+   ],
+   "feature_order": [
+    "f1_side",
+    "f2_atr14_100",
+    "f3_rsi_side_aware",
+    "f4_d1_ema20_bias_at_entry",
+    "f5_d1_slope5_x_side"
+   ],
+   "filt_ref": {
+    "n": 51,
+    "pf": 3.2105
+   }
+  },
+  {
+   "id": "TRACKAG-003-AG-TL3-V10-002209",
+   "mine_id": "AG-TL3-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "TL3",
+   "pt_k": 2.0,
+   "sl_k": 2.0,
+   "theta": 0.45,
+   "symbol": "XAUUSD",
+   "tf": "m30",
+   "H": 48,
+   "w": [
+    0.0,
+    0.021281607984801325,
+    0.10446299636318998,
+    -0.050529180823938806,
+    -0.09577699331354342
+   ],
+   "mu": [
+    1.0,
+    0.9606302089527583,
+    0.58478926283423,
+    0.45077720207253885,
+    0.17098445595854922
+   ],
+   "sd": [
+    1.0,
+    0.18466052732331045,
+    0.11583234269058777,
+    0.875049616416178,
+    0.9693689869801924
+   ],
+   "feature_order": [
+    "f1_side",
+    "f2_atr14_100",
+    "f3_rsi_side_aware",
+    "f4_d1_ema20_bias_at_entry",
+    "f5_d1_slope5_x_side"
+   ],
+   "filt_ref": {
+    "n": 59,
+    "pf": 2.8513
+   }
+  }
+ ]
+}

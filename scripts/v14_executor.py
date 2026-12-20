@@ -369,6 +369,27 @@ TRACK_X_FWD_START = (calendar.timegm(time.strptime(TRACK_X_FORWARD_START_UTC, "%
                      if TRACK_X_FORWARD_START_UTC else None)
 _TRACK_X_IDS_SET = set(TRACK_X_IDS)
 
+# ---------------------------------------------------------------------------
+# v32.1 2W LB1 ENQUEUE TRACK AG (owner word DEEP RESEARCH meta-label + triple-
+# barrier, 2026-12-20; prereg 472a965 + amendment 1 a0236d2 BEFORE run R13;
+# run a35163e; N=18 mechanical 6 registry bases x TL1/TL2/TL3 barrier configs;
+# 3 BH-FDR survivors). Meta-label filter predicting P(triple-barrier win):
+# TB labels TRAIN-ONLY (forward keep-rule = features+model only => R45
+# forward-computable); features f1-f5 = Track-G-arch family shape under C1/C2
+# corrected conventions; p = sigmoid((X-mu)/sd @ w) >= theta; params FROZEN
+# (NO device refit). UNBOUND (lesson-26). Never retroactive; never summed with
+# the historical 8,125,655 replays; per-cell n>=30 verdict gate + FULL B6 +
+# C3 PBO-aware + R14 rider UNCHANGED.
+_TRACK_AG_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackag_cells_v321.json"
+_TRACK_AG_SPEC = json.loads(_TRACK_AG_SPEC_PATH.read_text())
+TRACK_AG_IDS = [c["id"] for c in _TRACK_AG_SPEC["cells"]]
+TRACK_AG_CELL_BY_ID = {c["id"]: c for c in _TRACK_AG_SPEC["cells"]}
+TRACK_AG_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
+TRACK_AG_FWD_START = (calendar.timegm(time.strptime(TRACK_AG_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_AG_FORWARD_START_UTC else None)
+_TRACK_AG_IDS_SET = set(TRACK_AG_IDS)
+_TRACK_AG_SERIES_CACHE: dict = {}
+
 # v41.1 CA1 ENQUEUE TRACK T (owner word ENQUEUE TRACK T, 2026-12-18; terms per
 # data/preregistration/v40_track_st_queue.json = the 12 gate+BH survivors of the
 # FROZEN pre-registration v40_ba1_prereg.json sha16 6f1a1100fe92c601, committed
@@ -559,6 +580,8 @@ def _v45_shadow_track(scen: dict, meta: dict) -> str:
         return "track_v"
     if sid in _TRACK_X_IDS_SET:
         return "track_x"
+    if sid in _TRACK_AG_IDS_SET:
+        return "track_ag"
     if sid in meta.get("track_t", []):
         return "track_t"
     if sid in meta.get("track_t2", []):
@@ -1503,6 +1526,90 @@ def _track_v_scenarios() -> list[dict]:
     return out
 
 
+def _track_ag_feature(sym: str, tf: str):
+    """2W LB1: cached feature series for Track AG (forward store on device,
+    histdata-equivalent dict shape; indicators computed once per cycle)."""
+    key = "%s_%s" % (sym, tf)
+    if key not in _TRACK_AG_SERIES_CACHE:
+        s = load_forward_series(sym, tf, 0, 2000)
+        if s is not None and s.get("n", 0) >= 30:
+            s["_ind"] = vb.indicators(s)
+        _TRACK_AG_SERIES_CACHE[key] = s
+    return _TRACK_AG_SERIES_CACHE[key]
+
+
+def _track_ag_feats(cell: dict, sym: str, ts: int, side: int):
+    """2W LB1 FROZEN features f1-f5 (identical math to the miner
+    v321_lb1_metalabel.features, C1/C2 corrected): f1 side; f2 atr14/atr100 at
+    the signal bar C1 EXACT-stamp index (open-stamped series: the signal bar is
+    the last COMPLETED bar at entry - engine convention); f3 side-aware rsi14;
+    f4 d1 ema20 bias at the ENTRY instant (C2: last completed d1 day);
+    f5 d1 5-day slope x side. Returns np.array or None (any unavailable input ->
+    None -> entry DROPPED, conservative fail-closed)."""
+    own = _track_ag_feature(sym, cell["tf"])
+    d1 = _track_ag_feature(sym, "d1")
+    if own is None or own.get("n", 0) < 110 or d1 is None or d1.get("n", 0) < 25:
+        return None
+    i = int(np.searchsorted(own["ts"], ts))
+    if i >= own["n"] or int(own["ts"][i]) != int(ts):
+        return None  # exact signal-bar stamp required (the miner asserted the same)
+    atr14 = float(own["_ind"]["atr"][i])
+    if not np.isfinite(atr14) or atr14 <= 0:
+        return None
+    a100 = prim.atr(own["h"], own["l"], own["c"], 100)
+    atr100 = float(a100[i]) if a100 is not None and np.isfinite(a100[i]) and a100[i] > 0 else atr14
+    f2 = atr14 / atr100
+    rs = prim.rsi(own["c"], 14)
+    rv = float(rs[i]) if np.isfinite(rs[i]) else 50.0
+    if side > 0:
+        f3 = float(np.clip((rv - 30.0) / 20.0, 0, 3)) / 3.0
+    else:
+        f3 = float(np.clip((70.0 - rv) / 20.0, 0, 3)) / 3.0
+    entry_ts = int(own["ts"][i + 1]) if i + 1 < own["n"] else int(ts) + int(cc.DUR[cell["tf"]])
+    j = cc.fidx(d1["ts"], entry_ts, cc.DUR["d1"])
+    if j < 0:
+        return None
+    e20 = cc.ema(d1["c"], 20)
+    if not np.isfinite(e20[j]):
+        return None
+    f4 = 1.0 if float(d1["c"][j]) > float(e20[j]) else -1.0
+    f5 = float(np.sign(float(d1["c"][j]) - float(d1["c"][j - 5])) * side) if j >= 5 else 0.0
+    return np.array([float(side), f2, f3, f4, f5], dtype=np.float64)
+
+
+def _track_ag_keep(cell: dict, sym: str, ts: int, side: int):
+    """2W LB1 FROZEN meta-label keep rule: p = sigmoid(((X-mu)/sd) @ w) >= theta
+    (params from trackag_cells_v321.json, NO device refit). TB labels are
+    TRAIN-ONLY (never forward). Returns True/False/None; None = feature
+    unavailable -> entry DROPPED (conservative, disclosed)."""
+    X = _track_ag_feats(cell, sym, ts, side)
+    if X is None:
+        return None
+    z = float(((X - np.array(cell["mu"], dtype=np.float64)) /
+               np.array(cell["sd"], dtype=np.float64)) @ np.array(cell["w"], dtype=np.float64))
+    p = 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+    return bool(p >= cell["theta"])
+
+
+def _track_ag_scenarios() -> list[dict]:
+    """2W LB1: Track AG cells = registry base scenario copied VERBATIM with ONLY the
+    id changed (Track V/W/X pattern); the FROZEN meta-label keep rule is applied
+    in the cycle loop. Missing base = cell SKIPPED and logged verbatim."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_AG_IDS:
+        cell = TRACK_AG_CELL_BY_ID[cid]
+        base = reg.get(cell["base_sid"])
+        if base is None:
+            log("TRACK AG base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["base_sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
 def _track_x_scenarios() -> list[dict]:
     """v33 IB1: Track X cells = registry base scenario copied VERBATIM with ONLY the
     id changed (Track V/W pattern); the FROZEN funding-state entry filter is applied
@@ -1532,7 +1639,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     scens, meta = [], {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-                       "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_t": [], "track_t2": [],
+                       "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_ag": [], "track_t": [], "track_t2": [],
                        "track_u2": [], "track_c": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
@@ -1600,6 +1707,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_x in _track_x_scenarios():  # v33 IB1 (own forward_start; own counters)
         if scen_x["id"] not in seen:
             scens.append(scen_x); meta["track_x"].append(scen_x["id"]); seen.add(scen_x["id"])
+    for scen_ag in _track_ag_scenarios():  # 2W LB1 (own forward_start; own counters)
+        if scen_ag["id"] not in seen:
+            scens.append(scen_ag); meta["track_ag"].append(scen_ag["id"]); seen.add(scen_ag["id"])
     for scen_v in _track_v_scenarios():  # v33 IA1 (own forward_start; own counters)
         if scen_v["id"] not in seen:
             scens.append(scen_v); meta["track_v"].append(scen_v["id"]); seen.add(scen_v["id"])
@@ -1754,13 +1864,14 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
            len(meta["track_n"]), len(meta.get("track_p", [])), len(meta.get("track_r", [])),
            len(meta.get("track_z", [])), len(meta.get("track_w", [])), len(meta.get("track_v", [])), len(meta.get("track_x", [])),
+           len(meta.get("track_ag", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -1771,6 +1882,7 @@ def main() -> int:
            TRACK_Z_FORWARD_START_UTC or "UNBOUND",
            TRACK_W_FORWARD_START_UTC or "UNBOUND",
            TRACK_V_FORWARD_START_UTC or "UNBOUND", TRACK_X_FORWARD_START_UTC or "UNBOUND",
+           TRACK_AG_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
@@ -1795,6 +1907,7 @@ def main() -> int:
     track_w_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track W ledger, v313l IE3)
     track_v_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track V ledger, v33 IA1)
     track_x_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track X ledger, v33 IB1)
+    track_ag_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AG ledger, 2W LB1)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
     track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
     track_u2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track U2 ledger, v38 3J IB3)
@@ -2085,6 +2198,27 @@ def main() -> int:
             trades = kept
             x_fwd_trades = len(trades)
             track_x_fwd[scen["id"]] = x_fwd_trades
+        ag_bound_row = None
+        if scen["id"] in _TRACK_AG_IDS_SET:  # 2W LB1: bound Track AG to OWN forward_start
+            if TRACK_AG_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                ag_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_AG_FWD_START]
+                ag_bound_row = True
+            ag_raw_fwd = len(trades)
+            # FROZEN meta-label keep rule (2W LB1 survivor, R15): truthiness pattern
+            # (np.bool_ lesson carried); None = unavailable -> dropped
+            cell_ag = TRACK_AG_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_ag_keep(cell_ag, scen["symbol"], t[0],
+                                   1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            ag_fwd_trades = len(trades)
+            track_ag_fwd[scen["id"]] = ag_fwd_trades
         t_bound_row = None
         if scen["id"] in TRACK_T_IDS:  # v41.1 CA1: bound Track T to OWN forward_start
             if TRACK_T_FWD_START is None:
@@ -2227,6 +2361,16 @@ def main() -> int:
                                    % (cell_x["tag"], cell_x["k"]))
             m["trades_forward_since_bind"] = x_fwd_trades
             m["trades_forward_raw_pre_filter"] = x_raw_fwd
+        if scen["id"] in _TRACK_AG_IDS_SET:
+            m["track_ag_bound"] = ag_bound_row
+            m["track_ag_forward_start_utc"] = TRACK_AG_FORWARD_START_UTC or None
+            m["track_ag_filter"] = ("2W LB1 meta-label (triple-barrier TRAIN-ONLY) keep "
+                                    "rule %s frozen (trackag_cells_v321.json sha16 "
+                                    "9b38e6680cbc206b; features f1-f5 C1/C2 corrected; "
+                                    "p>=theta %.2f; params NO device refit)"
+                                    % (cell_ag["tag"], cell_ag["theta"]))
+            m["trades_forward_since_bind"] = ag_fwd_trades
+            m["trades_forward_raw_pre_filter"] = ag_raw_fwd
         if scen["id"] in TRACK_T_IDS:
             cell_t = TRACK_T_CELL_BY_ID[scen["id"]]
             m["track_t_bound"] = t_bound_row
@@ -2508,6 +2652,23 @@ def main() -> int:
                            "+ R14 rider UNCHANGED; own forward_start UNBOUND until "
                            "first post-patch cycle observed verbatim (lesson-26); never "
                            "summed with historical 8,125,655")
+    out["track_ag_trades_forward"] = int(sum(track_ag_fwd.values()))
+    out["track_ag_cells_forward"] = dict(track_ag_fwd)
+    out["track_ag_bound_utc"] = TRACK_AG_FORWARD_START_UTC or None
+    out["track_ag_note"] = ("Track AG cells (2W LB1 ENQUEUE, owner word DEEP RESEARCH "
+                           "meta-label+regime+microstructure, prereg 472a965 + amendment "
+                           "1 a0236d2 BEFORE run R13, run a35163e; N=18 mechanical 6 "
+                           "registry bases x TL1/TL2/TL3 triple-barrier configs + BH "
+                           "alpha 0.05): 3 survivors = meta-label logistic filter "
+                           "P(triple-barrier win) with purged walk-forward CV (embargo 64 "
+                           "base bars); TB labels TRAIN-ONLY - forward keep-rule uses "
+                           "features+model only (R45 forward-computable); G/T/H34 "
+                           "base-substitution disclosure in prereg verbatim (G honored via "
+                           "ARCHITECTURE; T/H34 device-side rows not in-repo); params "
+                           "FROZEN NO device refit; entry-side only (R15); per-cell n>=30 "
+                           "verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; "
+                           "own forward_start UNBOUND until first post-patch cycle observed "
+                           "verbatim (lesson-26); never summed with historical 8,125,655")
     out["track_t_trades_forward"] = int(sum(track_t_fwd.values()))
     out["track_t_cells_forward"] = dict(track_t_fwd)
     out["track_t_bound_utc"] = TRACK_T_FORWARD_START_UTC or None
