@@ -175,7 +175,8 @@ def main() -> int:
                 "sustained accrual through the 20-overlap-day rule",
                 "pass-set > 0 universe (owner CONNECT MT5 word) — structurally empty today",
             ],
-            "honest_note": "5 singleton clusters, rho all 0.0 (zero 20-day overlap), 159 thin trades: the ruin gate correctly REJECTS sizing on insufficient evidence",
+            "honest_note": "%d clusters (incl. shadow singleton when a root shadow journal exists - uncounted sizing-only input per v45 design), rho all 0.0 (zero 20-day overlap), %d thin trades: the ruin gate correctly REJECTS sizing on insufficient evidence"
+                % (len(res.get("clusters") or []), total),
         },
         "honesty": {"counters_untouched": True, "no_orders": True,
                     "r53_build_only": "weights are documents until owner-authorized demo/live"},
