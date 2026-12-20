@@ -1,0 +1,91 @@
+{
+ "schema": "v49-3N-ND-micro-prereg",
+ "phase": "PHASE 3N (v39) cycle-1 \u2014 3N_ID DEEP MICROSTRUCTURE RESEARCH (owner word DEEP MICROSTRUCTURE RESEARCH)",
+ "commit_before_run": true,
+ "generated_utc": "2026-12-20T13:00:00Z",
+ "n_declared": 288,
+ "bases_note": "24 crypto h1 registry bases = first 12 by id per symbol (12 BTCUSDT + 12 ETHUSDT, 3M IB1/MD mechanical rule, asserted at run)",
+ "families_fixed_order": [
+  {
+   "tag": "NK",
+   "ks": [
+    "up_flip",
+    "dn_flip"
+   ],
+   "desc": "funding sign FLIP event: prev<=0 & cur>0 (up_flip) / prev>=0 & cur<0 (dn_flip) (MB was funding SIGN LEVEL, NB sign-STREAK >=3 same; the TRANSITION event itself is new)"
+  },
+  {
+   "tag": "NL",
+   "ks": [
+    "above",
+    "below"
+   ],
+   "desc": "funding vs its own trailing-30-obs mean INCLUDING current (above/below) (MC was level tercile, NE z-score vs 90; mean-30 cross is a new estimator/window)"
+  },
+  {
+   "tag": "NM",
+   "ks": [
+    "hi",
+    "lo"
+   ],
+   "desc": "h1 24-bar Kaufman efficiency ratio |net|/|path|, tercile of trailing-240 (hi/lo) (UT/UU are the metals h1/h4 efficiency families \u2014 crypto asset class + micro prereg is a distinct surface, adjacency DISCLOSED)"
+  },
+  {
+   "tag": "NN",
+   "ks": [
+    "up_dom",
+    "dn_dom"
+   ],
+   "desc": "12-bar cumulative upper-shadow SUM >= 2x lower-sum (up_dom) / inverse (dn_dom) (TK was h1 5-bar cumulative 2x/4x on metals; crypto + 12-bar window is distinct, adjacency disclosed)"
+  },
+  {
+   "tag": "NO",
+   "ks": [
+    "up3",
+    "dn3"
+   ],
+   "desc": "3 consecutive h1 gaps: open > prev close (up3) / open < prev close (dn3) (TT was d1 gap ATR-normalized level; h1 binary gap STREAK is new)"
+  },
+  {
+   "tag": "NP",
+   "ks": [
+    "up",
+    "dn"
+   ],
+   "desc": "funding z-score DELTA over 3 obs: z[j]-z[j-3] >= +1 (up) / <= -1 (dn) (NE was z LEVEL threshold; rate-of-change of z is new)"
+  }
+ ],
+ "grid_note": "mechanical enumeration: bases (id order within symbol, BTC block then ETH block) x families (fixed order above) x ks (declared order); NO selection either direction; survivors = BH-FDR over ALL 288",
+ "novelty_disclosure": {
+  "NK": "funding sign FLIP event: prev<=0 & cur>0 (up_flip) / prev>=0 & cur<0 (dn_flip) (MB was funding SIGN LEVEL, NB sign-STREAK >=3 same; the TRANSITION event itself is new)",
+  "NL": "funding vs its own trailing-30-obs mean INCLUDING current (above/below) (MC was level tercile, NE z-score vs 90; mean-30 cross is a new estimator/window)",
+  "NM": "h1 24-bar Kaufman efficiency ratio |net|/|path|, tercile of trailing-240 (hi/lo) (UT/UU are the metals h1/h4 efficiency families \u2014 crypto asset class + micro prereg is a distinct surface, adjacency DISCLOSED)",
+  "NN": "12-bar cumulative upper-shadow SUM >= 2x lower-sum (up_dom) / inverse (dn_dom) (TK was h1 5-bar cumulative 2x/4x on metals; crypto + 12-bar window is distinct, adjacency disclosed)",
+  "NO": "3 consecutive h1 gaps: open > prev close (up3) / open < prev close (dn3) (TT was d1 gap ATR-normalized level; h1 binary gap STREAK is new)",
+  "NP": "funding z-score DELTA over 3 obs: z[j]-z[j-3] >= +1 (up) / <= -1 (dn) (NE was z LEVEL threshold; rate-of-change of z is new)"
+ },
+ "novelty_rule": "R10 no gate re-shop: every family is a NEW predicate surface vs ALL prior micro preregs (3M IB1 MA-ME, 3L ID NA-ND, 3M MD NE-NJ); table above discloses per-family adjacency; zero tag collisions asserted at run",
+ "computability_disclosure": "R45: eligible families use the in-repo funding file + klines o/h/l/c/v ONLY (NK/NL/NP funding; NM/NN/NO klines; crypto bases have REAL volume unlike metals); OBI depth + true term-structure NOT computable (disclosed, carried); taker NEVER staged (research-only descriptive profiles only)",
+ "conventions": "C1 completed-bar filters (windows end at C1); IS 0.75 oos split r[13]==1; funding obs = last 8h observation at/before entry ts (predetermined at period start - no lookahead)",
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 + 3L IE3 + 3M IA1/MB1 identity asserted at run time, R10)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1,
+  "is_fraction": 0.75
+ },
+ "honesty": {
+  "no_enqueue_in_prereg": true,
+  "counters_untouched": true,
+  "no_orders": true,
+  "enqueue": "if BH-FDR survivors exist AND device-computable: Track AE staging SEPARATE commit ONLY (mechanical order, UNBOUND, lesson-26 FWD_START=None)"
+ }
+}
