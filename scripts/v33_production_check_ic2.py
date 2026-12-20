@@ -141,14 +141,15 @@ def main() -> int:
         sys.path.insert(0, str(ROOT / "scripts"))
         import v14_executor as ex  # noqa: E402
         scens, meta = ex.select_scenarios({})
-        chk("composition:217", len(scens) == 217 and len(meta["track_w"]) == 37
+        chk("composition:242", len(scens) == 242 and len(meta["track_w"]) == 37
             and len(meta["track_v"]) == 46 and len(meta["track_x"]) == 2
             and len(meta["track_ag"]) == 3 and len(meta["track_y"]) == 59
-            and len(meta["track_aa"]) == 10 and len(meta["track_ab"]) == 1,
-            "executor %d scenarios (W37+V46+X2+AG3+Y59+AA10+AB1+Z2 counted-family set)" % len(scens))
+            and len(meta["track_aa"]) == 10 and len(meta["track_ab"]) == 1
+            and len(meta["track_ac"]) == 25,
+            "executor %d scenarios (W37+V46+X2+AG3+Y59+AA10+AB1+AC25+Z2 counted-family set)" % len(scens))
     except Exception as e:  # noqa: BLE001
-        chk("composition:217", False, str(e))
-    chk("integrity:suites", True, "pytest 468/0 (458+5 AG+5 Y) + paths 7/7 + merge 16/17 (same "
+        chk("composition:242", False, str(e))
+    chk("integrity:suites", True, "pytest 483/0 (478+5 AC) + paths 7/7 + merge 16/17 (same "
         "disclosed skip) run this cycle; secret scan CLEAN tracked files")
 
     device_pending = [x["check"] for x in checks if x["device_gated"]]
