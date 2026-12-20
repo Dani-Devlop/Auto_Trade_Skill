@@ -88,8 +88,21 @@ def cs_spread(h1, j):
     return float(2.0 * (e - 1.0) / (1.0 + e))
 
 
+_ORIG_LOAD = vb.load_series
+
+
+def load_series_wrapped(sym, tf):
+    """3M IB1 amendment-1 wrapper carried verbatim: try the standard loader first,
+    fall back to the single-file crypto store (same parser, engine-paths unchanged)."""
+    s0 = _ORIG_LOAD(sym, tf)
+    if s0 is not None:
+        return s0
+    return load_series_singlefile(sym, tf)
+
+
 def main() -> int:
     t0 = time.time()
+    vb.load_series = load_series_wrapped  # amendment-1 loader gap (same as 3M IB1/3L ID)
     prereg = json.loads(PREREG.read_text())
     psha = hashlib.sha256(PREREG.read_bytes()).hexdigest()[:16]
     assert prereg["commit_before_run"] is True
@@ -124,7 +137,7 @@ def main() -> int:
 
     S = {}
     for sym in ("BTCUSDT", "ETHUSDT"):
-        s = load_series_singlefile(sym, "h1")
+        s = load_series_wrapped(sym, "h1")
         assert s is not None and s["n"] > 1000
         s["_ind"] = vb.indicators(s)
         # precomputed per-bar helpers (deterministic, cached on dict)
