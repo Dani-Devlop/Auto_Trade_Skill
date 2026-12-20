@@ -1,5 +1,5 @@
 # ATS RESEARCH PLAYBOOK — validated lessons, honest zero, viable set, risk plan
-(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v13)
+(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v14)
 
 ## 1. What this project is
 
@@ -195,4 +195,48 @@ legacy PHASE 3J artifacts disclosed — cycle writes ONLY the 3M_cycle1/ subdir)
   Track AA/AB UNBOUND n=0; A auto-REJECT armed (fires ONLY at the live n>=30
   checkpoint, R50); day-for-day ETA slip while device dark; day-30 = 2027-01-11
   honest-zero ladder held (4 rungs).
+- **STOP**: after cycle-1 the campaign stops; awaiting owner words.
+
+## 9. PHASE 3N (v39) cycle-1 addendum (2026-12-20; playbook v13 -> v14)
+
+One comprehensive cycle under owner words DEPLOY REBUILD / DEVICE SHADOW SUSTAINED /
+MASSIVE MINING 500+ / DEEP REGIME / DEEP MICROSTRUCTURE / DEEP PORTFOLIO / DEEP RISK /
+PRODUCTION-READY END-TO-END / DEMO ACTIVATION READINESS / RUBRIC PUSH 85-90%.
+
+- **Device (IA)**: still DARK — silence grew to ~49.4h (last device data 2026-12-18T10:42:25Z);
+  REBUILD remains PENDING_OWNER (R51: verified via origin/pusher reports only, never faked).
+  Sandbox soak extension (3N seed 20261221): +120 signals => 0 fills, ALL 120 skipped by the
+  risk manager (118 DAILY_CAP + 2 LOSS_PAUSE; cap persisted same-day across cycles — a
+  production risk-manager behavior proof). Cumulative sandbox arm: 240 signals = 32 fills +
+  208 skips; journal 512 lines chain-verified; rc=7 re-proven adversarially.
+- **Massive mining (IB)**: MET — N=576 (24 NEW families UA..UX x 4 ks x 6 SAME metals bases,
+  prereg b577f4119161ea8e BEFORE run) => **25 BH-FDR survivors => Track AC 25 cells ENQUEUED
+  UNBOUND** (spec 6147c0e319f0ff99; composition 217->242; target >=10 EXCEEDED). New lesson:
+  persistence/level filters (close-count, d1-e21-level) and oscillator bands (stoch/CCI)
+  mined well on metals; base-edge inheritance disclosed (017850 9/25 mirrors base PF 5.0).
+  Walk-forward stability 25/25 PF>=1 on BOTH purged 70/30 legs (0.66-0.95).
+- **Regime (IC)**: NEW deterministic ADX-state transition-timing class (trend-strength state
+  vs 3M MC's volatility state) N=48 (prereg 8baf3e2a0a1ce901 BEFORE run) => **2 BH survivors
+  => Track AD 2 cells ENQUEUED** (spec df66400fd5c96e27; IC2 target 2-3 => 2 TARGET MET —
+  no shortfall this cycle; composition 242->244).
+- **Microstructure (ID)**: 0/288 honest zero (4th consecutive; cum 1,008 gated micro variants
+  across 5 cycles, 2 enqueued lifetime). Failure histogram dominated by thin coverage
+  (median n=10). Micro edge at this bar is empirically thin — documented, not hidden.
+- **Portfolio (IE)**: refuse stands — p_ruin 0.9045 (10k MC) on 16 ledgers / 139 trades;
+  INPUT DELTA disclosed (sandbox-local npz store gained TRACKG-002 n=1 vs 3M's 15/152);
+  REFUSE INSENSITIVE to delta. Unlock unchanged: FULL device ledgers + 20-overlap-day
+  accrual + pass-set>0.
+- **Risk (IF)**: canonical re-run byte-identical except utc + the same disclosed delta:
+  exp_R -0.0334 net-negative guard, VaR99 4.03R / CVaR99 6.76R, corr-break block DD
+  818.61% bound, black-swan pooled -1727.58R bound; IF5 carried (live REFUSED, R53).
+- **Observability**: production check 31/31 sandbox PASS (composition:244); canonical MOCK
+  rehearsal PASS (kill-switch fired at DD 18.96% > 15% limit, halt invariants true, journal
+  chain verified, mode_all_mock, counters untouched) + rc=7 adversarial re-proof; sandbox
+  mock-validation helper shortfall disclosed verbatim (45/50 rows — tooling note, canonical
+  rehearsal PASSED); dashboard rebuilt; playbook v14 (this section); **rubric 77.0
+  UNCHANGED** (R54 — owner band now 85-90: honest ladder ROTATE => 83.0, +device
+  soak/accrual => 86.0 IN BAND, +REAL-DEMO shadow sustained => 90.95; ceiling 94.95).
+- **Gate watch**: NO GATE FIRED (0 cells at live n>=30; ETAs day-for-day slip while dark);
+  A auto-REJECT armed state-side (fires ONLY at the live n>=30 checkpoint, R50); day-30
+  2027-01-11 honest-zero ladder held.
 - **STOP**: after cycle-1 the campaign stops; awaiting owner words.
