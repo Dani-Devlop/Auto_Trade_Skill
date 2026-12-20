@@ -1,0 +1,53 @@
+{
+ "schema": "trackad_cells_v49",
+ "phase": "PHASE 3N (v39) cycle-1 \u2014 3N_IC2 ENQUEUE (owner word DEEP REGIME RESEARCH; target 2-3 => 2 enqueued, TARGET MET)",
+ "generated_utc": "2026-12-20T12:30:00Z",
+ "source_results": "data/battery/v49_nc_regime.json",
+ "prereg": "docs/preregistration/v49_regime_prereg_nc.json (commit 6567a11, BEFORE run)",
+ "n_declared": 48,
+ "n_survivors": 2,
+ "ord_rule": "regime-run enumeration order (bases x states x modes x F), filtered to BH-FDR survivors - fully mechanical, no selection either direction",
+ "conventions": "C1 completed-bar index; deterministic rolling ADX14 pctile(300) states (state/age cached per series, identical values every call); predicates = v49_regime_nc.state_age_cache + keep SHARED with executor",
+ "computability": "deterministic states from own h1 adx14 ONLY - ALL device-computable from bridge M1 aggregates (R45); UNLIKE 3M IA2/3L IC2 frozen GMM/HMM classes (their survivors were RESEARCH-ONLY because model params were not committed - this class has NO model params); DIFFERENT state variable vs 3M MC ATR-pctile (trend-strength vs volatility, disclosed)",
+ "caveats": [
+  "2024-25 historical metals-regime concentration disclosed (carried from Track V/W/Y/AA/AC caveats)",
+  "filters inherit base edge (disclosed per-cell in the run artifact)",
+  "IC2 target 2-3 regime-aware enqueued: 2 enqueued = TARGET MET (no shortfall this cycle)",
+  "staging != promotion (R25); per-cell n>=30 forward verdict gates unchanged",
+  "all cells UNBOUND (lesson-26): FWD_START None => trades=[] until first post-patch cycle observed verbatim"
+ ],
+ "cells": [
+  {
+   "id": "TRACKAD-001",
+   "mine_id": "RD1range_stale_F4-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "state": "range",
+   "mode": "stale",
+   "F": 4,
+   "filt_oos": {
+    "n": 50,
+    "wr": 0.82,
+    "pf": 20.3756,
+    "exp_R": 4.1856,
+    "dd_pct_at_rung": 0.78
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAD-002",
+   "mine_id": "RD1trend_fresh_F12-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "state": "trend",
+   "mode": "fresh",
+   "F": 12,
+   "filt_oos": {
+    "n": 61,
+    "wr": 0.6721,
+    "pf": 5.8449,
+    "exp_R": 1.4739,
+    "dd_pct_at_rung": 1.03
+   },
+   "p_t": 0.0
+  }
+ ]
+}
