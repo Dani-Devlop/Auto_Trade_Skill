@@ -42,6 +42,7 @@ import v46_families as ff46  # noqa: E402 (3L IB1 NEW 51 families, prereg 5b2115
 import v48_families as ff48  # noqa: E402 (3M v38 MB1 NEW 24 families, prereg f4b8f31b0045d7ec)
 import v48_regime_mc as rmc  # noqa: E402 (3M v38 MC deterministic regime class, prereg e9110f2f757aeff3)
 import v49_families as ff49  # noqa: E402 (3N v39 IB1 NEW 24 families, prereg b577f4119161ea8e)
+import v49_regime_nc as rnc  # noqa: E402 (3N v39 IC deterministic ADX-state regime class, prereg 8baf3e2a0a1ce901)
 
 FWD = ROOT / "data" / "forward"
 SHADOW_DIR = FWD / "shadow"  # v45.1 GB1 (R52): shadow-demo namespace (uncounted)
@@ -482,6 +483,30 @@ TRACK_AC_FWD_START = (calendar.timegm(time.strptime(TRACK_AC_FORWARD_START_UTC, 
 _TRACK_AC_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
 _TRACK_AC_IDS_SET = set(TRACK_AC_IDS)
 
+# 3N v39 IC2 ENQUEUE TRACK AD (owner word DEEP REGIME RESEARCH, 2026-12-20;
+# prereg 8baf3e2a0a1ce901 commit 6567a11 BEFORE run R13; N=48 mechanical = 6 SAME
+# registry metals bases x 2 states (trend/range) x 2 modes (fresh/stale) x 2
+# windows F{4,12}; DETERMINISTIC rolling ADX14 pctile(300) states - NO model params
+# (unlike 3M IA2/3L IC2 frozen GMM/HMM classes); different state variable vs 3M MC
+# ATR-pctile (trend-strength vs volatility, disclosed); gates VERBATIM frozen +
+# BH-FDR alpha 0.05 across ALL 48 => 2 survivors; IC2 target 2-3 => 2 = TARGET MET).
+# Cells loaded from the frozen spec file (single source of truth; fail-closed).
+# C1 corrected conventions from the first line. UNBOUND (lesson-26). Never
+# retroactive; never summed with the historical 8,125,655 replays; per-cell n>=30
+# verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; staging != promotion
+# (R25).
+_TRACK_AD_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackad_cells_v49.json"
+_TRACK_AD_SPEC = json.loads(_TRACK_AD_SPEC_PATH.read_text())
+TRACK_AD_IDS = [c["id"] for c in _TRACK_AD_SPEC["cells"]]
+TRACK_AD_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "state": c["state"],
+                                 "mode": c["mode"], "F": c["F"]}
+                       for c in _TRACK_AD_SPEC["cells"]}
+TRACK_AD_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
+TRACK_AD_FWD_START = (calendar.timegm(time.strptime(TRACK_AD_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_AD_FORWARD_START_UTC else None)
+_TRACK_AD_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
+_TRACK_AD_IDS_SET = set(TRACK_AD_IDS)
+
 # v41.1 CA1 ENQUEUE TRACK T (owner word ENQUEUE TRACK T, 2026-12-18; terms per
 # data/preregistration/v40_track_st_queue.json = the 12 gate+BH survivors of the
 # FROZEN pre-registration v40_ba1_prereg.json sha16 6f1a1100fe92c601, committed
@@ -676,6 +701,8 @@ def _v45_shadow_track(scen: dict, meta: dict) -> str:
         return "track_aa"
     if sid in _TRACK_AC_IDS_SET:
         return "track_ac"
+    if sid in _TRACK_AD_IDS_SET:
+        return "track_ad"
     if sid in _TRACK_AB_IDS_SET:
         return "track_ab"
     if sid in _TRACK_X_IDS_SET:
@@ -1547,6 +1574,41 @@ def _track_ac_keep(cell: dict, sym: str, ts: int, side: int):
     return ff49.fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
 
 
+def _track_ad_feature(sym: str, tf: str):
+    """3N v39 IC: cached feature series for Track AD regime states (forward store
+    on device, histdata-equivalent dict shape; indicators + _x superset computed
+    once)."""
+    key = "%s_%s" % (sym, tf)
+    if key not in _TRACK_AD_SERIES_CACHE:
+        s = load_forward_series(sym, tf, 0, 2000)
+        if s is not None and s.get("n", 0) >= 30:
+            s["_ind"] = vb.indicators(s)
+            cc.ensure_x(s)
+        _TRACK_AD_SERIES_CACHE[key] = s
+    return _TRACK_AD_SERIES_CACHE[key]
+
+
+def _track_ad_keep(cell: dict, sym: str, ts: int, side: int):
+    """3N v39 IC FROZEN regime gate: deterministic rolling-ADX-pctile state +
+    dwell-age transition-timing, via v49_regime_nc.state_age_cache + keep — the
+    IDENTICAL implementation the runner used (single source of truth, parity by
+    construction; per-cell parity ALSO asserted by tests vs the committed run).
+    None = feature unavailable -> entry DROPPED (conservative, disclosed).
+    NOTE: side is carried for signature parity with _track_ac_keep; the regime
+    gate is side-agnostic by prereg definition."""
+    s = _track_ad_feature(sym, "h1")
+    if s is None or s.get("n", 0) < 300:
+        return None
+    state, age = rnc.state_age_cache(s)
+    j = cc.fidx_bisect(s["ts"], ts, cc.DUR["h1"])
+    if j < 299:
+        return None  # pctile unavailable (fail-closed, disclosed)
+    v = rnc.keep(state, age, j, cell["state"], cell["mode"], cell["F"])
+    if v is None:
+        return None  # unknown state/mode fail-closed propagated (NOT bool()-flattened)
+    return bool(v)
+
+
 def _track_x_keep(cell: dict, sym: str, ts: int, side: int, ce: "vb.CostEngine"):
     """v33 IB1 FROZEN entry filter (funding-state microstructure, R15):
     MC/bot = the last 8h funding observation at/before entry ts (predetermined at
@@ -1831,6 +1893,26 @@ def _track_ac_scenarios() -> list[dict]:
     return out
 
 
+def _track_ad_scenarios() -> list[dict]:
+    """3N v39 IC: Track AD cells = registry base scenario copied VERBATIM with
+    ONLY the id changed (Track V/Y/AA/AB/AC pattern); the FROZEN regime gate is
+    applied in the cycle loop. Missing base = cell SKIPPED and logged verbatim (no
+    fabrication)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_AD_IDS:
+        cell = TRACK_AD_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK AD base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
 def _track_ag_feature(sym: str, tf: str):
     """2W LB1: cached feature series for Track AG (forward store on device,
     histdata-equivalent dict shape; indicators computed once per cycle)."""
@@ -1945,7 +2027,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
                        "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_ag": [], "track_y": [], "track_t": [], "track_t2": [],
-                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": []}
+                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": [], "track_ad": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     # v44 FA3 PRE-STAGED A-REJECT (owner words PRE-STAGE GATE EVENTS 2026-12-19,
@@ -2030,6 +2112,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_ac in _track_ac_scenarios():  # 3N v39 IB1 (own forward_start; own counters)
         if scen_ac["id"] not in seen:
             scens.append(scen_ac); meta["track_ac"].append(scen_ac["id"]); seen.add(scen_ac["id"])
+    for scen_ad in _track_ad_scenarios():  # 3N v39 IC (own forward_start; own counters)
+        if scen_ad["id"] not in seen:
+            scens.append(scen_ad); meta["track_ad"].append(scen_ad["id"]); seen.add(scen_ad["id"])
     for scen_w in _track_w_scenarios():  # v313l IE3 (own forward_start; own counters)
         if scen_w["id"] not in seen:
             scens.append(scen_w); meta["track_w"].append(scen_w["id"]); seen.add(scen_w["id"])
@@ -2181,15 +2266,15 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
            len(meta["track_n"]), len(meta.get("track_p", [])), len(meta.get("track_r", [])),
            len(meta.get("track_z", [])), len(meta.get("track_w", [])), len(meta.get("track_v", [])), len(meta.get("track_x", [])),
            len(meta.get("track_ag", [])), len(meta.get("track_y", [])),
-           len(meta.get("track_aa", [])), len(meta.get("track_ab", [])), len(meta.get("track_ac", [])),
+           len(meta.get("track_aa", [])), len(meta.get("track_ab", [])), len(meta.get("track_ac", [])), len(meta.get("track_ad", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -2203,6 +2288,7 @@ def main() -> int:
            TRACK_AG_FORWARD_START_UTC or "UNBOUND", TRACK_Y_FORWARD_START_UTC or "UNBOUND",
            TRACK_AA_FORWARD_START_UTC or "UNBOUND", TRACK_AB_FORWARD_START_UTC or "UNBOUND",
            TRACK_AC_FORWARD_START_UTC or "UNBOUND",
+           TRACK_AD_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
@@ -2232,6 +2318,7 @@ def main() -> int:
     track_aa_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AA ledger, 3M v38 MB1)
     track_ab_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AB ledger, 3M v38 MC)
     track_ac_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AC ledger, 3N v39 IB1)
+    track_ad_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AD ledger, 3N v39 IC)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
     track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
     track_u2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track U2 ledger, v38 3J IB3)
@@ -2594,6 +2681,28 @@ def main() -> int:
             trades = kept
             ac_fwd_trades = len(trades)
             track_ac_fwd[scen["id"]] = ac_fwd_trades
+        ad_bound_row = None
+        if scen["id"] in _TRACK_AD_IDS_SET:  # 3N v39 IC: bound Track AD to OWN forward_start
+            if TRACK_AD_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                ad_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_AD_FWD_START]
+                ad_bound_row = True
+            ad_raw_fwd = len(trades)
+            # FROZEN regime gate (3N v39 IC survivor, R15): deterministic state+age
+            # via the SHARED v49_regime_nc implementation (parity by construction).
+            # truthiness (np.bool_ identity trap lesson carried verbatim).
+            cell_ad = TRACK_AD_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_ad_keep(cell_ad, scen["symbol"], t[0],
+                                   1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            ad_fwd_trades = len(trades)
+            track_ad_fwd[scen["id"]] = ad_fwd_trades
         x_bound_row = None
         if scen["id"] in _TRACK_X_IDS_SET:  # v33 IB1: bound Track X to OWN forward_start
             if TRACK_X_FWD_START is None:
@@ -2812,6 +2921,18 @@ def main() -> int:
                                     % (cell_ac["tag"], cell_ac["k"] or "x"))
             m["trades_forward_since_bind"] = ac_fwd_trades
             m["trades_forward_raw_pre_filter"] = ac_raw_fwd
+        if scen["id"] in _TRACK_AD_IDS_SET:
+            m["track_ad_bound"] = ad_bound_row
+            m["track_ad_forward_start_utc"] = TRACK_AD_FORWARD_START_UTC or None
+            m["track_ad_filter"] = ("3N v39 IC regime gate state=%s mode=%s F=%d "
+                                    "frozen (trackad_cells_v49.json sha16 "
+                                    "df66400fd5c96e27; deterministic rolling "
+                                    "ADX14 pctile(300) states, predicates = "
+                                    "v49_regime_nc SHARED with runner, parity by "
+                                    "construction + per-cell tests)"
+                                    % (cell_ad["state"], cell_ad["mode"], cell_ad["F"]))
+            m["trades_forward_since_bind"] = ad_fwd_trades
+            m["trades_forward_raw_pre_filter"] = ad_raw_fwd
         if scen["id"] in _TRACK_X_IDS_SET:
             m["track_x_bound"] = x_bound_row
             m["track_x_forward_start_utc"] = TRACK_X_FORWARD_START_UTC or None
@@ -3183,6 +3304,29 @@ def main() -> int:
                            "forward_start UNBOUND until first post-patch cycle "
                            "observed verbatim (lesson-26); never summed with "
                            "historical 8,125,655")
+    out["track_ad_trades_forward"] = int(sum(track_ad_fwd.values()))
+    out["track_ad_cells_forward"] = dict(track_ad_fwd)
+    out["track_ad_bound_utc"] = TRACK_AD_FORWARD_START_UTC or None
+    out["track_ad_note"] = ("Track AD cells (3N v39 IC2 ENQUEUE, owner word DEEP "
+                           "REGIME RESEARCH, prereg 8baf3e2a0a1ce901 commit 6567a11 "
+                           "BEFORE run R13; N=48 disclosed = 6 SAME registry metals "
+                           "bases x 2 states x 2 modes x 2 windows + BH alpha 0.05 "
+                           "across ALL 48 + shuffle seed 1234; DETERMINISTIC rolling "
+                           "ADX14 pctile(300) TREND-STRENGTH states - NO model "
+                           "params, device-computable R45, unlike 3M IA2/3L IC2 "
+                           "frozen GMM/HMM classes; different state variable vs 3M "
+                           "MC ATR-pctile, disclosed): 2 BH-FDR survivors (IC2 "
+                           "target 2-3 => 2 = TARGET MET), mechanical order NO "
+                           "selection; cell = registry base VERBATIM + FROZEN "
+                           "regime gate (trackad_cells_v49.json sha16 "
+                           "df66400fd5c96e27; predicates SHARED with runner via "
+                           "v49_regime_nc); C1 corrected conventions from the first "
+                           "line; CAVEATS disclosed (regime concentration, base-edge "
+                           "inheritance); entry-side only (R15); per-cell n>=30 "
+                           "verdict gate + FULL B6 + C3 PBO-aware + R14 rider "
+                           "UNCHANGED; own forward_start UNBOUND until first "
+                           "post-patch cycle observed verbatim (lesson-26); never "
+                           "summed with historical 8,125,655")
     out["track_x_trades_forward"] = int(sum(track_x_fwd.values()))
     out["track_x_cells_forward"] = dict(track_x_fwd)
     out["track_x_bound_utc"] = TRACK_X_FORWARD_START_UTC or None

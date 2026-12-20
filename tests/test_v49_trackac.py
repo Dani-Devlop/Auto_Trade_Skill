@@ -35,7 +35,7 @@ def test_spec_frozen():
 def test_ac_cells_verbatim_registry_base():
     reg = {s["id"]: s for s in vb.load_registry()}
     scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
-    assert len(scens) == 242  # 217 + 25 AC (composition pin, through 3N v39 IB3 R44)
+    assert len(scens) == 244  # 217 + 25 AC (composition pin, through 3N v39 IB3 R44)
     for cid, cell in ex.TRACK_AC_CELL_BY_ID.items():
         base = {k: v for k, v in reg[cell["sid"]].items() if k != "id"}
         v = {k: v for k, v in scens[cid].items() if k != "id"}
@@ -118,7 +118,7 @@ def test_ac_unbound_and_failclosed(tmp_path, monkeypatch):
 def test_ac_attribution_and_registry_pins():
     meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
     assert ex._v45_shadow_track({"id": ex.TRACK_AC_IDS[0]}, meta) == "track_ac"
-    assert sync.EXPECTED.get("track_ac") == 25 and sync.EXPECTED_TOTAL == 226  # 201 + 25 AC (3N v39 IB1)
+    assert sync.EXPECTED.get("track_ac") == 25 and sync.EXPECTED_TOTAL == 228  # 201 + 25 AC (3N v39 IB1)
     counters = {"scenarios_meta": {tr: [] for tr in sync.EXPECTED}}
     counters["scenarios_meta"]["track_ac"] = list(ex.TRACK_AC_IDS)
     import v34_alerts as alerts

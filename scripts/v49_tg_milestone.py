@@ -28,6 +28,18 @@ MILESTONES = {
         "rc=7 re-proven adversarially (allow+connect+demo1, pass_set=0 -> refuse).\n"
         "Device sustained shadow: PENDING_DEVICE_RUN (R52; sandbox is provenance-only)."
     ),
+    "IB1": (
+        "3N IB MASSIVE MINING: MET — N=576 (24 NEW families UA..UX, prereg BEFORE run "
+        "sha16 b577f4119161ea8e), 25 BH-FDR survivors => Track AC 25 cells ENQUEUED UNBOUND "
+        "(composition 244; target >=10 EXCEEDED). Stability 25/25 PF>=1 both purged legs.\n"
+        "3N IC DEEP REGIME: NEW deterministic ADX-state transition-timing class N=48 (prereg "
+        "BEFORE run sha16 8baf3e2a0a1ce901) => 2 BH survivors => Track AD 2 cells ENQUEUED; "
+        "IC2 target 2-3 => 2 TARGET MET (no shortfall). pytest 488/0 + paths 7/7 + merge 16/17.\n"
+        "Counters EXACT 8,125,655 fwd=0 never_summed; UNBOUND cells n=0 (lesson-26); staging != promotion."
+    ),
+    "ID1": (
+        "3N ID DEEP MICROSTRUCTURE: result placeholder (filled by IG sender)."
+    ),
 }
 
 
