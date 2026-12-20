@@ -75,7 +75,12 @@ def state_age_cache(s):
 
 
 def keep(state, age, j, want_state, mode, F):
-    """prereg variant_rule verbatim; j = C1 index of the bar containing ts."""
+    """prereg variant_rule verbatim; j = C1 index of the bar containing ts.
+    Fail-closed hardening (script-only, prereg semantics unchanged — the 48
+    declared variants always pass valid state/mode): unknown state/mode values
+    => None (drop), mirroring the v48_families unknown-tag convention."""
+    if want_state not in ("hi", "lo") or mode not in ("fresh", "stale"):
+        return None  # unknown state/mode => drop (fail-closed, disclosed)
     st = int(state[j])
     if st == 0:
         return False  # neutral is neither hi nor lo => filter drops
