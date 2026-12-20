@@ -157,21 +157,20 @@ def main() -> int:
     ce = vb.CostEngine()
 
     # ---- series ------------------------------------------------------------------
-    need_syms = {ab1.SCENS[sid]["symbol"] for sid in prereg["bases_registry"]}
+    need = {}
+    for sid in prereg["bases_registry"]:
+        sc = ab1.SCENS[sid]
+        need.setdefault(sc["symbol"], set()).add(sc["tf"])
+        need[sc["symbol"]].add("d1")
     S = {}
-    for sym in sorted(need_syms):
-        for tf in ("h1", "d1"):
+    for sym in sorted(need):
+        for tf in sorted(need[sym]):
             s = vb.load_series(sym, tf)
             if s is None:
                 continue
             s["_ind"] = vb.indicators(s)
             S["%s_%s" % (sym, tf)] = s
     log("series loaded: %d" % len(S))
-
-    def own_(sym):
-        s = S.get("%s_h1" % sym)
-        assert s is not None, "own h1 series missing for %s" % sym
-        return s
 
     # ---- grid (mechanical, prereg order) -----------------------------------------
     variants = []
@@ -188,7 +187,8 @@ def main() -> int:
         assert sc["tf"] in cc.DUR, "unsupported tf %s" % sc["tf"]
         hb = h_bars(sc["tf"])
         rows_all, bias_corrected = cc.corrected_bias_rows(sid, ab1, vb, g1)
-        own = own_(sc["symbol"])
+        own = S.get("%s_%s" % (sc["symbol"], sc["tf"]))
+        assert own is not None, "own %s series missing for %s" % (sc["tf"], sc["symbol"])
         d1 = S.get("%s_d1" % sc["symbol"])
         recs = []
         for r in rows_all:
