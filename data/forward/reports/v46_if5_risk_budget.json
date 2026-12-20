@@ -1,0 +1,108 @@
+{
+ "schema": "v46-3L-IF5-risk-budget",
+ "generated_utc": "2026-12-20T09:41:50Z",
+ "phase": "PHASE 3L (v33) cycle-1 \u2014 owner word DEEP RISK RESEARCH (IF5)",
+ "universe_rule": "device-published per-trade npz ledgers data/forward/trades (frozen 2W LC universe rule; FULL device ledgers unavailable while device dark R71 disclosed)",
+ "ledgers": {
+  "V10-017853": {
+   "n_trades": 11,
+   "series_basis": "per_trade_thin_ledger",
+   "n_obs": 11,
+   "mean_R": -1.960026280940568,
+   "vol_R": 4.106575249131349,
+   "ann_sharpe": -9.118607900237727
+  },
+  "V10-019296": {
+   "n_trades": 51,
+   "series_basis": "per_trade_thin_ledger",
+   "n_obs": 51,
+   "mean_R": -1.1638041613829848,
+   "vol_R": 3.6511671838391164,
+   "ann_sharpe": -6.089682054540851
+  },
+  "V10-019311": {
+   "n_trades": 9,
+   "series_basis": "per_trade_thin_ledger",
+   "n_obs": 9,
+   "mean_R": -0.2435718861956926,
+   "vol_R": 0.707315806130227,
+   "ann_sharpe": -6.579005169871361
+  },
+  "V10-022762": {
+   "n_trades": 44,
+   "series_basis": "per_trade_thin_ledger",
+   "n_obs": 44,
+   "mean_R": -2.8333002419100484,
+   "vol_R": 3.0162410195838323,
+   "ann_sharpe": -17.946220062559693
+  },
+  "V10-022771": {
+   "n_trades": 6,
+   "series_basis": "per_trade_thin_ledger",
+   "n_obs": 6,
+   "mean_R": -3.4180049118963147,
+   "vol_R": 2.6392133866049114,
+   "ann_sharpe": -24.742558695299447
+  },
+  "V10-022775": {
+   "n_trades": 9,
+   "series_basis": "per_trade_thin_ledger",
+   "n_obs": 9,
+   "mean_R": 2.4080691394992084,
+   "vol_R": 3.5099865783726893,
+   "ann_sharpe": 13.10720006251392
+  },
+  "V10-024378": {
+   "n_trades": 5,
+   "series_basis": "per_trade_thin_ledger",
+   "n_obs": 5,
+   "mean_R": -0.7074617339163307,
+   "vol_R": 0.07413003561113465,
+   "ann_sharpe": -182.32875722682252
+  }
+ },
+ "heat_cap": 0.03,
+ "weights_descriptive_only": {
+  "equal_risk": {
+   "V10-017853": 0.1429,
+   "V10-019296": 0.1429,
+   "V10-019311": 0.1429,
+   "V10-022762": 0.1429,
+   "V10-022771": 0.1429,
+   "V10-022775": 0.1429,
+   "V10-024378": 0.1429
+  },
+  "inverse_vol": {
+   "V10-017853": 0.0148,
+   "V10-019296": 0.0167,
+   "V10-019311": 0.0861,
+   "V10-022762": 0.0202,
+   "V10-022771": 0.0231,
+   "V10-022775": 0.0174,
+   "V10-024378": 0.8217
+  },
+  "risk_parity_approx": {
+   "V10-017853": 0.0148,
+   "V10-019296": 0.0167,
+   "V10-019311": 0.0861,
+   "V10-022762": 0.0202,
+   "V10-022771": 0.0231,
+   "V10-022775": 0.0174,
+   "V10-024378": 0.8217
+  }
+ },
+ "ruin_gate_status": {
+  "p_ruin_10k_seed_20261220": 0.9096,
+  "frozen_rule": "p_ruin < 0.01 at heat >= floor",
+  "verdict": "REFUSED for live sizing (2W LC5/LC6 carried VERBATIM; R10 no re-shop)",
+  "note": "descriptive weights are research artifacts (R53 build-only); heat-split under cap 0.03 shown for the ruin ladder only"
+ },
+ "honesty": {
+  "descriptive_only": true,
+  "no_gates": true,
+  "no_enqueue": true,
+  "no_orders": true,
+  "counters_untouched": true,
+  "n_ledgers_used": 7
+ }
+}
