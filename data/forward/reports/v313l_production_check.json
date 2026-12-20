@@ -1,6 +1,6 @@
 {
  "schema": "v313l-ID2-production-check",
- "generated_utc": "2026-12-20T14:10:19Z",
+ "generated_utc": "2026-12-20T16:29:05Z",
  "sandbox_checks_total": 21,
  "sandbox_checks_pass": 21,
  "device_gated_pending": [
@@ -125,7 +125,7 @@
   {
    "check": "audit:chain-verified",
    "ok": true,
-   "detail": "lines=78",
+   "detail": "lines=79",
    "device_gated": false
   },
   {

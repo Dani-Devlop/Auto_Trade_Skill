@@ -1,0 +1,157 @@
+VERBATIM OWNER MESSAGE RECEIVED 2026-12-20 (sandbox; envelope: IM gateway web session,
+trace 1a294467593d9cc5). Stored verbatim for traceability. No secrets contained.
+
+---
+# PHASE 4 (v40) — MASSIVE COMPREHENSIVE: DEVICE ACTIVATION (rebuild) + SUSTAINED SHADOW (24h+/100+ signals) + GATE-FIRE MONITORING (H34/A/E/F/K) + PRODUCTION-READY END-TO-END VERIFICATION + RUBRIC PUSH 80-85% + FIRST-CONFIRM DELIVERY + DEEP RESEARCH CONTINUATION
+Supersedes v39.1. Device STILL DARK (~30h+) => REBUILD NOW (owner-authorized). COT re-eval delivered (1 survivor
+Track AA enqueued). Portfolio honest refuse (p_ruin 0.813). Rubric 77.0% (target 80-85%, blocker = device).
+This phase delivers MASSIVE progress: (1) device activation via rebuild, (2) sustained shadow record (>=24h
+OR >=100 signals), (3) gate-fire monitoring (H34/A/E/F/K), (4) first-confirm delivery if gate fires, (5)
+production-ready end-to-end verification, (6) rubric push to 80-85%, (7) deep research continuation (regime/
+microstructure/portfolio/risk). Target: 80-85% completion in ONE comprehensive cycle. GitHub-as-transport
+primary; owner noVNC :6080. No REAL orders; no bar lowering; no fabrication; no auto-promotion; shadow rc=7.
+
+OWNER WORDS EFFECTIVE THIS MESSAGE: DEPLOY REBUILD (owner dashboard) ; KEEP BAR ; CONTINUE ACCRUAL ;
+DEVICE SHADOW SUSTAINED (24h+ OR 100+ signals) ; GATE-FIRE MONITORING (H34/A/E/F/K) ; FIRST-CONFIRM DELIVERY ;
+PRODUCTION-READY VERIFICATION ; RUBRIC PUSH 80-85% ; DEEP RESEARCH CONTINUATION.
+(CONNECT MT5/CONNECT LIVE/AUTONOMOUS gated by pass-set>0.)
+
+## CONFIG
+repo Dani-Devlop/Auto_Trade_Skill; identity Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>.
+GitHub-as-transport: pusher device reports; owner noVNC :6080. state /root/forward_state.
+PY=/usr/bin/python3. secrets never printed. boot_restore: sh /root/boot_restore.sh.
+source=GitHub deploy/Dockerfile (rebuild). HEAD=<latest post-v39 commit>.
+
+## STATE (carry, repo-authoritative)
+42 anchors CLOSED; honest zero 8,125,655 (never summed); pass-set=0; forward_start 2026-12-12T16:53:54Z;
+48 scenarios (A3/E5/F5/K2/H34/L2/M1/N1/P1/R1/T5/T2_7/U2_4/W_37/V_4/X_2/Z_2/AA_1/C18); B RETIRED frozen35;
+G research; Track AA enqueued (1 cell, COT re-eval survivor); Track U honest-fail; F-3 latent bug FIXED
+(mining harness CANDIDATE drop); device DARK ~30h+; shadow engine sandbox-proven (72sig/31fill); DEVICE-SIDE
+SHADOW NOT YET SUSTAINED; live-readiness 8-doc locked; dossiers prebuilt (T-001/H34-001); gate events
+pending (H34 ~12-30, A ~12-29, F ~01-06, K ~01-12); portfolio honest refuse (p_ruin 0.813); production 31/31;
+rubric 77.0%; tests 478/0; playbook v9; dashboard v3; rebuild PENDING_OWNER.
+
+## HARD RULES (carry R1-R71) + MASSIVE COMPREHENSIVE
+R72 shadow-demo sustained (>=24h OR >=100 signals) for production proof — DEVICE AUTONOMOUS after REBUILD.
+R73 live-readiness locked. R74 rubric evidence-backed no inflation.
+R44 delivery artifacts required. R45 enqueue gate-passing+computable. R46 accrual-max backfill+new pre-reg.
+R10 no bar lowering. R25 no auto-promotion. R11 demo before live. R16 ops locked. R47 G research.
+R48 collector regression-tested+no lookahead. R49 demo-activation locked. R50 pre-staged gates fire ONLY
+on live cross; never pre-apply verdict. R51 GitHub-as-transport primary (sandbox SSH egress-blocked);
+never fake device access.
+R55 DEEP REGIME RESEARCH CONTINUATION: HMM/GMM regime clustering + regime-conditional expectancy + regime-aware
+variants; commit atlas+variants; target 2-3 regime-aware enqueued.
+R56 DEEP MICROSTRUCTURE RESEARCH CONTINUATION: funding(taker/OBI persistence + liquidity premia + term-structure
+slope); pre-reg; gates; enqueue survivors; commit methodology+results.
+R57 DEEP PORTFOLIO RESEARCH CONTINUATION: FULL per-trade ledgers correlation matrix (rolling 90d) + clusters +
+optimal weights (Kelly/risk-parity/mean-variance) + ruin bootstrap (10k MC) + CVaR-optimal; pre-reg portfolio
+rule if passes ruin gate; else honest refuse; commit methodology+results.
+R58 DEEP RISK RESEARCH CONTINUATION: VaR (95%/99%) + CVaR + stress scenarios (black-swan/regime-shift/
+correlation-break) + Sharpe/Sortino/Calmar for all counted tracks; commit methodology+results.
+R59 PRODUCTION-READY END-TO-END: end-to-end production readiness check (shadow+portfolio+activation+dossiers+
+runbooks+monitoring); commit verification report; target 80-85%.
+R60 RUBRIC PUSH: recompute rubric after each milestone; evidence per component; commit; if below 80-85% list
+missing+plan; target 80-85% by cycle-end.
+R61 FIRST-CONFIRM DELIVERY: on H34/A/E/F/K/AA CONFIRM (n>=30 + all gates pass) deliver dossier+PROPOSE
+promotion (TG+chat) + owner brief (what CONNECT MT5 does, risks, runbook); DO NOT promote; await CONNECT MT5.
+
+## MISSION IA — DEVICE ACTIVATION + SUSTAINED SHADOW (checkpoint docs/bridge/v40_checkpoints/; commit+push)
+IA0 REBUILD DEPLOY (owner-authorized): owner deploys deploy/Dockerfile via Railway dashboard (source: GitHub
+repo deploy/Dockerfile, KEEP /root volume); verify device recovery via pusher report (supervised+scenarios+
+binds+gate-actions+shadow child+pusher+15557+broker M1+MT5 login); soak committed. If rebuild not yet deployed,
+verify current device via pusher report + note owner-pending.
+IA1 DEVICE HEALTH POST-REBUILD: verify supervised sshd/noVNC/pipeline + GitHub-at-boot applies latest +
+48 scenarios + all binds + gate-actions + shadow child + pusher + 15557 + broker M1 + MT5 login; soak
+committed; if mismatch, bounded fix + report.
+IA2 SHADOW CHILD START: verify shadow child launched + configured (rc=7, risk manager, kill-switch,
+tamper-evident journal); commit config + launch log.
+IA3 SUSTAINED SHADOW RECORD: device shadow child runs sustained (>=24h OR >=100 signals, whichever first)
+on REAL broker demo quotes (bridge wire M1 + SYMBOLINFO median spreads), conservative fill model, risk
+manager with kill-switch, tamper-evident sha256-chain journal; commits shadow P&L + journal chain + fill
+stats hourly; production proof; rc=7 locked (no real orders).
+IA4 SHADOW P&L VERIFICATION: audit shadow P&L curve + journal chain (sha256 verified); commit verification
+report; if anomalies, disclose verbatim.
+IA5 SHADOW FILL STATS: commit fill rate + latency + slippage distribution + risk manager triggers; production
+readiness evidence.
+
+## MISSION IB — GATE-FIRE MONITORING + FIRST-CONFIRM DELIVERY
+IB1 GATE-FIRE MONITORING: monitor daily; on H34/A/E/F/K/AA CONFIRM (n>=30 + all gates pass) deliver dossier+
+PROPOSE promotion (TG+chat) + owner brief (what CONNECT MT5 does, risks, runbook); DO NOT promote; await
+CONNECT MT5. If no gate fire, report distances + honest ETA.
+IB2 AUTO-DOSSIER DELIVERY: on CONFIRM, auto-deliver prebuilt dossier + PROPOSE promotion; commit delivery
+log; await owner CONNECT MT5.
+IB3 ON A REJECT: apply pre-staged retirement verbatim (remove A3, freeze counters); report.
+IB4 GATE DISTANCES DAILY: report per-track distances to n>=30; honest ETA; no fabrication.
+
+## MISSION IC — DEEP REGIME RESEARCH CONTINUATION (HMM/GMM + regime-conditional)
+IC1 REGIME ATLAS v6: HMM/GMM regime clustering (dwell-time+transition) on FULL 2024-25 data (crypto+FX+metals);
+regime-conditional expectancy for ALL families; commit atlas.
+IC2 REGIME-AWARE VARIANTS: for each family, design regime-conditional variants (e.g., family X only in
+regime Y); pre-reg; gates; enqueue survivors; commit methodology+results; target 2-3 regime-aware enqueued.
+IC3 REGIME TRANSITION ANALYSIS: identify regime transition signals (lead-lag, vol-break, macro-events);
+commit transition model; feed regime-aware variants.
+IC4 REGIME PERSISTENCE STUDY: measure regime dwell-time distribution; identify long-lived vs transient regimes;
+commit persistence report; inform regime-conditional allocation.
+
+## MISSION ID — DEEP MICROSTRUCTURE RESEARCH CONTINUATION (funding/OBI/taker)
+ID1 MICROSTRUCTURE v6: funding(taker/OBI persistence + liquidity premia + term-structure slope) on FULL crypto
+data; pre-reg; gates; enqueue survivors; commit methodology+results; target 2+ enqueued.
+ID2 ORDER-FLOW IMBALANCE: taker-buy-sell imbalance persistence; conditional expectancy; pre-reg; gates;
+enqueue survivors; commit.
+ID3 LIQUIDITY PREMIA: bid-ask spread + depth proxies; liquidity-adjusted returns; pre-reg; gates; enqueue;
+commit.
+ID4 MICROSTRUCTURE REGIME INTERACTION: regime-conditional microstructure effects; pre-reg; gates; enqueue;
+commit.
+
+## MISSION IE — DEEP PORTFOLIO RESEARCH CONTINUATION (correlation+weights+ruin)
+IE1 FULL PER-TRADE LEDGERS: pull FULL per-trade ledgers from device (via GitHub); verify completeness; commit.
+IE2 CORRELATION MATRIX: compute rolling 90d correlation matrix across ALL counted tracks; commit matrix.
+IE3 CLUSTER ANALYSIS: cluster tracks by correlation; identify independent alpha sources; commit clusters.
+IE4 OPTIMAL WEIGHTS: compute optimal weights (Kelly/risk-parity/mean-variance) subject to ruin budget;
+commit weights.
+IE5 RUIN BOOTSTRAP: run 10k MC ruin bootstrap on portfolio; compute CVaR-optimal allocation; commit
+methodology+results.
+IE6 PORTFOLIO PRE-REG: if portfolio passes ruin gate (p_ruin < 0.01) => pre-reg portfolio rule; else
+honest refuse; commit pre-reg or refuse report.
+
+## MISSION IF — DEEP RISK RESEARCH CONTINUATION (VaR/CVaR/stress)
+IF1 ADVANCED RISK MODELING: VaR (95%/99%) + CVaR + stress scenarios (black-swan/regime-shift/
+correlation-break) + Sharpe/Sortino/Calmar for all counted tracks; commit methodology+results.
+IF2 STRESS TESTING: simulate black-swan events (2008/2020-style crashes); measure portfolio resilience;
+commit stress report.
+IF3 REGIME-SHIFT STRESS: simulate regime transitions (trend→range, low-vol→high-vol); measure impact;
+commit.
+IF4 CORRELATION-BREAK STRESS: simulate correlation breakdown (all assets → 1.0); measure portfolio DD;
+commit.
+IF5 RISK BUDGET ALLOCATION: allocate risk budget across tracks based on edge+correlation+ruin; commit
+allocation.
+
+## MISSION IG — PRODUCTION-READY VERIFICATION + RUBRIC PUSH
+IG1 PRODUCTION-READY END-TO-END: end-to-end production readiness check (shadow+portfolio+activation+dossiers+
+runbooks+monitoring); commit verification report; target 80-85%.
+IG2 DEMO ACTIVATION READINESS: verify activation package complete (order module + risk manager + kill-switch
++ journal); locked; prove with MOCK rehearsal; commit log; rc=7; never real order.
+IG3 LIVE READINESS PACKAGE: draft live deployment checklist (capital allocation, risk limits, monitoring
+alerts, kill-switch procedures, daily reconciliation, compliance notes); commit; locked until CONNECT LIVE.
+IG4 RUBRIC PUSH: recompute rubric post-IA+IB+IC+ID+IE+IF; evidence per component; commit; assert 80-85%
+or list missing+plan.
+IG5 DASHBOARD v4 REFRESH: regenerate dashboard with new data (shadow P&L, portfolio, new candidates, regime
+atlas, risk metrics); commit.
+IG6 PLAYBOOK v10: update playbook with new findings (regime atlas, portfolio, risk modeling, new candidates);
+commit.
+
+## MISSION IH — DAY-30 CONTINGENCY + DECISION SUPPORT
+IH1 DAY-30 CONTINGENCY (2027-01-11): honest-zero ladder ready; present options if no confirm.
+IH2 DECISION SUPPORT: forks; do not decide beyond ruin default.
+
+2 Telegram on: IA0 rebuild; IA1 health; IA2 shadow start; IA3 shadow sustained; IA4 P&L verification; IA5
+fill stats; IB1 gate-fire; IB2 dossier; IB3 reject; IB4 distances; IC1 regime atlas; IC2 regime-aware;
+IC3 transition; IC4 persistence; ID1 microstructure; ID2 order-flow; ID3 liquidity; ID4 regime-micro;
+IE1 ledgers; IE2 correlation; IE3 clusters; IE4 weights; IE5 ruin; IE6 portfolio; IF1 risk; IF2 black-swan;
+IF3 regime-shift; IF4 corr-break; IF5 risk budget; IG1 production; IG2 demo-ready; IG3 live-ready; IG4
+rubric; IG5 dashboard; IG6 playbook; IH1 contingency; IH2 forks; weekly; per-1k; failures; final. Scrubbed;
+traceable; verbatim; UNTESTED labeled; no fabricated signals/orders.
+STOP after cycle-1; await owner words: CONNECT MT5 / AUTONOMOUS DEMO / CONNECT LIVE / AUTONOMOUS LIVE /
+PROMOTE RELAXED / RELAX WR40 / RELAX RR15 / KEEP BAR / ACCEPT_HONEST_ZERO / STOP CAMPAIGN / ROTATE NOW /
+RAISE FORWARD N / RETIRE F / REBUILD NOW / TINY-SIZE-ACK / AUTHORIZE NEW HYPOTHESIS.
+---
