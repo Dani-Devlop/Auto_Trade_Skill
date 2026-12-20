@@ -22,9 +22,9 @@ EXPECTED = {
     "track_a": 3, "track_b": 0, "track_e": 5, "track_f": 5, "track_g": 2,
     "track_k": 2, "track_h34": 1, "track_l2": 1, "track_m": 1, "track_n": 1,
     "track_p": 1, "track_r": 1, "track_z": 2, "track_w": 37, "track_v": 46,
-    "track_x": 2, "track_ag": 3, "track_y": 59, "track_c": 18,
+    "track_x": 2, "track_ag": 3, "track_y": 59, "track_aa": 10, "track_c": 18,
 }
-EXPECTED_TOTAL = 190  # 43 + 37 W v2 + 46 V + 2 X + 3 AG (2W LB1) + 59 Y (3L IB1) - corrected-convention composition
+EXPECTED_TOTAL = 200  # 43 + 37 W v2 + 46 V + 2 X + 3 AG (2W LB1) + 59 Y (3L IB1) + 10 AA (3M v38 MB1) - corrected-convention composition
 # staging tracks with CODE counterparts (v40/v43/v38 3J IB3 + v313l IE1) - they appear
 # in counters scenarios_meta post-refresh but their sizes are bind-gated separately
 KNOWN_TRACKS = set(EXPECTED) | {"track_t", "track_t2", "track_u2"}

@@ -1,0 +1,171 @@
+{
+ "schema": "trackaa_cells_v48",
+ "phase": "PHASE 3M (v38) cycle-1 \u2014 3M_MB3 ENQUEUE (owner word MASSIVE MINING 500+ candidates)",
+ "generated_utc": "2026-12-20T11:10:00Z",
+ "source_results": "data/battery/v48_mb1_mine.json",
+ "prereg": "docs/preregistration/v48_mining_prereg_mb1.json (commit ed155ff, BEFORE run)",
+ "n_declared": 576,
+ "n_survivors": 10,
+ "ord_rule": "mining enumeration order (bases prereg order x families fixed order x ks), filtered to BH-FDR survivors under the corrected completed-bar conventions - fully mechanical, no selection either direction",
+ "conventions": "C1 completed-bar index (v33_conventions.fidx/fidx_bisect frozen helpers); C2 bias-at-entry base rows for bias-d1 base V10-005713 (self-parity asserted in miner); predicates = v48_families.fam_cond SHARED with executor",
+ "computability": "all 6 survivor families (TB e50-slope / TE bollinger %B / TH d1 atr-slope / TK 5-bar wick asymmetry / TU h1 14-bar range position / TO d1 3-day momentum) use own h1/h4/d1 OHLC + XAU/XAG h1/d1 OHLC + atr/ema subsets \u2014 ALL device-computable from bridge M1 aggregates (R45); metals volume absent => no volume predicate in the grid",
+ "caveats": [
+  "2024-25 historical metals-regime concentration disclosed (carried from Track V/W/Y caveats)",
+  "filters inherit base edge (base PFs 1.45/5.00/4.46; shuffle leg weak at high keep rates - disclosed, carried)",
+  "high-keep-rate cells disclosed: TOup 218/301=72pct, TEin_up 85/121=70pct, TUhi 66/121=55pct",
+  "staging != promotion (R25); per-cell n>=30 forward verdict gates unchanged",
+  "all cells UNBOUND (lesson-26): FWD_START None => trades=[] until first post-patch cycle observed verbatim"
+ ],
+ "cells": [
+  {
+   "id": "TRACKAA-001",
+   "mine_id": "FTBsteep_up-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "TB",
+   "k": "steep_up",
+   "filt_oos": {
+    "n": 77,
+    "wr": 0.6623,
+    "pf": 2.6772,
+    "exp_R": 1.375,
+    "dd_pct_at_rung": 2.52
+   },
+   "p_t": 0.000632
+  },
+  {
+   "id": "TRACKAA-002",
+   "mine_id": "FTBup-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "TB",
+   "k": "up",
+   "filt_oos": {
+    "n": 103,
+    "wr": 0.8155,
+    "pf": 7.3632,
+    "exp_R": 3.5378,
+    "dd_pct_at_rung": 3.82
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAA-003",
+   "mine_id": "FTBsteep_up-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "TB",
+   "k": "steep_up",
+   "filt_oos": {
+    "n": 56,
+    "wr": 0.7857,
+    "pf": 6.5328,
+    "exp_R": 2.4368,
+    "dd_pct_at_rung": 1.08
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKAA-004",
+   "mine_id": "FTEin_up-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "TE",
+   "k": "in_up",
+   "filt_oos": {
+    "n": 85,
+    "wr": 0.8471,
+    "pf": 7.2498,
+    "exp_R": 3.6699,
+    "dd_pct_at_rung": 3.37
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAA-005",
+   "mine_id": "FTHup-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "TH",
+   "k": "up",
+   "filt_oos": {
+    "n": 67,
+    "wr": 0.9254,
+    "pf": 43.6741,
+    "exp_R": 4.9623,
+    "dd_pct_at_rung": 0.72
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAA-006",
+   "mine_id": "FTKdn_dom-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "TK",
+   "k": "dn_dom",
+   "filt_oos": {
+    "n": 54,
+    "wr": 0.7778,
+    "pf": 6.5671,
+    "exp_R": 2.8876,
+    "dd_pct_at_rung": 1.81
+   },
+   "p_t": 2e-06
+  },
+  {
+   "id": "TRACKAA-007",
+   "mine_id": "FTUhi-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "TU",
+   "k": "hi",
+   "filt_oos": {
+    "n": 66,
+    "wr": 0.8333,
+    "pf": 7.1332,
+    "exp_R": 3.0137,
+    "dd_pct_at_rung": 2.65
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAA-008",
+   "mine_id": "FTKext_dn-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "TK",
+   "k": "ext_dn",
+   "filt_oos": {
+    "n": 79,
+    "wr": 0.7215,
+    "pf": 5.9722,
+    "exp_R": 1.368,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAA-009",
+   "mine_id": "FTOup-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "TO",
+   "k": "up",
+   "filt_oos": {
+    "n": 218,
+    "wr": 0.6972,
+    "pf": 5.7289,
+    "exp_R": 1.402,
+    "dd_pct_at_rung": 2.33
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAA-010",
+   "mine_id": "FTObig_up-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "TO",
+   "k": "big_up",
+   "filt_oos": {
+    "n": 136,
+    "wr": 0.7059,
+    "pf": 5.8419,
+    "exp_R": 1.42,
+    "dd_pct_at_rung": 2.01
+   },
+   "p_t": 0.0
+  }
+ ]
+}
