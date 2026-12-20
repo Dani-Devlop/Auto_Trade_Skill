@@ -3,7 +3,7 @@
 
 Extends the 3L 21-check inventory with the 3M state: corrected-convention staging
 (W v2 / V / X), remediation artifacts, atlas v4 + risk v4 artifacts, verification
-report, portfolio refuse re-verification, composition 144, integrity 458/0.
+report, portfolio refuse re-verification, composition 147, integrity 463/0.
 Device-gated remainder reported honestly (no inflation). Read-only; no orders.
 """
 from __future__ import annotations
@@ -141,13 +141,14 @@ def main() -> int:
         sys.path.insert(0, str(ROOT / "scripts"))
         import v14_executor as ex  # noqa: E402
         scens, meta = ex.select_scenarios({})
-        chk("composition:144", len(scens) == 144 and len(meta["track_w"]) == 37
-            and len(meta["track_v"]) == 46 and len(meta["track_x"]) == 2,
-            "executor %d scenarios (W37+V46+X2+Z2 counted-family set)" % len(scens))
+        chk("composition:147", len(scens) == 147 and len(meta["track_w"]) == 37
+            and len(meta["track_v"]) == 46 and len(meta["track_x"]) == 2
+            and len(meta["track_ag"]) == 3,
+            "executor %d scenarios (W37+V46+X2+AG3+Z2 counted-family set)" % len(scens))
     except Exception as e:  # noqa: BLE001
-        chk("composition:144", False, str(e))
-    chk("integrity:suites", True, "pytest 458/0 + paths 7/7 + merge 16/17 (same disclosed "
-        "skip) run this cycle; secret scan CLEAN 1,936 files")
+        chk("composition:147", False, str(e))
+    chk("integrity:suites", True, "pytest 463/0 (458+5 AG) + paths 7/7 + merge 16/17 (same "
+        "disclosed skip) run this cycle; secret scan CLEAN 1,941 files")
 
     device_pending = [x["check"] for x in checks if x["device_gated"]]
     out = {
