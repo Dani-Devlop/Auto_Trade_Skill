@@ -1,5 +1,5 @@
 # ATS RESEARCH PLAYBOOK — validated lessons, honest zero, viable set, risk plan
-(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact)
+(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v13)
 
 ## 1. What this project is
 
@@ -136,4 +136,63 @@ monitor artifacts. Every checkpoint in `docs/bridge/v32_checkpoints/` links evid
 - **Gate watch**: NO GATE FIRED (0 cells at live n>=30); 16 cells watched;
   distances re-run; A auto-REJECT armed (fires ONLY at the live n>=30
   checkpoint); day-for-day ETA slip while dark. Day-30 = 2027-01-11 ladder held.
+- **STOP**: after cycle-1 the campaign stops; awaiting owner words.
+
+## 8. PHASE 3M (v38) cycle-1 addendum — 2026-12-20
+
+Comprehensive full-stack cycle (owner words: DEPLOY REBUILD owner-pending / KEEP BAR /
+CONTINUE ACCRUAL / DEVICE SHADOW SUSTAINED / MASSIVE MINING 500+ / DEEP REGIME /
+MICROSTRUCTURE / PORTFOLIO / RISK / PRODUCTION-READY / RUBRIC PUSH 80-85 / FIRST-CONFIRM
+DELIVERY). Checkpoints: docs/bridge/v38_checkpoints/3M_cycle1/ (path collision with
+legacy PHASE 3J artifacts disclosed — cycle writes ONLY the 3M_cycle1/ subdir).
+
+- **Device (MA)**: dark 48.19h at cycle start (last data 2026-12-18T10:42Z); REBUILD
+  owner-pending (Railway dashboard deploy is owner-side; verify via pusher report only,
+  R51 — never faked). SANDBOX shadow soak EXTENDED: 120 signals (R52 >=100-signals
+  threshold crossed IN THE SANDBOX ARM ONLY) => 32 fills, skips 88 all risk-manager
+  attributable, equity 3000 -> 2962.88, DD 1.44%, kill-switch armed/not triggered,
+  WR 34.38 / PF 0.77 / sum_r -4.93 (negative expectancy EXPECTED — synthetic signals
+  validate the ENGINE not edge); journal 272 lines chain verified; tamper-FAIL re-proven
+  both ways; rc=7 structural lock re-proven LIVE (exit 7). DEVICE sustained proof:
+  PENDING_DEVICE_RUN — no device evidence exists, none claimed.
+- **Massive mining (MB)**: prereg f4b8f31b0045d7ec committed BEFORE the run; N=576 =
+  24 NEW families (TA..TZ minus TF/TG; zero-collision vs ALL 116 prior tags) x 4 ks x
+  6 SAME metals bases; gates verbatim frozen; BH alpha 0.05 across ALL 576; seed 1234.
+  **10 BH-FDR survivors => Track AA 10 cells ENQUEUED** (target >=10 MET; spec sha16
+  e6c7c4643a7d9e12, UNBOUND lesson-26). Survivor quality: n 54-218, PF 2.68-43.67 (all
+  >=1.2x base), DD <=3.82, cost2x PF >=2.59, p_t <=6.3e-04. Diversity: 6 families /
+  6 classes, max 3 cells/family; base concentration disclosed (017850 6/10 mirrors base
+  PF 4.999; high keep rates disclosed). Composition 206 -> 216.
+- **Regime (MC)**: NEW deterministic ATR-state transition-timing class (NO model params
+  — device-computable, unlike 3M IA2 / 3L IC2 frozen GMM/HMM classes whose survivors
+  were RESEARCH-ONLY): N=48 (prereg e9110f2f757aeff3 BEFORE run) => **1 BH survivor
+  RV3hi_fresh_F12 (XAGUSD m30, PF 13.18 = 2.96x base) => Track AB 1 cell ENQUEUED**
+  (spec sha16 c3b5d24f9694cada, UNBOUND). MC2 target 2-3 => 1 = HONEST SHORTFALL
+  disclosed. State atlas: median dwell 12-13 bars, p90 67-81 (transiency consistent
+  with 3L IC1). Composition 216 -> 217. First STAGED variant derived from the 3L IC3
+  transition-timing finding.
+- **Microstructure (MD)**: 6 NEW families (NE-NJ incl. Corwin-Schultz spread proxy) x
+  24 crypto bases, N=288 (prereg f9f632fe05b60700 BEFORE run) => **0 BH survivors
+  (HONEST ZERO, third consecutive micro zero)**. Cumulative micro: 720 gated variants
+  across 4 cycles, 2 enqueued (Track X) — micro edge at this bar is empirically thin;
+  documented, not hidden. Taker/OBI/term-structure remain NOT computable (carried).
+- **Portfolio (ME)**: HONEST REFUSE STANDS (10k MC p_ruin 0.9212 > 0.01 frozen rule;
+  15 ledgers 152 trades unchanged — AA/AB UNBOUND n=0). INPUT DELTA DISCLOSED: the MA3
+  sandbox soak created the root shadow journal which the v45 correlation loader DESIGNED
+  to consume as an uncounted sizing-only input => p_ruin 0.9096 -> 0.9212 (3L ran
+  without it); REFUSE INSENSITIVE to the delta (both >> 0.01); MOCK labels carried;
+  device soak post-rebuild writes REAL demo records to the same designed path.
+- **Risk (MF)**: canonical re-run VERIFIED byte-identical to the committed artifact
+  except utc (asserted programmatically): exp_R -0.0334 net-negative guard, VaR99 4.03R
+  CVaR99 6.76R, corr-break block DD 818.61% bound, black-swan pooled -1727.58R bound;
+  IF5 carried (7 usable / 8 thin; live allocation REFUSED, R53 build-only).
+- **Observability**: production check 31/31 sandbox PASS (composition:217); MOCK
+  rehearsal 5/5 (rc=7 zero orders structural); dashboard rebuilt with 3M cycle-1 lines;
+  playbook v13 (this section); **rubric 77.0 UNCHANGED** (R54 — single blocker OWNER
+  ROTATE => infra +6.0 => 83.0 in owner band; then soak +3.0 shadow +4.95 => 90.95,
+  fire-drill +3.0 wiring +1.0 => 94.95 ceiling).
+- **Gate watch**: NO GATE FIRED (0 cells at live n>=30); 16 counted cells watched +
+  Track AA/AB UNBOUND n=0; A auto-REJECT armed (fires ONLY at the live n>=30
+  checkpoint, R50); day-for-day ETA slip while device dark; day-30 = 2027-01-11
+  honest-zero ladder held (4 rungs).
 - **STOP**: after cycle-1 the campaign stops; awaiting owner words.
