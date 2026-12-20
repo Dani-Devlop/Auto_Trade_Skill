@@ -194,6 +194,9 @@ def main() -> int:
         "Track AA cells n=%d (own start %s, 10 corrected-convention mining survivors (N=576, families TA..TZ-minus-TF/TG), 3M v38 MB1)"
         % (len(counters.get("scenarios_meta", {}).get("track_aa", [])),
            counters.get("track_aa_bound_utc") or "UNBOUND"),
+        "Track AB cells n=%d (own start %s, 1 deterministic regime-transition-timing survivor (N=48, ATR-pctile states), 3M v38 MC)"
+        % (len(counters.get("scenarios_meta", {}).get("track_ab", [])),
+           counters.get("track_ab_bound_utc") or "UNBOUND"),
         "portfolio fwd_paper=%d research(TrackC)=%d (historical 8,125,655 never summed)"
         % (counters.get("forward_paper_trades", 0), counters.get("research_trades", 0)),
         "Track A projection to n200: %s" % project_n200(ta_n, age_s),

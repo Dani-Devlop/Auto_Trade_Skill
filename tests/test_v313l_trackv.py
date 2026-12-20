@@ -34,7 +34,7 @@ def test_spec_frozen():
 def test_v_cells_verbatim_registry_base():
     reg = {s["id"]: s for s in vb.load_registry()}
     scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
-    assert len(scens) == 216  # 147 + 59 Y + 10 AA (composition pin, 3M IA1+IB1 R44 + 2W LB1 R44 + 3L IB1 R44 + 3M v38 MB1 R44)
+    assert len(scens) == 217  # 147 + 59 Y + 10 AA (composition pin, 3M IA1+IB1 R44 + 2W LB1 R44 + 3L IB1 R44 + 3M v38 MB1 R44)
     for cid, cell in ex.TRACK_V_CELL_BY_ID.items():
         base = {k: v for k, v in reg[cell["sid"]].items() if k != "id"}
         v = {k: v for k, v in scens[cid].items() if k != "id"}
@@ -117,4 +117,4 @@ def test_v_unbound_and_failclosed(tmp_path, monkeypatch):
 def test_attribution_and_composition():
     meta = {"track_b": [], "track_e": [], "track_t": [], "track_t2": [], "track_u2": []}
     assert ex._v45_shadow_track({"id": ex.TRACK_V_IDS[0]}, meta) == "track_v"
-    assert sync.EXPECTED.get("track_v") == 46 and sync.EXPECTED_TOTAL == 200  # 190 + 10 AA (3M v38 MB1)
+    assert sync.EXPECTED.get("track_v") == 46 and sync.EXPECTED_TOTAL == 201  # 190 + 10 AA (3M v38 MB1)

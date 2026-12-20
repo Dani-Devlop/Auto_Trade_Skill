@@ -1,0 +1,37 @@
+{
+ "schema": "trackab_cells_v48",
+ "phase": "PHASE 3M (v38) cycle-1 \u2014 3M_MC2 ENQUEUE (owner word DEEP REGIME RESEARCH; target 2-3 => 1 enqueued, honest shortfall disclosed)",
+ "generated_utc": "2026-12-20T11:48:00Z",
+ "source_results": "data/battery/v48_mc_regime.json",
+ "prereg": "docs/preregistration/v48_regime_prereg_mc.json (commit bcc63dd, BEFORE run)",
+ "n_declared": 48,
+ "n_survivors": 1,
+ "ord_rule": "regime-run enumeration order (bases x states x modes x F), filtered to BH-FDR survivors - fully mechanical, no selection either direction",
+ "conventions": "C1 completed-bar index; deterministic rolling ATR14 pctile(300) states (state/age cached per series, identical values every call); predicates = v48_regime_mc.state_age_cache + keep SHARED with executor",
+ "computability": "deterministic states from own h1 atr14 ONLY - ALL device-computable from bridge M1 aggregates (R45); UNLIKE 3M IA2/3L IC2 frozen GMM/HMM classes (their survivors were RESEARCH-ONLY because model params were not committed - this class has NO model params)",
+ "caveats": [
+  "2024-25 historical metals-regime concentration disclosed (carried from Track V/W/Y/AA caveats)",
+  "filters inherit base edge (base PF 4.459; shuffle leg 4.04 vs filt 13.18 - gap partly base inheritance, disclosed)",
+  "MC2 target 2-3 regime-aware enqueued: 1 enqueued = honest shortfall (target NOT met, documented verbatim, no near-miss inflation)",
+  "staging != promotion (R25); per-cell n>=30 forward verdict gates unchanged",
+  "all cells UNBOUND (lesson-26): FWD_START None => trades=[] until first post-patch cycle observed verbatim"
+ ],
+ "cells": [
+  {
+   "id": "TRACKAB-001",
+   "mine_id": "RV3hi_fresh_F12-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "state": "hi",
+   "mode": "fresh",
+   "F": 12,
+   "filt_oos": {
+    "n": 85,
+    "wr": 0.8353,
+    "pf": 13.181,
+    "exp_R": 1.9433,
+    "dd_pct_at_rung": 0.5
+   },
+   "p_t": 0.0
+  }
+ ]
+}
