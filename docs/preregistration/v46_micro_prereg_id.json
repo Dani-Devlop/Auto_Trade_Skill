@@ -1,0 +1,69 @@
+{
+ "schema": "v46-3L-ID-micro-prereg",
+ "phase": "PHASE 3L (v33) cycle-1 \u2014 owner word DEEP MICROSTRUCTURE RESEARCH",
+ "created_utc": "2026-12-20T09:39:09Z",
+ "commit_before_run": true,
+ "families_fixed_order": [
+  {
+   "tag": "NA",
+   "ks": [
+    "hi",
+    "lo"
+   ],
+   "eligible": true,
+   "desc": "funding_vol: std of last 21 8h funding obs, tercile of trailing-90 std window"
+  },
+  {
+   "tag": "NB",
+   "ks": [
+    "pos",
+    "neg"
+   ],
+   "eligible": true,
+   "desc": "fund_streak: >=3 consecutive same-sign funding obs ending at entry"
+  },
+  {
+   "tag": "NC",
+   "ks": [
+    "up",
+    "dn"
+   ],
+   "eligible": true,
+   "desc": "amihud_slope: 7-bar slope of h1 Amihud |ret|/(c*v) illiquidity"
+  },
+  {
+   "tag": "ND",
+   "ks": [
+    "sell_thin",
+    "buy_thin"
+   ],
+   "eligible": true,
+   "desc": "liq_asym: median down-bar Amihud vs median up-bar Amihud (trailing 120)"
+  }
+ ],
+ "bases": "first 12 h1 registry scenarios per symbol by id (3M IB1 mechanical rule): BTCUSDT + ETHUSDT",
+ "n_declared_eligible": 192,
+ "n_eligible_per_base": 8,
+ "gates": {
+  "note": "VERBATIM v36/v39 (asserted at run time)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "bh_across": "ALL 192 eligible variants",
+  "shuffle_seed": 1234,
+  "is_frac": 0.75
+ },
+ "computability_disclosure": "eligible families use ONLY the in-repo funding file + klines c/v (device-computable R45); OBI depth and TRUE funding term-structure are NOT computable (research-only disclosures); taker store is sandbox-only (profile descriptive, never staged); funding x ADX-regime interaction is DESCRIPTIVE (no gate, no variants)",
+ "novelty_vs_3M_IB1": "3M IB1 ran MA amihud-PCT-tercile / MB funding sign / MC funding level tercile / MD funding 2-obs slope / ME liq-vol mix. NA (vol of funding), NB (sign streak), NC (amihud SLOPE), ND (directional asymmetry) are new predicate families \u2014 no gate re-shop (R10).",
+ "enqueue_rule": "survivors => Track AA staging SEPARATE commit ONLY (mechanical order, UNBOUND lesson-26, R45 parity tests) IF device-computable (all 4 eligible families are); else honest not-enqueueable disclosure. NO promotion (R25/R50).",
+ "honesty": {
+  "no_orders": true,
+  "counters_untouched": true
+ }
+}
