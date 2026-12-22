@@ -1,5 +1,5 @@
 # ATS RESEARCH PLAYBOOK — validated lessons, honest zero, viable set, risk plan
-(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v15)
+(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v16)
 
 ## 1. What this project is
 
@@ -285,3 +285,44 @@ docs/bridge/v39_checkpoints/3H_redelivery/, 3N_cycle1 precedent).
   (n=47 fresh); playbook v15 (this section).
 - **STOP**: honored — awaiting owner words (DEPLOY REBUILD / ROTATE NOW = highest
   leverage rubric 77.0 -> 83.0).
+
+## 11. PHASE 3P (v42) cycle-1 addendum (2026-12-22; playbook v15 -> v16)
+
+NEW-RAILWAY SSH TAKEOVER cycle under owner words SSH TAKEOVER / MT5 REPAIR /
+CODE DEPLOY / STATE RESEED / FULL-STACK SUPERVISED START / PUSHER MIRROR /
+GATES RESUME / RUBRIC HONEST / DR RUNBOOK / PUSH GATE. Owner rebuilt infra:
+new Railway service (ejtraderLabs/Metatrader5-Docker, Alpine, NO VOLUME —
+NEVER Redeploy; writable-layer persistence; Restart-only after supervision
+proof), new endpoints (SSH reseau:59322, VNC raw ballast:25873, noVNC web
+caboose:46238), fresh container (no /root/ats, no /root/forward_state, no
+.env).
+
+- **PA0 probe**: endpoint HEALTHY (DNS OK, TCP 59322 open, SSH transport
+  reaches AUTH — sshd supervised and serving) but auth REJECTED with the
+  standing credential: the rotated password was never delivered into the
+  session (not in message/upload/.env). R87/R94: no guessing, no fabrication
+  => **takeover PENDING_OWNER on password delivery**; PA1-PA6 blocked, honest.
+- **Prepared tooling committed** (one-shot on credential arrival): PA1 MT5
+  repair batch (logdir/FATAL capture, bounded fixes, 6900 diag), PA2 deploy
+  (git archive -> /root/ats + apk py3-zmq/requests/numpy + pusher askpass
+  auth), PA3 supervision (pipeline_loop children collector/executor/tg_daily/
+  alerts/z8loop/autofire/gate_actions/shadow/kill_switch + pusher R90), PA4
+  reseed (sha-manifest, refuse-overwrite-newer, OUTAGE_GAP_LOG verbatim:
+  2026-12-18T10:42:25Z -> reseed, nothing fabricated in the gap).
+- **DR runbook v42** (docs/bridge/v42_checkpoints/DR_RUNBOOK_newrailway.md):
+  NEVER Redeploy; Restart-only after PA3; reseed-from-mirror recovery; MT5
+  relogin via raw VNC; endpoint table WITHOUT passwords.
+- **Gates**: refreshed NO FIRE (0 cells n>=30; A-017853 n=11 dist=19
+  eta~2026-12-31 PRESTAGED-REJECT armed; H34 ~2026-12-30; F ~2027-01-05 x2;
+  K ~2027-01-08; E ~2027-01-19; ETAs slip day-for-day while the outage window
+  stays open). Bind re-establish happens at first post-reseed live cycle (R88).
+- **Integrity**: pytest 488/0; production 31/31 + 21/21; rubric **77.0
+  UNCHANGED** with R89 discipline applied VERBATIM (probe rejected + reseed
+  not run + no accrual => ZERO device components credited — no inflation);
+  dashboard rebuilt; counters EXACT 8,125,655 / fwd=0 / never_summed.
+- **Push gate (R93)**: repo-side artifacts pushed and freshness-proven at
+  close; first DEVICE pusher mirror PENDING_DEVICE (disclosed — not claimable
+  while takeover is credential-blocked).
+- **STOP**: honored — awaiting owner words (SSH password delivery / CONNECT
+  MT5 / AUTONOMOUS DEMO / CONNECT LIVE / KEEP BAR / ACCEPT_HONEST_ZERO /
+  STOP CAMPAIGN / RETIRE F / TINY-SIZE-ACK / AUTHORIZE NEW HYPOTHESIS).
