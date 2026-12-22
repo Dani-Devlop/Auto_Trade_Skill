@@ -192,6 +192,7 @@ def main() -> int:
     (out / "v45_reconcile.json").write_text(json.dumps(report, indent=1) + "\n")
     if mismatches:
         try:
+            sys.path.insert(0, str(ROOT / "alerts"))  # 3P v42 PA4: reporter lives in alerts/
             import reporter
             reporter.send_telegram("ATS v45.1 GB2 RECONCILE MISMATCH x%d:\n%s"
                                    % (len(mismatches), "\n".join(mismatches[:8])))

@@ -139,7 +139,8 @@ def write_state(fwd: pathlib.Path, active: bool, reasons: list, note: str) -> pa
 
 def tg_alert(text: str) -> bool:
     try:
-        import reporter  # alerts/reporter.py — scrubbing + Bot API send
+        sys.path.insert(0, str(ROOT / "alerts"))  # 3P v42 PA4: reporter lives in alerts/
+        import reporter
         res = reporter.send_telegram(text)
         return bool(res.get("ok"))
     except Exception as exc:  # noqa: BLE001
