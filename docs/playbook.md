@@ -362,3 +362,48 @@ password in-session; stored 600, never printed). Phase memory for future cycles:
 - **R89 honesty**: rubric consumed the live-cycle evidence and still returned
   77.0 UNCHANGED ("single blocker OWNER ROTATE") — reported verbatim, no
   hand-credit for infra restoration.
+
+## 13. PHASE 3Q (v43) cycle-1 addendum (2026-12-22; playbook v17 -> v18)
+
+Cycle-1 of MT5-connect + shadow-sustain. The connect did NOT happen — a NEW
+structural blocker was found and three owner decisions became the critical
+path. Phase memory for future cycles:
+
+- **Railway cgroup memory trap**: the ~1 GB plan (`memory.max=999997440`)
+  cannot hold the 11-children python stack + wine + MT5 simultaneously.
+  Signature: `memory.current == memory.max`, `memory.events` oom_kill
+  climbing, `Killed` lines in pipeline stderr, children rc=137, and the
+  largest allocation (terminal64 during init) crash-looping every ~60 s
+  while supervisorctl reports "RUNNING" between restarts (single-probe
+  snapshots lie — sample twice ~60 s apart). MT5 also writes NO terminal
+  log in this state (never reaches logging init). Honest ops: stop the
+  crashing child reversibly (`supervisorctl stop metatrader`,
+  MT5_HALTED_OOM documented), free ~150 MB, keep the data-only pipeline
+  alive, and put the plan-upgrade decision to the owner (R92: plan change
+  = Redeploy = device wipe = DR reseed-from-mirror path, proven).
+- **Pusher divergence rule (structural fix)**: device pusher and sandbox
+  both commit to main; a bare `git push` non-fast-forwards whenever the
+  other side closed a cycle between device pushes, and the mirror goes
+  stale (>10 min R90/R93 breach observed: 5 commits stacked 19:36->20:07Z).
+  Fix shipped in `v14_pusher.py` `sync_and_push()`: fetch -> stash-safe
+  rebase (fallback `-X theirs`; device commits only touch data/forward/*)
+  -> push, EVERY cycle even with no new device commit. Deploy via git
+  (stop pusher -> rebase device stack -> start pusher on patched HEAD),
+  never via file surgery (parity + sha discipline).
+- **Orphan generations recur across pipeline_loop restarts**: the R19
+  hard form needs a full-generation sweep, not just pid-file children —
+  dead-generation loops (63xx series) ran duplicate engines (shadow,
+  kill_switch, reconcile, gate_actions, autofire) racing shared journals.
+  Kill engine pythons only between runs (torn sha-chain line risk), then
+  loops by exact pid; verify via ps scan, not `kill -0` (zombies pass).
+- **rc=7 device-side proof is cheap and strong**: run the shadow engine
+  once with `ATS_ALLOW_REAL_ORDERS=1` on the device and MEASURE exit code 7
+  (`rc7_exit=7`) — captures the guard verbatim without any sandbox
+  substitution. Beware the pipe trap: `cmd | tail; echo $?` reports tail's
+  rc — capture without the pipe.
+- **Accrual-freeze honesty for ETAs**: while the executor is
+  kill-switch-halted, gate distances are FROZEN (rate=0 effective). Report
+  printed ETAs as CONDITIONAL on resume, never as promises (day-for-day
+  slip rule only applies while the device is DARK-with-no-stack, not when
+  the stack is up-but-halted).
+
