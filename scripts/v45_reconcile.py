@@ -38,6 +38,13 @@ import v45_shadow_engine as se  # noqa: E402  (journal_verify + replay helpers)
 RESEARCH_PREFIX = "V10-"  # track_c cells share the V10 id space; distinguished by meta
 
 
+def _now() -> str:
+    # v44 fix (2026-12-22): _now was referenced in main() but never defined ->
+    # NameError crashed every reconcile run (report never written; defect found
+    # during PHASE 3R device integrity check, disclosed + fixed verbatim).
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
 def load_track_meta(fwd: pathlib.Path) -> dict:
     p = fwd / "counters.json"
     if not p.exists():

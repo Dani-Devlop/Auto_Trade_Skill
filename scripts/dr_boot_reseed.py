@@ -162,27 +162,40 @@ def main(argv=None) -> int:
                 rel = p.relative_to(mirror)
                 dst = root / "data" / "forward" / rel
                 if dst.exists():
-                    if state_gen and mirror_gen and state_gen > mirror_gen:
+                    if not (state_gen and mirror_gen and state_gen < mirror_gen):
+                        # v44 canary lesson (2026-12-22): equal generation with
+                        # differing content may hold UNPUSHED tail rows (pusher
+                        # ~5min cadence) — R100 verbatim scope is "missing/older"
+                        # only; never clobber on a hunch. Log + skip.
+                        log("skip existing-differs (not provably older): %s" % rel)
                         skipped += 1
-                        continue  # refuse-overwrite-newer per file
-                    if sha256(dst) == sha256(p):
-                        skipped += 1
-                        continue  # identical, nothing to do
+                        continue
+                    # provably older generation: heal the stale file from mirror
+                    total_bytes += copy_file(p, dst)
+                    restored += 1
+                    continue
                 total_bytes += copy_file(p, dst)
                 restored += 1
             for name in TOP_LEVEL_FILES:
                 src = mirror / name
                 dst = root / name
-                if src.exists() and dst.exists() and \
-                        sha256(dst) == sha256(src):
-                    skipped += 1
+                if not src.exists():
                     continue
-                if src.exists():
-                    total_bytes += copy_file(src, dst)
-                    restored += 1
+                if dst.exists():
+                    if not (state_gen and mirror_gen and state_gen < mirror_gen) \
+                            and sha256(dst) != sha256(src):
+                        log("skip existing-differs (not provably older): %s" % name)
+                        skipped += 1
+                        continue
+                    if sha256(dst) == sha256(src):
+                        skipped += 1
+                        continue
+                total_bytes += copy_file(src, dst)
+                restored += 1
             log("reseed done: restored=%d skipped=%d bytes=%d "
-                "(restored files sha256-verified by copy-source equality; "
-                "bars/trades stay VPS-local per V1 — collector re-backfills)"
+                "(per-file rule: restore MISSING or PROVABLY-OLDER only; "
+                "equal-generation differs = logged + skipped; bars/trades stay "
+                "VPS-local per V1 — collector re-backfills)"
                 % (restored, skipped, total_bytes))
             log("dr_boot_reseed done")
             return 0
