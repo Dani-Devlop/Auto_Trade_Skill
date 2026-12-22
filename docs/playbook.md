@@ -1,5 +1,5 @@
 # ATS RESEARCH PLAYBOOK — validated lessons, honest zero, viable set, risk plan
-(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v16)
+(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v19)
 
 ## 1. What this project is
 
@@ -425,4 +425,51 @@ path. Phase memory for future cycles:
   ~1 GB cgroup (anon 736 MB => 151 MB after exact-pid kill; oom_kill unchanged 85).
   Before ANY MT5 start under a tight cgroup: scan /proc for editor/terminal orphans,
   kill by exact pid (R19 form), record memory.current + oom_kill before/after.
+
+### 14.2 R98 memory budget (measured this cycle)
+
+- **busybox `ps` is blind to wine orphans** — the 4 metaeditor64 orphans (~585MB
+  anon) never appeared in `ps -o pid,rss,args`; a `/proc/[0-9]*/status VmRSS`
+  scan is the authoritative census under tight cgroups. Kill by exact pid, then
+  re-scan (never `kill -0` — zombies pass).
+- Start order under a 1GB cgroup: orphan census -> exact-pid kill -> THEN
+  `supervisorctl start metatrader`; watcher samples every 60s for 60+ min
+  (supervisor state + oom_kill + terminal64 RSS). R98 stability = no flap for
+  >=60 min measured from the LAST flap (a Wine-internal crash with oom_kill
+  unchanged is not an OOM flap; disclose it separately).
+- Heavy I/O (git archive + 200-file restore) spikes cgroup file cache to the
+  max (999MB of 1GB observed) — reclaimable, no OOM, but schedule DR canaries
+  away from the MT5 init window.
+
+### 14.3 R99 kill-switch execution (mechanics that made the clear STICK)
+
+- A runbook `--clear` cannot stick while the evaluator re-scans breach rows
+  every cycle: retirement-awareness must span BOTH the executor
+  (`select_scenarios`) AND the kill-switch evaluator (`FWD_DD`), driven by the
+  ONE state-side switch (`retirements.json`). The 15% bar and n>=30 gate stay
+  byte-identical; retirement = freeze, never rewrite (R51).
+- Retirement writers must PRESERVE foreign keys: `fire_a_reject` now loads the
+  full config and updates only its own keys (an A fire must never clobber
+  owner-worded track_c rejections).
+- Verify the clear with BOTH `--status active:false` AND the evaluator's own
+  next-cycle log line (`no trigger; state clean`) — status alone can predate a
+  re-fire.
+- Composition verification is the executor's own scenarios line
+  (`242 scenarios (... C 16)` verbatim) plus the binds tail — not a recompute
+  by hand.
+
+### 14.4 R100 DR-boot reseed (canary-driven lessons)
+
+- **The canary is the proof**: it caught `subprocess.run(stdout=fh,
+  capture_output=True)` -> ValueError that six unit tests (all monkeypatched
+  over `resolve_mirror`) missed. Keep at least one REAL-path canary in the
+  cycle evidence; unit tests mock the exact thing that broke.
+- `subprocess.run(..., stdout=fh, capture_output=True)` is INVALID Python —
+  use `stderr=subprocess.PIPE` when redirecting stdout to a file.
+- Per-file reseed rule: restore MISSING or PROVABLY-OLDER (state_gen <
+  mirror_gen) only; equal-generation differing files may hold UNPUSHED tail
+  rows (pusher ~5min cadence) — log + skip, never clobber.
+- Fast path (existing /root/ats: fetch + git archive) restores 222 files /
+  59.5MB in ~15s; true-wipe path (depth-1 clone) costs ~2-3 min — both well
+  inside the R100 20-min budget.
 
