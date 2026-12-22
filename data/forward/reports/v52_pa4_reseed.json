@@ -1,0 +1,55 @@
+{
+ "tool": "v52_pa4_reseed.py",
+ "reseed_utc": "2026-12-22T19:07:05Z",
+ "outage_start_utc": "2026-12-18T10:42:25Z",
+ "outage_hours": 104.41,
+ "files_seeded": [
+  "data/forward/counters.json",
+  "data/forward/cells_v14.jsonl",
+  "data/forward/checkpoints.json",
+  "data/forward/collector_heartbeat.json",
+  "data/forward/forward_service_heartbeat.json",
+  "data/forward/postmortems_v14.jsonl",
+  "data/forward/postmortems_v34.jsonl"
+ ],
+ "manifest_entries": 52,
+ "tar_bytes": 24309760,
+ "tar_sha256": "e5482095e451fe638466f5b3014f685f63c10746f8b810e7daac972a1657fa0f",
+ "transport_digest_match": true,
+ "extract": {
+  "rc": 0,
+  "tail": "EXTRACT_OK",
+  "err": ""
+ },
+ "verify": {
+  "rc": 0,
+  "out": "MANIFEST_OK_COUNT=52\nOUTAGE WINDOW VERBATIM (R85: no bars/trades fabricated in the gap)\nlast device truth: 2026-12-18T10:42:25Z (commit fd0c036)\noutage start: 2026-12-18T10:42:25Z\nreseed time: 2026-12-22T19:07:05Z\noutage duration: 104.41 h\ncontent of gap: NOTHING \u2014 no collector bars, no executor cycles, no signals, no fills. Counters reseeded from repo mirrors (8,125,655 historical / fwd_demo=0 / never_summed). The gap is logged, never backfilled.\nmirror counters generated_utc: 2026-12-18T10:29:30Z (post-reseed device counters == mirror; refuse-overwrite-newer asserted)\n=== END PA4 ===\n",
+  "err": ""
+ },
+ "verdict": "RESEEDED_VERIFIED",
+ "state_tree_completion": {
+  "issue": "children expected full data/ tree under state root (preregistration, battery ladder, forward bars/cot/context/broker/shadow/reports/trades, v14_universe.json, cells/counters/heartbeats/postmortems mirrors); first reseed shipped only flat state files + audit/reports mirrors",
+  "fix": "device-local cp from /root/ats/data (deployed tree, no transport): preregistration+trackb_registry OK, v11_sizing_ladder OK, bars 104 files, cot, context, broker, shadow, reports, trades mkdir, v14_universe.json, cells_v14.jsonl, counters.json, heartbeats, postmortems, backfill_log",
+  "result": "collector LIVE (T3 gate admitted PEPEUSDT, m1 backfills DOGE/LINK/AVAX), executor cycles RUNNING, shadow emitting (+35 signals uncounted R52)"
+ },
+ "code_fixes": [
+  "v32_ghij_gates.py:19 + v35_ab1_walkforward.py:34 sandbox-hardcoded ROOT -> dynamic Path(__file__).parents[1] (commit 8e234a9, SFTP sha-verified)",
+  "v45_kill_switch.py + v45_reconcile.py reporter import path (alerts/ on sys.path) (commit 8b0eef5, SFTP sha-verified)",
+  "git 2.30.6 installed for pusher (R90)"
+ ],
+ "kill_switch_verdict": {
+  "state": "ACTIVE (pre-registered fail-safe, NOT agent-cleared)",
+  "triggers": [
+   "FWD_DD: V10-019296 n=35 dd_at_rung 34.22 > 15.0 (v39.1 P1 DD-breach=reject, R50 live cross)",
+   "FWD_DD: V10-022762 n=44 dd_at_rung 72.38 > 15.0 (v39.1 P1 DD-breach=reject, R50 live cross)"
+  ],
+  "effect": "executor halt-BEFORE-trade-computation; no new entries; counted state untouched; owner clears per live_readiness runbook",
+  "honesty": "triggers reproduce reseeded forward cells state AS OF 2026-12-18 last device truth; matches PRESTAGED-REJECT armed from gates resume"
+ },
+ "counters_verified": {
+  "forward_paper_trades": 8,
+  "forward_demo_trades": 0,
+  "historical": 8125655,
+  "never_summed": true
+ }
+}

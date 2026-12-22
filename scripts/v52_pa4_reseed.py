@@ -112,7 +112,6 @@ def main() -> int:
                 continue
             for f in src.rglob("*"):
                 if f.is_file() and f.stat().st_size < 5_000_000:
-                    rel = f.relative_to(stage.parent)
                     dst = stage / "mirror" / f.relative_to(ROOT)
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     dst.write_bytes(f.read_bytes())
@@ -143,14 +142,33 @@ def main() -> int:
             for f in sorted(stage.rglob("*")):
                 if f.is_file():
                     tf.add(str(f), arcname=str(f.relative_to(stage)))
-        with open(buf.name, "rb") as fh:
-            blob = fh.read()
+        blob = pathlib.Path(buf.name).read_bytes()
+        rec["tar_bytes"] = len(blob)
+        rec["tar_sha256"] = hashlib.sha256(blob).hexdigest()
 
+        # transport: SFTP (chunked upstream lesson: exec-stdin stalls on the
+        # Railway proxy plane; SFTP + sha256 + retry is the proven path)
         cli = connect()
+        sftp = cli.open_sftp()
+        remote_tar = "/root/.pa4_state.tar"
+        for attempt in range(3):
+            try:
+                sftp.put(buf.name, remote_tar)
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(3)
+        sftp.close()
+        # re-verify digest properly
+        rc, out, err = run(cli, "sha256sum %s" % remote_tar, 30)
+        dev_sha = out.strip().split()[0] if out.strip() else ""
+        rec["transport_digest_match"] = dev_sha == rec["tar_sha256"]
         rc, out, err = run(cli,
                            "mkdir -p /root/forward_state/logs /root/forward_state/pids "
-                           "&& tar x -C /root/forward_state -f - && echo EXTRACT_OK",
-                           timeout=600, stdin_data=blob)
+                           "&& tar x -C /root/forward_state -f %s && rm -f %s && echo EXTRACT_OK"
+                           % (remote_tar, remote_tar),
+                           timeout=600)
         rec["extract"] = {"rc": rc, "tail": out.strip()[-40:], "err": err.strip()[:200]}
         rc2, out2, err2 = run(cli, "sh -s", timeout=600, stdin_data=DEVICE_VERIFY)
         rec["verify"] = {"rc": rc2, "out": out2[-1200:], "err": err2.strip()[:200]}
@@ -164,6 +182,7 @@ def main() -> int:
     vout = rec["verify"]["out"]
     failed = ("FAILED" in vout) or ("WARNING" in vout)
     ok = ("EXTRACT_OK" in rec["extract"]["tail"]
+          and rec.get("transport_digest_match") is True
           and ok_count == rec["manifest_entries"] and not failed)
     rec["verdict"] = "RESEEDED_VERIFIED" if ok else "RESEED_INCOMPLETE"
     OUT.parent.mkdir(parents=True, exist_ok=True)
