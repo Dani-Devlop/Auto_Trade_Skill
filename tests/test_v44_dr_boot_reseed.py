@@ -103,3 +103,25 @@ def test_restore_idempotent_second_run(tmp_path, monkeypatch, capsys):
     # second run skips everything (sha-identical)
     assert "restored=0" in out2
     assert "restored=" in out1 and "restored=0" not in out1.split("reseed done")[0]
+
+
+def test_equal_generation_differs_skipped(tmp_path, monkeypatch, capsys):
+    """v44 canary lesson: equal generation + differing content = UNPUSHED tail
+    risk -> never clobber (R100 scope is missing/OLDER only)."""
+    mirror = _mirror(tmp_path, generated_utc="2026-12-18T10:29:30Z")
+    monkeypatch.setattr(dr, "resolve_mirror", lambda t, a: mirror)
+    root = tmp_path / "root"
+    (root / "data" / "forward" / "reports").mkdir(parents=True)
+    local_tail = '{"local": "unpushed-tail-row"}\n'
+    (root / "data" / "forward" / "reports" / "x.json").write_text(local_tail)
+    (root / "counters.json").write_text(json.dumps({
+        "generated_utc": "2026-12-18T10:29:30Z",
+        "forward_start_utc": "2026-12-12T16:53:54Z",
+        "forward_demo_trades": 0,
+        "historical_replays_total_all_phases": 8125655,
+        "forward_and_historical_never_summed": True}) + "\n")
+    rc = dr.main(["--root", str(root), "--ats", str(tmp_path / "ats")])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "skip existing-differs" in out
+    assert (root / "data" / "forward" / "reports" / "x.json").read_text() == local_tail
