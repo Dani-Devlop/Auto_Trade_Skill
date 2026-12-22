@@ -64,3 +64,39 @@ secrets are owner-provided in-session / owner-side only (R87).
   v52_pa2_deploy.py (deploy+manifest), v52_pa3_supervise.sh (supervision),
   v52_pa4_reseed.py (state reseed), v52_tg_send.py (TG 200 check).
 - Evidence files under data/forward/reports/v52_pa*.json (scrubbed).
+
+## Cycle-2 hardening (2026-12-22, lessons → procedures)
+
+1. **LFS-stub trap (PA1)**: the image ships 133-134 BYTE Git-LFS pointer files
+   instead of real MT5 binaries (Railway built WITHOUT git-lfs pull). Symptom:
+   metatrader FATAL "Exited too quickly"; 15557 never listens. Repair recipe
+   (PROVEN, commit 69c816b): fetch true LFS objects sandbox-side from the public
+   image repo (lfs batch API), sha256-verify against device pointer oids, SFTP
+   to /root/Metatrader/, patch stanza `environment=DISPLAY=:0`,
+   `supervisorctl reread/update`. A Redeploy would resurrect the stubs — one
+   more reason R92 says NEVER.
+2. **Transport**: Railway proxy-plane SSH collapses to ~130KB/s and stalls
+   mid-stream. Raw tar over exec-stdin and single-shot SFTP both failed. USE
+   `scripts/v52_pa2c_chunked_deploy.py` (8MB chunks, per-chunk sha256, resumable,
+   device-side assemble + FULL digest + detached extract w/ marker polling).
+3. **/root/ats must be a GIT CLONE** (not a tarball): the pusher commits state
+   mirrors from /root/ats. Deploy = clone origin (device egress is direct/fast),
+   swap in, restore .git-auth/.git-auth-token(600)/.env(600), set
+   `git config core.askPass /root/ats/.git-auth`.
+4. **Alpine 3.13 has NO py3-zmq**: `apk add py3-pip gcc musl-dev python3-dev
+   libstdc++ zeromq-dev` then `pip3 install --prefer-binary "pyzmq<25"`
+   (source build, pyzmq 24.0.1 verified). Never `apk add py3-zmq` (doesn't exist);
+   never `libzmq-dev` (wrong name — aborts the whole apk transaction).
+5. **Orphan prevention (R19)**: killing pipeline_loop leaves `child()` subshell
+   orphans (multi-writer tmp races). Stanza now carries
+   `stopasgroup=true killasgroup=true`; dedupe via authoritative
+   `/root/forward_state/pids/<child>.pid`; kill ONLY by exact pid.
+6. **Env layout**: children read `/root/.env` AND `/root/ats/.env` (both 600,
+   TG-only). MT5 broker keys NEVER in any .env the agent writes (R87).
+7. **Kill-switch semantics (GB2/R53)**: on fresh reseed, FWD_DD pre-registered
+   triggers (v39.1 P1 DD-breach=reject) may immediately ENGAGE the kill-switch —
+   that is CORRECT fail-safe behavior, not a fault. Executor halts
+   before-compute; owner clears per live_readiness runbook. Agent NEVER clears.
+8. **Pusher concurrency**: device pusher commits land on origin/main every
+   ≤10min (R90); sandbox-side work must `git pull --rebase` before pushing
+   (two non-fast-forward encounters on cycle-2, both resolved by rebase).
