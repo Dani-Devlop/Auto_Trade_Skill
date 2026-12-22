@@ -275,22 +275,26 @@ def h34_dossier(sid, r, legs):
 def fire_a_reject(x):
     """Pre-declared A auto-REJECT: write retirements.json + ledger + TG."""
     sid = x["scenario"]
-    existing = []
+    # v44 R99: load the FULL existing config and preserve every non-track_a
+    # key (e.g. owner-worded track_c DD-breach rejections written by
+    # v44_r99_apply_rejections.py) — an A fire must never clobber other tracks.
+    cfg = {}
     if RETIRE.exists():
         try:
-            existing = json.loads(RETIRE.read_text()).get("track_a", [])
+            cfg = json.loads(RETIRE.read_text())
         except Exception:
-            existing = []
+            cfg = {}
+    existing = list(cfg.get("track_a", []))
     if sid not in existing:
         existing.append(sid)
-    cfg = {
+    cfg.update({
         "track_a": existing,
         "frozen_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "pre_declaration": A_DECL,
         "fire_evidence": {"scenario": sid, "n": x["n"], "dd_pct": x["dd_pct"],
                           "bar_pct": DD_BAR, "source": "cells_v14.jsonl last row"},
         "written_by": "v44_gate_actions.py ACTION A_REJECT (R50 live-crossing fire)",
-    }
+    })
     RETIRE.write_text(json.dumps(cfg, indent=1) + "\n")
     entry = {"action": "A_REJECT", "scenario": sid, "fired_utc": cfg["frozen_utc"],
              "predicate": {"n_ge": MIN_N, "dd_gt": DD_BAR, "observed": x},

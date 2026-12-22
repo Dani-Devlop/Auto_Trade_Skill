@@ -112,8 +112,27 @@ def evaluate_auto_triggers(state_root: pathlib.Path) -> tuple:
             pass  # corrupt shadow record -> skip trigger (honest; logged by caller)
     # FWD_DD (counted cells at n>=30, mirrors v39.1 P1 declaration)
     last = load_cells_last_rows(fwd)
-    meta_names = DD_TRACKS
+    # v44 R99 (owner words PHASE 3R 2026-12-22, verbatim: "KILL-SWITCH CLEAR PER
+    # RUNBOOK (apply DD-breach rejections verbatim; KEEP BAR)"): owner-worded
+    # DD-breach rejections live in retirements.json (any list-valued track key);
+    # those cells are FROZEN and excluded from FWD_DD evaluation so the runbook
+    # clear STICKS. The 15.0 bar itself is UNCHANGED and still enforced on every
+    # non-retired cell at n>=30; the breach facts stay verbatim in
+    # cells_v14.jsonl + retirements.json + audit ledger (R51: history never
+    # rewritten).
+    retired: set = set()
+    ret_path = fwd / "retirements.json"
+    if ret_path.exists():
+        try:
+            _ret_cfg = json.loads(ret_path.read_text())
+            for _k, _v in _ret_cfg.items():
+                if isinstance(_v, list):
+                    retired.update(_v)
+        except ValueError:
+            retired = set()
     for sid, row in last.items():
+        if sid in retired:
+            continue
         n = row.get("n") or 0
         dd = row.get("max_dd_pct")
         if n and n >= FWD_DD_MIN_N and isinstance(dd, (int, float)) \
@@ -122,7 +141,6 @@ def evaluate_auto_triggers(state_root: pathlib.Path) -> tuple:
                           "reason": "%s n=%s dd_at_rung %.4f > %.1f (v39.1 P1 "
                                     "DD-breach=reject, R50 live cross)"
                                     % (sid, n, dd, FWD_DD_TRIGGER)})
-    del meta_names
     return fired, last
 
 
