@@ -31,7 +31,7 @@ import json, pathlib, sys, time
 
 import numpy as np
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]  # dynamic: sandbox==repo root, device==/root/ats (3P v42 PA4 fix)
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 import v10_battery as vb  # noqa: E402
 import v27_b1_tracke_gate as g1  # noqa: E402
