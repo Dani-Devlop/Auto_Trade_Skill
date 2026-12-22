@@ -1,0 +1,69 @@
+{
+ "tool": "v52_phase3h_reseed.py",
+ "generated_utc": "2026-12-22T13:58:56Z",
+ "direction": "repo mirrors -> sandbox verification (device DARK)",
+ "checks": {
+  "origin_sync": {
+   "head": "5ccb439a4d08",
+   "origin": "5ccb439a4d08",
+   "ahead": 0,
+   "behind": 0,
+   "ok": true
+  },
+  "counters_exact": {
+   "historical_replays_total_all_phases": 8125655,
+   "expected": 8125655,
+   "forward_demo_trades": 0,
+   "forward_and_historical_never_summed": true,
+   "forward_start_utc": "2026-12-12T16:53:54Z",
+   "generated_utc": "2026-12-18T10:29:30Z",
+   "ok": true
+  },
+  "monotonic": {
+   "repo_counters_utc": "2026-12-18T10:29:30Z",
+   "mirrors": [
+    {
+     "mirror": "device_files counters mirror (sandbox snapshot, 2I-v14)",
+     "utc": "2026-12-17T12:50:48Z",
+     "older_than_repo_counters": true
+    }
+   ],
+   "ok": true,
+   "refuse_overwrite_newer": true,
+   "namespace_note": "monotonicity compares COUNTERS-namespace mirrors only; the sandbox shadow journal is a separate namespace that legitimately advances past device counters (shadow never touches forward counters by design)",
+   "device_side_reseed": "PENDING_DEVICE_RUN (R51)"
+  },
+  "bind_sha16": {
+   "specs": {
+    "data/preregistration/trackaa_cells_v48.json": {
+     "sha16": "e6c7c4643a7d9e12",
+     "expected": null,
+     "ok": true
+    },
+    "data/preregistration/trackab_cells_v48.json": {
+     "sha16": "c3b5d24f9694cada",
+     "expected": null,
+     "ok": true
+    },
+    "data/preregistration/trackac_cells_v49.json": {
+     "sha16": "6147c0e319f0ff99",
+     "expected": "6147c0e319f0ff99",
+     "ok": true
+    },
+    "data/preregistration/trackad_cells_v49.json": {
+     "sha16": "df66400fd5c96e27",
+     "expected": "df66400fd5c96e27",
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "audit_chain": {
+   "ok": true,
+   "entries": 80,
+   "last_seq": 79,
+   "last_action": "phase4_v40_redelivery_receipt"
+  }
+ },
+ "verdict": "RESEEDED_VERIFIED"
+}

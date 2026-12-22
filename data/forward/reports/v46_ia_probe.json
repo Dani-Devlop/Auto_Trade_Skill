@@ -1,13 +1,13 @@
 {
  "schema": "v46-IA-probe",
- "generated_utc": "2026-12-20T16:28:57Z",
+ "generated_utc": "2026-12-22T14:12:14Z",
  "phase": "PHASE 3L (v33) cycle-1 \u2014 IA0..IA5 (sandbox-first R71, R51 GitHub-as-transport)",
  "ia0_rebuild": {
   "owner_word": "DEPLOY REBUILD (owner dashboard) \u2014 Railway deploy of deploy/Dockerfile, KEEP /root",
   "status": "PENDING_OWNER",
   "runbook": "deploy/REBUILD_RUNBOOK_v44.md + deploy/rollback.md (<10min documented)",
-  "origin_head": "8efce46",
-  "local_head": "8efce46",
+  "origin_head": "5ccb439",
+  "local_head": "5ccb439",
   "ahead": 0,
   "behind": 0,
   "device_report_seen_since_2W_close": false,
@@ -16,8 +16,8 @@
  "ia1_health": {
   "status": "UNVERIFIABLE_SANDBOX (device dark)",
   "last_device_data_utc": "2026-12-18T10:42:25Z",
-  "device_silence_hours": 53.78,
-  "heartbeat_age_hours": 66.54,
+  "device_silence_hours": 99.5,
+  "heartbeat_age_hours": 112.26,
   "selfcheck_latest_keys": [
    "anomalies",
    "broker_m1_max_age_s",

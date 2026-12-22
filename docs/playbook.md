@@ -1,5 +1,5 @@
 # ATS RESEARCH PLAYBOOK — validated lessons, honest zero, viable set, risk plan
-(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v14)
+(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v15)
 
 ## 1. What this project is
 
@@ -240,3 +240,48 @@ PRODUCTION-READY END-TO-END / DEMO ACTIVATION READINESS / RUBRIC PUSH 85-90%.
   A auto-REJECT armed state-side (fires ONLY at the live n>=30 checkpoint, R50); day-30
   2027-01-11 honest-zero ladder held.
 - **STOP**: after cycle-1 the campaign stops; awaiting owner words.
+
+## 10. PHASE 3H (v39 tag) redelivery cycle addendum (2026-12-22; playbook v14 -> v15)
+
+Device-activation + reseed + shadow-start redelivery (message self-labels "PHASE 3H (v39)"
+/ "Supersedes all previous phases"; adjudicated STALE TAG — v39 already = PHASE 3N closed
+2026-12-20, and 3H predates 3N in the series — content is a re-delivery of the standing
+mission set, EFFECTIVE, no state rollback, no research re-runs R10/R13; checkpoint dir
+docs/bridge/v39_checkpoints/3H_redelivery/, 3N_cycle1 precedent).
+
+- **Connectivity (mission item 1)**: NEW direct probe evidence (v52_phase3h_probe.py):
+  Railway TCP edge OPEN (66.33.22.254:53142 accepts) while SSH transport never reaches a
+  protocol banner (x3) => container not serving sshd => DEVICE_DARK 99.24h at probe time
+  (last device data 2026-12-18T10:42:25Z). Owner-side noVNC:6080 also unreachable
+  (timeout). Rebuild remains PENDING_OWNER (R51 never faked); runbook/boot_restore armed.
+- **Device health (item 2)**: UNVERIFIABLE_DARK — services/48-scenario device check/MT5
+  demo login cannot be verified from sandbox without the device; nothing fabricated.
+- **Reseed (item 3)**: direction repo mirrors -> sandbox verification (device-side
+  PENDING_DEVICE_RUN): origin==HEAD ahead0/behind0; counters EXACT (8,125,655 historical
+  / fwd_demo=0 / never_summed / forward_start 2026-12-12T16:53:54Z); counters-namespace
+  monotonicity vs older mirrors OK (namespace note: shadow journal legitimately advances
+  past device counters — separate namespace); bound cell-spec sha16s verified
+  (trackac 6147c0e319f0ff99, trackad df66400fd5c96e27, AA/AB files present); audit chain
+  verified (79 entries, last phase4_v40_redelivery_receipt). refuse-overwrite-newer held.
+- **Shadow start (item 4)**: device-side REAL-broker-demo shadow PENDING_DEVICE_RUN
+  (R52). Sandbox arm extended (3H seed 20261222): +120 MOCK_SANDBOX signals (symbols
+  BTCUSDT/ETHUSDT/XRPUSDT — real exchange M1; engine default FX/metals syms lack sandbox
+  bars; disclosed override, 3N precedent). Cumulative sandbox arm: 403 SIGNAL_SEEN = 47
+  ENTRY + 356 SKIP (329 DAILY_CAP + 21 LOSS_PAUSE + 1 MAX_CONCURRENT + 5 NO_FILL_DATA);
+  equity 3000 -> 2954.0067; max DD 1.74% (kill-switch limit 15% armed, not triggered);
+  journal 853 lines chain-verified; rc=7 adversarial re-proof PASS; 47/47 fills closed.
+- **Gate monitor (item 5)**: refreshed NO FIRE (0 cells at live n>=30): A-017853 n=11
+  dist=19 eta≈2026-12-31 [PRESTAGED-REJECT armed]; E-024378 n=5 dist=25 eta≈2027-01-19;
+  F-003/005 n=2 x2 eta≈2027-01-05; H34-001 n=2 eta≈2026-12-30; K-001 n=1 eta≈2027-01-08;
+  ETAs slip day-for-day while dark (R50 fire-on-live-cross only).
+- **Integrity (item 6)**: canonical pytest 488/0 (suite scoped to tests/ with the two
+  STANDALONE v39.1 scripts excluded — test_merge_integrity_v39.py + test_paths_v39.py
+  carry module-level sys.exit and run standalone); paths 7/7 PASS; merge integrity
+  UNRUNNABLE_DEVICE_DARK (its sha-verified /tmp/v37fetch is pulled from the device
+  /root/forward_state — device dark, stale-fetch substitution refused R51); production
+  31/31 + v313l 21/21 (device-gated pending: shadow:rc7-locked); rubric 77.0 UNCHANGED
+  (R54 recompute-as-no-op: zero new counted evidence; sandbox arm is SANDBOX-ARM-ONLY and
+  earns no rubric credit; single blocker OWNER ROTATE => +6.0 => 83.0); dashboard rebuilt
+  (n=47 fresh); playbook v15 (this section).
+- **STOP**: honored — awaiting owner words (DEPLOY REBUILD / ROTATE NOW = highest
+  leverage rubric 77.0 -> 83.0).

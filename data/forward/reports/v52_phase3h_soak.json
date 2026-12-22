@@ -1,0 +1,61 @@
+{
+ "tool": "v52_phase3h_soak.py",
+ "generated_utc": "2026-12-22T14:01:02Z",
+ "mode": "SANDBOX_ARM_MOCK_SOAK (labels MOCK_SANDBOX; quotes EXCHANGE_M1 real)",
+ "disclosure": "device-side shadow on REAL broker demo quotes PENDING_DEVICE_RUN (device DARK per v52_phase3h_probe.json; R51 never faked; R52); symbols overridden to BTCUSDT/ETHUSDT/XRPUSDT (real exchange M1 bars present; engine default FX/metals syms lack sandbox bars) \u2014 same precedent as 3N_00 IA3",
+ "seed": 20261222,
+ "inbox_dedup_dropped_lines": 120,
+ "appended_signals": 0,
+ "inbox": {
+  "before_labels": {
+   "MOCK_SANDBOX": 360,
+   "FORWARD_SIGNAL": 43
+  },
+  "after_labels": {
+   "MOCK_SANDBOX": 360,
+   "FORWARD_SIGNAL": 43
+  },
+  "unique_keys_before": 403,
+  "unique_keys_after": 403,
+  "seed_keys_before": 120,
+  "seed_keys_after": 120
+ },
+ "journal": {
+  "lines_before": 853,
+  "events_before": {
+   "SIGNAL_SEEN": 403,
+   "ENTRY": 47,
+   "EXIT": 47,
+   "SKIP": 356
+  },
+  "lines_after": 853,
+  "events_after": {
+   "SIGNAL_SEEN": 403,
+   "ENTRY": 47,
+   "EXIT": 47,
+   "SKIP": 356
+  },
+  "verify": {
+   "ok": true,
+   "lines": 853,
+   "detail": "chain verified"
+  }
+ },
+ "engine_run_rc": 0,
+ "engine_run_tail": "shadow run: n=47 equity=2954.0067 dd=1.74% halted=False journal=chain verified",
+ "summary_after": {
+  "generated_utc": "2026-12-22T14:01:02Z",
+  "n": 47,
+  "equity": 2954.0067,
+  "max_dd_pct": 1.7399,
+  "halted": false
+ },
+ "rc7_adversarial": {
+  "rc": 7,
+  "expected": 7,
+  "ok": true,
+  "stderr_head": "FATAL rc=7: ATS_ALLOW_REAL_ORDERS set; shadow engine must never run under a real-order unlock (R52)"
+ },
+ "counters_namespace": "shadow never touches forward counters (by design)",
+ "verdict": "SOAK_EXTENDED_VERIFIED"
+}

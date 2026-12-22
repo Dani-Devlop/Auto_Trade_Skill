@@ -1,0 +1,24 @@
+{
+ "tool": "v52_phase3h_probe.py",
+ "probe_utc": "2026-12-22T13:57:00Z",
+ "endpoint": {
+  "host": "tramway.proxy.rlwy.net",
+  "port": 53142,
+  "user": "root"
+ },
+ "last_device_data_utc": "2026-12-18T10:42:25Z",
+ "dark_hours": 99.24,
+ "tcp": {
+  "stage": "tcp_open",
+  "ip": "66.33.22.254",
+  "attempt": 1
+ },
+ "ssh": {
+  "stage": "ssh_transport_fail",
+  "detail": "SSHException: No existing session"
+ },
+ "no_vnc_6080": "not probed (owner-side optional; prior cycles: timeout)",
+ "verdict": "DEVICE_DARK",
+ "r51": "never faked; device-side health/scenarios/MT5 login UNVERIFIABLE_DARK",
+ "note": "Railway TCP edge accepts connections (proxy plane) while the container serves no SSH banner => container not serving sshd; matches DARK state since 2026-12-18T10:42:25Z. Password source is the standing stored credential file; AUTH layer unreachable behind banner timeout."
+}
