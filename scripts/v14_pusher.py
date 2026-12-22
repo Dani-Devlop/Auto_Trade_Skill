@@ -85,10 +85,36 @@ def stage_and_commit() -> tuple[bool, str]:
     return True, out
 
 
-def push() -> tuple[bool, str]:
-    rc, out = sh(["git", "push", "origin", "main"])
-    ok = rc == 0
-    return ok, out[-300:]
+def sync_and_push() -> tuple[bool, str]:
+    """v43 fix: fetch+rebase over origin/main BEFORE push (device<->sandbox
+    concurrency: the sandbox closes cycles between device pushes, so a bare
+    push non-fast-forwards and the mirror goes stale R90/R93). Stash-safe for
+    mid-cycle whitelist dirt; -X theirs fallback favors the DEVICE commit being
+    replayed (device commits touch data/forward/* only, sandbox owns docs/)."""
+    rc, out = sh(["git", "fetch", "origin", "main"])
+    if rc != 0:
+        return False, "fetch failed: " + out[-160:]
+    rc, out = sh(["git", "status", "--porcelain"])
+    stashed = False
+    if out.strip():
+        rc, out = sh(["git", "stash", "push"])
+        stashed = rc == 0
+    rc, out = sh(["git", "rebase", "origin/main"])
+    if rc != 0:
+        sh(["git", "rebase", "--abort"])
+        rc, out = sh(["git", "rebase", "-X", "theirs", "origin/main"])
+        if rc != 0:
+            sh(["git", "rebase", "--abort"])
+            if stashed:
+                sh(["git", "stash", "pop"])
+            return False, "rebase failed x2, push skipped this cycle"
+    ok, pout = sh(["git", "push", "origin", "main"])
+    if stashed:
+        rc2, pout2 = sh(["git", "stash", "pop"])
+        if rc2 != 0:
+            log("stash pop conflict (kept in stash; next cycle commits tree state): %s"
+                % pout2[-120:])
+    return ok, pout[-300:]
 
 
 def report_if_due(state: dict, dry: bool) -> None:
@@ -138,12 +164,12 @@ def main() -> int:
                 log("DRY-RUN changed files:\n%s" % out[:800])
             else:
                 did, out = stage_and_commit()
+                ok, pout = sync_and_push()
                 if did:
-                    ok, pout = push()
                     state["commits"] += 1
-                    log("checkpoint committed+pushed (ok=%s)%s" % (ok, "" if ok else " :: " + pout))
-                    if not ok:
-                        state["broke"] = "push failed: " + pout[-160:]
+                    log("checkpoint committed+pushed (committed=%s pushed=%s)%s"
+                        % (did, ok, "" if ok else " :: " + pout))
+                state["broke"] = None if ok else "push/rebase issue: " + pout[-160:]
             report_if_due(state, a.dry_run)
         except Exception as e:  # noqa: BLE001
             state["broke"] = "%s: %s" % (type(e).__name__, str(e)[:160])
