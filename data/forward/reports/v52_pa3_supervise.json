@@ -1,0 +1,18 @@
+{
+  "tool": "v52_pa3_supervise.sh (cycle-2)",
+  "phase": "3P (v42) PA3",
+  "start_utc": "2026-12-22T19:05:17Z",
+  "fix_applied": "mkdir -p /var/log/supervisor (CANT_REREAD fault: logdir absent in image) then reread+update",
+  "git_added_for_pusher": "apk git 2.30.6 (/usr/bin/git) — pusher was FileNotFoundError 'git'",
+  "supervisor_status": {
+    "pipeline_loop": "RUNNING pid 2292",
+    "pusher": "RUNNING pid 2295",
+    "metatrader": "RUNNING pid 1575",
+    "sshd_x11vnc_slim_dbus_envstart": "RUNNING"
+  },
+  "pipeline_children_pids": ["collector", "executor", "shadow", "kill_switch", "gate_actions", "autofire", "reconcile", "alerts", "tg_daily", "z8loop", "supervisor"],
+  "children_state_honest": "collector/alerts/tg_daily/z8loop rc=1 crash-loop pre-reseed: FileNotFoundError /root/forward_state/data/preregistration/prereg_v14.json — by-design honest PENDING until PA4 reseed populates state mirror; executor/shadow pending likewise; pusher retrying every 300s",
+  "r91_proof": "all supervision under image supervisord (pid 1) — Restart-safe only AFTER this point per R91",
+  "r92_note": "writable-layer persistence: stanzas survive Restart, LOST on Redeploy (NEVER Redeploy R92)",
+  "15557": "not listening yet — owner VNC login pending (R87)"
+}
