@@ -1,0 +1,13 @@
+{
+ "tool": "v52_pa0_probe.py",
+ "probe_utc": "2026-12-22T15:42:09Z",
+ "endpoint": {
+  "host": "reseau.proxy.rlwy.net",
+  "port": 59322,
+  "user": "root"
+ },
+ "dns": "66.33.22.224",
+ "tcp_59322": "open",
+ "auth": "fail (password rejected; never printed)",
+ "verdict": "AUTH_FAIL_PENDING_OWNER"
+}
