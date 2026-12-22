@@ -326,3 +326,39 @@ caboose:46238), fresh container (no /root/ats, no /root/forward_state, no
 - **STOP**: honored — awaiting owner words (SSH password delivery / CONNECT
   MT5 / AUTONOMOUS DEMO / CONNECT LIVE / KEEP BAR / ACCEPT_HONEST_ZERO /
   STOP CAMPAIGN / RETIRE F / TINY-SIZE-ACK / AUTHORIZE NEW HYPOTHESIS).
+
+## 12. PHASE 3P (v42) cycle-2 addendum (2026-12-22; playbook v16 -> v17)
+
+Full-stack takeover completed on the NEW Railway device (owner delivered SSH
+password in-session; stored 600, never printed). Phase memory for future cycles:
+
+- **LFS-stub trap**: ejtraderLabs/Metatrader5-Docker on Railway ships 133-134B
+  Git-LFS pointer stubs as MT5 binaries (image built without `git-lfs pull`).
+  Diagnosis signature: `terminal64.exe` 134 bytes starting with
+  `version https://git-lfs.github.com/spec/v1`; metatrader FATAL "Exited too
+  quickly". Repair: fetch true LFS objects sandbox-side (public repo, batch
+  API), sha256-verify against device pointer oids, SFTP deploy, patch
+  `environment=DISPLAY=:0` into the supervisord stanza. PROVEN: FATAL -> RUNNING.
+- **Transport discipline**: Railway proxy SSH collapses to ~130KB/s and stalls
+  mid-stream on big payloads. Rule: >8MB = chunked SFTP (per-chunk sha256,
+  resumable) or clone on the device (device egress is direct). Never stream
+  big payloads through exec-stdin.
+- **Deploy layout**: /root/ats is a GIT CLONE (pusher commits state mirrors
+  from it); credentials as files (.git-auth 700, .git-auth-token 600,
+  .env 600) gitignored, never staged, never printed.
+- **Alpine 3.13 pyzmq**: no py3-zmq package; build pyzmq 24.0.1 from source
+  via py3-pip + zeromq-dev (NOT libzmq-dev — wrong name aborts the apk
+  transaction).
+- **Orphan rule (R19 hard form)**: pipeline_loop respawns leave orphaned
+  child() generations (3-collector / 2-executor races observed). Stanza now
+  stopasgroup+killasgroup; dedupe ONLY via pids/<child>.pid + exact-pid kills;
+  verify 1-per-child via /proc scan.
+- **Kill-switch semantics on reseed**: FWD_DD pre-registered triggers (v39.1
+  P1 DD-breach=reject) can engage IMMEDIATELY on the reseeded cells state
+  (observed: V10-019296 dd 34.22%, V10-022762 dd 72.38% > 15%). Executor
+  halt-before-compute = honest fail-safe; owner clears per live_readiness
+  runbook; agent NEVER clears. Shadow keeps emitting uncounted (R52); pusher
+  keeps mirroring (R90) — the phase does not stall while the decision is open.
+- **R89 honesty**: rubric consumed the live-cycle evidence and still returned
+  77.0 UNCHANGED ("single blocker OWNER ROTATE") — reported verbatim, no
+  hand-credit for infra restoration.
