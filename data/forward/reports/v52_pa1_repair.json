@@ -1,0 +1,35 @@
+{
+  "tool": "v52_pa1_mt5_repair.sh + v52_pa1b/pa1c/pa1_lfs_fetch/pa1_fix_upload (cycle-2)",
+  "phase": "3P (v42)",
+  "repair_utc": "2026-12-22T18:00:47Z..18:07Z",
+  "endpoint": {"host": "reseau.proxy.rlwy.net", "port": 59322, "user": "root", "password_ref": ".env RAILWAY_SSH_PASSWORD (600, never printed, R94)"},
+  "pre_state": {
+    "supervisor_metatrader": "FATAL Exited too quickly",
+    "terminal64.exe_size": 134,
+    "metaeditor64.exe_size": 133,
+    "metatester64.exe_size": 133,
+    "uninstall.exe_size": 133,
+    "lfs_pointer_terminal64": {"oid": "ee0871f4ee8e1439de350d3677b2ecd98953d4bfdcc3b46f87ec699cc2a05baa", "size": 127725264},
+    "lfs_pointer_metaeditor64": {"oid": "6d35e9ab5907c14c42447727feb36bc66a3d83696699ed30c7039c911ee95cb2", "size": 60826856},
+    "root_cause": "Railway image built WITHOUT git-lfs pull: all MT5 .exe files are 133-134 byte Git LFS pointer text stubs; wine executing a text file exits immediately; supervisor startretries exhausted -> FATAL. Port 15557 absent as consequence (no terminal process), not a separate fault.",
+    "secondary_fault": "[program:metatrader] stanza had no environment DISPLAY -> GUI terminal could not reach X :0 even with a real binary."
+  },
+  "bounded_fixes_applied": [
+    "PA1 diagnosis batch (read-only) then bounded repair per owner word MT5 REPAIR",
+    "LFS objects fetched sandbox-side from public repo ejtraderLabs/Metatrader5-Docker via git-lfs batch API (no auth), sha256 verified against device pointer oids BEFORE upload (127.7MB + 60.8MB)",
+    "SFTP upload terminal64.exe + metaeditor64.exe to /root/Metatrader/ (28.1s + 11.4s), chmod 755",
+    "/etc/supervisord.conf [program:metatrader] patched: environment=DISPLAY=:0 (sed insert before autorestart=true, stanza verified)",
+    "supervisorctl reread + update (metatrader: changed -> updated process group)"
+  ],
+  "post_state": {
+    "supervisor_metatrader": "RUNNING pid 1575 uptime 0:01:00",
+    "process": "/root/Metatrader/terminal64.exe /portable alive (wine), winemenubuilder children spawned",
+    "terminal64.exe_size_after": 127725264,
+    "port_5900": "LISTEN (x11vnc raw VNC via ballast.proxy.rlwy.net:25873)",
+    "port_15557": "NOT LISTENING - expected: terminal at login screen, owner VNC login pending (R87 disclosed, not a fault)",
+    "port_6900": "NOT LISTENING (noVNC web absent in image; raw VNC is primary per owner; non-blocking)"
+  },
+  "secrets_touched": "none (MT5 login keys remain owner-only via VNC, R87; agent verified process/listener health only)",
+  "redeploy_used": false,
+  "r92_no_volume_compliance": "writable-layer-only persistence; /etc/supervisord.conf edit lives in writable layer, survives Restart, lost on Redeploy (DR runbook PA9 covers)"
+}
