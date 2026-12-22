@@ -2038,12 +2038,24 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     # DD@rung > 15%). No file = A cells accrue unchanged. Retired cells are
     # excluded from selection; their counters are FROZEN, never rewritten.
     retired_a: list = []
+    retired_all: set = set()  # v44 R99: union of every list-valued track key
     try:
         ret_path = FWD / "retirements.json"
         if ret_path.exists():
-            retired_a = list(json.loads(ret_path.read_text()).get("track_a", []))
+            _ret_cfg = json.loads(ret_path.read_text())
+            retired_a = list(_ret_cfg.get("track_a", []))
+            # v44 R99 (owner words PHASE 3R 2026-12-22, verbatim: "KILL-SWITCH
+            # CLEAR PER RUNBOOK (apply DD-breach rejections verbatim; KEEP BAR)"):
+            # owner-worded DD-breach rejections may freeze cells of any track;
+            # each list-valued key in retirements.json excludes those cells
+            # from selection (counters frozen, never rewritten; never_summed
+            # intact; no bar movement; no other cell touched).
+            for _k, _v in _ret_cfg.items():
+                if isinstance(_v, list):
+                    retired_all.update(_v)
     except Exception as exc:
         retired_a = []  # fail-open disclosed: unreadable switch must NOT retire
+        retired_all = set()
         log("v44 FA3: retirements.json unreadable (%r) - NO retirement applied "
             "(fail-open, disclosed)" % (exc,))
     for sid in retired_a:
@@ -2138,6 +2150,13 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
             if s["id"] in seen:
                 continue
             if s.get("family_id") == fam and s.get("symbol") in TRACK_C_SYMS:
+                if s["id"] in retired_all:
+                    # v44 R99: owner-worded DD-breach rejection (counters frozen,
+                    # never rewritten; never_summed intact; no bar movement).
+                    log("v44 R99: C cell %s RETIRED per owner-worded DD-breach "
+                        "rejection (retirements.json; counters frozen, not "
+                        "rewritten) - NOT selected" % s["id"])
+                    continue
                 scens.append(s); meta["track_c"].append(s["id"]); seen.add(s["id"])
     return scens, meta
 
