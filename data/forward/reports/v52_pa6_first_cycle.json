@@ -1,0 +1,58 @@
+{
+ "tool": "v52_pa5_pa6 (cycle-2)",
+ "utc": "2026-12-22T19:38:17Z",
+ "pa5": {
+  "vnc": "ballast.proxy.rlwy.net:25873 -> :5900 (raw, primary)",
+  "noVNC_6900": "absent (image), non-blocking",
+  "r87": "agent zero-touch on MT5 keys; health-poll only (metatrader pid 1575, 15557 pending owner)",
+  "tg_handoff": "sent ok=True"
+ },
+ "pa6_first_live_cycle": {
+  "counters": {
+   "forward_paper_trades": 8,
+   "forward_demo_trades": 0,
+   "historical": 8125655,
+   "never_summed": true
+  },
+  "cells_v14_lines": 91322,
+  "shadow": {
+   "journal_lines": 853,
+   "chain": "verified device-side",
+   "emitting": "uncounted signals live (R52)"
+  },
+  "collector": {
+   "state": "LIVE",
+   "t3_gate": "PEPEUSDT admitted",
+   "backfills": [
+    "DOGEUSDT",
+    "LINKUSDT",
+    "AVAXUSDT",
+    "APTUSDT",
+    "SUIUSDT"
+   ]
+  },
+  "executor": {
+   "state": "cycles running; halt-before-compute by kill-switch (pre-registered fail-safe)"
+  },
+  "binds_r88": "all UNBOUND; rebuild arms after owner clears kill-switch (honest PENDING_OWNER)",
+  "pusher_mirror_r90": {
+   "device_commit": "ad310ad",
+   "artifacts": [
+    "data/forward/shadow/shadow_summary.json",
+    "data/forward/shadow/shadow_track_record.json"
+   ]
+  },
+  "mt5_15557": "pending owner VNC login (R87)"
+ },
+ "concurrency_fix": {
+  "orphans_killed_exact_pid": 79,
+  "collector_dedup": "pid-file authoritative",
+  "stanza": "stopasgroup+killasgroup=true",
+  "final": "1 process per child (proc scan)"
+ },
+ "env_deployed": {
+  "/root/ats/.env": "600 TG-only",
+  "/root/.env": "600 TG-only",
+  "mt5_keys": "NOT deployed (R87)"
+ }
+}
