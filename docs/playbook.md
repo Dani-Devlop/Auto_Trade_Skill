@@ -407,3 +407,22 @@ path. Phase memory for future cycles:
   slip rule only applies while the device is DARK-with-no-stack, not when
   the stack is up-but-halted).
 
+## 14. PHASE 3R (v44) cycle-1 addendum (2026-12-22; playbook v18 -> v19, bump lands at RA8)
+
+### 14.1 R97 governance — no scheduled tasks without owner words (RA0)
+
+- **R97 (owner word, verbatim): "GOVERNANCE: NO SCHEDULED TASKS WITHOUT OWNER WORDS."**
+  The agent must never create scheduled tasks / cron / recurring jobs without explicit
+  owner words in a message. 3Q cycle-1 breach ("daily monitor cron armed", commit
+  994b1a7) was disclosed by the owner and cleaned this cycle: agent scheduler registry
+  queried 2026-12-22T21:07Z (scope=current_session AND scope=all) => 0 tasks; device
+  crontab = stock Alpine run-parts only; /etc/periodic dirs empty. Daily RA5/RA8
+  monitoring is MANUAL (no cron) per the v44 mission text. Evidence:
+  docs/bridge/v44_checkpoints/RA0_governance_cleanup.md.
+- **Wine orphan trap (R98 companion, measured this cycle)**: stopping terminal64
+  leaves `metaeditor64.exe` orphans alive (ppid=1); busybox `ps` does NOT list them —
+  a /proc/[0-9]*/status VmRSS scan is authoritative. 4 orphans held ~585 MB anon in a
+  ~1 GB cgroup (anon 736 MB => 151 MB after exact-pid kill; oom_kill unchanged 85).
+  Before ANY MT5 start under a tight cgroup: scan /proc for editor/terminal orphans,
+  kill by exact pid (R19 form), record memory.current + oom_kill before/after.
+
