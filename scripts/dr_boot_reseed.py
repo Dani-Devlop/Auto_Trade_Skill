@@ -77,9 +77,11 @@ def resolve_mirror(tmp: pathlib.Path, ats: pathlib.Path) -> pathlib.Path:
         log("origin/main HEAD: %s" % out.stdout.strip())
         archive = tmp / "mirror.tar"
         with open(archive, "wb") as fh:
+            # canary lesson (2026-12-22): stdout=fh is INCOMPATIBLE with
+            # capture_output=True (ValueError) — pipe stderr explicitly.
             r = subprocess.run([git, "-C", str(ats), "archive", "origin/main",
                                 MIRROR_SUBDIR], stdout=fh,
-                               capture_output=True, timeout=300)
+                               stderr=subprocess.PIPE, timeout=300)
         if r.returncode != 0:
             raise RuntimeError("git archive failed: %r" % r.stderr[:200])
         dest = tmp / "tree"
