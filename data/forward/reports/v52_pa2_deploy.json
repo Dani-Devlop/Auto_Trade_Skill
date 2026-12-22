@@ -1,0 +1,38 @@
+{
+ "tool": "v52_pa2c_chunked_deploy.py",
+ "phase": "3P cycle-2 PA2",
+ "run_phase": "finalize",
+ "endpoint": {
+  "host": "reseau.proxy.rlwy.net",
+  "port": 59322
+ },
+ "local_head": "69c816b5809d",
+ "local_origin": "69c816b5809d",
+ "head_eq_origin": true,
+ "archive_bytes": 164720640,
+ "archive_sha256": "55c90861511f0f6e23d0e806ecb79fb6404906e74ec6cc771e002d9422bff930",
+ "chunk_count": 20,
+ "upload_sec": 10.3,
+ "chunk_retries": {},
+ "chunks_skipped": 20,
+ "device_archive_sha256": "55c90861511f0f6e23d0e806ecb79fb6404906e74ec6cc771e002d9422bff930",
+ "extract_done": true,
+ "post_batch_out": "  py3-zmq (no such package):\n    required by: world[py3-zmq]\napk miss: py3-zmq\nTraceback (most recent call last):\nnumpy ok\n",
+ "post_batch_err": "sh: git: not found",
+ "local_filecount": 2100,
+ "verdict": "DEPLOYED_VERIFIED",
+ "finalize_tail": "PUSHER_AUTH_CONFIGURED (600, never printed)\nDEVICE_FILECOUNT=2102\nDEPS_OK zmq 24.0.1\nnumpy ok\n--- key file manifest ---\nc8fcc9ed839663dc0daaf972604057736f2f74181ed23bba488e350c992f9f2b  scripts/pipeline_loop.sh\na0ca382507a012ec08c0472a818042fedc3f4625ac83c658456dfdbc8f840db7  scripts/v14_collector.py\ne8bb1c3c234746e600e72505d56dbee6c7bb5b4b975d22a5ffea1acb916bc9d9  scripts/forward_execution.py\n982427287be5a3924fbecdd74ec61050b4ed4955538f84dd01238fd0409867b9  scripts/v14_pusher.py\n9040ebefd1f8441f9e3758aa2e5cfe0ecbc9af0da7a679ea1ac4f8295abc0aad  scripts/v26_tg_daily.py\n6a148032adede662b23de31216ab46b4533a71bac99ea2923b050147b238ca28  scripts/v44_gate_actions.py\n621a97951e07fe003d0d6c5048360b8ae097a7d6f75340f30490cbf9306e2832  scripts/v45_shadow_engine.py\n5227be4afd116e2f7bca02b538457861dc9a6b88144e453c4c4b4b8f5830682e  scripts/v45_kill_switch.py\nMISSING scripts/launch_mt5.sh\nec37473a53a787bd9c1488532a8fc7855e5bd00b9a1ce2d7d265da4e33ef8658  mt5/AgentBridge.mq5\neb96976e09e5a3e053791187c1d641d8965d43ef53a81f0f0214ab7dd9452531  data/preregistration/prereg_v14.json\n=== END PA2 TAIL ===\n",
+ "device_filecount": 2102,
+ "filecount_delta": "2102 = 2100 tracked + .git-auth + .git-auth-token (600, untracked by design)",
+ "manifest_sha16_match_local_head": true,
+ "manifest_missing": {
+  "scripts/launch_mt5.sh": "absent in repo HEAD as well (manifest expectation error, NOT a deploy gap)"
+ },
+ "deps": {
+  "zmq": "24.0.1 (pip source build; Alpine 3.13 has no py3-zmq package \u2014 disclosed)",
+  "numpy": "ok (apk py3-numpy)",
+  "requests": "ok",
+  "yaml": "py3-yaml apk"
+ },
+ "verdict_basis": "archive sha256 full match 55c90861511f0f6e... (device vs git archive HEAD) + HEAD==origin + filecount EXACT + key-manifest sha16 match + DEPS_OK + PUSHER_AUTH_CONFIGURED"
+}
