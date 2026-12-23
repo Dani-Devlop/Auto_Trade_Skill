@@ -1,0 +1,277 @@
+{
+ "schema": "v48-VD-portfolio-risk",
+ "generated_utc": "2026-12-23T15:45Z",
+ "sandbox_side": true,
+ "aj_note": "AJ bound 2026-12-23T15:05:37Z, counted n=0 -> EXCLUDED from ledgers (R114); included next refresh once accrued",
+ "ledger_col_note": "trades npz col 7 = pnl_R (verified scale), col 13 = win flag",
+ "corr": {
+  "ledgers_n>=5_raw": 17,
+  "unique_series": 15,
+  "twin_pairs": [
+   [
+    "V10-019282",
+    "V10-019283"
+   ],
+   [
+    "V10-019305",
+    "V10-019306"
+   ]
+  ],
+  "max_abs_rho_unique": 0.9761,
+  "mean_abs_rho_unique": 0.4248,
+  "method": "index-aligned trade-by-trade overlap (min length); SMALL-N DISCLOSED"
+ },
+ "clusters": {
+  "threshold_abs_rho": 0.3,
+  "n_clusters": 3,
+  "members": [
+   [
+    "TRACKF-001-EWMAC-EURJPY",
+    "TRACKG-001-ML-XAUUSD",
+    "TRACKH34-001-REGDIV-XAGUSD",
+    "TRACKK-002-ML-XAUUSD",
+    "V10-017853",
+    "V10-019282",
+    "V10-019296",
+    "V10-019305",
+    "V10-022775",
+    "V10-022785",
+    "V10-022791",
+    "V10-024378"
+   ],
+   [
+    "TRACKK-001-ML-SHORT-XAUUSD",
+    "V10-022771"
+   ],
+   [
+    "V10-019311"
+   ]
+  ]
+ },
+ "weights": {
+  "mean_var_note": "UNSTABLE small-n: cov from overlap min-length, shrunk 0.5 to diagonal; disclosed",
+  "common_factor_blend": 0.6,
+  "model_disclosure": "MC ruin = peak-to-trough drawdown of cumulative weighted R-units exceeding HEAT_R=25R over 200 slots; weights fixed; resampling per-slot (correlated = common-factor blend 0.6 vs iid). MODEL-BOUND: differs from v47.1 UF parameterization (disclosed as model difference, not comparable numerically)",
+  "equal": {
+   "w": {
+    "TRACKF-001-EWMAC-EURJPY": 0.0667,
+    "TRACKG-001-ML-XAUUSD": 0.0667,
+    "TRACKH34-001-REGDIV-XAGUSD": 0.0667,
+    "TRACKK-001-ML-SHORT-XAUUSD": 0.0667,
+    "TRACKK-002-ML-XAUUSD": 0.0667,
+    "V10-017853": 0.0667,
+    "V10-019282": 0.0667,
+    "V10-019296": 0.0667,
+    "V10-019305": 0.0667,
+    "V10-019311": 0.0667,
+    "V10-022771": 0.0667,
+    "V10-022775": 0.0667,
+    "V10-022785": 0.0667,
+    "V10-022791": 0.0667,
+    "V10-024378": 0.0667
+   },
+   "p_ruin_correlated_10k": 0.9972,
+   "p_ruin_iid_10k": 0.9926,
+   "mean_R_per_slot": 0.119,
+   "sharpe_like": 0.3951,
+   "max_drawdown_R_seq": 1.647,
+   "var95_R": -0.316,
+   "cvar95_R": -0.4168
+  },
+  "risk_parity": {
+   "w": {
+    "TRACKF-001-EWMAC-EURJPY": 0.6486,
+    "TRACKG-001-ML-XAUUSD": 0.0018,
+    "TRACKH34-001-REGDIV-XAGUSD": 0.0014,
+    "TRACKK-001-ML-SHORT-XAUUSD": 0.0007,
+    "TRACKK-002-ML-XAUUSD": 0.0008,
+    "V10-017853": 0.0004,
+    "V10-019282": 0.0009,
+    "V10-019296": 0.0005,
+    "V10-019305": 0.0009,
+    "V10-019311": 0.0015,
+    "V10-022771": 0.0005,
+    "V10-022775": 0.0006,
+    "V10-022785": 0.0005,
+    "V10-022791": 0.0006,
+    "V10-024378": 0.3404
+   },
+   "p_ruin_correlated_10k": 1.0,
+   "p_ruin_iid_10k": 1.0,
+   "mean_R_per_slot": -0.106,
+   "sharpe_like": -0.3345,
+   "max_drawdown_R_seq": 6.246,
+   "var95_R": -1.0399,
+   "cvar95_R": -1.0444
+  },
+  "mean_var_shrunk": {
+   "w": {
+    "TRACKF-001-EWMAC-EURJPY": 0.2048,
+    "TRACKG-001-ML-XAUUSD": 0.0,
+    "TRACKH34-001-REGDIV-XAGUSD": 0.0452,
+    "TRACKK-001-ML-SHORT-XAUUSD": 0.0,
+    "TRACKK-002-ML-XAUUSD": 0.0308,
+    "V10-017853": 0.2192,
+    "V10-019282": 0.0,
+    "V10-019296": 0.0,
+    "V10-019305": 0.0,
+    "V10-019311": 0.0,
+    "V10-022771": 0.244,
+    "V10-022775": 0.0,
+    "V10-022785": 0.0682,
+    "V10-022791": 0.0373,
+    "V10-024378": 0.1506
+   },
+   "p_ruin_correlated_10k": 1.0,
+   "p_ruin_iid_10k": 1.0,
+   "mean_R_per_slot": -0.159,
+   "sharpe_like": -0.2046,
+   "max_drawdown_R_seq": 14.077,
+   "var95_R": -1.9177,
+   "cvar95_R": -2.6534
+  }
+ },
+ "cvar_optimal": {
+  "cvar95_R": -0.4168,
+  "mix_coefficients": {
+   "equal": 1.0,
+   "risk_parity": 0.0,
+   "mean_var_shrunk": 0.0
+  }
+ },
+ "unlock_legs": {
+  "leg1_p_ruin<0.01_at_heat_cap": {
+   "pass": false,
+   "measured_worst": 1.0
+  },
+  "leg2_unique_ledgers>=8_clusters>=4": {
+   "pass": false,
+   "measured": {
+    "unique_series": 15,
+    "clusters": 3
+   }
+  },
+  "leg3_max_pairwise_rho<0.60": {
+   "pass": false,
+   "measured": 0.9761
+  },
+  "verdict": "REFUSE",
+  "rule": "R112 pre-registered (v45.1 GB4); no post-hoc edits; REFUSE until ALL legs pass"
+ },
+ "risk_per_ledger": {
+  "TRACKF-001-EWMAC-EURJPY": {
+   "n": 7,
+   "sum_R": -7.49,
+   "var95_R": -1.074,
+   "cvar95_R": -1.0749
+  },
+  "TRACKG-001-ML-XAUUSD": {
+   "n": 6,
+   "sum_R": -0.466,
+   "var95_R": -1.4966,
+   "cvar95_R": -1.8166
+  },
+  "TRACKH34-001-REGDIV-XAGUSD": {
+   "n": 9,
+   "sum_R": -1.039,
+   "var95_R": -1.7954,
+   "cvar95_R": -1.9075
+  },
+  "TRACKK-001-ML-SHORT-XAUUSD": {
+   "n": 68,
+   "sum_R": 99.746,
+   "var95_R": -2.2639,
+   "cvar95_R": -2.9283
+  },
+  "TRACKK-002-ML-XAUUSD": {
+   "n": 8,
+   "sum_R": -8.483,
+   "var95_R": -3.8189,
+   "cvar95_R": -3.9249
+  },
+  "V10-017853": {
+   "n": 21,
+   "sum_R": -13.033,
+   "var95_R": -7.1295,
+   "cvar95_R": -7.5787
+  },
+  "V10-019282": {
+   "n": 11,
+   "sum_R": 6.52,
+   "var95_R": -2.4079,
+   "cvar95_R": -2.8882
+  },
+  "V10-019296": {
+   "n": 35,
+   "sum_R": 4.448,
+   "var95_R": -5.8692,
+   "cvar95_R": -7.4203
+  },
+  "V10-019305": {
+   "n": 10,
+   "sum_R": 3.0,
+   "var95_R": -2.4559,
+   "cvar95_R": -2.8882
+  },
+  "V10-019311": {
+   "n": 14,
+   "sum_R": 2.487,
+   "var95_R": -1.2432,
+   "cvar95_R": -1.2999
+  },
+  "V10-022771": {
+   "n": 10,
+   "sum_R": -22.766,
+   "var95_R": -6.3691,
+   "cvar95_R": -7.2597
+  },
+  "V10-022775": {
+   "n": 19,
+   "sum_R": 45.998,
+   "var95_R": -1.1903,
+   "cvar95_R": -1.7093
+  },
+  "V10-022785": {
+   "n": 14,
+   "sum_R": -6.848,
+   "var95_R": -5.5776,
+   "cvar95_R": -7.5499
+  },
+  "V10-022791": {
+   "n": 10,
+   "sum_R": 26.474,
+   "var95_R": -0.8682,
+   "cvar95_R": -1.3462
+  },
+  "V10-024378": {
+   "n": 7,
+   "sum_R": -7.181,
+   "var95_R": -1.0333,
+   "cvar95_R": -1.0339
+  }
+ },
+ "stress": {
+  "black_swan_x2_tail": {
+   "desc": "worst negative trade doubled (deterministic replay, risk-parity weights)",
+   "cum_R_at_6slots": -12.575
+  },
+  "corr_break_common_factor": {
+   "desc": "all ledgers driven by common factor (mean series), risk-parity weights",
+   "cum_R_at_6slots": -1.225
+  },
+  "regime_shift": {
+   "desc": "mean shift -20% per ledger applied to sum_R; DD-control cap unchanged; direction monotonic (worse)"
+  },
+  "dd_control": {
+   "cap_pct": 15.0,
+   "mechanism": "kill-switch v45.1 (halt-before-compute) + per-cell freeze at DD-breach (R99 precedent x3)",
+   "frozen_cells": [
+    "TRACKK-001-ML-SHORT-XAUUSD",
+    "V10-019296"
+   ]
+  },
+  "tail_hedge": {
+   "note": "no hedge instruments tradeable in this environment (no REAL orders, R1); documented as conceptual: inverse-beta sizing reduces common-factor exposure"
+  }
+ }
+}
