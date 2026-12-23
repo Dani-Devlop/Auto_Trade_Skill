@@ -35,7 +35,7 @@ def test_spec_frozen():
 def test_ad_cells_verbatim_registry_base():
     reg = {s["id"]: s for s in vb.load_registry()}
     scens = {s["id"]: s for s in ex.select_scenarios({})[0]}
-    assert len(scens) == 250  # 242 + 2 AD (composition pin, through 3N v39 IC2 R44)
+    assert len(scens) == 279  # 242 + 2 AD (composition pin, through 3N v39 IC2 R44) MOVED 250->279 owner word BIND AK v49.1 WA0 (AK 29; bind 2026-12-23T17:24:11Z verbatim executor.log)
     for cid, cell in ex.TRACK_AD_CELL_BY_ID.items():
         base = {k: v for k, v in reg[cell["sid"]].items() if k != "id"}
         v = {k: v for k, v in scens[cid].items() if k != "id"}
