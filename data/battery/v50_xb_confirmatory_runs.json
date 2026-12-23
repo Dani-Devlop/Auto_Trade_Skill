@@ -1,0 +1,122 @@
+{
+ "schema": "v50.1-XB-confirmatory-runs",
+ "generated_utc": "2026-12-23T22:24:07Z",
+ "sandbox_side": true,
+ "prereg_sha16": "619015974964c280",
+ "prereg_commit": "ae67bb3",
+ "commit_before_run": true,
+ "S1": {
+  "hypothesis": "S1-seasonality-AQ",
+  "cell": "TRACKAQ-001",
+  "base": "V10-024378",
+  "n": 86,
+  "mean_R": 1.419,
+  "perm_p_two_sided_10k_seed20261224": 0.0,
+  "alpha": 0.025,
+  "verdict": "REJECT H0 (edge confirmed at alpha 0.025)",
+  "filt_metrics": {
+   "n": 86,
+   "wr": 0.7093,
+   "pf": 5.7999,
+   "exp_R": 1.419,
+   "dd_pct_at_rung": 1.21
+  },
+  "secs": 0.6
+ },
+ "S3": {
+  "hypothesis": "S3-regime-AD-pooled",
+  "cells": [
+   "TRACKAD-001",
+   "TRACKAD-002"
+  ],
+  "n": 111,
+  "mean_R": 2.6954,
+  "perm_p_two_sided_10k_seed20261224": 0.0,
+  "alpha": 0.025,
+  "verdict": "REJECT H0 (edge confirmed at alpha 0.025)",
+  "per_cell": [
+   {
+    "id": "TRACKAD-001",
+    "base": "V10-017850",
+    "n": 50,
+    "metrics": {
+     "n": 50,
+     "wr": 0.82,
+     "pf": 20.3756,
+     "exp_R": 4.1856,
+     "dd_pct_at_rung": 0.78
+    }
+   },
+   {
+    "id": "TRACKAD-002",
+    "base": "V10-024378",
+    "n": 61,
+    "metrics": {
+     "n": 61,
+     "wr": 0.6721,
+     "pf": 5.8449,
+     "exp_R": 1.4739,
+     "dd_pct_at_rung": 1.03
+    }
+   }
+  ],
+  "filt_metrics": {
+   "n": 111,
+   "wr": 0.7387,
+   "pf": 11.1909,
+   "exp_R": 2.6954,
+   "dd_pct_at_rung": 1.03
+  },
+  "secs": 0.7
+ },
+ "S2": {
+  "hypothesis": "S2-carry",
+  "computable": false,
+  "verdict": "NOT-COMPUTABLE disclosed (funding/term feeds ABSENT R45); NO test run, NO surrogate"
+ },
+ "S4": {
+  "hypothesis": "S4-micro",
+  "computable": false,
+  "verdict": "NOT-COMPUTABLE disclosed (OBI/taker/depth/term feeds ABSENT R45, WH4 carried); NO test run, NO surrogate"
+ },
+ "XB3_ensemble": {
+  "members": [
+   "TRACKAQ-001",
+   "TRACKAD-001",
+   "TRACKAD-002"
+  ],
+  "rule": "R148 confirmatory-only; SAME frozen gates + BH-FDR(alpha 0.05, 1 candidate) + OOS; dedupe by (ts,side) disclosed",
+  "n": 180,
+  "eval": {
+   "id": "ENS-CONF-v50.1",
+   "filt": {
+    "n": 180,
+    "wr": 0.7556,
+    "pf": 10.2685,
+    "exp_R": 2.2951,
+    "dd_pct_at_rung": 1.53
+   },
+   "base": {
+    "n": 422,
+    "wr": 0.6919,
+    "pf": 4.7213,
+    "exp_R": 1.8414,
+    "dd_pct_at_rung": 9.23
+   },
+   "cost2x": {
+    "n": 180,
+    "wr": 0.75,
+    "pf": 9.6068,
+    "exp_R": 2.2344,
+    "dd_pct_at_rung": 1.56
+   },
+   "p_t": 0.0,
+   "fails": [],
+   "verdict": "PASS_BH_FDR"
+  },
+  "bh_survivors": [
+   "ENS-CONF-v50.1"
+  ],
+  "disposition": "RESEARCH ARTIFACT ONLY - Track AP stays HELD (owner word HOLD AP); staging/binding requires owner word (lesson-26)"
+ }
+}
