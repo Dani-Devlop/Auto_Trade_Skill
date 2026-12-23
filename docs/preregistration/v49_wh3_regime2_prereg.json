@@ -1,0 +1,52 @@
+{
+ "schema": "v49.1-WH3-regime2-prereg",
+ "commit_before_run": true,
+ "phase": "PHASE 3W-FULL (v49.1) WH3 REGIME REFINEMENT 2 (owner word RESEARCH)",
+ "state_variable": "adx_pct_rank (h1 ADX14 percentile rank, trailing 300) x dwell-age",
+ "states": [
+  "adx_lo (<0.33)",
+  "adx_mid (0.33-0.66)",
+  "adx_hi (>=0.66)"
+ ],
+ "freshness": [
+  "fresh (state bar age <=2 completed h1 bars)",
+  "stale (>2)"
+ ],
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-017900",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567",
+  "V10-017311",
+  "V10-019282",
+  "V10-019283",
+  "V10-019305",
+  "V10-019306",
+  "V10-022785",
+  "V10-019311",
+  "V10-022790",
+  "V10-022791"
+ ],
+ "n_declared": 96,
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 identity asserted)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1
+ },
+ "honesty": {
+  "enqueue_rule": "survivors => staged INERT spec ONLY; binding requires owner word",
+  "no_orders": true
+ }
+}

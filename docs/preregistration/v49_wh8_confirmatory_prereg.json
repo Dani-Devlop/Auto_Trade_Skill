@@ -1,0 +1,13 @@
+{
+ "schema": "v49.1-WH8-confirmatory-prereg",
+ "commit_before_run": true,
+ "phase": "PHASE 3W-FULL (v49.1) WH8 CONFIRMATORY CARRY (owner word RESEARCH; R113 single pre-reg, NO re-shopping)",
+ "hypothesis": "TRACKAK-008 (KG macd_up_big on V10-017850; largest filt_oos PF 20.3759 of the AK class) has positive mean per-trade R on its OOS rows",
+ "test": "sign-flip permutation test, 10000 flips, seed 20261224, two-sided mean-R null",
+ "alpha": 0.025,
+ "discipline": "ONE test; fail-to-reject => disclose verbatim; NO re-shopping (R113)",
+ "honesty": {
+  "enqueue_rule": "survivors => staged INERT spec ONLY; binding requires owner word",
+  "no_orders": true
+ }
+}

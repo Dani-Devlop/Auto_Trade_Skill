@@ -1,0 +1,21 @@
+{
+ "schema": "v49.1-WH6-metalabel-prereg",
+ "commit_before_run": true,
+ "phase": "PHASE 3W-FULL (v49.1) WH6 ML META-LABEL triple-barrier purged-CV (owner word RESEARCH; R118)",
+ "base": "V10-024378 (largest counted OOS ledger)",
+ "features": [
+  "vol_pct_rank",
+  "adx14",
+  "rsi14",
+  "utc hour sin/cos",
+  "d1 ema20 bias"
+ ],
+ "model": "logistic regression (numpy IRLS or gradient descent, seed pinned)",
+ "cv": "purged 5-fold, 2-slot embargo",
+ "n_gate": 50,
+ "alpha_auc_disclose": "AUC/acc disclosed verbatim regardless of outcome; NO staging unless SAME frozen gates + BH-FDR + OOS pass (R118)",
+ "honesty": {
+  "enqueue_rule": "survivors => staged INERT spec ONLY; binding requires owner word",
+  "no_orders": true
+ }
+}

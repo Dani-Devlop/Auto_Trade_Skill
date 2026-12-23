@@ -1,0 +1,47 @@
+{
+ "schema": "v49.1-WH5-seasonality-prereg",
+ "commit_before_run": true,
+ "phase": "PHASE 3W-FULL (v49.1) WH5 CROSS-ASSET/SEASONALITY (owner word RESEARCH)",
+ "definition": "UTC hour-band x dow-class (weekday/weekend) entry-time filters on the 7 AK bases",
+ "hour_bands_utc": [
+  "00-03",
+  "03-07",
+  "07-11",
+  "11-15",
+  "15-19",
+  "19-22",
+  "22-24"
+ ],
+ "dow_classes": [
+  "weekday (Mon-Fri)",
+  "weekend (Sat-Sun)"
+ ],
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-017900",
+  "V10-024378",
+  "V10-002209",
+  "V10-022785",
+  "V10-019311"
+ ],
+ "n_declared": 98,
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 identity asserted)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1
+ },
+ "honesty": {
+  "enqueue_rule": "survivors => staged INERT spec ONLY; binding requires owner word",
+  "no_orders": true
+ }
+}
