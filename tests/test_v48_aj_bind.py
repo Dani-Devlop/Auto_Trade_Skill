@@ -52,9 +52,13 @@ def test_trackak_spec_inert_staging_pins():
     for c in spec["cells"]:
         f = c["filt_oos"]
         assert f["n"] >= 50 and f["pf"] >= 1.5 and f["dd_pct_at_rung"] <= 15, c["id"]
-    # INERT: executor must NOT reference the AK spec yet (no binding this cycle)
+    # v49.1 WA0 BIND AK (owner word BIND AK 2026-12-23): supersedes INERT
+    # staging (v48 VE1). Pin moved WITH owner-word evidence (v48 VG1 precedent):
+    # the executor now loads the AK spec with a lesson-26 UNBOUND->BOUND pin.
     src = (ROOT / "scripts" / "v14_executor.py").read_text()
-    assert "trackak_cells_v48" not in src, "AK machinery must stay INERT (binding = owner word)"
+    assert "trackak_cells_v48" in src, "AK spec must be loaded after BIND AK owner word"
+    assert "TRACK_AK_FORWARD_START_UTC" in src, "AK bind pin constant must exist"
+    assert 'assert _hashlib.sha256(_TRACK_AK_SPEC_PATH.read_bytes()).hexdigest()[:16] == "b44ee00f9d619f2e"' in src, "AK spec sha16 fail-closed assert at executor load"
 
 
 def test_k1_mining_honesty_pins():
