@@ -74,7 +74,7 @@ def test_ak_parity_by_construction_shared_module():
     miner_src = (ROOT / "scripts" / "v48_mine_k1.py").read_text()
     assert "import v48_families_k as ff" in miner_src
     import v48_families_k as ff
-    assert ff.TAGS == tuple("KA KB KC KD KE KF KG KH KI KJ KK KL KM KN KO KP".split())
+    assert list(ff.TAGS) == "KA KB KC KD KE KF KG KH KI KJ KK KL KM KN KO KP".split()
     spec = json.loads(SPEC.read_text())
     tags_used = {c["tag"] for c in spec["cells"]}
     assert tags_used <= set(ff.TAGS), "AK tags must come from the shared module TAGS"
