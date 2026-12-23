@@ -1,6 +1,6 @@
 {
  "schema": "v45.1-GB2-reconcile",
- "generated_utc": "2026-12-23T13:00:16Z",
+ "generated_utc": "2026-12-23T15:26:53Z",
  "state_root": "/root/forward_state",
  "shadow": {
   "journal": {
@@ -15,20 +15,21 @@
   "mismatch": []
  },
  "counters_vs_cells": {
-  "counters_fwd": 19,
-  "forward_execution_n": 19,
+  "counters_fwd": 20,
+  "forward_execution_n": 20,
   "cells_track_sums": {
-   "track_a": 22,
+   "track_a": 23,
    "track_aa": 0,
    "track_ab": 0,
    "track_ac": 0,
    "track_ad": 0,
    "track_ag": 0,
-   "track_c": 92,
-   "track_e": 1,
-   "track_f": 13,
+   "track_aj": 0,
+   "track_c": 116,
+   "track_e": 10,
+   "track_f": 14,
    "track_g": 9,
-   "track_h34": 8,
+   "track_h34": 9,
    "track_k": 8,
    "track_l2": 0,
    "track_m": 0,
@@ -44,8 +45,8 @@
    "track_y": 0,
    "track_z": 0
   },
-  "counters_res": 92,
-  "cells_res_sum": 92,
+  "counters_res": 116,
+  "cells_res_sum": 116,
   "mismatch": []
  },
  "broker_latest_account": {
