@@ -11,15 +11,15 @@
 | --- | --- | --- |
 | SSH (tramway.proxy.rlwy.net:53142) | OK | session logs |
 | supervisord services (slim/x11vnc/metatrader) | untouched, RUNNING | `supervisorctl status` |
-| Instance 1 (supervisord, `/root/Metatrader`, build 4885) | running, **cannot login** (server rejects build) | `'10013976002': authorization on MetaQuotes-Demo failed (Old version)` was observed on the fresh container before instance 2 existed (same build, same config path) |
-| Instance 2 (`/root/Metatrader2`, build 6410) | **logged in, automated** | `'10013976002': authorized on MetaQuotes-Demo through Access Point BR 1` |
-| Hedging | **TRUE** (server-confirmed) | `'10013976002': trading has been enabled, demo account - hedging mode` |
+| Instance 1 (supervisord, `/root/Metatrader`, build 4885) | running, **cannot login** (server rejects build) | `'[MT5-LOGIN-SCRUBBED-v48-R122]': authorization on MetaQuotes-Demo failed (Old version)` was observed on the fresh container before instance 2 existed (same build, same config path) |
+| Instance 2 (`/root/Metatrader2`, build 6410) | **logged in, automated** | `'[MT5-LOGIN-SCRUBBED-v48-R122]': authorized on MetaQuotes-Demo through Access Point BR 1` |
+| Hedging | **TRUE** (server-confirmed) | `'[MT5-LOGIN-SCRUBBED-v48-R122]': trading has been enabled, demo account - hedging mode` |
 | Server | MetaQuotes-Demo (owner .env value used in login config) | login config + auth line |
 | Balance = 3000 / Leverage = 100 | **UNVERIFIED** — EA not attached; ejtraderMT protocol exposes balance/leverage only after attach; GUI reading possible on VNC | pending |
 | EA ejtraderMT attach | **NOT attached** — no chart can be created (see §4); ports 15555–15558 not listening | `netstat -tlnp` |
 | ZMQ read-only test (M5) | STAGED, BLOCKED on EA attach | `/root/src/zmq_ro_test.py` |
 
-Note on the pre-existing mismatch: container `Config/common.ini` carried a stale `Login=5036223239` while owner `.env` specifies `MT5_LOGIN=10013976002`. The startup config for instance 2 uses the owner value; the journal confirms login as `'10013976002'`. The stale value is a leftover from an earlier session and is now moot for instance 2.
+Note on the pre-existing mismatch: container `Config/common.ini` carried a stale `Login=5036223239` while owner `.env` specifies `MT5_LOGIN=[MT5-LOGIN-SCRUBBED-v48-R122]`. The startup config for instance 2 uses the owner value; the journal confirms login as `'[MT5-LOGIN-SCRUBBED-v48-R122]'`. The stale value is a leftover from an earlier session and is now moot for instance 2.
 
 ## 2. System changes performed (R4 — verbatim list)
 
@@ -56,7 +56,7 @@ No other system/package/config changes were made.
 
 ## 4. What is broken (verbatim failures, honest)
 
-1. **Login on build 4885 rejected by broker:** `Network '10013976002': authorization on MetaQuotes-Demo failed (Old version)` — MetaQuotes-Demo requires a newer terminal build. Instance 1 (supervisord-managed, stays on 4885) therefore CANNOT login until updated. We did NOT restart it (R2).
+1. **Login on build 4885 rejected by broker:** `Network '[MT5-LOGIN-SCRUBBED-v48-R122]': authorization on MetaQuotes-Demo failed (Old version)` — MetaQuotes-Demo requires a newer terminal build. Instance 1 (supervisord-managed, stays on 4885) therefore CANNOT login until updated. We did NOT restart it (R2).
 2. **Chart subsystem failure on MT5 6410 + Wine 4.0.3.** Every chart-creation path failed identically with `Chart error loading chart []`:
    - startup profile restore (every boot);
    - loading saved profile `Euro` (4 consecutive errors — its chart entries cannot be restored);
@@ -71,7 +71,7 @@ No other system/package/config changes were made.
 
 ## 5. Human VNC steps to finish M2/M3 attach (the ONLY remaining manual step)
 
-VNC: `shortline.proxy.rlwy.net:37847` (desktop login root; MT5 instance 2 window title: `10013976002 - MetaQuotes-Demo: Demo Account - Hedge - MetaQuotes Ltd.`). Login is ALREADY DONE — do not re-login on instance 1.
+VNC: `shortline.proxy.rlwy.net:37847` (desktop login root; MT5 instance 2 window title: `[MT5-LOGIN-SCRUBBED-v48-R122] - MetaQuotes-Demo: Demo Account - Hedge - MetaQuotes Ltd.`). Login is ALREADY DONE — do not re-login on instance 1.
 
 1. On the instance-2 window, create a chart: `File → New Chart → Forex → EURUSD`.
    - If the Journal again prints `Chart error loading chart []` → chart creation is Wine-blocked; stop and rebuild the image with Wine 11 per §7 (then everything can be automated end-to-end).

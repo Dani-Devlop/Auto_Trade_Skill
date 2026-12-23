@@ -1,6 +1,6 @@
 # Queued Telegram messages (reconcile v6) — NOT sent: Telegram integration STOPPED (v6 config TG_BOT_TOKEN is the placeholder "<FRESH TG_BOT_TOKEN>"; getMe -> 404 Not Found)
 # Send these when a valid TG_BOT_TOKEN + OWNER_CHAT_ID are supplied. Retry-once rule applies per send. Never block on send.
-# Owner chat id on file: 2040835005. Prior queued batches: queued_tg_b7.txt (+ earlier batch queues per intake logs).
+# Owner chat id on file: [TG-CHAT-ID-SCRUBBED-v48-R122]. Prior queued batches: queued_tg_b7.txt (+ earlier batch queues per intake logs).
 
 Skill Trade
 📊 Skill Trade Report

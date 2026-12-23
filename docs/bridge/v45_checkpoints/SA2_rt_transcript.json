@@ -37,14 +37,14 @@
         "action": "ACCOUNT"
       },
       "latency_ms": 44.6,
-      "raw_head": "{\"error\":false,\"broker\":\"MetaQuotes Ltd.\",\"currency\":\"USD\",\"server\":\"MetaQuotes-Demo\",\"login\":10013976002,\"trade_mode\":\"demo\",\"trading_allowed\":true,\"bot_trading\":true,\"balance\":3000.00,\"equity\":3000.00,\"margin\":0.00,\"margin_free\":3000.00,\"margin_level\":0.00,\"server_gmt_offset_s\":-7199,\"utc\":\"2026-12-23T09:35:15Z\"}",
+      "raw_head": "{\"error\":false,\"broker\":\"MetaQuotes Ltd.\",\"currency\":\"USD\",\"server\":\"MetaQuotes-Demo\",\"login\":[MT5-LOGIN-SCRUBBED-v48-R122],\"trade_mode\":\"demo\",\"trading_allowed\":true,\"bot_trading\":true,\"balance\":3000.00,\"equity\":3000.00,\"margin\":0.00,\"margin_free\":3000.00,\"margin_level\":0.00,\"server_gmt_offset_s\":-7199,\"utc\":\"2026-12-23T09:35:15Z\"}",
       "raw_len": 316,
       "parsed": {
         "error": false,
         "broker": "MetaQuotes Ltd.",
         "currency": "USD",
         "server": "MetaQuotes-Demo",
-        "login": 10013976002,
+        "login": [MT5-LOGIN-SCRUBBED-v48-R122],
         "trade_mode": "demo",
         "trading_allowed": true,
         "bot_trading": true,
@@ -2198,7 +2198,7 @@
       "detail": {
         "trade_mode": "demo",
         "server": "MetaQuotes-Demo",
-        "login": 10013976002
+        "login": [MT5-LOGIN-SCRUBBED-v48-R122]
       }
     },
     "symbolinfo_spread": {
