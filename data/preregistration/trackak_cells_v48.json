@@ -1,0 +1,457 @@
+{
+ "schema": "trackak_cells_v48",
+ "phase": "PHASE 3V (v48) VE1 STAGING (owner word RESEARCH EXPANSION; 29 BH-FDR survivors => target >=10 MET; staged INERT UNBOUND \u2014 binding requires owner word, lesson-26 precedent)",
+ "generated_utc": "2026-12-23T15:52:00Z",
+ "source_results": "data/battery/v48_k1_mine.json",
+ "prereg": "docs/preregistration/v48_mining_prereg_k1.json (commit 98da4f5 BEFORE run, sha16 23f43a0aa70454d3)",
+ "n_declared": 1024,
+ "n_survivors": 29,
+ "ord_rule": "mining enumeration order (bases prereg order x families fixed order x ks), filtered to BH-FDR survivors \u2014 fully mechanical, no selection either direction",
+ "conventions": "C1 completed-bar index (v33_conventions.fidx/fidx_bisect frozen helpers); C2 bias-at-entry base rows for bias-d1 bases; predicates = v48_families_k.fam_cond SHARED with any future executor path",
+ "computability": "all 16 families device-computable from bridge M1 aggregates (own h1/d1 OHLC + atr/adx/rsi + inline ema(8/21/100)/macd(12,26); no volume/funding/OBI/taker \u2014 R45)",
+ "caveats": [
+  "2024-25 historical regime concentration disclosed (carried)",
+  "base rows are OOS rows of the base cells (is_oos flag), NOT fresh out-of-sample \u2014 carried disclosure",
+  "KC is side-conditioned by construction (disclosed in prereg)",
+  "KL/KO return False outside defined bands (row dropped, disclosed)",
+  "UNBOUND (lesson-26): no forward_start bind this cycle; bind is a SEPARATE later commit after device deploy verification (owner word required)"
+ ],
+ "spec_sha16_asserted_at_executor_load": true,
+ "cells": [
+  {
+   "id": "TRACKAK-001",
+   "mine_id": "FKAe100_far_up-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "KA",
+   "k": "e100_far_up",
+   "filt_oos": {
+    "n": 90,
+    "wr": 0.6222,
+    "pf": 2.497,
+    "exp_R": 1.2245,
+    "dd_pct_at_rung": 3.24
+   },
+   "p_t": 0.000697
+  },
+  {
+   "id": "TRACKAK-002",
+   "mine_id": "FKBstack_bull-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "KB",
+   "k": "stack_bull",
+   "filt_oos": {
+    "n": 104,
+    "wr": 0.6346,
+    "pf": 2.8688,
+    "exp_R": 1.4124,
+    "dd_pct_at_rung": 2.84
+   },
+   "p_t": 3.4e-05
+  },
+  {
+   "id": "TRACKAK-003",
+   "mine_id": "FKJext_between-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "KJ",
+   "k": "ext_between",
+   "filt_oos": {
+    "n": 58,
+    "wr": 0.6207,
+    "pf": 3.7434,
+    "exp_R": 1.513,
+    "dd_pct_at_rung": 1.38
+   },
+   "p_t": 0.00025
+  },
+  {
+   "id": "TRACKAK-004",
+   "mine_id": "FKKe100_steep_up-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "KK",
+   "k": "e100_steep_up",
+   "filt_oos": {
+    "n": 90,
+    "wr": 0.6222,
+    "pf": 2.5063,
+    "exp_R": 1.2321,
+    "dd_pct_at_rung": 3.04
+   },
+   "p_t": 0.000652
+  },
+  {
+   "id": "TRACKAK-005",
+   "mine_id": "FKAe100_far_up-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "KA",
+   "k": "e100_far_up",
+   "filt_oos": {
+    "n": 79,
+    "wr": 0.7722,
+    "pf": 6.3897,
+    "exp_R": 2.8204,
+    "dd_pct_at_rung": 2.46
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-006",
+   "mine_id": "FKBstack_bull-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "KB",
+   "k": "stack_bull",
+   "filt_oos": {
+    "n": 88,
+    "wr": 0.8068,
+    "pf": 8.4173,
+    "exp_R": 3.4511,
+    "dd_pct_at_rung": 2.27
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-007",
+   "mine_id": "FKEpB_old_up-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "KE",
+   "k": "pB_old_up",
+   "filt_oos": {
+    "n": 65,
+    "wr": 0.8462,
+    "pf": 6.9022,
+    "exp_R": 3.5984,
+    "dd_pct_at_rung": 2.65
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-008",
+   "mine_id": "FKGmacd_up_big-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "KG",
+   "k": "macd_up_big",
+   "filt_oos": {
+    "n": 54,
+    "wr": 0.8519,
+    "pf": 20.3759,
+    "exp_R": 3.1135,
+    "dd_pct_at_rung": 0.39
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-009",
+   "mine_id": "FKKe100_steep_up-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "KK",
+   "k": "e100_steep_up",
+   "filt_oos": {
+    "n": 72,
+    "wr": 0.7778,
+    "pf": 6.4312,
+    "exp_R": 3.0279,
+    "dd_pct_at_rung": 2.34
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-010",
+   "mine_id": "FKPrsi50_old_up-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "KP",
+   "k": "rsi50_old_up",
+   "filt_oos": {
+    "n": 75,
+    "wr": 0.8,
+    "pf": 7.7443,
+    "exp_R": 3.469,
+    "dd_pct_at_rung": 2.26
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-011",
+   "mine_id": "FKFrsip_mhi-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "KF",
+   "k": "rsip_mhi",
+   "filt_oos": {
+    "n": 74,
+    "wr": 0.6757,
+    "pf": 5.9461,
+    "exp_R": 1.6035,
+    "dd_pct_at_rung": 0.63
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-012",
+   "mine_id": "FKGmacd_up-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "KG",
+   "k": "macd_up",
+   "filt_oos": {
+    "n": 54,
+    "wr": 0.7222,
+    "pf": 6.7553,
+    "exp_R": 1.6496,
+    "dd_pct_at_rung": 1.22
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-013",
+   "mine_id": "FKHatr_h_warm-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "KH",
+   "k": "atr_h_warm",
+   "filt_oos": {
+    "n": 201,
+    "wr": 0.7811,
+    "pf": 8.5932,
+    "exp_R": 1.6722,
+    "dd_pct_at_rung": 1.29
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-014",
+   "mine_id": "FKMrng_q3-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "KM",
+   "k": "rng_q3",
+   "filt_oos": {
+    "n": 109,
+    "wr": 0.6881,
+    "pf": 6.0502,
+    "exp_R": 1.619,
+    "dd_pct_at_rung": 1.1
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-015",
+   "mine_id": "FKMrng_q4-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "KM",
+   "k": "rng_q4",
+   "filt_oos": {
+    "n": 70,
+    "wr": 0.7,
+    "pf": 5.5004,
+    "exp_R": 1.3232,
+    "dd_pct_at_rung": 1.41
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAK-016",
+   "mine_id": "FKBstack_bull-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "KB",
+   "k": "stack_bull",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.6471,
+    "pf": 3.3472,
+    "exp_R": 1.2883,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.001003
+  },
+  {
+   "id": "TRACKAK-017",
+   "mine_id": "FKHatr_h_cool-V10-V10-019305",
+   "base_sid": "V10-019305",
+   "tag": "KH",
+   "k": "atr_h_cool",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6731,
+    "pf": 3.659,
+    "exp_R": 1.0997,
+    "dd_pct_at_rung": 0.46
+   },
+   "p_t": 9.5e-05
+  },
+  {
+   "id": "TRACKAK-018",
+   "mine_id": "FKAe100_far_dn-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "KA",
+   "k": "e100_far_dn",
+   "filt_oos": {
+    "n": 84,
+    "wr": 0.6667,
+    "pf": 3.2899,
+    "exp_R": 1.8117,
+    "dd_pct_at_rung": 2.6
+   },
+   "p_t": 1.3e-05
+  },
+  {
+   "id": "TRACKAK-019",
+   "mine_id": "FKBstack_bear-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "KB",
+   "k": "stack_bear",
+   "filt_oos": {
+    "n": 96,
+    "wr": 0.6458,
+    "pf": 3.0771,
+    "exp_R": 1.6179,
+    "dd_pct_at_rung": 2.75
+   },
+   "p_t": 1.6e-05
+  },
+  {
+   "id": "TRACKAK-020",
+   "mine_id": "FKJext_between-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "KJ",
+   "k": "ext_between",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.6667,
+    "pf": 5.7071,
+    "exp_R": 2.2134,
+    "dd_pct_at_rung": 1.11
+   },
+   "p_t": 3e-06
+  },
+  {
+   "id": "TRACKAK-021",
+   "mine_id": "FKKe100_steep_dn-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "KK",
+   "k": "e100_steep_dn",
+   "filt_oos": {
+    "n": 77,
+    "wr": 0.6623,
+    "pf": 3.267,
+    "exp_R": 1.8403,
+    "dd_pct_at_rung": 2.33
+   },
+   "p_t": 3e-05
+  },
+  {
+   "id": "TRACKAK-022",
+   "mine_id": "FKMrng_q1-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "KM",
+   "k": "rng_q1",
+   "filt_oos": {
+    "n": 60,
+    "wr": 0.7833,
+    "pf": 5.767,
+    "exp_R": 2.3145,
+    "dd_pct_at_rung": 1.68
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKAK-023",
+   "mine_id": "FKNtouch_0-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "KN",
+   "k": "touch_0",
+   "filt_oos": {
+    "n": 88,
+    "wr": 0.5909,
+    "pf": 2.5075,
+    "exp_R": 1.4412,
+    "dd_pct_at_rung": 1.93
+   },
+   "p_t": 0.000976
+  },
+  {
+   "id": "TRACKAK-024",
+   "mine_id": "FKOgap_up_fill-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "KO",
+   "k": "gap_up_fill",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.7451,
+    "pf": 5.0828,
+    "exp_R": 2.7919,
+    "dd_pct_at_rung": 1.65
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKAK-025",
+   "mine_id": "FKCfalling_up-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "KC",
+   "k": "falling_up",
+   "filt_oos": {
+    "n": 107,
+    "wr": 0.6262,
+    "pf": 2.4068,
+    "exp_R": 0.7916,
+    "dd_pct_at_rung": 1.43
+   },
+   "p_t": 0.000639
+  },
+  {
+   "id": "TRACKAK-026",
+   "mine_id": "FKGmacd_up_big-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "KG",
+   "k": "macd_up_big",
+   "filt_oos": {
+    "n": 77,
+    "wr": 0.6494,
+    "pf": 3.5528,
+    "exp_R": 0.9445,
+    "dd_pct_at_rung": 0.58
+   },
+   "p_t": 2.7e-05
+  },
+  {
+   "id": "TRACKAK-027",
+   "mine_id": "FKMrng_q2-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "KM",
+   "k": "rng_q2",
+   "filt_oos": {
+    "n": 103,
+    "wr": 0.6117,
+    "pf": 3.0318,
+    "exp_R": 1.1569,
+    "dd_pct_at_rung": 2.09
+   },
+   "p_t": 3.2e-05
+  },
+  {
+   "id": "TRACKAK-028",
+   "mine_id": "FKNtouch_2-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "KN",
+   "k": "touch_2",
+   "filt_oos": {
+    "n": 62,
+    "wr": 0.5968,
+    "pf": 3.5621,
+    "exp_R": 1.3151,
+    "dd_pct_at_rung": 0.75
+   },
+   "p_t": 0.000732
+  },
+  {
+   "id": "TRACKAK-029",
+   "mine_id": "FKOgap_up_fill-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "KO",
+   "k": "gap_up_fill",
+   "filt_oos": {
+    "n": 55,
+    "wr": 0.6727,
+    "pf": 4.5181,
+    "exp_R": 1.6459,
+    "dd_pct_at_rung": 1.06
+   },
+   "p_t": 0.000121
+  }
+ ]
+}
