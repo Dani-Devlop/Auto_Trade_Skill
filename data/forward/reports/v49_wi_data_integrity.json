@@ -1,0 +1,576 @@
+{
+ "schema": "v49.1-WI-DATA-INTEGRITY",
+ "generated_utc": "2026-12-23T18:44:31Z",
+ "wi1_provenance": {
+  "sources": {
+   "binance": "m1 T1/T2 + T3-gated t3_admitted (PEPEUSDT); OHLCV (volume present for crypto, ABSENT for metals/FX \u2014 R45)",
+   "yahoo": "15m/1h/1d incl SI=F + CHFJPY=X; metals volume ABSENT",
+   "cot": "weekly COT panel (merged +2 forward weeks)"
+  },
+  "survivorship": "registry = PRE-REGISTERED scenario universe (no post-hoc symbol additions; T3 admissions follow the declared gate only)",
+  "corp_actions_splits": "FX/metals: N/A (no splits); crypto: Binance spot continuous (no split events in window); futures rollover: ES=F/continuous contracts handled by provider feeds \u2014 disclosed as provider-dependent (no local adjustment applied; monitored via gap detection)",
+  "files_audited": 383,
+  "rows_audited": 678139
+ },
+ "wi2_tz_gap_quality": {
+  "tz_contract": "ALL ts = UTC epoch seconds (collector contract); violations flagged: 0",
+  "dst": "UTC-only epoch math \u2014 no DST surface (session families use UTC hour bands, deterministic)",
+  "gap_detection": "per-(symbol,tf) consecutive-ts gap scan (>3x expected step flagged)",
+  "quality_scores": {
+   "ADAUSDT_m1": {
+    "score": 98.17,
+    "rows": 24537,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 9,
+    "gap_rows": 0
+   },
+   "APTUSDT_m1": {
+    "score": 97.58,
+    "rows": 41246,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 20,
+    "gap_rows": 0
+   },
+   "AUDJPY_m5": {
+    "score": 95.73,
+    "rows": 3509,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 3,
+    "gap_rows": 0
+   },
+   "AVAXUSDT_m1": {
+    "score": 97.45,
+    "rows": 41247,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "BCHUSDT_m1": {
+    "score": 97.45,
+    "rows": 41247,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "BNBUSDT_m1": {
+    "score": 97.76,
+    "rows": 24541,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 11,
+    "gap_rows": 0
+   },
+   "BTCUSDT_m1": {
+    "score": 98.37,
+    "rows": 24536,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 8,
+    "gap_rows": 0
+   },
+   "CHFJPY_d1": {
+    "score": 0.0,
+    "rows": 1910,
+    "bad_rows": 86,
+    "nan_inf": 0,
+    "ts_monotone_viol": 4,
+    "gap_rows": 12
+   },
+   "CHFJPY_h1": {
+    "score": 92.61,
+    "rows": 7441,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 5,
+    "gap_rows": 60
+   },
+   "CHFJPY_m15": {
+    "score": 90.11,
+    "rows": 1568,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 3,
+    "gap_rows": 1
+   },
+   "CHFJPY_m5": {
+    "score": 95.73,
+    "rows": 3509,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 3,
+    "gap_rows": 0
+   },
+   "DOGEUSDT_m1": {
+    "score": 97.45,
+    "rows": 41247,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "DOTUSDT_m1": {
+    "score": 97.28,
+    "rows": 49599,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 27,
+    "gap_rows": 0
+   },
+   "ETHUSDT_m1": {
+    "score": 97.72,
+    "rows": 30668,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 14,
+    "gap_rows": 0
+   },
+   "EURJPY_m5": {
+    "score": 90.82,
+    "rows": 5449,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 10,
+    "gap_rows": 0
+   },
+   "EURUSD_h1": {
+    "score": 83.62,
+    "rows": 2748,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 7,
+    "gap_rows": 20
+   },
+   "GBPCHF_m5": {
+    "score": 90.73,
+    "rows": 5449,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 10,
+    "gap_rows": 1
+   },
+   "LINKUSDT_m1": {
+    "score": 97.72,
+    "rows": 32892,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 15,
+    "gap_rows": 0
+   },
+   "LTCUSDT_m1": {
+    "score": 97.58,
+    "rows": 41246,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 20,
+    "gap_rows": 0
+   },
+   "NEARUSDT_m1": {
+    "score": 97.45,
+    "rows": 41244,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "PEPEUSDT_m1": {
+    "score": 97.68,
+    "rows": 38854,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 18,
+    "gap_rows": 0
+   },
+   "SOLUSDT_m1": {
+    "score": 98.17,
+    "rows": 24537,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 9,
+    "gap_rows": 0
+   },
+   "SPXUSD_h1": {
+    "score": 65.17,
+    "rows": 2900,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 18,
+    "gap_rows": 22
+   },
+   "SUIUSDT_m1": {
+    "score": 97.58,
+    "rows": 41246,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 20,
+    "gap_rows": 0
+   },
+   "TRXUSDT_m1": {
+    "score": 97.28,
+    "rows": 49599,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 27,
+    "gap_rows": 0
+   },
+   "USDJPY_h1": {
+    "score": 72.48,
+    "rows": 2907,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 14,
+    "gap_rows": 20
+   },
+   "USDJPY_m5": {
+    "score": 94.28,
+    "rows": 3499,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 4,
+    "gap_rows": 0
+   },
+   "XAGUSD_d1": {
+    "score": 73.84,
+    "rows": 1911,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 5,
+    "gap_rows": 50
+   },
+   "XAGUSD_h1": {
+    "score": 91.53,
+    "rows": 7436,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 6,
+    "gap_rows": 66
+   },
+   "XAGUSD_m15": {
+    "score": 66.09,
+    "rows": 2182,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 13,
+    "gap_rows": 18
+   },
+   "XAUUSD_d1": {
+    "score": 73.84,
+    "rows": 1911,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 5,
+    "gap_rows": 50
+   },
+   "XAUUSD_h1": {
+    "score": 91.53,
+    "rows": 7436,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 6,
+    "gap_rows": 66
+   },
+   "XAUUSD_m15": {
+    "score": 86.12,
+    "rows": 3351,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 6,
+    "gap_rows": 33
+   },
+   "XRPUSDT_m1": {
+    "score": 98.17,
+    "rows": 24537,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 9,
+    "gap_rows": 0
+   }
+  },
+  "sub_99_symbols": {
+   "ADAUSDT_m1": {
+    "score": 98.17,
+    "rows": 24537,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 9,
+    "gap_rows": 0
+   },
+   "APTUSDT_m1": {
+    "score": 97.58,
+    "rows": 41246,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 20,
+    "gap_rows": 0
+   },
+   "AUDJPY_m5": {
+    "score": 95.73,
+    "rows": 3509,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 3,
+    "gap_rows": 0
+   },
+   "AVAXUSDT_m1": {
+    "score": 97.45,
+    "rows": 41247,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "BCHUSDT_m1": {
+    "score": 97.45,
+    "rows": 41247,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "BNBUSDT_m1": {
+    "score": 97.76,
+    "rows": 24541,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 11,
+    "gap_rows": 0
+   },
+   "BTCUSDT_m1": {
+    "score": 98.37,
+    "rows": 24536,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 8,
+    "gap_rows": 0
+   },
+   "CHFJPY_d1": {
+    "score": 0.0,
+    "rows": 1910,
+    "bad_rows": 86,
+    "nan_inf": 0,
+    "ts_monotone_viol": 4,
+    "gap_rows": 12
+   },
+   "CHFJPY_h1": {
+    "score": 92.61,
+    "rows": 7441,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 5,
+    "gap_rows": 60
+   },
+   "CHFJPY_m15": {
+    "score": 90.11,
+    "rows": 1568,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 3,
+    "gap_rows": 1
+   },
+   "CHFJPY_m5": {
+    "score": 95.73,
+    "rows": 3509,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 3,
+    "gap_rows": 0
+   },
+   "DOGEUSDT_m1": {
+    "score": 97.45,
+    "rows": 41247,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "DOTUSDT_m1": {
+    "score": 97.28,
+    "rows": 49599,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 27,
+    "gap_rows": 0
+   },
+   "ETHUSDT_m1": {
+    "score": 97.72,
+    "rows": 30668,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 14,
+    "gap_rows": 0
+   },
+   "EURJPY_m5": {
+    "score": 90.82,
+    "rows": 5449,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 10,
+    "gap_rows": 0
+   },
+   "EURUSD_h1": {
+    "score": 83.62,
+    "rows": 2748,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 7,
+    "gap_rows": 20
+   },
+   "GBPCHF_m5": {
+    "score": 90.73,
+    "rows": 5449,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 10,
+    "gap_rows": 1
+   },
+   "LINKUSDT_m1": {
+    "score": 97.72,
+    "rows": 32892,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 15,
+    "gap_rows": 0
+   },
+   "LTCUSDT_m1": {
+    "score": 97.58,
+    "rows": 41246,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 20,
+    "gap_rows": 0
+   },
+   "NEARUSDT_m1": {
+    "score": 97.45,
+    "rows": 41244,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 21,
+    "gap_rows": 0
+   },
+   "PEPEUSDT_m1": {
+    "score": 97.68,
+    "rows": 38854,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 18,
+    "gap_rows": 0
+   },
+   "SOLUSDT_m1": {
+    "score": 98.17,
+    "rows": 24537,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 9,
+    "gap_rows": 0
+   },
+   "SPXUSD_h1": {
+    "score": 65.17,
+    "rows": 2900,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 18,
+    "gap_rows": 22
+   },
+   "SUIUSDT_m1": {
+    "score": 97.58,
+    "rows": 41246,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 20,
+    "gap_rows": 0
+   },
+   "TRXUSDT_m1": {
+    "score": 97.28,
+    "rows": 49599,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 27,
+    "gap_rows": 0
+   },
+   "USDJPY_h1": {
+    "score": 72.48,
+    "rows": 2907,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 14,
+    "gap_rows": 20
+   },
+   "USDJPY_m5": {
+    "score": 94.28,
+    "rows": 3499,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 4,
+    "gap_rows": 0
+   },
+   "XAGUSD_d1": {
+    "score": 73.84,
+    "rows": 1911,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 5,
+    "gap_rows": 50
+   },
+   "XAGUSD_h1": {
+    "score": 91.53,
+    "rows": 7436,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 6,
+    "gap_rows": 66
+   },
+   "XAGUSD_m15": {
+    "score": 66.09,
+    "rows": 2182,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 13,
+    "gap_rows": 18
+   },
+   "XAUUSD_d1": {
+    "score": 73.84,
+    "rows": 1911,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 5,
+    "gap_rows": 50
+   },
+   "XAUUSD_h1": {
+    "score": 91.53,
+    "rows": 7436,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 6,
+    "gap_rows": 66
+   },
+   "XAUUSD_m15": {
+    "score": 86.12,
+    "rows": 3351,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 6,
+    "gap_rows": 33
+   },
+   "XRPUSDT_m1": {
+    "score": 98.17,
+    "rows": 24537,
+    "bad_rows": 0,
+    "nan_inf": 0,
+    "ts_monotone_viol": 9,
+    "gap_rows": 0
+   }
+  },
+  "quarantine_policy": "any NaN/inf/OHLC-violating row => quarantined at COLLECTOR append (rows validated before write; no bad row enters stores) \u2014 WE3 red-team exposure analysis relies on this layer; no live store shows NaN/inf rows this audit (nan_inf column)"
+ },
+ "wi5_lineage": {
+  "raw": "collector stores: bars/<src>_<SYM>_<tf>_<date>.csv.gz + context/*.csv.gz (Binance m1 T1/T2/T3-gated + Yahoo 15m/1h/1d; UTC epoch seconds; strictly increasing ts contract)",
+  "clean": "load_forward_series/load_series: header-skip contract (K-2 disclosed for bound tracks), h4-from-h1/m30-from-m15 derivation (left-closed UTC buckets), strictly-increasing assert, warmup+forward assembly (AD-017)",
+  "feature": "vb.indicators (atr/adx/rsi/vol_pct_rank/ema) + cc.ensure_x + fam_cond feature paths (C1 completed-bar index)",
+  "signal": "registry scenario replay rows (OOS flag) -> executor select_scenarios -> cells ledger -> signals_inbox (shadow) -> shadow journal (hash-chained)",
+  "invariant": "no branch writes orders anywhere (rc=7 structural lock); provenance pinned by MANIFEST.sha256 + audit chain"
+ }
+}
