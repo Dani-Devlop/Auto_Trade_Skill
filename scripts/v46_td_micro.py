@@ -119,6 +119,7 @@ def evaluate(store: dict, rng) -> dict:
     for side_name, side in (("long", 1), ("short", -1)):
         for H_name, H_bars in (("8h", 96), ("24h", 288), ("72h", 864)):
             pooled = []
+            pooled_rows = []
             per_sym = {}
             for sym, d in fdata.get("symbols", {}).items():
                 ts = np.array([r["t"] // 1000 if r["t"] > 1e11 else r["t"]
@@ -146,6 +147,7 @@ def evaluate(store: dict, rng) -> dict:
                 if px is None:
                     continue
                 rs = []
+                rows = []
                 for i in np.nonzero(sig == side)[0]:
                     t0 = ts_ma[i]
                     j = int(np.searchsorted(px["ts"], t0, side="right"))
@@ -157,13 +159,16 @@ def evaluate(store: dict, rng) -> dict:
                     c = ce.trade_cost_frac(sym, entry, px["ts"][j],
                                            px["ts"][j + H_bars], 1.0)
                     rs.append(gross - c)
+                    rows.append((int(px["ts"][j]), int(px["ts"][j + H_bars]),
+                                 rs[-1]))
                 rs = np.array(rs)
                 per_sym[sym] = trade_metrics(rs)
                 pooled.append(rs)
+                pooled_rows.extend(rows)
             allrs = np.concatenate(pooled) if pooled else np.array([])
             variants["TD1_carry_%s_%s" % (side_name, H_name)] = {
                 "per_symbol": per_sym, "pooled": trade_metrics(allrs),
-                "_rs": allrs}
+                "_rs": allrs, "_rows": pooled_rows}
 
     # ---------- TD2 order-flow imbalance + TD3 liquidity + TD5 (m5, 2 syms) ----------
     for sym in SYMS:
