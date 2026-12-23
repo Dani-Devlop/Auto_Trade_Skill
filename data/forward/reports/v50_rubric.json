@@ -1,0 +1,41 @@
+{
+ "schema": "v50.1-rubric",
+ "generated_utc": "2026-12-23T22:48:13Z",
+ "base": "v49.1 score 92.0 (evidence-backed; audit chain)",
+ "deltas": [
+  {
+   "cat": "engineering",
+   "delta": 0.2,
+   "evidence": "tests +23 real-behavior pins (bind 10 + poison-fix 5 + depth 8 incl property/fuzz/mutation); XI fuzz found+fixed a REAL fail-closed gap (wrapper exceptions -> None); full suite green this cycle; AO/AQ parity 20/20 zero-mismatch re-verified post-fix"
+  },
+  {
+   "cat": "binds_ops",
+   "delta": 0.2,
+   "evidence": "XA0/XA1 owner-worded binds lesson-26 discipline (composition 279->298->299 VERBATIM; counters monotonic; AP HELD absence pin); SUSTAINED-100 MET (cross 19:04:46Z, chain verified); reconcile MISMATCH=0; chaos kill-drill PASS; rc7 live re-proof"
+  },
+  {
+   "cat": "science",
+   "delta": 0.1,
+   "evidence": "confirmatory program executed prereg-first (S1 seasonality perm_p 0.0000 REJECT H0 n=86; S3 regime pooled perm_p 0.0000 REJECT H0 n=111; S2/S4 NOT-COMPUTABLE disclosed) + forward-validation protocol preregistered (XB4) + SPA-fail register maintained (XB5) \u2014 NO alpha credit (wc6 FAILs disclosed)"
+  },
+  {
+   "cat": "ops_accel",
+   "delta": 0.1,
+   "evidence": "XA3 accel +2 crypto symbols 24/7 with UNCHANGED $5M gate + honest uplift disclosure (coverage surface only) + TCA/latency refresh within budget + XG risk refresh (p_ruin 0.0000, ES99 -2.54)"
+  }
+ ],
+ "score": 92.6,
+ "band_note": "v49.1 92.0 -> v50.1 92.6 (R89 no-inflation: NO alpha credit for any class \u2014 pass-set=0, AJ/AK/AO/AQ forward n=0 at snapshot; binds activate ACCRUAL not promotion; confirmatory singles carry NO SPA-clean bill (wc6 FAIL disclosed); no credit for AP (HELD)",
+ "negatives_disclosed": [
+  "AO wc6 FAIL (SPA_c 1.0, DSR_med -0.3086; PBO leg 0.0397 pass)",
+  "AQ wc6 FAIL (SPA_c 0.446; DSR nan single-cell; PBO n/a N=1)",
+  "AJ/AK SPA-fail carried SERIES-PENDING",
+  "TCA realized fills 0 (demo 0) => realized IS undefined",
+  "XAUUSD spread widened 15->23 pts vs WD6",
+  "journal line-count 1369->1153 rotation disclosed (window-basis intact)",
+  "collector restart guard-defers 3x (R5 fail-open by design)",
+  "state-tree heartbeat FileNotFoundError carried (R16/R92 owner-word required)",
+  "AQ spec base_sid defect (caught+fixed BEFORE bind)",
+  "0 active cells at n>=30 (3 retired@30 excluded)"
+ ]
+}

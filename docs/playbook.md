@@ -609,3 +609,29 @@ path. Phase memory for future cycles:
 10. **Backups need absolute paths and a size sanity check**: the first backup tarball was 29
     bytes (relative path from wrong cwd); the fixed tarball is 2.36MB/143 files — always verify
     the artifact size after creation.
+
+## v50.1 lessons (playbook v26; 3X cycle-1, owner words BIND AO/BIND AQ/HOLD AP/CONFIRMATORY/POISONING FIX/ACCRUAL-ACCELERATION/SUSTAIN-100)
+
+11. **Universe files have TWO live copies — patch the one the process reads** (F15): the
+    collector loads `--root /root/forward_state/data/forward/v14_universe.json` (state tree),
+    NOT the repo-tree copy; first XA3 restart re-probed 5 candidates (1/5) despite the repo
+    upload. Fix: upload BOTH trees, then restart, then verify the probe line verbatim
+    (3/13 admitted). Always verify the probe line, never assume the edit landed.
+12. **Sweep criterion decides the finding** (F16): the first poison sweep counted clean-True
+    verdicts surviving irrelevant-field poison as gaps (84/140 false positives). The WE3
+    definition is "True CAUSED by poison (clean verdict not True)" — rerun => 0 gaps.
+    State the criterion in the artifact or the artifact lies.
+13. **Guard the wrapper, not the frozen core** (F17): fail-closed poisoning fix must keep
+    clean-data semantics byte-identical — move frozen logic to `_fam_cond_core` untouched and
+    wrap (True verdicts on non-finite inputs => None). Prove parity by finite-grid identity +
+    spec rebuilds (19/19 AO + AQ zero-mismatch post-fix), not by assertion.
+14. **Spec defects surface at bind time — fix BEFORE bind, disclose forever** (F18): AQ spec
+    authored base_sid truncated ("V10"); the survivor id in source_results pins the truth
+    (V10-024378). Correction inside the spec with old/new sha16 + disclosure field; stats
+    untouched; audit entry references both hashes.
+15. **Stale composition pins fail loud — that is the pin working** (F19): 11 tests failed
+    after the binds (279 != 299) + T3 pin (5 != 13). Move pins ONLY with owner-word evidence
+    in the comment (bind ts verbatim + audit seq), never delete or loosen them.
+16. **Confirmatory discipline pays** (F20): prereg commit BEFORE run (ae67bb3) made S1/S3
+    single-test verdicts final at alpha 0.025 with zero re-shopping temptation; NOT-COMPUTABLE
+    hypotheses (S2/S4, R45) are declared in the prereg, not silently dropped.

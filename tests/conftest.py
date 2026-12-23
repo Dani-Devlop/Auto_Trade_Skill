@@ -47,3 +47,11 @@ def _v48_restore_module_globals():
     _restore()
     yield
     _restore()
+
+
+# v50.1 XK1: script-style QA files (v39-era, executed standalone as
+# `python tests/<name>.py`, NOT pytest tests) must not be pytest-collected —
+# their module-level sys.exit breaks collection (INTERNALERROR). This ignore
+# keeps the canonical suite composition unchanged (no test inflation, no
+# deflation: these files were never counted in the 640-suite).
+collect_ignore_glob = ["test_paths_v39.py", "test_merge_integrity_v39.py"]

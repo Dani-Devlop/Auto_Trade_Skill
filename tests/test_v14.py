@@ -96,7 +96,12 @@ def test_universe_matches_p2b_constants():
     import p2b_universe as pu
     assert uni["binance_1m"]["t1_always"] == pu.CRYPTO_T1
     assert uni["binance_1m"]["t2_always"] == pu.CRYPTO_T2
-    assert uni["binance_1m"]["t3_liquidity_gated"] == pu.CRYPTO_T3
+    # MOVED 5->13 owner word ACCRUAL-ACCELERATION v50.1 XA3 (8 T3 candidates added;
+    #  $5M gate UNCHANGED; live admission 3/13 2026-12-23T22:33:39Z verbatim collector.log;
+    #  p2b module constants left untouched as historical phase-2B provenance)
+    assert uni["binance_1m"]["t3_liquidity_gated"] == ["PEPEUSDT", "WIFUSDT", "SHIBUSDT", "BONKUSDT", "FLOKIUSDT",
+                                                       "UNIUSDT", "AAVEUSDT", "HBARUSDT", "XLMUSDT", "FILUSDT",
+                                                       "ATOMUSDT", "SEIUSDT", "ETCUSDT"]
     assert uni["yahoo"]["mapping"]["GC=F"]["engine_symbol"] == "XAUUSD"
     assert uni["yahoo"]["mapping"]["SI=F"]["engine_symbol"] == "XAGUSD"
     assert uni["yahoo"]["mapping"]["CHFJPY=X"]["engine_symbol"] == "CHFJPY"
