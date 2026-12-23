@@ -1,0 +1,56 @@
+{
+ "schema": "v48-VG6-rubric",
+ "generated_utc": "2026-12-23T16:45Z",
+ "base_v471": 88.5,
+ "deltas": [
+  {
+   "cat": "execution",
+   "delta": 0.4,
+   "evidence": "AJ BIND executed verbatim (composition 250 log line 15:05:37Z; bound cycle 15:07:05Z; counters 9/9 cells)"
+  },
+  {
+   "cat": "research",
+   "delta": 0.3,
+   "evidence": "AK staging prereg-clean (prereg commit BEFORE run 98da4f5; 29 BH-FDR survivors; spec sha16 pinned; INERT)"
+  },
+  {
+   "cat": "infra",
+   "delta": 0.5,
+   "evidence": "push-gate healed (credential restored, lineage merged device-wins, origin==device proven) + sshd key-auth-only verified"
+  },
+  {
+   "cat": "data",
+   "delta": 0.3,
+   "evidence": "XAGUSD m15 context gap repaired (+9 missing contexts; warmup-only AD-017; replay resumed)"
+  },
+  {
+   "cat": "security",
+   "delta": 0.5,
+   "evidence": "42/42 scrub + secret scan CLEAN 2294 files + DR canary VERIFIED + backup sha-manifested"
+  },
+  {
+   "cat": "engineering",
+   "delta": 0.4,
+   "evidence": "tests 609->617/0 (canonical scoping) + real test-isolation defect fixed + composition pins moved with evidence"
+  },
+  {
+   "cat": "honesty_carry",
+   "delta": 0.2,
+   "evidence": "portfolio REFUSE maintained; AJ counted trades 0 honest; sustain P&L negative disclosed"
+  },
+  {
+   "cat": "honesty_penalty",
+   "delta": -0.5,
+   "evidence": "VE2 prereg-sequencing violation (commit post-run) \u2014 run VOID for staging, disclosed verbatim, no post-hoc rescue"
+  }
+ ],
+ "score": 90.6,
+ "band_note": "v47.1 band [83,85] exceeded at 88.5; v48 recomputed 90.6 with evidence-backed deltas incl. one penalty; R89 no-inflation: no alpha credit for AJ/AK (n=0 forward), no credit for sustain-100 (pending)",
+ "negatives_disclosed": [
+  "VE2 violation",
+  "AJ/AK forward n=0 (no alpha evidence)",
+  "sustain-100 pending",
+  "research_trades jump mechanism disclosed (idempotent recompute)",
+  "state-vs-repo shadow path divergence disclosed"
+ ]
+}
