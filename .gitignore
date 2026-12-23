@@ -62,7 +62,7 @@ forward_service.log
 bridge.log
 data/forward/bars
 data/forward/context
-data/forward/trades
+# v46 TE1: trades ledgers mirrored (owner word 2026-12-23); see line-53 note
 data/forward/broker
 data/forward/mt5
 
