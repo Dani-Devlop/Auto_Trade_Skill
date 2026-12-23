@@ -90,6 +90,20 @@ def mirror_state() -> int:
     for w in WHITELIST:
         src_f = STATE_ROOT / w
         dst_f = ROOT / w
+        # v49.1 WO8-REPAIR (R132): the audit ledger is REPO-AUTHORITATIVE — the
+        # state-tree copy is a stale mirror and must NEVER overwrite a LONGER
+        # repo copy (incident 2026-12-23: stale 86-line state copy truncated the
+        # live 95-line ledger; repaired from git 9e739ff; entry re-appended).
+        if w.rstrip("/") == "data/forward/audit" and src_f.is_dir():
+            repo_ledger = dst_f / "v36k_ledger.jsonl"
+            state_ledger = src_f / "v36k_ledger.jsonl"
+            try:
+                if repo_ledger.exists() and state_ledger.exists() and \
+                        state_ledger.stat().st_size < repo_ledger.stat().st_size:
+                    log("audit mirror SKIP (state copy shorter than repo - refuse-newer, R132)")
+                    continue
+            except OSError as exc:
+                log("audit mirror check error: %s" % exc)
         if src_f.is_dir():
             for sf in sorted(src_f.rglob("*")):
                 if not sf.is_file():
