@@ -1,5 +1,5 @@
 # ATS RESEARCH PLAYBOOK — validated lessons, honest zero, viable set, risk plan
-(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v19)
+(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v20)
 
 ## 1. What this project is
 
@@ -473,3 +473,74 @@ path. Phase memory for future cycles:
   59.5MB in ~15s; true-wipe path (depth-1 clone) costs ~2-3 min — both well
   inside the R100 20-min budget.
 
+
+## 15. PHASE 3S (v45) cycle-1 addendum (2026-12-23; playbook v19 -> v20)
+
+### 15.1 EA bridge discipline (R104/R105/R106 — owner words EA BRIDGE DEPLOY / OWNER ATTACH EA)
+
+- **Repo-source-only rule (R104)**: never attach an image-native or third-party
+  EA; author from a committed spec, compile device-side from the committed
+  source (sha-verified device==origin on BOTH the EA and every vendored
+  header), and keep EA source + protocol spec in the SAME commit.
+- **Vendor-header reality**: image-native Zmq includes (May-2025 vintage) fail
+  on newer MetaEditor strictness — patch is char→uchar ONLY (9 import decls +
+  9 buffer decls), proven by a byte-erase equality test; keep the ORIGINAL
+  UTF-16LE encoding (a UTF-8+BOM re-encode is REJECTED by MetaEditor with
+  `error 110 unknown symbol 0xFEFF`).
+- **Compile hygiene (R105)**: every metaeditor64 run is bounded (`timeout`),
+  DISPLAY=:0 is REQUIRED for wine GUI tools (silent exit without it), and a
+  post-run /proc scan kills editor orphans by exact pid (busybox ps hides
+  wine children; /proc is authoritative — R19).
+- **Round-trip proof (R106)**: attach is proven by ONE synthetic REQ→REP on
+  DEMO only (PING/ACCOUNT/SYMBOLINFO median spread/last M1), zero order
+  functions; the transcript is committed scrubbed. Bridge server-epochs carry
+  `server_gmt_offset_s` — convert to TRUE UTC before mixing with exchange-M1
+  epoch domains.
+
+### 15.2 Real-quote shadow switch (R102) and the label discipline
+
+- The switch is a QUOTE-SOURCE change, not a code change in the engine:
+  SYMBOLINFO median spreads → the engine's own snapshot schema
+  (`kind/name/derived.spread_price_units`) + bridge wire M1 (true-UTC ts) →
+  `broker/wire/M1_<SYM>.csv`; the engine labels `BROKER_DEMO_SPREAD` /
+  `BROKER_DEMO_M1` by construction — MODEL_DEFAULT rows stay labeled and are
+  NEVER sustain evidence.
+- Backfill depth is bounded by the EA (`MaxM1Bars=512` ≈ 8.5h): older inbox
+  signals stay `NO_FILL_DATA` honestly; first real-quote fills journalize on
+  the NEXT new signal — never re-fill already-seen signals (dedup by key).
+- Poller exit codes are fail-open (R5): all-symbols-failed = exit 3, the
+  engine still runs on its existing labels.
+
+### 15.3 Reconcile checker scope (SA5 false-positive lesson)
+
+- `forward_paper_trades` is the Track A+B POOLED PORTFOLIO-SIM accepted n
+  (v14_executor L17) — comparing it to the sum of ALL non-research track rows
+  false-positives once K/F/G/H34/E accrue trades. The corrected check is
+  STRICTER: per-track `track_X_trades_forward == cells last-row sum` for
+  EVERY track with a counter + pool bookkeeping self-consistency
+  (`forward_paper_trades == forward_execution.n`) + research side unchanged.
+- Pre-fix mismatch results are preserved verbatim in checkpoints and commit
+  messages (R51) — a fixed checker never erases its prior output.
+
+### 15.4 Kill-switch governance (R95/R99 — the 3S live event)
+
+- A pre-declared auto-trigger (FWD_DD: n>=30 AND dd>15 on any DD_TRACKS cell)
+  firing through the committed engine IS the gate event; the agent's job is
+  verbatim disclosure + runbook staging, NOT applying retirements or clearing
+  (owner words only).
+- The runbook MUST persist `retirements.json` device-side at clear time — a
+  docs-only freeze leaves the frozen cells re-firing every evaluation
+  (345 halt bursts + TG rate-limit failures over ~15h in the 3S event).
+- The kill-switch child never auto-clears (rc=2 by design); halt blocks trade
+  computation but NOT signal enqueue, counters regen (idempotent), collector,
+  or shadow — know exactly what a halt freezes before reporting impact.
+
+### 15.5 Counted-state observability gap (SA5 disclosure)
+
+- Since the 3P rebuild the executor writes counted state to
+  `/root/forward_state` while the pusher commits from the code tree — the
+  repo-tree counted-state copies are frozen at the 2026-12-18 outage
+  snapshot; only the shadow namespace (engine ROOT = code tree) flows to
+  origin ≤10min. Gate/truth reads must use the DEVICE ledger (fetch or
+  probe), never the stale repo-tree copies; a bounded state-mirror of
+  counters.json is the proposed follow-up (owner visibility, not executed).
