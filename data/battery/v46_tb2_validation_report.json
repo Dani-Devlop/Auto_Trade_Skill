@@ -1,0 +1,23 @@
+{
+ "schema": "v46-TB2-validation-report",
+ "created_utc": "2026-12-23T11:55:00Z",
+ "owner_words": "TB2 CANDIDATE VALIDATION: for each survivor, validate on device full data; verify forward-feature computability (PHASE 3T v46 verbatim)",
+ "survivors": 0,
+ "disclosure": {
+  "device_battery_validation": "NOT POSSIBLE: the device repo clone lacks the 351MB data/universe/histdata bar store (git carries manifests only; bars local-only per V1). Attempted device re-run returned zero series (load_series None) - disclosed verbatim, NOT silently skipped.",
+  "sandbox_engine_parity": "EXACT MATCH: v45 GB3 variant V-m15-XAUUSD-long-0.0010 replicated through the v46 driver -> n=5537, win_rate=0.533682, profit_factor=1.201959 IDENTICAL to v45 stored metrics (engine UNCHANGED; v46 driver is a faithful harness).",
+  "device_attempt_report": "data/forward/reports/v46_tb2_device_validation.json (device-side, honest zero-series evidence)",
+  "crypto_data": "data/historical USDT store is sandbox-local (37MB, untracked); crypto runs sandbox-only; crypto series capped at forward_start 2026-12-12T16:53:54Z (no lookahead)"
+ },
+ "forward_feature_computability": {
+  "all_filters_use_executor_indicator_superset": true,
+  "superset": ["ema20", "ema50", "ema200", "atr14", "rsi2", "rsi14", "adx14", "vol_ma20", "vol_pct_rank", "bb_width_pct", "lead-series (T/T2 machinery exists in v14_executor for Track T/T2; AM/AI lead gates map onto it)"],
+  "verdict": "P5 computable=true for all 113 configs; MOOT for enqueue this cycle (0 gate-passers; R45)"
+ },
+ "rows_artifact": {
+  "path": "data/battery/v46_mining_rows.npz",
+  "bytes": 29652110,
+  "scope": "per (config, symbol) per-trade rows (ts_in, ts_out, net_r, adx_regime) for TC regime-conditional expectancy / TE portfolio correlation / TF risk reuse",
+  "storage": "committed to git (30MB compressed npz; one-time analysis artifact, no per-cycle rewrites)"
+ }
+}

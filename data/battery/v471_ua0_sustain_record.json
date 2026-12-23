@@ -1,0 +1,59 @@
+{
+ "executor_running": true,
+ "executor_running_evidence": "ps count >= 1 at poll + executor.log fresh + shadow.log fresh (2; shadow run: n=52 equity=2946.4472 dd=1.99% halted=False journal=chain verified)",
+ "generated_utc": "2026-12-23T14:01:01Z",
+ "honesty": {
+  "count_rule_note": "strict quotes_label==BROKER_DEMO_M1 count; v46 reported 47 under broader rule",
+  "counters_untouched": true,
+  "forward_demo_trades": 0,
+  "halt_pause_disclosed": "11:01-11:12Z (v46 TA2, carried)",
+  "no_orders": true
+ },
+ "hourly_real_signal_hist": {
+  "2026-12-22T14": 43,
+  "2026-12-23T11": 2,
+  "2026-12-23T13": 3
+ },
+ "journal": {
+  "chain_verified": true,
+  "lines": 1292
+ },
+ "legs": {
+  "leg_100_signals": {
+   "count": 48,
+   "met": false
+  },
+  "leg_24h": {
+   "elapsed_hours": 24.015,
+   "met": true
+  }
+ },
+ "pnl_disclosed": {
+  "closed": 52,
+  "equity_last": 2946.4472,
+  "equity_peak": 3006.3124,
+  "note": "NEGATIVE expectancy disclosed: shadow tests execution machinery, not alpha (R52)",
+  "pf": 0.7839,
+  "total_usd": -53.5528,
+  "wr_pct": 36.5
+ },
+ "real_quote_signals": 48,
+ "schema": "v471-UA0-sustain-record",
+ "skip_counts": {
+  "DAILY_CAP": 386,
+  "LOSS_PAUSE": 41,
+  "MAX_CONCURRENT": 1,
+  "NO_FILL_DATA": 140
+ },
+ "symbols_real": {
+  "CHFJPY": 1,
+  "XAGUSD": 28,
+  "XAUUSD": 19
+ },
+ "verdict": "SUSTAINED_24H_LEG_MET",
+ "window": {
+  "first_real_signal_utc": "2026-12-22T14:00:06Z",
+  "last_real_signal_utc": "2026-12-23T13:57:23Z",
+  "window_hours_to_last": 23.955
+ }
+}
