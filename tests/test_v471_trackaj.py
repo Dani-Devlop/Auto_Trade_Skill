@@ -88,8 +88,10 @@ def test_j_series_zero_collision_with_prior_families():
                              "QC", "QD", "QE", "QI"})
 
 
-def test_executor_module_carries_aj_unbound():
+def test_executor_module_carries_aj_bound():
     src = (ROOT / "scripts" / "v14_executor.py").read_text()
-    assert "TRACK_AJ_FORWARD_START_UTC = None" in src  # UNBOUND (lesson-26)
+    # v48 VA0 BIND (owner word AJ BIND): deploy B applied 2026-12-23
+    assert 'TRACK_AJ_FORWARD_START_UTC = "2026-12-23T15:05:37Z"' in src
+    assert "TRACK_AJ_FORWARD_START_UTC = None" not in src
     assert "_TRACK_AJ_IDS_SET" in src
     assert "v471_families as ff471" in src

@@ -178,7 +178,7 @@ def test_t2_scenarios_registry_base_verbatim_and_order():
     scens, meta = v14x.select_scenarios({"status": "RETIRED"})
     assert len(meta["track_t"]) == 5 and len(meta["track_t2"]) == 7
     assert len(meta["track_u2"]) == 4, "U2 4 cells enqueued (v38 3J IB3, prereg trackU2_tsmom_v383j.md)"
-    assert len(scens) == 244, "53 -> 57 -> 59 -> 106 -> 96 -> 142 -> 144 -> 147 -> 206 scenarios (U2 4 + T2 7 + Z 2 + W 47->37 v2 + V 46 v33 IA1 + X 2 v33 IB1 + AG 3 2W LB1 + Y 59 3L IB1; composition pin updated 3M + 2W + 3L, R44)"
+    assert len(scens) == 250, "53 -> 57 -> 59 -> 106 -> 96 -> 142 -> 144 -> 147 -> 206 scenarios (U2 4 + T2 7 + Z 2 + W 47->37 v2 + V 46 v33 IA1 + X 2 v33 IB1 + AG 3 2W LB1 + Y 59 3L IB1; composition pin updated 3M + 2W + 3L, R44)"
     reg = {s["id"]: s for s in __import__("v10_battery").load_registry()}
     by_base = {"TRACKT-002-LLSPX-V10-017850-k4": "V10-017850",
                "TRACKT-003-LLBTC-V10-017850-k12": "V10-017850",

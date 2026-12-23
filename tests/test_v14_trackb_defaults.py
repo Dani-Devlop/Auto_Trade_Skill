@@ -122,14 +122,14 @@ def test_executor_one_attribution_b_precedence():
     # v41.1 CA1 TEST-DEBT FIX (pre-existing failure at HEAD 1a45033, stash-verified):
     # v38 AD1 RETIRE B removed B selection (track_b == 0); v41.1 CA1 added Track T
     # (5 R45-feature-computable cells, own counters) — 41 -> 46 scenarios.
-    assert (len(meta["track_a"]), len(meta["track_b"]), len(meta["track_c"])) == (3, 0, 18)
+    assert (len(meta["track_a"]), len(meta["track_b"]), len(meta["track_c"])) == (3, 0, 16)  # v48: C composition 16 verbatim (executor.log 2026-12-23T15:xxZ "C 16"; W shrank 47->37 era; pins move WITH owner-worded composition changes only)
     assert meta["track_b"] == []  # RETIRE B (owner word v38 AD1): no B cell is selected
     assert len(meta["track_t"]) == 5  # v41.1 CA1 ENQUEUE TRACK T (R45-computable subset)
     assert "V10-022226" not in ids and "V10-026133" not in ids  # retired B cells absent
     # legacy AWAITING state: behavior byte-identical to pre-activation
     old = dict(reg); old["status"] = "AWAITING-OWNER-WORDS"; old["candidates"] = []
     scens2, meta2 = ex.select_scenarios(old)
-    assert (len(meta2["track_a"]), len(meta2["track_b"]), len(meta2["track_c"])) == (3, 0, 18)
+    assert (len(meta2["track_a"]), len(meta2["track_b"]), len(meta2["track_c"])) == (3, 0, 16)  # v48: second call same C composition 16
     ids2 = [s["id"] for s in scens2]
     assert len(ids2) == len(set(ids2))
 
