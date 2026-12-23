@@ -1,0 +1,122 @@
+{
+ "schema": "v46-TB2-device-validation",
+ "disclosure": "crypto legs sandbox-only (device lacks data/historical crypto store); FX/metals legs re-run on device with same engine+store",
+ "configs": [
+  {
+   "config": "AM_pb_p1_l_XAGUSD_XAUUSD_k12",
+   "device_pooled": {
+    "n": 0,
+    "win_rate": null,
+    "profit_factor": null
+   },
+   "sandbox_reference": {
+    "pooled_pf": 1.378,
+    "pooled_wr": 0.554,
+    "n": 4074
+   },
+   "device_per_symbol": {
+    "XAUUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    }
+   }
+  },
+  {
+   "config": "AM_pb_p1_l_XAGUSD_XAUUSD_k24",
+   "device_pooled": {
+    "n": 0,
+    "win_rate": null,
+    "profit_factor": null
+   },
+   "sandbox_reference": {
+    "pooled_pf": 1.332,
+    "pooled_wr": 0.549,
+    "n": 3876
+   },
+   "device_per_symbol": {
+    "XAUUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    }
+   }
+  },
+  {
+   "config": "AM_pb_p1_l_XAUUSD_EURUSD_k24",
+   "device_pooled": {
+    "n": 0,
+    "win_rate": null,
+    "profit_factor": null
+   },
+   "sandbox_reference": {
+    "pooled_pf": 1.267,
+    "pooled_wr": 0.542,
+    "n": 706
+   },
+   "device_per_symbol": {
+    "EURUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    }
+   }
+  },
+  {
+   "config": "AL_bp_p0_l_h1_1.5",
+   "device_pooled": {
+    "n": 0,
+    "win_rate": null,
+    "profit_factor": null
+   },
+   "sandbox_reference": {
+    "pooled_pf": 1.342,
+    "pooled_wr": 0.462,
+    "n": 344
+   },
+   "device_per_symbol": {
+    "XAUUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    },
+    "XAGUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    },
+    "EURUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    }
+   }
+  },
+  {
+   "config": "AJ_pb_p1_l_kill_london",
+   "device_pooled": {
+    "n": 0,
+    "win_rate": null,
+    "profit_factor": null
+   },
+   "sandbox_reference": {},
+   "device_per_symbol": {
+    "XAUUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    },
+    "XAGUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    },
+    "EURUSD": {
+     "n": 0,
+     "win_rate": null,
+     "profit_factor": null
+    }
+   }
+  }
+ ]
+}
