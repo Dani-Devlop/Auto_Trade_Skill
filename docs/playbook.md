@@ -544,3 +544,39 @@ path. Phase memory for future cycles:
   origin ≤10min. Gate/truth reads must use the DEVICE ledger (fetch or
   probe), never the stale repo-tree copies; a bounded state-mirror of
   counters.json is the proposed follow-up (owner visibility, not executed).
+
+## v21 (v46 cycle, 2026-12-23) — MASSIVE MINING + REGIME + MICROSTRUCTURE + PORTFOLIO/RISK
+
+1. **Kill-switch rejection STICKS via data, not hope** (R99/R107): the owner-worded
+   DD-breach rejection only sticks when (a) retirements.json is persisted device-side
+   AND mirrored to GitHub, (b) the EXECUTOR's selection honors it for EVERY track (a
+   per-track check is a gap: the K-track loop lacked the v44 C-loop check and the
+   retired cell kept accruing until the v46 post-filter landed), and (c) the
+   kill-switch evaluator skips retired cells. All three now hold; halt-guard re-armed.
+2. **State->repo mirror is a failure surface** (D1/D2/D3): when state lives outside the
+   repo tree, any mirror that copies blindly can TRUNCATE fresher repo-tree evidence
+   (stale shadow journal overwrote the live one). Mirror rules: mtime-guarded
+   (copy only if source strictly newer), append-sync by prefix-sha256 for append-only
+   jsonl (52MB cells -> ~150KB delta), whitelist the state file itself.
+3. **Honest zero at 989 runs** (TB): with the v45.1 GB3 bar unchanged (per-symbol
+   WR>=0.55 + PF>=1.5 + DD<=15% on EVERY symbol + pooled + purged OOS + BH-FDR),
+   113 configs/989 runs -> 0 passers. Engine parity EXACT vs v45 stored metrics.
+   Bar distances are the decision artifact (best pooled PF 1.378 vs 1.5).
+4. **Regime atlas** (TC): GMM k=3 + GaussianHMM n=3 converge on 13 symbols; high-vol
+   regime is TRANSIENT (dwell median 1-8 h1 bars) and HALVES short-horizon regime-
+   transition probability (0.066 vs 0.132 uncond at k1) — vol spikes STICK first.
+   Pairwise correlations RISE in high-vol (0.367-0.387 vs 0.355-0.376) — diversification
+   is weakest exactly when it is most needed (feeds TE/TF).
+5. **Funding-short carry asymmetry** (TD): shorting positive-funding symbols net PF
+   1.575-1.655 vs long 0.684-0.841 (receipts clamped, conservative). The 24h variant
+   passes per-symbol + OOS gates but fails the multiplicity bar (perm_p 0.494) —
+   NOT enqueued (R45). Structural asymmetry recorded for owner decision support.
+6. **Portfolio refuse stands** (TE6): carried p_ruin 0.802 at heat cap 3%. A daily-
+   aggregated harness yields p_ruin 0.0 via zero-fill dilution — method divergence
+   DISCLOSED, weaker method NOT accepted (R10: no bar movement by methodology swap).
+7. **HF reality check** (TD2/TD5): m5 imbalance half-life ~2-3 bars, but the 1-bar
+   edge is eaten by taker+slip (net PF 0.06-0.11). No book/tick data — queue signals
+   untestable (disclosed, not assumed).
+8. **Mirror of a mirror is not evidence**: gate/truth reads now use the LIVE journal
+   (repo tree for shadow, state tree for counted cells), and the kill-switch reads
+   BOTH shadow records and fires on the worse (conservative).
