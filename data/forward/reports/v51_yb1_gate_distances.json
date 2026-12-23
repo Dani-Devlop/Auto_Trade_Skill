@@ -1,0 +1,158 @@
+{
+ "schema": "v51.1-YB1-gate-distances",
+ "generated_utc": "2026-12-23T23:37:45Z",
+ "live_ledger": "device /root/forward_state/data/forward/cells_v14.jsonl (pulled)",
+ "forward_start": "2026-12-12T16:53:54Z",
+ "days_elapsed_lower_bound": 11.28,
+ "total_active_cells": 313,
+ "retired_excluded": [
+  {
+   "sid": "V10-022762",
+   "n": 44,
+   "wr": 0.1136,
+   "pf": 0.0376,
+   "exp_R": -2.8333,
+   "dd_pct": 72.38
+  },
+  {
+   "sid": "V10-019296",
+   "n": 51,
+   "wr": 0.3529,
+   "pf": 0.4553,
+   "exp_R": -1.1638,
+   "dd_pct": 48.29
+  },
+  {
+   "sid": "TRACKK-001-ML-SHORT-XAUUSD",
+   "n": 68,
+   "wr": 0.6912,
+   "pf": 4.1949,
+   "exp_R": 1.4668,
+   "dd_pct": 22.12
+  }
+ ],
+ "active_n_ge_30": 0,
+ "signals_per_day_measured": {
+  "2026-12-20": 240,
+  "2026-12-22": 163,
+  "2026-12-23": 145
+ },
+ "signals_per_day_mean": 182.7,
+ "eta_note": "ETA = dist_to_30 / (n / days_elapsed) is a LOWER BOUND from the campaign clock; per-cell accrual is bursty (holiday thin 2026-12-23 145 sig/day vs 12-20 240); retired excluded (R99/R107); R152 honesty: no fabricated acceleration; first-confirm fires ONLY at live cross (R50)",
+ "nearest_cells": {
+  "V10-017853": {
+   "n": 21,
+   "dist_to_30": 9,
+   "accrual_trades_per_day_lower_bound": 1.862,
+   "eta_days_lower_bound": 4.8
+  },
+  "V10-022775": {
+   "n": 19,
+   "dist_to_30": 11,
+   "accrual_trades_per_day_lower_bound": 1.684,
+   "eta_days_lower_bound": 6.5
+  },
+  "V10-022208": {
+   "n": 16,
+   "dist_to_30": 14,
+   "accrual_trades_per_day_lower_bound": 1.418,
+   "eta_days_lower_bound": 9.9
+  },
+  "V10-022785": {
+   "n": 14,
+   "dist_to_30": 16,
+   "accrual_trades_per_day_lower_bound": 1.241,
+   "eta_days_lower_bound": 12.9
+  },
+  "V10-019311": {
+   "n": 14,
+   "dist_to_30": 16,
+   "accrual_trades_per_day_lower_bound": 1.241,
+   "eta_days_lower_bound": 12.9
+  },
+  "V10-019282": {
+   "n": 11,
+   "dist_to_30": 19,
+   "accrual_trades_per_day_lower_bound": 0.975,
+   "eta_days_lower_bound": 19.5
+  },
+  "V10-019283": {
+   "n": 11,
+   "dist_to_30": 19,
+   "accrual_trades_per_day_lower_bound": 0.975,
+   "eta_days_lower_bound": 19.5
+  },
+  "V10-022771": {
+   "n": 10,
+   "dist_to_30": 20,
+   "accrual_trades_per_day_lower_bound": 0.886,
+   "eta_days_lower_bound": 22.6
+  },
+  "V10-022791": {
+   "n": 10,
+   "dist_to_30": 20,
+   "accrual_trades_per_day_lower_bound": 0.886,
+   "eta_days_lower_bound": 22.6
+  },
+  "V10-019305": {
+   "n": 10,
+   "dist_to_30": 20,
+   "accrual_trades_per_day_lower_bound": 0.886,
+   "eta_days_lower_bound": 22.6
+  },
+  "V10-019306": {
+   "n": 10,
+   "dist_to_30": 20,
+   "accrual_trades_per_day_lower_bound": 0.886,
+   "eta_days_lower_bound": 22.6
+  },
+  "TRACKK-002-ML-XAUUSD": {
+   "n": 10,
+   "dist_to_30": 20,
+   "accrual_trades_per_day_lower_bound": 0.886,
+   "eta_days_lower_bound": 22.6
+  },
+  "TRACKH34-001-REGDIV-XAGUSD": {
+   "n": 9,
+   "dist_to_30": 21,
+   "accrual_trades_per_day_lower_bound": 0.798,
+   "eta_days_lower_bound": 26.3
+  },
+  "V10-022223": {
+   "n": 8,
+   "dist_to_30": 22,
+   "accrual_trades_per_day_lower_bound": 0.709,
+   "eta_days_lower_bound": 31.0
+  },
+  "V10-022206": {
+   "n": 7,
+   "dist_to_30": 23,
+   "accrual_trades_per_day_lower_bound": 0.621,
+   "eta_days_lower_bound": 37.1
+  },
+  "V10-024378": {
+   "n": 7,
+   "dist_to_30": 23,
+   "accrual_trades_per_day_lower_bound": 0.621,
+   "eta_days_lower_bound": 37.1
+  },
+  "TRACKF-001-EWMAC-EURJPY": {
+   "n": 7,
+   "dist_to_30": 23,
+   "accrual_trades_per_day_lower_bound": 0.621,
+   "eta_days_lower_bound": 37.1
+  },
+  "TRACKG-001-ML-XAUUSD": {
+   "n": 6,
+   "dist_to_30": 24,
+   "accrual_trades_per_day_lower_bound": 0.532,
+   "eta_days_lower_bound": 45.1
+  },
+  "TRACKG-002-ML-XAGUSD": {
+   "n": 5,
+   "dist_to_30": 25,
+   "accrual_trades_per_day_lower_bound": 0.443,
+   "eta_days_lower_bound": 56.4
+  }
+ }
+}

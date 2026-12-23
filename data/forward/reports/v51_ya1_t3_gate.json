@@ -1,0 +1,89 @@
+{
+ "utc": "2026-12-23T23:35:01Z",
+ "gate_min_usdt": 5000000,
+ "rows": [
+  {
+   "symbol": "XLMUSDT",
+   "qvol_24h_usdt": 3139544,
+   "spread_bps": 8.68,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "ETCUSDT",
+   "qvol_24h_usdt": 882307,
+   "spread_bps": 20.22,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "ATOMUSDT",
+   "qvol_24h_usdt": 1199702,
+   "spread_bps": 10.48,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "HBARUSDT",
+   "qvol_24h_usdt": 4378060,
+   "spread_bps": 2.19,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "UNIUSDT",
+   "qvol_24h_usdt": 13822713,
+   "spread_bps": 2.3,
+   "admitted_5M": true
+  },
+  {
+   "symbol": "AAVEUSDT",
+   "qvol_24h_usdt": 6664664,
+   "spread_bps": 1.08,
+   "admitted_5M": true
+  },
+  {
+   "symbol": "FILUSDT",
+   "qvol_24h_usdt": 1926520,
+   "spread_bps": 2.24,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "SHIBUSDT",
+   "qvol_24h_usdt": 1034266,
+   "spread_bps": 31.4,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "PEPEUSDT",
+   "qvol_24h_usdt": 15697518,
+   "spread_bps": 25.67,
+   "admitted_5M": true
+  },
+  {
+   "symbol": "FLOKIUSDT",
+   "qvol_24h_usdt": 306926,
+   "spread_bps": 6.51,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "SEIUSDT",
+   "qvol_24h_usdt": 903581,
+   "spread_bps": 3.27,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "BONKUSDT",
+   "qvol_24h_usdt": 1399860,
+   "spread_bps": 51.41,
+   "admitted_5M": false
+  },
+  {
+   "symbol": "WIFUSDT",
+   "qvol_24h_usdt": 835225,
+   "spread_bps": 8.81,
+   "admitted_5M": false
+  }
+ ],
+ "admitted": [
+  "AAVEUSDT",
+  "PEPEUSDT",
+  "UNIUSDT"
+ ]
+}
