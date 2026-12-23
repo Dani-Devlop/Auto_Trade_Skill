@@ -1,0 +1,41 @@
+{
+ "schema": "v50.1-XD-poison-sweep",
+ "generated_utc": "2026-12-23T22:34:51Z",
+ "sandbox_side": true,
+ "method": "synthetic finite base + single-field NaN/inf injection at eval bar (j=350) incl. 120-bar window interior for h/l; verdict True on poisoned bar = POISON-PASS GAP (fail-closed requirement: None/False)",
+ "XD1_kj_fix": {
+  "guard": "non-finite rh/rl/close => None (v50.1 XD1)",
+  "poison_cases": 20,
+  "poison_never_true": true,
+  "finite_parity_vs_prefrozen": true,
+  "verdict": "FIXED fail-closed + parity preserved"
+ },
+ "sweeps": [
+  {
+   "module": "v48_families_k (KA..KP, Track AK bound)",
+   "n_tag_ks": 64,
+   "poison_cases": 896,
+   "poison_pass_gaps": [],
+   "verdict": "CLEAN (zero poison-pass)"
+  },
+  {
+   "module": "v49_families_m (OA..OP, Track AO bound)",
+   "n_tag_ks": 64,
+   "poison_cases": 896,
+   "poison_pass_gaps": [],
+   "verdict": "CLEAN (zero poison-pass)"
+  },
+  {
+   "module": "v471_families (J-series, Track AJ bound)",
+   "n_tag_ks": 64,
+   "poison_cases": 896,
+   "poison_pass_gaps": [],
+   "verdict": "CLEAN (zero poison-pass)"
+  }
+ ],
+ "honesty": {
+  "no_counters": true,
+  "frozen_predicates": "clean-data semantics unchanged (guards fire ONLY on non-finite inputs)",
+  "owner_word": "POISONING FIX (R144); WE3 defect v49_we_redteam_findings.json updated with fix record"
+ }
+}

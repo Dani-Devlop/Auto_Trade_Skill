@@ -1,0 +1,427 @@
+{
+ "schema": "v50.1-XA6-bind-parity",
+ "generated_utc": "2026-12-23T22:35:04Z",
+ "pattern": "WI4 double-rebuild: shared-module rebuild vs frozen spec filt_oos",
+ "ao_cells": [
+  {
+   "id": "TRACKAO-001",
+   "base": "V10-017853",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "rebuilt": {
+    "n": 115.0,
+    "wr": 0.6,
+    "pf": 2.5338,
+    "exp_R": 1.2153,
+    "dd_pct_at_rung": 2.46
+   },
+   "spec": {
+    "n": 115.0,
+    "wr": 0.6,
+    "pf": 2.5338,
+    "exp_R": 1.2153,
+    "dd_pct_at_rung": 2.46
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-002",
+   "base": "V10-017850",
+   "tag": "OJ",
+   "k": "mid_hi",
+   "rebuilt": {
+    "n": 64.0,
+    "wr": 0.8125,
+    "pf": 7.0005,
+    "exp_R": 2.8446,
+    "dd_pct_at_rung": 1.98
+   },
+   "spec": {
+    "n": 64.0,
+    "wr": 0.8125,
+    "pf": 7.0005,
+    "exp_R": 2.8446,
+    "dd_pct_at_rung": 1.98
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-003",
+   "base": "V10-017850",
+   "tag": "OP",
+   "k": "mom_up_adxlo",
+   "rebuilt": {
+    "n": 67.0,
+    "wr": 0.8358,
+    "pf": 9.6484,
+    "exp_R": 3.9441,
+    "dd_pct_at_rung": 2.31
+   },
+   "spec": {
+    "n": 67.0,
+    "wr": 0.8358,
+    "pf": 9.6484,
+    "exp_R": 3.9441,
+    "dd_pct_at_rung": 2.31
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-004",
+   "base": "V10-024378",
+   "tag": "OC",
+   "k": "rng_wide",
+   "rebuilt": {
+    "n": 88.0,
+    "wr": 0.7159,
+    "pf": 5.8611,
+    "exp_R": 1.3748,
+    "dd_pct_at_rung": 0.73
+   },
+   "spec": {
+    "n": 88.0,
+    "wr": 0.7159,
+    "pf": 5.8611,
+    "exp_R": 1.3748,
+    "dd_pct_at_rung": 0.73
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-005",
+   "base": "V10-024378",
+   "tag": "OG",
+   "k": "d1a_flat",
+   "rebuilt": {
+    "n": 109.0,
+    "wr": 0.6881,
+    "pf": 6.0223,
+    "exp_R": 1.6217,
+    "dd_pct_at_rung": 1.04
+   },
+   "spec": {
+    "n": 109.0,
+    "wr": 0.6881,
+    "pf": 6.0223,
+    "exp_R": 1.6217,
+    "dd_pct_at_rung": 1.04
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-006",
+   "base": "V10-024378",
+   "tag": "OG",
+   "k": "d1a_up",
+   "rebuilt": {
+    "n": 135.0,
+    "wr": 0.8222,
+    "pf": 10.5313,
+    "exp_R": 1.667,
+    "dd_pct_at_rung": 1.23
+   },
+   "spec": {
+    "n": 135.0,
+    "wr": 0.8222,
+    "pf": 10.5313,
+    "exp_R": 1.667,
+    "dd_pct_at_rung": 1.23
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-007",
+   "base": "V10-024378",
+   "tag": "OI",
+   "k": "svol_us",
+   "rebuilt": {
+    "n": 90.0,
+    "wr": 0.7111,
+    "pf": 5.9949,
+    "exp_R": 1.4676,
+    "dd_pct_at_rung": 1.21
+   },
+   "spec": {
+    "n": 90.0,
+    "wr": 0.7111,
+    "pf": 5.9949,
+    "exp_R": 1.4676,
+    "dd_pct_at_rung": 1.21
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-008",
+   "base": "V10-024378",
+   "tag": "OM",
+   "k": "atr_mid",
+   "rebuilt": {
+    "n": 69.0,
+    "wr": 0.7101,
+    "pf": 6.4915,
+    "exp_R": 1.6439,
+    "dd_pct_at_rung": 0.72
+   },
+   "spec": {
+    "n": 69.0,
+    "wr": 0.7101,
+    "pf": 6.4915,
+    "exp_R": 1.6439,
+    "dd_pct_at_rung": 0.72
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-009",
+   "base": "V10-024378",
+   "tag": "OM",
+   "k": "atr_hi",
+   "rebuilt": {
+    "n": 69.0,
+    "wr": 0.8406,
+    "pf": 13.7378,
+    "exp_R": 2.0879,
+    "dd_pct_at_rung": 0.41
+   },
+   "spec": {
+    "n": 69.0,
+    "wr": 0.8406,
+    "pf": 13.7378,
+    "exp_R": 2.0879,
+    "dd_pct_at_rung": 0.41
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-010",
+   "base": "V10-002209",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "rebuilt": {
+    "n": 51.0,
+    "wr": 0.6471,
+    "pf": 3.8586,
+    "exp_R": 1.3479,
+    "dd_pct_at_rung": 0.81
+   },
+   "spec": {
+    "n": 51.0,
+    "wr": 0.6471,
+    "pf": 3.8586,
+    "exp_R": 1.3479,
+    "dd_pct_at_rung": 0.81
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-011",
+   "base": "V10-005713",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "rebuilt": {
+    "n": 77.0,
+    "wr": 0.7922,
+    "pf": 11.2535,
+    "exp_R": 2.1569,
+    "dd_pct_at_rung": 0.41
+   },
+   "spec": {
+    "n": 77.0,
+    "wr": 0.7922,
+    "pf": 11.2535,
+    "exp_R": 2.1569,
+    "dd_pct_at_rung": 0.41
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-012",
+   "base": "V10-019305",
+   "tag": "OI",
+   "k": "svol_us",
+   "rebuilt": {
+    "n": 52.0,
+    "wr": 0.6923,
+    "pf": 3.2988,
+    "exp_R": 1.1787,
+    "dd_pct_at_rung": 0.79
+   },
+   "spec": {
+    "n": 52.0,
+    "wr": 0.6923,
+    "pf": 3.2988,
+    "exp_R": 1.1787,
+    "dd_pct_at_rung": 0.79
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-013",
+   "base": "V10-022785",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "rebuilt": {
+    "n": 84.0,
+    "wr": 0.6071,
+    "pf": 2.5868,
+    "exp_R": 1.4588,
+    "dd_pct_at_rung": 1.88
+   },
+   "spec": {
+    "n": 84.0,
+    "wr": 0.6071,
+    "pf": 2.5868,
+    "exp_R": 1.4588,
+    "dd_pct_at_rung": 1.88
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-014",
+   "base": "V10-022785",
+   "tag": "OH",
+   "k": "r8_mid",
+   "rebuilt": {
+    "n": 88.0,
+    "wr": 0.6477,
+    "pf": 3.1061,
+    "exp_R": 1.5374,
+    "dd_pct_at_rung": 1.71
+   },
+   "spec": {
+    "n": 88.0,
+    "wr": 0.6477,
+    "pf": 3.1061,
+    "exp_R": 1.5374,
+    "dd_pct_at_rung": 1.71
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-015",
+   "base": "V10-019311",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "rebuilt": {
+    "n": 210.0,
+    "wr": 0.6381,
+    "pf": 3.0125,
+    "exp_R": 0.8826,
+    "dd_pct_at_rung": 1.31
+   },
+   "spec": {
+    "n": 210.0,
+    "wr": 0.6381,
+    "pf": 3.0125,
+    "exp_R": 0.8826,
+    "dd_pct_at_rung": 1.31
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-016",
+   "base": "V10-019311",
+   "tag": "OC",
+   "k": "rng_wide",
+   "rebuilt": {
+    "n": 133.0,
+    "wr": 0.6165,
+    "pf": 2.3872,
+    "exp_R": 0.7541,
+    "dd_pct_at_rung": 1.33
+   },
+   "spec": {
+    "n": 133.0,
+    "wr": 0.6165,
+    "pf": 2.3872,
+    "exp_R": 0.7541,
+    "dd_pct_at_rung": 1.33
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-017",
+   "base": "V10-019311",
+   "tag": "OH",
+   "k": "r8_hi",
+   "rebuilt": {
+    "n": 69.0,
+    "wr": 0.6812,
+    "pf": 3.8415,
+    "exp_R": 1.0045,
+    "dd_pct_at_rung": 0.85
+   },
+   "spec": {
+    "n": 69.0,
+    "wr": 0.6812,
+    "pf": 3.8415,
+    "exp_R": 1.0045,
+    "dd_pct_at_rung": 0.85
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-018",
+   "base": "V10-019311",
+   "tag": "OO",
+   "k": "dhi_mid",
+   "rebuilt": {
+    "n": 98.0,
+    "wr": 0.6531,
+    "pf": 2.9224,
+    "exp_R": 0.8604,
+    "dd_pct_at_rung": 0.86
+   },
+   "spec": {
+    "n": 98.0,
+    "wr": 0.6531,
+    "pf": 2.9224,
+    "exp_R": 0.8604,
+    "dd_pct_at_rung": 0.86
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAO-019",
+   "base": "V10-019311",
+   "tag": "OP",
+   "k": "mom_up_adxhi",
+   "rebuilt": {
+    "n": 74.0,
+    "wr": 0.5946,
+    "pf": 2.9452,
+    "exp_R": 0.9047,
+    "dd_pct_at_rung": 1.1
+   },
+   "spec": {
+    "n": 74.0,
+    "wr": 0.5946,
+    "pf": 2.9452,
+    "exp_R": 0.9047,
+    "dd_pct_at_rung": 1.1
+   },
+   "parity": true
+  }
+ ],
+ "aq_cell": {
+  "id": "TRACKAQ-001",
+  "base": "V10-024378",
+  "rebuilt": {
+   "n": 86.0,
+   "wr": 0.7093,
+   "pf": 5.7999,
+   "exp_R": 1.419,
+   "dd_pct_at_rung": 1.21
+  },
+  "spec": {
+   "n": 86.0,
+   "wr": 0.7093,
+   "pf": 5.7999,
+   "exp_R": 1.419,
+   "dd_pct_at_rung": 1.21
+  },
+  "parity": true
+ },
+ "total_mismatches": 0,
+ "verdict": "PARITY OK (miner==spec==executor-shared-module; zero mismatch)"
+}

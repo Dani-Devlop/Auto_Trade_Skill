@@ -81,7 +81,7 @@ def _mp(s, j, n):  # trailing n-bar mean price (vwap proxy)
     return float(np.mean(s["c"][max(0, j - n + 1): j + 1]))
 
 
-def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
+def _fam_cond_core(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
     ks = TAG2KS.get(tag)
     if ks is None or k not in ks:
         return None
@@ -277,3 +277,37 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
                 "mom_up_adxlo": False, "mom_up_adxhi": False}[k]
 
     return None
+
+
+def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
+    """v50.1 XD1/R144 fail-closed poison wrapper (owner word POISONING FIX):
+    delegates to _fam_cond_core (FROZEN predicate logic, byte-identical); a
+    True verdict on a bar whose PRIMARY series fields (o/h/l/c at j) or
+    atr/adx14/rsi14 at j are non-finite is DOWNGRADED to None (skip).
+    WE3-KJ-POISON-PASS root cause: NaN comparisons evaluate False, letting
+    residual-state branches return True on poisoned bars (v49.1 WE3 finding,
+    pinned defect now FIXED). PARITY: on finite (clean) inputs the guard never
+    fires => clean-data semantics byte-identical to the frozen pre-fix
+    predicate (tests/test_v50_xd_poison_fix.py: finite-grid identity +
+    poison-sweep zero True-on-poisoned). False/None verdicts unchanged
+    (conservative direction: missed entries preferred over false entries)."""
+    v = _fam_cond_core(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
+    if v is True and h1 is not None:
+        try:
+            j = fidx_bisect(h1["ts"], ts, DUR["h1"])
+            o, h, l, c = h1["o"], h1["h"], h1["l"], h1["c"]
+            if not (np.isfinite(o[j]) and np.isfinite(h[j]) and np.isfinite(l[j]) and np.isfinite(c[j])):
+                return None
+            ind = h1.get("_ind") or {}
+            for _name in ("atr", "adx14", "rsi14"):
+                _arr = ind.get(_name)
+                if _arr is not None and not np.isfinite(_arr[j]):
+                    return None
+            _kd = _KCACHE.get(id(h1))
+            if _kd:
+                for _name, _arr in _kd.items():
+                    if isinstance(_arr, np.ndarray) and not np.isfinite(_arr[j]):
+                        return None
+        except Exception:
+            return None
+    return v
