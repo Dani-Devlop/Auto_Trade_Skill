@@ -27,7 +27,7 @@ def test_spec_frozen():
     assert len(ex.TRACK_AD_IDS) == 2
     assert len(ex.TRACK_AD_CELL_BY_ID) == 2
     assert ex._TRACK_AD_SPEC_PATH.resolve() == SPEC.resolve()
-    assert ex.TRACK_AD_FWD_START is None  # UNBOUND (lesson-26) at staging
+    assert ex.TRACK_AD_FORWARD_START_UTC == "2026-12-23T23:32:26Z" and ex.TRACK_AD_FWD_START is not None  # v51.1 YA0 BIND CONFIRMATORY (owner word BIND CONFIRMATORY v51.1 2026-12-24; R151; S3 perm_p 0.0000 XB2; bind pin = first post-owner-word executor cycle observed verbatim device executor.log "ad_bound=UNBOUND" then next cycle prints ad_bound=2026-12-23T23:32:26Z; lesson-26 mechanical bind AO/AQ precedent)
     assert len({c["mine_id"] for c in spec["cells"]}) == 2  # no duplicate lineage
     assert ex._TRACK_AD_SPEC["prereg"].startswith("docs/preregistration/v49_regime_prereg_nc.json")
 
@@ -88,7 +88,7 @@ def test_executor_gate_parity_vs_runner(monkeypatch):
 
 
 def test_ad_unbound_and_failclosed(tmp_path, monkeypatch):
-    assert ex.TRACK_AD_FWD_START is None  # UNBOUND (lesson-26) at staging
+    assert ex.TRACK_AD_FORWARD_START_UTC == "2026-12-23T23:32:26Z" and ex.TRACK_AD_FWD_START is not None  # v51.1 YA0 BIND CONFIRMATORY (owner word BIND CONFIRMATORY v51.1 2026-12-24; R151; S3 perm_p 0.0000 XB2; bind pin = first post-owner-word executor cycle observed verbatim device executor.log "ad_bound=UNBOUND" then next cycle prints ad_bound=2026-12-23T23:32:26Z; lesson-26 mechanical bind AO/AQ precedent)
     monkeypatch.setattr(ex, "_track_ad_feature", lambda sym, tf: None)
     cell = ex.TRACK_AD_CELL_BY_ID[ex.TRACK_AD_IDS[0]]
     assert ex._track_ad_keep(cell, "XAGUSD", 1797094434, 1) is None  # fail-closed -> dropped

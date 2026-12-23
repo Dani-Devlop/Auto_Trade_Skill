@@ -1,0 +1,63 @@
+{
+ "schema": "v51.1-YA3-ad-bind-parity",
+ "generated_utc": "2026-12-23T23:37:43Z",
+ "bind": {
+  "track": "AD",
+  "cells": [
+   "TRACKAD-001",
+   "TRACKAD-002"
+  ],
+  "bind_utc": "2026-12-23T23:32:26Z",
+  "owner_word": "BIND CONFIRMATORY (v51.1 message, effective 2026-12-24; R151)",
+  "confirmatory_evidence": "S3 pooled perm_p 0.0000 REJECT H0 (XB2, prereg sha16 619015974964c280 commit ae67bb3 BEFORE run R13)"
+ },
+ "pattern": "WI4 double-rebuild: shared v49_regime_nc module on miner data path vs frozen spec filt_oos",
+ "cells": [
+  {
+   "id": "TRACKAD-001",
+   "base": "V10-017850",
+   "state": "range",
+   "mode": "stale",
+   "F": 4,
+   "rebuilt": {
+    "n": 50.0,
+    "wr": 0.82,
+    "pf": 20.3756,
+    "exp_R": 4.1856,
+    "dd_pct_at_rung": 0.78
+   },
+   "spec": {
+    "n": 50.0,
+    "wr": 0.82,
+    "pf": 20.3756,
+    "exp_R": 4.1856,
+    "dd_pct_at_rung": 0.78
+   },
+   "parity": true
+  },
+  {
+   "id": "TRACKAD-002",
+   "base": "V10-024378",
+   "state": "trend",
+   "mode": "fresh",
+   "F": 12,
+   "rebuilt": {
+    "n": 61.0,
+    "wr": 0.6721,
+    "pf": 5.8449,
+    "exp_R": 1.4739,
+    "dd_pct_at_rung": 1.03
+   },
+   "spec": {
+    "n": 61.0,
+    "wr": 0.6721,
+    "pf": 5.8449,
+    "exp_R": 1.4739,
+    "dd_pct_at_rung": 1.03
+   },
+   "parity": true
+  }
+ ],
+ "total_mismatches": 0,
+ "verdict": "PARITY OK (shared-module rebuild == frozen spec; zero mismatch)"
+}

@@ -570,11 +570,12 @@ _TRACK_AC_IDS_SET = set(TRACK_AC_IDS)
 # (R25).
 _TRACK_AD_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackad_cells_v49.json"
 _TRACK_AD_SPEC = json.loads(_TRACK_AD_SPEC_PATH.read_text())
+assert _hashlib.sha256(_TRACK_AD_SPEC_PATH.read_bytes()).hexdigest()[:16] == "df66400fd5c96e27", "Track AD spec sha16 drift (fail-closed)"  # v51.1 YA0 hardening: same fail-closed pattern as Track AO bind
 TRACK_AD_IDS = [c["id"] for c in _TRACK_AD_SPEC["cells"]]
 TRACK_AD_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "state": c["state"],
                                  "mode": c["mode"], "F": c["F"]}
                        for c in _TRACK_AD_SPEC["cells"]}
-TRACK_AD_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
+TRACK_AD_FORWARD_START_UTC = "2026-12-23T23:32:26Z"  # v51.1 YA0 BIND CONFIRMATORY (owner word BIND CONFIRMATORY, v51.1 message 2026-12-24; R151): S3 regime confirmatory cells TRACKAD-001/002 (perm_p 0.0000 REJECT H0, XB2 validated; prereg docs/preregistration/v49_regime_prereg_nc.json sha16 8baf3e2a0a1ce901 commit 6567a11 BEFORE run R13) bound as FORWARD-ACCRUAL-ONLY tracks; promotion still requires forward gates R142 on LIVE counters (R151); machinery UNBOUND since v46 (first post-owner-word executor cycle 2026-12-23T23:32:26Z observed verbatim in device executor.log "ad_bound=UNBOUND"); lesson-26 mechanical bind (Track E/F/G/K/H34/L2/M/N/P/R/AC/AJ/AK/AO/AQ precedent); trades counted ONLY from this instant (R114); counters monotonic; never retroactive
 TRACK_AD_FWD_START = (calendar.timegm(time.strptime(TRACK_AD_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_AD_FORWARD_START_UTC else None)
 _TRACK_AD_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
