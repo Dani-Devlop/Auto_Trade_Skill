@@ -1,0 +1,211 @@
+{
+ "schema": "v50.1-XE2-cost-TCA",
+ "generated_utc": "2026-12-23T22:43:52Z",
+ "sandbox_side": true,
+ "n_snapshots": 363,
+ "window_utc": [
+  "2026-12-16T11:53:06Z",
+  "2026-12-23T22:36:32Z"
+ ],
+ "source": "broker_spread_snapshots.jsonl (ATS_Bridge_v45_sa3_R102 SYMBOLINFO, endpoint 127.0.0.1:15557)",
+ "per_symbol": {
+  "AUDJPY": {
+   "n_total": 4,
+   "n_valid_spread": 4,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 44.0,
+   "spread_points_p95": 47.4,
+   "latency_ms_p50": 49.7,
+   "latency_ms_p99": 52.6
+  },
+  "AUDUSD": {
+   "n_total": 24,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 4.0,
+   "spread_points_p95": 16.8,
+   "latency_ms_p50": 53.1,
+   "latency_ms_p99": 78.8
+  },
+  "CHFJPY": {
+   "n_total": 51,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 27,
+   "spread_points_p50": 11.0,
+   "spread_points_p95": 153.0,
+   "latency_ms_p50": 49.6,
+   "latency_ms_p99": 94.8
+  },
+  "EURJPY": {
+   "n_total": 24,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 6.0,
+   "spread_points_p95": 34.0,
+   "latency_ms_p50": 51.5,
+   "latency_ms_p99": 92.8
+  },
+  "EURUSD": {
+   "n_total": 31,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 7,
+   "spread_points_p50": 4.0,
+   "spread_points_p95": 8.8,
+   "latency_ms_p50": 49.3,
+   "latency_ms_p99": 80.1
+  },
+  "GBPUSD": {
+   "n_total": 24,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 4.0,
+   "spread_points_p95": 23.0,
+   "latency_ms_p50": 53.4,
+   "latency_ms_p99": 97.0
+  },
+  "NZDUSD": {
+   "n_total": 24,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 5.0,
+   "spread_points_p95": 34.8,
+   "latency_ms_p50": 49.9,
+   "latency_ms_p99": 167.5
+  },
+  "UNKNOWN": {
+   "n_total": 7,
+   "n_valid_spread": 0,
+   "n_invalid_disclosed": 7,
+   "spread_points_p50": null,
+   "spread_points_p95": null,
+   "latency_ms_p50": 47.4,
+   "latency_ms_p99": 60.3
+  },
+  "USDCAD": {
+   "n_total": 24,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 5.0,
+   "spread_points_p95": 61.0,
+   "latency_ms_p50": 53.0,
+   "latency_ms_p99": 90.4
+  },
+  "USDCHF": {
+   "n_total": 24,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 5.0,
+   "spread_points_p95": 72.0,
+   "latency_ms_p50": 51.5,
+   "latency_ms_p99": 87.7
+  },
+  "USDJPY": {
+   "n_total": 24,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 0,
+   "spread_points_p50": 6.5,
+   "spread_points_p95": 73.0,
+   "latency_ms_p50": 50.8,
+   "latency_ms_p99": 96.3
+  },
+  "XAGUSD": {
+   "n_total": 51,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 27,
+   "spread_points_p50": 6.0,
+   "spread_points_p95": 6.0,
+   "latency_ms_p50": 49.5,
+   "latency_ms_p99": 89.3
+  },
+  "XAUUSD": {
+   "n_total": 51,
+   "n_valid_spread": 24,
+   "n_invalid_disclosed": 27,
+   "spread_points_p50": 23.0,
+   "spread_points_p95": 23.0,
+   "latency_ms_p50": 51.4,
+   "latency_ms_p99": 85.0
+  }
+ },
+ "latency_budget": {
+  "n": 302,
+  "rtt_p50_ms": 50.5,
+  "rtt_p99_ms": 96.6,
+  "rtt_max_ms": 192.5,
+  "bound_ms": 500,
+  "verdict": "WITHIN BUDGET (p99 < 500ms)"
+ },
+ "xe2_drift": {
+  "baseline_wd6": {
+   "XAUUSD_p50_pts": 15.0,
+   "snaps": 1283
+  },
+  "now": {
+   "XAUUSD_p50_pts": 23.0,
+   "snaps": null
+  },
+  "note": "2x drag cost model reruns use live p50 per symbol; drag report = model input refresh (no gate re-shop)"
+ },
+ "xe3_tca": {
+  "realized_fills": 0,
+  "disclosure": "demo 0 + rc=7 LOCKED => realized implementation shortfall UNDEFINED (no fills, honest); model-based per-symbol spread attribution above = the executable proxy; latency component from SYMBOLINFO RTT; NO synthetic fills fabricated",
+  "attribution": {
+   "AUDJPY": {
+    "spread_p50_pts": 44.0,
+    "spread_p95_pts": 47.4
+   },
+   "AUDUSD": {
+    "spread_p50_pts": 4.0,
+    "spread_p95_pts": 16.8
+   },
+   "CHFJPY": {
+    "spread_p50_pts": 11.0,
+    "spread_p95_pts": 153.0
+   },
+   "EURJPY": {
+    "spread_p50_pts": 6.0,
+    "spread_p95_pts": 34.0
+   },
+   "EURUSD": {
+    "spread_p50_pts": 4.0,
+    "spread_p95_pts": 8.8
+   },
+   "GBPUSD": {
+    "spread_p50_pts": 4.0,
+    "spread_p95_pts": 23.0
+   },
+   "NZDUSD": {
+    "spread_p50_pts": 5.0,
+    "spread_p95_pts": 34.8
+   },
+   "UNKNOWN": {
+    "spread_p50_pts": null,
+    "spread_p95_pts": null
+   },
+   "USDCAD": {
+    "spread_p50_pts": 5.0,
+    "spread_p95_pts": 61.0
+   },
+   "USDCHF": {
+    "spread_p50_pts": 5.0,
+    "spread_p95_pts": 72.0
+   },
+   "USDJPY": {
+    "spread_p50_pts": 6.5,
+    "spread_p95_pts": 73.0
+   },
+   "XAGUSD": {
+    "spread_p50_pts": 6.0,
+    "spread_p95_pts": 6.0
+   },
+   "XAUUSD": {
+    "spread_p50_pts": 23.0,
+    "spread_p95_pts": 23.0
+   }
+  }
+ },
+ "xe4_partial_fill_reject": {
+  "design": "LOCKED with EXECUTION-ALGO (R149): partial-fill estimator + reject/requote handling designed and unit-tested, execution path stays LOCKED until CONNECT LIVE",
+  "tests": "XI batch (property/fuzz) covers the estimator edges; no live order code exists"
+ }
+}
