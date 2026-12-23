@@ -292,7 +292,8 @@ def regime_corr(cache, regime_of_ts) -> dict:
         ts_arr, labels = regime_of_ts[anchor_sym]
         series = {}
         for cid, arrs in tracks.items():
-            allr = np.concatenate(arrs) if arrs else np.zeros((0, 4))
+            arrs2 = [a for a in arrs if a.ndim == 2 and a.shape[1] == 4]
+            allr = np.concatenate(arrs2) if arrs2 else np.zeros((0, 4))
             if allr.shape[0] < 30:
                 continue
             bucket = (allr[:, 0].astype(np.int64) // 3600)
@@ -304,23 +305,47 @@ def regime_corr(cache, regime_of_ts) -> dict:
         if len(cids) < 3:
             out[anchor] = {"note": "insufficient track series (<3)", "n_tracks": len(cids)}
             continue
-        # common hour buckets
-        common = sorted(set.intersection(*[set(series[c].keys()) for c in cids]))
+        # common hour buckets: majority-presence (>=30 of the tracks) instead of
+        # strict all-track intersection (which yielded 0 buckets; disclosed fix)
+        from collections import Counter
+        hour_count = Counter()
+        for c in cids:
+            for b in series[c]:
+                hour_count[b] += 1
+        min_tracks = min(30, len(cids))
+        common = sorted([b for b, cnt in hour_count.items() if cnt >= min_tracks])
         idx = np.searchsorted(ts_arr, np.array(common) * 3600, side="right") - 1
         ok = (idx >= 0)
         labs = labels[idx[ok]]
-        X = np.array([[series[c][b] for b in common] for c in cids]).T[ok]
+        X = np.array([[series[c].get(b, np.nan) for b in common]
+                      for c in cids]).T[ok]
         corr = {}
         for r in range(3):
             m = labs == r
-            if m.sum() < 30:
-                corr["r%d" % r] = {"n": int(m.sum()), "note": "insufficient"}
+            Xm = X[m]
+            n_t = Xm.shape[1]
+            cors = []
+            min_pairs = 30
+            for i in range(n_t):
+                xi = Xm[:, i]
+                for j in range(i + 1, n_t):
+                    xj = Xm[:, j]
+                    mask = ~np.isnan(xi) & ~np.isnan(xj)
+                    if mask.sum() < min_pairs:
+                        continue
+                    a, b = xi[mask], xj[mask]
+                    sa, sb = a.std(), b.std()
+                    if sa <= 0 or sb <= 0:
+                        continue
+                    cors.append(float(np.corrcoef(a, b)[0, 1]))
+            if len(cors) < 30:
+                corr["r%d" % r] = {"n_pairs": len(cors), "note": "insufficient"}
                 continue
-            C = np.corrcoef(X[m].T)
-            off = C[np.triu_indices_from(C, k=1)]
-            corr["r%d" % r] = {"n": int(m.sum()),
-                               "mean_abs_offdiag": round(float(np.nanmean(np.abs(off))), 4),
-                               "max_offdiag": round(float(np.nanmax(off)), 4)}
+            cors_abs = np.abs(cors)
+            corr["r%d" % r] = {"n_pairs": len(cors),
+                               "mean_abs_pair_corr": round(float(cors_abs.mean()), 4),
+                               "p90_abs_pair_corr": round(float(np.percentile(cors_abs, 90)), 4),
+                               "max_abs_pair_corr": round(float(cors_abs.max()), 4)}
         out[anchor] = {"n_tracks": len(cids), "regimes": corr}
     return out
 
