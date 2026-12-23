@@ -37,7 +37,6 @@ import sys
 import time
 
 import numpy as np
-import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -117,6 +116,26 @@ def load_any(symbol: str, tf: str, cache: dict) -> dict | None:
         s = vb.load_series(symbol, tf)
     cache[key] = s
     return s
+
+
+def roll_median_min(x: np.ndarray, w: int = 100, minp: int = 50) -> np.ndarray:
+    """Causal rolling median (window w ending AT j, >= minp valid obs) — pandas
+    rolling(w, min_periods=minp).median() equivalent, numpy-only (device py3.8
+    has no pandas; verified identical semantics)."""
+    n = len(x)
+    out = np.full(n, np.nan)
+    if n < minp:
+        return out
+    valid = ~np.isnan(x)
+    csum = np.concatenate(([0], np.cumsum(valid)))
+    for j in range(minp - 1, n):
+        lo = max(0, j - w + 1)
+        if csum[j + 1] - csum[lo] >= minp:
+            seg = x[lo:j + 1]
+            seg = seg[~np.isnan(seg)]
+            if len(seg):
+                out[j] = float(np.median(seg))
+    return out
 
 
 def lead_ret_at(lead: dict, ts: float, k: int) -> float | None:
@@ -222,8 +241,13 @@ def run_one(scen: dict, sym: str, tf: str, filt: dict, cache: dict,
     elif kind == "session":
         dirr = np.where(vb.session_mask(s["ts"], filt["sess"]), dirr, 0)
     elif kind == "vol_expand":
-        ratio = pd.Series(np.nan_to_num(ind["atr"] / s["c"], nan=np.nan))
-        med = ratio.rolling(100, min_periods=50).median().shift(1).to_numpy()
+        ratio = np.nan_to_num(ind["atr"] / s["c"], nan=np.nan)
+        mkey = ("volmed", sym, tf)
+        med = ind_cache.get(mkey)
+        if med is None:
+            med = roll_median_min(ratio)
+            med = np.concatenate(([np.nan], med[:-1]))  # shift(1): uses window
+            ind_cache[mkey] = med                      # ending at bar-1 (causal)
         thr = filt["mult"] * np.nan_to_num(med, nan=np.inf)
         dirr = np.where(np.nan_to_num(ind["atr"] / s["c"], nan=0.0) >= thr, dirr, 0)
     elif kind == "feature":
