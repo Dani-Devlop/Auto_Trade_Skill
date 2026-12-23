@@ -1,0 +1,88 @@
+{
+  "phase": "PHASE 3S (v45) SA1 COMPILE+DEPLOY",
+  "utc_generated": "2026-12-23T00:25:17Z",
+  "repo": "Dani-Devlop/Auto_Trade_Skill",
+  "provenance": {
+    "rule": "R104: EA built ONLY from repo-committed source; no third-party EA attached; source sha verified device==origin before compile",
+    "ea_commit": "c3bb9bc",
+    "vendor_commits": [
+      "1e2d30b (Socket/ZmqMsg/SocketOptions/Zmq patches)",
+      "823e51b (Z85 patch)",
+      "39e3109 (Zmq.mqh single-BOM encoding fix)"
+    ],
+    "ea_source_device": "/root/ats/mt5/ATS_Bridge.mq5",
+    "ea_source_sha256": "0dee83a1dcb5c7a98ed1659143c203031079a8aec4913232bd84b25bae53e5fb",
+    "ea_source_origin_match": true
+  },
+  "compile": {
+    "command": "wine metaeditor64.exe /portable /compile:MQL5\\Experts\\ATS_Bridge.mq5 /log:MQL5\\Experts\\ATS_Bridge_compile.log",
+    "env": "DISPLAY=:0 WINEPREFIX=/root/.wine WINEARCH=win64",
+    "mode": "foreground bounded (timeout 100s); detached launches flaked 2x with silent exit (no log) \u2014 disclosed deviation, bounded pid hygiene preserved",
+    "attempt_history": [
+      "attempt1 detached WITHOUT DISPLAY: silent exit, no log, no ex5 (root cause: wine GUI app needs X)",
+      "attempt2 detached WITH DISPLAY: log produced, 26 errors 2 warnings ALL inside image-native Include/Zmq/*.mqh (new MetaEditor char/uchar strictness), 0 errors in ATS_Bridge.mq5",
+      "attempt3 vendor-patch sequence deployed repo mt5/vendor/Zmq_patched_v45: 26 -> 8 (Z85.mqh discovered) -> 1 (Zmq.mqh UTF-8 BOM rejected, error 110 0xFEFF) -> 0 (original UTF-16LE encoding restored, single BOM)",
+      "FINAL: Result 0 errors, 0 warnings, 2135 ms elapsed, cpu=X64 Regular"
+    ],
+    "log_verdict": "0 errors, 0 warnings, 2135 ms elapsed",
+    "ex5": {
+      "path": "/root/Metatrader/MQL5/Experts/ATS_Bridge.ex5",
+      "size_bytes": 51338,
+      "sha256": "ef04b17ffba130b9367dcb6fd0d8baf477eb37bb55af8dc62291a2188ac728df"
+    }
+  },
+  "r105_hygiene": {
+    "pre_existing_metaeditor_orphans_killed": [
+      882,
+      2939
+    ],
+    "post_compile_proc_scan": "metaeditor pid TERM'd by exact pid after each run; final scan zero metaeditor processes remaining",
+    "no_editor_orphans": true
+  },
+  "r98_memory_ledger": {
+    "memory_before_first_compile": 782610432,
+    "memory_final_after_success": 673079296,
+    "oom_kill_before": 7,
+    "oom_kill_after": 7,
+    "note": "oom_kill constant 7 across the whole SA1 window; no OOM induced by compiles; LiveUpdate restart cycle observed 00:02-00:04Z (metatrader pid churn 2965->3237->3374, settled by 00:06Z, stable pid 3374 through SA1)"
+  },
+  "headers_replaced": {
+    "note": "image-native Include/Zmq patched per repo mt5/vendor/Zmq_patched_v45 (char->uchar type-level only: 9 import decls + 9 buffer decls; ABI-identical; originals backed up)",
+    "deployed_sha256": {
+      "Socket.mqh": "5991bac45b86373ac7e0bfc772690b67463ba801c7eff54082c7662cb9e80c28",
+      "ZmqMsg.mqh": "f4ab7849945e9dab428e414518d223231a2ba12cceb0da75249dfd28047fca8f",
+      "SocketOptions.mqh": "6057baefa08a3f9fb43a8ac67a7281b1f55d551045ffb9598eff1acf50abb78d",
+      "Zmq.mqh": "37d6e4e226247fdd65823c208359dd321e9d6c9492067dd010fadedfed160658",
+      "Z85.mqh": "ec733e3d055c23e0b7a280ba865a551e834e9e54a01b9982b8280d7ac62ea58f"
+    },
+    "backup_dir": "/root/Metatrader/MQL5/Include/Zmq_orig_backup_v45",
+    "reversible": true
+  },
+  "dll_provenance": {
+    "note": "image-native, present since image build (May 20 2025 mtimes), never downloaded at runtime",
+    "libzmq.dll": {
+      "path": "/root/Metatrader/MQL5/Libraries/libzmq.dll",
+      "size_bytes": 449536,
+      "sha256": "1ddbb1c390db6afc0e9dab99735ffa11444dba51e2d553a041c7c00692494170"
+    },
+    "libsodium.dll": {
+      "path": "/root/Metatrader/MQL5/Libraries/libsodium.dll",
+      "size_bytes": 401408,
+      "sha256": "648c35aba01dabab91cf4c85cdf008dc65b79c96682099534fa8662101526195"
+    }
+  },
+  "navigator": {
+    "ex5_in_experts_dir": true,
+    "status": "Navigator refresh + owner attach = SA2 (owner VNC step; terminal pid 3374 running)"
+  },
+  "port_15557": "NOT listening (no EA attached yet \u2014 expected pre-SA2)",
+  "invariants": {
+    "honest_zero_hist": 8125655,
+    "never_summed": true,
+    "fwd_demo": 0,
+    "pass_set": 0,
+    "rc7_locked": true,
+    "no_orders": true,
+    "no_scheduled_tasks": true
+  }
+}
