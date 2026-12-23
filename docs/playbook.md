@@ -580,3 +580,32 @@ path. Phase memory for future cycles:
 8. **Mirror of a mirror is not evidence**: gate/truth reads now use the LIVE journal
    (repo tree for shadow, state tree for counted cells), and the kill-switch reads
    BOTH shadow records and fires on the worse (conservative).
+
+## v22 (v47.1 cycle-1, 2026-12-23) — SUSTAIN + PRODUCTION + PORTFOLIO/RISK SCIENCE + RESEARCH EXPANSION
+1. **Sustain is a clock, not a hope (R108 works)**: the 24h leg crossed at first-real-signal+24h
+   with executor RUNNING verified at every poll; the >=100-signal leg (45/100) is a DIFFERENT bar —
+   never report the met leg as if both met.
+2. **Count-rule drift must be disclosed**: v46 counted "47" real signals (broader rule); strict
+   quotes_label==BROKER_DEMO_M1 count is 45 — same journal, two rules, disclose both.
+3. **Broker symbol absence is a scope fact, not an incident to paper over** (F10): BTCUSDT/
+   ETHUSDT/XRPUSDT fail SYMBOLINFO on the MT5 demo broker; NO_FILL_DATA drift 0.176->0.98 in the
+   last-50 skips (A4.2 FIRED) — the honest remediation is scope disclosure, never synthetic fills.
+4. **p_ruin models are not interchangeable** (F11): i.i.d. bootstrap p_ruin=0.0 vs prior
+   correlated-ruin MC 0.80-0.90 — disclose the model next to every p_ruin; the R112 unlock rule
+   still refuses on legs 2+3 (cluster n, 90d corr window untestable at 9.01d).
+5. **Diversification does not repair negative expectancy**: portfolio mean final return negative
+   across all weight sets; diversification claims stop at correlation/clusters.
+6. **Enqueue shortfall is a disclosure duty** (F12): mining N=1024 (prereg BEFORE run, 16 NEW
+   J-tags, zero collision) produced 9 BH-FDR survivors < target 10 — report "9, below target",
+   never pad.
+7. **Two-deploy bind keeps live deploys inert** (F13): AJ machinery deployed UNBOUND with no
+   scenarios_meta patch and no restart — composition unchanged 241; bind is a separate later
+   commit after verification (lesson-26 pattern repeated).
+8. **Load guard failing open is observable** (F14): host load 30+ deferred tg_daily/z8loop after
+   5 ticks while collector/executor/shadow kept running — R5/R116 behavior under real load.
+9. **Legacy credential-adjacent strings in historical evidence** (F9): 40x MT5 demo login +
+   2x owner chat id in committed evidence artifacts; do NOT scrub verbatim history — disclose,
+   cover the patterns in the scanner, and log the owner decision point.
+10. **Backups need absolute paths and a size sanity check**: the first backup tarball was 29
+    bytes (relative path from wrong cwd); the fixed tarball is 2.36MB/143 files — always verify
+    the artifact size after creation.
