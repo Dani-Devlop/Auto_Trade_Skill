@@ -8,7 +8,7 @@
  "cells": [
   {
    "id": "TRACKAQ-001",
-   "base_sid": "V10",
+   "base_sid": "V10-024378",
    "hour_band_utc": "11-15",
    "dow_class": "weekday",
    "definition": "entry-time filter: UTC hour-band x dow-class (seasonality, prereg WH5)",
@@ -28,5 +28,12 @@
  "caveats": [
   "single-survivor class: multiplicity context = 98 cells tested, 1 survivor - treated as exploratory-grade until forward accrual (R113 discipline)",
   "WC6 context disclosed verbatim (R125)"
- ]
+ ],
+ "spec_correction": {
+  "what": "base_sid was authored as truncated \"V10\"; corrected to \"V10-024378\" BEFORE bind",
+  "trace": "source_results data/battery/v49_wh_research_runs.json wh5 survivors[0]=\"SEAS-11_15-weekday-V10-024378\" (base registry of prereg WH5 = 7 V10 sids; only V10-024378 matches the survivor id)",
+  "impact": "provenance/executor base resolution ONLY; gates/stats/ord_rule/conventions UNTOUCHED",
+  "caught_by": "PHASE 3X-FULL (v50.1) XA1 pre-bind verification",
+  "old_sha16": "c0c05035a5248197"
+ }
 }
