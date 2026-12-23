@@ -1,0 +1,217 @@
+{
+ "schema": "v48-VE1-K1-mining-prereg",
+ "declared_utc": "2026-12-23T16:00:00Z",
+ "phase": "PHASE 3V (v48) VE1 MINING N=1000+ (owner word RESEARCH EXPANSION)",
+ "commit_before_run": true,
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-017900",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567",
+  "V10-017311",
+  "V10-019282",
+  "V10-019283",
+  "V10-019305",
+  "V10-019306",
+  "V10-022785",
+  "V10-019311",
+  "V10-022790",
+  "V10-022791"
+ ],
+ "bases_note": "SAME 16 registry bases as the v47.1 J1 grid (mechanical reuse of the committed base list; no base re-selection); base OOS rows are NOT fresh OOS (carried disclosure)",
+ "families_fixed_order": [
+  {
+   "tag": "KA",
+   "ks": [
+    "e100_far_dn",
+    "e100_dn",
+    "e100_up",
+    "e100_far_up"
+   ],
+   "desc": "distance from e100 in ATR units (no prior family used the e100 span; JE was e200)"
+  },
+  {
+   "tag": "KB",
+   "ks": [
+    "stack_bull",
+    "stack_bear",
+    "mixed_up",
+    "mixed_dn"
+   ],
+   "desc": "3-way e8/e21/e100 stack ordering (prior ema-alignment families were pairwise booleans)"
+  },
+  {
+   "tag": "KC",
+   "ks": [
+    "rising_up",
+    "rising_dn",
+    "falling_up",
+    "falling_dn"
+   ],
+   "desc": "adx14 3-bar slope x trade-side interaction (prior adx: level bands TV/RU, slope UE, mean-cross UQ; slope x SIDE is new; side-conditioned BY DESIGN, disclosed)"
+  },
+  {
+   "tag": "KD",
+   "ks": [
+    "or_above",
+    "or_below",
+    "or_in_top",
+    "or_in_bot"
+   ],
+   "desc": "UTC opening-range (first 4 completed h1 bars) position (prior session families JL/TR/RS/SE/SY used hour marks/bands, not OR position)"
+  },
+  {
+   "tag": "KE",
+   "ks": [
+    "pB_fresh_up",
+    "pB_old_up",
+    "pB_fresh_dn",
+    "pB_old_dn"
+   ],
+   "desc": "bollinger %B bars-since-0.5-cross duration (prior %B: level buckets JK, position TE, slope US)"
+  },
+  {
+   "tag": "KF",
+   "ks": [
+    "rsip_lo",
+    "rsip_mlo",
+    "rsip_mhi",
+    "rsip_hi"
+   ],
+   "desc": "rsi14 position within its own trailing-200 min/max range (prior rsi: level bands RG/SD, slope TA, persistence JJ, sma-cross UC)"
+  },
+  {
+   "tag": "KG",
+   "ks": [
+    "macd_up_big",
+    "macd_up",
+    "macd_dn",
+    "macd_dn_big"
+   ],
+   "desc": "macd LINE 3-bar slope in ATR units (prior macd: line sign/cross TD, hist persistence JF, hist slope RY, accel UJ, h4 cross TQ)"
+  },
+  {
+   "tag": "KH",
+   "ks": [
+    "atr_h_hot",
+    "atr_h_warm",
+    "atr_h_cool",
+    "atr_h_dead"
+   ],
+   "desc": "cross-TF atr14 ratio h1 / last-completed-d1 (prior ratios: JD std20/100 same-TF, UL atr14/atr100 same-TF)"
+  },
+  {
+   "tag": "KI",
+   "ks": [
+    "clv_steep_up",
+    "clv_up",
+    "clv_dn",
+    "clv_steep_dn"
+   ],
+   "desc": "own-bar close-location 3-bar slope (JB was clv LEVEL single-bar; UD was 14-bar range-position slope)"
+  },
+  {
+   "tag": "KJ",
+   "ks": [
+    "ext_at_hi",
+    "ext_at_lo",
+    "ext_mid",
+    "ext_between"
+   ],
+   "desc": "120-bar (5-day) rolling extreme distance, 4-state (SS was <=0.25 ATR 2-state proximity; TN was 47-bar breakout-beyond)"
+  },
+  {
+   "tag": "KK",
+   "ks": [
+    "e100_steep_up",
+    "e100_up",
+    "e100_dn",
+    "e100_steep_dn"
+   ],
+   "desc": "e100 5-bar slope in ATR units (e100 span new; e50 slopes JN/TB, d1 e200 slope TP)"
+  },
+  {
+   "tag": "KL",
+   "ks": [
+    "asia_up",
+    "asia_dn",
+    "west_up",
+    "west_dn"
+   ],
+   "desc": "hour-band (UTC 0-7 Asia / 12-21 West) x 1h return sign interaction (session families used bands alone; JG was ema-spread x direction)"
+  },
+  {
+   "tag": "KM",
+   "ks": [
+    "rng_q1",
+    "rng_q2",
+    "rng_q3",
+    "rng_q4"
+   ],
+   "desc": "last-completed d1 bar range RANK quartile among trailing 20 (RD was atr LEVEL pctile; range RANK quartiles are new)"
+  },
+  {
+   "tag": "KN",
+   "ks": [
+    "touch_0",
+    "touch_1",
+    "touch_2",
+    "touch_3p"
+   ],
+   "desc": "count of rolling-24-bar channel touches (high/low equality by bar) in last 6 bars (prior band-touch families were single-bar booleans)"
+  },
+  {
+   "tag": "KO",
+   "ks": [
+    "gap_up_fill",
+    "gap_up_open",
+    "gap_dn_fill",
+    "gap_dn_open"
+   ],
+   "desc": "gap-FILL state: completed d1 gap direction x whether h1 price has crossed back through prior close (TT was d1 gap ATR with/against side; fill-state semantics new)"
+  },
+  {
+   "tag": "KP",
+   "ks": [
+    "rsi50_fresh_up",
+    "rsi50_old_up",
+    "rsi50_fresh_dn",
+    "rsi50_old_dn"
+   ],
+   "desc": "bars since rsi14 crossed 50 (duration; UC was rsi-vs-sma state, JJ was OB/OS persistence)"
+  }
+ ],
+ "n_declared": 1024,
+ "n_note": "16 bases x 16 NEW tags x 4 ks = 1024; mechanical enumeration order (bases prereg order x families fixed order x ks); NO selection either direction",
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 + 3L IE3 + 3M IA1 identity asserted at run time, R10)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1,
+  "is_fraction": 0.75
+ },
+ "data_scope": "repo data/historical h1/h4/d1 via vb.load_series (real exchange/collector data, 2024-01-01..2025-12-31 window as present); sandbox-side compute per R101",
+ "computability": "all 16 families use own h1/d1 OHLC + atr14/adx14/rsi14 + inline deterministic ema(8/21/100)/macd(12,26) \u2014 ALL device-computable from bridge M1 aggregates (R45); metals volume ABSENT; no funding/OBI/taker anywhere",
+ "honesty": {
+  "enqueue_rule": "survivors => Track AK spec staging INERT ONLY (single source of truth spec file; executor machinery NOT patched this cycle); binding requires owner word (lesson-26 two-deploy precedent; v48 VA0 AJ BIND precedent)",
+  "no_counters_touched": true,
+  "no_orders": true,
+  "caveats": [
+   "2024-25 historical regime concentration (carried)",
+   "base OOS rows are NOT fresh out-of-sample (carried)",
+   "KC is side-conditioned by construction (disclosed)",
+   "KL/KO return False outside defined bands (row dropped, disclosed)"
+  ]
+ }
+}
