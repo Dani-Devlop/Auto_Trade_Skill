@@ -1,0 +1,58 @@
+{
+ "schema": "v49.1-rubric",
+ "generated_utc": "2026-12-23T19:02:48Z",
+ "base": "v48 score 90.6 (evidence-backed incl. -0.5 VE2 penalty)",
+ "deltas": [
+  {
+   "cat": "binding",
+   "delta": 0.3,
+   "evidence": "WA0 AK BIND 29 cells (composition 250->279 verbatim; lesson-26 UNBOUND->BOUND pin; counters monotonic; R121/R133 invariants held)"
+  },
+  {
+   "cat": "science",
+   "delta": 0.3,
+   "evidence": "WC1-WC6 overfitting defense ADDED with honest FAILs (SPA consistent 1.0 both universes; DSR dual-variant disclosed; replay parity 0/2048) + WH1 VE2 closure honest zero + WH8 confirmatory REJECT H0 (single test R113)"
+  },
+  {
+   "cat": "engineering",
+   "delta": 0.3,
+   "evidence": "tests 617->640/0 canonical (WD5+WE1-4+WH pins; AK parity pins; 10 composition pins moved WITH owner-word evidence); WH2 prereg v1 collision-abort + v2 omission-abort demonstrate mechanical guards"
+  },
+  {
+   "cat": "data",
+   "delta": 0.2,
+   "evidence": "WI1-WI5: 678k rows audited 0 NaN/bad; env manifest + seeds registry; rebuild determinism proven (double-rebuild identical; rng(7) parity); lineage ledger"
+  },
+  {
+   "cat": "governance_ops",
+   "delta": 0.2,
+   "evidence": "WK1 19-track inventory + independent-validation separation; WM SLOs/incident matrix; WN readiness locked; WL owner manual + failure atlas"
+  },
+  {
+   "cat": "honesty_carry",
+   "delta": 0.1,
+   "evidence": "portfolio REFUSE stands (leg3 twins rho 1.0); shadow P&L negative disclosed; first-confirm NOT MET stated verbatim; sustain-100 pending disclosed (no credit)"
+  },
+  {
+   "cat": "honesty_resolution",
+   "delta": 0.5,
+   "evidence": "v48 VE2 -0.5 penalty RESOLVED: WH1 proper re-run (prereg commit 77fe2c8 BEFORE run) yields honest ZERO \u2014 R134 closure; the voided survivors did not reproduce"
+  },
+  {
+   "cat": "honesty_penalty",
+   "delta": -0.5,
+   "evidence": "NEW defect this cycle: df97791 shipped the pre-fix AK parity test (local-only fix never reached the device) \u2014 caught by the WO1 full-suite run, disclosed verbatim, fixed 4142d9f; also disclosed: device OOM on first WF attempt (R101 corrected to sandbox streaming)"
+  }
+ ],
+ "score": 92.0,
+ "band_note": "v48 90.6 -> v49.1 92.0 (band exceeded; R89 no-inflation: NO alpha credit for any class \u2014 pass-set=0, AJ/AK/AO n=0 forward; no credit for sustain-100 pending; all deltas evidence-linked to committed artifacts)",
+ "negatives_disclosed": [
+  "WC6 defense FAILs (AJ/AK)",
+  "df97791 shipped-broken-test defect",
+  "device OOM (WF first attempt)",
+  "AJ/AK forward n=0",
+  "sustain-100 pending (87/100 at last poll)",
+  "cgroup memory 94% budget mid-cycle at 279 scenarios",
+  "WH2 prereg v1/v2 pre-run aborts (guards worked; disclosed)"
+ ]
+}
