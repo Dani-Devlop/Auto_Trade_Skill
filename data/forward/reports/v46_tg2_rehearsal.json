@@ -1,0 +1,28 @@
+{
+ "switch_state": "LOCKED",
+ "locked_rc_invariant": true,
+ "mock_cases": {
+  "locked_gate": {
+   "rc": 7,
+   "why": "pass_set=0",
+   "rc_is_7": true
+  },
+  "bridge_zero_orders_under_lock": {
+   "calls": 0,
+   "structural": true
+  },
+  "rehearsal_one_order": {
+   "orders_sent": 1,
+   "mock": true
+  },
+  "halt_flatten": {
+   "halted": true,
+   "positions_after": {}
+  },
+  "journal_events": 2,
+  "invariant": "LOCK rc=7; place_order calls under lock = 0; rehearsal orders = 1 (MOCK)"
+ },
+ "_schema": "v46-TG2-demo-activation-MOCK-rehearsal",
+ "_owner_words": "DEMO ACTIVATION READINESS (PHASE 3T (v46) 2026-12-23 verbatim); locked; prove with MOCK rehearsal; rc=7; never real order until AUTONOMOUS DEMO (R109)",
+ "_tool": "scripts/v43_demo_activation.py (LOCK rc=7 package)"
+}

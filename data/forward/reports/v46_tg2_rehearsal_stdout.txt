@@ -1,0 +1,25 @@
+{
+ "switch_state": "LOCKED",
+ "locked_rc_invariant": true,
+ "mock_cases": {
+  "locked_gate": {
+   "rc": 7,
+   "why": "pass_set=0",
+   "rc_is_7": true
+  },
+  "bridge_zero_orders_under_lock": {
+   "calls": 0,
+   "structural": true
+  },
+  "rehearsal_one_order": {
+   "orders_sent": 1,
+   "mock": true
+  },
+  "halt_flatten": {
+   "halted": true,
+   "positions_after": {}
+  },
+  "journal_events": 2,
+  "invariant": "LOCK rc=7; place_order calls under lock = 0; rehearsal orders = 1 (MOCK)"
+ }
+}
