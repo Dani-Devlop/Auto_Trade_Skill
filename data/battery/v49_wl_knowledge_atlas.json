@@ -1,0 +1,1182 @@
+{
+ "schema": "v49.1-WL-KNOWLEDGE-ATLAS",
+ "generated_utc": "2026-12-23T18:50:16Z",
+ "wl1_failure_atlas": {
+  "honest_zeros_catalog": [
+   {
+    "event": "microstructure grids",
+    "detail": "4 consecutive cycles 0/288 (cum 1,008+ micro variants, 2 enqueued lifetime) \u2014 no feeds (R45)",
+    "ref": "v39 ID + v48 VE3"
+   },
+   {
+    "event": "WH1 VE2 re-run",
+    "detail": "0/96 (v48 voided 4 survivors did NOT reproduce under commit-before-run)",
+    "ref": "v49.1 WH1"
+   },
+   {
+    "event": "WH3 regime-2",
+    "detail": "0/96",
+    "ref": "v49.1 WH3"
+   },
+   {
+    "event": "WH4 micro",
+    "detail": "0 (no feeds, R45)",
+    "ref": "v49.1 WH4"
+   },
+   {
+    "event": "WH6 meta-label",
+    "detail": "AUC 0.4921 (~coin flip) on n=301 \u2014 no discriminative power",
+    "ref": "v49.1 WH6"
+   },
+   {
+    "event": "VE4 meta-label (v48)",
+    "detail": "n=19<50 honest zero",
+    "ref": "v48"
+   },
+   {
+    "event": "VE5 confirmatory (v48)",
+    "detail": "FAIL TO REJECT (perm_p 0.9222)",
+    "ref": "v48"
+   },
+   {
+    "event": "WC6 overfitting defense",
+    "detail": "AJ FAIL + AK FAIL (SPA consistent 1.0 both; DSR AK edge negative) \u2014 selection classes do NOT clear the full defense",
+    "ref": "v49.1 WC"
+   },
+   {
+    "event": "R112 portfolio unlock",
+    "detail": "REFUSE (leg3 max-rho 1.0 twins; v48 all legs fail)",
+    "ref": "v49.1 WG4"
+   }
+  ],
+  "retired": [
+   {
+    "cell": "Track B pool (14 cells)",
+    "reason": "owner word RETIRE (v38)",
+    "frozen_n": 35
+   },
+   {
+    "cell": "V10-019296",
+    "reason": "DD-breach 48.29% at n=51 (v39.1 rule, R99)",
+    "frozen_n": 51
+   },
+   {
+    "cell": "V10-022762",
+    "reason": "DD-breach 72.38% at n=44 (v39.1 rule, R99)",
+    "frozen_n": 44
+   },
+   {
+    "cell": "TRACKK-001-ML-SHORT-XAUUSD",
+    "reason": "DD-breach 16.87% at n=68 (owner runbook RB-4, R107)",
+    "frozen_n": 68
+   },
+   {
+    "pending": "V10-017853 (A)",
+    "reason": "PRESTAGED-REJECT at n>=30 (dd 28.25>15) \u2014 fires ~2026-12-28 (R50 no pre-apply)"
+   }
+  ],
+  "resurrection_policy": "NO resurrection without a NEW prereg committed BEFORE run + owner word (R140)"
+ },
+ "wl2_knowledge_taxonomy": {
+  "anchors_total": 42,
+  "taxonomy": "42 books/papers -> price-action primitives (Brooks/Volman/Beggs) + profile (Dalton) + VPA (Coulling/Wyckoff) + quant/mechanical (Chan/Carver/Moskowitz/Moreira/Bailey) -> registry primitives -> mining families (J/K/O grids + meta-labels + regime + lead-lag + seasonality)",
+  "n_primitives": 55,
+  "primitives": [
+   "atr_trail_trend",
+   "belt_hold",
+   "breakout_donchian",
+   "breakout_pullback",
+   "climax_fade",
+   "divergence",
+   "donchian_adapt",
+   "double_bb",
+   "double_extreme",
+   "ewmac_set",
+   "failure_fade",
+   "filter_rule",
+   "fvg_retrace",
+   "gap_go",
+   "impulse_pullback",
+   "inside_bar_break",
+   "kalman_pairs",
+   "kama_er",
+   "ma_cross",
+   "ma_cross_50_200",
+   "ma_gap_test",
+   "nhnl_bounce",
+   "nr_breakout",
+   "ob_retest",
+   "open_drive",
+   "orb_session",
+   "osc_fade",
+   "overnight_split",
+   "perfect_order",
+   "profile_balance_break",
+   "profile_extreme_fade",
+   "pullback_ma",
+   "range_fade",
+   "round_number",
+   "round_number_fade",
+   "rsi_extreme",
+   "seasonal_month",
+   "second_entry",
+   "session_momentum",
+   "shadow_tail",
+   "spike_channel",
+   "squeeze_break",
+   "sr_test_hold",
+   "supertrend",
+   "sweep_reclaim",
+   "trend_3rules",
+   "triple_screen",
+   "tsmom_daily",
+   "value_zone",
+   "vol_breakout_lowvol",
+   "vol_regime_hold",
+   "vpa_climax",
+   "vpa_no_supply",
+   "wedge_reversal",
+   "zscore_mr"
+  ]
+ },
+ "wl3_strategy_encyclopedia": [
+  {
+   "primitive": "atr_trail_trend",
+   "n_registry_variants": 12,
+   "example_params": {
+    "trend_ema": 50,
+    "atr_n": 14,
+    "mult": 2.5,
+    "stop": "atr_trail",
+    "tp_r": 0,
+    "trail": true,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "carver_leveraged",
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "belt_hold",
+   "n_registry_variants": 4,
+   "example_params": {
+    "body_pct": 0.7,
+    "sr_swing_n": 10,
+    "stop": "bar_extreme",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_trends",
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "breakout_donchian",
+   "n_registry_variants": 8,
+   "example_params": {
+    "n_break": 5,
+    "trend_ema": 50,
+    "stop": "opposite_channel",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_machine",
+    "trend_following canon"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "breakout_pullback",
+   "n_registry_variants": 8,
+   "example_params": {
+    "n_break": 20,
+    "retest_bars": 12,
+    "stop": "level",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_trends",
+    "beggs_ytc"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "climax_fade",
+   "n_registry_variants": 8,
+   "example_params": {
+    "bars_n": 4,
+    "atr_mult": 1.8,
+    "close_locus": 0.25,
+    "second_entry": true,
+    "stop": "climax_extreme",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_reversals",
+    "wyckoff_sitr"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "divergence",
+   "n_registry_variants": 4,
+   "example_params": {
+    "osc_n": 14,
+    "lookback": 30,
+    "stop": "atr_1.5",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_reversals",
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "donchian_adapt",
+   "n_registry_variants": 12,
+   "example_params": {
+    "n_break": 55,
+    "exit_n": 20,
+    "stop": "exit_channel",
+    "tp_r": 0,
+    "trail": true,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_machine",
+    "carver_leveraged"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "double_bb",
+   "n_registry_variants": 8,
+   "example_params": {
+    "bb_n": 20,
+    "k1": 2.0,
+    "k2": 3.0,
+    "mode": "fade",
+    "stop": "outer_band",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_ranges",
+    "volman_upa"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "double_extreme",
+   "n_registry_variants": 8,
+   "example_params": {
+    "tol_atr": 0.5,
+    "stop": "second_extreme",
+    "tp_r": 2.0,
+    "layers": 1,
+    "flag_pullback": true
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_reversals",
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "ewmac_set",
+   "n_registry_variants": 12,
+   "example_params": {
+    "horizons": [
+     8,
+     16,
+     32,
+     64
+    ],
+    "vol_n": 32,
+    "stop": "atr_trail_2",
+    "tp_r": 0,
+    "trail": true,
+    "layers": 1,
+    "forecast_scaled": true
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "carver_leveraged",
+    "moskowitz_tsmom"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "failure_fade",
+   "n_registry_variants": 8,
+   "example_params": {
+    "range_n": 20,
+    "stop": "failure_extreme",
+    "tp_r": 1.8,
+    "layers": 1,
+    "pattern": "hs"
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_reversals",
+    "beggs_ytc"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "filter_rule",
+   "n_registry_variants": 6,
+   "example_params": {
+    "pct": 0.05,
+    "lookback": 20,
+    "stop": "atr_2",
+    "tp_r": 3.0,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "fvg_retrace",
+   "n_registry_variants": 4,
+   "example_params": {
+    "displacement_atr": 1.5,
+    "max_wait": 40,
+    "stop": "fvg_far",
+    "tp_r": 1.5,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "volman_fpas",
+    "brooks_ranges"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "gap_go",
+   "n_registry_variants": 8,
+   "example_params": {
+    "gap_atr": 0.5,
+    "stop": "gap_fill",
+    "tp_r": 2.0,
+    "eod_exit": true,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "brooks_trends",
+    "dalton_mom"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "impulse_pullback",
+   "n_registry_variants": 8,
+   "example_params": {
+    "impulse_atr": 2.0,
+    "stop": "impulse_origin",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_trends",
+    "beggs_ytc"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "inside_bar_break",
+   "n_registry_variants": 8,
+   "example_params": {
+    "trend_ema": 0,
+    "stop": "mother_bar",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "volman_upa",
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "kalman_pairs",
+   "n_registry_variants": 4,
+   "example_params": {
+    "pair": "EURUSD/GBPUSD",
+    "halflife": 20,
+    "z_entry": 2.0,
+    "z_exit": 0.5,
+    "stop": "z_3.5",
+    "tp_r": 0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "chan_machine"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "kama_er",
+   "n_registry_variants": 6,
+   "example_params": {
+    "n": 10,
+    "fast": 2,
+    "slow": 30,
+    "stop": "atr_2",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_machine",
+    "carver_leveraged"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "ma_cross",
+   "n_registry_variants": 12,
+   "example_params": {
+    "fast": 16,
+    "slow": 64,
+    "stop": "atr_2",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_quantitative",
+    "carver_leveraged"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "ma_cross_50_200",
+   "n_registry_variants": 12,
+   "example_params": {
+    "fast": 50,
+    "slow": 200,
+    "stop": "atr_3",
+    "tp_r": 3.0,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "ma_gap_test",
+   "n_registry_variants": 12,
+   "example_params": {
+    "trend_ema": 20,
+    "gap_atr": 0.5,
+    "stop": "ma_touch_bar_low",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "nhnl_bounce",
+   "n_registry_variants": 4,
+   "example_params": {
+    "nhnl_n": 20,
+    "stop": "swing_low",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_trends"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "nr_breakout",
+   "n_registry_variants": 4,
+   "example_params": {
+    "nr_n": 7,
+    "stop": "nr_bar",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "volman_fpas",
+    "toby_crabel canon"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "ob_retest",
+   "n_registry_variants": 4,
+   "example_params": {
+    "displacement_atr": 1.2,
+    "max_wait": 48,
+    "stop": "ob_far",
+    "tp_r": 1.5,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_ranges",
+    "volman_fpas"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "open_drive",
+   "n_registry_variants": 12,
+   "example_params": {
+    "first_bar": true,
+    "drive_atr": 0.8,
+    "stop": "open",
+    "tp_r": 2.0,
+    "eod_exit": true,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "dalton_mom",
+    "brooks_trends"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "orb_session",
+   "n_registry_variants": 8,
+   "example_params": {
+    "range_min": 30,
+    "buffer_atr": 0.2,
+    "stop": "range_opposite",
+    "tp_r": 2.0,
+    "layers": 1,
+    "mode": "reversal"
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "toby_crabel canon",
+    "beggs_ytc"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "osc_fade",
+   "n_registry_variants": 8,
+   "example_params": {
+    "rsi_n": 14,
+    "buy": 30,
+    "sell": 70,
+    "range_adx_max": 25,
+    "stop": "atr_2",
+    "tp_r": 1.5,
+    "layers": 1,
+    "regime_gate": true
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_ranges",
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "overnight_split",
+   "n_registry_variants": 8,
+   "example_params": {
+    "session": "overnight",
+    "stop": "day_extreme",
+    "tp_r": 0,
+    "eod_exit": true,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "perfect_order",
+   "n_registry_variants": 12,
+   "example_params": {
+    "mas": [
+     20,
+     50,
+     150
+    ],
+    "stop": "atr_2",
+    "tp_r": 3.0,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "brooks_trends"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "profile_balance_break",
+   "n_registry_variants": 8,
+   "example_params": {
+    "range_n": 20,
+    "pctile": 90,
+    "stop": "balance_edge",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "dalton_mom",
+    "dalton_mip"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "profile_extreme_fade",
+   "n_registry_variants": 8,
+   "example_params": {
+    "range_n": 20,
+    "pctile": 90,
+    "stop": "profile_extreme",
+    "tp_r": 1.5,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "dalton_mip",
+    "dalton_mom"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "pullback_ma",
+   "n_registry_variants": 8,
+   "example_params": {
+    "trend_ema": 20,
+    "pullback_atr": 1.0,
+    "stop": "signal_bar_extreme",
+    "tp_r": 2.0,
+    "layers": 1,
+    "flip": true
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_trends",
+    "beggs_ytc",
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "range_fade",
+   "n_registry_variants": 8,
+   "example_params": {
+    "range_n": 20,
+    "edge_atr": 0.5,
+    "stop": "range_edge_break",
+    "tp_r": 1.5,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_ranges",
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "round_number",
+   "n_registry_variants": 8,
+   "example_params": {
+    "mode": "breakout",
+    "grid": 0.01,
+    "stop": "level",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "naked_forex",
+    "beggs_ytc"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "round_number_fade",
+   "n_registry_variants": 4,
+   "example_params": {
+    "mode": "fade",
+    "grid": 0.01,
+    "stop": "level_break",
+    "tp_r": 1.5,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "rsi_extreme",
+   "n_registry_variants": 4,
+   "example_params": {
+    "rsi_n": 14,
+    "buy": 30,
+    "sell": 70,
+    "trend_ema": 200,
+    "stop": "atr_2",
+    "tp_r": 1.5,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "naked_forex",
+    "oscillator canon"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "seasonal_month",
+   "n_registry_variants": 4,
+   "example_params": {
+    "mode": "best_months",
+    "stop": "atr_3",
+    "tp_r": 0,
+    "trail": true,
+    "layers": 1
+   },
+   "example_exit_family": "R4",
+   "book_anchors": [
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "second_entry",
+   "n_registry_variants": 8,
+   "example_params": {
+    "trend_ema": 20,
+    "attempts": 2,
+    "stop": "signal_bar_extreme",
+    "tp_r": 2.0,
+    "invalidation": "trend EMA flip or stop",
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_reversals",
+    "beggs_ytc"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "session_momentum",
+   "n_registry_variants": 8,
+   "example_params": {
+    "first_hours": 1,
+    "hold_hours": 7,
+    "min_ret_atr": 0.3,
+    "stop": "open",
+    "tp_r": 0,
+    "eod_exit": true,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "beggs_ytc",
+    "dalton_mom"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "shadow_tail",
+   "n_registry_variants": 8,
+   "example_params": {
+    "body_pct": 0.35,
+    "sr_swing_n": 10,
+    "stop": "tail_extreme",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "volman_upa"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "spike_channel",
+   "n_registry_variants": 6,
+   "example_params": {
+    "spike_atr": 2.0,
+    "stop": "channel_low",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "brooks_trends",
+    "brooks_reversals"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "squeeze_break",
+   "n_registry_variants": 8,
+   "example_params": {
+    "bb_n": 20,
+    "bb_k": 2.0,
+    "pctile": 25,
+    "stop": "opposite_bb",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "toby_crabel canon",
+    "volman_upa",
+    "carver_leveraged"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "sr_test_hold",
+   "n_registry_variants": 8,
+   "example_params": {
+    "swing_n": 10,
+    "tol_atr": 0.4,
+    "stop": "swing_extreme",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_ranges",
+    "naked_forex"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "supertrend",
+   "n_registry_variants": 6,
+   "example_params": {
+    "atr_n": 10,
+    "mult": 3.0,
+    "stop": "st_line",
+    "tp_r": 0,
+    "trail": true,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_machine"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "sweep_reclaim",
+   "n_registry_variants": 8,
+   "example_params": {
+    "swing_n": 10,
+    "buffer_atr": 0.1,
+    "stop": "sweep_extreme",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "wyckoff_sitr",
+    "brooks_reversals"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "trend_3rules",
+   "n_registry_variants": 12,
+   "example_params": {
+    "ma_n": 50,
+    "hh_n": 20,
+    "stop": "atr_2",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "chan_quantitative",
+    "carver_leveraged"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "triple_screen",
+   "n_registry_variants": 12,
+   "example_params": {
+    "weekly_ema": 30,
+    "daily_stoch_n": 14,
+    "trigger": "h1",
+    "stop": "atr_1.5",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "elder_triple_screen canon",
+    "chan_quantitative"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "tsmom_daily",
+   "n_registry_variants": 8,
+   "example_params": {
+    "lookback_days": 252,
+    "skip_days": 21,
+    "horizon_cap": 252,
+    "stop": "atr_3",
+    "tp_r": 0,
+    "trail": true,
+    "layers": 1
+   },
+   "example_exit_family": "R4",
+   "book_anchors": [
+    "moskowitz_tsmom"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "value_zone",
+   "n_registry_variants": 4,
+   "example_params": {
+    "ema_n": 20,
+    "band_atr": 1.0,
+    "stop": "zone_far",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "dalton_mom"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "vol_breakout_lowvol",
+   "n_registry_variants": 4,
+   "example_params": {
+    "range_n": 20,
+    "vol_pctile": 30,
+    "stop": "range_edge",
+    "tp_r": 2.5,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "moreira_vol",
+    "toby_crabel canon"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "vol_regime_hold",
+   "n_registry_variants": 12,
+   "example_params": {
+    "vol_n": 20,
+    "vol_pctile": 60,
+    "stop": "vol_flip",
+    "tp_r": 0,
+    "trail": true,
+    "layers": 1
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "moreira_vol",
+    "carver_leveraged"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "vpa_climax",
+   "n_registry_variants": 12,
+   "example_params": {
+    "vol_ma_n": 20,
+    "vol_mult": 2.0,
+    "wide_atr": 1.8,
+    "stop": "climax_bar",
+    "tp_r": 2.0,
+    "layers": 1,
+    "mode": "upthrust"
+   },
+   "example_exit_family": "R3",
+   "book_anchors": [
+    "coulling_vpa",
+    "wyckoff_sitr"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "vpa_no_supply",
+   "n_registry_variants": 8,
+   "example_params": {
+    "trend_ema": 50,
+    "vol_ma_n": 20,
+    "narrow_atr": 0.7,
+    "stop": "signal_low",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "coulling_vpa",
+    "wyckoff_sitr"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "wedge_reversal",
+   "n_registry_variants": 4,
+   "example_params": {
+    "pushes": 3,
+    "stop": "push_extreme",
+    "tp_r": 2.0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "brooks_reversals"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  },
+  {
+   "primitive": "zscore_mr",
+   "n_registry_variants": 8,
+   "example_params": {
+    "z_n": 30,
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "stop": "z_3.5",
+    "tp_r": 0,
+    "layers": 1
+   },
+   "example_exit_family": "R2",
+   "book_anchors": [
+    "chan_quantitative",
+    "mean-reversion canon"
+   ],
+   "rationale": "price-action/quant primitive from the 42-anchor learning corpus, mechanized with frozen params + exit families (see Learning4BookBeforeBackTest.md anchors)"
+  }
+ ],
+ "wl5_edge_attribution": [
+  {
+   "class": "A/E/C (registry originals)",
+   "source": "v10 battery registry (Phase-2 42-anchor corpus)",
+   "prereg": "2I-v14 era",
+   "status": "A 21/3/0 (A-017853 reject-pending); E 10; C 16 active + 2 retired"
+  },
+  {
+   "class": "F (5 cells)",
+   "source": "v28 mining (trackF_v28)",
+   "prereg": "v28 era",
+   "status": "bound 2026-12-17; n=14 total"
+  },
+  {
+   "class": "G (2 cells)",
+   "source": "meta-label mining v32 (H3 owner word)",
+   "prereg": "v32",
+   "status": "bound; n=9"
+  },
+  {
+   "class": "K (2 cells)",
+   "source": "meta-label variants v34 (Z2 owner word)",
+   "prereg": "v34",
+   "status": "K-001 RETIRED dd16.87; K-002 n=9"
+  },
+  {
+   "class": "H34 (1 cell)",
+   "source": "regime divergence refinement v34",
+   "prereg": "v34",
+   "status": "bound; n=9"
+  },
+  {
+   "class": "L2/M/N (3 cells)",
+   "source": "HTF-align / range-ADX / COT-gate variants v35/v36 (owner conditional)",
+   "prereg": "v35/v36",
+   "status": "bound; n=0"
+  },
+  {
+   "class": "P/R (2 cells)",
+   "source": "lead-lag h1 24h-return filters v39 (AE4 NEW-FEATURE MINING)",
+   "prereg": "v39_mining_prereg sha16 ab061ba...",
+   "status": "bound; n=0"
+  },
+  {
+   "class": "AJ (9 cells)",
+   "source": "J-series grid mining N=1024 (v47.1 UG1)",
+   "prereg": "ca2a6bff4eb5a59b commit e70649a BEFORE run",
+   "status": "bound 2026-12-23; WC6 FAIL (SPA); WH8 confirmatory REJECT H0 on AK-008 class sibling"
+  },
+  {
+   "class": "AK (29 cells)",
+   "source": "K-series grid mining N=1024 (v48 VE1)",
+   "prereg": "23f43a0aa70454d3 commit 98da4f5 BEFORE run",
+   "status": "bound 2026-12-23T17:24:11Z; WC6 FAIL (SPA); WH8 REJECT H0 (AK-008)"
+  },
+  {
+   "class": "AO (19 cells)",
+   "source": "O-series grid mining N=1024 (v49.1 WH2)",
+   "prereg": "cb66f2894ea04ad8 commit 7313d2c BEFORE run",
+   "status": "STAGED INERT UNBOUND"
+  },
+  {
+   "class": "AP (5 cells)",
+   "source": "WH7 validated-only ensembles (DERIVATIVE of AK)",
+   "prereg": "8ecb870",
+   "status": "STAGED INERT UNBOUND"
+  },
+  {
+   "class": "AQ (1 cell)",
+   "source": "WH5 seasonality grid N=98",
+   "prereg": "8ecb870",
+   "status": "STAGED INERT UNBOUND (exploratory-grade)"
+  },
+  {
+   "class": "VALIDATED EDGE verdict",
+   "source": "ALL classes",
+   "prereg": "-",
+   "status": "PASS-SET = 0 (honest zero; forward accrual pending n>=30 gates; R25 no auto-promotion)"
+  }
+ ]
+}
