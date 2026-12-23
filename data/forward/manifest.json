@@ -1,5 +1,5 @@
 {
- "_updated_utc": "2026-12-23T15:40:26Z",
+ "_updated_utc": "2026-12-23T15:45:25Z",
  "bars/bnc_ADAUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
   "sha256_12": "44653f77f889",
@@ -57,8 +57,8 @@
  },
  "bars/bnc_ADAUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "768ea3794a1a",
-  "updated_utc": "2026-12-23T15:40:16Z"
+  "sha256_12": "b553c1906608",
+  "updated_utc": "2026-12-23T15:45:16Z"
  },
  "bars/bnc_APTUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -117,8 +117,8 @@
  },
  "bars/bnc_APTUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "6551b426a507",
-  "updated_utc": "2026-12-23T15:40:22Z"
+  "sha256_12": "36f066448d09",
+  "updated_utc": "2026-12-23T15:45:22Z"
  },
  "bars/bnc_AVAXUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -177,8 +177,8 @@
  },
  "bars/bnc_AVAXUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "6662e56c4892",
-  "updated_utc": "2026-12-23T15:40:18Z"
+  "sha256_12": "82bef67de82e",
+  "updated_utc": "2026-12-23T15:45:17Z"
  },
  "bars/bnc_BCHUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -237,8 +237,8 @@
  },
  "bars/bnc_BCHUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "a2717dcec2fa",
-  "updated_utc": "2026-12-23T15:40:19Z"
+  "sha256_12": "bee8a7686c29",
+  "updated_utc": "2026-12-23T15:45:19Z"
  },
  "bars/bnc_BNBUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -297,8 +297,8 @@
  },
  "bars/bnc_BNBUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "bb79a764987b",
-  "updated_utc": "2026-12-23T15:40:14Z"
+  "sha256_12": "633c21cf4a3c",
+  "updated_utc": "2026-12-23T15:45:15Z"
  },
  "bars/bnc_BTCUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -357,8 +357,8 @@
  },
  "bars/bnc_BTCUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "c43e688afa16",
-  "updated_utc": "2026-12-23T15:40:13Z"
+  "sha256_12": "307b7028c774",
+  "updated_utc": "2026-12-23T15:45:13Z"
  },
  "bars/bnc_DOGEUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -417,8 +417,8 @@
  },
  "bars/bnc_DOGEUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "cdf3fa49661e",
-  "updated_utc": "2026-12-23T15:40:17Z"
+  "sha256_12": "aaec7eac9a40",
+  "updated_utc": "2026-12-23T15:45:16Z"
  },
  "bars/bnc_DOTUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -477,8 +477,8 @@
  },
  "bars/bnc_DOTUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "8cc8e5728a48",
-  "updated_utc": "2026-12-23T15:40:18Z"
+  "sha256_12": "721ef1af2f7f",
+  "updated_utc": "2026-12-23T15:45:18Z"
  },
  "bars/bnc_ETHUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -537,8 +537,8 @@
  },
  "bars/bnc_ETHUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "aadf66bb9955",
-  "updated_utc": "2026-12-23T15:40:13Z"
+  "sha256_12": "3d12c66258fa",
+  "updated_utc": "2026-12-23T15:45:13Z"
  },
  "bars/bnc_FLOKIUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -632,8 +632,8 @@
  },
  "bars/bnc_LINKUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "db2d45ab4405",
-  "updated_utc": "2026-12-23T15:40:17Z"
+  "sha256_12": "29c5668f6619",
+  "updated_utc": "2026-12-23T15:45:17Z"
  },
  "bars/bnc_LTCUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -692,8 +692,8 @@
  },
  "bars/bnc_LTCUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "0d3224cf9f70",
-  "updated_utc": "2026-12-23T15:40:19Z"
+  "sha256_12": "b95facdce7bc",
+  "updated_utc": "2026-12-23T15:45:19Z"
  },
  "bars/bnc_NEARUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -752,8 +752,8 @@
  },
  "bars/bnc_NEARUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "b2c107f7672e",
-  "updated_utc": "2026-12-23T15:40:21Z"
+  "sha256_12": "8dd1481090e3",
+  "updated_utc": "2026-12-23T15:45:22Z"
  },
  "bars/bnc_PEPEUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -812,8 +812,8 @@
  },
  "bars/bnc_PEPEUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "40540b2076c0",
-  "updated_utc": "2026-12-23T15:40:23Z"
+  "sha256_12": "5ee5c7c7acf4",
+  "updated_utc": "2026-12-23T15:45:23Z"
  },
  "bars/bnc_SOLUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -872,8 +872,8 @@
  },
  "bars/bnc_SOLUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "f7eced4df899",
-  "updated_utc": "2026-12-23T15:40:14Z"
+  "sha256_12": "dfc056fa4d36",
+  "updated_utc": "2026-12-23T15:45:14Z"
  },
  "bars/bnc_SUIUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -932,8 +932,8 @@
  },
  "bars/bnc_SUIUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "39c0322b15b5",
-  "updated_utc": "2026-12-23T15:40:22Z"
+  "sha256_12": "fc8808ac2a9c",
+  "updated_utc": "2026-12-23T15:45:23Z"
  },
  "bars/bnc_TRXUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -992,8 +992,8 @@
  },
  "bars/bnc_TRXUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "69a84e4ff625",
-  "updated_utc": "2026-12-23T15:40:20Z"
+  "sha256_12": "c405c176fbd8",
+  "updated_utc": "2026-12-23T15:45:20Z"
  },
  "bars/bnc_XRPUSDT_m1_20261212.csv.gz": {
   "kind": "forward",
@@ -1052,8 +1052,8 @@
  },
  "bars/bnc_XRPUSDT_m1_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "a78ad7b8edf9",
-  "updated_utc": "2026-12-23T15:40:15Z"
+  "sha256_12": "fc048e93d4fd",
+  "updated_utc": "2026-12-23T15:45:15Z"
  },
  "bars/yah_AUDJPY_m5_20261214.csv.gz": {
   "kind": "forward",
@@ -1092,8 +1092,8 @@
  },
  "bars/yah_AUDJPY_m5_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "deb8f39ec1ba",
-  "updated_utc": "2026-12-23T15:40:25Z"
+  "sha256_12": "713107323c61",
+  "updated_utc": "2026-12-23T15:45:25Z"
  },
  "bars/yah_CHFJPY_d1_20261214.csv.gz": {
   "kind": "forward",
@@ -1252,8 +1252,8 @@
  },
  "bars/yah_CHFJPY_m5_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "89f197b0030a",
-  "updated_utc": "2026-12-23T15:40:24Z"
+  "sha256_12": "4f3ff3295bb6",
+  "updated_utc": "2026-12-23T15:45:24Z"
  },
  "bars/yah_EURJPY_m5_20261214.csv.gz": {
   "kind": "forward",
@@ -1292,8 +1292,8 @@
  },
  "bars/yah_EURJPY_m5_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "0ae9e9fd7ebf",
-  "updated_utc": "2026-12-23T15:40:25Z"
+  "sha256_12": "3d8309e50ec2",
+  "updated_utc": "2026-12-23T15:45:24Z"
  },
  "bars/yah_EURUSD_h1_20261214.csv.gz": {
   "kind": "forward",
@@ -1372,8 +1372,8 @@
  },
  "bars/yah_GBPCHF_m5_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "a13c727471d5",
-  "updated_utc": "2026-12-23T15:40:26Z"
+  "sha256_12": "f1fef3ccd76a",
+  "updated_utc": "2026-12-23T15:45:25Z"
  },
  "bars/yah_SPXUSD_h1_20261213.csv.gz": {
   "kind": "forward",
@@ -1502,8 +1502,8 @@
  },
  "bars/yah_USDJPY_m5_20261223.csv.gz": {
   "kind": "forward",
-  "sha256_12": "c182c65064ae",
-  "updated_utc": "2026-12-23T15:40:26Z"
+  "sha256_12": "e8967c967e32",
+  "updated_utc": "2026-12-23T15:45:25Z"
  },
  "bars/yah_XAGUSD_d1_20261214.csv.gz": {
   "kind": "forward",
