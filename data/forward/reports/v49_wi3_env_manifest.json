@@ -1,0 +1,36 @@
+{
+ "schema": "v49.1-WI3-ENV-MANIFEST",
+ "generated_utc": "2026-12-23T18:45:06Z",
+ "device": {
+  "python": "Python 3.8.15",
+  "numpy": "1.19.5",
+  "requests": "2.25.1",
+  "image": "railway ejtraderLabs (Alpine; NO volume; cgroup ~1GB/2vCPU)",
+  "sshd": "sshd: unrecognized option: V",
+  "py_canonical": "/usr/bin/python3 (hard-coded in pipeline; PATH-divergence immune v31)"
+ },
+ "sandbox": {
+  "python": "3.12.16 (uv cpython)",
+  "numpy": "1.19.5",
+  "pytest": "8.x (R101 compute site)"
+ },
+ "seeds_registry": {
+  "v48_k1_shuffle": 1234,
+  "v49_wh2_shuffle": 1234,
+  "wc_spa_seed": 20261223,
+  "wh8_perm_seed": 20261224,
+  "boot_determinism": 7,
+  "wf1_na": null
+ },
+ "determinism_contract": "all stochastic artifacts declare their seed in the prereg/manifest; no unpinned randomness in production paths",
+ "reproducibility": {
+  "repo_single_source": "github.com/Dani-Devlop/Auto_Trade_Skill (origin==device push-gate)",
+  "identity": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "spec_sha_pins": {
+   "trackak": "b44ee00f9d619f2e",
+   "trackao": "9a2171488842fd5b",
+   "trackap": "bbe6bb9bc52449aa",
+   "trackaq": "c0c05035a5248197"
+  }
+ }
+}
