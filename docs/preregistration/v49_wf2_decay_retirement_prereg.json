@@ -1,0 +1,17 @@
+{
+  "schema": "v49.1-WF2-DECAY-RETIREMENT-PREREG",
+  "commit_before_run": true,
+  "generated_utc": "2026-12-24T03:40:00Z",
+  "owner_words": "ALPHA-DECAY (v49.1)",
+  "purpose": "Pre-register the DECAY-RETIREMENT trip-wire BEFORE any live cross (R50: never pre-apply; fires ONLY at the live checkpoint). This is a RETIREMENT rule (conservative; can only remove a cell, never lower a bar).",
+  "rule": {
+    "eligibility": "cell with >=30 EXACT reconstructed forward trades (single-trade row transitions; multi-trade rows are marked approx and EXCLUDED from the trigger series)",
+    "trigger": "rolling window of the 30 most-recent exact trades with mean exp_R < -0.5 AND the PREVIOUS non-overlapping 30-trade window ALSO < -0.5 (two consecutive losing windows — not a single-window false trip)",
+    "action": "v44_gate_actions-style ACTION DECAY_REJECT writes ONLY the state-side retirements.json switch (cell excluded from selection; counters FROZEN, never rewritten); verbatim disclosure + commit + TG at the live cross",
+    "freeze": "retired cell accrual STOPS permanently; resurrection requires a NEW prereg + owner word (R140)",
+    "power_disclosure": "with n=30 windows the rule has LOW statistical power (disclosed): it trips only on CLEARLY NEGATIVE persistent expectancy; it is a trip-wire, NOT an edge detector",
+    "scope": "all BOUND cells with own forward_start (A/E/F/G/K/H34/L2/M/N/P/R/AJ/AK); UNBOUND cells have no forward trades and cannot trigger"
+  },
+  "determinism": {"reconstruction": "cells ledger cumulative-diff (exact single-trade transitions only)", "no_learned_weights": true},
+  "honesty": ["no bar lowering (R10)", "no auto-promotion (R25)", "no resurrection (R140)", "prereg committed BEFORE any live cross", "no scheduled tasks (R97) — evaluation happens inside the existing hourly gate_actions engine at the live cross"]
+}
