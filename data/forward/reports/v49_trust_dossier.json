@@ -1,0 +1,119 @@
+{
+ "schema": "v49.1-TRUST-DOSSIER",
+ "generated_utc": "2026-12-23T18:00:39Z",
+ "purpose": "R130 aggregate ALL evidence for demo-gating: delivered BEFORE any AUTONOMOUS DEMO owner word is honored (R111 rung1 requires pass-set>0 AND first confirm AND rung AND trust-dossier delivered)",
+ "honest_zero": {
+  "historical_replays_total_all_phases": 8125655,
+  "forward_and_historical_never_summed": true,
+  "forward_demo_trades": 0,
+  "pass_set": 0,
+  "rc": 7,
+  "mode": "PAPER (research, V8)"
+ },
+ "forward_campaign": {
+  "forward_start_utc": "2026-12-12T16:53:54Z",
+  "composition": "279 scenarios (250 + AK 29 bind 2026-12-23T17:24:11Z; verbatim executor.log)",
+  "binds": {
+   "track_a": "2026-12-12T16:53:54Z",
+   "track_e": "2026-12-12T16:53:54Z",
+   "track_f": "2026-12-17T09:32:37Z",
+   "track_g": "2026-12-17T13:13:52Z",
+   "track_k": "2026-12-17T20:15:24Z",
+   "track_h34": "2026-12-17T20:15:24Z",
+   "track_l2": "2026-12-17T21:35:08Z",
+   "track_m": "2026-12-17T21:52:16Z",
+   "track_n": "2026-12-17T21:52:16Z",
+   "track_p": "2026-12-18T09:55:01Z",
+   "track_r": "2026-12-18T09:55:01Z",
+   "track_aj": "2026-12-23T15:05:37Z",
+   "track_ak": "2026-12-23T17:24:11Z"
+  },
+  "track_b": "RETIRED frozen n=35 (owner word v38)",
+  "retired_dd_breach": [
+   "V10-019296 n=51 dd48.29",
+   "V10-022762 n=44 dd72.38",
+   "TRACKK-001-ML-SHORT-XAUUSD n=68 dd16.87"
+  ],
+  "accrued_active_cells_top": [
+   {
+    "cell": "V10-017853 (A)",
+    "n": 21,
+    "dd": 28.25,
+    "status": "PRESTAGED-REJECT at n>=30"
+   },
+   {
+    "cell": "TRACKH34-001",
+    "n": 9
+   },
+   {
+    "cell": "TRACKK-002",
+    "n": 9
+   },
+   {
+    "cell": "TRACKG-001",
+    "n": 6
+   },
+   {
+    "cell": "TRACKF-001",
+    "n": 7
+   },
+   {
+    "cell": "V10-024378 (E)",
+    "n": 7
+   }
+  ]
+ },
+ "sustain": {
+  "leg_24h": "MET (carried v48: 24.007h/48 signals; window now 27.74h)",
+  "leg_100": "84/100 strict real-quote signals (engine-verified journal; ETA ~6.7h thin-regime disclosed)",
+  "journal_chain": "engine-native verify ok=true lines=1369",
+  "pnl_honesty": "equity 2928.8102 (peak 3006.3124), 57 exits, WR 36.84%, PF 0.737, sum_R -9.489 \u2014 NEGATIVE expectancy disclosed (R52: machinery, not alpha)"
+ },
+ "bindings": {
+  "aj": "9 cells bound 2026-12-23T15:05:37Z (v48 VA0; audit seq)",
+  "ak": "29 cells bound 2026-12-23T17:24:11Z (v49.1 WA0; audit seq 94 25dfb5b9b831914e)",
+  "parity": "miner==executor single-source fam_cond (WA5 pins, tests/test_v49_ak_bind.py)"
+ },
+ "tests": {
+  "canonical": "624 passed / 0 failed (sandbox pytest R101; 2 standalone scripts excluded verbatim: test_merge_integrity_v39.py, test_paths_v39.py)",
+  "commit": "df97791"
+ },
+ "security": {
+  "scrub": "42/42 legacy secret strings scrubbed, secret-scan CLEAN (v48 VC1, commit evidence docs/bridge/v48_checkpoints/VC_security.md)",
+  "sshd": "key-only, password auth rejected (v48 VC)",
+  "dr": "DR-boot canary-proven + drill verified (v48 VC5/VF)",
+  "env": ".env/.sshpw 600, never printed/committed (R94/R115/R122)"
+ },
+ "audit_chain": {
+  "path": "data/forward/audit/v36k_ledger.jsonl",
+  "lines": 95,
+  "last_seq": 94,
+  "last_action": "WA0_AK_BIND",
+  "verify_ok": true
+ },
+ "portfolio": "REFUSE stands (R112 legs ALL FAIL, v48 VD3; machinery accretions not alpha R52; AJ/AK excluded n=0 R114)",
+ "gates": {
+  "first_confirm": "NOT MET",
+  "a_reject": "ARMED (n=21 dd28.25; fires at n>=30 ~2026-12-28; R50 no pre-apply)"
+ },
+ "trust_ladder": {
+  "rung0": "shadow \u2014 CURRENT (sustained; rc=7 LOCKED)",
+  "rung1": "AUTONOMOUS DEMO \u2014 gated by pass-set>0 AND first confirm AND rung AND THIS dossier delivered (NOT satisfied: pass-set=0, first confirm NOT MET)",
+  "rung2": "TINY-SIZE live \u2014 gated by demo campaign pass (owner word TINY-SIZE-ACK)",
+  "rung3": "scale \u2014 never auto-advanced (R111)"
+ },
+ "rubric": "90.6 (v48 VG6, evidence-backed; v49.1 recompute at WO6)",
+ "day30_contingency": "2027-01-11 carried (no decisions beyond ruin defaults, R131)",
+ "invariants": [
+  "rc=7 LOCKED",
+  "pass-set=0",
+  "forward_demo_trades=0",
+  "never_summed=true",
+  "historical 8,125,655 untouched",
+  "kill-switch armed",
+  "halt-guard armed",
+  "no scheduled tasks (R97)",
+  "no fabricated signals/orders",
+  "no bar lowering (R10)"
+ ]
+}
