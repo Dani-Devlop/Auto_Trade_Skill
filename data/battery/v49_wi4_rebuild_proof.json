@@ -1,0 +1,8 @@
+{
+ "schema": "v49.1-WI4-REBUILD-PROOF",
+ "ak008_filter_rebuild_rows": 54,
+ "two_rebuilds_identical": true,
+ "boot_default_rng7_deterministic": true,
+ "wc_replay_parity": "0/2048 cells mismatched vs committed mines (v49.1 WC universes)",
+ "executor_idempotent_recompute": "counters recomputed idempotently per cycle (design; verbatim in commit messages since v14)"
+}
