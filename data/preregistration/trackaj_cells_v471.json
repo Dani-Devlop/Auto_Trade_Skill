@@ -1,0 +1,156 @@
+{
+ "schema": "trackaj_cells_v471",
+ "phase": "PHASE 3U-FULL (v47.1) UG1 ENQUEUE (owner word RESEARCH EXPANSION N=1000+; target >=10 => 9 enqueued, BELOW target 10 \u2014 disclosed verbatim)",
+ "generated_utc": "2026-12-23T13:16:12Z",
+ "source_results": "data/battery/v471_j1_mine.json",
+ "prereg": "docs/preregistration/v471_mining_prereg_j1.json (commit e70649a, BEFORE run, sha16 ca2a6bff4eb5a59b)",
+ "n_declared": 1024,
+ "n_survivors": 9,
+ "ord_rule": "mining enumeration order (bases prereg order x families fixed order x ks), filtered to BH-FDR survivors under the corrected completed-bar conventions - fully mechanical, no selection either direction",
+ "conventions": "C1 completed-bar index (v33_conventions.fidx/fidx_bisect frozen helpers); C2 bias-at-entry base rows for bias-d1 bases; predicates = v471_families.fam_cond SHARED with executor",
+ "computability": "all 9 survivor families (JA body dominance / JB close-location / JC return z-score / JD realized-vol ratio / JE e200 ATR-distance / JJ RSI persistence) use own h1/h4/d1 OHLC + XAU/XAG h1/d1 OHLC + atr/ema/rsi/bollinger/macd subsets - ALL device-computable from bridge M1 aggregates (R45); no volume predicate anywhere in the J grid",
+ "caveats": [
+  "2024-25 historical regime concentration disclosed (carried from v49 nib1 precedent); XAUUSD/XAGUSD/CHFJPY only (historical corpus scope)",
+  "base rows are OOS rows of the base cells (is_oos flag), NOT fresh out-of-sample - filter mining on base OOS rows, disclosed",
+  "metals/FX volume absent => no volume families in the grid (honest scope)",
+  "UNBOUND (lesson-26): no forward_start bind this cycle; bind is a SEPARATE later commit after device deploy verification"
+ ],
+ "spec_sha16_asserted_at_executor_load": true,
+ "cells": [
+  {
+   "id": "TRACKAJ-001",
+   "mine_id": "FJAbody_hi-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "JA",
+   "k": "body_hi",
+   "filt_oos": {
+    "n": 150,
+    "wr": 0.68,
+    "pf": 5.4347,
+    "exp_R": 1.3986,
+    "dd_pct_at_rung": 1.58
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAJ-002",
+   "mine_id": "FJAbody_vhi-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "JA",
+   "k": "body_vhi",
+   "filt_oos": {
+    "n": 70,
+    "wr": 0.6857,
+    "pf": 5.4927,
+    "exp_R": 1.3872,
+    "dd_pct_at_rung": 1.28
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAJ-003",
+   "mine_id": "FJBclv_vtop-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "JB",
+   "k": "clv_vtop",
+   "filt_oos": {
+    "n": 107,
+    "wr": 0.6916,
+    "pf": 5.8229,
+    "exp_R": 1.4612,
+    "dd_pct_at_rung": 1.95
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAJ-004",
+   "mine_id": "FJCz_hi-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "JC",
+   "k": "z_hi",
+   "filt_oos": {
+    "n": 114,
+    "wr": 0.7105,
+    "pf": 5.8078,
+    "exp_R": 1.3891,
+    "dd_pct_at_rung": 1.31
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAJ-005",
+   "mine_id": "FJDrv_low-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "JD",
+   "k": "rv_low",
+   "filt_oos": {
+    "n": 72,
+    "wr": 0.7083,
+    "pf": 7.0092,
+    "exp_R": 1.8102,
+    "dd_pct_at_rung": 0.92
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAJ-006",
+   "mine_id": "FJJrsi_ob_2-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "JJ",
+   "k": "rsi_ob_2",
+   "filt_oos": {
+    "n": 78,
+    "wr": 0.7308,
+    "pf": 5.9971,
+    "exp_R": 1.2518,
+    "dd_pct_at_rung": 0.93
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAJ-007",
+   "mine_id": "FJEe200_far_up-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "JE",
+   "k": "e200_far_up",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.6471,
+    "pf": 3.8586,
+    "exp_R": 1.3479,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.000313
+  },
+  {
+   "id": "TRACKAJ-008",
+   "mine_id": "FJAbody_hi-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "JA",
+   "k": "body_hi",
+   "filt_oos": {
+    "n": 61,
+    "wr": 0.6885,
+    "pf": 4.529,
+    "exp_R": 1.8271,
+    "dd_pct_at_rung": 0.76
+   },
+   "p_t": 2.9e-05
+  },
+  {
+   "id": "TRACKAJ-009",
+   "mine_id": "FJEe200_far_dn-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "JE",
+   "k": "e200_far_dn",
+   "filt_oos": {
+    "n": 66,
+    "wr": 0.7424,
+    "pf": 6.0871,
+    "exp_R": 2.5762,
+    "dd_pct_at_rung": 1.35
+   },
+   "p_t": 0.0
+  }
+ ]
+}
