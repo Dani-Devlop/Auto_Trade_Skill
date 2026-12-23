@@ -1,0 +1,35 @@
+{
+ "schema": "v46-TD-micro-prereg",
+ "created_utc": "2026-12-23T12:10:00Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "owner_words": "DEEP MICROSTRUCTURE RESEARCH (PHASE 3T (v46) 2026-12-23, verbatim); targets TD1 2+ enqueued IF gates pass; TD2 order-flow; TD3 liquidity premia; TD4 regime interaction; TD5 HF signals",
+ "commit_before_run": true,
+ "data_disclosure": {
+  "taker_store": "data/altdata/taker: BTCUSDT + ETHUSDT m5 monthly 2024-01..2025-12 ONLY (2 symbols; other majors lack the store - disclosed)",
+  "funding_store": "data/universe/funding_history_v10.json: 10 crypto symbols x 2400 8h points 2024-10-02..2026-12-12 (measured)",
+  "no_book_data": "no order-book snapshots or tick store available: OBI proxied by taker-buy imbalance; queue/tick-to-trade signals NOT testable (TD5 scoped to m5 bar signals; disclosed)",
+  "bars": "m5 bars from the taker store (capped at forward_start 2026-12-12T16:53:54Z)"
+ },
+ "td1_funding_predeclared": {
+  "persistence": "lag-1..6 autocorr of 8h funding rate changes per symbol",
+  "term_structure_slope": "slope(t) = funding(t) - funding_ma(27 points = 9d)",
+  "carry_rule": "LONG when slope <= -p30 of trailing 90d, SHORT when slope >= +p30; entry next 8h open; hold H in {8h, 24h, 72h}",
+  "costs": "taker+slip via v10 CostEngine; funding receipts CLAMPED to 0 (engine semantics, conservative: carry edge must come from PRICE)",
+  "gates": "per (symbol, side, H): n>=50, WR>=0.55, PF>=1.5, DD<=15% net; pooled per (side,H) n>=200 + >=2 symbols; OOS 70/30 purged (24h embargo): n>=60, PF>=1.3, WR>=0.52; permutation (1000 shuffles seed 20261223) + BH-FDR q=0.10 across ALL tested variants"
+ },
+ "td2_orderflow_predeclared": {
+  "imbalance": "imb = 2*taker_buy_base/volume - 1 per m5 bar",
+  "persistence": "autocorr lags 1..6 + half-life fit on imb; reported per symbol",
+  "conditional": "next-m5-bar return | imb >= p90 (buy pressure) / <= p10, lagged entry at next open (no lookahead)",
+  "strategy_rule": "imb_zscore(rolling 576 bars=2d) extreme with side; entry next open; hold H in {1, 3, 12} bars; costs taker+slip",
+  "gates": "same bars as TD1 (n>=50, WR>=0.55, PF>=1.5, DD<=15%; pooled n>=200 + 2 symbols; OOS purged; permutation + BH-FDR)"
+ },
+ "td3_liquidity_predeclared": {
+  "proxy": "Amihud lambda = |ret| / quote_vol per m5 bar (book depth unavailable - disclosed)",
+  "rule": "LONG next bar when lambda_pct <= p20 (liquid) vs >= p80 (illiquid) - premium test both directions; hold H in {1, 3, 12}",
+  "gates": "same bars as TD1"
+ },
+ "td4_regime_interaction": "TD2 strategy metrics split by the BTCUSDT GMM regime at entry (v46 TC atlas machinery, causal entry-bar features)",
+ "td5_hf": "scoped to m5 bar signals (tick/queue data unavailable - disclosed); m5 studies above constitute the HF scope",
+ "honesty": "no bar movement; results committed verbatim including failures; NEVER summed with forward counters"
+}

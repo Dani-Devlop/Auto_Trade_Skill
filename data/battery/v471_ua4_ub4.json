@@ -1,0 +1,2289 @@
+{
+ "schema": "v471-UA4-UB4",
+ "generated_utc": "2026-12-23T13:21:13Z",
+ "ua4_anomalies": [
+  {
+   "rule": "A4.2_fill_rate_drift",
+   "recent_share": 0.98,
+   "baseline_share": 0.176
+  }
+ ],
+ "ua4_mock_label_outliers_disclosed_not_alerted": 9,
+ "ua4_disclosure": "A4.1 alerts REAL-QUOTE (BROKER_DEMO_M1) fills only; mock/exchange-label outliers disclosed as counts (R108/R52)",
+ "ua4_rules": [
+  "A4.1 slippage outlier >4 MAD (SL/TP fills, per-symbol)",
+  "A4.2 fill-rate drift NO_FILL_DATA >0.5 and >2x baseline (last-50 skips)",
+  "A4.3 DD spike >12% pre-kill-switch warning",
+  "A4.4 real-quote signal drought >=6h"
+ ],
+ "ub4": {
+  "schema": "v471-UB4-gate-distances",
+  "gate_n": 30,
+  "real_quote_signal_rate_per_h_rounded3": 2.117,
+  "eta_note": "ETA lower bound = dist / (sig_rate * per-cell share); day-for-day slip while halted (R108). Per-cell signal share not uniform; distances are the honest primary metric; ETAs are LOWER BOUNDS.",
+  "tracks": {
+   "track_a": [
+    {
+     "cell": "V10-017853",
+     "n": 20,
+     "dist_to_30": 10,
+     "dd_pct": 28.25,
+     "wr": 0.55,
+     "pf": 0.7549
+    },
+    {
+     "cell": "V10-017900",
+     "n": 2,
+     "dist_to_30": 28,
+     "dd_pct": 1.48,
+     "wr": 0.0,
+     "pf": 0.0
+    },
+    {
+     "cell": "V10-017850",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_aa": [
+    {
+     "cell": "TRACKAA-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-003",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-004",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-005",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-006",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-007",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-008",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-009",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAA-010",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_ab": [
+    {
+     "cell": "TRACKAB-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_ac": [
+    {
+     "cell": "TRACKAC-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-003",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-004",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-005",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-006",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-007",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-008",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-009",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-010",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-011",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-012",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-013",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-014",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-015",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-016",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-017",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-018",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-019",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-020",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-021",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-022",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-023",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-024",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-025",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_ad": [
+    {
+     "cell": "TRACKAD-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAD-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_ag": [
+    {
+     "cell": "TRACKAG-001-AG-TL1-V10-024378",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAG-002-AG-TL1-V10-002209",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAG-003-AG-TL3-V10-002209",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_c": [
+    {
+     "cell": "V10-022775",
+     "n": 19,
+     "dist_to_30": 11,
+     "dd_pct": 4.76,
+     "wr": 0.6842,
+     "pf": 10.187
+    },
+    {
+     "cell": "V10-022785",
+     "n": 14,
+     "dist_to_30": 16,
+     "dd_pct": 15.82,
+     "wr": 0.6429,
+     "pf": 1.1454
+    },
+    {
+     "cell": "V10-019282",
+     "n": 11,
+     "dist_to_30": 19,
+     "dd_pct": 6.63,
+     "wr": 0.6364,
+     "pf": 1.9918
+    },
+    {
+     "cell": "V10-019283",
+     "n": 11,
+     "dist_to_30": 19,
+     "dd_pct": 6.63,
+     "wr": 0.6364,
+     "pf": 1.9918
+    },
+    {
+     "cell": "V10-022771",
+     "n": 10,
+     "dist_to_30": 20,
+     "dd_pct": 26.28,
+     "wr": 0.3,
+     "pf": 0.2345
+    },
+    {
+     "cell": "V10-019305",
+     "n": 10,
+     "dist_to_30": 20,
+     "dd_pct": 6.94,
+     "wr": 0.6,
+     "pf": 1.4854
+    },
+    {
+     "cell": "V10-019306",
+     "n": 10,
+     "dist_to_30": 20,
+     "dd_pct": 6.94,
+     "wr": 0.6,
+     "pf": 1.4854
+    },
+    {
+     "cell": "V10-017311",
+     "n": 4,
+     "dist_to_30": 26,
+     "dd_pct": 0.32,
+     "wr": 0.75,
+     "pf": 25.6863
+    },
+    {
+     "cell": "V10-022790",
+     "n": 2,
+     "dist_to_30": 28,
+     "dd_pct": 0.67,
+     "wr": 0.5,
+     "pf": 3.6163
+    },
+    {
+     "cell": "V10-017320",
+     "n": 1,
+     "dist_to_30": 29,
+     "dd_pct": 0.22,
+     "wr": 0.0,
+     "pf": 0.0
+    },
+    {
+     "cell": "V10-022786",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-022791",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-017315",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-017316",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-017321",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-019311",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_e": [
+    {
+     "cell": "V10-002209",
+     "n": 1,
+     "dist_to_30": 29,
+     "dd_pct": 2.01,
+     "wr": 0.0,
+     "pf": 0.0
+    },
+    {
+     "cell": "V10-023912",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-024378",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-005713",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "V10-016567",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_f": [
+    {
+     "cell": "TRACKF-001-EWMAC-EURJPY",
+     "n": 7,
+     "dist_to_30": 23,
+     "dd_pct": 7.25,
+     "wr": 0.0,
+     "pf": 0.0
+    },
+    {
+     "cell": "TRACKF-002-PEF-AUDJPY",
+     "n": 2,
+     "dist_to_30": 28,
+     "dd_pct": 0.48,
+     "wr": 0.5,
+     "pf": 1.6474
+    },
+    {
+     "cell": "TRACKF-003-PEF-CHFJPY",
+     "n": 2,
+     "dist_to_30": 28,
+     "dd_pct": 1.03,
+     "wr": 0.5,
+     "pf": 0.1262
+    },
+    {
+     "cell": "TRACKF-005-PEF-USDJPY",
+     "n": 2,
+     "dist_to_30": 28,
+     "dd_pct": 0.91,
+     "wr": 0.5,
+     "pf": 0.77
+    },
+    {
+     "cell": "TRACKF-004-PEF-GBPCHF",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_g": [
+    {
+     "cell": "TRACKG-001-ML-XAUUSD",
+     "n": 6,
+     "dist_to_30": 24,
+     "dd_pct": 2.52,
+     "wr": 0.5,
+     "pf": 0.8157
+    },
+    {
+     "cell": "TRACKG-002-ML-XAGUSD",
+     "n": 3,
+     "dist_to_30": 27,
+     "dd_pct": 3.4,
+     "wr": 0.3333,
+     "pf": 0.5482
+    }
+   ],
+   "track_h34": [
+    {
+     "cell": "TRACKH34-001-REGDIV-XAGUSD",
+     "n": 8,
+     "dist_to_30": 22,
+     "dd_pct": 5.29,
+     "wr": 0.5,
+     "pf": 0.76
+    }
+   ],
+   "track_k": [
+    {
+     "cell": "TRACKK-002-ML-XAUUSD",
+     "n": 8,
+     "dist_to_30": 22,
+     "dd_pct": 4.34,
+     "wr": 0.25,
+     "pf": 0.4095
+    }
+   ],
+   "track_l2": [
+    {
+     "cell": "TRACKL2-001-HTF-XAUUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_m": [
+    {
+     "cell": "TRACKM-001-RNG2-XAUUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_n": [
+    {
+     "cell": "TRACKN-001-COT-XAGUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_p": [
+    {
+     "cell": "TRACKP-001-LL2-XAUUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_r": [
+    {
+     "cell": "TRACKR-001-LL2-XAGUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_t": [
+    {
+     "cell": "TRACKT-001-LLXAU-V10-017853-k24",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-004-LLXAG-V10-017850-k12",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-005-LLXAG-V10-017850-k24",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-011-LLXAU-V10-002209-k4",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-012-LLXAU-V10-002209-k24",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_t2": [
+    {
+     "cell": "TRACKT-002-LLSPX-V10-017850-k4",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-003-LLBTC-V10-017850-k12",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-006-LLEUR-V10-017853-k12",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-007-LLEUR-V10-017853-k24",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-008-LLEUR-V10-005713-k4",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-009-LLJPY-V10-024378-k4",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKT-010-LLSPX-V10-005713-k4",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_u2": [
+    {
+     "cell": "TRACKU2-001-TSMOML-VG40-XAUUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKU2-002-TSMOML-VG40-XAGUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKU2-003-TSMOML-HC126-XAUUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKU2-004-TSMOML-HC126-XAGUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_v": [
+    {
+     "cell": "TRACKV-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-003",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-004",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-005",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-006",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-007",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-008",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-009",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-010",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-011",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-012",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-013",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-014",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-015",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-016",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-017",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-018",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-019",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-020",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-021",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-022",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-023",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-024",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-025",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-026",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-027",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-028",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-029",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-030",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-031",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-032",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-033",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-034",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-035",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-036",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-037",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-038",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-039",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-040",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-041",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-042",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-043",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-044",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-045",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKV-046",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_w": [
+    {
+     "cell": "TRACKW-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-003",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-004",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-005",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-006",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-007",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-008",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-009",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-010",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-011",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-012",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-013",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-014",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-015",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-016",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-017",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-018",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-019",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-020",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-021",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-022",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-023",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-024",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-025",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-026",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-027",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-028",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-029",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-030",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-031",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-032",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-033",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-034",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-035",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-036",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKW-037",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_x": [
+    {
+     "cell": "TRACKX-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKX-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_y": [
+    {
+     "cell": "TRACKY-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-003",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-004",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-005",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-006",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-007",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-008",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-009",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-010",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-011",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-012",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-013",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-014",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-015",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-016",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-017",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-018",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-019",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-020",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-021",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-022",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-023",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-024",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-025",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-026",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-027",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-028",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-029",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-030",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-031",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-032",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-033",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-034",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-035",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-036",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-037",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-038",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-039",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-040",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-041",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-042",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-043",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-044",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-045",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-046",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-047",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-048",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-049",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-050",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-051",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-052",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-053",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-054",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-055",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-056",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-057",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-058",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKY-059",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_z": [
+    {
+     "cell": "TRACKZ-001-GS2-XAUUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKZ-002-GS2-XAGUSD",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ]
+  },
+  "highlight": {
+   "track_a": [
+    {
+     "cell": "V10-017853",
+     "n": 20,
+     "dist_to_30": 10,
+     "dd_pct": 28.25,
+     "wr": 0.55,
+     "pf": 0.7549
+    },
+    {
+     "cell": "V10-017900",
+     "n": 2,
+     "dist_to_30": 28,
+     "dd_pct": 1.48,
+     "wr": 0.0,
+     "pf": 0.0
+    },
+    {
+     "cell": "V10-017850",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_ac": [
+    {
+     "cell": "TRACKAC-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-003",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-004",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-005",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-006",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-007",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-008",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-009",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-010",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-011",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-012",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-013",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-014",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-015",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-016",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-017",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-018",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-019",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-020",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-021",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-022",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-023",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-024",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAC-025",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_ad": [
+    {
+     "cell": "TRACKAD-001",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAD-002",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_ag": [
+    {
+     "cell": "TRACKAG-001-AG-TL1-V10-024378",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAG-002-AG-TL1-V10-002209",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    },
+    {
+     "cell": "TRACKAG-003-AG-TL3-V10-002209",
+     "n": 0,
+     "dist_to_30": 30,
+     "dd_pct": null,
+     "wr": null,
+     "pf": null
+    }
+   ],
+   "track_h34": [
+    {
+     "cell": "TRACKH34-001-REGDIV-XAGUSD",
+     "n": 8,
+     "dist_to_30": 22,
+     "dd_pct": 5.29,
+     "wr": 0.5,
+     "pf": 0.76
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "schema": "v46-TB4-TB5-addendum",
+ "created_utc": "2026-12-23T11:47:26Z",
+ "tb4_diversity": {
+  "N_configs": 113,
+  "by_track": {
+   "AH": 36,
+   "AI": 6,
+   "AJ": 12,
+   "AK": 9,
+   "AL": 18,
+   "AM": 32
+  },
+  "by_cluster": {
+   "regime-vol-floor:pullback_ma": 12,
+   "regime-vol-floor:breakout_pullback": 12,
+   "regime-vol-floor:climax_fade": 12,
+   "multi-tf-lead:pullback_ma": 2,
+   "multi-tf-lead:breakout_pullback": 2,
+   "multi-tf-lead:climax_fade": 2,
+   "session:pullback_ma": 8,
+   "session:breakout_pullback": 4,
+   "meta-proxy:pullback_ma": 3,
+   "meta-proxy:breakout_pullback": 3,
+   "meta-proxy:climax_fade": 3,
+   "vol-structure:pullback_ma": 6,
+   "vol-structure:breakout_pullback": 6,
+   "vol-structure:climax_fade": 6,
+   "cross-asset-lead:pullback_ma": 16,
+   "cross-asset-lead:breakout_pullback": 16
+  },
+  "max_single_cluster_share": 0.1416,
+  "concentration_note": "over-concentration check: largest cluster share 14.2% (family primitives dominate as pre-declared; filter dimensions vary across 6 tracks)"
+ },
+ "tb5_stability_top15": [
+  {
+   "config": "AJ_bp_p0_l_kill_london",
+   "track": "AJ",
+   "n": 970,
+   "is_pf": 1.039084,
+   "oos_pf": 1.539513,
+   "oos_n": 274,
+   "stability_oos_over_is": 1.4816,
+   "wr_is": 0.516495,
+   "wr_oos": 0.580292
+  },
+  {
+   "config": "AM_pb_p1_l_XAUUSD_XAGUSD_k12",
+   "track": "AM",
+   "n": 7743,
+   "is_pf": 1.070423,
+   "oos_pf": 1.561418,
+   "oos_n": 2323,
+   "stability_oos_over_is": 1.4587,
+   "wr_is": 0.495286,
+   "wr_oos": 0.554886
+  },
+  {
+   "config": "AM_pb_p1_l_XAUUSD_XAGUSD_k24",
+   "track": "AM",
+   "n": 7386,
+   "is_pf": 0.991788,
+   "oos_pf": 1.434562,
+   "oos_n": 2289,
+   "stability_oos_over_is": 1.4464,
+   "wr_is": 0.484836,
+   "wr_oos": 0.537789
+  },
+  {
+   "config": "AM_pb_p1_l_GBPJPY_EURUSD_k12",
+   "track": "AM",
+   "n": 537,
+   "is_pf": 0.767576,
+   "oos_pf": 1.108321,
+   "oos_n": 131,
+   "stability_oos_over_is": 1.4439,
+   "wr_is": 0.482309,
+   "wr_oos": 0.541985
+  },
+  {
+   "config": "AM_bp_p0_l_XAUUSD_XAGUSD_k24",
+   "track": "AM",
+   "n": 1188,
+   "is_pf": 0.920926,
+   "oos_pf": 1.318208,
+   "oos_n": 415,
+   "stability_oos_over_is": 1.4314,
+   "wr_is": 0.484848,
+   "wr_oos": 0.551807
+  },
+  {
+   "config": "AJ_bp_p0_l_london",
+   "track": "AJ",
+   "n": 2384,
+   "is_pf": 0.941026,
+   "oos_pf": 1.265779,
+   "oos_n": 734,
+   "stability_oos_over_is": 1.3451,
+   "wr_is": 0.498322,
+   "wr_oos": 0.538147
+  },
+  {
+   "config": "AJ_pb_p1_l_kill_london",
+   "track": "AJ",
+   "n": 4369,
+   "is_pf": 1.01726,
+   "oos_pf": 1.361056,
+   "oos_n": 1261,
+   "stability_oos_over_is": 1.338,
+   "wr_is": 0.50515,
+   "wr_oos": 0.541634
+  },
+  {
+   "config": "AJ_pb_p1_l_asia",
+   "track": "AJ",
+   "n": 10305,
+   "is_pf": 0.989368,
+   "oos_pf": 1.317237,
+   "oos_n": 2901,
+   "stability_oos_over_is": 1.3314,
+   "wr_is": 0.496943,
+   "wr_oos": 0.533954
+  },
+  {
+   "config": "AJ_pb_p1_l_ny",
+   "track": "AJ",
+   "n": 6928,
+   "is_pf": 0.97357,
+   "oos_pf": 1.276855,
+   "oos_n": 1974,
+   "stability_oos_over_is": 1.3115,
+   "wr_is": 0.483401,
+   "wr_oos": 0.505572
+  },
+  {
+   "config": "AL_bp_p0_l_h1_1.5",
+   "track": "AL",
+   "n": 344,
+   "is_pf": 1.341625,
+   "oos_pf": 1.746841,
+   "oos_n": 220,
+   "stability_oos_over_is": 1.302,
+   "wr_is": 0.462209,
+   "wr_oos": 0.527273
+  },
+  {
+   "config": "AM_bp_p0_l_EURUSD_GBPJPY_k24",
+   "track": "AM",
+   "n": 451,
+   "is_pf": 0.577357,
+   "oos_pf": 0.737657,
+   "oos_n": 86,
+   "stability_oos_over_is": 1.2776,
+   "wr_is": 0.441242,
+   "wr_oos": 0.453488
+  },
+  {
+   "config": "AJ_pb_p1_l_london",
+   "track": "AJ",
+   "n": 10490,
+   "is_pf": 1.011028,
+   "oos_pf": 1.24721,
+   "oos_n": 2991,
+   "stability_oos_over_is": 1.2336,
+   "wr_is": 0.495615,
+   "wr_oos": 0.509194
+  },
+  {
+   "config": "AJ_bp_p0_l_ny",
+   "track": "AJ",
+   "n": 1586,
+   "is_pf": 0.847239,
+   "oos_pf": 1.038431,
+   "oos_n": 480,
+   "stability_oos_over_is": 1.2257,
+   "wr_is": 0.485498,
+   "wr_oos": 0.535417
+  },
+  {
+   "config": "AL_bp_p0_l_h1_1.3",
+   "track": "AL",
+   "n": 844,
+   "is_pf": 1.207485,
+   "oos_pf": 1.461424,
+   "oos_n": 539,
+   "stability_oos_over_is": 1.2103,
+   "wr_is": 0.464455,
+   "wr_oos": 0.497217
+  },
+  {
+   "config": "AM_bp_p0_l_XAUUSD_XAGUSD_k12",
+   "track": "AM",
+   "n": 1307,
+   "is_pf": 1.009662,
+   "oos_pf": 1.218739,
+   "oos_n": 450,
+   "stability_oos_over_is": 1.2071,
+   "wr_is": 0.502678,
+   "wr_oos": 0.564444
+  }
+ ],
+ "tb5_method": "stability = OOS_PF / IS_PF on the purged+embargoed 70/30 split (pre-declared in P3); no selection on stability alone; full ranking in results JSON",
+ "prereg_reconciliation": {
+  "prereg_disclosure_said": {
+   "N_configs": 104,
+   "N_variant_symbol_runs": 608
+  },
+  "implemented_grid": {
+   "N_configs": 113,
+   "N_variant_symbol_runs": 989
+  },
+  "cause": "prereg arithmetic error in the disclosure text (AH 36 + AI 6 + AJ 12 + AK 9 + AL 18 + AM 32 = 113 configs; runs 288+48+60+72+144+32=644 pool-key runs; total executed variant-symbol runs 989 incl per-symbol repeats across pooling keys); GATES UNCHANGED; disclosed verbatim",
+  "gate_map_unchanged": true
+ },
+ "p2_passers": [
+  "AL_bp_p0_l_h1_1.3"
+ ],
+ "near_miss_top10_by_pooled_pf": [
+  {
+   "config": "AM_pb_p1_l_XAGUSD_XAUUSD_k12",
+   "track": "AM",
+   "pooled_pf": 1.378491,
+   "pooled_wr": 0.554492,
+   "worst_symbol_pf": 1.378,
+   "worst_symbol": "XAUUSD",
+   "P1_gap_pf": 0.122
+  },
+  {
+   "config": "AM_pb_p1_l_XAGUSD_XAUUSD_k24",
+   "track": "AM",
+   "pooled_pf": 1.331755,
+   "pooled_wr": 0.54902,
+   "worst_symbol_pf": 1.332,
+   "worst_symbol": "XAUUSD",
+   "P1_gap_pf": 0.168
+  },
+  {
+   "config": "AM_pb_p1_l_XAUUSD_EURUSD_k24",
+   "track": "AM",
+   "pooled_pf": 1.267341,
+   "pooled_wr": 0.542493,
+   "worst_symbol_pf": 1.267,
+   "worst_symbol": "EURUSD",
+   "P1_gap_pf": 0.233
+  },
+  {
+   "config": "AM_bp_p0_l_XAGUSD_XAUUSD_k12",
+   "track": "AM",
+   "pooled_pf": 1.263588,
+   "pooled_wr": 0.532905,
+   "worst_symbol_pf": 1.264,
+   "worst_symbol": "XAUUSD",
+   "P1_gap_pf": 0.236
+  },
+  {
+   "config": "AL_cf_p0_l_h1_1.5",
+   "track": "AL",
+   "pooled_pf": 1.263378,
+   "pooled_wr": 0.579365,
+   "worst_symbol_pf": 0.716,
+   "worst_symbol": "BNBUSDT",
+   "P1_gap_pf": 0.784
+  },
+  {
+   "config": "AM_pb_p1_l_XAUUSD_EURUSD_k12",
+   "track": "AM",
+   "pooled_pf": 1.257153,
+   "pooled_wr": 0.526316,
+   "worst_symbol_pf": 1.257,
+   "worst_symbol": "EURUSD",
+   "P1_gap_pf": 0.243
+  },
+  {
+   "config": "AL_bp_p0_l_h1_1.3",
+   "track": "AL",
+   "pooled_pf": 1.207485,
+   "pooled_wr": 0.464455,
+   "worst_symbol_pf": 0.521,
+   "worst_symbol": "EURUSD",
+   "P1_gap_pf": 0.979
+  },
+  {
+   "config": "AI_cf_p0_l_k12",
+   "track": "AI",
+   "pooled_pf": 1.162786,
+   "pooled_wr": 0.512699,
+   "worst_symbol_pf": 0.809,
+   "worst_symbol": "BNBUSDT",
+   "P1_gap_pf": 0.691
+  },
+  {
+   "config": "AM_bp_p0_l_XAUUSD_EURUSD_k24",
+   "track": "AM",
+   "pooled_pf": 1.1486,
+   "pooled_wr": 0.505102,
+   "worst_symbol_pf": 1.149,
+   "worst_symbol": "EURUSD",
+   "P1_gap_pf": 0.351
+  },
+  {
+   "config": "AM_bp_p0_l_XAGUSD_XAUUSD_k24",
+   "track": "AM",
+   "pooled_pf": 1.146467,
+   "pooled_wr": 0.516522,
+   "worst_symbol_pf": 1.146,
+   "worst_symbol": "XAUUSD",
+   "P1_gap_pf": 0.354
+  }
+ ],
+ "decision_support": "0 configs pass ALL of P1+P2+P3+P4 (honest zero, v45.1 GB3 precedent: 80/80 -> 0 enqueued); P1 per-symbol bar (WR>=0.55 AND PF>=1.5 on EVERY symbol) is the binding constraint; near-misses listed with exact PF gaps for owner decision (TH6); NO bar movement applied"
+}

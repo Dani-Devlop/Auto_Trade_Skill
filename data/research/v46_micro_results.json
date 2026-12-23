@@ -1,0 +1,1211 @@
+{
+ "schema": "v46-TD-micro-results",
+ "created_utc": "2026-12-23T12:01:55Z",
+ "prereg": "docs/preregistration/v46_micro_prereg_td.json",
+ "summary": {
+  "N_variants_tested": 32,
+  "BH_reject": 0,
+  "eligible": []
+ },
+ "variants": {
+  "TD1_carry_long_8h": {
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 635,
+     "win_rate": 0.4835,
+     "profit_factor": 0.8283,
+     "expectancy_R": -0.003138,
+     "max_dd_pct": 2.81
+    },
+    "ETHUSDT": {
+     "n": 628,
+     "win_rate": 0.4889,
+     "profit_factor": 0.963,
+     "expectancy_R": -0.000903,
+     "max_dd_pct": 3.94
+    },
+    "SOLUSDT": {
+     "n": 623,
+     "win_rate": 0.4559,
+     "profit_factor": 0.7894,
+     "expectancy_R": -0.006602,
+     "max_dd_pct": 5.64
+    },
+    "BNBUSDT": {
+     "n": 652,
+     "win_rate": 0.5521,
+     "profit_factor": 1.0228,
+     "expectancy_R": 0.000391,
+     "max_dd_pct": 4.18
+    },
+    "XRPUSDT": {
+     "n": 640,
+     "win_rate": 0.4297,
+     "profit_factor": 0.743,
+     "expectancy_R": -0.006954,
+     "max_dd_pct": 4.98
+    },
+    "ADAUSDT": {
+     "n": 631,
+     "win_rate": 0.401,
+     "profit_factor": 0.6355,
+     "expectancy_R": -0.01347,
+     "max_dd_pct": 9.03
+    },
+    "DOGEUSDT": {
+     "n": 610,
+     "win_rate": 0.4639,
+     "profit_factor": 0.9111,
+     "expectancy_R": -0.00254,
+     "max_dd_pct": 4.1
+    },
+    "LINKUSDT": {
+     "n": 620,
+     "win_rate": 0.4694,
+     "profit_factor": 0.9593,
+     "expectancy_R": -0.001088,
+     "max_dd_pct": 2.28
+    },
+    "AVAXUSDT": {
+     "n": 626,
+     "win_rate": 0.4712,
+     "profit_factor": 0.8405,
+     "expectancy_R": -0.005074,
+     "max_dd_pct": 6.21
+    },
+    "DOTUSDT": {
+     "n": 630,
+     "win_rate": 0.4286,
+     "profit_factor": 0.867,
+     "expectancy_R": -0.004249,
+     "max_dd_pct": 3.43
+    }
+   },
+   "pooled": {
+    "n": 6295,
+    "win_rate": 0.4647,
+    "profit_factor": 0.8407,
+    "expectancy_R": -0.00436,
+    "max_dd_pct": 24.88
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1872,
+     "win_rate": 0.414,
+     "profit_factor": 0.6867,
+     "expectancy_R": -0.007909,
+     "max_dd_pct": 14.82
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD1_carry_long_24h": {
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 623,
+     "win_rate": 0.496,
+     "profit_factor": 0.8514,
+     "expectancy_R": -0.004419,
+     "max_dd_pct": 5.75
+    },
+    "ETHUSDT": {
+     "n": 617,
+     "win_rate": 0.483,
+     "profit_factor": 1.0173,
+     "expectancy_R": 0.000808,
+     "max_dd_pct": 7.72
+    },
+    "SOLUSDT": {
+     "n": 611,
+     "win_rate": 0.4288,
+     "profit_factor": 0.8563,
+     "expectancy_R": -0.008199,
+     "max_dd_pct": 13.74
+    },
+    "BNBUSDT": {
+     "n": 652,
+     "win_rate": 0.5828,
+     "profit_factor": 1.2469,
+     "expectancy_R": 0.00761,
+     "max_dd_pct": 7.72
+    },
+    "XRPUSDT": {
+     "n": 627,
+     "win_rate": 0.3892,
+     "profit_factor": 0.8225,
+     "expectancy_R": -0.007914,
+     "max_dd_pct": 8.33
+    },
+    "ADAUSDT": {
+     "n": 622,
+     "win_rate": 0.41,
+     "profit_factor": 0.6622,
+     "expectancy_R": -0.021507,
+     "max_dd_pct": 16.08
+    },
+    "DOGEUSDT": {
+     "n": 604,
+     "win_rate": 0.4156,
+     "profit_factor": 0.7045,
+     "expectancy_R": -0.017106,
+     "max_dd_pct": 13.48
+    },
+    "LINKUSDT": {
+     "n": 610,
+     "win_rate": 0.4492,
+     "profit_factor": 0.8883,
+     "expectancy_R": -0.005809,
+     "max_dd_pct": 10.42
+    },
+    "AVAXUSDT": {
+     "n": 620,
+     "win_rate": 0.3984,
+     "profit_factor": 0.7231,
+     "expectancy_R": -0.017027,
+     "max_dd_pct": 15.03
+    },
+    "DOTUSDT": {
+     "n": 620,
+     "win_rate": 0.4,
+     "profit_factor": 0.6066,
+     "expectancy_R": -0.02488,
+     "max_dd_pct": 14.6
+    }
+   },
+   "pooled": {
+    "n": 6206,
+    "win_rate": 0.446,
+    "profit_factor": 0.8073,
+    "expectancy_R": -0.009748,
+    "max_dd_pct": 47.56
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1851,
+     "win_rate": 0.3971,
+     "profit_factor": 0.7462,
+     "expectancy_R": -0.013061,
+     "max_dd_pct": 24.67
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD1_carry_long_72h": {
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 598,
+     "win_rate": 0.5301,
+     "profit_factor": 0.8257,
+     "expectancy_R": -0.010398,
+     "max_dd_pct": 16.34
+    },
+    "ETHUSDT": {
+     "n": 594,
+     "win_rate": 0.4815,
+     "profit_factor": 1.0873,
+     "expectancy_R": 0.00828,
+     "max_dd_pct": 20.75
+    },
+    "SOLUSDT": {
+     "n": 586,
+     "win_rate": 0.4744,
+     "profit_factor": 0.7597,
+     "expectancy_R": -0.025485,
+     "max_dd_pct": 29.35
+    },
+    "BNBUSDT": {
+     "n": 636,
+     "win_rate": 0.566,
+     "profit_factor": 1.4968,
+     "expectancy_R": 0.028237,
+     "max_dd_pct": 22.19
+    },
+    "XRPUSDT": {
+     "n": 599,
+     "win_rate": 0.3122,
+     "profit_factor": 0.6086,
+     "expectancy_R": -0.03479,
+     "max_dd_pct": 26.63
+    },
+    "ADAUSDT": {
+     "n": 588,
+     "win_rate": 0.335,
+     "profit_factor": 0.3746,
+     "expectancy_R": -0.078118,
+     "max_dd_pct": 37.96
+    },
+    "DOGEUSDT": {
+     "n": 574,
+     "win_rate": 0.3711,
+     "profit_factor": 0.5495,
+     "expectancy_R": -0.056245,
+     "max_dd_pct": 31.74
+    },
+    "LINKUSDT": {
+     "n": 585,
+     "win_rate": 0.4051,
+     "profit_factor": 0.7452,
+     "expectancy_R": -0.027212,
+     "max_dd_pct": 27.16
+    },
+    "AVAXUSDT": {
+     "n": 586,
+     "win_rate": 0.3925,
+     "profit_factor": 0.5875,
+     "expectancy_R": -0.053841,
+     "max_dd_pct": 36.75
+    },
+    "DOTUSDT": {
+     "n": 588,
+     "win_rate": 0.3282,
+     "profit_factor": 0.3931,
+     "expectancy_R": -0.077073,
+     "max_dd_pct": 36.53
+    }
+   },
+   "pooled": {
+    "n": 5934,
+    "win_rate": 0.421,
+    "profit_factor": 0.6843,
+    "expectancy_R": -0.032039,
+    "max_dd_pct": 87.43
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1771,
+     "win_rate": 0.4698,
+     "profit_factor": 0.8634,
+     "expectancy_R": -0.01336,
+     "max_dd_pct": 31.7
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD1_carry_short_8h": {
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 645,
+     "win_rate": 0.5085,
+     "profit_factor": 1.2084,
+     "expectancy_R": 0.003089,
+     "max_dd_pct": 1.78
+    },
+    "ETHUSDT": {
+     "n": 652,
+     "win_rate": 0.5383,
+     "profit_factor": 1.0577,
+     "expectancy_R": 0.001521,
+     "max_dd_pct": 6.96
+    },
+    "SOLUSDT": {
+     "n": 608,
+     "win_rate": 0.5049,
+     "profit_factor": 0.9467,
+     "expectancy_R": -0.001625,
+     "max_dd_pct": 4.96
+    },
+    "BNBUSDT": {
+     "n": 627,
+     "win_rate": 0.5279,
+     "profit_factor": 1.2089,
+     "expectancy_R": 0.003558,
+     "max_dd_pct": 3.36
+    },
+    "XRPUSDT": {
+     "n": 605,
+     "win_rate": 0.5884,
+     "profit_factor": 1.0242,
+     "expectancy_R": 0.000657,
+     "max_dd_pct": 3.22
+    },
+    "ADAUSDT": {
+     "n": 625,
+     "win_rate": 0.6,
+     "profit_factor": 1.0108,
+     "expectancy_R": 0.000392,
+     "max_dd_pct": 5.54
+    },
+    "DOGEUSDT": {
+     "n": 602,
+     "win_rate": 0.5864,
+     "profit_factor": 1.3733,
+     "expectancy_R": 0.009819,
+     "max_dd_pct": 3.52
+    },
+    "LINKUSDT": {
+     "n": 666,
+     "win_rate": 0.5495,
+     "profit_factor": 1.2486,
+     "expectancy_R": 0.00735,
+     "max_dd_pct": 4.67
+    },
+    "AVAXUSDT": {
+     "n": 607,
+     "win_rate": 0.5997,
+     "profit_factor": 1.3738,
+     "expectancy_R": 0.010585,
+     "max_dd_pct": 4.28
+    },
+    "DOTUSDT": {
+     "n": 627,
+     "win_rate": 0.6093,
+     "profit_factor": 1.5011,
+     "expectancy_R": 0.013309,
+     "max_dd_pct": 3.25
+    }
+   },
+   "pooled": {
+    "n": 6264,
+    "win_rate": 0.5608,
+    "profit_factor": 1.1852,
+    "expectancy_R": 0.00486,
+    "max_dd_pct": 6.96
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1866,
+     "win_rate": 0.5729,
+     "profit_factor": 1.0893,
+     "expectancy_R": 0.002194,
+     "max_dd_pct": 6.4
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD1_carry_short_24h": {
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 641,
+     "win_rate": 0.5725,
+     "profit_factor": 1.5174,
+     "expectancy_R": 0.012278,
+     "max_dd_pct": 4.31
+    },
+    "ETHUSDT": {
+     "n": 646,
+     "win_rate": 0.5604,
+     "profit_factor": 1.2202,
+     "expectancy_R": 0.009605,
+     "max_dd_pct": 12.24
+    },
+    "SOLUSDT": {
+     "n": 598,
+     "win_rate": 0.51,
+     "profit_factor": 1.2881,
+     "expectancy_R": 0.012078,
+     "max_dd_pct": 7.95
+    },
+    "BNBUSDT": {
+     "n": 622,
+     "win_rate": 0.5611,
+     "profit_factor": 1.6647,
+     "expectancy_R": 0.014602,
+     "max_dd_pct": 4.69
+    },
+    "XRPUSDT": {
+     "n": 600,
+     "win_rate": 0.585,
+     "profit_factor": 1.5815,
+     "expectancy_R": 0.019067,
+     "max_dd_pct": 6.22
+    },
+    "ADAUSDT": {
+     "n": 616,
+     "win_rate": 0.6282,
+     "profit_factor": 1.7022,
+     "expectancy_R": 0.02571,
+     "max_dd_pct": 5.19
+    },
+    "DOGEUSDT": {
+     "n": 593,
+     "win_rate": 0.6661,
+     "profit_factor": 1.7002,
+     "expectancy_R": 0.027897,
+     "max_dd_pct": 9.0
+    },
+    "LINKUSDT": {
+     "n": 657,
+     "win_rate": 0.5921,
+     "profit_factor": 1.4012,
+     "expectancy_R": 0.017693,
+     "max_dd_pct": 7.47
+    },
+    "AVAXUSDT": {
+     "n": 598,
+     "win_rate": 0.6321,
+     "profit_factor": 1.8071,
+     "expectancy_R": 0.030686,
+     "max_dd_pct": 6.1
+    },
+    "DOTUSDT": {
+     "n": 617,
+     "win_rate": 0.6532,
+     "profit_factor": 2.0804,
+     "expectancy_R": 0.037065,
+     "max_dd_pct": 6.25
+    }
+   },
+   "pooled": {
+    "n": 6188,
+    "win_rate": 0.5957,
+    "profit_factor": 1.5753,
+    "expectancy_R": 0.020531,
+    "max_dd_pct": 12.24
+   },
+   "gates": {
+    "P1": true,
+    "P3": true,
+    "perm_p": 0.493506,
+    "oos": {
+     "n": 1845,
+     "win_rate": 0.6033,
+     "profit_factor": 1.5335,
+     "expectancy_R": 0.018089,
+     "max_dd_pct": 6.95
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD1_carry_short_72h": {
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 624,
+     "win_rate": 0.5449,
+     "profit_factor": 1.6872,
+     "expectancy_R": 0.029614,
+     "max_dd_pct": 11.46
+    },
+    "ETHUSDT": {
+     "n": 626,
+     "win_rate": 0.5591,
+     "profit_factor": 1.1097,
+     "expectancy_R": 0.010589,
+     "max_dd_pct": 31.74
+    },
+    "SOLUSDT": {
+     "n": 576,
+     "win_rate": 0.5538,
+     "profit_factor": 1.3215,
+     "expectancy_R": 0.025037,
+     "max_dd_pct": 18.58
+    },
+    "BNBUSDT": {
+     "n": 610,
+     "win_rate": 0.5787,
+     "profit_factor": 1.4435,
+     "expectancy_R": 0.019863,
+     "max_dd_pct": 13.32
+    },
+    "XRPUSDT": {
+     "n": 584,
+     "win_rate": 0.6781,
+     "profit_factor": 1.8767,
+     "expectancy_R": 0.04109,
+     "max_dd_pct": 12.66
+    },
+    "ADAUSDT": {
+     "n": 597,
+     "win_rate": 0.6583,
+     "profit_factor": 1.9157,
+     "expectancy_R": 0.055296,
+     "max_dd_pct": 15.01
+    },
+    "DOGEUSDT": {
+     "n": 574,
+     "win_rate": 0.6341,
+     "profit_factor": 1.8198,
+     "expectancy_R": 0.057853,
+     "max_dd_pct": 15.85
+    },
+    "LINKUSDT": {
+     "n": 641,
+     "win_rate": 0.6365,
+     "profit_factor": 1.534,
+     "expectancy_R": 0.038295,
+     "max_dd_pct": 18.27
+    },
+    "AVAXUSDT": {
+     "n": 578,
+     "win_rate": 0.5675,
+     "profit_factor": 1.7637,
+     "expectancy_R": 0.052528,
+     "max_dd_pct": 17.32
+    },
+    "DOTUSDT": {
+     "n": 603,
+     "win_rate": 0.6882,
+     "profit_factor": 2.8025,
+     "expectancy_R": 0.083623,
+     "max_dd_pct": 10.3
+    }
+   },
+   "pooled": {
+    "n": 6013,
+    "win_rate": 0.6097,
+    "profit_factor": 1.6554,
+    "expectancy_R": 0.04111,
+    "max_dd_pct": 31.74
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1777,
+     "win_rate": 0.5295,
+     "profit_factor": 1.2264,
+     "expectancy_R": 0.018255,
+     "max_dd_pct": 15.43
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_BTCUSDT_h1_Hh1_s1": {
+   "pooled": {
+    "n": 4759,
+    "win_rate": 0.0509,
+    "profit_factor": 0.0323,
+    "expectancy_R": -0.001393,
+    "max_dd_pct": 6.42
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1418,
+     "win_rate": 0.0423,
+     "profit_factor": 0.0254,
+     "expectancy_R": -0.001422,
+     "max_dd_pct": 2.0
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_BTCUSDT_h1_Hh1_s-1": {
+   "pooled": {
+    "n": 4629,
+    "win_rate": 0.0343,
+    "profit_factor": 0.0154,
+    "expectancy_R": -0.001398,
+    "max_dd_pct": 6.27
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1382,
+     "win_rate": 0.0318,
+     "profit_factor": 0.0112,
+     "expectancy_R": -0.001409,
+     "max_dd_pct": 1.93
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_BTCUSDT_h3_Hh3_s1": {
+   "pooled": {
+    "n": 4759,
+    "win_rate": 0.1227,
+    "profit_factor": 0.099,
+    "expectancy_R": -0.001438,
+    "max_dd_pct": 6.61
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1418,
+     "win_rate": 0.1072,
+     "profit_factor": 0.079,
+     "expectancy_R": -0.001492,
+     "max_dd_pct": 2.09
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_BTCUSDT_h3_Hh3_s-1": {
+   "pooled": {
+    "n": 4628,
+    "win_rate": 0.1266,
+    "profit_factor": 0.0792,
+    "expectancy_R": -0.001339,
+    "max_dd_pct": 6.01
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1381,
+     "win_rate": 0.1043,
+     "profit_factor": 0.0717,
+     "expectancy_R": -0.001347,
+     "max_dd_pct": 1.84
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_BTCUSDT_h12_Hh12_s1": {
+   "pooled": {
+    "n": 4759,
+    "win_rate": 0.2524,
+    "profit_factor": 0.2875,
+    "expectancy_R": -0.001428,
+    "max_dd_pct": 6.57
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1418,
+     "win_rate": 0.2348,
+     "profit_factor": 0.2663,
+     "expectancy_R": -0.001472,
+     "max_dd_pct": 2.07
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_BTCUSDT_h12_Hh12_s-1": {
+   "pooled": {
+    "n": 4628,
+    "win_rate": 0.2699,
+    "profit_factor": 0.3122,
+    "expectancy_R": -0.00117,
+    "max_dd_pct": 5.29
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1381,
+     "win_rate": 0.2433,
+     "profit_factor": 0.2535,
+     "expectancy_R": -0.00128,
+     "max_dd_pct": 1.76
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_liquid_p20_BTCUSDT_h1_Hh1_s1": {
+   "pooled": {
+    "n": 42095,
+    "win_rate": 0.0001,
+    "profit_factor": 0.0,
+    "expectancy_R": -0.0014,
+    "max_dd_pct": 44.54
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12572,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "expectancy_R": -0.001399,
+     "max_dd_pct": 16.13
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_liquid_p20_BTCUSDT_h3_Hh3_s1": {
+   "pooled": {
+    "n": 42094,
+    "win_rate": 0.1469,
+    "profit_factor": 0.1171,
+    "expectancy_R": -0.001393,
+    "max_dd_pct": 44.36
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12576,
+     "win_rate": 0.1034,
+     "profit_factor": 0.0705,
+     "expectancy_R": -0.001422,
+     "max_dd_pct": 16.37
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_liquid_p20_BTCUSDT_h12_Hh12_s1": {
+   "pooled": {
+    "n": 42089,
+    "win_rate": 0.3043,
+    "profit_factor": 0.3847,
+    "expectancy_R": -0.001358,
+    "max_dd_pct": 43.54
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12573,
+     "win_rate": 0.2625,
+     "profit_factor": 0.2853,
+     "expectancy_R": -0.001444,
+     "max_dd_pct": 16.6
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_illiquid_p80_BTCUSDT_h1_Hh1_s1": {
+   "pooled": {
+    "n": 42919,
+    "win_rate": 0.387,
+    "profit_factor": 0.2863,
+    "expectancy_R": -0.001395,
+    "max_dd_pct": 45.05
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12824,
+     "win_rate": 0.3116,
+     "profit_factor": 0.2011,
+     "expectancy_R": -0.001395,
+     "max_dd_pct": 16.38
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_illiquid_p80_BTCUSDT_h3_Hh3_s1": {
+   "pooled": {
+    "n": 42919,
+    "win_rate": 0.3271,
+    "profit_factor": 0.3783,
+    "expectancy_R": -0.001388,
+    "max_dd_pct": 44.91
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12824,
+     "win_rate": 0.2879,
+     "profit_factor": 0.2906,
+     "expectancy_R": -0.001403,
+     "max_dd_pct": 16.47
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_illiquid_p80_BTCUSDT_h12_Hh12_s1": {
+   "pooled": {
+    "n": 42919,
+    "win_rate": 0.3756,
+    "profit_factor": 0.5502,
+    "expectancy_R": -0.001366,
+    "max_dd_pct": 44.42
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12824,
+     "win_rate": 0.3433,
+     "profit_factor": 0.4497,
+     "expectancy_R": -0.001456,
+     "max_dd_pct": 17.04
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_persistence_BTCUSDT": {
+   "autocorr": {
+    "lag1": 0.165,
+    "lag2": 0.0977,
+    "lag3": 0.0788,
+    "lag4": 0.0664,
+    "lag5": 0.0547,
+    "lag6": 0.0548
+   },
+   "n_bars": 210528,
+   "gates": {
+    "insufficient_n": true
+   }
+  },
+  "TD2_imb_extreme_ETHUSDT_h1_Hh1_s1": {
+   "pooled": {
+    "n": 4644,
+    "win_rate": 0.1085,
+    "profit_factor": 0.0903,
+    "expectancy_R": -0.001407,
+    "max_dd_pct": 6.33
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1390,
+     "win_rate": 0.1245,
+     "profit_factor": 0.0996,
+     "expectancy_R": -0.001406,
+     "max_dd_pct": 1.94
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_ETHUSDT_h1_Hh1_s-1": {
+   "pooled": {
+    "n": 4505,
+    "win_rate": 0.097,
+    "profit_factor": 0.0553,
+    "expectancy_R": -0.001398,
+    "max_dd_pct": 6.1
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1337,
+     "win_rate": 0.0942,
+     "profit_factor": 0.0635,
+     "expectancy_R": -0.001394,
+     "max_dd_pct": 1.85
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_ETHUSDT_h3_Hh3_s1": {
+   "pooled": {
+    "n": 4644,
+    "win_rate": 0.2061,
+    "profit_factor": 0.2095,
+    "expectancy_R": -0.001445,
+    "max_dd_pct": 6.49
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1390,
+     "win_rate": 0.2216,
+     "profit_factor": 0.2202,
+     "expectancy_R": -0.001441,
+     "max_dd_pct": 1.98
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_ETHUSDT_h3_Hh3_s-1": {
+   "pooled": {
+    "n": 4505,
+    "win_rate": 0.2222,
+    "profit_factor": 0.1988,
+    "expectancy_R": -0.001329,
+    "max_dd_pct": 5.81
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1337,
+     "win_rate": 0.2214,
+     "profit_factor": 0.2074,
+     "expectancy_R": -0.001285,
+     "max_dd_pct": 1.71
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_ETHUSDT_h12_Hh12_s1": {
+   "pooled": {
+    "n": 4644,
+    "win_rate": 0.3232,
+    "profit_factor": 0.4512,
+    "expectancy_R": -0.001453,
+    "max_dd_pct": 6.53
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1390,
+     "win_rate": 0.3388,
+     "profit_factor": 0.4898,
+     "expectancy_R": -0.001345,
+     "max_dd_pct": 1.86
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_imb_extreme_ETHUSDT_h12_Hh12_s-1": {
+   "pooled": {
+    "n": 4505,
+    "win_rate": 0.3554,
+    "profit_factor": 0.4934,
+    "expectancy_R": -0.001233,
+    "max_dd_pct": 5.44
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 1337,
+     "win_rate": 0.3448,
+     "profit_factor": 0.4886,
+     "expectancy_R": -0.001239,
+     "max_dd_pct": 1.68
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_liquid_p20_ETHUSDT_h1_Hh1_s1": {
+   "pooled": {
+    "n": 41938,
+    "win_rate": 0.0002,
+    "profit_factor": 0.0,
+    "expectancy_R": -0.001399,
+    "max_dd_pct": 44.4
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12522,
+     "win_rate": 0.0,
+     "profit_factor": 0.0,
+     "expectancy_R": -0.0014,
+     "max_dd_pct": 16.08
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_liquid_p20_ETHUSDT_h3_Hh3_s1": {
+   "pooled": {
+    "n": 41938,
+    "win_rate": 0.2225,
+    "profit_factor": 0.2084,
+    "expectancy_R": -0.001391,
+    "max_dd_pct": 44.2
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12522,
+     "win_rate": 0.2192,
+     "profit_factor": 0.199,
+     "expectancy_R": -0.001406,
+     "max_dd_pct": 16.14
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_liquid_p20_ETHUSDT_h12_Hh12_s1": {
+   "pooled": {
+    "n": 41936,
+    "win_rate": 0.3655,
+    "profit_factor": 0.5149,
+    "expectancy_R": -0.001335,
+    "max_dd_pct": 42.87
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12520,
+     "win_rate": 0.3655,
+     "profit_factor": 0.522,
+     "expectancy_R": -0.001299,
+     "max_dd_pct": 15.07
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_illiquid_p80_ETHUSDT_h1_Hh1_s1": {
+   "pooled": {
+    "n": 42357,
+    "win_rate": 0.4673,
+    "profit_factor": 0.4126,
+    "expectancy_R": -0.00142,
+    "max_dd_pct": 45.2
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12645,
+     "win_rate": 0.4698,
+     "profit_factor": 0.4179,
+     "expectancy_R": -0.001392,
+     "max_dd_pct": 16.15
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_illiquid_p80_ETHUSDT_h3_Hh3_s1": {
+   "pooled": {
+    "n": 42357,
+    "win_rate": 0.3767,
+    "profit_factor": 0.4841,
+    "expectancy_R": -0.001422,
+    "max_dd_pct": 45.25
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12645,
+     "win_rate": 0.3794,
+     "profit_factor": 0.4898,
+     "expectancy_R": -0.001387,
+     "max_dd_pct": 16.1
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD3_illiquid_p80_ETHUSDT_h12_Hh12_s1": {
+   "pooled": {
+    "n": 42357,
+    "win_rate": 0.4094,
+    "profit_factor": 0.6272,
+    "expectancy_R": -0.001451,
+    "max_dd_pct": 45.97
+   },
+   "gates": {
+    "P1": false,
+    "P3": false,
+    "perm_p": 1.0,
+    "oos": {
+     "n": 12645,
+     "win_rate": 0.4129,
+     "profit_factor": 0.6349,
+     "expectancy_R": -0.001403,
+     "max_dd_pct": 16.29
+    },
+    "bh_reject": false,
+    "ENQUEUE_ELIGIBLE": false
+   }
+  },
+  "TD2_persistence_ETHUSDT": {
+   "autocorr": {
+    "lag1": 0.171,
+    "lag2": 0.1028,
+    "lag3": 0.0873,
+    "lag4": 0.0754,
+    "lag5": 0.0679,
+    "lag6": 0.0629
+   },
+   "n_bars": 210528,
+   "gates": {
+    "insufficient_n": true
+   }
+  }
+ },
+ "td4_regime_interaction": {
+  "side1": {
+   "0": {
+    "n": 1244,
+    "win_rate": 0.1238,
+    "profit_factor": 0.0925,
+    "expectancy_R": -0.001484,
+    "max_dd_pct": 1.83
+   },
+   "1": {
+    "n": 479,
+    "win_rate": 0.1336,
+    "profit_factor": 0.1106,
+    "expectancy_R": -0.00146,
+    "max_dd_pct": 0.7
+   },
+   "2": {
+    "n": 1566,
+    "win_rate": 0.0945,
+    "profit_factor": 0.0641,
+    "expectancy_R": -0.001468,
+    "max_dd_pct": 2.27
+   }
+  },
+  "side-1": {
+   "0": {
+    "n": 1256,
+    "win_rate": 0.1409,
+    "profit_factor": 0.0922,
+    "expectancy_R": -0.001321,
+    "max_dd_pct": 1.65
+   },
+   "1": {
+    "n": 446,
+    "win_rate": 0.1143,
+    "profit_factor": 0.0636,
+    "expectancy_R": -0.001361,
+    "max_dd_pct": 0.61
+   },
+   "2": {
+    "n": 1697,
+    "win_rate": 0.1061,
+    "profit_factor": 0.0666,
+    "expectancy_R": -0.001384,
+    "max_dd_pct": 2.32
+   }
+  }
+ },
+ "elapsed_s": 24.9
+}

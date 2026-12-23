@@ -1,0 +1,23 @@
+{
+ "schema": "v471-UC-manifest",
+ "generated_utc": "2026-12-23T13:45:00Z",
+ "activation_package": {
+  "order_gate": "scripts/v28_demo_ops.py (OrderGate, LOCK_RC=7, pass_set=0)",
+  "bridge": "scripts/mt5_bridge_v1.py (MT5BridgeV1 PAPER backend; guards: spread-shock/stale-quote/daily-cap/consec-loss; idempotent ledger; heartbeat)",
+  "journal": "KillSwitchHarness hash-chained journal + halt-and-flatten (v28/v41/v36k)",
+  "hardening_v471": ["scripts/v471_order_hardening.py", "scripts/v471_sizing.py"],
+  "dd_control_uf7": "scripts/v471_sizing.py::DDController (10/12.5/8 hysteresis LOCKED)",
+  "trust_ladder": "scripts/v471_trust_ladder.py (rung gates as code)",
+  "kill_switch": "scripts/v45_kill_switch.py (5-min loop, live, state clean)",
+  "reconcile": "scripts/v45_reconcile.py (6h loop, live, mismatch_count=0 fresh)"
+ },
+ "lock_state": {
+  "pass_set": 0,
+  "rc7_adversarial_proof": "FATAL rc=7 refusal VERBATIM this cycle",
+  "mock_rehearsal": "v41_ca5 5/5 PASS + v36k invariants true (device-side re-run 2026-12-23)",
+  "forward_counters_touched": false,
+  "note": "BUILD-ONLY LOCKED (R109): enables nothing without owner words"
+ },
+ "tests": "609/0 (includes 12 order-hardening + 11 sizing + 9 ladder tests)",
+ "demo_runbook": "docs/bridge/v47_checkpoints/UC_demo_activation.md (UC5/UC6)"
+}

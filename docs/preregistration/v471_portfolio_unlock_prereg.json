@@ -1,0 +1,46 @@
+{
+ "schema": "v471-portfolio-unlock-prereg",
+ "declared_utc": "2026-12-23T13:10:38Z",
+ "rule": "UNLOCK portfolio rebalance automation ONLY IF: (1) p_ruin < 0.01 at heat_cap in 10k MC; (2) >= 3 independent alpha source clusters with each cluster n >= 30 forward trades; (3) max pairwise |rho| (daily R, >= 90d window) < 0.60",
+ "legs_now": {
+  "leg1_p_ruin_lt_0.01": true,
+  "leg1_model_disclosure": "THIS i.i.d. bootstrap p_ruin=0 contrasts with prior correlated-ruin MC p_ruin 0.80-0.90 (v39/v45): prior model draws SIMULTANEOUS correlated losses across tracks; this model resamples each track independently and sequentially. Lower value here does NOT override the prior REFUSE nor the pre-registered multi-leg rule (R112 no post-hoc edits).",
+  "leg2_clusters_ge3_each_n30": false,
+  "leg2_detail": {
+   "c0": {
+    "tracks": [
+     "track_a"
+    ],
+    "n": 22
+   },
+   "c1": {
+    "tracks": [
+     "track_e"
+    ],
+    "n": 1
+   },
+   "c2": {
+    "tracks": [
+     "track_f"
+    ],
+    "n": 13
+   },
+   "c3": {
+    "tracks": [
+     "track_g",
+     "track_k"
+    ],
+    "n": 17
+   },
+   "c4": {
+    "tracks": [
+     "track_h34"
+    ],
+    "n": 8
+   }
+  },
+  "leg3_max_corr_lt_0.60_over_90d": false,
+  "leg3_note": "90d window not yet spannable (window_days=9.01) \u2014 leg untestable now"
+ },
+ "decision": "REFUSE (R112) \u2014 legs 2+3 FAIL/untestable; carry prior honest REFUSE; no post-hoc edits"
+}

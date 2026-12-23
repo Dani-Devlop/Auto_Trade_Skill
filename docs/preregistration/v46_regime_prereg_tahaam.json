@@ -1,0 +1,26 @@
+{
+ "schema": "v46-TC-regime-prereg",
+ "created_utc": "2026-12-23T12:00:00Z",
+ "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+ "owner_words": "DEEP REGIME RESEARCH (PHASE 3T (v46) 2026-12-23, verbatim: DEEP REGIME RESEARCH); targets: TC1 atlas on FULL data; TC2 2-3 regime-aware enqueued IF gates pass; TC3 transition model; TC4 persistence study; TC5 regime-conditional portfolio",
+ "commit_before_run": true,
+ "atlas_spec_predeclared": {
+  "tf": "h1",
+  "symbols": {"fx_metals": ["XAUUSD", "XAGUSD", "EURUSD", "GBPJPY", "AUDJPY"], "crypto": ["BTCUSDT", "ETHUSDT", "XRPUSDT", "SOLUSDT", "BNBUSDT", "ADAUSDT", "LINKUSDT", "AVAXUSDT"]},
+  "features_per_bar": ["log-ret", "realized vol 24 bars (log-ret std)", "ADX14 (engine prim.adx)", "BB width pct (engine prim.bollinger k=2)"],
+  "standardization": "z-score on the FULL symbol series (fit-transform; no leakage INTO forward bars - data capped at forward_start 2026-12-12T16:53:54Z)",
+  "GMM": {"k": 3, "covariance_type": "full", "n_init": 5, "max_iter": 200, "seed": 20261223},
+  "HMM": {"model": "GaussianHMM n_components=3 (hmmlearn 0.3.3)", "covariance_type": "full", "n_iter": 200, "seed": 20261223, "features": ["log-ret", "realized vol 24"]},
+  "regime_names": "data-driven (no relabeling to fit a narrative; labels = component index sorted by mean realized vol)"
+ },
+ "tc2_variant_gates_predeclared": {
+  "definition": "regime-conditional variant = (v46 config, regime r): trades of that config entered ONLY in regime r",
+  "gates": "P1': pooled n>=50, WR>=0.55, PF>=1.5, DD<=15%% per (config, regime); P3': OOS (purged 70/30 + 24h embargo) n>=30, PF>=1.3, WR>=0.52; P4': BH-FDR q=0.10 across ALL (config, regime) pairs tested",
+  "enqueue_rule": "variant passes P1' AND P3' AND P4' -> eligible for TC2 enqueue consideration (owner target 2-3 IF gates pass); else honest zero (R45)",
+  "honesty": "regime labels are data-driven per symbol; NO regime peeking (regime assigned from the entry bar's own features, causal)"
+ },
+ "tc3_transition_predeclared": "transition matrices (GMM + HMM) + lead-lag: P(regime change at t+k | realized-vol percentile > 90 at t) for k in {1,4,24} vs unconditional baseline",
+ "tc4_persistence_predeclared": "dwell-time distribution per regime per symbol (bars), median/p90/max; long-lived vs transient classification at median >= 120 h1-bars",
+ "tc5_predeclared": "regime-conditional rolling 90d correlation of per-track ledger returns (TE2 machinery) split by GMM regime of BTCUSDT (crypto) / XAUUSD (metals+FX)",
+ "honesty": "no bar movement; results committed verbatim including failures; historical NEVER summed with forward"
+}
