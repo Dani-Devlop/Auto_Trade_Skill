@@ -118,7 +118,12 @@ child gate_actions 3600 sh -c "while :; do $PY $ATS/v44_gate_actions.py --root $
 # (rc=7 structural lock + ATS_ALLOW_REAL_ORDERS guard); tamper-evident journal;
 # writes ONLY under data/forward/shadow/ (uncounted namespace); executor feeds
 # signals via fail-open signals_inbox.jsonl (dedup by scenario|ts_in|side).
-child shadow 300 sh -c "while :; do $PY $ATS/v45_shadow_engine.py --run >> $LOGD/shadow.log 2>&1; sleep 300; done" &
+# v45 SA3 (R102): REAL-QUOTE poller precedes EACH engine run — SYMBOLINFO median
+# spreads -> broker_spread_snapshots.jsonl + bridge wire M1 (true-UTC ts after
+# server_gmt_offset correction) -> broker/wire/M1_<SYM>.csv. Read-only actions
+# ONLY (PING/SYMBOLINFO/M1, R1/R106); exit 3 if all symbols fail — the engine
+# still runs (R5 fail-open spirit; engine keeps EXCHANGE_M1/MODEL_DEFAULT labels).
+child shadow 300 sh -c "while :; do $PY $ATS/bridge/v45_sa3_quote_poller.py --once >> $LOGD/quote_poller.log 2>&1; $PY $ATS/v45_shadow_engine.py --run >> $LOGD/shadow.log 2>&1; sleep 300; done" &
 # v45.1 GB2 (R53 BUILD-ONLY): kill-switch evaluator (5-min: manual KILL file +
 # pre-declared auto triggers; writes ONLY the state-side trigger file the
 # executor consumes as halt-before-compute) + daily reconcile (6h read-only
