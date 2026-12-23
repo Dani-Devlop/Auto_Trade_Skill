@@ -136,3 +136,7 @@ while :; do
   date -u '+%Y-%m-%dT%H:%M:%SZ' > "$STATE/heartbeat"
   sleep 30
 done
+
+# v47.1 UI/UA4: selfcheck child (15-min cadence; writer of selfcheck_latest.json that
+# v34_alerts A4 reads). Effective on next supervisor restart; no live restart this cycle.
+child selfcheck 900 sh -c "while :; do $PY $ATS/v27_selfcheck.py --once >> $LOGD/selfcheck.log 2>&1; sleep 900; done" &
