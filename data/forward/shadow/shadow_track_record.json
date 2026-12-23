@@ -1,18 +1,18 @@
 {
  "version": "v45.1-GB1",
- "generated_utc": "2026-12-23T13:37:14Z",
+ "generated_utc": "2026-12-23T13:42:16Z",
  "mode": "SHADOW_DEMO",
  "r52_note": "simulated fills only; never places real orders; forward_demo_trades untouched",
  "equity_start": 3000.0,
- "equity": 2961.4755,
+ "equity": 2961.6146,
  "peak_equity": 3006.3124,
- "max_dd_pct": 1.4914,
+ "max_dd_pct": 1.4868,
  "kill_switch_halted": false,
- "n": 49,
- "win_rate": 0.367347,
- "profit_factor": 0.838094,
- "expectancy_R": -0.103474,
- "sum_r": -5.070205,
+ "n": 50,
+ "win_rate": 0.38,
+ "profit_factor": 0.838694,
+ "expectancy_R": -0.101028,
+ "sum_r": -5.051412,
  "cost_model": {
   "commission_frac_per_side": 2e-05,
   "slippage": "max(0.25*spread, 0.0001*mid)",
@@ -46,6 +46,11 @@
    "n": 2,
    "sum_r": 1.011348,
    "wins": 2
+  },
+  "CHFJPY": {
+   "n": 1,
+   "sum_r": 0.018793,
+   "wins": 1
   }
  },
  "per_track": {
@@ -58,6 +63,11 @@
    "n": 2,
    "sum_r": 1.011348,
    "wins": 2
+  },
+  "track_f": {
+   "n": 1,
+   "sum_r": 0.018793,
+   "wins": 1
   }
  }
 }
