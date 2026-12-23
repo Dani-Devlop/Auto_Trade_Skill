@@ -1,0 +1,74 @@
+{
+ "schema": "v48-VE2346-research",
+ "generated_utc": "2026-12-23T15:52:04Z",
+ "ve2_prereg_sha16": "4c8ad60527aced75",
+ "ve2": {
+  "n_declared": 96,
+  "survivors_gate_pending_bh": 4,
+  "note": "BH-FDR across ALL 96 applied to gate-passers",
+  "survivors": [
+   "RVOL-vol_hi-fresh-V10-017853",
+   "RVOL-vol_lo-fresh-V10-024378",
+   "RVOL-vol_hi-fresh-V10-024378",
+   "RVOL-vol_mid-fresh-V10-019311"
+  ],
+  "survivors_bh": [
+   "RVOL-vol_hi-fresh-V10-017853",
+   "RVOL-vol_lo-fresh-V10-024378",
+   "RVOL-vol_hi-fresh-V10-024378",
+   "RVOL-vol_mid-fresh-V10-019311"
+  ]
+ },
+ "ve4": {
+  "schema": "v48-VE4-metallabel-R118",
+  "base": "V10-022775",
+  "n_usable": 19,
+  "purged_cv_folds": 5,
+  "embargo_slots": 2,
+  "cv_auc_mean": 0.3333,
+  "cv_acc_mean": 0.5625,
+  "gates_note": "SAME frozen gates apply: filt_n_min=50 => n=19 FAILS n-gate BY CONSTRUCTION => NOT staged, honest zero (R118: ensemble/ML enqueues only on same gates+BH-FDR+OOS)",
+  "verdict": "FAIL_n_gate_honest_zero"
+ },
+ "ve5": {
+  "schema": "v48-VE5-confirmatory-carry-R113",
+  "hypothesis": "XAU h1 Asia-session mean return > US-session mean return (single pre-registered confirmatory; prior asymmetry FAILED multiplicity in v47.1)",
+  "stat_asia_minus_us": -5.988e-05,
+  "n_asia": 4136,
+  "n_us": 3567,
+  "perm_p_10k": 0.9222,
+  "alpha_own": 0.025,
+  "verdict": "FAIL_TO_REJECT_honest",
+  "no_reshopping": "single hypothesis; no re-test variants (R113)"
+ },
+ "ve6": {
+  "schema": "v48-VE6-diversity-stability",
+  "j1_survivors": 9,
+  "k1_survivors": 29,
+  "family_diversity_k1": [
+   "KA",
+   "KB",
+   "KC",
+   "KE",
+   "KF",
+   "KG",
+   "KH",
+   "KJ",
+   "KK",
+   "KM",
+   "KN",
+   "KO",
+   "KP"
+  ],
+  "base_diversity_k1": [
+   "002209",
+   "017850",
+   "017853",
+   "019305",
+   "019311",
+   "022785",
+   "024378"
+  ],
+  "note": "walk-forward ranking: K1 survivors' filt_oos stats are IS(0.75)+OOS(0.25) split rows; year-split stability REQUIRES per-row ts which mining results do not carry per-row \u2014 recorded as scope limitation (no fabrication); cluster diversity carried in VD (3 clusters)"
+ }
+}
