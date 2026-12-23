@@ -27,6 +27,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FWD = ROOT / "data" / "forward"
+STATE_ROOT = pathlib.Path("/root/forward_state")  # v46 R107: device state tree (source of truth for mirrors)
 GIT_NAME = "Dani-Devlop"
 GIT_EMAIL = "214831379+Dani-Devlop@users.noreply.github.com"
 WHITELIST = [
@@ -55,6 +56,13 @@ WHITELIST = [
     "data/forward/shadow/shadow_summary.json",
     "data/forward/shadow/emitted.json",
     "data/forward/shadow/validation/",
+    # v46 R107 (owner words PHASE 3T 2026-12-23): retirements.json MUST persist
+    # device-side AND be mirrored to GitHub (owner diagnosis: "RA3 clear didn't
+    # stick because retirements.json never persisted device-side"); kill-switch
+    # state + audit ledger mirrored for verbatim transparency (R51).
+    "data/forward/retirements.json",
+    "data/forward/kill_switch_state.json",
+    "data/forward/audit/",
 ]
 
 
@@ -65,6 +73,49 @@ def log(m):
 def sh(cmd: list[str]) -> tuple[int, str]:
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=180)
     return p.returncode, (p.stdout + p.stderr)[-500:]
+
+
+def mirror_state() -> int:
+    """v46 R107/R51 mirror: copy whitelisted forward artifacts from the device
+    state tree (/root/forward_state/data/forward) into the repo tree before
+    staging. DISCLOSED verbatim: the repo-tree mirror for counters.json,
+    cells_v14.jsonl, manifest.json, checkpoints.json, backfill_log.jsonl,
+    reports/ and audit/ went stale at 2026-12-18T10:37Z (last fresh commit
+    36fc278) when the deployment moved state to /root/forward_state while the
+    pusher staged only the repo tree; shadow/broker writers updated the repo
+    tree directly, so only those reached GitHub. This step restores the
+    intended state mirror (copy-only; never rewrites device state; byte-
+    identical files skipped)."""
+    n = 0
+    for w in WHITELIST:
+        src_f = STATE_ROOT / w
+        dst_f = ROOT / w
+        if src_f.is_dir():
+            for sf in sorted(src_f.rglob("*")):
+                if not sf.is_file():
+                    continue
+                df = dst_f / sf.relative_to(src_f)
+                df.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    if df.exists() and df.read_bytes() == sf.read_bytes():
+                        continue
+                    df.write_bytes(sf.read_bytes())
+                    n += 1
+                except OSError as exc:
+                    log("mirror error %s: %s" % (sf.name, exc))
+        elif src_f.is_file():
+            dst_f.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                if dst_f.exists() and dst_f.read_bytes() == src_f.read_bytes():
+                    continue
+                dst_f.write_bytes(src_f.read_bytes())
+                n += 1
+            except OSError as exc:
+                log("mirror error %s: %s" % (src_f.name, exc))
+    if n:
+        log("v46 R107 mirror: %d state artifact(s) synced from %s"
+            % (n, STATE_ROOT / "data" / "forward"))
+    return n
 
 
 def stage_and_commit() -> tuple[bool, str]:
@@ -163,6 +214,7 @@ def main() -> int:
                 rc, out = sh(["git", "status", "--porcelain"])
                 log("DRY-RUN changed files:\n%s" % out[:800])
             else:
+                mirror_state()  # v46 R107: state->repo mirror before staging
                 did, out = stage_and_commit()
                 ok, pout = sync_and_push()
                 if did:

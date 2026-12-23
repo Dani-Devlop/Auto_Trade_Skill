@@ -2158,6 +2158,27 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
                         "rewritten) - NOT selected" % s["id"])
                     continue
                 scens.append(s); meta["track_c"].append(s["id"]); seen.add(s["id"])
+    # v46 R107 (owner words PHASE 3T 2026-12-23, verbatim: "KILL-SWITCH CLEAR
+    # PER RUNBOOK (apply DD-breach rejections verbatim; KEEP BAR)"):
+    # retirements.json applies to EVERY track - any list-valued key excludes
+    # those cells from selection (counters frozen, never rewritten;
+    # never_summed intact; no bar movement; no other cell touched). C cells
+    # are skipped inline above (v44 R99); A cells via retired_a; this
+    # post-filter covers every other track loop so the clear STICKS across
+    # restarts (R107). Order-preserving; meta lists kept in sync.
+    if retired_all:
+        _retired_selected = sorted({s["id"] for s in scens
+                                    if s["id"] in retired_all})
+        if _retired_selected:
+            scens = [s for s in scens if s["id"] not in retired_all]
+            for _tk in meta:
+                if isinstance(meta.get(_tk), list):
+                    meta[_tk] = [x for x in meta[_tk]
+                                 if x not in retired_all]
+            for _sid in _retired_selected:
+                log("v46 R107: cell %s RETIRED per owner-worded DD-breach "
+                    "rejection (retirements.json; counters frozen, not "
+                    "rewritten) - NOT selected" % _sid)
     return scens, meta
 
 
