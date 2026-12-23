@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-23T12:22:21Z",
+ "generated_utc": "2026-12-23T15:00:27Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -304,17 +304,17 @@
   ]
  },
  "postmortems_path": "data/forward/postmortems_v14.jsonl",
- "forward_paper_trades": 19,
+ "forward_paper_trades": 20,
  "forward_execution": {
   "mode": "PAPER (research, V8)",
   "rung_frac": 0.001,
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
-  "n": 19,
-  "wr": 0.6316,
-  "pf": 1.5383,
-  "exp_R": 0.4844,
-  "dd_pct_at_rung_3k": 1.44,
-  "final_equity_3k": 3027.47,
+  "n": 20,
+  "wr": 0.55,
+  "pf": 1.3552,
+  "exp_R": 0.3442,
+  "dd_pct_at_rung_3k": 1.46,
+  "final_equity_3k": 3020.45,
   "rejected": 3,
   "kill_switch": false,
   "kill_switch_ts": null,
@@ -335,11 +335,11 @@
   "V10-002209": 1
  },
  "track_e_note": "Track E cells: own forward_start (first cycle after device refresh with these ids); n>=30/cell gate before any per-cell verdict; FULL B6 bar unchanged; N_confirm=1 PSR on forward returns (AD-017)",
- "track_f_trades_forward": 13,
+ "track_f_trades_forward": 14,
  "track_f_cells_forward": {
   "TRACKF-001-EWMAC-EURJPY": 7,
   "TRACKF-002-PEF-AUDJPY": 2,
-  "TRACKF-003-PEF-CHFJPY": 2,
+  "TRACKF-003-PEF-CHFJPY": 3,
   "TRACKF-004-PEF-GBPCHF": 0,
   "TRACKF-005-PEF-USDJPY": 2
  },
@@ -359,9 +359,9 @@
  },
  "track_k_bound_utc": "2026-12-17T20:15:24Z",
  "track_k_note": "Track K cells (v34.1 Z2 ENQUEUE, owner word MULTI-CANDIDATE MINING): meta-label variants on pre-registered bases (K1 pullback_ma p1 SHORT XAUUSD theta .55; K3 pullback_ma p0 LONG XAUUSD theta .50) per trackK_metalabel_v34.md; per-cell weights PINNED (no on-device fit); SHORT features mirrored (f4/f5); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
- "track_h34_trades_forward": 8,
+ "track_h34_trades_forward": 9,
  "track_h34_cells_forward": {
-  "TRACKH34-001-REGDIV-XAGUSD": 8
+  "TRACKH34-001-REGDIV-XAGUSD": 9
  },
  "track_h34_bound_utc": "2026-12-17T20:15:24Z",
  "track_l2_trades_forward": 0,
@@ -383,9 +383,9 @@
  "track_a_cells_forward": {
   "V10-017850": 0,
   "V10-017900": 2,
-  "V10-017853": 20
+  "V10-017853": 21
  },
- "track_a_trades_forward": 22,
+ "track_a_trades_forward": 23,
  "track_a_note": "Track A cells (registry pullback_ma p1 be1r_t long, v14 original 3 cells): counted under the campaign forward_start (2026-12-12); A-017853 auto-REJECT at first n>=30 checkpoint pre-declared v39.1 (DD-breach, checkpoint 03); never summed with historical 8,125,655",
  "track_p_trades_forward": 0,
  "track_p_cells_forward": {
@@ -670,11 +670,11 @@
  "research_trades": 92,
  "track_c_metrics": {
   "n": 92,
-  "wr": 0.5978,
-  "pf": 1.8355,
-  "exp_R": 0.6828,
+  "wr": 0.5652,
+  "pf": 1.5542,
+  "exp_R": 0.5087,
   "dd_pct_at_rung_3k": 2.94,
-  "final_equity_3k": 3193.22
+  "final_equity_3k": 3142.49
  },
  "target_research_trades": 10000
 }
