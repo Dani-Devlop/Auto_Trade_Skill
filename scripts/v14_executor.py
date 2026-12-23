@@ -42,6 +42,7 @@ import v46_families as ff46  # noqa: E402 (3L IB1 NEW 51 families, prereg 5b2115
 import v48_families as ff48  # noqa: E402 (3M v38 MB1 NEW 24 families, prereg f4b8f31b0045d7ec)
 import v48_regime_mc as rmc  # noqa: E402 (3M v38 MC deterministic regime class, prereg e9110f2f757aeff3)
 import v49_families as ff49  # noqa: E402 (3N v39 IB1 NEW 24 families, prereg b577f4119161ea8e)
+import v471_families as ff471  # noqa: E402 (v47.1 UG1 J-series 16 families, prereg ca2a6bff4eb5a59b, commit e70649a BEFORE run)
 import v49_regime_nc as rnc  # noqa: E402 (3N v39 IC deterministic ADX-state regime class, prereg 8baf3e2a0a1ce901)
 
 FWD = ROOT / "data" / "forward"
@@ -477,6 +478,27 @@ _TRACK_AC_SPEC = json.loads(_TRACK_AC_SPEC_PATH.read_text())
 TRACK_AC_IDS = [c["id"] for c in _TRACK_AC_SPEC["cells"]]
 TRACK_AC_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
                        for c in _TRACK_AC_SPEC["cells"]}
+
+# v47.1 UG1 ENQUEUE TRACK AJ (owner word RESEARCH EXPANSION, 2026-12-23; prereg
+# ca2a6bff4eb5a59b commit e70649a BEFORE run R13; N=1024 mechanical = 16 bases x 16
+# NEW J-series tags x 4 ks; frozen gate set VERBATIM + shuffle + t-test + BH-FDR
+# alpha 0.05 across ALL 1024 => 9 survivors; target >=10 => 9 = BELOW target,
+# disclosed verbatim per R55). Cells loaded from the frozen spec file (single
+# source of truth; fail-closed; spec sha16 asserted at load). C1/C2 corrected
+# conventions. UNBOUND (lesson-26): TRACK_AJ_FORWARD_START_UTC=None until the
+# bind commit after device-deploy verification. Never retroactive; never summed
+# with the historical 8,125,655 replays; per-cell n>=30 verdict gate + FULL B6 +
+# C3 PBO-aware + R14 rider UNCHANGED at live cross; staging != promotion (R25).
+_TRACK_AJ_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackaj_cells_v471.json"
+_TRACK_AJ_SPEC = json.loads(_TRACK_AJ_SPEC_PATH.read_text())
+TRACK_AJ_IDS = [c["id"] for c in _TRACK_AJ_SPEC["cells"]]
+TRACK_AJ_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
+                       for c in _TRACK_AJ_SPEC["cells"]}
+TRACK_AJ_FORWARD_START_UTC = None  # UNBOUND until first post-deploy bind cycle (lesson-26)
+TRACK_AJ_FWD_START = (calendar.timegm(time.strptime(TRACK_AJ_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_AJ_FORWARD_START_UTC else None)
+_TRACK_AJ_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
+_TRACK_AJ_IDS_SET = set(TRACK_AJ_IDS)
 TRACK_AC_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
 TRACK_AC_FWD_START = (calendar.timegm(time.strptime(TRACK_AC_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_AC_FORWARD_START_UTC else None)
@@ -701,6 +723,8 @@ def _v45_shadow_track(scen: dict, meta: dict) -> str:
         return "track_aa"
     if sid in _TRACK_AC_IDS_SET:
         return "track_ac"
+    if sid in _TRACK_AJ_IDS_SET:
+        return "track_aj"
     if sid in _TRACK_AD_IDS_SET:
         return "track_ad"
     if sid in _TRACK_AB_IDS_SET:
@@ -1574,6 +1598,37 @@ def _track_ac_keep(cell: dict, sym: str, ts: int, side: int):
     return ff49.fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
 
 
+def _track_aj_feature(sym: str, tf: str):
+    """v47.1 UG1: cached feature series for Track AJ filters (forward store on
+    device, histdata-equivalent dict shape; indicators + _x superset computed
+    once). Shares the same cache discipline as Track AC (separate cache key
+    namespace)."""
+    key = "aj_%s_%s" % (sym, tf)
+    if key not in _TRACK_AJ_SERIES_CACHE:
+        s = load_forward_series(sym, tf, 0, 2000)
+        if s is not None and s.get("n", 0) >= 30:
+            s["_ind"] = vb.indicators(s)
+            cc.ensure_x(s)
+        _TRACK_AJ_SERIES_CACHE[key] = s
+    return _TRACK_AJ_SERIES_CACHE[key]
+
+
+def _track_aj_keep(cell: dict, sym: str, ts: int, side: int):
+    """v47.1 UG1 FROZEN entry-side filter: delegates to v471_families.fam_cond -
+    the IDENTICAL implementation the miner ran (single source of truth, parity
+    by construction; per-cell parity ALSO asserted by tests vs the committed
+    run). None = feature unavailable -> entry DROPPED (conservative, disclosed)."""
+    tag, k = cell["tag"], cell["k"]
+    h1 = _track_aj_feature(sym, "h1")
+    h4 = _track_aj_feature(sym, "h4")
+    d1 = _track_aj_feature(sym, "d1")
+    xau = _track_aj_feature("XAUUSD", "h1")
+    xag = _track_aj_feature("XAGUSD", "h1")
+    xau_d1 = _track_aj_feature("XAUUSD", "d1")
+    xag_d1 = _track_aj_feature("XAGUSD", "d1")
+    return ff471.fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
+
+
 def _track_ad_feature(sym: str, tf: str):
     """3N v39 IC: cached feature series for Track AD regime states (forward store
     on device, histdata-equivalent dict shape; indicators + _x superset computed
@@ -2358,6 +2413,7 @@ def main() -> int:
     track_aa_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AA ledger, 3M v38 MB1)
     track_ab_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AB ledger, 3M v38 MC)
     track_ac_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AC ledger, 3N v39 IB1)
+    track_aj_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AJ ledger, v47.1 UG1)
     track_ad_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AD ledger, 3N v39 IC)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
     track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
@@ -2721,6 +2777,30 @@ def main() -> int:
             trades = kept
             ac_fwd_trades = len(trades)
             track_ac_fwd[scen["id"]] = ac_fwd_trades
+        aj_bound_row = None
+        if scen["id"] in _TRACK_AJ_IDS_SET:  # v47.1 UG1: bound Track AJ to OWN forward_start
+            if TRACK_AJ_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                aj_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_AJ_FWD_START]
+                aj_bound_row = True
+            aj_raw_fwd = len(trades)
+            # FROZEN entry-side filter (v47.1 UG1 mining survivor, R15): predicate
+            # per cell via the SHARED v471_families.fam_cond implementation (parity
+            # by construction). truthiness (NOT `is True`): numpy comparisons
+            # return np.bool_ - the 3L np.bool_ identity trap lesson carried
+            # verbatim.
+            cell_aj = TRACK_AJ_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_aj_keep(cell_aj, scen["symbol"], t[0],
+                                   1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            aj_fwd_trades = len(trades)
+            track_aj_fwd[scen["id"]] = aj_fwd_trades
         ad_bound_row = None
         if scen["id"] in _TRACK_AD_IDS_SET:  # 3N v39 IC: bound Track AD to OWN forward_start
             if TRACK_AD_FWD_START is None:

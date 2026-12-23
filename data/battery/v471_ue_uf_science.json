@@ -1,0 +1,591 @@
+{
+ "excluded_retired_r99": [
+  "TRACKK-001-ML-SHORT-XAUUSD",
+  "V10-019296",
+  "V10-022762"
+ ],
+ "generated_utc": "2026-12-23T13:10:38Z",
+ "honesty": {
+  "expectancy_note": "Portfolio mean final return NEGATIVE across all weight sets (counts forward ledgers only; the forward counted set currently carries negative aggregate expectancy). Diversification does not repair negative expectancy \u2014 stated verbatim per R54.",
+  "rolling_90d_note": "UE2 requested rolling-90d correlation; forward ledgers span only 9.01 days \u2014 a 90d rolling window is NOT yet spannable. Correlation computed over the full available forward window instead; 90d rolling becomes computable when window_days >= 90. Disclosed per R54.",
+  "ruin_note": "Bootstrap resamples trade R streams i.i.d. per track (serial dependence NOT modeled; 11-day window). Ruin = equity <= 50% of base; killswitch breach = DD >= 15%. All p_ruin values are MODEL ESTIMATES on tiny samples \u2014 portfolio unlock REFUSE carried unless R112 legs pass."
+ },
+ "ledger_files_present": 23,
+ "ledgers_used": {
+  "TRACKF-001-EWMAC-EURJPY": {
+   "n": 7,
+   "oos_n": 0,
+   "sum_r": -7.489766,
+   "track": "track_f",
+   "ts_in_first": 1797547500,
+   "ts_in_last": 1797549300,
+   "wr": 0.0
+  },
+  "TRACKF-002-PEF-AUDJPY": {
+   "n": 2,
+   "oos_n": 0,
+   "sum_r": 0.30826,
+   "track": "track_f",
+   "ts_in_first": 1797546600,
+   "ts_in_last": 1797563700,
+   "wr": 0.5
+  },
+  "TRACKF-003-PEF-CHFJPY": {
+   "n": 2,
+   "oos_n": 0,
+   "sum_r": -0.901335,
+   "track": "track_f",
+   "ts_in_first": 1797545700,
+   "ts_in_last": 1797562500,
+   "wr": 0.5
+  },
+  "TRACKF-005-PEF-USDJPY": {
+   "n": 2,
+   "oos_n": 0,
+   "sum_r": -0.209806,
+   "track": "track_f",
+   "ts_in_first": 1797512700,
+   "ts_in_last": 1797562500,
+   "wr": 0.5
+  },
+  "TRACKG-001-ML-XAUUSD": {
+   "n": 6,
+   "oos_n": 2,
+   "sum_r": -0.466097,
+   "track": "track_g",
+   "ts_in_first": 1797526800,
+   "ts_in_last": 1797808500,
+   "wr": 0.5
+  },
+  "TRACKG-002-ML-XAGUSD": {
+   "n": 3,
+   "oos_n": 0,
+   "sum_r": -1.538129,
+   "track": "track_g",
+   "ts_in_first": 1797615900,
+   "ts_in_last": 1797808500,
+   "wr": 0.3333
+  },
+  "TRACKH34-001-REGDIV-XAGUSD": {
+   "n": 8,
+   "oos_n": 7,
+   "sum_r": -1.294411,
+   "track": "track_h34",
+   "ts_in_first": 1797585300,
+   "ts_in_last": 1798008300,
+   "wr": 0.5
+  },
+  "TRACKK-002-ML-XAUUSD": {
+   "n": 8,
+   "oos_n": 7,
+   "sum_r": -4.300642,
+   "track": "track_k",
+   "ts_in_first": 1797557400,
+   "ts_in_last": 1798011900,
+   "wr": 0.25
+  },
+  "V10-002209": {
+   "n": 1,
+   "oos_n": 1,
+   "sum_r": -2.013153,
+   "track": "track_e",
+   "ts_in_first": 1797811200,
+   "ts_in_last": 1797811200,
+   "wr": 0.0
+  },
+  "V10-017853": {
+   "n": 20,
+   "oos_n": 5,
+   "sum_r": -8.525809,
+   "track": "track_a",
+   "ts_in_first": 1797250500,
+   "ts_in_last": 1797951600,
+   "wr": 0.55
+  },
+  "V10-017900": {
+   "n": 2,
+   "oos_n": 2,
+   "sum_r": -1.481861,
+   "track": "track_a",
+   "ts_in_first": 1797868800,
+   "ts_in_last": 1797955200,
+   "wr": 0.0
+  }
+ },
+ "schema": "v471-UE-UF-science",
+ "track_stats": {
+  "track_a": {
+   "calmar_runits": -0.3111,
+   "cells": {
+    "V10-017853": 20,
+    "V10-017900": 2
+   },
+   "cvar95_r": -7.5787,
+   "cvar99_r": -8.028,
+   "exp_r": -0.4549,
+   "max_dd_pct_10kconv": 0.32,
+   "n": 22,
+   "pf": 0.7241,
+   "sharpe_per_trade": -0.1198,
+   "sortino_per_trade": -0.1595,
+   "sum_r": -10.0077,
+   "var95_r": -7.0894,
+   "var99_r": -7.8393,
+   "wr": 0.5
+  },
+  "track_e": {
+   "calmar_runits": -1.0,
+   "cells": {
+    "V10-002209": 1
+   },
+   "cvar95_r": -2.0132,
+   "cvar99_r": -2.0132,
+   "exp_r": -2.0132,
+   "max_dd_pct_10kconv": 0.02,
+   "n": 1,
+   "pf": 0.0,
+   "sharpe_per_trade": null,
+   "sortino_per_trade": null,
+   "sum_r": -2.0132,
+   "var95_r": -2.0132,
+   "var99_r": -2.0132,
+   "wr": 0.0
+  },
+  "track_f": {
+   "calmar_runits": -1.0,
+   "cells": {
+    "TRACKF-001-EWMAC-EURJPY": 7,
+    "TRACKF-002-PEF-AUDJPY": 2,
+    "TRACKF-003-PEF-CHFJPY": 2,
+    "TRACKF-005-PEF-USDJPY": 2
+   },
+   "cvar95_r": -1.0749,
+   "cvar99_r": -1.0749,
+   "exp_r": -0.6379,
+   "max_dd_pct_10kconv": 0.08,
+   "n": 13,
+   "pf": 0.1632,
+   "sharpe_per_trade": -0.9042,
+   "sortino_per_trade": -3.4011,
+   "sum_r": -8.2926,
+   "var95_r": -1.0731,
+   "var99_r": -1.0745,
+   "wr": 0.2308
+  },
+  "track_g": {
+   "calmar_runits": -0.4927,
+   "cells": {
+    "TRACKG-001-ML-XAUUSD": 6,
+    "TRACKG-002-ML-XAGUSD": 3
+   },
+   "cvar95_r": -3.095,
+   "cvar99_r": -3.095,
+   "exp_r": -0.2227,
+   "max_dd_pct_10kconv": 0.04,
+   "n": 9,
+   "pf": 0.6623,
+   "sharpe_per_trade": -0.148,
+   "sortino_per_trade": -0.1781,
+   "sum_r": -2.0042,
+   "var95_r": -2.5836,
+   "var99_r": -2.9927,
+   "wr": 0.4444
+  },
+  "track_h34": {
+   "calmar_runits": -0.24,
+   "cells": {
+    "TRACKH34-001-REGDIV-XAGUSD": 8
+   },
+   "cvar95_r": -1.9075,
+   "cvar99_r": -1.9075,
+   "exp_r": -0.1618,
+   "max_dd_pct_10kconv": 0.05,
+   "n": 8,
+   "pf": 0.76,
+   "sharpe_per_trade": -0.118,
+   "sortino_per_trade": -0.251,
+   "sum_r": -1.2944,
+   "var95_r": -1.8094,
+   "var99_r": -1.8879,
+   "wr": 0.5
+  },
+  "track_k": {
+   "calmar_runits": -1.0,
+   "cells": {
+    "TRACKK-002-ML-XAUUSD": 8
+   },
+   "cvar95_r": -3.9249,
+   "cvar99_r": -3.9249,
+   "exp_r": -0.5376,
+   "max_dd_pct_10kconv": 0.04,
+   "n": 8,
+   "pf": 0.4095,
+   "sharpe_per_trade": -0.2877,
+   "sortino_per_trade": -0.3649,
+   "sum_r": -4.3006,
+   "var95_r": -3.187,
+   "var99_r": -3.7774,
+   "wr": 0.25
+  }
+ },
+ "ue1_ledger_window_days": 9.01,
+ "ue2_corr_days": 8,
+ "ue2_correlation": {
+  "daily_r_pairwise": {
+   "track_a|track_e": -0.0325,
+   "track_a|track_f": -0.4702,
+   "track_a|track_g": 0.0903,
+   "track_a|track_h34": 0.0557,
+   "track_a|track_k": -0.0601,
+   "track_e|track_f": -0.1967,
+   "track_e|track_g": -0.0456,
+   "track_e|track_h34": -0.0269,
+   "track_e|track_k": -0.2756,
+   "track_f|track_g": -0.4706,
+   "track_f|track_h34": -0.0085,
+   "track_f|track_k": -0.1132,
+   "track_g|track_h34": -0.0297,
+   "track_g|track_k": 0.5938,
+   "track_h34|track_k": -0.3164
+  },
+  "max_abs_pairwise": 0.5938,
+  "mean_abs_pairwise": 0.1857
+ },
+ "ue3_clusters": {
+  "clusters": {
+   "c0": [
+    "track_a"
+   ],
+   "c1": [
+    "track_e"
+   ],
+   "c2": [
+    "track_f"
+   ],
+   "c3": [
+    "track_g",
+    "track_k"
+   ],
+   "c4": [
+    "track_h34"
+   ]
+  },
+  "independent_alpha_sources": 5,
+  "n_clusters": 5,
+  "threshold_abs_rho": 0.5
+ },
+ "ue4_weights": {
+  "mean_variance_proxy": {
+   "cvar5_final_return": -0.0553,
+   "iters": 10000,
+   "mean_final_return": -0.0369,
+   "note": "no positive risk-adjusted edge -> equal weights fallback (honest)",
+   "p_killswitch_breach": 0.0,
+   "p_ruin": 0.0,
+   "weights": {
+    "track_a": 0.1667,
+    "track_e": 0.1667,
+    "track_f": 0.1667,
+    "track_g": 0.1667,
+    "track_h34": 0.1667,
+    "track_k": 0.1667
+   }
+  },
+  "quarter_kelly": {
+   "cvar5_final_return": -0.0556,
+   "iters": 10000,
+   "mean_final_return": -0.0369,
+   "note": "no positive Kelly edge in ANY counted track -> equal weights fallback (honest)",
+   "p_killswitch_breach": 0.0,
+   "p_ruin": 0.0,
+   "weights": {
+    "track_a": 0.1667,
+    "track_e": 0.1667,
+    "track_f": 0.1667,
+    "track_g": 0.1667,
+    "track_h34": 0.1667,
+    "track_k": 0.1667
+   }
+  }
+ },
+ "ue5_ruin": {
+  "cvar_optimal_candidate": {
+   "cvar5_final_return": -0.0558,
+   "iters": 10000,
+   "mean_final_return": -0.037,
+   "p_killswitch_breach": 0.0,
+   "p_ruin": 0.0,
+   "weights": {
+    "track_a": 0.1667,
+    "track_e": 0.1667,
+    "track_f": 0.1667,
+    "track_g": 0.1667,
+    "track_h34": 0.1667,
+    "track_k": 0.1667
+   },
+   "weights_name": "equal"
+  },
+  "equal_weight": {
+   "cvar5_final_return": -0.0558,
+   "iters": 10000,
+   "mean_final_return": -0.037,
+   "p_killswitch_breach": 0.0,
+   "p_ruin": 0.0
+  },
+  "risk_parity_inverse_vol": {
+   "cvar5_final_return": -0.0542,
+   "iters": 10000,
+   "mean_final_return": -0.0428,
+   "p_killswitch_breach": 0.0,
+   "p_ruin": 0.0,
+   "weights": {
+    "track_a": 0.0571,
+    "track_e": 0.2169,
+    "track_f": 0.3075,
+    "track_g": 0.1442,
+    "track_h34": 0.1582,
+    "track_k": 0.1161
+   }
+  }
+ },
+ "ue7_regime": {
+  "track_a": {
+   "mid": {
+    "exp_r": -2.5688,
+    "n": 8,
+    "sum_r": -20.55050652575254
+   },
+   "range": {
+    "exp_r": 1.1432,
+    "n": 11,
+    "sum_r": 12.57567413937268
+   },
+   "trend": {
+    "exp_r": -0.6776,
+    "n": 3,
+    "sum_r": -2.032837682783781
+   }
+  },
+  "track_e": {
+   "mid": {
+    "exp_r": -2.0132,
+    "n": 1,
+    "sum_r": -2.0131530021287034
+   }
+  },
+  "track_f": {
+   "range": {
+    "exp_r": -0.4761,
+    "n": 1,
+    "sum_r": -0.47614844945551077
+   },
+   "trend": {
+    "exp_r": -0.6514,
+    "n": 12,
+    "sum_r": -7.816498872274732
+   }
+  },
+  "track_g": {
+   "mid": {
+    "exp_r": -0.7788,
+    "n": 4,
+    "sum_r": -3.115218180932106
+   },
+   "range": {
+    "exp_r": -0.1889,
+    "n": 4,
+    "sum_r": -0.7555493515613527
+   },
+   "trend": {
+    "exp_r": 1.8665,
+    "n": 1,
+    "sum_r": 1.8665408007784372
+   }
+  },
+  "track_h34": {
+   "mid": {
+    "exp_r": -0.2594,
+    "n": 7,
+    "sum_r": -1.8160460940728365
+   },
+   "range": {
+    "exp_r": 0.5216,
+    "n": 1,
+    "sum_r": 0.5216346105546273
+   }
+  },
+  "track_k": {
+   "range": {
+    "exp_r": -0.5376,
+    "n": 8,
+    "sum_r": -4.300641843235822
+   }
+  }
+ },
+ "ue8_unlock": {
+  "decision": "REFUSE (R112) \u2014 legs 2+3 FAIL/untestable; carry prior honest REFUSE; no post-hoc edits",
+  "declared_utc": "2026-12-23T13:10:38Z",
+  "legs_now": {
+   "leg1_model_disclosure": "THIS i.i.d. bootstrap p_ruin=0 contrasts with prior correlated-ruin MC p_ruin 0.80-0.90 (v39/v45): prior model draws SIMULTANEOUS correlated losses across tracks; this model resamples each track independently and sequentially. Lower value here does NOT override the prior REFUSE nor the pre-registered multi-leg rule (R112 no post-hoc edits).",
+   "leg1_p_ruin_lt_0.01": true,
+   "leg2_clusters_ge3_each_n30": false,
+   "leg2_detail": {
+    "c0": {
+     "n": 22,
+     "tracks": [
+      "track_a"
+     ]
+    },
+    "c1": {
+     "n": 1,
+     "tracks": [
+      "track_e"
+     ]
+    },
+    "c2": {
+     "n": 13,
+     "tracks": [
+      "track_f"
+     ]
+    },
+    "c3": {
+     "n": 17,
+     "tracks": [
+      "track_g",
+      "track_k"
+     ]
+    },
+    "c4": {
+     "n": 8,
+     "tracks": [
+      "track_h34"
+     ]
+    }
+   },
+   "leg3_max_corr_lt_0.60_over_90d": false,
+   "leg3_note": "90d window not yet spannable (window_days=9.01) \u2014 leg untestable now"
+  },
+  "rule": "UNLOCK portfolio rebalance automation ONLY IF: (1) p_ruin < 0.01 at heat_cap in 10k MC; (2) >= 3 independent alpha source clusters with each cluster n >= 30 forward trades; (3) max pairwise |rho| (daily R, >= 90d window) < 0.60",
+  "schema": "v471-portfolio-unlock-prereg"
+ },
+ "uf1_risk": {
+  "track_a": {
+   "calmar_runits": -0.3111,
+   "cvar95_r": -7.5787,
+   "cvar99_r": -8.028,
+   "n": 22,
+   "sharpe_per_trade": -0.1198,
+   "sortino_per_trade": -0.1595,
+   "var95_r": -7.0894,
+   "var99_r": -7.8393
+  },
+  "track_e": {
+   "calmar_runits": -1.0,
+   "cvar95_r": -2.0132,
+   "cvar99_r": -2.0132,
+   "n": 1,
+   "sharpe_per_trade": null,
+   "sortino_per_trade": null,
+   "var95_r": -2.0132,
+   "var99_r": -2.0132
+  },
+  "track_f": {
+   "calmar_runits": -1.0,
+   "cvar95_r": -1.0749,
+   "cvar99_r": -1.0749,
+   "n": 13,
+   "sharpe_per_trade": -0.9042,
+   "sortino_per_trade": -3.4011,
+   "var95_r": -1.0731,
+   "var99_r": -1.0745
+  },
+  "track_g": {
+   "calmar_runits": -0.4927,
+   "cvar95_r": -3.095,
+   "cvar99_r": -3.095,
+   "n": 9,
+   "sharpe_per_trade": -0.148,
+   "sortino_per_trade": -0.1781,
+   "var95_r": -2.5836,
+   "var99_r": -2.9927
+  },
+  "track_h34": {
+   "calmar_runits": -0.24,
+   "cvar95_r": -1.9075,
+   "cvar99_r": -1.9075,
+   "n": 8,
+   "sharpe_per_trade": -0.118,
+   "sortino_per_trade": -0.251,
+   "var95_r": -1.8094,
+   "var99_r": -1.8879
+  },
+  "track_k": {
+   "calmar_runits": -1.0,
+   "cvar95_r": -3.9249,
+   "cvar99_r": -3.9249,
+   "n": 8,
+   "sharpe_per_trade": -0.2877,
+   "sortino_per_trade": -0.3649,
+   "var95_r": -3.187,
+   "var99_r": -3.7774
+  }
+ },
+ "uf5_risk_budget": {
+  "track_a": {
+   "n": 22,
+   "n_share": 0.3607,
+   "var95_share": 0.3993
+  },
+  "track_e": {
+   "n": 1,
+   "n_share": 0.0164,
+   "var95_share": 0.1134
+  },
+  "track_f": {
+   "n": 13,
+   "n_share": 0.2131,
+   "var95_share": 0.0604
+  },
+  "track_g": {
+   "n": 9,
+   "n_share": 0.1475,
+   "var95_share": 0.1455
+  },
+  "track_h34": {
+   "n": 8,
+   "n_share": 0.1311,
+   "var95_share": 0.1019
+  },
+  "track_k": {
+   "n": 8,
+   "n_share": 0.1311,
+   "var95_share": 0.1795
+  }
+ },
+ "uf6_tail_hedge": {
+  "note": "options unavailable on MT5 demo symbol set; vol-targeting is the implementable proxy",
+  "vol_targeting": "portfolio risk_frac scaled by (target_vol / realized_vol_20d), cap [0.5x, 1.5x]; proxy only \u2014 no options data on demo symbols"
+ },
+ "uf7_dd_control": {
+  "locked": true,
+  "rule": "de-risk 50% when portfolio DD >= 10% (2/3 of 15% kill-switch); pause new entries at DD >= 12.5%; resume only after equity recovers above DD 8%",
+  "test": "tests/test_v471_dd_control.py (added this cycle)"
+ },
+ "uf_stress": {
+  "black_swan_2008_2020_style": {
+   "median_max_dd_pct": 15.04,
+   "p95_max_dd_pct": 19.57
+  },
+  "corr_break": {
+   "model": "all pairwise daily-R corr set to +1.0: portfolio daily sigma = sum of track sigmas",
+   "note": "ratio > 1 quantifies diversification lost when corr -> 1",
+   "sigma_sum_vs_diversified_ratio": 2.1116
+  },
+  "regime_shift": {
+   "model": "all counted tracks' expectancy set to worst observed regime expectancy (UE7) for 60 trades",
+   "note": "computed analytically below",
+   "portfolio_60trades_return_r": -0.3853,
+   "stressed_exp_r": -2.5688
+  }
+ }
+}
