@@ -1,0 +1,235 @@
+{
+ "schema": "v49.1-WK1-MODEL-INVENTORY",
+ "generated_utc": "2026-12-23T18:49:19Z",
+ "models": [
+  {
+   "track": "A",
+   "version_phase": "v14 registry (original)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-12T16:53:54Z (campaign start)",
+   "status": "PRESTAGED-REJECT armed (A-017853 dd28.25)",
+   "cells_with_trades": {
+    "V10-017900": 3,
+    "V10-017853": 21
+   },
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "E",
+   "version_phase": "v14 registry (original)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-12",
+   "status": "accruing",
+   "cells_with_trades": {
+    "V10-023912": 2,
+    "V10-024378": 7,
+    "V10-002209": 1
+   },
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "F",
+   "version_phase": "trackF_v28 (v31 F4)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-17T09:32:37Z",
+   "status": "accruing",
+   "cells_with_trades": {
+    "TRACKF-001-EWMAC-EURJPY": 7,
+    "TRACKF-002-PEF-AUDJPY": 2,
+    "TRACKF-003-PEF-CHFJPY": 3,
+    "TRACKF-005-PEF-USDJPY": 2
+   },
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "G",
+   "version_phase": "trackG_metalabel_v32 (v32.1 H3; spec ref in v32 commit 8f6a2e1-era artifacts)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-17T13:13:52Z",
+   "status": "accruing (RESEARCH per owner)",
+   "cells_with_trades": {
+    "TRACKG-001-ML-XAUUSD": 6,
+    "TRACKG-002-ML-XAGUSD": 4
+   },
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "K",
+   "version_phase": "trackK_metalabel_v34 (v34.1 Z2)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-17T20:15:24Z",
+   "status": "K-001 RETIRED dd16.87; K-002 accruing",
+   "cells_with_trades": {
+    "TRACKK-002-ML-XAUUSD": 11
+   },
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "H34",
+   "version_phase": "trackH34_regimealloc_v34 (v34.1 Z2)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-17T20:15:24Z",
+   "status": "accruing (n=9)",
+   "cells_with_trades": {
+    "TRACKH34-001-REGDIV-XAGUSD": 9
+   },
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "L2",
+   "version_phase": "trackL2_htfalign_v35 (v36 AC1)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-17T21:35:08Z",
+   "status": "accruing (n=0)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "M",
+   "version_phase": "trackM_range_xau_v36 (v36 AC2)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-17T21:52:16Z",
+   "status": "accruing (n=0)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "N",
+   "version_phase": "trackN_cot_xag_v36 (v36 AC2)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-17T21:52:16Z",
+   "status": "accruing (n=0)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "P",
+   "version_phase": "trackP_leadlag_xau_v39 (v39.1 AE4)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-18T09:55:01Z",
+   "status": "accruing (n=0)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "R",
+   "version_phase": "trackR_leadlag_xag_v39 (v39.1 AE4)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "BOUND 2026-12-18T09:55:01Z",
+   "status": "accruing (n=0)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "AJ",
+   "version_phase": "trackaj_cells_v471 sha16 25876d975839b407 (v47.1 UG1)",
+   "spec_path": "data/preregistration/trackaj_cells_v471.json",
+   "spec_sha16": "25876d975839b407",
+   "bind_instant": "BOUND 2026-12-23T15:05:37Z (v48 VA0)",
+   "status": "accruing (n=0); WC6 FAIL (SPA)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "AK",
+   "version_phase": "trackak_cells_v48 sha16 b44ee00f9d619f2e (v48 VE1 -> v49.1 WA0 BIND)",
+   "spec_path": "data/preregistration/trackak_cells_v48.json",
+   "spec_sha16": "b44ee00f9d619f2e",
+   "bind_instant": "BOUND 2026-12-23T17:24:11Z",
+   "status": "accruing (n=0); WC6 FAIL (SPA); WH8 confirmatory REJECT H0 on AK-008",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "AO",
+   "version_phase": "trackao_cells_v49 sha16 9a2171488842fd5b (v49.1 WH2)",
+   "spec_path": "data/preregistration/trackao_cells_v49.json",
+   "spec_sha16": "9a2171488842fd5b",
+   "bind_instant": "STAGED INERT UNBOUND",
+   "status": "19 BH survivors; binding = owner word",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "AP",
+   "version_phase": "trackap_cells_v49 sha16 bbe6bb9bc52449aa (v49.1 WH7)",
+   "spec_path": "data/preregistration/trackap_cells_v49.json",
+   "spec_sha16": "bbe6bb9bc52449aa",
+   "bind_instant": "STAGED INERT UNBOUND",
+   "status": "5 ensemble cells (DERIVATIVE of AK \u2014 disclosed)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "AQ",
+   "version_phase": "trackaq_cells_v49 sha16 c0c05035a5248197 (v49.1 WH5)",
+   "spec_path": "data/preregistration/trackaq_cells_v49.json",
+   "spec_sha16": "c0c05035a5248197",
+   "bind_instant": "STAGED INERT UNBOUND",
+   "status": "1 seasonality cell (exploratory-grade)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "B",
+   "version_phase": "v14 original",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "RETIRED 2026-12-18T08:30:00Z (owner word v38)",
+   "status": "frozen n=35; no resurrection (R140)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "C",
+   "version_phase": "v14 registry 18 (2 DD-breach retired)",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "campaign start",
+   "status": "16 active; 2 RETIRED (V10-019296 dd48.29, V10-022762 dd72.38)",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  },
+  {
+   "track": "AA/AB/AC/AD/AG/Y/T/T2/U2/W/V/X/Z",
+   "version_phase": "v31..v46 prereg events",
+   "spec_path": null,
+   "spec_sha16": null,
+   "bind_instant": "UNBOUND (lesson-26)",
+   "status": "staged; nothing counts until bind",
+   "cells_with_trades": {},
+   "validation_status": "WC6 FAIL (AJ/AK); B6 frozen bar pending live n>=30; R117 tests 631/0-canonical-pending-final",
+   "change_control": "owner-worded commits only; audit-chain entries per event"
+  }
+ ],
+ "honesty": "inventory derived from committed state; NO counters touched; validation statuses verbatim (WC6 FAILs disclosed)"
+}
