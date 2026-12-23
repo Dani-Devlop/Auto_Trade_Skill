@@ -1,0 +1,15 @@
+{
+  "schema": "v49.1-WE-REDTEAM-FINDINGS",
+  "generated_utc": "2026-12-24T03:20:00Z",
+  "owner_words": "AUTHORIZE RED-TEAM / AUTHORIZE CHAOS (v49.1)",
+  "findings": [
+    {
+      "id": "WE3-KJ-POISON-PASS",
+      "severity": "medium (defense-in-depth gap; production exposure requires poisoned store rows)",
+      "finding": "KJ 4-state ext logic evaluates NaN/inf comparisons to False: with NaN/inf-poisoned h1 bars in the 120-bar window, ext_between = NOT(d_hi<=0.5 or d_lo<=0.5 or (d_hi>1.5 and d_lo>1.5)) evaluates to True (garbage filter-pass) because every guard term is False. Verified by synthetic poison (NaN closes from bar 250, inf highs) at entry bar 300: fam_cond('KJ','ext_between',...) returned True while KA/KB/KK/KP/KM correctly returned None/False.",
+      "exposure": "requires NaN/inf rows inside forward h1 stores; the collector validates rows before append and context fetches are real bars (WI2 quarantine adds an explicit upstream gate); no poisoned rows observed in live stores this cycle (spot audit clean).",
+      "handling": "predicate FROZEN (miner parity; changing fam_cond semantics = owner fork per R16 — would alter replay inputs of 2 bound cells' families); disclosed verbatim; WI2 upstream quarantine is the defense layer; defect pinned by tests/test_v49_we_redteam.py::test_we3_data_poison_fail_closed so it cannot be silently forgotten; re-verify with any future family module (all 4-state families)."
+    }
+  ],
+  "honesty": "red-team findings are disclosed verbatim; NO silent fixes of frozen predicates; NO counters touched"
+}
