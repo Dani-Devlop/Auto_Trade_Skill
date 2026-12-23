@@ -1,0 +1,32 @@
+{
+ "schema": "trackaq_cells_v49",
+ "phase": "PHASE 3W-FULL (v49.1) WH5 SEASONALITY STAGING (owner word RESEARCH; 1 BH-FDR survivor; staged INERT UNBOUND - binding requires owner word, lesson-26 precedent)",
+ "prereg": "docs/preregistration/v49_wh5_seasonality_prereg.json (commit 8ecb870 BEFORE run)",
+ "source_results": "data/battery/v49_wh_research_runs.json (wh5)",
+ "n_declared": 98,
+ "n_survivors": 1,
+ "cells": [
+  {
+   "id": "TRACKAQ-001",
+   "base_sid": "V10",
+   "hour_band_utc": "11-15",
+   "dow_class": "weekday",
+   "definition": "entry-time filter: UTC hour-band x dow-class (seasonality, prereg WH5)",
+   "filt_oos": {
+    "n": 86,
+    "wr": 0.7093,
+    "pf": 5.7999,
+    "exp_R": 1.419,
+    "dd_pct_at_rung": 1.21
+   },
+   "p_t": 0.0
+  }
+ ],
+ "ord_rule": "bases prereg order x bands x dow classes, BH-FDR survivors - fully mechanical",
+ "conventions": "C1 completed-bar; predicate = UTC-hour-band x dow-class membership at entry ts (deterministic, no learned weights)",
+ "computability": "device-computable (ts-derived only)",
+ "caveats": [
+  "single-survivor class: multiplicity context = 98 cells tested, 1 survivor - treated as exploratory-grade until forward accrual (R113 discipline)",
+  "WC6 context disclosed verbatim (R125)"
+ ]
+}

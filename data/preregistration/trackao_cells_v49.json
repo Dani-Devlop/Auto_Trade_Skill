@@ -1,0 +1,303 @@
+{
+ "schema": "trackao_cells_v49",
+ "phase": "PHASE 3W-FULL (v49.1) WH2 STAGING (owner word RESEARCH; 19 BH-FDR survivors => target >=10 MET; staged INERT UNBOUND - binding requires owner word, lesson-26 precedent)",
+ "prereg": "docs/preregistration/v49_wh2_mining_prereg_m1.json (v3 commit 7313d2c BEFORE run; sha16 cb66f2894ea04ad8; v1 tag-collision abort + v2 15-tag omission disclosed in prereg)",
+ "source_results": "data/battery/v49_wh2_m1_mine.json",
+ "n_declared": 1024,
+ "n_survivors": 19,
+ "cells": [
+  {
+   "id": "TRACKAO-001",
+   "mine_id": "FOAd1e_far_up-V10-V10-017853",
+   "base_sid": "V10-017853",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "filt_oos": {
+    "n": 115,
+    "wr": 0.6,
+    "pf": 2.5338,
+    "exp_R": 1.2153,
+    "dd_pct_at_rung": 2.46
+   },
+   "p_t": 0.000129
+  },
+  {
+   "id": "TRACKAO-002",
+   "mine_id": "FOJmid_hi-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "OJ",
+   "k": "mid_hi",
+   "filt_oos": {
+    "n": 64,
+    "wr": 0.8125,
+    "pf": 7.0005,
+    "exp_R": 2.8446,
+    "dd_pct_at_rung": 1.98
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKAO-003",
+   "mine_id": "FOPmom_up_adxlo-V10-V10-017850",
+   "base_sid": "V10-017850",
+   "tag": "OP",
+   "k": "mom_up_adxlo",
+   "filt_oos": {
+    "n": 67,
+    "wr": 0.8358,
+    "pf": 9.6484,
+    "exp_R": 3.9441,
+    "dd_pct_at_rung": 2.31
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-004",
+   "mine_id": "FOCrng_wide-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "OC",
+   "k": "rng_wide",
+   "filt_oos": {
+    "n": 88,
+    "wr": 0.7159,
+    "pf": 5.8611,
+    "exp_R": 1.3748,
+    "dd_pct_at_rung": 0.73
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-005",
+   "mine_id": "FOGd1a_flat-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "OG",
+   "k": "d1a_flat",
+   "filt_oos": {
+    "n": 109,
+    "wr": 0.6881,
+    "pf": 6.0223,
+    "exp_R": 1.6217,
+    "dd_pct_at_rung": 1.04
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-006",
+   "mine_id": "FOGd1a_up-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "OG",
+   "k": "d1a_up",
+   "filt_oos": {
+    "n": 135,
+    "wr": 0.8222,
+    "pf": 10.5313,
+    "exp_R": 1.667,
+    "dd_pct_at_rung": 1.23
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-007",
+   "mine_id": "FOIsvol_us-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "OI",
+   "k": "svol_us",
+   "filt_oos": {
+    "n": 90,
+    "wr": 0.7111,
+    "pf": 5.9949,
+    "exp_R": 1.4676,
+    "dd_pct_at_rung": 1.21
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-008",
+   "mine_id": "FOMatr_mid-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "OM",
+   "k": "atr_mid",
+   "filt_oos": {
+    "n": 69,
+    "wr": 0.7101,
+    "pf": 6.4915,
+    "exp_R": 1.6439,
+    "dd_pct_at_rung": 0.72
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-009",
+   "mine_id": "FOMatr_hi-V10-V10-024378",
+   "base_sid": "V10-024378",
+   "tag": "OM",
+   "k": "atr_hi",
+   "filt_oos": {
+    "n": 69,
+    "wr": 0.8406,
+    "pf": 13.7378,
+    "exp_R": 2.0879,
+    "dd_pct_at_rung": 0.41
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-010",
+   "mine_id": "FOAd1e_far_up-V10-V10-002209",
+   "base_sid": "V10-002209",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.6471,
+    "pf": 3.8586,
+    "exp_R": 1.3479,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.000313
+  },
+  {
+   "id": "TRACKAO-011",
+   "mine_id": "FOAd1e_far_up-V10-V10-005713",
+   "base_sid": "V10-005713",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "filt_oos": {
+    "n": 77,
+    "wr": 0.7922,
+    "pf": 11.2535,
+    "exp_R": 2.1569,
+    "dd_pct_at_rung": 0.41
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-012",
+   "mine_id": "FOIsvol_us-V10-V10-019305",
+   "base_sid": "V10-019305",
+   "tag": "OI",
+   "k": "svol_us",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6923,
+    "pf": 3.2988,
+    "exp_R": 1.1787,
+    "dd_pct_at_rung": 0.79
+   },
+   "p_t": 0.000323
+  },
+  {
+   "id": "TRACKAO-013",
+   "mine_id": "FOAd1e_far_up-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "filt_oos": {
+    "n": 84,
+    "wr": 0.6071,
+    "pf": 2.5868,
+    "exp_R": 1.4588,
+    "dd_pct_at_rung": 1.88
+   },
+   "p_t": 0.000904
+  },
+  {
+   "id": "TRACKAO-014",
+   "mine_id": "FOHr8_mid-V10-V10-022785",
+   "base_sid": "V10-022785",
+   "tag": "OH",
+   "k": "r8_mid",
+   "filt_oos": {
+    "n": 88,
+    "wr": 0.6477,
+    "pf": 3.1061,
+    "exp_R": 1.5374,
+    "dd_pct_at_rung": 1.71
+   },
+   "p_t": 0.000127
+  },
+  {
+   "id": "TRACKAO-015",
+   "mine_id": "FOAd1e_far_up-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "OA",
+   "k": "d1e_far_up",
+   "filt_oos": {
+    "n": 210,
+    "wr": 0.6381,
+    "pf": 3.0125,
+    "exp_R": 0.8826,
+    "dd_pct_at_rung": 1.31
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAO-016",
+   "mine_id": "FOCrng_wide-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "OC",
+   "k": "rng_wide",
+   "filt_oos": {
+    "n": 133,
+    "wr": 0.6165,
+    "pf": 2.3872,
+    "exp_R": 0.7541,
+    "dd_pct_at_rung": 1.33
+   },
+   "p_t": 0.000197
+  },
+  {
+   "id": "TRACKAO-017",
+   "mine_id": "FOHr8_hi-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "OH",
+   "k": "r8_hi",
+   "filt_oos": {
+    "n": 69,
+    "wr": 0.6812,
+    "pf": 3.8415,
+    "exp_R": 1.0045,
+    "dd_pct_at_rung": 0.85
+   },
+   "p_t": 0.000148
+  },
+  {
+   "id": "TRACKAO-018",
+   "mine_id": "FOOdhi_mid-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "OO",
+   "k": "dhi_mid",
+   "filt_oos": {
+    "n": 98,
+    "wr": 0.6531,
+    "pf": 2.9224,
+    "exp_R": 0.8604,
+    "dd_pct_at_rung": 0.86
+   },
+   "p_t": 0.000108
+  },
+  {
+   "id": "TRACKAO-019",
+   "mine_id": "FOPmom_up_adxhi-V10-V10-019311",
+   "base_sid": "V10-019311",
+   "tag": "OP",
+   "k": "mom_up_adxhi",
+   "filt_oos": {
+    "n": 74,
+    "wr": 0.5946,
+    "pf": 2.9452,
+    "exp_R": 0.9047,
+    "dd_pct_at_rung": 1.1
+   },
+   "p_t": 0.000499
+  }
+ ],
+ "ord_rule": "mining enumeration order (bases prereg order x families fixed order x ks), filtered to BH-FDR survivors - fully mechanical, no selection either direction",
+ "conventions": "C1 completed-bar index (v33_conventions.fidx/fidx_bisect frozen helpers); C2 bias-at-entry base rows for bias-d1 bases; predicates = v49_families_m.fam_cond SHARED with any future executor path",
+ "computability": "all 16 O-families device-computable from bridge M1 aggregates (own h1/d1 OHLC + atr/adx/rsi + inline ema20/ema50 + ts-derived session bands; no volume/funding/OBI/taker - R45)",
+ "caveats": [
+  "2024-25 historical regime concentration disclosed (carried)",
+  "base rows are OOS rows of the base cells (is_oos flag), NOT fresh out-of-sample - carried disclosure",
+  "WC6 overfitting-defense context: the AJ/AK classes FAILED the full defense table (SPA consistent 1.0) - this class binds ONLY on owner word and faces the SAME frozen B6 bar; WC context disclosed verbatim (R125)"
+ ]
+}
