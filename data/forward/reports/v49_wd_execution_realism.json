@@ -1,0 +1,896 @@
+{
+ "schema": "v49.1-WD-EXECUTION-REALISM",
+ "generated_note": "WD1/WD3/WD4/WD6 computed from REAL demo-bridge evidence (1283 SYMBOLINFO snapshots, live spreads+latency; shadow journal fills). WD2 impact = MODEL-BOUND-EXCLUDED (no volume/OBI feeds, R45 \u2014 un-calibratable, disclosed; NOT silently modeled). WD5 = simulator-semantics tests (tests/test_v49_wd_execution.py).",
+ "wd1_cost_calibration": {
+  "source": "broker_spread_snapshots.jsonl (live SYMBOLINFO via ATS_Bridge, 5-min SA3 poller)",
+  "n_snapshots": 1295,
+  "symbols": {
+   "?": {
+    "n_snapshots": 0,
+    "spread_units": {
+     "p50": null,
+     "p90": null,
+     "max": null
+    },
+    "latency_ms": {
+     "n": 6,
+     "p50": 47.4,
+     "p90": 60.8,
+     "p99": 60.8,
+     "max": 60.8
+    }
+   },
+   "AUDJPY": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 0.006,
+     "p90": 0.006,
+     "max": 0.006
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 50.5,
+     "p90": 73.0,
+     "p99": 192.4,
+     "max": 192.4
+    }
+   },
+   "AUDUSD": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 4e-05,
+     "p90": 4e-05,
+     "max": 4e-05
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 50.0,
+     "p90": 67.3,
+     "p99": 130.3,
+     "max": 130.3
+    }
+   },
+   "CHFJPY": {
+    "n_snapshots": 105,
+    "spread_units": {
+     "p50": 0.008,
+     "p90": 0.009,
+     "max": 0.009
+    },
+    "latency_ms": {
+     "n": 107,
+     "p50": 49.5,
+     "p90": 61.7,
+     "p99": 135.7,
+     "max": 146.1
+    }
+   },
+   "EURJPY": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 0.004,
+     "p90": 0.004,
+     "max": 0.0045
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 50.2,
+     "p90": 60.4,
+     "p99": 124.8,
+     "max": 124.8
+    }
+   },
+   "EURUSD": {
+    "n_snapshots": 107,
+    "spread_units": {
+     "p50": 3e-05,
+     "p90": 3e-05,
+     "max": 4e-05
+    },
+    "latency_ms": {
+     "n": 107,
+     "p50": 49.1,
+     "p90": 65.7,
+     "p99": 97.8,
+     "max": 132.6
+    }
+   },
+   "GBPUSD": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 4e-05,
+     "p90": 4e-05,
+     "max": 5e-05
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 50.8,
+     "p90": 65.9,
+     "p99": 138.9,
+     "max": 138.9
+    }
+   },
+   "NZDUSD": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 4e-05,
+     "p90": 4e-05,
+     "max": 5e-05
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 48.2,
+     "p90": 57.7,
+     "p99": 129.6,
+     "max": 129.6
+    }
+   },
+   "USDCAD": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 4e-05,
+     "p90": 4e-05,
+     "max": 4e-05
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 50.5,
+     "p90": 68.7,
+     "p99": 170.4,
+     "max": 170.4
+    }
+   },
+   "USDCHF": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 4e-05,
+     "p90": 4e-05,
+     "max": 5e-05
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 51.0,
+     "p90": 68.5,
+     "p99": 164.0,
+     "max": 164.0
+    }
+   },
+   "USDJPY": {
+    "n_snapshots": 100,
+    "spread_units": {
+     "p50": 0.005,
+     "p90": 0.005,
+     "max": 0.005
+    },
+    "latency_ms": {
+     "n": 100,
+     "p50": 49.5,
+     "p90": 67.0,
+     "p99": 120.5,
+     "max": 120.5
+    }
+   },
+   "XAGUSD": {
+    "n_snapshots": 105,
+    "spread_units": {
+     "p50": 0.006,
+     "p90": 0.008,
+     "max": 0.008
+    },
+    "latency_ms": {
+     "n": 107,
+     "p50": 50.8,
+     "p90": 68.9,
+     "p99": 110.5,
+     "max": 168.6
+    }
+   },
+   "XAUUSD": {
+    "n_snapshots": 105,
+    "spread_units": {
+     "p50": 0.15,
+     "p90": 0.15,
+     "max": 0.15
+    },
+    "latency_ms": {
+     "n": 107,
+     "p50": 49.8,
+     "p90": 75.2,
+     "p99": 98.0,
+     "max": 147.6
+    }
+   }
+  },
+  "commission": "NOT observable (rc=7 LOCKED \u2014 no real orders; demo commission bands carried from data/forward/broker/cost_model_broker.json formula v25; disclosed)",
+  "swap": "NOT in snapshot schema (SYMBOLINFO swap fields not collected by SA3 poller; structural disclosure \u2014 extension deferred, no silent addition)",
+  "partial_fill": "NOT observable (no real orders); full-fill simulator semantics disclosed (WD5 tests pin them)"
+ },
+ "wd2_market_impact": {
+  "verdict": "MODEL-BOUND-EXCLUDED",
+  "reason": "metals/FX volume + OBI ABSENT from feeds (R45 scope fact); size-dependent impact UNCALIBRATABLE without volume/OBI \u2014 model form (sqrt-in-notional) documented but NOT applied to any P&L/counter; impact engine stays LOCKED until data exists"
+ },
+ "wd3_shadow_cost_drag": {
+  "method": "counterfactual vs mid-fill: per real-quote trade, cost = p50 spread x point (one cross per side, x2 sides); approximation at snapshot median cadence 5-min DISCLOSED",
+  "n_real_quote_trades": 10,
+  "median_cost_bps_per_side": 0.004,
+  "note": "the engine ALREADY fills at bid/ask crossings (cost embedded in shadow P&L); the counterfactual quantifies the embedded drag; P&L stays NEGATIVE-expectancy-disclosed (R52)"
+ },
+ "wd4_latency_budget": {
+  "observed_bridge_rtt": {
+   "?": {
+    "n": 6,
+    "p50": 47.4,
+    "p90": 60.8,
+    "p99": 60.8,
+    "max": 60.8
+   },
+   "AUDJPY": {
+    "n": 100,
+    "p50": 50.5,
+    "p90": 73.0,
+    "p99": 192.4,
+    "max": 192.4
+   },
+   "AUDUSD": {
+    "n": 100,
+    "p50": 50.0,
+    "p90": 67.3,
+    "p99": 130.3,
+    "max": 130.3
+   },
+   "CHFJPY": {
+    "n": 107,
+    "p50": 49.5,
+    "p90": 61.7,
+    "p99": 135.7,
+    "max": 146.1
+   },
+   "EURJPY": {
+    "n": 100,
+    "p50": 50.2,
+    "p90": 60.4,
+    "p99": 124.8,
+    "max": 124.8
+   },
+   "EURUSD": {
+    "n": 107,
+    "p50": 49.1,
+    "p90": 65.7,
+    "p99": 97.8,
+    "max": 132.6
+   },
+   "GBPUSD": {
+    "n": 100,
+    "p50": 50.8,
+    "p90": 65.9,
+    "p99": 138.9,
+    "max": 138.9
+   },
+   "NZDUSD": {
+    "n": 100,
+    "p50": 48.2,
+    "p90": 57.7,
+    "p99": 129.6,
+    "max": 129.6
+   },
+   "USDCAD": {
+    "n": 100,
+    "p50": 50.5,
+    "p90": 68.7,
+    "p99": 170.4,
+    "max": 170.4
+   },
+   "USDCHF": {
+    "n": 100,
+    "p50": 51.0,
+    "p90": 68.5,
+    "p99": 164.0,
+    "max": 164.0
+   },
+   "USDJPY": {
+    "n": 100,
+    "p50": 49.5,
+    "p90": 67.0,
+    "p99": 120.5,
+    "max": 120.5
+   },
+   "XAGUSD": {
+    "n": 107,
+    "p50": 50.8,
+    "p90": 68.9,
+    "p99": 110.5,
+    "max": 168.6
+   },
+   "XAUUSD": {
+    "n": 107,
+    "p50": 49.8,
+    "p90": 75.2,
+    "p99": 98.0,
+    "max": 147.6
+   }
+  },
+  "proposed_live_bounds_LOCKED": {
+   "symbolinfo_rtt_p99_max_ms": 500,
+   "signal_to_order_rtt_p99_max_ms": 250,
+   "on_breach": "order REFUSED (fail-closed) + alert; bound fires only at CONNECT LIVE (R137 drills)"
+  },
+  "evidence": "bridge RTT p50/p90/p99 per symbol from snapshots; poller full-universe sweep 1.45s/12 symbols"
+ },
+ "wd6_tca": {
+  "trades": [
+   {
+    "key": "MOCK|BTCUSDT|20261220|24",
+    "symbol": "BTCUSDT",
+    "entry": 47839.393048,
+    "exit": 48047.541,
+    "pnl_usd": 6.3124,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|109",
+    "symbol": "ETHUSDT",
+    "entry": 1464.458966,
+    "exit": 1460.33505,
+    "pnl_usd": -7.6065,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|113",
+    "symbol": "XRPUSDT",
+    "entry": 0.779192,
+    "exit": 0.774767,
+    "pnl_usd": -7.5687,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261220|93",
+    "symbol": "BTCUSDT",
+    "entry": 47552.205393,
+    "exit": 47724.154167,
+    "pnl_usd": 7.3951,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|47",
+    "symbol": "XRPUSDT",
+    "entry": 0.780307,
+    "exit": 0.782187,
+    "pnl_usd": -7.6208,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|52",
+    "symbol": "ETHUSDT",
+    "entry": 1464.790497,
+    "exit": 1471.909379,
+    "pnl_usd": -7.5388,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|116",
+    "symbol": "XRPUSDT",
+    "entry": 0.781307,
+    "exit": 0.785608,
+    "pnl_usd": -7.5316,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|79",
+    "symbol": "ETHUSDT",
+    "entry": 1466.339671,
+    "exit": 1481.319797,
+    "pnl_usd": 14.896,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261220|66",
+    "symbol": "BTCUSDT",
+    "entry": 47988.027739,
+    "exit": 48252.873664,
+    "pnl_usd": -7.5125,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|65",
+    "symbol": "XRPUSDT",
+    "entry": 0.790096,
+    "exit": 0.785726,
+    "pnl_usd": -7.512,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|55",
+    "symbol": "ETHUSDT",
+    "entry": 1476.123339,
+    "exit": 1470.545069,
+    "pnl_usd": -7.518,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|11",
+    "symbol": "XRPUSDT",
+    "entry": 0.788696,
+    "exit": 0.785069,
+    "pnl_usd": -7.485,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|46",
+    "symbol": "ETHUSDT",
+    "entry": 1476.383436,
+    "exit": 1468.436064,
+    "pnl_usd": -7.4756,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|25",
+    "symbol": "ETHUSDT",
+    "entry": 1468.560504,
+    "exit": 1477.788938,
+    "pnl_usd": 14.6722,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|29",
+    "symbol": "XRPUSDT",
+    "entry": 0.790304,
+    "exit": 0.793289,
+    "pnl_usd": -7.4983,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261220|96",
+    "symbol": "BTCUSDT",
+    "entry": 47848.779976,
+    "exit": 47717.578622,
+    "pnl_usd": 7.2931,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|67",
+    "symbol": "ETHUSDT",
+    "entry": 1478.684299,
+    "exit": 1470.641735,
+    "pnl_usd": -7.4738,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|20",
+    "symbol": "XRPUSDT",
+    "entry": 0.787295,
+    "exit": 0.783623,
+    "pnl_usd": -7.4829,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|53",
+    "symbol": "XRPUSDT",
+    "entry": 0.74542,
+    "exit": 0.74872,
+    "pnl_usd": -7.4486,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|88",
+    "symbol": "ETHUSDT",
+    "entry": 1389.118885,
+    "exit": 1392.962577,
+    "pnl_usd": -7.4886,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261220|27",
+    "symbol": "BTCUSDT",
+    "entry": 44740.076177,
+    "exit": 44572.864,
+    "pnl_usd": 5.7266,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|61",
+    "symbol": "ETHUSDT",
+    "entry": 1374.395205,
+    "exit": 1367.168635,
+    "pnl_usd": -7.4148,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|28",
+    "symbol": "ETHUSDT",
+    "entry": 1372.735031,
+    "exit": 1356.907396,
+    "pnl_usd": 14.6666,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|34",
+    "symbol": "ETHUSDT",
+    "entry": 1373.654928,
+    "exit": 1368.259211,
+    "pnl_usd": -7.4338,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|2",
+    "symbol": "XRPUSDT",
+    "entry": 0.734875,
+    "exit": 0.747012,
+    "pnl_usd": 22.0217,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|4",
+    "symbol": "ETHUSDT",
+    "entry": 1380.482125,
+    "exit": 1384.2467,
+    "pnl_usd": -7.5222,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261220|26",
+    "symbol": "XRPUSDT",
+    "entry": 0.742878,
+    "exit": 0.7396,
+    "pnl_usd": -7.4617,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261220|75",
+    "symbol": "BTCUSDT",
+    "entry": 44361.319259,
+    "exit": 44455.539,
+    "pnl_usd": 5.4276,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|103",
+    "symbol": "ETHUSDT",
+    "entry": 1400.384659,
+    "exit": 1403.669961,
+    "pnl_usd": -7.5155,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261220|118",
+    "symbol": "ETHUSDT",
+    "entry": 1401.015184,
+    "exit": 1410.86432,
+    "pnl_usd": 14.695,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261220|3",
+    "symbol": "BTCUSDT",
+    "entry": 45046.88625,
+    "exit": 44832.823447,
+    "pnl_usd": -7.4698,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261220|21",
+    "symbol": "BTCUSDT",
+    "entry": 44993.311179,
+    "exit": 44742.653442,
+    "pnl_usd": 7.3543,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261222|10",
+    "symbol": "ETHUSDT",
+    "entry": 1442.25895,
+    "exit": 1425.372982,
+    "pnl_usd": 14.7638,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261222|76",
+    "symbol": "ETHUSDT",
+    "entry": 1425.665175,
+    "exit": 1431.373538,
+    "pnl_usd": -7.5185,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261222|35",
+    "symbol": "XRPUSDT",
+    "entry": 0.760915,
+    "exit": 0.765348,
+    "pnl_usd": -7.4763,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261222|16",
+    "symbol": "ETHUSDT",
+    "entry": 1483.926264,
+    "exit": 1500.753988,
+    "pnl_usd": 14.761,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261222|87",
+    "symbol": "BTCUSDT",
+    "entry": 45831.186857,
+    "exit": 45657.624153,
+    "pnl_usd": 7.3649,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261222|69",
+    "symbol": "BTCUSDT",
+    "entry": 45805.276578,
+    "exit": 45556.737147,
+    "pnl_usd": 7.3887,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261222|59",
+    "symbol": "XRPUSDT",
+    "entry": 0.770211,
+    "exit": 0.773966,
+    "pnl_usd": -7.5418,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261222|62",
+    "symbol": "XRPUSDT",
+    "entry": 0.77431,
+    "exit": 0.777994,
+    "pnl_usd": -7.5243,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261222|79",
+    "symbol": "ETHUSDT",
+    "entry": 1555.226571,
+    "exit": 1562.839405,
+    "pnl_usd": -7.5036,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261222|63",
+    "symbol": "BTCUSDT",
+    "entry": 47063.272111,
+    "exit": 46947.072892,
+    "pnl_usd": -7.5443,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261222|60",
+    "symbol": "BTCUSDT",
+    "entry": 46979.376125,
+    "exit": 47097.388318,
+    "pnl_usd": -7.5422,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|BTCUSDT|20261222|6",
+    "symbol": "BTCUSDT",
+    "entry": 47010.544432,
+    "exit": 47127.835741,
+    "pnl_usd": -7.5238,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261222|47",
+    "symbol": "XRPUSDT",
+    "entry": 0.797499,
+    "exit": 0.792827,
+    "pnl_usd": -7.4747,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|XRPUSDT|20261222|26",
+    "symbol": "XRPUSDT",
+    "entry": 0.798201,
+    "exit": 0.790409,
+    "pnl_usd": 21.956,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "MOCK|ETHUSDT|20261222|22",
+    "symbol": "ETHUSDT",
+    "entry": 1560.50497,
+    "exit": 1552.193721,
+    "pnl_usd": -7.4593,
+    "spread_cost_price_units": null,
+    "spread_cost_rel_entry": null,
+    "quotes_label": "EXCHANGE_M1"
+   },
+   {
+    "key": "TRACKK-002-ML-XAUUSD|1798011000|1",
+    "symbol": "XAUUSD",
+    "entry": 3603.745331,
+    "exit": 3612.174579,
+    "pnl_usd": 7.2587,
+    "spread_cost_price_units": 0.0015,
+    "spread_cost_rel_entry": 4.2e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "TRACKK-002-ML-XAUUSD|1798011900|1",
+    "symbol": "XAUUSD",
+    "entry": 3607.785735,
+    "exit": 3608.17,
+    "pnl_usd": 0.2101,
+    "spread_cost_price_units": 0.0015,
+    "spread_cost_rel_entry": 4.2e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "TRACKF-003-PEF-CHFJPY|1798032900|1",
+    "symbol": "CHFJPY",
+    "entry": 186.844932,
+    "exit": 186.856,
+    "pnl_usd": 0.1391,
+    "spread_cost_price_units": 8e-05,
+    "spread_cost_rel_entry": 4.3e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "V10-017853|1798032600|1",
+    "symbol": "XAUUSD",
+    "entry": 3603.175274,
+    "exit": 3597.236601,
+    "pnl_usd": -7.5837,
+    "spread_cost_price_units": 0.0015,
+    "spread_cost_rel_entry": 4.2e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "TRACKP-001-LL2-XAUUSD|1798032600|1",
+    "symbol": "XAUUSD",
+    "entry": 3603.175274,
+    "exit": 3597.236601,
+    "pnl_usd": -7.5837,
+    "spread_cost_price_units": 0.0015,
+    "spread_cost_rel_entry": 4.2e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "TRACKH34-001-REGDIV-XAGUSD|1798035300|1",
+    "symbol": "XAGUSD",
+    "entry": 40.80808,
+    "exit": 41.085,
+    "pnl_usd": 4.8451,
+    "spread_cost_price_units": 6e-06,
+    "spread_cost_rel_entry": 1.5e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "V10-019311|1797841800|1",
+    "symbol": "CHFJPY",
+    "entry": 186.907688,
+    "exit": 186.715291,
+    "pnl_usd": -7.6649,
+    "spread_cost_price_units": 8e-05,
+    "spread_cost_rel_entry": 4.3e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "V10-019311|1797814800|1",
+    "symbol": "CHFJPY",
+    "entry": 186.907688,
+    "exit": 186.626383,
+    "pnl_usd": -7.5743,
+    "spread_cost_price_units": 8e-05,
+    "spread_cost_rel_entry": 4.3e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "V10-019311|1797843600|1",
+    "symbol": "CHFJPY",
+    "entry": 186.907688,
+    "exit": 186.60364,
+    "pnl_usd": -7.5597,
+    "spread_cost_price_units": 8e-05,
+    "spread_cost_rel_entry": 4.3e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   },
+   {
+    "key": "V10-017900|1798041600|1",
+    "symbol": "CHFJPY",
+    "entry": 186.806678,
+    "exit": 186.824,
+    "pnl_usd": 0.3168,
+    "spread_cost_price_units": 8e-05,
+    "spread_cost_rel_entry": 4.3e-07,
+    "quotes_label": "BROKER_DEMO_M1"
+   }
+  ],
+  "n_total": 57,
+  "attribution": "spread-dominated (engine crosses bid/ask); latency cost ~0 IN SIMULATION (fill at same-M1 bar \u2014 simulation limitation DISCLOSED; live attribution requires CONNECT LIVE data)",
+  "implementation_shortfall": "per-trade spread_cost_rel_entry (bps) listed; aggregate median in wd3"
+ }
+}
