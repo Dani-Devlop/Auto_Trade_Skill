@@ -1,76 +1,76 @@
 {
  "schema": "v50.1-XE2-cost-TCA",
- "generated_utc": "2026-12-23T22:43:52Z",
+ "generated_utc": "2026-12-23T23:49:04Z",
  "sandbox_side": true,
- "n_snapshots": 363,
+ "n_snapshots": 519,
  "window_utc": [
   "2026-12-16T11:53:06Z",
-  "2026-12-23T22:36:32Z"
+  "2026-12-23T23:47:04Z"
  ],
  "source": "broker_spread_snapshots.jsonl (ATS_Bridge_v45_sa3_R102 SYMBOLINFO, endpoint 127.0.0.1:15557)",
  "per_symbol": {
   "AUDJPY": {
-   "n_total": 4,
-   "n_valid_spread": 4,
+   "n_total": 17,
+   "n_valid_spread": 17,
    "n_invalid_disclosed": 0,
-   "spread_points_p50": 44.0,
-   "spread_points_p95": 47.4,
-   "latency_ms_p50": 49.7,
-   "latency_ms_p99": 52.6
+   "spread_points_p50": 7.0,
+   "spread_points_p95": 45.6,
+   "latency_ms_p50": 48.5,
+   "latency_ms_p99": 58.2
   },
   "AUDUSD": {
-   "n_total": 24,
-   "n_valid_spread": 24,
+   "n_total": 37,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 0,
    "spread_points_p50": 4.0,
-   "spread_points_p95": 16.8,
-   "latency_ms_p50": 53.1,
-   "latency_ms_p99": 78.8
+   "spread_points_p95": 16.2,
+   "latency_ms_p50": 51.4,
+   "latency_ms_p99": 77.9
   },
   "CHFJPY": {
-   "n_total": 51,
-   "n_valid_spread": 24,
+   "n_total": 64,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 27,
    "spread_points_p50": 11.0,
    "spread_points_p95": 153.0,
-   "latency_ms_p50": 49.6,
-   "latency_ms_p99": 94.8
+   "latency_ms_p50": 49.0,
+   "latency_ms_p99": 94.0
   },
   "EURJPY": {
-   "n_total": 24,
-   "n_valid_spread": 24,
+   "n_total": 37,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 0,
    "spread_points_p50": 6.0,
    "spread_points_p95": 34.0,
-   "latency_ms_p50": 51.5,
-   "latency_ms_p99": 92.8
+   "latency_ms_p50": 48.6,
+   "latency_ms_p99": 90.7
   },
   "EURUSD": {
-   "n_total": 31,
-   "n_valid_spread": 24,
+   "n_total": 44,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 7,
-   "spread_points_p50": 4.0,
-   "spread_points_p95": 8.8,
-   "latency_ms_p50": 49.3,
-   "latency_ms_p99": 80.1
+   "spread_points_p50": 3.0,
+   "spread_points_p95": 12.8,
+   "latency_ms_p50": 49.1,
+   "latency_ms_p99": 78.9
   },
   "GBPUSD": {
-   "n_total": 24,
-   "n_valid_spread": 24,
+   "n_total": 37,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 0,
    "spread_points_p50": 4.0,
    "spread_points_p95": 23.0,
-   "latency_ms_p50": 53.4,
-   "latency_ms_p99": 97.0
+   "latency_ms_p50": 50.4,
+   "latency_ms_p99": 96.7
   },
   "NZDUSD": {
-   "n_total": 24,
-   "n_valid_spread": 24,
+   "n_total": 37,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 0,
    "spread_points_p50": 5.0,
-   "spread_points_p95": 34.8,
-   "latency_ms_p50": 49.9,
-   "latency_ms_p99": 167.5
+   "spread_points_p95": 34.2,
+   "latency_ms_p50": 49.7,
+   "latency_ms_p99": 153.3
   },
   "UNKNOWN": {
    "n_total": 7,
@@ -82,55 +82,55 @@
    "latency_ms_p99": 60.3
   },
   "USDCAD": {
-   "n_total": 24,
-   "n_valid_spread": 24,
+   "n_total": 37,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 0,
    "spread_points_p50": 5.0,
    "spread_points_p95": 61.0,
-   "latency_ms_p50": 53.0,
-   "latency_ms_p99": 90.4
+   "latency_ms_p50": 50.7,
+   "latency_ms_p99": 89.0
   },
   "USDCHF": {
-   "n_total": 24,
-   "n_valid_spread": 24,
+   "n_total": 37,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 0,
    "spread_points_p50": 5.0,
-   "spread_points_p95": 72.0,
-   "latency_ms_p50": 51.5,
-   "latency_ms_p99": 87.7
+   "spread_points_p95": 73.0,
+   "latency_ms_p50": 51.2,
+   "latency_ms_p99": 85.2
   },
   "USDJPY": {
-   "n_total": 24,
-   "n_valid_spread": 24,
+   "n_total": 37,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 0,
-   "spread_points_p50": 6.5,
+   "spread_points_p50": 7.0,
    "spread_points_p95": 73.0,
-   "latency_ms_p50": 50.8,
-   "latency_ms_p99": 96.3
+   "latency_ms_p50": 50.3,
+   "latency_ms_p99": 95.3
   },
   "XAGUSD": {
-   "n_total": 51,
-   "n_valid_spread": 24,
+   "n_total": 64,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 27,
    "spread_points_p50": 6.0,
-   "spread_points_p95": 6.0,
+   "spread_points_p95": 8.0,
    "latency_ms_p50": 49.5,
-   "latency_ms_p99": 89.3
+   "latency_ms_p99": 86.6
   },
   "XAUUSD": {
-   "n_total": 51,
-   "n_valid_spread": 24,
+   "n_total": 64,
+   "n_valid_spread": 37,
    "n_invalid_disclosed": 27,
    "spread_points_p50": 23.0,
-   "spread_points_p95": 23.0,
-   "latency_ms_p50": 51.4,
-   "latency_ms_p99": 85.0
+   "spread_points_p95": 80.8,
+   "latency_ms_p50": 51.3,
+   "latency_ms_p99": 82.3
   }
  },
  "latency_budget": {
-  "n": 302,
-  "rtt_p50_ms": 50.5,
-  "rtt_p99_ms": 96.6,
+  "n": 458,
+  "rtt_p50_ms": 50.0,
+  "rtt_p99_ms": 95.9,
   "rtt_max_ms": 192.5,
   "bound_ms": 500,
   "verdict": "WITHIN BUDGET (p99 < 500ms)"
@@ -151,12 +151,12 @@
   "disclosure": "demo 0 + rc=7 LOCKED => realized implementation shortfall UNDEFINED (no fills, honest); model-based per-symbol spread attribution above = the executable proxy; latency component from SYMBOLINFO RTT; NO synthetic fills fabricated",
   "attribution": {
    "AUDJPY": {
-    "spread_p50_pts": 44.0,
-    "spread_p95_pts": 47.4
+    "spread_p50_pts": 7.0,
+    "spread_p95_pts": 45.6
    },
    "AUDUSD": {
     "spread_p50_pts": 4.0,
-    "spread_p95_pts": 16.8
+    "spread_p95_pts": 16.2
    },
    "CHFJPY": {
     "spread_p50_pts": 11.0,
@@ -167,8 +167,8 @@
     "spread_p95_pts": 34.0
    },
    "EURUSD": {
-    "spread_p50_pts": 4.0,
-    "spread_p95_pts": 8.8
+    "spread_p50_pts": 3.0,
+    "spread_p95_pts": 12.8
    },
    "GBPUSD": {
     "spread_p50_pts": 4.0,
@@ -176,7 +176,7 @@
    },
    "NZDUSD": {
     "spread_p50_pts": 5.0,
-    "spread_p95_pts": 34.8
+    "spread_p95_pts": 34.2
    },
    "UNKNOWN": {
     "spread_p50_pts": null,
@@ -188,19 +188,19 @@
    },
    "USDCHF": {
     "spread_p50_pts": 5.0,
-    "spread_p95_pts": 72.0
+    "spread_p95_pts": 73.0
    },
    "USDJPY": {
-    "spread_p50_pts": 6.5,
+    "spread_p50_pts": 7.0,
     "spread_p95_pts": 73.0
    },
    "XAGUSD": {
     "spread_p50_pts": 6.0,
-    "spread_p95_pts": 6.0
+    "spread_p95_pts": 8.0
    },
    "XAUUSD": {
     "spread_p50_pts": 23.0,
-    "spread_p95_pts": 23.0
+    "spread_p95_pts": 80.8
    }
   }
  },

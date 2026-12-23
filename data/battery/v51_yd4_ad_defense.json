@@ -1,0 +1,189 @@
+{
+ "schema": "v51.1-YD4-defense-AD",
+ "generated_utc": "2026-12-23T23:48:14Z",
+ "sandbox_side": true,
+ "R125_rider": "confirmatory bind does NOT exempt from multiplicity defenses",
+ "machinery": "v49_wc_defense IDENTICAL to v49.1 WC / v50.1 XE1",
+ "prereg_sha16": "8baf3e2a0a1ce901",
+ "universe_N": 48,
+ "survivor_ids": [
+  "RD1range_stale_F4-V10-V10-017850",
+  "RD1trend_fresh_F12-V10-V10-024378"
+ ],
+ "replay_parity_mismatches": [],
+ "day_window_days": 183,
+ "PBO": 0.1044,
+ "cscv_combos": 12870,
+ "deflated_sharpe": {
+  "N_effective": 46,
+  "SR0_max_under_null": 347.81566228511133,
+  "variant": "n>=2 universe",
+  "N_prereg_literal": 46,
+  "SR0_prereg_literal": 347.81566228511133,
+  "noise_disclosure": "prereg-literal universe includes tiny-n cells whose near-degenerate std inflates the max-SR null (pathological tail disclosed); primary gate uses n>=50 (frozen survivor gate) for comparable horizons",
+  "survivors": [
+   {
+    "id": "RD1range_stale_F4-V10-V10-017850",
+    "sr": 0.7346,
+    "n": 50,
+    "deflated_edge": -347.0811,
+    "dsr_prob": 0.0
+   },
+   {
+    "id": "RD1trend_fresh_F12-V10-V10-024378",
+    "sr": 0.8238,
+    "n": 61,
+    "deflated_edge": -346.9919,
+    "dsr_prob": 0.0
+   }
+  ],
+  "median_deflated_edge": -347.0364743962109,
+  "n_survivors": 2
+ },
+ "SPA": {
+  "spa_upper_p": 0.022,
+  "spa_consistent_p": 1.0,
+  "spa_lower_p": 0.0,
+  "white_rc_survivors_p": 0.574,
+  "obs_max_stat_universe": 45.6204,
+  "B": 500,
+  "L": 5,
+  "seed": 20261223,
+  "T_days": 183,
+  "N_universe": 48
+ },
+ "wc4_regime": {
+  "RD1range_stale_F4-V10-V10-017850": {
+   "buckets": [
+    {
+     "bucket": "T1_up",
+     "n": 15,
+     "exp_R": 2.6994
+    },
+    {
+     "bucket": "T2_up",
+     "n": 22,
+     "exp_R": 4.4728
+    },
+    {
+     "bucket": "T3_up",
+     "n": 13,
+     "exp_R": 5.4145
+    },
+    {
+     "bucket": "T1_dn",
+     "n": 0,
+     "exp_R": null
+    },
+    {
+     "bucket": "T2_dn",
+     "n": 0,
+     "exp_R": null
+    },
+    {
+     "bucket": "T3_dn",
+     "n": 0,
+     "exp_R": null
+    }
+   ],
+   "n_valid_buckets": 3,
+   "sign_consistent": true,
+   "stable_diagnostic": false
+  },
+  "RD1trend_fresh_F12-V10-V10-024378": {
+   "buckets": [
+    {
+     "bucket": "T1_up",
+     "n": 3,
+     "exp_R": 2.1034
+    },
+    {
+     "bucket": "T2_up",
+     "n": 18,
+     "exp_R": 1.1247
+    },
+    {
+     "bucket": "T3_up",
+     "n": 40,
+     "exp_R": 1.5838
+    },
+    {
+     "bucket": "T1_dn",
+     "n": 0,
+     "exp_R": null
+    },
+    {
+     "bucket": "T2_dn",
+     "n": 0,
+     "exp_R": null
+    },
+    {
+     "bucket": "T3_dn",
+     "n": 0,
+     "exp_R": null
+    }
+   ],
+   "n_valid_buckets": 2,
+   "sign_consistent": true,
+   "stable_diagnostic": false
+  }
+ },
+ "wc5_stationarity": {
+  "RD1range_stale_F4-V10-V10-017850": {
+   "windows": [
+    {
+     "i": 0,
+     "exp_R": 3.3259,
+     "pf": 9.4505
+    },
+    {
+     "i": 10,
+     "exp_R": 4.1191,
+     "pf": 29.1188
+    },
+    {
+     "i": 20,
+     "exp_R": 5.1555,
+     "pf": 36.1943
+    },
+    {
+     "i": 30,
+     "exp_R": 6.514,
+     "pf": 999.0
+    }
+   ],
+   "exp_R_sign_flips": 0,
+   "exp_R_drift": 3.1881,
+   "n_windows": 4
+  },
+  "RD1trend_fresh_F12-V10-V10-024378": {
+   "windows": [
+    {
+     "i": 0,
+     "exp_R": 1.3113,
+     "pf": 5.3552
+    },
+    {
+     "i": 12,
+     "exp_R": 0.7239,
+     "pf": 2.5302
+    },
+    {
+     "i": 24,
+     "exp_R": 0.9985,
+     "pf": 3.3211
+    },
+    {
+     "i": 36,
+     "exp_R": 2.907,
+     "pf": 999.0
+    }
+   ],
+   "exp_R_sign_flips": 0,
+   "exp_R_drift": 2.1831,
+   "n_windows": 4
+  }
+ },
+ "wc6_gate": "FAIL",
+ "disposition": "BIND AD is owner-authorized (BIND CONFIRMATORY, v51.1, R151; executed 2026-12-23T23:32:26Z BEFORE this re-run); per R145 ANY SPA-consistent FAIL => exploratory-grade context => NO backtest-only promotion; the confirmatory S3 perm_p pass (XB2) and the forward accrual are the authorities; if FAIL: forward-only SERIES-PENDING register entry for AD is appended (XB5 pattern) WITHOUT touching the bind (binds pinned, counters monotonic)"
+}
