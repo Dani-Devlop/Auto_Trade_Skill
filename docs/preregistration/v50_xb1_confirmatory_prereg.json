@@ -1,0 +1,52 @@
+{
+ "schema": "v50.1-XB-confirmatory-prereg",
+ "phase": "PHASE 3X-FULL (v50.1) XB1 PRE-REG CONFIRMATORY SET (owner word CONFIRMATORY PROGRAM; theory-driven SINGLE hypotheses, own alpha, commit BEFORE run R13/R141)",
+ "commit_before_run": true,
+ "rule": "ONE test per hypothesis; sign-flip permutation 10k, seed 20261224, two-sided alpha 0.025 (WH8 precedent); NO re-shopping (R113); verdicts FINAL; ensembles combine ONLY passers under R148 with SAME frozen gates + BH-FDR + OOS",
+ "hypotheses": [
+  {
+   "id": "S1-seasonality-AQ",
+   "theory": "intraday liquidity/turnover seasonality (UTC 11-15 weekday band) in metals session structure concentrates edge in the base V10-024378 population; deterministic entry-time filter, no learned weights",
+   "cell": "TRACKAQ-001",
+   "spec": "data/preregistration/trackaq_cells_v49.json (sha16 a196cc8b38f78f2a, corrected)",
+   "base": "V10-024378",
+   "test": "rows_oos of base filtered by hour-band 11-15 x weekday (IDENTICAL formula to WH5 miner + executor _track_aq_keep); sign-flip perm 10k on R multiples",
+   "alpha": 0.025,
+   "computable": true
+  },
+  {
+   "id": "S2-carry",
+   "theory": "funding/roll carry premium predicts crypto/ perpetuals edge",
+   "cell": null,
+   "test": "DECLARED NOT-COMPUTABLE: funding/term-structure feeds ABSENT (R45), disclosed verbatim; NO test run, NO surrogate",
+   "alpha": null,
+   "computable": false
+  },
+  {
+   "id": "S3-regime-AD",
+   "theory": "ADX-state transition-timing (dwell-gated regime entries) concentrates edge in trend transitions on the AD bases; deterministic state machine, no learned weights",
+   "cell": "TRACKAD-001+TRACKAD-002 (pooled, prereg-declared single pooled hypothesis)",
+   "spec": "data/preregistration/trackad_cells_v49.json",
+   "base": "per spec cells",
+   "test": "per-cell filtered rows via v49_regime_nc.state_age_cache+keep (the IDENTICAL implementation the executor uses, parity by construction); pooled R multiples; sign-flip perm 10k",
+   "alpha": 0.025,
+   "computable": true
+  },
+  {
+   "id": "S4-micro",
+   "theory": "order-flow microstructure (OBI/depth/term) predicts short-horizon edge",
+   "cell": null,
+   "test": "DECLARED NOT-COMPUTABLE: funding/OBI/taker/depth/term feeds ABSENT (R45; WH4 carried); NO test run, NO surrogate",
+   "alpha": null,
+   "computable": false
+  }
+ ],
+ "ensemble_rule": "XB3: if >=1 hypothesis REJECTS H0, a single pooled ensemble of the PASSING cells' filtered rows is evaluated ONCE under the frozen gates (n>=50, pf>=1.5, pf>=1.2x base avg, dd<=15, cost2x pf>=1.5, expR>0, p_t<=0.05) with BH-FDR across the ensemble candidates (=1 this cycle); artifact is RESEARCH ONLY - Track AP stays HELD (owner word), staging requires owner word (lesson-26)",
+ "honesty": {
+  "no_counters": true,
+  "staging": "INERT only",
+  "no_orders": true,
+  "sandbox_side": true,
+  "R101": true
+ }
+}
