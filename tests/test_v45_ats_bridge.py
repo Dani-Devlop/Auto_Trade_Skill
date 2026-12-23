@@ -231,17 +231,18 @@ def test_vendor_patch_is_char_to_uchar_only():
         return b
     for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh", "Z85.mqh"):
         o = (VENDOR_ORIG / name).read_bytes()
-        if name == "Zmq.mqh":
-            o = o.decode("utf-16-le").encode("utf-8")
         p = (VENDOR_PATCHED / name).read_bytes()
         if name == "Zmq.mqh":
-            p = p.decode("utf-8-sig").encode("utf-8")
+            # original + patched are both UTF-16LE with BOM (encoding preserved)
+            o = o.decode("utf-16").encode("utf-8")
+            p = p.decode("utf-16").encode("utf-8")
+            assert p[:2] == b"\xff\xfe", "patched Zmq.mqh must stay UTF-16LE BOM"
         assert erase(o) == erase(p), f"{name}: non-char/uchar content drift!"
         assert o != p, f"{name}: patched file identical to original"
     # patched headers carry zero remnants
     for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh", "Z85.mqh"):
         raw = (VENDOR_PATCHED / name).read_bytes()
         if name == "Zmq.mqh":
-            raw = raw.decode("utf-8-sig").encode("utf-8")
+            raw = raw.decode("utf-16").encode("utf-8")
         assert not _re.search(rb"const char &", raw), name
         assert not _re.search(rb"(?<![u])char (arr|buf|str)\[\];", raw), name
