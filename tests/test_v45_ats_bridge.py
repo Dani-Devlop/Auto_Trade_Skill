@@ -224,10 +224,12 @@ def test_vendor_patch_is_char_to_uchar_only():
     # char->uchar replacements (byte-level check on a char/uchar-erased copy)
     def erase(b):
         b = b.replace(b"const uchar &", b"const X &").replace(b"const char &", b"const X &")
-        b = _re.sub(rb"(?<![u])char (arr|buf)\[\];", b"X Y[];", b)
-        b = _re.sub(rb"uchar (arr|buf)\[\];", b"X Y[];", b)
+        b = _re.sub(rb"(?<![u])char (arr|buf|str)\[\];", b"X Y[];", b)
+        b = _re.sub(rb"uchar (arr|buf|str)\[\];", b"X Y[];", b)
+        b = _re.sub(rb"(?<![u])char &", b"X &", b)
+        b = _re.sub(rb"uchar &", b"X &", b)
         return b
-    for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh"):
+    for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh", "Z85.mqh"):
         o = (VENDOR_ORIG / name).read_bytes()
         if name == "Zmq.mqh":
             o = o.decode("utf-16-le").encode("utf-8")
@@ -237,9 +239,9 @@ def test_vendor_patch_is_char_to_uchar_only():
         assert erase(o) == erase(p), f"{name}: non-char/uchar content drift!"
         assert o != p, f"{name}: patched file identical to original"
     # patched headers carry zero remnants
-    for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh"):
+    for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh", "Z85.mqh"):
         raw = (VENDOR_PATCHED / name).read_bytes()
         if name == "Zmq.mqh":
             raw = raw.decode("utf-8-sig").encode("utf-8")
         assert not _re.search(rb"const char &", raw), name
-        assert not _re.search(rb"(?<![u])char (arr|buf)\[\];", raw), name
+        assert not _re.search(rb"(?<![u])char (arr|buf|str)\[\];", raw), name
