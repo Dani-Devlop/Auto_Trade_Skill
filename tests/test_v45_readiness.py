@@ -167,8 +167,14 @@ class TestReconcile(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def _counters_and_cells(self, fwd_n=10, res_n=2, cells_fwd=10, cells_res=2):
+        # 3S SA5 scope correction: counters carry the per-track book
+        # (track_a_trades_forward) + pool-sim self-consistency pair
+        # (forward_paper_trades == forward_execution.n); the pre-3S
+        # forward-vs-all-track sum comparison is gone (false positive).
         (self.fwd / "counters.json").write_text(json.dumps({
-            "forward_paper_trades": fwd_n, "research_trades": res_n,
+            "forward_paper_trades": fwd_n,
+            "forward_execution": {"n": fwd_n},
+            "track_a_trades_forward": fwd_n, "research_trades": res_n,
             "scenarios_meta": {"track_a": ["A1"], "track_c": ["C1"]}}))
         with open(self.fwd / "cells_v14.jsonl", "w") as fh:
             fh.write(json.dumps({"scenario": "A1", "n": cells_fwd}) + "\n")
@@ -178,14 +184,16 @@ class TestReconcile(unittest.TestCase):
         self._counters_and_cells()
         out = rc.check_counters_vs_cells(self.fwd)
         self.assertEqual(out["mismatch"], [])
-        self.assertEqual(out["cells_fwd_sum"], 10)
+        self.assertEqual(out["cells_track_sums"]["track_a"], 10)
         self.assertEqual(out["cells_res_sum"], 2)
+        self.assertEqual(out["forward_execution_n"], 10)
 
     def test_mismatch_detected(self):
         self._counters_and_cells(fwd_n=10, cells_fwd=9)
         out = rc.check_counters_vs_cells(self.fwd)
         self.assertEqual(len(out["mismatch"]), 1)
-        self.assertIn("forward_paper_trades", out["mismatch"][0])
+        self.assertIn("track_a_trades_forward=10", out["mismatch"][0])
+        self.assertIn("sum=9", out["mismatch"][0])
 
     def test_missing_counters(self):
         out = rc.check_counters_vs_cells(self.fwd)
