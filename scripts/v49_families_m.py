@@ -291,7 +291,10 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
     predicate (tests/test_v50_xd_poison_fix.py: finite-grid identity +
     poison-sweep zero True-on-poisoned). False/None verdicts unchanged
     (conservative direction: missed entries preferred over false entries)."""
-    v = _fam_cond_core(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
+    try:
+        v = _fam_cond_core(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1)
+    except Exception:
+        return None  # v50.1 XI fuzz: malformed/hostile series => fail-closed None (never raise, never True)
     if v is True and h1 is not None:
         try:
             j = fidx_bisect(h1["ts"], ts, DUR["h1"])
