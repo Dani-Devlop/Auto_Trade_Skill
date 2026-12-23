@@ -1,0 +1,93 @@
+{
+ "schema": "v48-VC1-scrub-manifest",
+ "generated_utc": "2026-12-23T15:35Z",
+ "owner_word": "SCRUB SECRETS",
+ "rule": "R122: non-audit files only; audit chain verbatim; no secret values in manifest",
+ "replacements": [
+  {
+   "pattern": "10013976002",
+   "as": "MT5-LOGIN-SCRUBBED-v48-R122",
+   "count": 40
+  },
+  {
+   "pattern": "2040835005",
+   "as": "TG-CHAT-ID-SCRUBBED-v48-R122",
+   "count": 2
+  }
+ ],
+ "files": [
+  {
+   "file": "data/forward/reports/v45_sa2_rt_transcript.json",
+   "replaced": 3,
+   "status": "JSON_BROKEN JSONDecodeError('Expecting value: line 47 column 19 (char 1689)')",
+   "sha256_12_before": "392674ffff8e",
+   "sha256_12_after": "e8637a6509ba"
+  },
+  {
+   "file": "docs/bridge/BRIDGE_NOTES.md",
+   "replaced": 7,
+   "status": "text",
+   "sha256_12_before": "83c1e8a4bf8e",
+   "sha256_12_after": "a1ff5652fafd"
+  },
+  {
+   "file": "docs/bridge/checkpoints/M1-M5.md",
+   "replaced": 2,
+   "status": "text",
+   "sha256_12_before": "7c91473f9903",
+   "sha256_12_after": "2e3eb4f4bad3"
+  },
+  {
+   "file": "docs/bridge/evidence/journal_instance2_excerpt.txt",
+   "replaced": 21,
+   "status": "text",
+   "sha256_12_before": "e820f3777399",
+   "sha256_12_after": "8a0c9f34b33b"
+  },
+  {
+   "file": "docs/bridge/v22_checkpoints/01_v1_commands.md",
+   "replaced": 1,
+   "status": "text",
+   "sha256_12_before": "6eea045d1d5e",
+   "sha256_12_after": "8680cfb128e8"
+  },
+  {
+   "file": "docs/bridge/v45_checkpoints/00_prompt_verbatim_3S_ea_attached.md",
+   "replaced": 1,
+   "status": "text",
+   "sha256_12_before": "f79da1423177",
+   "sha256_12_after": "bfe56ecb2a70"
+  },
+  {
+   "file": "docs/bridge/v45_checkpoints/SA2_connect_verify.md",
+   "replaced": 2,
+   "status": "text",
+   "sha256_12_before": "cf4b916f46b3",
+   "sha256_12_after": "7893d8887dfc"
+  },
+  {
+   "file": "docs/bridge/v45_checkpoints/SA2_rt_transcript.json",
+   "replaced": 3,
+   "status": "JSON_BROKEN JSONDecodeError('Expecting value: line 47 column 19 (char 1689)')",
+   "sha256_12_before": "392674ffff8e",
+   "sha256_12_after": "e8637a6509ba"
+  },
+  {
+   "file": "inbox/queued_tg_reconcile_20261210.txt",
+   "replaced": 1,
+   "status": "text",
+   "sha256_12_before": "61ec71ab587c",
+   "sha256_12_after": "f2cda67c53d3"
+  },
+  {
+   "file": "task.md",
+   "replaced": 1,
+   "status": "text",
+   "sha256_12_before": "01381d05dc8a",
+   "sha256_12_after": "4c4ac5e45804"
+  }
+ ],
+ "audit_chain_touched": false,
+ "sha256_before": {},
+ "sha256_after": {}
+}
