@@ -1,0 +1,82 @@
+{
+ "schema": "trackap_cells_v49",
+ "phase": "PHASE 3W-FULL (v49.1) WH7 ENSEMBLE STAGING (owner word RESEARCH; R118 validated-only; 5 BH-FDR survivors; staged INERT UNBOUND - binding requires owner word, lesson-26 precedent)",
+ "prereg": "docs/preregistration/v49_wh7_ensemble_prereg.json (commit 8ecb870 BEFORE run)",
+ "source_results": "data/battery/v49_wh_research_runs.json (wh7)",
+ "n_declared": 7,
+ "n_survivors": 5,
+ "cells": [
+  {
+   "id": "TRACKAP-001",
+   "ensemble_base": "V10-017853",
+   "definition": "majority-vote of that base's AK survivor filters (R118 validated-only)",
+   "filt_oos": {
+    "n": 90,
+    "wr": 0.6222,
+    "pf": 2.6171,
+    "exp_R": 1.2621,
+    "dd_pct_at_rung": 2.35
+   },
+   "p_t": 0.000394
+  },
+  {
+   "id": "TRACKAP-002",
+   "ensemble_base": "V10-017850",
+   "definition": "majority-vote of that base's AK survivor filters (R118 validated-only)",
+   "filt_oos": {
+    "n": 73,
+    "wr": 0.7945,
+    "pf": 7.4524,
+    "exp_R": 3.4097,
+    "dd_pct_at_rung": 2.26
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAP-003",
+   "ensemble_base": "V10-024378",
+   "definition": "majority-vote of that base's AK survivor filters (R118 validated-only)",
+   "filt_oos": {
+    "n": 63,
+    "wr": 0.6984,
+    "pf": 6.3844,
+    "exp_R": 1.5967,
+    "dd_pct_at_rung": 0.71
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAP-004",
+   "ensemble_base": "V10-002209",
+   "definition": "majority-vote of that base's AK survivor filters (R118 validated-only)",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.6471,
+    "pf": 3.3472,
+    "exp_R": 1.2883,
+    "dd_pct_at_rung": 0.81
+   },
+   "p_t": 0.001003
+  },
+  {
+   "id": "TRACKAP-005",
+   "ensemble_base": "V10-019305",
+   "definition": "majority-vote of that base's AK survivor filters (R118 validated-only)",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6731,
+    "pf": 3.659,
+    "exp_R": 1.0997,
+    "dd_pct_at_rung": 0.46
+   },
+   "p_t": 9.5e-05
+  }
+ ],
+ "ord_rule": "AK prereg bases order, BH-FDR survivors - fully mechanical",
+ "conventions": "C1 completed-bar; predicate = majority-vote over the base's AK survivor filters via v48_families_k.fam_cond (SHARED module)",
+ "computability": "device-computable (same inputs as AK)",
+ "caveats": [
+  "ENSEMBLES ARE DERIVATIVE of the AK class (base-edge inheritance; the filters are the already-staged AK survivors) - NO new information beyond AK, disclosed verbatim",
+  "WC6 context: AK class FAILED the full overfitting-defense table - same frozen B6 bar applies; binding requires owner word"
+ ]
+}

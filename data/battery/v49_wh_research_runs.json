@@ -1,0 +1,6070 @@
+{
+ "schema": "v49.1-WH-research-runs",
+ "generated_utc": "2026-12-23T18:40:15Z",
+ "sandbox_side": true,
+ "prereg_commits": {
+  "wh1": "8ecb870",
+  "wh2": "7313d2c (v3)",
+  "wh3": "8ecb870",
+  "wh5": "8ecb870",
+  "wh6": "8ecb870",
+  "wh7": "8ecb870",
+  "wh8": "8ecb870"
+ },
+ "wh1": {
+  "label": "RVOL",
+  "prereg_sha16": "0a676741917f54ad",
+  "n_declared": 96,
+  "results": [
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-fresh (state bar age <=2 completed h1 bars at entry)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_lo-stale (>2)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-fresh (state bar age <=2 completed h1 bars at entry)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_mid-stale (>2)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-fresh (state bar age <=2 completed h1 bars at entry)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RVOL-vol_hi-stale (>2)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   }
+  ],
+  "survivors": []
+ },
+ "wh3": {
+  "label": "RADX",
+  "prereg_sha16": "61e8c301366ed35b",
+  "n_declared": 96,
+  "results": [
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-005713",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-016567",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-017311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-019282",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-019283",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-019305",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-019306",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-022790",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-fresh (state bar age <=2 completed h1 bars)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_lo-stale (>2)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-fresh (state bar age <=2 completed h1 bars)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_mid-stale (>2)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-fresh (state bar age <=2 completed h1 bars)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "RADX-adx_hi-stale (>2)-V10-022791",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   }
+  ],
+  "survivors": []
+ },
+ "wh5": {
+  "prereg_sha16": "8bcecfcb56f8a387",
+  "n_declared": 98,
+  "results": [
+   {
+    "id": "SEAS-00_03-weekday-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekend-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekday-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekend-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekday-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekend-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekday-V10-017853",
+    "filt": {
+     "n": 174,
+     "wr": 0.5287,
+     "pf": 1.4883,
+     "exp_R": 0.4853,
+     "dd_pct_at_rung": 5.9
+    },
+    "p_t": 0.028842,
+    "fails": [
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekend-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekday-V10-017853",
+    "filt": {
+     "n": 12,
+     "wr": 0.3333,
+     "pf": 1.6274,
+     "exp_R": 0.7679,
+     "dd_pct_at_rung": 1.4
+    },
+    "p_t": 0.271502,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekend-V10-017853",
+    "filt": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -5.8381,
+     "dd_pct_at_rung": 0.58
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekday-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekend-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekday-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekend-V10-017853",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekday-V10-017850",
+    "filt": {
+     "n": 15,
+     "wr": 0.8667,
+     "pf": 30.8366,
+     "exp_R": 4.4393,
+     "dd_pct_at_rung": 0.14
+    },
+    "p_t": 2e-06,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekend-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekday-V10-017850",
+    "filt": {
+     "n": 29,
+     "wr": 0.7931,
+     "pf": 3.366,
+     "exp_R": 2.3312,
+     "dd_pct_at_rung": 2.39
+    },
+    "p_t": 0.010004,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekend-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekday-V10-017850",
+    "filt": {
+     "n": 18,
+     "wr": 0.8333,
+     "pf": 7.1597,
+     "exp_R": 3.8983,
+     "dd_pct_at_rung": 1.11
+    },
+    "p_t": 0.001065,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekend-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekday-V10-017850",
+    "filt": {
+     "n": 20,
+     "wr": 0.85,
+     "pf": 14.6111,
+     "exp_R": 2.3013,
+     "dd_pct_at_rung": 0.16
+    },
+    "p_t": 3.8e-05,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekend-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekday-V10-017850",
+    "filt": {
+     "n": 21,
+     "wr": 0.7143,
+     "pf": 2.6973,
+     "exp_R": 2.224,
+     "dd_pct_at_rung": 1.81
+    },
+    "p_t": 0.03028,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekend-V10-017850",
+    "filt": {
+     "n": 3,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 10.5993,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "filt.dd>15",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekday-V10-017850",
+    "filt": {
+     "n": 13,
+     "wr": 0.7692,
+     "pf": 3.4632,
+     "exp_R": 5.3599,
+     "dd_pct_at_rung": 2.81
+    },
+    "p_t": 0.040684,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekend-V10-017850",
+    "filt": {
+     "n": 2,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 3.4319,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "filt.dd>15",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekday-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekend-V10-017850",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekday-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekend-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekday-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekend-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekday-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekend-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekday-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekend-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekday-V10-017900",
+    "filt": {
+     "n": 26,
+     "wr": 0.5,
+     "pf": 1.0651,
+     "exp_R": 0.1291,
+     "dd_pct_at_rung": 2.85
+    },
+    "p_t": 0.45344,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekend-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekday-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekend-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekday-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekend-V10-017900",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekday-V10-024378",
+    "filt": {
+     "n": 27,
+     "wr": 0.7778,
+     "pf": 7.5152,
+     "exp_R": 1.5248,
+     "dd_pct_at_rung": 0.54
+    },
+    "p_t": 2e-06,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekend-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekday-V10-024378",
+    "filt": {
+     "n": 49,
+     "wr": 0.5102,
+     "pf": 2.4768,
+     "exp_R": 0.7502,
+     "dd_pct_at_rung": 1.06
+    },
+    "p_t": 0.002542,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekend-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekday-V10-024378",
+    "filt": {
+     "n": 44,
+     "wr": 0.4773,
+     "pf": 2.4906,
+     "exp_R": 0.7412,
+     "dd_pct_at_rung": 0.73
+    },
+    "p_t": 0.003847,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekend-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekday-V10-024378",
+    "filt": {
+     "n": 86,
+     "wr": 0.7093,
+     "pf": 5.7999,
+     "exp_R": 1.419,
+     "dd_pct_at_rung": 1.21
+    },
+    "p_t": 0.0,
+    "fails": [],
+    "verdict": "PASS_BH_FDR"
+   },
+   {
+    "id": "SEAS-11_15-weekend-V10-024378",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekday-V10-024378",
+    "filt": {
+     "n": 35,
+     "wr": 0.7143,
+     "pf": 6.756,
+     "exp_R": 1.6779,
+     "dd_pct_at_rung": 0.41
+    },
+    "p_t": 0.0,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekend-V10-024378",
+    "filt": {
+     "n": 7,
+     "wr": 0.7143,
+     "pf": 5.5005,
+     "exp_R": 1.2892,
+     "dd_pct_at_rung": 0.2
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekday-V10-024378",
+    "filt": {
+     "n": 18,
+     "wr": 0.5,
+     "pf": 3.1223,
+     "exp_R": 1.0002,
+     "dd_pct_at_rung": 0.71
+    },
+    "p_t": 0.014679,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekend-V10-024378",
+    "filt": {
+     "n": 12,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 2.3008,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 0.0,
+    "fails": [
+     "filt.n<50",
+     "filt.dd>15"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekday-V10-024378",
+    "filt": {
+     "n": 12,
+     "wr": 0.3333,
+     "pf": 1.3108,
+     "exp_R": 0.2131,
+     "dd_pct_at_rung": 0.64
+    },
+    "p_t": 0.339085,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekend-V10-024378",
+    "filt": {
+     "n": 11,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 2.1031,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 0.0,
+    "fails": [
+     "filt.n<50",
+     "filt.dd>15"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekday-V10-002209",
+    "filt": {
+     "n": 6,
+     "wr": 0.5,
+     "pf": 1.5844,
+     "exp_R": 0.4791,
+     "dd_pct_at_rung": 0.45
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekend-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekday-V10-002209",
+    "filt": {
+     "n": 12,
+     "wr": 0.25,
+     "pf": 0.382,
+     "exp_R": -0.7511,
+     "dd_pct_at_rung": 0.97
+    },
+    "p_t": 0.110832,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekend-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekday-V10-002209",
+    "filt": {
+     "n": 12,
+     "wr": 0.75,
+     "pf": 2.4098,
+     "exp_R": 1.422,
+     "dd_pct_at_rung": 0.61
+    },
+    "p_t": 0.117696,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekend-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekday-V10-002209",
+    "filt": {
+     "n": 15,
+     "wr": 0.6667,
+     "pf": 6.2877,
+     "exp_R": 1.556,
+     "dd_pct_at_rung": 0.41
+    },
+    "p_t": 0.012819,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekend-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekday-V10-002209",
+    "filt": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.1459,
+     "exp_R": -0.978,
+     "dd_pct_at_rung": 0.51
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekend-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekday-V10-002209",
+    "filt": {
+     "n": 5,
+     "wr": 0.8,
+     "pf": 28.2857,
+     "exp_R": 2.7027,
+     "dd_pct_at_rung": 0.05
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekend-V10-002209",
+    "filt": {
+     "n": 2,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 2.6365,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "filt.dd>15",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekday-V10-002209",
+    "filt": {
+     "n": 6,
+     "wr": 0.6667,
+     "pf": 12.3438,
+     "exp_R": 1.7202,
+     "dd_pct_at_rung": 0.09
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekend-V10-002209",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekday-V10-022785",
+    "filt": {
+     "n": 29,
+     "wr": 0.6207,
+     "pf": 3.3943,
+     "exp_R": 2.2414,
+     "dd_pct_at_rung": 1.01
+    },
+    "p_t": 0.008851,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekend-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekday-V10-022785",
+    "filt": {
+     "n": 36,
+     "wr": 0.7222,
+     "pf": 3.3204,
+     "exp_R": 2.301,
+     "dd_pct_at_rung": 1.93
+    },
+    "p_t": 0.004502,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekend-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekday-V10-022785",
+    "filt": {
+     "n": 37,
+     "wr": 0.5676,
+     "pf": 1.1614,
+     "exp_R": 0.2724,
+     "dd_pct_at_rung": 2.2
+    },
+    "p_t": 0.37419,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekend-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekday-V10-022785",
+    "filt": {
+     "n": 28,
+     "wr": 0.5,
+     "pf": 1.1942,
+     "exp_R": 0.1594,
+     "dd_pct_at_rung": 0.59
+    },
+    "p_t": 0.36246,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekend-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekday-V10-022785",
+    "filt": {
+     "n": 21,
+     "wr": 0.5714,
+     "pf": 1.31,
+     "exp_R": 0.3575,
+     "dd_pct_at_rung": 0.97
+    },
+    "p_t": 0.298458,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekend-V10-022785",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekday-V10-022785",
+    "filt": {
+     "n": 18,
+     "wr": 0.5,
+     "pf": 1.8516,
+     "exp_R": 0.6755,
+     "dd_pct_at_rung": 0.58
+    },
+    "p_t": 0.150078,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekend-V10-022785",
+    "filt": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -3.2804,
+     "dd_pct_at_rung": 0.33
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekday-V10-022785",
+    "filt": {
+     "n": 24,
+     "wr": 0.5833,
+     "pf": 1.7936,
+     "exp_R": 1.1436,
+     "dd_pct_at_rung": 1.47
+    },
+    "p_t": 0.113014,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.2*base",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekend-V10-022785",
+    "filt": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 0.6264,
+     "exp_R": -0.77,
+     "dd_pct_at_rung": 0.41
+    },
+    "p_t": 1.0,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-00_03-weekday-V10-019311",
+    "filt": {
+     "n": 56,
+     "wr": 0.6786,
+     "pf": 2.0259,
+     "exp_R": 0.7938,
+     "dd_pct_at_rung": 1.69
+    },
+    "p_t": 0.03884,
+    "fails": [],
+    "verdict": "FAIL_BH_FDR"
+   },
+   {
+    "id": "SEAS-00_03-weekend-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekday-V10-019311",
+    "filt": {
+     "n": 163,
+     "wr": 0.5399,
+     "pf": 1.5081,
+     "exp_R": 0.3709,
+     "dd_pct_at_rung": 1.73
+    },
+    "p_t": 0.023016,
+    "fails": [
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-03_07-weekend-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekday-V10-019311",
+    "filt": {
+     "n": 76,
+     "wr": 0.5,
+     "pf": 1.6422,
+     "exp_R": 0.3248,
+     "dd_pct_at_rung": 1.46
+    },
+    "p_t": 0.060753,
+    "fails": [
+     "filt.pf<1.2*base",
+     "cost2x.pf<1.5",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-07_11-weekend-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekday-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-11_15-weekend-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekday-V10-019311",
+    "filt": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 0.1125,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.dd>15",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-15_19-weekend-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekday-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-19_22-weekend-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekday-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "SEAS-22_24-weekend-V10-019311",
+    "filt": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    },
+    "p_t": null,
+    "fails": [
+     "filt.n<50",
+     "filt.pf<1.5",
+     "filt.pf<1.2*base",
+     "filt.dd>15",
+     "cost2x.pf<1.5",
+     "cost2x.expR<=0",
+     "p_t>0.05"
+    ],
+    "verdict": "FAIL"
+   }
+  ],
+  "survivors": [
+   "SEAS-11_15-weekday-V10-024378"
+  ]
+ },
+ "wh6": {
+  "prereg_sha16": "73fe015f33b2e67b",
+  "n_usable": 301,
+  "auc": 0.4921,
+  "acc": 0.5482,
+  "verdict": "CV done; staging requires SAME frozen gates + BH-FDR + OOS (not satisfied by CV AUC alone) => NOT staged this cycle, disclosed"
+ },
+ "wh7": {
+  "prereg_sha16": "2599e55225d32bc4",
+  "n_declared": 7,
+  "results": [
+   {
+    "id": "ENS-V10-017853",
+    "filt": {
+     "n": 90,
+     "wr": 0.6222,
+     "pf": 2.6171,
+     "exp_R": 1.2621,
+     "dd_pct_at_rung": 2.35
+    },
+    "p_t": 0.000394,
+    "fails": [],
+    "verdict": "PASS_BH_FDR"
+   },
+   {
+    "id": "ENS-V10-017850",
+    "filt": {
+     "n": 73,
+     "wr": 0.7945,
+     "pf": 7.4524,
+     "exp_R": 3.4097,
+     "dd_pct_at_rung": 2.26
+    },
+    "p_t": 0.0,
+    "fails": [],
+    "verdict": "PASS_BH_FDR"
+   },
+   {
+    "id": "ENS-V10-024378",
+    "filt": {
+     "n": 63,
+     "wr": 0.6984,
+     "pf": 6.3844,
+     "exp_R": 1.5967,
+     "dd_pct_at_rung": 0.71
+    },
+    "p_t": 0.0,
+    "fails": [],
+    "verdict": "PASS_BH_FDR"
+   },
+   {
+    "id": "ENS-V10-002209",
+    "filt": {
+     "n": 51,
+     "wr": 0.6471,
+     "pf": 3.3472,
+     "exp_R": 1.2883,
+     "dd_pct_at_rung": 0.81
+    },
+    "p_t": 0.001003,
+    "fails": [],
+    "verdict": "PASS_BH_FDR"
+   },
+   {
+    "id": "ENS-V10-019305",
+    "filt": {
+     "n": 52,
+     "wr": 0.6731,
+     "pf": 3.659,
+     "exp_R": 1.0997,
+     "dd_pct_at_rung": 0.46
+    },
+    "p_t": 9.5e-05,
+    "fails": [],
+    "verdict": "PASS_BH_FDR"
+   },
+   {
+    "id": "ENS-V10-022785",
+    "filt": {
+     "n": 47,
+     "wr": 0.7021,
+     "pf": 4.3552,
+     "exp_R": 2.667,
+     "dd_pct_at_rung": 1.64
+    },
+    "p_t": 2e-05,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   },
+   {
+    "id": "ENS-V10-019311",
+    "filt": {
+     "n": 40,
+     "wr": 0.8,
+     "pf": 10.6745,
+     "exp_R": 2.682,
+     "dd_pct_at_rung": 0.53
+    },
+    "p_t": 0.0,
+    "fails": [
+     "filt.n<50"
+    ],
+    "verdict": "FAIL"
+   }
+  ],
+  "survivors": [
+   "ENS-V10-017853",
+   "ENS-V10-017850",
+   "ENS-V10-024378",
+   "ENS-V10-002209",
+   "ENS-V10-019305"
+  ]
+ },
+ "wh8": {
+  "prereg_sha16": "0ab26af7739f6721",
+  "cell": "TRACKAK-008 (KG macd_up_big on V10-017850)",
+  "n": 54,
+  "mean_R": 3.1135,
+  "perm_p_two_sided_10k_seed20261224": 0.0,
+  "alpha": 0.025,
+  "verdict": "REJECT H0 (edge confirmed at alpha 0.025)"
+ }
+}
