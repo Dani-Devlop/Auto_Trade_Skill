@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-23T17:54:33Z",
+ "generated_utc": "2026-12-23T18:19:59Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -353,10 +353,10 @@
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
   "n": 21,
   "wr": 0.6667,
-  "pf": 1.5739,
-  "exp_R": 0.4632,
+  "pf": 1.6422,
+  "exp_R": 0.5183,
   "dd_pct_at_rung_3k": 1.42,
-  "final_equity_3k": 3029.06,
+  "final_equity_3k": 3032.56,
   "rejected": 3,
   "kill_switch": false,
   "kill_switch_ts": null,
@@ -397,9 +397,9 @@
  "track_g_bound_utc": "2026-12-17T13:13:52Z",
  "track_g_status": "RESEARCH",
  "track_g_note": "Track G cells (v32.1 H3 ENQUEUE, owner word): meta-label filtered pullback_ma m15 XAUUSD/XAGUSD per trackG_metalabel_v32.md; weights pinned (no on-device fit); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26 mechanical bound); v41.1 CA7 owner word RECLASSIFY G RESEARCH (R47): G is NOT COUNTED \u2014 excluded from counted verdict accounting (n>=30 gates, CONFIRM/REJECT, auto-fire) and from any promotion book; trades/ledgers continue to accrue for research (R36); re-classification requires an explicit owner word; never summed with historical 8,125,655",
- "track_k_trades_forward": 9,
+ "track_k_trades_forward": 10,
  "track_k_cells_forward": {
-  "TRACKK-002-ML-XAUUSD": 9
+  "TRACKK-002-ML-XAUUSD": 10
  },
  "track_k_bound_utc": "2026-12-17T20:15:24Z",
  "track_k_note": "Track K cells (v34.1 Z2 ENQUEUE, owner word MULTI-CANDIDATE MINING): meta-label variants on pre-registered bases (K1 pullback_ma p1 SHORT XAUUSD theta .55; K3 pullback_ma p0 LONG XAUUSD theta .50) per trackK_metalabel_v34.md; per-cell weights PINNED (no on-device fit); SHORT features mirrored (f4/f5); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
