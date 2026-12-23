@@ -1,0 +1,273 @@
+{
+ "schema": "v49.1-WG-portfolio-risk",
+ "sandbox_side": true,
+ "aj_ak_note": "AJ (9 cells) + AK (29 cells) bound this campaign, counted n=0 -> EXCLUDED from ledgers (R114); included at the next refresh once accrued \u2014 verbatim",
+ "ledger_col_note": "trades npz col 7 = pnl_R",
+ "wg1": {
+  "ledgers_total_with_npz": 29,
+  "ledgers_active_n>=5": 15,
+  "unique_series": 13,
+  "twin_pairs_deduped": 2,
+  "max_abs_rho": 1.0,
+  "mean_abs_rho": 0.4562,
+  "n_pairs": 210,
+  "clusters_at_0.60": [
+   5,
+   [
+    [
+     "TRACKF-001-EWMAC-EURJPY",
+     "TRACKH34-001-REGDIV-XAGUSD",
+     "V10-017853",
+     "V10-019305",
+     "V10-022785"
+    ],
+    [
+     "TRACKG-001-ML-XAUUSD",
+     "V10-022771",
+     "V10-022791",
+     "V10-024378"
+    ],
+    [
+     "TRACKK-002-ML-XAUUSD"
+    ],
+    [
+     "V10-019282",
+     "V10-019311"
+    ],
+    [
+     "V10-022775"
+    ]
+   ]
+  ],
+  "perfect_rho_pairs_disclosed": [
+   [
+    1.0,
+    "V10-019282",
+    "V10-019283"
+   ],
+   [
+    1.0,
+    "V10-019305",
+    "V10-019306"
+   ]
+  ]
+ },
+ "wg2_weights": {
+  "equal": {
+   "w": [
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769,
+    0.0769
+   ],
+   "port_mu_R": 0.0618,
+   "port_vol_R": 0.2558
+  },
+  "inv_vol": {
+   "w": [
+    0.6493,
+    0.0018,
+    0.0012,
+    0.0008,
+    0.0004,
+    0.001,
+    0.001,
+    0.0015,
+    0.0005,
+    0.0006,
+    0.0005,
+    0.0006,
+    0.3408
+   ],
+   "port_mu_R": -1.0418,
+   "port_vol_R": 0.8712
+  },
+  "hrp": {
+   "w": [
+    0.0645,
+    0.1118,
+    0.0691,
+    0.078,
+    0.0643,
+    0.078,
+    0.066,
+    0.0691,
+    0.0643,
+    0.1022,
+    0.066,
+    0.1022,
+    0.0645
+   ],
+   "port_mu_R": 0.243,
+   "port_vol_R": 0.2463
+  },
+  "bl_tilt_heuristic": {
+   "w": [
+    0.0601,
+    0.0749,
+    0.0775,
+    0.0671,
+    0.071,
+    0.0872,
+    0.084,
+    0.0786,
+    0.0422,
+    0.112,
+    0.0693,
+    0.1153,
+    0.0608
+   ],
+   "port_mu_R": 0.3855,
+   "port_vol_R": 0.2396
+  },
+  "regime_switch_invvol": {
+   "w": [
+    0.6493,
+    0.0018,
+    0.0012,
+    0.0008,
+    0.0004,
+    0.001,
+    0.001,
+    0.0015,
+    0.0005,
+    0.0006,
+    0.0005,
+    0.0006,
+    0.3408
+   ],
+   "port_mu_R": -1.0418,
+   "port_vol_R": 0.8712
+  },
+  "turnover_aware": {
+   "w": [
+    0.0001,
+    0.0001,
+    0.1665,
+    0.0001,
+    0.0001,
+    0.1665,
+    0.1665,
+    0.1665,
+    0.0001,
+    0.1665,
+    0.0001,
+    0.1665,
+    0.0001
+   ],
+   "port_mu_R": 1.1055,
+   "port_vol_R": 0.4179
+  },
+  "mv_shrunk": {
+   "w": [
+    0.0715,
+    0.0854,
+    0.0823,
+    0.054,
+    0.0647,
+    0.1198,
+    0.1023,
+    0.0495,
+    0.0409,
+    0.0567,
+    0.0775,
+    0.1236,
+    0.0716
+   ],
+   "port_mu_R": 0.2886,
+   "port_vol_R": 0.2246,
+   "degenerate_unstable": false
+  },
+  "cvar_optimal_greedy": {
+   "w": [
+    0.122,
+    0.122,
+    0.122,
+    0.0244,
+    0.0244,
+    0.0244,
+    0.0244,
+    0.122,
+    0.0244,
+    0.122,
+    0.0244,
+    0.122,
+    0.122
+   ],
+   "note": "greedy 5%-worst-case allocation (MODEL; v48 discrete-equal equivalent)"
+  }
+ },
+ "wg2_disclosure": "HRP/BL-tilt/regime-switch/turnover-aware are MODEL constructions on tiny ledgers (n<=21) \u2014 machinery accretions, NOT alpha (R52); BL is a heuristic variant (no market equilibrium vector available)",
+ "wg3_ruin_fat_tail": {
+  "model": "10k MC, per-slot resampling of active ledgers, common-factor 0.6 blend, Student-t(3) fat-tail perturbation 0.1*mean-sd, HEAT_R=25R, SLOTS=200 \u2014 MODEL-BOUND (not comparable to v48 numerically)",
+  "p_ruin_t3_correlated_10k": 0.0,
+  "p_ruin_iid_10k": 0.0,
+  "time_under_water_mean_frac": 0.9038,
+  "equity_path_R_percentiles_500_paths": {
+   "p10": -1.73,
+   "p50": 0.8,
+   "p90": 3.46
+  },
+  "VaR99_R": -3.63,
+  "ES_CVaR99_R": -4.32
+ },
+ "wg4_unlock_legs": {
+  "leg1_p_ruin<0.01_at_heat_cap": {
+   "pass": true,
+   "measured_worst": 0.0
+  },
+  "leg2_unique_ledgers>=8_clusters>=4": {
+   "pass": true,
+   "measured": {
+    "unique_series": 13,
+    "clusters": 5
+   }
+  },
+  "leg3_max_pairwise_rho<0.60": {
+   "pass": false,
+   "measured": 1.0
+  },
+  "verdict": "REFUSE",
+  "rule": "R112 pre-registered (v45.1 GB4); no post-hoc edits; REFUSE until ALL legs pass"
+ },
+ "wg5_stress": {
+  "black_swan_10_consecutive_losses": {
+   "max_dd_R": 11.12,
+   "note": "10 slots x -1R x sum-of-weights appended after the live path (simultaneous full losses across actives); vs HEAT_R 25R"
+  },
+  "regime_shift_wins_scaled_0.3": {
+   "max_dd_R": 1.36,
+   "note": "post-shift positive slot-to-slot deltas scaled x0.3 from midpoint (deterministic)"
+  },
+  "corr_break_common_factor_0.9": {
+   "port_vol_R": 0.953,
+   "note": "common-factor 0.9 (live model uses 0.5 blended)"
+  }
+ },
+ "wg6_dd_control": {
+  "vol_target_scale": 0.5,
+  "vol_target_note": "scale all weights by 0.5 under the vol-target rule (MODEL; live scaling fires only at rung2+)",
+  "tail_hedge_budget_frac": 0.05,
+  "tail_hedge_note": "5% of gross allocation reserved for a tail hedge (unimplemented \u2014 no hedge instrument wired; RESERVED, disclosed)",
+  "heat_cap_R": 25.0,
+  "per_cell_risk_frac": 0.01
+ },
+ "wg7_capital_plan": {
+  "status": "LOCKED (no live capital without TINY-SIZE-ACK + CONNECT LIVE owner words)",
+  "demo_equity_usd": 3000.0,
+  "risk_per_trade_frac": 0.01,
+  "heat_cap_R": 25.0,
+  "ruin_budget_R": "25R heat cap = ruin boundary (breach => kill-switch, R137)",
+  "allocation": "equal-weight across ACTIVE bound cells only; AJ/AK join at next refresh with n>0 (R114)",
+  "currency": "R-units now; USD sizing only after rung2 word"
+ }
+}
