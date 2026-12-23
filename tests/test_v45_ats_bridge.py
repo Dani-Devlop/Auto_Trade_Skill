@@ -183,3 +183,63 @@ def test_file_ipc_fallback_ea_untouched():
     assert "AgentBridge" in src
     assert "file-ipc" in src.lower()
     assert "Zmq.mqh" not in src  # it stays the separate file-IPC fallback
+
+
+# ---- SA1 vendor provenance (mt5/vendor/) ----
+VENDOR = REPO / "mt5" / "vendor"
+VENDOR_ORIG = VENDOR / "Zmq_original_may2025"
+VENDOR_PATCHED = VENDOR / "Zmq_patched_v45"
+VENDOR_NAMES = (
+    "AtomicCounter.mqh", "Context.mqh", "Errno.mqh", "Socket.mqh",
+    "SocketOptions.mqh", "Z85.mqh", "Zmq.mqh", "ZmqMsg.mqh",
+)
+# pinned original sha256s (image Include/Zmq snapshot 2026-12-23 00:10Z)
+ORIGINAL_SHAS = {
+    "AtomicCounter.mqh": "4700603a1e026ad9ab5d8641519778f253c642683e3aa1cc4c6d4a0cdfbfa38d",
+    "Context.mqh": "ea13630a0612c8f66ef2ba3490008415652ffdcf195ddf67538f97e44f38d65d",
+    "Errno.mqh": "01d5921b4d01b504c9656398afb5fa9f8be9e7bf96d0c9ed0e85143d0952d737",
+    "Socket.mqh": "e96abefc6c94c6f5e396374da1bd057012604ddf693f9c8f73afe279f7944b46",
+    "SocketOptions.mqh": "3a6a0ab3b5f3f1cbc8db3bf7a42b1b006a8df68176389b92e9e4ee1c6a84d55e",
+    "Z85.mqh": "c77e943561028afd3ba28255f55c7bcbeee5f903252faac54e99b00e92839886",
+    "Zmq.mqh": "f50da9ab0b829636c5b39da73c39b9458c66c6a5dedb4b26eda90d035a317e5d",
+    "ZmqMsg.mqh": "5cbd0f4b932bf3ce8f1a5b8bdc86f9d1634e155bb2e05b818fad57973e82fade",
+}
+
+
+def test_vendor_trees_exist_with_pinned_originals():
+    import hashlib
+    assert (VENDOR / "README.md").exists()
+    for name in VENDOR_NAMES:
+        orig = VENDOR_ORIG / name
+        assert orig.exists(), f"missing original {name}"
+        h = hashlib.sha256(orig.read_bytes()).hexdigest()
+        assert h == ORIGINAL_SHAS[name], f"original {name} sha drift: {h}"
+        assert (VENDOR_PATCHED / name).exists(), f"missing patched {name}"
+
+
+def test_vendor_patch_is_char_to_uchar_only():
+    import re as _re
+    import hashlib as _h
+    # every patched file differs from the original ONLY by the documented
+    # char->uchar replacements (byte-level check on a char/uchar-erased copy)
+    def erase(b):
+        b = b.replace(b"const uchar &", b"const X &").replace(b"const char &", b"const X &")
+        b = _re.sub(rb"(?<![u])char (arr|buf)\[\];", b"X Y[];", b)
+        b = _re.sub(rb"uchar (arr|buf)\[\];", b"X Y[];", b)
+        return b
+    for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh"):
+        o = (VENDOR_ORIG / name).read_bytes()
+        if name == "Zmq.mqh":
+            o = o.decode("utf-16-le").encode("utf-8")
+        p = (VENDOR_PATCHED / name).read_bytes()
+        if name == "Zmq.mqh":
+            p = p.decode("utf-8-sig").encode("utf-8")
+        assert erase(o) == erase(p), f"{name}: non-char/uchar content drift!"
+        assert o != p, f"{name}: patched file identical to original"
+    # patched headers carry zero remnants
+    for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh"):
+        raw = (VENDOR_PATCHED / name).read_bytes()
+        if name == "Zmq.mqh":
+            raw = raw.decode("utf-8-sig").encode("utf-8")
+        assert not _re.search(rb"const char &", raw), name
+        assert not _re.search(rb"(?<![u])char (arr|buf)\[\];", raw), name
