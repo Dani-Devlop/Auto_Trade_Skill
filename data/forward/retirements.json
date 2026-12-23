@@ -1,0 +1,39 @@
+{
+ "track_c": [
+  "V10-019296",
+  "V10-022762"
+ ],
+ "r99_frozen_utc": "2026-12-22T22:25:51Z",
+ "r99_owner_words": "KILL-SWITCH CLEAR PER RUNBOOK (apply DD-breach rejections verbatim; KEEP BAR)",
+ "r99_provenance": "owner words PHASE 3R (v44) message 2026-12-22 (supersedes v43); executed per R99 + live_readiness runbook RB-4",
+ "r99_fire_evidence": {
+  "V10-019296": {
+   "n": 51,
+   "dd_pct": 48.29,
+   "source": "cells_v14.jsonl last row"
+  },
+  "V10-022762": {
+   "n": 44,
+   "dd_pct": 72.38,
+   "source": "cells_v14.jsonl last row"
+  }
+ },
+ "r99_written_by": "v44_r99_apply_rejections.py (R99 owner-runbook execution; counters frozen, never rewritten; never_summed intact; no bar movement)",
+ "track_k": [
+  "TRACKK-001-ML-SHORT-XAUUSD"
+ ],
+ "r46_utc": "2026-12-23T11:10:47Z",
+ "r46_owner_words": "KILL-SWITCH CLEAR PER RUNBOOK (apply DD-breach rejections verbatim; KEEP BAR)",
+ "r46_provenance": "owner words PHASE 3T (v46) message 2026-12-23 (supersedes v45); executed per R99+R107 + live_readiness runbook RB-4; third DD-breach rejection applied verbatim (two C-cells carried from v44 R99 untouched)",
+ "r46_fire_evidence": {
+  "TRACKK-001-ML-SHORT-XAUUSD": {
+   "owner_message_dd_pct": 16.87,
+   "owner_message_n": 68,
+   "utc": "2026-12-23T11:10:47Z",
+   "source": "cells_v14.jsonl last row + kill_switch_state.json FWD_DD trigger (v39.1 P1: first n>=30 checkpoint DD@rung > 15%, R50 live cross)",
+   "device_n": 68,
+   "device_max_dd_pct": 16.87
+  }
+ },
+ "r46_written_by": "v46_ta0_apply_k_rejection.py (R99 owner-runbook execution; counters frozen, never rewritten; never_summed intact; no bar movement; no other cell touched)"
+}

@@ -1,0 +1,8 @@
+{
+ "active": false,
+ "utc": "2026-12-23T11:11:52Z",
+ "reasons": [],
+ "note": "owner clear: v46 owner words 2026-12-23 (verbatim): KILL-SWITCH CLEAR PER RUNBOOK (apply DD-breach rejections verbatim; KEEP BAR)",
+ "schema": "v45.1-GB2-kill-switch",
+ "r53_note": "BUILD-ONLY: enables nothing without owner words; executor consumes active=true as halt-before-compute"
+}
