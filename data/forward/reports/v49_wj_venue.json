@@ -1,0 +1,196 @@
+{
+ "schema": "v49.1-WJ-BROKER-VENUE-REALISM",
+ "sandbox_side": true,
+ "wj1_symbol_map": {
+  "snapshots_total": 167,
+  "symbols": [
+   {
+    "symbol": "EURUSD",
+    "digits": 5,
+    "point": 1e-05,
+    "n": 13,
+    "spread_p50_units": 3e-05,
+    "rtt_ms_p50": 45.4,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "XAUUSD",
+    "digits": 2,
+    "point": 0.01,
+    "n": 13,
+    "spread_p50_units": 0.15,
+    "rtt_ms_p50": 48.1,
+    "asset_class": "metal",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "XAGUSD",
+    "digits": 3,
+    "point": 0.001,
+    "n": 13,
+    "spread_p50_units": 0.006,
+    "rtt_ms_p50": 49.1,
+    "asset_class": "metal",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "CHFJPY",
+    "digits": 3,
+    "point": 0.001,
+    "n": 13,
+    "spread_p50_units": 0.009,
+    "rtt_ms_p50": 48.1,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "AUDJPY",
+    "digits": 3,
+    "point": 0.001,
+    "n": 6,
+    "spread_p50_units": 0.006,
+    "rtt_ms_p50": 48.6,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "AUDUSD",
+    "digits": 5,
+    "point": 1e-05,
+    "n": 6,
+    "spread_p50_units": 4e-05,
+    "rtt_ms_p50": 47.6,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "EURJPY",
+    "digits": 3,
+    "point": 0.001,
+    "n": 6,
+    "spread_p50_units": 0.003,
+    "rtt_ms_p50": 48.2,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "GBPUSD",
+    "digits": 5,
+    "point": 1e-05,
+    "n": 6,
+    "spread_p50_units": 4e-05,
+    "rtt_ms_p50": 47.7,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "NZDUSD",
+    "digits": 5,
+    "point": 1e-05,
+    "n": 6,
+    "spread_p50_units": 4e-05,
+    "rtt_ms_p50": 48.0,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "USDCAD",
+    "digits": 5,
+    "point": 1e-05,
+    "n": 6,
+    "spread_p50_units": 4e-05,
+    "rtt_ms_p50": 47.6,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "USDCHF",
+    "digits": 5,
+    "point": 1e-05,
+    "n": 6,
+    "spread_p50_units": 4e-05,
+    "rtt_ms_p50": 48.5,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   },
+   {
+    "symbol": "USDJPY",
+    "digits": 3,
+    "point": 0.001,
+    "n": 6,
+    "spread_p50_units": 0.005,
+    "rtt_ms_p50": 50.2,
+    "asset_class": "fx",
+    "session": "24/5 FX+metals (Fri 22:00Z - Sun 22:00Z)",
+    "mt5_available": true
+   }
+  ],
+  "unmapped": "crypto SYMBOLINFO unavailable on MT5 demo (BTC/ETH/XRP fail per poller log verbatim) - crypto signals run on EXCHANGE_M1 with MODEL_DEFAULT spread labels",
+  "rollover": "FX/metals: no contract rollover (spot CFD); ES=F continuous = provider-managed; holiday calendar = weekend closures detected by gap scan (WI2); no exchange-holiday adjustments applied locally (disclosed)"
+ },
+ "wj2_divergence": {
+  "monitor_design": "at CONNECT LIVE: rolling 1h (a) spread ratio demo/live, (b) fill-latency delta, (c) reject-rate delta; breach => alert + SLO burn",
+  "current": {
+   "CHFJPY": {
+    "n_wire": 205,
+    "wire_span_h": 3.4,
+    "note": "demo-vs-LIVE monitor is RUNTIME (spread/latency/fill deltas at CONNECT LIVE)"
+   },
+   "EURUSD": {
+    "n_wire": 209,
+    "wire_span_h": 8.3,
+    "note": "demo-vs-LIVE monitor is RUNTIME (spread/latency/fill deltas at CONNECT LIVE)"
+   },
+   "XAGUSD": {
+    "n_wire": 205,
+    "wire_span_h": 3.4,
+    "note": "demo-vs-LIVE monitor is RUNTIME (spread/latency/fill deltas at CONNECT LIVE)"
+   },
+   "XAUUSD": {
+    "n_wire": 215,
+    "wire_span_h": 3.4,
+    "note": "demo-vs-LIVE monitor is RUNTIME (spread/latency/fill deltas at CONNECT LIVE)"
+   }
+  }
+ },
+ "wj3_pretrade_safeguards": {
+  "risk_frac_per_trade": 0.01,
+  "max_concurrent_symbols": 3,
+  "daily_cap": "DAILY_CAP skip (cap persists same-day)",
+  "loss_pause": "consecutive-loss pause (SKIP_LOSS_PAUSE)",
+  "dd_halt": "KILL_SWITCH_DD_PCT 15% from session peak: HALT blocks NEW entries; open positions walk to exits (flatten NOT silently simulated)",
+  "fat_finger_max_size": "NOT present in shadow (no order path); REQUIRED AT RUNG2+ (locked live checklist WN4) - disclosed",
+  "circuit_breaker": "kill_switch_state.json consumed by executor as halt-before-compute; v45 evaluator 5-min loop (manual KILL file + auto triggers)",
+  "status": "ALL LOCKED until CONNECT LIVE (R137); drills: WE7 chaos + WN2 rehearsal + WJ4"
+ },
+ "wj4_kill_switch": {
+  "state": {
+   "active": false,
+   "utc": "2026-12-23T11:11:52Z",
+   "reasons": [],
+   "note": "owner clear: v46 owner words 2026-12-23 (verbatim): KILL-SWITCH CLEAR PER RUNBOOK (apply DD-breach rejections verbatim; KEEP BAR)",
+   "schema": "v45.1-GB2-kill-switch",
+   "r53_note": "BUILD-ONLY: enables nothing without owner words; executor consumes active=true as halt-before-compute"
+  },
+  "live_evaluator_log": "no trigger; state clean (5-min loop)",
+  "drill": "WN2 MOCK rehearsal re-proved this cycle (see WN); WE7 chaos drill restart path proven"
+ },
+ "wj5_failover": {
+  "status": "PLAN LOCKED (design only)",
+  "primary": "Railway container (reseau.proxy.rlwy.net) + MetaQuotes-Demo bridge",
+  "backup_broker": "UNDISCLOSED-UNTIL-NEEDED (reconnect-same-broker first, then data-only degradation per WAITING_FOR_EA)",
+  "degradation_ladder": "1) bridge reconnect (EA restart) 2) collector-only (data continuity) 3) data-only mode (documented WAITING_FOR_EA) - mirrors DR-boot canary semantics"
+ }
+}
