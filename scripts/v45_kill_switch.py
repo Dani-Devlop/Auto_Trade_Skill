@@ -98,18 +98,25 @@ def evaluate_auto_triggers(state_root: pathlib.Path) -> tuple:
         except OSError:
             reason = "owner KILL file present (unreadable)"
         fired.append({"trigger": "MANUAL", "reason": reason})
-    # SHADOW_DD
-    shadow_rec = fwd / "shadow" / "shadow_track_record.json"
-    if shadow_rec.exists():
-        try:
-            rec = json.loads(shadow_rec.read_text())
-            dd = rec.get("max_dd_pct")
-            if isinstance(dd, (int, float)) and dd >= SHADOW_DD_TRIGGER:
-                fired.append({"trigger": "SHADOW_DD",
-                              "reason": "shadow max_dd_pct %.4f >= %.1f"
-                                        % (dd, SHADOW_DD_TRIGGER)})
-        except ValueError:
-            pass  # corrupt shadow record -> skip trigger (honest; logged by caller)
+    # SHADOW_DD (v46: evaluate BOTH the state-tree record AND the LIVE repo-tree
+    # record the shadow engine actively writes (/root/ats/data/forward/shadow/);
+    # fire on the WORSE. DISCLOSED verbatim: pre-v46 only the state-tree copy was
+    # read - a 2026-12-22 leftover (stale since the live journal location is the
+    # repo tree, see v46 MIRROR_INTEGRITY doc D1), which understated shadow DD.
+    # R52/R96 evidence lives in the live record; no bar movement (15.0 UNCHANGED).)
+    for _shadow_sp in (fwd / "shadow" / "shadow_track_record.json",
+                       pathlib.Path("/root/ats/data/forward/shadow/"
+                                    "shadow_track_record.json")):
+        if _shadow_sp.exists():
+            try:
+                rec = json.loads(_shadow_sp.read_text())
+                dd = rec.get("max_dd_pct")
+                if isinstance(dd, (int, float)) and dd >= SHADOW_DD_TRIGGER:
+                    fired.append({"trigger": "SHADOW_DD",
+                                  "reason": "shadow max_dd_pct %.4f >= %.1f (%s)"
+                                            % (dd, SHADOW_DD_TRIGGER, _sp)})
+            except ValueError:
+                pass  # corrupt shadow record -> skip trigger (honest; logged)
     # FWD_DD (counted cells at n>=30, mirrors v39.1 P1 declaration)
     last = load_cells_last_rows(fwd)
     # v44 R99 (owner words PHASE 3R 2026-12-22, verbatim: "KILL-SWITCH CLEAR PER
