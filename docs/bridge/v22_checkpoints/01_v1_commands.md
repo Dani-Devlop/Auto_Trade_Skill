@@ -50,7 +50,7 @@ netstat -tlnp 2>/dev/null | grep 1555 && echo "PORT_OK: 15557 LISTENING" || echo
 E=$(ls -t /root/Metatrader2/MQL5/Logs/*.log 2>/dev/null | head -1)
 [ -n "$E" ] && iconv -f UTF-16LE -t UTF-8 "$E" 2>/dev/null | grep -a "Bound\|15557\|ejtrader" | tail -6
 T=$(ls -t /root/Metatrader2/logs/*.log 2>/dev/null | head -1)
-[ -n "$T" ] && iconv -f UTF-16LE -t UTF-8 "$T" 2>/dev/null | sed 's/10013976002/[ACCT]/g' | grep -a "authorized\|Expert\|chart" | tail -6
+[ -n "$T" ] && iconv -f UTF-16LE -t UTF-8 "$T" 2>/dev/null | sed 's/[MT5-LOGIN-SCRUBBED-v48-R122]/[ACCT]/g' | grep -a "authorized\|Expert\|chart" | tail -6
 
 SUCCESS CHECK (both lines = BRIDGE UP):
   PORT_OK: 15557 LISTENING

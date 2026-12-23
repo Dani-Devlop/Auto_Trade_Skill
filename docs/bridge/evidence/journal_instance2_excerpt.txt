@@ -12,7 +12,7 @@ NR	3	11:30:03.193	Compiler	Please update your MetaEditor to the latest version
 DH	0	11:30:03.213	HistoryCenter	delete old files from Z:\root\Metatrader2\bases\MetaQuotes-Demo\history\EURUSD, last access time 2025.05.19 04:35
 PE	2	11:30:06.069	Chart	error loading chart []
 KM	0	11:30:06.892	LiveUpdate	new version build 6410 (IDE: 6410, Tester: 6410) is available
-MF	2	11:30:06.903	Network	'10013976002': authorization on MetaQuotes-Demo failed (Old version)
+MF	2	11:30:06.903	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': authorization on MetaQuotes-Demo failed (Old version)
 FI	0	11:31:38.106	LiveUpdate	start "C:\users\root\Application Data\MetaQuotes\Terminal\99F16BB0F943D728FF1E6FC0716B4808\liveupdate\terminal64.exe" /update /path:"Z:\root\Metatrader2" /portable /config:"mt5_login.ini"
 MQ	0	11:31:49.213	Terminal	updating Z:\root\Metatrader2\MQL5 folder
 JF	0	11:31:49.213	Terminal	405 files updated
@@ -21,37 +21,37 @@ GN	0	11:31:49.805	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Lt
 PI	0	11:31:49.809	Terminal	Windows 10 build 17134 on Wine 4.0.3 Linux 6.18.60-railway, 2 x Intel Pentium 4  2.40GHz, AVX2, 0 / 1 Gb memory, 23 / 24 Gb disk, admin, GMT+0
 MR	0	11:31:49.809	Terminal	launched with Z:\root\Metatrader2\mt5_login.ini
 EH	2	11:31:52.800	Chart	error loading chart []
-PH	0	11:31:54.392	Network	'10013976002': authorized on MetaQuotes-Demo through Access Point BR 1
-JE	0	11:31:57.080	Network	'10013976002': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
-KJ	0	11:31:57.080	Network	'10013976002': trading has been enabled, demo account - hedging mode
-MN	0	11:31:57.080	Network	'10013976002': balance management has been disabled - demo account
+PH	0	11:31:54.392	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': authorized on MetaQuotes-Demo through Access Point BR 1
+JE	0	11:31:57.080	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
+KJ	0	11:31:57.080	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': trading has been enabled, demo account - hedging mode
+MN	0	11:31:57.080	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': balance management has been disabled - demo account
 HE	0	11:34:36.766	Startup	successfully initialized from start config "Z:\root\Metatrader2\mt5_login.ini"
 JF	0	11:34:37.125	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
 QQ	0	11:34:37.129	Terminal	Windows 10 build 17134 on Wine 4.0.3 Linux 6.18.60-railway, 2 x Intel Pentium 4  2.40GHz, AVX2, 0 / 1 Gb memory, 23 / 24 Gb disk, admin, GMT+0
 LJ	0	11:34:37.129	Terminal	launched with Z:\root\Metatrader2\mt5_login.ini
 OP	2	11:34:40.523	Chart	error loading chart []
-OP	0	11:34:42.078	Network	'10013976002': authorized on MetaQuotes-Demo through Access Point BR 1
-DM	0	11:34:42.759	Network	'10013976002': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
-IR	0	11:34:42.759	Network	'10013976002': trading has been enabled, demo account - hedging mode
-GF	0	11:34:42.759	Network	'10013976002': balance management has been disabled - demo account
+OP	0	11:34:42.078	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': authorized on MetaQuotes-Demo through Access Point BR 1
+DM	0	11:34:42.759	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
+IR	0	11:34:42.759	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': trading has been enabled, demo account - hedging mode
+GF	0	11:34:42.759	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': balance management has been disabled - demo account
 KJ	0	11:40:20.011	Startup	successfully initialized from start config "Z:\root\Metatrader2\mt5_login.ini"
 FG	0	11:40:20.450	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
 HN	0	11:40:20.453	Terminal	Windows 10 build 17134 on Wine 4.0.3 Linux 6.18.60-railway, 2 x Intel Pentium 4  2.40GHz, AVX2, 0 / 1 Gb memory, 23 / 24 Gb disk, admin, GMT+0
 QK	0	11:40:20.453	Terminal	launched with Z:\root\Metatrader2\mt5_login.ini
 HG	2	11:40:26.866	Chart	error loading chart []
-RS	0	11:40:28.225	Network	'10013976002': authorized on MetaQuotes-Demo through Access Point BR 1
-CN	0	11:40:28.924	Network	'10013976002': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
-JS	0	11:40:28.924	Network	'10013976002': trading has been enabled, demo account - hedging mode
-HG	0	11:40:28.924	Network	'10013976002': balance management has been disabled - demo account
+RS	0	11:40:28.225	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': authorized on MetaQuotes-Demo through Access Point BR 1
+CN	0	11:40:28.924	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
+JS	0	11:40:28.924	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': trading has been enabled, demo account - hedging mode
+HG	0	11:40:28.924	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': balance management has been disabled - demo account
 DH	0	11:41:57.516	Startup	successfully initialized from start config "Z:\root\Metatrader2\mt5_login.ini"
 IP	0	11:41:57.906	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Ltd.
 EL	0	11:41:57.907	Terminal	Windows 10 build 17134 on Wine 4.0.3 Linux 6.18.60-railway, 2 x Intel Pentium 4  2.40GHz, AVX2, 0 / 1 Gb memory, 23 / 24 Gb disk, admin, GMT+0
 HH	0	11:41:57.907	Terminal	launched with Z:\root\Metatrader2\mt5_login.ini
 FE	2	11:42:01.773	Chart	error loading chart []
-PM	0	11:42:03.314	Network	'10013976002': authorized on MetaQuotes-Demo through Access Point BR 1
-EO	0	11:42:03.990	Network	'10013976002': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
-PQ	0	11:42:03.990	Network	'10013976002': trading has been enabled, demo account - hedging mode
-RE	0	11:42:03.990	Network	'10013976002': balance management has been disabled - demo account
+PM	0	11:42:03.314	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': authorized on MetaQuotes-Demo through Access Point BR 1
+EO	0	11:42:03.990	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
+PQ	0	11:42:03.990	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': trading has been enabled, demo account - hedging mode
+RE	0	11:42:03.990	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': balance management has been disabled - demo account
 RH	2	11:45:58.633	Chart	error loading chart []
 GF	2	11:45:58.683	Chart	error loading chart []
 IL	2	11:45:58.825	Chart	error loading chart []
@@ -63,9 +63,9 @@ GF	0	11:51:37.532	Terminal	MetaTrader 5 x64 build 6410 started for MetaQuotes Lt
 HQ	0	11:51:37.536	Terminal	Windows 10 build 17134 on Wine 4.0.3 Linux 6.18.60-railway, 2 x Intel Pentium 4  2.40GHz, AVX2, 0 / 1 Gb memory, 23 / 24 Gb disk, admin, GMT+0
 IJ	0	11:51:37.536	Terminal	launched with Z:\root\Metatrader2\mt5_login.ini
 KP	2	11:51:41.077	Chart	error loading chart []
-JP	0	11:51:42.467	Network	'10013976002': authorized on MetaQuotes-Demo through Access Point BR 1
-OM	0	11:51:43.130	Network	'10013976002': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
-FR	0	11:51:43.130	Network	'10013976002': trading has been enabled, demo account - hedging mode
-DF	0	11:51:43.130	Network	'10013976002': balance management has been disabled - demo account
+JP	0	11:51:42.467	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': authorized on MetaQuotes-Demo through Access Point BR 1
+OM	0	11:51:43.130	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': terminal synchronized with MetaQuotes Ltd.: 0 positions, 0 orders, 13135 symbols, 0 spreads
+FR	0	11:51:43.130	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': trading has been enabled, demo account - hedging mode
+DF	0	11:51:43.130	Network	'[MT5-LOGIN-SCRUBBED-v48-R122]': balance management has been disabled - demo account
 
 --- RC: 0 ---

@@ -77,7 +77,7 @@ RETIRE F / TINY-SIZE-ACK / AUTHORIZE NEW HYPOTHESIS / UPGRADE MEMORY / STAY DATA
 ## Adjudication note (agent, 2026-12-23)
 
 - Mission text cites MT5 login "1001397602" (10 digits); the bridge ACCOUNT reply and the
-  owner-provided credential store both show **10013976002** (11 digits). Account evidence is
+  owner-provided credential store both show **[MT5-LOGIN-SCRUBBED-v48-R122]** (11 digits). Account evidence is
   authoritative; disclosed verbatim here and in SA2 checkpoint.
 - Checkpoint-path collision (this dir holds legacy GA0-GA8/GB1-GB8 artifacts from an earlier
   v45-labeled cycle): cycle-2 writes ONLY SA*-prefixed files in this dir per the 3N_cycle1

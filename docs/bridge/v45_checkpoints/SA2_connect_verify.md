@@ -29,7 +29,7 @@ Handshake OK; peer `Socket-Type: REP`. All six queries, latencies 42.7–49.6 ms
 | Assert | Result | Detail |
 | --- | --- | --- |
 | ping_pong | PASS | status=PONG, ea=ATS_Bridge, version=1.00 |
-| account_demo | PASS | trade_mode=demo, server=MetaQuotes-Demo, **login=10013976002**, balance=3000.0 USD, equity=3000.0, margin=0.0, bot_trading=true |
+| account_demo | PASS | trade_mode=demo, server=MetaQuotes-Demo, **login=[MT5-LOGIN-SCRUBBED-v48-R122]**, balance=3000.0 USD, equity=3000.0, margin=0.0, bot_trading=true |
 | symbolinfo_spread | PASS | EURUSD spread_median_points=**2.0**, spread_median_price=**0.0002**, samples_used=**50**, median_fallback=**false** |
 | m1_bars_shape | PASS | 5 bars, each `[open_ts,o,h,l,c,tick_volume]` 6-field |
 | m1_ts_monotonic | PASS | oldest→newest strictly ascending |
@@ -42,7 +42,7 @@ check satisfied by the bridge itself).
 
 ## Disclosures
 
-- Mission text login digit-drop: "1001397602" (10) vs live account **10013976002**
+- Mission text login digit-drop: "1001397602" (10) vs live account **[MT5-LOGIN-SCRUBBED-v48-R122]**
   (11) — account reply authoritative; recorded in the prompt-verbatim adjudication.
 - EA journal shows two earlier unbind/rebind cycles (deinit reason=1) during the
   owner attach window 09:07–09:10Z before the final stable bind — verbatim recorded,
