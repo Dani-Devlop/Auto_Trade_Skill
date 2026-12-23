@@ -231,12 +231,14 @@ def test_vendor_patch_is_char_to_uchar_only():
         return b
     for name in ("Socket.mqh", "ZmqMsg.mqh", "SocketOptions.mqh", "Zmq.mqh", "Z85.mqh"):
         o = (VENDOR_ORIG / name).read_bytes()
-        p = (VENDOR_PATCHED / name).read_bytes()
+        p_raw = (VENDOR_PATCHED / name).read_bytes()
         if name == "Zmq.mqh":
             # original + patched are both UTF-16LE with BOM (encoding preserved)
+            assert p_raw[:2] == b"\xff\xfe", "patched Zmq.mqh must stay UTF-16LE BOM"
             o = o.decode("utf-16").encode("utf-8")
-            p = p.decode("utf-16").encode("utf-8")
-            assert p[:2] == b"\xff\xfe", "patched Zmq.mqh must stay UTF-16LE BOM"
+            p = p_raw.decode("utf-16").encode("utf-8")
+        else:
+            p = p_raw
         assert erase(o) == erase(p), f"{name}: non-char/uchar content drift!"
         assert o != p, f"{name}: patched file identical to original"
     # patched headers carry zero remnants
