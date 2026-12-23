@@ -1,0 +1,181 @@
+{
+ "schema": "v49.1-WH2-M1-mining-prereg",
+ "commit_before_run": true,
+ "phase": "PHASE 3W-FULL (v49.1) WH2 MINING N=1024 NEW M-series tags (owner word RESEARCH)",
+ "state_variable": "16 NEW M-series families MA..MP (zero tag collision vs ALL prior; module scripts/v49_families_m.py)",
+ "families_fixed_order": [
+  {
+   "tag": "MA",
+   "ks": [
+    "d1e_far_dn",
+    "d1e_dn",
+    "d1e_up",
+    "d1e_far_up"
+   ]
+  },
+  {
+   "tag": "MB",
+   "ks": [
+    "mbw_lo",
+    "mbw_mid",
+    "mbw_hi",
+    "mbw_ext"
+   ]
+  },
+  {
+   "tag": "MC",
+   "ks": [
+    "rng_thin",
+    "rng_norm",
+    "rng_wide",
+    "rng_ext"
+   ]
+  },
+  {
+   "tag": "MD",
+   "ks": [
+    "streak_dn3",
+    "streak_dn",
+    "streak_up",
+    "streak_up3"
+   ]
+  },
+  {
+   "tag": "ME",
+   "ks": [
+    "rpct_lo",
+    "rpct_mid",
+    "rpct_hi",
+    "rpct_ext"
+   ]
+  },
+  {
+   "tag": "MF",
+   "ks": [
+    "wick_small",
+    "wick_mid",
+    "wick_big",
+    "wick_dom"
+   ]
+  },
+  {
+   "tag": "MG",
+   "ks": [
+    "d1a_dn",
+    "d1a_flat",
+    "d1a_up",
+    "d1a_steep"
+   ]
+  },
+  {
+   "tag": "MH",
+   "ks": [
+    "r8_lo",
+    "r8_mid",
+    "r8_hi",
+    "r8_ext"
+   ]
+  },
+  {
+   "tag": "MI",
+   "ks": [
+    "svol_asia",
+    "svol_eur",
+    "svol_us",
+    "svol_overlap"
+   ]
+  },
+  {
+   "tag": "MJ",
+   "ks": [
+    "mid_lo",
+    "mid_mid",
+    "mid_hi",
+    "mid_ext"
+   ]
+  },
+  {
+   "tag": "MK",
+   "ks": [
+    "gap_dn_big",
+    "gap_dn",
+    "gap_up",
+    "gap_up_big"
+   ]
+  },
+  {
+   "tag": "ML",
+   "ks": [
+    "cross_new",
+    "cross_young",
+    "cross_mid",
+    "cross_old"
+   ]
+  },
+  {
+   "tag": "MN",
+   "ks": [
+    "rsis_dn",
+    "rsis_flat",
+    "rsis_up",
+    "rsis_steep"
+   ]
+  },
+  {
+   "tag": "MO",
+   "ks": [
+    "dhi_near",
+    "dhi_mid",
+    "dhi_far",
+    "dhi_at"
+   ]
+  },
+  {
+   "tag": "MP",
+   "ks": [
+    "mom_up_adxlo",
+    "mom_up_adxhi",
+    "mom_dn_adxlo",
+    "mom_dn_adxhi"
+   ]
+  }
+ ],
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-017900",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567",
+  "V10-017311",
+  "V10-019282",
+  "V10-019283",
+  "V10-019305",
+  "V10-019306",
+  "V10-022785",
+  "V10-019311",
+  "V10-022790",
+  "V10-022791"
+ ],
+ "n_declared": 1024,
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 identity asserted)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1
+ },
+ "data_scope": "repo data/historical via vb.load_series; sandbox-side compute per R101; runner = v49_mine_m1.py (byte-faithful adaptation of v48_mine_k1.py)",
+ "honesty": {
+  "enqueue_rule": "survivors => staged INERT spec ONLY; binding requires owner word",
+  "no_orders": true
+ }
+}
