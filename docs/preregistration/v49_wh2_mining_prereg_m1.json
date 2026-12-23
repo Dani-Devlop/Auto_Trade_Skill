@@ -113,6 +113,15 @@
    ]
   },
   {
+   "tag": "OM",
+   "ks": [
+    "atr_lo",
+    "atr_mid",
+    "atr_hi",
+    "atr_ext"
+   ]
+  },
+  {
    "tag": "ON",
    "ks": [
     "rsis_dn",
@@ -178,5 +187,6 @@
   "enqueue_rule": "survivors => staged INERT spec ONLY; binding requires owner word",
   "no_orders": true
  },
- "v1_disclosure": "v1 of this prereg used M-series tags MA..MP and was ABORTED pre-run by the mechanical tag-collision proof (M-series taken by 3L IB1 prior prereg; no data produced, no results file written); v2 = O-series, committed BEFORE the first successful run (R13)"
+ "v1_disclosure": "v1 of this prereg used M-series tags MA..MP and was ABORTED pre-run by the mechanical tag-collision proof (M-series taken by 3L IB1 prior prereg; no data produced, no results file written); v2 = O-series, committed BEFORE the first successful run (R13)",
+ "v2_disclosure": "v2 prereg listed 15 tags (OM omitted by a construction-list defect discovered by the module-vs-prereg identity assert, pre-run); v3 = full mechanical 16-tag list taken from the module TAGS order (single source of truth); committed BEFORE the first successful run (R13); v1 collision abort disclosed above"
 }
