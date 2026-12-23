@@ -97,8 +97,30 @@ def check_shadow(fwd: pathlib.Path) -> dict:
 
 
 def check_counters_vs_cells(fwd: pathlib.Path) -> dict:
-    out = {"counters_fwd": None, "cells_fwd_sum": None,
-           "counters_res": None, "cells_res_sum": None, "mismatch": []}
+    """Counter/ledger reconciliation.
+
+    3S_CYCLE1 (v45) SA5 SCOPE CORRECTION (disclosed in
+    docs/bridge/v45_checkpoints/SA5_close_out.md, fix committed BEFORE the
+    device re-run): the pre-3S check compared counters.forward_paper_trades
+    against the sum of ALL non-research meta-track cell rows. That comparison
+    false-positived once post-GB2 tracks (K/F/G/H34/E) accrued trades:
+    forward_paper_trades is the Track A+B POOLED PORTFOLIO-SIM accepted n
+    (v14_executor.py L17: "forward_paper_trades (Track A+B, VPS paper =
+    research, V8)"; portfolio_sim accepted trades under execution
+    constraints), NOT the raw per-cell trades sum. Per-track counters are the
+    cumulative book for their own tracks.
+
+    Corrected check is STRICTER, not looser:
+      1. PER-TRACK consistency: every meta track that carries a
+         `<track>_trades_forward` counter must equal that track's cells
+         last-row sum (K/F/G/H34/E/A/... all covered; drift anywhere fires).
+      2. forward_paper_trades == counters.forward_execution.n (pool-sim
+         bookkeeping self-consistency inside counters.json itself).
+      3. research_trades == track_c cells last-row sum (unchanged).
+    """
+    out = {"counters_fwd": None, "forward_execution_n": None,
+           "cells_track_sums": {}, "counters_res": None,
+           "cells_res_sum": None, "mismatch": []}
     cp = fwd / "counters.json"
     if not cp.exists():
         out["mismatch"].append("counters.json missing")
@@ -108,13 +130,6 @@ def check_counters_vs_cells(fwd: pathlib.Path) -> dict:
     except ValueError:
         out["mismatch"].append("counters.json corrupt")
         return out
-    meta = c.get("scenarios_meta", {}) or {}
-    research_ids = set(meta.get("track_c", []))
-    fwd_ids = set()
-    for track, ids in meta.items():
-        if track in ("track_c",):
-            continue
-        fwd_ids.update(ids)
     last = {}
     p = fwd / "cells_v14.jsonl"
     if not p.exists():
@@ -132,15 +147,36 @@ def check_counters_vs_cells(fwd: pathlib.Path) -> dict:
             sid = rec.get("scenario")
             if sid:
                 last[sid] = rec
-    fwd_sum = sum((last[sid].get("n") or 0) for sid in fwd_ids if sid in last)
-    res_sum = sum((last[sid].get("n") or 0) for sid in research_ids if sid in last)
+    meta = c.get("scenarios_meta", {}) or {}
+    # 1. per-track consistency (strict coverage)
+    for track in sorted(meta):
+        ids = meta.get(track)
+        if not isinstance(ids, list) or not ids:
+            continue
+        s = sum((last.get(sid) or {}).get("n") or 0 for sid in ids if sid in last)
+        out["cells_track_sums"][track] = s
+        key = "%s_trades_forward" % track
+        expected = c.get(key)
+        if expected is None:
+            continue  # staged/unbound track: no counter field, nothing to reconcile
+        if expected != s:
+            out["mismatch"].append("%s=%r != %s cells last-row sum=%d"
+                                   % (key, expected, track, s))
+    # 2. forward_paper_trades == forward_execution.n (pool-sim bookkeeping)
+    fe = c.get("forward_execution") or {}
     out["counters_fwd"] = c.get("forward_paper_trades")
-    out["cells_fwd_sum"] = fwd_sum
+    out["forward_execution_n"] = fe.get("n")
+    if out["counters_fwd"] is not None and out["forward_execution_n"] is not None \
+            and int(out["counters_fwd"]) != int(out["forward_execution_n"]):
+        out["mismatch"].append("forward_paper_trades=%r != forward_execution.n=%r "
+                               "(Track A+B pool-sim bookkeeping)"
+                               % (out["counters_fwd"], out["forward_execution_n"]))
+    # 3. research side (unchanged semantics)
+    research_ids = set(meta.get("track_c", []))
+    res_sum = sum((last.get(sid) or {}).get("n") or 0 for sid in research_ids
+                  if sid in last)
     out["counters_res"] = c.get("research_trades")
     out["cells_res_sum"] = res_sum
-    if out["counters_fwd"] is not None and out["counters_fwd"] != fwd_sum:
-        out["mismatch"].append("forward_paper_trades=%r != cells last-row sum=%d"
-                               % (out["counters_fwd"], fwd_sum))
     if out["counters_res"] is not None and out["counters_res"] != res_sum:
         out["mismatch"].append("research_trades=%r != track_c last-row sum=%d"
                                % (out["counters_res"], res_sum))
