@@ -1,0 +1,555 @@
+{
+ "schema": "v49.1-WF-DECAY-LIFECYCLE",
+ "compute_site": "sandbox-side streaming (R101) \u2014 first device attempt was OOM-killed by the cgroup (disclosed verbatim; no partial state written, device untouched)",
+ "generated_note": "WF1 decay monitor (cumulative-diff reconstruction, exact only for single-trade row transitions); WF2 prereg docs/preregistration/v49_wf2_decay_retirement_prereg.json (committed BEFORE any live cross); WF3 policy consolidation; WF4 lifecycle ledger",
+ "wf1_decay_monitor_cells": {
+  "TRACKK-001-ML-SHORT-XAUUSD": {
+   "n": 68,
+   "wr": 0.6912,
+   "pf": 4.1949,
+   "exp_R": 1.4668,
+   "dd_pct": 22.12,
+   "exact_trade_R_reconstructed": 3,
+   "approx_multi_trade_rows": 65,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": -0.1759,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-019296": {
+   "n": 51,
+   "wr": 0.3529,
+   "pf": 0.4553,
+   "exp_R": -1.1638,
+   "dd_pct": 48.29,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 50,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022762": {
+   "n": 44,
+   "wr": 0.1136,
+   "pf": 0.0376,
+   "exp_R": -2.8333,
+   "dd_pct": 72.38,
+   "exact_trade_R_reconstructed": 13,
+   "approx_multi_trade_rows": 31,
+   "rolling10_exp_R": [
+    -1.2921
+   ],
+   "per_trade_sharpe_reconstructed": -0.1692,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-017853": {
+   "n": 21,
+   "wr": 0.5714,
+   "pf": 0.7618,
+   "exp_R": -0.3946,
+   "dd_pct": 28.25,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 20,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022775": {
+   "n": 19,
+   "wr": 0.6842,
+   "pf": 10.187,
+   "exp_R": 2.4209,
+   "dd_pct": 4.76,
+   "exact_trade_R_reconstructed": 3,
+   "approx_multi_trade_rows": 16,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": 1.2934,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022208": {
+   "n": 16,
+   "wr": 0.125,
+   "pf": 0.25,
+   "exp_R": -0.7143,
+   "dd_pct": 10.91,
+   "exact_trade_R_reconstructed": 9,
+   "approx_multi_trade_rows": 7,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": 0.5416,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022785": {
+   "n": 14,
+   "wr": 0.5,
+   "pf": 0.6996,
+   "exp_R": -0.4493,
+   "dd_pct": 18.27,
+   "exact_trade_R_reconstructed": 2,
+   "approx_multi_trade_rows": 12,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-019311": {
+   "n": 14,
+   "wr": 0.5714,
+   "pf": 1.5401,
+   "exp_R": 0.1777,
+   "dd_pct": 4.13,
+   "exact_trade_R_reconstructed": 6,
+   "approx_multi_trade_rows": 8,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": -0.1754,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-019282": {
+   "n": 13,
+   "wr": 0.6154,
+   "pf": 4.0085,
+   "exp_R": 0.8556,
+   "dd_pct": 3.61,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 13,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-019283": {
+   "n": 13,
+   "wr": 0.6154,
+   "pf": 4.0085,
+   "exp_R": 0.8556,
+   "dd_pct": 3.61,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 13,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022771": {
+   "n": 11,
+   "wr": 0.2727,
+   "pf": 0.2074,
+   "exp_R": -2.4229,
+   "dd_pct": 29.14,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 11,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022791": {
+   "n": 10,
+   "wr": 0.8,
+   "pf": 17.2397,
+   "exp_R": 2.6474,
+   "dd_pct": 1.35,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 10,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-019305": {
+   "n": 10,
+   "wr": 0.6,
+   "pf": 2.0469,
+   "exp_R": 0.5411,
+   "dd_pct": 5.08,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 10,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-019306": {
+   "n": 10,
+   "wr": 0.6,
+   "pf": 2.0469,
+   "exp_R": 0.5411,
+   "dd_pct": 5.08,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 10,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKK-002-ML-XAUUSD": {
+   "n": 9,
+   "wr": 0.3333,
+   "pf": 0.3121,
+   "exp_R": -0.8764,
+   "dd_pct": 8.33,
+   "exact_trade_R_reconstructed": 2,
+   "approx_multi_trade_rows": 7,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKH34-001-REGDIV-XAGUSD": {
+   "n": 9,
+   "wr": 0.5556,
+   "pf": 1.1248,
+   "exp_R": 0.0748,
+   "dd_pct": 5.29,
+   "exact_trade_R_reconstructed": 7,
+   "approx_multi_trade_rows": 2,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": 0.13,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022223": {
+   "n": 8,
+   "wr": 0.25,
+   "pf": 0.873,
+   "exp_R": -0.0979,
+   "dd_pct": 4.07,
+   "exact_trade_R_reconstructed": 4,
+   "approx_multi_trade_rows": 4,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": -0.0338,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022206": {
+   "n": 7,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -0.9173,
+   "dd_pct": 6.25,
+   "exact_trade_R_reconstructed": 2,
+   "approx_multi_trade_rows": 5,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-024378": {
+   "n": 7,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -1.0259,
+   "dd_pct": 6.96,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 6,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKF-001-EWMAC-EURJPY": {
+   "n": 7,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -1.07,
+   "dd_pct": 7.25,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 7,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKG-001-ML-XAUUSD": {
+   "n": 6,
+   "wr": 0.5,
+   "pf": 0.8157,
+   "exp_R": -0.0777,
+   "dd_pct": 2.52,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 5,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-017311": {
+   "n": 4,
+   "wr": 0.75,
+   "pf": 25.6863,
+   "exp_R": 1.9702,
+   "dd_pct": 0.32,
+   "exact_trade_R_reconstructed": 4,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": 0.0195,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-017900": {
+   "n": 3,
+   "wr": 0.6667,
+   "pf": 0.191,
+   "exp_R": -0.2447,
+   "dd_pct": 0.91,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 2,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-026133": {
+   "n": 3,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -0.7125,
+   "dd_pct": 2.12,
+   "exact_trade_R_reconstructed": 3,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": 0.195,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-023912": {
+   "n": 3,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -1.0366,
+   "dd_pct": 3.08,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 3,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKF-003-PEF-CHFJPY": {
+   "n": 3,
+   "wr": 0.6667,
+   "pf": 0.1566,
+   "exp_R": -0.29,
+   "dd_pct": 1.03,
+   "exact_trade_R_reconstructed": 3,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": -0.4411,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKG-002-ML-XAGUSD": {
+   "n": 3,
+   "wr": 0.3333,
+   "pf": 0.5482,
+   "exp_R": -0.5127,
+   "dd_pct": 3.4,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 3,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-022790": {
+   "n": 2,
+   "wr": 0.5,
+   "pf": 3.6163,
+   "exp_R": 0.8789,
+   "dd_pct": 0.67,
+   "exact_trade_R_reconstructed": 2,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKF-002-PEF-AUDJPY": {
+   "n": 2,
+   "wr": 0.5,
+   "pf": 1.6474,
+   "exp_R": 0.1541,
+   "dd_pct": 0.48,
+   "exact_trade_R_reconstructed": 0,
+   "approx_multi_trade_rows": 2,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKF-005-PEF-USDJPY": {
+   "n": 2,
+   "wr": 0.5,
+   "pf": 0.77,
+   "exp_R": -0.1049,
+   "dd_pct": 0.91,
+   "exact_trade_R_reconstructed": 2,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-026179": {
+   "n": 1,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -1.0703,
+   "dd_pct": 1.07,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-017320": {
+   "n": 1,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -0.108,
+   "dd_pct": 0.11,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "V10-002209": {
+   "n": 1,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -2.0132,
+   "dd_pct": 2.01,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  },
+  "TRACKP-001-LL2-XAUUSD": {
+   "n": 1,
+   "wr": 0.0,
+   "pf": 0.0,
+   "exp_R": -4.256,
+   "dd_pct": 4.26,
+   "exact_trade_R_reconstructed": 1,
+   "approx_multi_trade_rows": 0,
+   "rolling10_exp_R": [],
+   "per_trade_sharpe_reconstructed": null,
+   "decay_verdict": "INSUFFICIENT-FORWARD-N (armed; inference deferred until >=30 exact trades in a window)"
+  }
+ },
+ "wf1_honesty": "all active cells have n<=21 \u2014 NO decay inference is statistically valid yet; monitor ARMED (mechanical), inference deferred until >=30 exact trades per window (prereg-declared)",
+ "wf2_prereg": "docs/preregistration/v49_wf2_decay_retirement_prereg.json \u2014 trigger: TWO consecutive non-overlapping 30-exact-trade windows each with mean exp_R < -0.5 -> DECAY_REJECT writes ONLY retirements.json (counters frozen, never rewritten); LOW POWER disclosed (trip-wire, not edge detector)",
+ "wf3_retirements_applied": [
+  {
+   "cell": "V10-019296 (C)",
+   "n": 51,
+   "dd_pct": 48.29,
+   "utc": "2026-12-22T22:25:51Z",
+   "rule": "v39.1 DD-breach pre-declaration",
+   "evidence": "retirements.json r99_fire_evidence"
+  },
+  {
+   "cell": "V10-022762 (C)",
+   "n": 44,
+   "dd_pct": 72.38,
+   "utc": "2026-12-22T22:25:51Z",
+   "rule": "v39.1 DD-breach",
+   "evidence": "retirements.json r99_fire_evidence"
+  },
+  {
+   "cell": "TRACKK-001-ML-SHORT-XAUUSD",
+   "n": 68,
+   "dd_pct": 16.87,
+   "utc": "2026-12-23T11:10:47Z",
+   "rule": "v39.1 DD-breach (owner runbook RB-4, R99/R107)",
+   "evidence": "retirements.json r46_fire_evidence"
+  },
+  {
+   "cell": "Track B pool (14 cells)",
+   "n": 35,
+   "dd_pct": null,
+   "utc": "2026-12-18T08:30:00Z",
+   "rule": "owner word RETIRE (v38)",
+   "evidence": "counters track_b_status=RETIRED"
+  }
+ ],
+ "wf4_lifecycle": {
+  "lifecycle_definition": "enqueue (owner word) -> stage INERT (spec frozen) -> bind (lesson-26 verbatim instant) -> accrue (R114 monotonic) -> gate (n>=30 + FULL B6 + C3 + SPRT on LIVE counters, R50 no pre-apply) -> promote (pass-set increment, owner word) | retire (DD-breach / decay WF2 / gate-fail; freeze, no resurrection R140)",
+  "tracks": {
+   "A": {
+    "enqueue": "v14 original registry 3 cells",
+    "bind": "2026-12-12T16:53:54Z (campaign forward_start)",
+    "n": {
+     "V10-017850": 0,
+     "V10-017900": 3,
+     "V10-017853": 21
+    },
+    "gate": "A-017853 PRESTAGED-REJECT armed at n>=30 (dd 28.25>15)",
+    "status": "ACCRUING (A-017853 reject-pending)"
+   },
+   "E": {
+    "enqueue": "registry 5 cells (v14)",
+    "bind": "2026-12-12 (own start)",
+    "n": {
+     "V10-023912": 2,
+     "V10-024378": 7,
+     "V10-005713": 0,
+     "V10-016567": 0,
+     "V10-002209": 1
+    },
+    "status": "ACCRUING"
+   },
+   "F": {
+    "enqueue": "v31 F4 ENQUEUE (owner word)",
+    "bind": "2026-12-17T09:32:37Z",
+    "n": {
+     "F-001": 7,
+     "F-002": 2,
+     "F-003": 3,
+     "F-004": 0,
+     "F-005": 2
+    },
+    "status": "ACCRUING"
+   },
+   "G": {
+    "enqueue": "v32.1 H3 ENQUEUE (owner word)",
+    "bind": "2026-12-17T13:13:52Z",
+    "n": {
+     "G-001": 6,
+     "G-002": 3
+    },
+    "status": "ACCRUING (RESEARCH per owner word v41.1/R47)"
+   },
+   "K": {
+    "enqueue": "v34.1 Z2 ENQUEUE (owner word)",
+    "bind": "2026-12-17T20:15:24Z",
+    "n": {
+     "K-001": "RETIRED dd16.87 n=68",
+     "K-002": 9
+    },
+    "status": "ACCRUING (K-002)"
+   },
+   "H34": {
+    "enqueue": "v34.1 Z2 ENQUEUE (owner word)",
+    "bind": "2026-12-17T20:15:24Z",
+    "n": {
+     "H34-001": 9
+    },
+    "status": "ACCRUING"
+   },
+   "L2/M/N/P/R": {
+    "enqueue": "v36 AC1/AC2, v39.1 AE4 (owner words)",
+    "bind": "2026-12-17/18",
+    "n": "all 0",
+    "status": "ACCRUING (no qualifying entries yet)"
+   },
+   "AJ": {
+    "enqueue": "v47.1 UG1 (owner word)",
+    "bind": "2026-12-23T15:05:37Z (v48 VA0)",
+    "n": "9 cells all 0",
+    "status": "ACCRUING"
+   },
+   "AK": {
+    "enqueue": "v48 VE1 staging (owner word)",
+    "bind": "2026-12-23T17:24:11Z (v49.1 WA0)",
+    "n": "29 cells all 0",
+    "status": "ACCRUING"
+   },
+   "B": {
+    "enqueue": "v14 original",
+    "bind": "campaign start",
+    "n": 35,
+    "status": "RETIRED frozen (owner word v38; never resurrect, R140)"
+   },
+   "C": {
+    "enqueue": "registry 18",
+    "bind": "campaign start",
+    "n": "16 active (2 DD-breach RETIRED: V10-019296 n=51 dd48.29, V10-022762 n=44 dd72.38)",
+    "status": "ACCRUING (16 cells)"
+   },
+   "AA/AB/AC/AD/AG/Y/T/T2/U2/W/V/X/Z": {
+    "enqueue": "v31..v46 prereg events",
+    "bind": "UNBOUND (lesson-26)",
+    "n": "0",
+    "status": "IN-STAGE/UNBOUND"
+   }
+  }
+ }
+}
