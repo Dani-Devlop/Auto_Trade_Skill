@@ -1,0 +1,59 @@
+{
+ "schema": "v45.1-GB2-reconcile",
+ "generated_utc": "2026-12-23T10:02:56Z",
+ "state_root": "/root/forward_state",
+ "shadow": {
+  "journal": {
+   "ok": true,
+   "lines": 853,
+   "detail": "chain verified"
+  },
+  "record_n": 47,
+  "journal_exits": 47,
+  "record_sum_r": -6.081553,
+  "journal_sum_r": -6.081553,
+  "mismatch": []
+ },
+ "counters_vs_cells": {
+  "counters_fwd": 19,
+  "forward_execution_n": 19,
+  "cells_track_sums": {
+   "track_a": 22,
+   "track_aa": 0,
+   "track_ab": 0,
+   "track_ac": 0,
+   "track_ad": 0,
+   "track_ag": 0,
+   "track_c": 92,
+   "track_e": 1,
+   "track_f": 13,
+   "track_g": 9,
+   "track_h34": 8,
+   "track_k": 74,
+   "track_l2": 0,
+   "track_m": 0,
+   "track_n": 0,
+   "track_p": 0,
+   "track_r": 0,
+   "track_t": 0,
+   "track_t2": 0,
+   "track_u2": 0,
+   "track_v": 0,
+   "track_w": 0,
+   "track_x": 0,
+   "track_y": 0,
+   "track_z": 0
+  },
+  "counters_res": 92,
+  "cells_res_sum": 92,
+  "mismatch": []
+ },
+ "broker_latest_account": {
+  "balance": 3000.0,
+  "equity": 3000.0,
+  "utc": "2026-12-16T11:53:06Z",
+  "server": "MetaQuotes-Demo"
+ },
+ "r53_note": "read-only reconciliation; BUILD-ONLY; enables nothing",
+ "mismatch_count": 0
+}
