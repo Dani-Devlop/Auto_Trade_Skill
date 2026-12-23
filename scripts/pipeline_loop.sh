@@ -15,7 +15,7 @@
 # /root/ats (codeload tarball, refresh per deploy). NO order placement anywhere
 # (R1): any ATS_* order env var makes the executor refuse rc=7.
 # Launched detached: setsid nohup /root/ats/scripts/pipeline_loop.sh </dev/null
-LOGD=/root/forward_state/logs
+LOGD="${ATS_LOGD:-/root/forward_state/logs}"
 mkdir -p "$LOGD"
 # v31 T3 FIX (disclosed, verbatim in checkpoint): the 2026-12-17 09:10:40Z restore ran
 # boot_restore.sh from the VNC console shell whose PATH resolves python3 ->
@@ -30,10 +30,51 @@ STATE=/root/forward_state
 
 say() { echo "$(date -u '+%Y-%m-%dT%H:%M:%SZ') [pipeline_loop] $*" >> "$LOGD/pipeline_loop.log"; }
 
+# v45 SA7 (R101, owner word LOAD OFFLOAD): LOAD-AVERAGE GUARD — warn>4, defer>8.
+# ATS_LOADAVG overrides the load source file (tests); ATS_GUARD_TICK_SEC overrides
+# the defer sleep (tests); ATS_LOGD overrides the log dir (tests).
+# DISCLOSED: inside this Railway container /proc/loadavg reflects the HOST
+# (multi-tenant) load, not this cgroup (no lxcfs masking) — the guard is
+# therefore deliberately BOUNDED: after 5 defer ticks it FAILS OPEN and starts
+# the child anyway (GUARD_DEFER_CAP logged; R5: the pipeline never silently
+# stalls on neighbors' load).
+LOAD_SRC="${ATS_LOADAVG:-/proc/loadavg}"
+load1() { cut -d' ' -f1 "$LOAD_SRC" 2>/dev/null || echo 0; }
+load_check() {  # load_check <name>: returns 0 when the caller may start the child
+  name="$1"
+  tick="${ATS_GUARD_TICK_SEC:-60}"
+  i=0
+  while :; do
+    l=$(load1)
+    if awk "BEGIN{exit !($l > 8)}"; then
+      say "GUARD_DEFER $name (load1=$l > 8; tick $i/5)"
+    else
+      if awk "BEGIN{exit !($l > 4)}"; then
+        say "GUARD_WARN $name (load1=$l > 4 — starting, watch memory)"
+      fi
+      return 0
+    fi
+    i=$(( i + 1 ))
+    if [ "$i" -ge 5 ]; then
+      say "GUARD_DEFER_CAP $name after 5 ticks (load1=$l) — FAILING OPEN per R5"
+      return 0
+    fi
+    sleep "$tick"
+  done
+}
+# self-test hook (tests/test_v45_load_guard.py): run the guard standalone and exit
+# BEFORE any state mutation (no pid files, no children)
+if [ "${ATS_GUARD_SELFTEST:-0}" = "1" ]; then
+  load_check "selftest"
+  say "selftest done"
+  exit 0
+fi
+
 child() {  # child <name> <max_backoff_s> <cmd...>
   name="$1"; shift; bmax="$1"; shift
   backoff=5
   while :; do
+    load_check "$name"   # v45 SA7 R101: warn>4 / defer>8 (bounded 5 ticks, fail-open)
     say "start $name"
     "$@" >> "$LOGD/$name.log" 2>&1 &
     cpid=$!
