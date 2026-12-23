@@ -1,0 +1,50 @@
+{
+ "schema": "v471-UG1-mining-prereg-j1",
+ "declared_utc": "2026-12-23T13:35:00Z",
+ "phase": "3U-FULL (v47.1) UG1: mining N>=1000, NEW non-overlapping tags, prereg-BEFORE-run (R13/R55)",
+ "commit_before_run": true,
+ "bases_registry": ["V10-017853", "V10-017850", "V10-017900", "V10-024378", "V10-002209", "V10-005713", "V10-016567", "V10-017311", "V10-019282", "V10-019283", "V10-019305", "V10-019306", "V10-022785", "V10-019311", "V10-022790", "V10-022791"],
+ "bases_note": "6 nib1 bases + 10 additional counted/research cells across XAUUSD/XAGUSD/CHFJPY (series verified available). Mechanical order = listed order.",
+ "families_fixed_order": [
+  {"tag": "JA", "ks": ["body_lo", "body_mid", "body_hi", "body_vhi"], "desc": "single-bar body dominance |c-o|/(h-l) buckets (wick families UM rejected wicks; this is body ratio — distinct)"},
+  {"tag": "JB", "ks": ["clv_top", "clv_vtop", "clv_bot", "clv_vbot"], "desc": "close location within OWN bar (single-bar; prior stoch UA used 14-bar window — distinct)"},
+  {"tag": "JC", "ks": ["z_lo", "z_vlo", "z_hi", "z_vhi"], "desc": "h1 return z-score vs rolling-100 mean/std (no prior z-score family in any prereg)"},
+  {"tag": "JD", "ks": ["rv_dry", "rv_low", "rv_hot", "rv_vhot"], "desc": "realized-vol ratio std20/std100 (prior squeeze UF was BB-width based — distinct construction)"},
+  {"tag": "JE", "ks": ["e200_far_dn", "e200_dn", "e200_up", "e200_far_up"], "desc": "distance from e200 in ATR units (prior families used EMA ALIGNMENT booleans, not ATR-normalized distance)"},
+  {"tag": "JF", "ks": ["hist_up3", "hist_up6", "hist_dn3", "hist_dn6"], "desc": "MACD histogram sign persistence 3/6 bars (prior MACD families used crossovers, not sign persistence)"},
+  {"tag": "JG", "ks": ["spread_wide_up", "spread_wide_dn", "spread_tight_up", "spread_tight_dn"], "desc": "e8-e21 spread in ATR units x own-bar direction (interaction — no prior interaction family)"},
+  {"tag": "JH", "ks": ["range_3x", "range_2x", "range_half", "range_quarter"], "desc": "own-bar range vs rolling-100 range median (ratio construction — no prior range-ratio family)"},
+  {"tag": "JI", "ks": ["gap_big_up", "gap_big_dn", "gap_flat", "gap_dead"], "desc": "inter-bar displacement in ATR units on continuous series (FX gaps are rare; tests displacement anatomy)"},
+  {"tag": "JJ", "ks": ["rsi_os_2", "rsi_os_1", "rsi_ob_2", "rsi_ob_1"], "desc": "RSI14 extreme PERSISTENCE (2-bar) with fresh-cross semantics (prior UC was RSI-vs-MA5 cross — distinct)"},
+  {"tag": "JK", "ks": ["pB_below0", "pB_low", "pB_above1", "pB_high"], "desc": "Bollinger %B buckets (prior BB families used band touch booleans, not %B continuous buckets)"},
+  {"tag": "JL", "ks": ["day_open", "day_close", "lon_open", "ny_open"], "desc": "UTC hour windows of completed bar (prior session families used SESSION_HOURS masks inside battery, never as mine filters)"},
+  {"tag": "JM", "ks": ["mom2_up_big", "mom2_up", "mom2_dn_big", "mom2_dn"], "desc": "2-bar momentum in ATR units (ATR-normalized multi-bar momentum — no prior ATR-normalized momentum family)"},
+  {"tag": "JN", "ks": ["e50_slope_hi", "e50_slope_lo", "e50_flat_hi", "e50_flat_lo"], "desc": "e50 5-bar slope in ATR units x flat-state interaction (slope families used raw slopes — ATR-normalized is distinct)"},
+  {"tag": "JO", "ks": ["stretch_up_big", "stretch_up", "stretch_dn_big", "stretch_dn"], "desc": "20-bar cumulative return in ATR units (stretch, distinct from ADX trend regimes UT)"},
+  {"tag": "JP", "ks": ["inside_bar", "outer_bar", "tight_bar", "wide_bar"], "desc": "3-bar geometry inside/outer/tight/wide (prior wick/rejection families did not test containment geometry)"}
+ ],
+ "n_declared": 1024,
+ "n_note": "16 bases x 16 tags x 4 ks = 1024 hypotheses (>= 1000 per R55). Grid is mechanical, prereg order.",
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 + 3L IE3 + 3M IA1/MB1 identity asserted at run time, R10)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1,
+  "is_fraction": 0.75
+ },
+ "data_scope": "repo data/historical h1/h4/d1 via vb.load_series (real exchange/collector data, 2024-01-01..2025-12-31 window as present); sandbox-side compute per R101",
+ "honesty": {
+  "enqueue": "Track AC staging SEPARATE commit only (mechanical order, UNBOUND), and ONLY for gate-passers; likely honest zero (R55 disclosure duty)",
+  "counters_untouched": true,
+  "no_orders": true,
+  "multiplicity": "BH-FDR alpha 0.05 across ALL 1024 hypotheses; no re-shopping (R113)"
+ }
+}
