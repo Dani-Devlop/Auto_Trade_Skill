@@ -50,7 +50,7 @@ data/universe/binance_vision/*.csv.gz
 # ---- v14 (PHASE 2I): raw forward bar/trade stores stay VPS-local (append-only); manifest+checkpoints+reports are committed ----
 data/forward/bars/
 data/forward/context/
-data/forward/trades/
+# v46 TE1 (owner word 2026-12-23): trades LEDGERS now mirrored (~100KB npz R-series); raw bars stay VPS-local per V1
 # 2I-PERSIST: broker-M1 stores + EA file-IPC dir stay VPS-local (status/log/manifest committed)
 data/forward/broker/*
 # 2N-v23 W6: the namespace CONTRACT doc is committed (raw broker series stay local)
