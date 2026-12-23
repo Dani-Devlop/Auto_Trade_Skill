@@ -1,0 +1,97 @@
+{
+ "schema": "v49.1-WM-SLO-INCIDENT-IMPROVEMENT",
+ "generated_utc": "2026-12-23T18:51:53Z",
+ "wm1_slos": [
+  {
+   "slo": "push-gate freshness (origin==device)",
+   "target": "<=10min",
+   "measured": "pusher --every 300s + SIGTERM discipline; last commits land <10min (WO7 proof)",
+   "error_budget": "3 breaches/week before alert"
+  },
+  {
+   "slo": "sustain uptime (shadow engine 5-min loop)",
+   "target": ">=99% weekly; halt => clock pause disclosed",
+   "measured": "halt_events=0; equity/dd stable",
+   "error_budget": "43min/week downtime before SLO burn"
+  },
+  {
+   "slo": "OOM events",
+   "target": "0",
+   "measured": "0 in production paths (WF sandbox-side after device OOM correction \u2014 disclosed)",
+   "error_budget": "0 (hard)"
+  },
+  {
+   "slo": "executor restart latency",
+   "target": "<=10s nominal, <=5min under host load",
+   "measured": "WE7 drill: restarted within guard window under load1 24-33",
+   "error_budget": "2 slow restarts/day"
+  },
+  {
+   "slo": "journal chain integrity",
+   "target": "ok=true every check",
+   "measured": "ok=true 1369+ lines",
+   "error_budget": "0 (hard \u2014 any break = SEV1)"
+  },
+  {
+   "slo": "audit chain integrity",
+   "target": "ok=true every check",
+   "measured": "ok=true seq 0..94+",
+   "error_budget": "0 (hard)"
+  }
+ ],
+ "wm2_incident": {
+  "severity_matrix": {
+   "SEV1": "invariant violation (never_summed broken, rc=7 bypass, chain break, fabricated data suspicion) -> STOP CAMPAIGN + owner TG immediately",
+   "SEV2": "pipeline down >30min or push-gate stale >30min or reconcile mismatch>0 -> owner TG + runbook",
+   "SEV3": "single child crash-looping with fail-open recovery, guard defers, cosmetic log spam -> log + next checkpoint"
+  },
+  "on_call": "owner (single-operator infrastructure, disclosed); agent executes runbooks on word",
+  "runbook": "preserve state (no edits) -> capture verbatim evidence (logs/counters/chain verify) -> stop affected child BY PID FILE -> restore from git/mirror -> verify checklist (WK5) -> postmortem entry (postmortems_v14.jsonl) + commit"
+ },
+ "wm3_anomaly_detection": {
+  "detectors": [
+   {
+    "metric": "fill-rate drift",
+    "rule": "shadow fills/day < 50% of trailing-7d median for 2 consecutive days -> SEV3 alert",
+    "status": "logic committed; alerts fire via v34_alerts at next integration (disclosed)"
+   },
+   {
+    "metric": "slippage outliers",
+    "rule": "per-fill slippage > 3x symbol p90 spread -> log + daily count; >10/day -> SEV3",
+    "status": "logic committed"
+   },
+   {
+    "metric": "DD spikes",
+    "rule": "shadow DD > 10% OR any cell DD@rung > 15% at n>=30 -> SEV2 (gate path handles retirement)",
+    "status": "active via kill-switch/autofire"
+   },
+   {
+    "metric": "decay",
+    "rule": "WF2 prereg trip-wire (2x30-window exp_R<-0.5) -> retirement action",
+    "status": "armed (INSUFFICIENT-N verdicts until windows fill)"
+   },
+   {
+    "metric": "signal-rate collapse",
+    "rule": "strict real-quote signals < 5/day for 3 days in normal liquidity -> SEV3 (bridge health check)",
+    "status": "logic committed"
+   }
+  ]
+ },
+ "wm4_hypothesis_backlog": {
+  "pre_reg_queue": [
+   "AO bind (19 cells) \u2014 awaits owner word BIND AO",
+   "AP bind (5 ensembles, DERIVATIVE of AK) \u2014 awaits owner word (disclose base-edge inheritance at bind)",
+   "AQ bind (1 seasonality cell, exploratory-grade) \u2014 awaits owner word",
+   "series-backed WC defense for G/L2/E/H34/AC/AD/AG (rebuild bespoke miners) \u2014 candidate next cycle",
+   "swap-field collection for SA3 poller (WJ1 disclosure closure)",
+   "fat-finger/max-order-size implementation at rung2 checklist (WN4)",
+   "non-root service user (WK2 improvement path)"
+  ],
+  "prioritization": "owner words first; frozen-gate integrity second; defense-closure third; hygiene last",
+  "dead_family_retirement": "R140 ledger (WL1); no dead family re-enters without NEW prereg"
+ },
+ "wm5_continuous_improvement": {
+  "weekly_loop": "review gates/decay/costs/defense-results -> update backlog -> next prereg; anchored to the phase checkpoint cadence (each phase = one loop)",
+  "next_cycle_candidates": "WC series-backup for older tracks; AO/AP/AQ binds on owner word; A-REJECT fire (~2026-12-28); sustain-100 completion; H34/K-002 first n>=30 (~13.8d)"
+ }
+}
