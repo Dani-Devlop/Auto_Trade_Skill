@@ -1,5 +1,5 @@
 {
- "version": "2I-v14-forward-universe+v43_ea1",
+ "version": "2I-v14-forward-universe+v43_ea1+v50xa3_t3accel",
  "note": "Forward collector universe. Symbol lists copied verbatim from scripts/p2b_universe.py constants (CRYPTO_T1/T2/T3, METALS proxy) \u2014 stdlib collector does not import pandas modules. Metals via COMEX futures proxy (Yahoo has no XAUUSD=X) \u2014 disclosed since 2B.",
  "forward_start_source": "data/preregistration/prereg_v14.json:forward_start_utc",
  "binance_1m": {
@@ -29,7 +29,15 @@
    "WIFUSDT",
    "SHIBUSDT",
    "BONKUSDT",
-   "FLOKIUSDT"
+   "FLOKIUSDT",
+   "UNIUSDT",
+   "AAVEUSDT",
+   "HBARUSDT",
+   "XLMUSDT",
+   "FILUSDT",
+   "ATOMUSDT",
+   "SEIUSDT",
+   "ETCUSDT"
   ],
   "t3_gate": {
    "metric": "quoteVolume_24h_usdt",
@@ -134,5 +142,6 @@
   "h1_note": "h4 cells derive from h1 stores: 600 h4 warmup buckets need 2400 h1 context bars (collector fetches wu*h1_multiplier for h1 stores)"
  },
  "v26_p1_note": "DATA FIX P1 (owner word AUTHORIZE DATA FIXES P1-P3, 2026-12-16): 15m wired for SI=F and CHFJPY=X (chunked Yahoo, resume-safe). Forward bars counted only for pre-registered cells; context never counted (AD-017). No strategy/bar/pre-reg change.",
- "v31_f4_note": "v31 F4 ENQUEUE TRACK F (owner word, 2026-12-17): yahoo mapping adds EURJPY=X/AUDJPY=X/GBPCHF=X/USDJPY=X at 5m and CHFJPY=X gains 5m; poll adds yahoo_5m_every_s=300. Feed for the 5 Track F m5 cells (docs/preregistration/trackF_v28.md); exchange = counted source (R9); no other mapping/poll entry changed."
+ "v31_f4_note": "v31 F4 ENQUEUE TRACK F (owner word, 2026-12-17): yahoo mapping adds EURJPY=X/AUDJPY=X/GBPCHF=X/USDJPY=X at 5m and CHFJPY=X gains 5m; poll adds yahoo_5m_every_s=300. Feed for the 5 Track F m5 cells (docs/preregistration/trackF_v28.md); exchange = counted source (R9); no other mapping/poll entry changed.",
+ "v50_xa3_note": "PHASE 3X-FULL (v50.1) XA3 ACCRUAL-ACCELERATION (owner word ACCRUAL-ACCELERATION, 2026-12-24): 8 T3 candidates added (UNIUSDT AAVEUSDT HBARUSDT XLMUSDT FILUSDT ATOMUSDT SEIUSDT ETCUSDT); EXISTING $5M 24h-quoteVolume gate UNCHANGED (admission stays dynamic+gate-checked). Live verification 2026-12-23T22:17Z: UNIUSDT 15.4M qVol spread 2.28bps, AAVEUSDT 7.3M 2.16bps, HBARUSDT 4.7M 2.20bps, XLMUSDT 4.0M 8.71bps, FILUSDT 2.1M 2.26bps, ATOMUSDT 1.3M 10.48bps, SEIUSDT 1.1M 3.26bps, ETCUSDT 1.0M 20.26bps (binance 24hr+bookTicker REST). Broker crypto UNAVAILABLE on MT5 demo carried verbatim (WJ1 SYMBOLINFO poller failures; re-cited v50.1). HONEST UPLIFT DISCLOSURE: raises collector/shadow 24/7 coverage + SIGNAL accrual surface; does NOT raise bound-track forward-trade accrual (no registry cells on new symbols; AJ/AK/AO/AQ bases = XAUUSD/XAGUSD/CHFJPY); executor composition UNCHANGED 299. Lower TF already at floor (m1)."
 }
