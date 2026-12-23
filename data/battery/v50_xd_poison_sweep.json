@@ -1,6 +1,6 @@
 {
  "schema": "v50.1-XD-poison-sweep",
- "generated_utc": "2026-12-23T22:34:51Z",
+ "generated_utc": "2026-12-23T23:50:09Z",
  "sandbox_side": true,
  "method": "synthetic finite base + single-field NaN/inf injection at eval bar (j=350) incl. 120-bar window interior for h/l; verdict True on poisoned bar = POISON-PASS GAP (fail-closed requirement: None/False)",
  "XD1_kj_fix": {
