@@ -494,7 +494,7 @@ _TRACK_AJ_SPEC = json.loads(_TRACK_AJ_SPEC_PATH.read_text())
 TRACK_AJ_IDS = [c["id"] for c in _TRACK_AJ_SPEC["cells"]]
 TRACK_AJ_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
                        for c in _TRACK_AJ_SPEC["cells"]}
-TRACK_AJ_FORWARD_START_UTC = None  # UNBOUND until first post-deploy bind cycle (lesson-26)
+TRACK_AJ_FORWARD_START_UTC = "2026-12-23T15:05:37Z"  # v48 VA0 bind: first post-patch cycle observed verbatim in device executor.log at 2026-12-23T15:05:37Z ("250 scenarios (... AC 25 / AD 2 / AJ 9 / T 5 / T2 7 / U2 4 / C 16) ... aj_bound=UNBOUND"; lesson-26 mechanical bind, Track E/F/G/K/H34/L2/M/N/P/R/AC/AD precedent); trades counted ONLY from this instant (R114); counters monotonic; never retroactive
 TRACK_AJ_FWD_START = (calendar.timegm(time.strptime(TRACK_AJ_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_AJ_FORWARD_START_UTC else None)
 _TRACK_AJ_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
@@ -1968,6 +1968,33 @@ def _track_ad_scenarios() -> list[dict]:
     return out
 
 
+def _track_aj_scenarios() -> list[dict]:
+    """v48 VA0 AJ BIND (owner word AJ BIND, 2026-12-23): Track AJ cells =
+    registry base scenario copied VERBATIM with ONLY the id changed (Track
+    AD/AC/V/Y/AA/AB pattern); the FROZEN entry-side filter is applied in the
+    cycle loop via _track_aj_keep (predicates SHARED with the miner via
+    v471_families.fam_cond, parity by construction). Missing base = cell
+    SKIPPED and logged verbatim (no fabrication). 9 BH-FDR survivors of the
+    v47.1 UG1 N=1024 J-grid mining (prereg ca2a6bff4eb5a59b commit e70649a
+    BEFORE run R13; target >=10 => 9 BELOW target disclosed verbatim R55;
+    spec data/preregistration/trackaj_cells_v471.json sha16 25876d975839b407,
+    asserted fail-closed at load). staging+bind != promotion (R25);
+    kill-switch/halt-guard stay armed; never summed with historical 8,125,655."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_AJ_IDS:
+        cell = TRACK_AJ_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK AJ base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
 def _track_ag_feature(sym: str, tf: str):
     """2W LB1: cached feature series for Track AG (forward store on device,
     histdata-equivalent dict shape; indicators computed once per cycle)."""
@@ -2082,7 +2109,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
                        "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_ag": [], "track_y": [], "track_t": [], "track_t2": [],
-                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": [], "track_ad": []}
+                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": [], "track_ad": [], "track_aj": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     # v44 FA3 PRE-STAGED A-REJECT (owner words PRE-STAGE GATE EVENTS 2026-12-19,
@@ -2182,6 +2209,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_ad in _track_ad_scenarios():  # 3N v39 IC (own forward_start; own counters)
         if scen_ad["id"] not in seen:
             scens.append(scen_ad); meta["track_ad"].append(scen_ad["id"]); seen.add(scen_ad["id"])
+    for scen_aj in _track_aj_scenarios():  # v48 VA0 AJ BIND (own forward_start; own counters)
+        if scen_aj["id"] not in seen:
+            scens.append(scen_aj); meta["track_aj"].append(scen_aj["id"]); seen.add(scen_aj["id"])
     for scen_w in _track_w_scenarios():  # v313l IE3 (own forward_start; own counters)
         if scen_w["id"] not in seen:
             scens.append(scen_w); meta["track_w"].append(scen_w["id"]); seen.add(scen_w["id"])
@@ -2361,8 +2391,8 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / AJ %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, aj_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
@@ -2370,6 +2400,7 @@ def main() -> int:
            len(meta.get("track_z", [])), len(meta.get("track_w", [])), len(meta.get("track_v", [])), len(meta.get("track_x", [])),
            len(meta.get("track_ag", [])), len(meta.get("track_y", [])),
            len(meta.get("track_aa", [])), len(meta.get("track_ab", [])), len(meta.get("track_ac", [])), len(meta.get("track_ad", [])),
+           len(meta.get("track_aj", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -2384,6 +2415,7 @@ def main() -> int:
            TRACK_AA_FORWARD_START_UTC or "UNBOUND", TRACK_AB_FORWARD_START_UTC or "UNBOUND",
            TRACK_AC_FORWARD_START_UTC or "UNBOUND",
            TRACK_AD_FORWARD_START_UTC or "UNBOUND",
+           TRACK_AJ_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
@@ -3424,6 +3456,28 @@ def main() -> int:
                            "forward_start UNBOUND until first post-patch cycle "
                            "observed verbatim (lesson-26); never summed with "
                            "historical 8,125,655")
+    out["track_aj_trades_forward"] = int(sum(track_aj_fwd.values()))
+    out["track_aj_cells_forward"] = dict(track_aj_fwd)
+    out["track_aj_bound_utc"] = TRACK_AJ_FORWARD_START_UTC or None
+    out["track_aj_note"] = ("Track AJ cells (v47.1 UG1 ENQUEUE + v48 VA0 BIND, owner words "
+                           "RESEARCH EXPANSION + AJ BIND; prereg "
+                           "docs/preregistration/v471_mining_prereg_j1.json sha16 "
+                           "ca2a6bff4eb5a59b commit e70649a BEFORE run R13; N=1024 = 16 bases "
+                           "x 16 NEW J-series tags x 4 ks; frozen gate set VERBATIM + shuffle "
+                           "+ t-test + BH-FDR alpha 0.05 across ALL 1024 => 9 survivors; "
+                           "target >=10 => 9 BELOW target disclosed verbatim R55): 9 BH-FDR "
+                           "survivors, mechanical order NO selection; each cell = registry "
+                           "base VERBATIM + FROZEN entry-side filter "
+                           "(data/preregistration/trackaj_cells_v471.json sha16 "
+                           "25876d975839b407; predicates SHARED with miner via "
+                           "v471_families.fam_cond, parity by construction); C1/C2 corrected "
+                           "conventions; bases XAUUSD m30/h1 + XAGUSD m30; metals volume "
+                           "ABSENT => no volume predicate in the grid (disclosed); CAVEATS "
+                           "disclosed (2024-25 regime concentration, base OOS rows not fresh "
+                           "OOS); entry-side only (R15); per-cell n>=30 verdict gate + FULL "
+                           "B6 + C3 PBO-aware + R14 rider UNCHANGED at live cross; "
+                           "enqueue+bind != promotion (R25); kill-switch/halt-guard armed; "
+                           "never summed with historical 8,125,655")
     out["track_ad_trades_forward"] = int(sum(track_ad_fwd.values()))
     out["track_ad_cells_forward"] = dict(track_ad_fwd)
     out["track_ad_bound_utc"] = TRACK_AD_FORWARD_START_UTC or None
