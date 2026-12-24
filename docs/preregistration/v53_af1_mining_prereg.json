@@ -1,0 +1,226 @@
+{
+ "schema": "v53_af1_mining_prereg",
+ "phase": "PHASE 4A (v53) AF1 MINING N=1024 = 16 NEW zero-overlap bases x 16 FROZEN Q-series predicates x 4 ks (owner word RESEARCH carried; R154; prereg committed BEFORE run R13). Mechanical: registry order; exclude EVERY base sid referenced in any prior staging spec or prereg (incl. ZG1's 16, cs/as/aa..aq staging specs and all mining preregs); candidate MUST PASS the actual walk-forward data test at selection (amendment-1 lesson; no file-glob heuristics); first 16 passing.",
+ "generated_utc": "2026-12-24T15:05:24Z",
+ "predicates": "scripts/v51_families_q.py fam_cond SHARED (parity by construction; frozen; no edits)",
+ "base_selection": "mechanical registry-order scan + corrected_bias_rows oos>=50 data test; exclusions in excluded_bases",
+ "bases_registry": [
+  "V10-000037",
+  "V10-000038",
+  "V10-000040",
+  "V10-000043",
+  "V10-000045",
+  "V10-000046",
+  "V10-000049",
+  "V10-000050",
+  "V10-000051",
+  "V10-000052",
+  "V10-000053",
+  "V10-000054",
+  "V10-000055",
+  "V10-000060",
+  "V10-000061",
+  "V10-000064"
+ ],
+ "bases_detail": [
+  {
+   "sid": "V10-000037",
+   "symbol": "NZDUSD",
+   "tf": "m15",
+   "oos_n": 319
+  },
+  {
+   "sid": "V10-000038",
+   "symbol": "GBPCHF",
+   "tf": "h1",
+   "oos_n": 93
+  },
+  {
+   "sid": "V10-000040",
+   "symbol": "GBPJPY",
+   "tf": "m30",
+   "oos_n": 105
+  },
+  {
+   "sid": "V10-000043",
+   "symbol": "GBPJPY",
+   "tf": "h4",
+   "oos_n": 68
+  },
+  {
+   "sid": "V10-000045",
+   "symbol": "BCOUSD",
+   "tf": "m30",
+   "oos_n": 255
+  },
+  {
+   "sid": "V10-000046",
+   "symbol": "AUDUSD",
+   "tf": "m30",
+   "oos_n": 707
+  },
+  {
+   "sid": "V10-000049",
+   "symbol": "EURAUD",
+   "tf": "m30",
+   "oos_n": 546
+  },
+  {
+   "sid": "V10-000050",
+   "symbol": "EURCHF",
+   "tf": "h1",
+   "oos_n": 174
+  },
+  {
+   "sid": "V10-000051",
+   "symbol": "EURCHF",
+   "tf": "h1",
+   "oos_n": 67
+  },
+  {
+   "sid": "V10-000052",
+   "symbol": "SPXUSD",
+   "tf": "h4",
+   "oos_n": 62
+  },
+  {
+   "sid": "V10-000053",
+   "symbol": "SPXUSD",
+   "tf": "h4",
+   "oos_n": 62
+  },
+  {
+   "sid": "V10-000054",
+   "symbol": "SPXUSD",
+   "tf": "h4",
+   "oos_n": 176
+  },
+  {
+   "sid": "V10-000055",
+   "symbol": "SPXUSD",
+   "tf": "h4",
+   "oos_n": 176
+  },
+  {
+   "sid": "V10-000060",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 172
+  },
+  {
+   "sid": "V10-000061",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 124
+  },
+  {
+   "sid": "V10-000064",
+   "symbol": "BCOUSD",
+   "tf": "m15",
+   "oos_n": 220
+  }
+ ],
+ "ks_grid": {
+  "BA": [
+   "d1_red",
+   "d1_flat",
+   "d1_green",
+   "d1_streak"
+  ],
+  "BB": [
+   "ush_small",
+   "ush_mid",
+   "ush_big",
+   "ush_dom"
+  ],
+  "BC": [
+   "p5_lo",
+   "p5_mid",
+   "p5_hi",
+   "p5_edge"
+  ],
+  "BD": [
+   "fd_near",
+   "fd_mid",
+   "fd_far",
+   "fd_ext"
+  ],
+  "BE": [
+   "r48_lo",
+   "r48_mid",
+   "r48_hi",
+   "r48_ext"
+  ],
+  "BF": [
+   "exp_0",
+   "exp_few",
+   "exp_some",
+   "exp_many"
+  ],
+  "BG": [
+   "q_asia_wd",
+   "q_eur_wd",
+   "q_us_wd",
+   "q_pac_wd"
+  ],
+  "BH": [
+   "brk_fresh",
+   "brk_young",
+   "brk_mid",
+   "brk_old"
+  ],
+  "BI": [
+   "m72_lo",
+   "m72_mid",
+   "m72_hi",
+   "m72_ext"
+  ],
+  "BJ": [
+   "h4rsi_lo",
+   "h4rsi_mid",
+   "h4rsi_hi",
+   "h4rsi_ext"
+  ],
+  "BK": [
+   "mslope_dn",
+   "mslope_flat",
+   "mslope_up",
+   "mslope_none"
+  ],
+  "BL": [
+   "d1rng_narrow",
+   "d1rng_norm",
+   "d1rng_wide",
+   "d1rng_ext"
+  ],
+  "BM": [
+   "mstreak_0",
+   "mstreak_lo",
+   "mstreak_mid",
+   "mstreak_hi"
+  ],
+  "BN": [
+   "xgap_dn",
+   "xgap_near",
+   "xgap_up",
+   "xgap_big"
+  ],
+  "BO": [
+   "out_0",
+   "out_few",
+   "out_some",
+   "out_many"
+  ],
+  "BP": [
+   "vr_lo",
+   "vr_mid",
+   "vr_hi",
+   "vr_ext"
+  ]
+ },
+ "n_declared": 1024,
+ "gates": "VERBATIM from docs/preregistration/v51_yf_research_prereg.json#gates (frozen tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234; t-test; BH-FDR alpha 0.05 across ALL variants)",
+ "seed": 20261224,
+ "enqueue": "gate-passers staged INERT ONLY (R158 accrual-only semantics; NO bind without owner word; SPA-fail => SERIES-PENDING)",
+ "excluded_count": 45
+}
