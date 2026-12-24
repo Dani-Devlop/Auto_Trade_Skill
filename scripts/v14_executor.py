@@ -706,6 +706,7 @@ assert _hashlib.sha256(_TRACK_DB_SPEC_PATH.read_bytes()).hexdigest()[:16] == "74
 TRACK_DB_IDS = [c["id"] for c in _TRACK_DB_SPEC["cells"]]
 TRACK_DB_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
                        for c in _TRACK_DB_SPEC["cells"]}
+TRACK_DB_FORWARD_START_UTC = "2026-12-24T18:44:19Z"  # v54.1 ZD2 pin: first post-patch cycle observed verbatim in device executor.log at 18:44:19Z (composition 378, db_bound=UNBOUND)  [I-47c.1 REPAIR: line consumed by GC-block anchor replace, restored verbatim 2026-12-24]
 # =========================================================================
 # v47c R166(4) BIND GC (owner instruction 'bind immediately' in the PHASE 4C
 # message): the SG1 book-mining BH-FDR survivor BKE-div5-AVAXUSDT (RSI
@@ -725,7 +726,7 @@ _TRACK_GC_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "pr
 _TRACK_GC_SPEC = json.loads(_TRACK_GC_SPEC_PATH.read_text())
 assert _hashlib.sha256(_TRACK_GC_SPEC_PATH.read_bytes()).hexdigest()[:16] == "bd4e04fe5d9b4147", "Track GC spec sha16 drift (fail-closed)"
 assert _hashlib.sha256((pathlib.Path(__file__).resolve().parents[1] / "scripts" / "v47c_families_book.py").read_bytes()).hexdigest()[:16] == "084f632db207ff8f", "Track GC module sha16 drift (fail-closed)"
-TRACK_GC_FORWARD_START_UTC = None  # UNBOUND (lesson-26): pinned by SECOND deploy after first post-patch cycle observed verbatim
+TRACK_GC_FORWARD_START_UTC = "2026-12-24T22:12:11Z"  # v47c R166(4) PIN: first post-patch cycle observed verbatim in device executor.log at 22:12:11Z (composition 379, gc_bound=UNBOUND; cycle completed counters 22:15:15Z with track_gc_trades_forward=0 UNBOUND); lesson-26 mechanical bind (E/F/G/K/H34/L2/M/N/P/R/AC/AJ/AK/AO/AQ/AS/AT/AU/CS/BE1/DA/DB precedent); trades counted ONLY from this instant (R114); never retroactive
 TRACK_GC_FWD_START = (calendar.timegm(time.strptime(TRACK_GC_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_GC_FORWARD_START_UTC else None)
 TRACK_GC_IDS = [c["id"] for c in _TRACK_GC_SPEC["cells"]]
@@ -3308,8 +3309,8 @@ def main() -> int:
            len(meta.get("track_aq", [])),
            len(meta.get("track_as", [])), len(meta.get("track_at", [])), len(meta.get("track_au", [])),
            len(meta.get("track_cs", [])),
-           len(meta.get("track_be1", [])), len(meta.get("track_da", [])), len(meta.get("track_gc", [])),
-           len(meta.get("track_db", [])),
+           len(meta.get("track_be1", [])), len(meta.get("track_da", [])),
+           len(meta.get("track_db", [])), len(meta.get("track_gc", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -4330,7 +4331,7 @@ def main() -> int:
                                     "amendment_5 re-verification PASS p_t 5e-06 BEFORE bind); "
                                     "no registry-base overlay — mined->bound parity by "
                                     "construction; promotion still forward-gated R142/R145"
-                                    % (spec_sha, mod_sha))
+                                    % ("bd4e04fe5d9b4147", "084f632db207ff8f"))
         if scen["id"] in _TRACK_X_IDS_SET:
             m["track_x_bound"] = x_bound_row
             m["track_x_forward_start_utc"] = TRACK_X_FORWARD_START_UTC or None
@@ -4774,7 +4775,7 @@ def main() -> int:
                             "runs; spec sha16 %s; module sha16 %s; device-parity re-verification PASS "
                             "p_t 5e-06 BEFORE bind); UNBOUND lesson-26 until first post-patch cycle "
                             "observed verbatim; promotion still forward-gated R142/R145; never summed "
-                            "with historical 8,125,655" % (spec_sha, mod_sha))
+                            "with historical 8,125,655" % ("bd4e04fe5d9b4147", "084f632db207ff8f"))
     out["track_db_trades_forward"] = int(sum(track_db_fwd.values()))
     out["track_db_cells_forward"] = dict(track_db_fwd)
     out["track_db_note"] = ("Track DB cells (v54.1 ZD2 BIND, R167 bind immediately + standing owner word "

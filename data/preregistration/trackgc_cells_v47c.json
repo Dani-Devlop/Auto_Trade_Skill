@@ -36,5 +36,6 @@
   }
  ],
  "module_sha16": "084f632db207ff8f",
- "forward_start_utc": null
+ "forward_start_utc": "2026-12-24T22:12:11Z",
+ "pin_evidence": "device executor.log composition line 2026-12-24T22:12:11Z (gc_bound=UNBOUND) + counters.json 2026-12-24T22:15:15Z track_gc_trades_forward=0 (UNBOUND zero-count verified); pinned by SECOND deploy (lesson-26)"
 }
