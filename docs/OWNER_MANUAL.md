@@ -118,3 +118,21 @@ operate and verify.
   pin is a one-line constant (TRACK_AD_FORWARD_START_UTC) — reverting it
   returns the executor to UNBOUND without touching counters (counters are
   append-only; frozen rows never rewritten).
+
+## PHASE 4C (v47.1) cycle-1 addendum — what changed for the owner (2026-12-24)
+
+- Composition 378 -> 379: Track GC bound (1 cell: TRACKGC-001-BKE-DIV5-AVAXUSDT — the first
+  BOOK-BASED strategy in the device: Wilder RSI divergence, accrual-only, SPA pending,
+  forward-gated like every track). No behavior change for you: no orders, rc=7, pass-set=0.
+- PRE-DEMO GATE still BLOCKED with the same 4 blockers (first-confirm / pass-set=0 /
+  no real demo fills / owner word). The ETA improved: Track C cell V10-022775 passes ALL
+  gate metrics at n=20 and reaches 30 ≈2026-12-29 (2.57 signals/day) — the earliest
+  possible first-confirm in campaign history.
+- Your decision menu is unchanged: AUTONOMOUS DEMO / CONNECT MT5 / TINY-SIZE-ACK /
+  PROMOTE RELAXED / RELAX WR40 / RELAX RR15 / KEEP BAR (recommended default) /
+  ACCEPT_HONEST_ZERO / RAISE FORWARD N / RETIRE F / STOP CAMPAIGN.
+- What we did this cycle (summary): 11 classic book strategies implemented from book specs
+  and mined at the frozen bar (1 survivor, bound); 5,120-config mining round-6 (honest
+  zero); 320 hybrid configs (honest zero); ML meta-label on 213 pools (honest zero);
+  confirmatory permutation test CONFIRMED (perm_p 0.0001); suite 719/0; audit chain
+  verified; 3 bind defects found and repaired fail-closed (zero drift).

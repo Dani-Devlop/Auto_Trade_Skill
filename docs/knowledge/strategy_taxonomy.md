@@ -53,3 +53,47 @@ evidence pointer. No unattributed "learned" claims (R119).
 Composition remains 299 executor scenarios (INERT stagings add NO cells).
 Honest zeros this cycle: ER-regime (96), funding gates (48), cross/season/event
 (222), carry own-alpha (n=8,782 gates FAIL). Attribution rule unchanged (R119).
+
+---
+
+# PHASE 4C (v47.1) cycle-1 taxonomy update — R166/R167/R168/R169 (2026-12-24)
+
+## Composition update: 378 -> 379 (+Track GC)
+
+| Track | Cells | Family source (attribution) | Provenance | Evidence status |
+|---|---|---|---|---|
+| track_gc | 1 | **BOOK-BASED CLASSIC (class 1)**: BKE-div5 RSI Divergence — J. Welles Wilder, "New Concepts in Technical Trading Systems" (1978): price lower-low + RSI(14) higher-low (RSI<45) long; higher-high + lower-high (RSI>55) short; protective stop 2*ATR(14); exit close-vs-ema50 z-rule; max_hold 720 bars | prereg v47c_sg1_book_strategies_prereg.json (amendments 1-5 pre-run) + module v47c_families_book.py sha16 084f632db207ff8f + spec 197827f47e00c040 + device-parity re-verification PASS p_t 5e-06 BEFORE bind | BOUND 2026-12-24T22:12:11Z (UNBOUND observed verbatim then pinned); SPA SERIES-PENDING alpha 0.05; accrual-ONLY R158 |
+
+## Book-based classic battery (SG1, N=296) — provenance per tag
+
+| Tag | Strategy | Book provenance | Result (frozen gates + BH-FDR alpha 0.05) |
+|---|---|---|---|
+| BKA | Turtle S1 20/10 + S2 55/20, ATR sizing, 2N stop | Curtis Faith, "Way of the Turtle" (2007) ch.5-6 | honest zero (0 BH survivors) |
+| BKB | Donchian channel breakout | Richard Donchian channel rules (public domain corpus) | honest zero |
+| BKD | MA crossover (EMA 5/20, 10/30, 20/50, 50/100) | John J. Murphy, "Technical Analysis of the Financial Markets" (1999) ch.10 | honest zero (near-miss x20_50 XRP/DOGE) |
+| BKE | RSI divergence (pivots 3/5) | J. Welles Wilder (1978) | **1 BH SURVIVOR: div5-AVAXUSDT -> Track GC BOUND** |
+| BKG | Bollinger mean-reversion touch | John Bollinger, "Bollinger on Bollinger Bands" (2001) | honest zero |
+| BKF | MACD histogram flip | Gerald Appel (MACD) | honest zero |
+| BKH | Stochastic %K/%D | George Lane (stochastic corpus) | honest zero |
+| BKI | VWAP cross (day/24h rolling) | Institutional VWAP literature (Berkowitz/Logue/Noser 1988 practice) | honest zero |
+| BKJ | ATR volatility breakout k=1/1.5/2 | Wilder (1978) ATR ch. + volatility-breakout practice | honest zero (near-miss ab15 ETH/SOL) |
+| BKK | Short-term momentum 6/12d | Jegadeesh & Titman (1993) | honest zero |
+| BKL | Long-term mean-reversion 30/45d | De Bondt & Thaler (1985) | honest zero |
+
+## Agent-discovered (class 2) — round-6 MB-series added
+
+- SF1 round-6: 16 NEW MB-series predicates (MBA..MBP, OHLC-only cross-TF, distinctness documented per-tag in module docstring) x 80 NEW zero-overlap bases x 4 ks = **N=5120 → HONEST ZERO** (prereg d4ba5d5ac5ef551c BEFORE run; 30 near-miss disclosed).
+
+## Hybrid (class 3) — R168 families
+
+- 8 message-mandated hybrids (HYA Turtle+regime / HYB MA+microstructure / HYC RSI-Div+seasonality / HYD MACD+cross-asset / HYE BB+vol-regime / HYF VWAP+liquidity / HYH ATR+event / HYI Momentum+carry-PROXY disclosed) x 4 ks x 10 bases = **N=320 → HONEST ZERO** (prereg a0fb85a732b9a675 BEFORE run).
+
+## Agent-learned ML (class 2/4 boundary) — SF3
+
+- ML meta-label LR + purged 3-fold CV on 213 mechanical SG1 pools → HONEST ZERO (prereg be92d81b8f361db5 BEFORE fit).
+
+## Edge attribution update
+
+- ONLY live-book edge found this cycle: **Wilder RSI divergence (BKE)** — survivor + SF4 confirmatory perm_p 0.0001 (single pre-registered test).
+- Diversity metric: mean |monthly-R corr| across 11 book families 0.206; BKA-BKB 0.998 (Turtle ≡ Donchian construction overlap — playbook rule: collapse before mining).
+- Survivor robustness: positive expR across ALL vol terciles (lo .469 / mid .748 / hi .450).

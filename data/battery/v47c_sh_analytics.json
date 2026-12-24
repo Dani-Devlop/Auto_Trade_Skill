@@ -1,0 +1,81 @@
+{
+ "schema": "v47c-SH-analytics",
+ "generated_utc": "2026-12-24T22:44:03Z",
+ "pairwise_monthly_R_correlation": {
+  "BKA-BKB": 0.998,
+  "BKA-BKD": 0.929,
+  "BKA-BKE": -0.306,
+  "BKA-BKF": 0.431,
+  "BKA-BKG": 0.566,
+  "BKA-BKH": -0.312,
+  "BKA-BKI": 0.286,
+  "BKA-BKJ": 0.619,
+  "BKA-BKK": 0.774,
+  "BKA-BKL": 0.358,
+  "BKB-BKD": 0.935,
+  "BKB-BKE": -0.291,
+  "BKB-BKF": 0.463,
+  "BKB-BKG": 0.563,
+  "BKB-BKH": -0.33,
+  "BKB-BKI": 0.275,
+  "BKB-BKJ": 0.612,
+  "BKB-BKK": 0.754,
+  "BKB-BKL": 0.364,
+  "BKD-BKE": -0.243,
+  "BKD-BKF": 0.689,
+  "BKD-BKG": 0.698,
+  "BKD-BKH": -0.417,
+  "BKD-BKI": 0.261,
+  "BKD-BKJ": 0.597,
+  "BKD-BKK": 0.626,
+  "BKD-BKL": 0.571,
+  "BKE-BKF": 0.109,
+  "BKE-BKG": -0.488,
+  "BKE-BKH": -0.429,
+  "BKE-BKI": -0.391,
+  "BKE-BKJ": -0.87,
+  "BKE-BKK": -0.777,
+  "BKE-BKL": 0.206,
+  "BKF-BKG": 0.39,
+  "BKF-BKH": -0.649,
+  "BKF-BKI": 0.215,
+  "BKF-BKJ": 0.159,
+  "BKF-BKK": 0.001,
+  "BKF-BKL": 0.667,
+  "BKG-BKH": -0.185,
+  "BKG-BKI": -0.196,
+  "BKG-BKJ": 0.617,
+  "BKG-BKK": 0.496,
+  "BKG-BKL": 0.625,
+  "BKH-BKI": 0.2,
+  "BKH-BKJ": 0.361,
+  "BKH-BKK": 0.235,
+  "BKH-BKL": -0.819,
+  "BKI-BKJ": 0.472,
+  "BKI-BKK": 0.502,
+  "BKI-BKL": -0.304,
+  "BKJ-BKK": 0.894,
+  "BKJ-BKL": -0.092,
+  "BKK-BKL": -0.091
+ },
+ "mean_abs_corr": 0.206,
+ "max_abs_corr": [
+  "BKA-BKB",
+  0.998
+ ],
+ "survivor_regime_conditional_expR_BKE_div5_AVAX": {
+  "lo": {
+   "n": 21,
+   "expR": 0.469
+  },
+  "mid": {
+   "n": 18,
+   "expR": 0.748
+  },
+  "hi": {
+   "n": 15,
+   "expR": 0.45
+  }
+ },
+ "honesty": "sandbox computed from SG1 book pools (real runs); monthly aggregation = sum of net R per UTC month; min-overlap 3 months for corr"
+}
