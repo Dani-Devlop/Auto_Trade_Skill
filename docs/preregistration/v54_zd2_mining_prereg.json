@@ -2,8 +2,8 @@
  "schema": "v54_zd2_mining_prereg",
  "phase": "PHASE 3X-FULL (v54.1) ZD2 MASSIVE MINING round-5 N=5120 = 80 NEW zero-overlap bases x 16 NEW L-series predicates (LA..LP) x 4 ks (owner word DEEP RESEARCH + MASSIVE MINING N=5000+; R167; prereg committed BEFORE run R13). Mechanical: registry order continuing past round-4's 80; exclude EVERY base sid referenced in any prior staging spec or prereg; candidate MUST PASS the actual walk-forward data test at selection; first 80 passing. ZC2 owner word BIND ALL SURVIVORS covers survivors of this round identically (Track DB; forward-accrual-only; UNBOUND lesson-26; SPA registered at bind R158; counters monotonic; kill armed; rc=7 LOCKED).",
  "generated_utc": "2026-12-24T18:19:10Z",
- "predicates": "scripts/v54_families_l.py fam_cond (NEW frozen L-series; sha16 6635def9c6399898; zero tag overlap vs 236 used tags mechanically asserted)",
- "predicates_module_sha16": "6635def9c6399898",
+ "predicates": "scripts/v54_families_l.py fam_cond (NEW frozen L-series; sha16 66b3dce6d02102e6; zero tag overlap vs 236 used tags mechanically asserted)",
+ "predicates_module_sha16": "66b3dce6d02102e6",
  "n_declared": 5504,
  "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234 from docs/preregistration/v51_yf_research_prereg.json#gates; BH-FDR alpha 0.05 across ALL variants of the respective battery",
  "gates_tuple": [
@@ -18,97 +18,97 @@
  ],
  "seed": 20261225,
  "ks_grid": {
-  "FA": [
+  "LA": [
    "pfa_lo",
    "pfa_mid",
    "pfa_hi",
    "pfa_ext"
   ],
-  "FB": [
+  "LB": [
    "pfb_lo",
    "pfb_mid",
    "pfb_hi",
    "pfb_ext"
   ],
-  "FC": [
+  "LC": [
    "fc_low",
    "fc_mid",
    "fc_hi",
    "fc_top"
   ],
-  "FD": [
+  "LD": [
    "ll_0",
    "ll_lo",
    "ll_mid",
    "ll_hi"
   ],
-  "FE": [
+  "LE": [
    "fe_dn",
    "fe_bal",
    "fe_up",
    "fe_strong"
   ],
-  "FF": [
+  "LF": [
    "ff_0",
    "ff_lo",
    "ff_mid",
    "ff_hi"
   ],
-  "FG": [
+  "LG": [
    "fg_calm",
    "fg_norm",
    "fg_hot",
    "fg_ext"
   ],
-  "FH": [
+  "LH": [
    "fh_dn",
    "fh_flat",
    "fh_up",
    "fh_none"
   ],
-  "FI": [
+  "LI": [
    "fi_up3",
    "fi_dn3",
    "fi_maj_up",
    "fi_maj_dn"
   ],
-  "FJ": [
+  "LJ": [
    "fj_dn",
    "fj_bal",
    "fj_up",
    "fj_dom"
   ],
-  "FK": [
+  "LK": [
    "fk_0",
    "fk_lo",
    "fk_mid",
    "fk_hi"
   ],
-  "FL": [
+  "LL": [
    "fl_q1",
    "fl_q2",
    "fl_q3",
    "fl_q4"
   ],
-  "FM": [
+  "LM": [
    "fm_lo",
    "fm_mid",
    "fm_hi",
    "fm_edge"
   ],
-  "FN": [
+  "LN": [
    "fn_chop",
    "fn_low",
    "fn_mid",
    "fn_trend"
   ],
-  "FO": [
+  "LO": [
    "fo_lo",
    "fo_mid",
    "fo_hi",
    "fo_ext"
   ],
-  "FP": [
+  "LP": [
    "fp_0",
    "fp_lo",
    "fp_mid",
@@ -727,5 +727,10 @@
   "reason": "LK family (ema8/ema21 signed-spread persistence) is EXPECTED computability-zero in the sandbox miner: vb.indicators computes ema20/50/200 only (frozen set) -> _ind(h1,'ema8') returns None -> LK rows dropped fail-closed (disclosed). To keep the MASSIVE N>=5000 EVALUATED bar honest, bases extended 80->86 by mechanical registry continuation; N declared 5120->5504; expected evaluated 5504-344(LK=86x4)=5160 >= 5000.",
   "orig_sha16": "035af6b329c77792",
   "lk_expected_evaluated": 0
+ },
+ "amendment_2": {
+  "utc": "2026-12-24T18:33:56Z",
+  "reason": "DEFECT FOUND PRE-RUN (honest): after the F->L series rename the module TAG2KS dict keys retained F lettering (FA..FP) while TAGS were LA..LP -> runner KeyError before ANY evaluation; fixed by renaming TAG2KS keys only (ks VALUE STRINGS and all 16 predicate constructions UNCHANGED; zero semantic delta); module sha16 6635def9c6399898 -> 66b3dce6d02102e6; prereg sha16 42d79261cb87e564 -> amended; still BEFORE first run (R13)",
+  "prev_sha16": "42d79261cb87e564"
  }
 }

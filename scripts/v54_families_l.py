@@ -48,22 +48,22 @@ EPS = 1e-12
 TAGS = ("LA LB LC LD LE LF LG LH LI LJ LK LL LM LN LO LP").split()
 
 TAG2KS = {
-    "FA": ("pfa_lo", "pfa_mid", "pfa_hi", "pfa_ext"),
-    "FB": ("pfb_lo", "pfb_mid", "pfb_hi", "pfb_ext"),
-    "FC": ("fc_low", "fc_mid", "fc_hi", "fc_top"),
-    "FD": ("ll_0", "ll_lo", "ll_mid", "ll_hi"),
-    "FE": ("fe_dn", "fe_bal", "fe_up", "fe_strong"),
-    "FF": ("ff_0", "ff_lo", "ff_mid", "ff_hi"),
-    "FG": ("fg_calm", "fg_norm", "fg_hot", "fg_ext"),
-    "FH": ("fh_dn", "fh_flat", "fh_up", "fh_none"),
-    "FI": ("fi_up3", "fi_dn3", "fi_maj_up", "fi_maj_dn"),
-    "FJ": ("fj_dn", "fj_bal", "fj_up", "fj_dom"),
-    "FK": ("fk_0", "fk_lo", "fk_mid", "fk_hi"),
-    "FL": ("fl_q1", "fl_q2", "fl_q3", "fl_q4"),
-    "FM": ("fm_lo", "fm_mid", "fm_hi", "fm_edge"),
-    "FN": ("fn_chop", "fn_low", "fn_mid", "fn_trend"),
-    "FO": ("fo_lo", "fo_mid", "fo_hi", "fo_ext"),
-    "FP": ("fp_0", "fp_lo", "fp_mid", "fp_hi"),
+    "LA": ("pfa_lo", "pfa_mid", "pfa_hi", "pfa_ext"),
+    "LB": ("pfb_lo", "pfb_mid", "pfb_hi", "pfb_ext"),
+    "LC": ("fc_low", "fc_mid", "fc_hi", "fc_top"),
+    "LD": ("ll_0", "ll_lo", "ll_mid", "ll_hi"),
+    "LE": ("fe_dn", "fe_bal", "fe_up", "fe_strong"),
+    "LF": ("ff_0", "ff_lo", "ff_mid", "ff_hi"),
+    "LG": ("fg_calm", "fg_norm", "fg_hot", "fg_ext"),
+    "LH": ("fh_dn", "fh_flat", "fh_up", "fh_none"),
+    "LI": ("fi_up3", "fi_dn3", "fi_maj_up", "fi_maj_dn"),
+    "LJ": ("fj_dn", "fj_bal", "fj_up", "fj_dom"),
+    "LK": ("fk_0", "fk_lo", "fk_mid", "fk_hi"),
+    "LL": ("fl_q1", "fl_q2", "fl_q3", "fl_q4"),
+    "LM": ("fm_lo", "fm_mid", "fm_hi", "fm_edge"),
+    "LN": ("fn_chop", "fn_low", "fn_mid", "fn_trend"),
+    "LO": ("fo_lo", "fo_mid", "fo_hi", "fo_ext"),
+    "LP": ("fp_0", "fp_lo", "fp_mid", "fp_hi"),
 }
 
 
