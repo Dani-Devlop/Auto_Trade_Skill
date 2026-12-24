@@ -1,0 +1,326 @@
+{
+ "schema": "trackas_cells_v51",
+ "phase": "PHASE 3Y-FULL (v51.1) YF2 STAGING (owner word RESEARCH EXPANSION; R154): 18 BH-FDR survivors of the B-series mining N=1024 (prereg sha16 8f46abb730d4d64c commit 3fb310c BEFORE run; target >=10 => 18 MET)",
+ "generated_utc": "2026-12-24T00:29:39Z",
+ "source_results": "data/battery/v51_yf_research_runs.json#yf2",
+ "prereg": "docs/preregistration/v51_yf_research_prereg.json",
+ "prereg_sha16": "8f46abb730d4d64c",
+ "n_declared": 1024,
+ "n_survivors": 18,
+ "ord_rule": "runner enumeration order (bases x families x ks) filtered to BH-FDR survivors - fully mechanical, no selection either direction",
+ "predicates": "scripts/v51_families_q.py fam_cond SHARED module (parity by construction; v1 Q-series tag-collision PRE-RUN ABORT disclosed in prereg)",
+ "computability": "12/16 families volume-free (all bases); QA/BL/BP/BM need d1 (crypto d1 = prereg-declared h1-resample); side-agnostic; None = feature unavailable -> entry dropped fail-closed",
+ "caveats": [
+  "SPA/ADA defense NOT yet run on this survivor set (R125 rider: wc6 machinery runs at next defense cycle BEFORE any binding)",
+  "staging != promotion (R25); binding = owner word (lesson-26); INERT until then",
+  "crypto registry bases used the prereg-declared h1->d1/h4 UTC resample derivation"
+ ],
+ "cells": [
+  {
+   "id": "TRACKAS-001",
+   "mine_id": "FBLd1rng_wide-V10-V10-000620",
+   "base_sid": "V10-000620",
+   "tag": "BL",
+   "k": "d1rng_wide",
+   "filt_oos": {
+    "n": 348,
+    "wr": 0.4483,
+    "pf": 2.1951,
+    "exp_R": 0.7113,
+    "dd_pct_at_rung": 2.99
+   },
+   "base_oos_pf": 0.926,
+   "cost2x_pf": 1.9847,
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAS-002",
+   "mine_id": "FBPvr_hi-V10-V10-000620",
+   "base_sid": "V10-000620",
+   "tag": "BP",
+   "k": "vr_hi",
+   "filt_oos": {
+    "n": 300,
+    "wr": 0.4033,
+    "pf": 1.8237,
+    "exp_R": 0.5302,
+    "dd_pct_at_rung": 3.5
+   },
+   "base_oos_pf": 0.926,
+   "cost2x_pf": 1.6457,
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKAS-003",
+   "mine_id": "FBPvr_hi-V10-V10-000210",
+   "base_sid": "V10-000210",
+   "tag": "BP",
+   "k": "vr_hi",
+   "filt_oos": {
+    "n": 121,
+    "wr": 0.4463,
+    "pf": 2.243,
+    "exp_R": 0.7266,
+    "dd_pct_at_rung": 2.9
+   },
+   "base_oos_pf": 0.5733,
+   "cost2x_pf": 2.0833,
+   "p_t": 2.8e-05
+  },
+  {
+   "id": "TRACKAS-004",
+   "mine_id": "FBEr48_hi-V10-V10-000526",
+   "base_sid": "V10-000526",
+   "tag": "BE",
+   "k": "r48_hi",
+   "filt_oos": {
+    "n": 180,
+    "wr": 0.4333,
+    "pf": 2.1404,
+    "exp_R": 0.6809,
+    "dd_pct_at_rung": 2.63
+   },
+   "base_oos_pf": 1.0598,
+   "cost2x_pf": 1.9992,
+   "p_t": 2e-06
+  },
+  {
+   "id": "TRACKAS-005",
+   "mine_id": "FBJh4rsi_hi-V10-V10-000526",
+   "base_sid": "V10-000526",
+   "tag": "BJ",
+   "k": "h4rsi_hi",
+   "filt_oos": {
+    "n": 273,
+    "wr": 0.37,
+    "pf": 1.6411,
+    "exp_R": 0.4258,
+    "dd_pct_at_rung": 5.89
+   },
+   "base_oos_pf": 1.0598,
+   "cost2x_pf": 1.5306,
+   "p_t": 0.000135
+  },
+  {
+   "id": "TRACKAS-006",
+   "mine_id": "FBLd1rng_wide-V10-V10-000526",
+   "base_sid": "V10-000526",
+   "tag": "BL",
+   "k": "d1rng_wide",
+   "filt_oos": {
+    "n": 119,
+    "wr": 0.4706,
+    "pf": 2.4923,
+    "exp_R": 0.8314,
+    "dd_pct_at_rung": 2.94
+   },
+   "base_oos_pf": 1.0598,
+   "cost2x_pf": 2.3316,
+   "p_t": 3e-06
+  },
+  {
+   "id": "TRACKAS-007",
+   "mine_id": "FBLd1rng_ext-V10-V10-000507",
+   "base_sid": "V10-000507",
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "filt_oos": {
+    "n": 388,
+    "wr": 0.4639,
+    "pf": 2.278,
+    "exp_R": 0.7515,
+    "dd_pct_at_rung": 8.49
+   },
+   "base_oos_pf": 0.8424,
+   "cost2x_pf": 2.0112,
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAS-008",
+   "mine_id": "FBAd1_green-V10-V10-000306",
+   "base_sid": "V10-000306",
+   "tag": "BA",
+   "k": "d1_green",
+   "filt_oos": {
+    "n": 833,
+    "wr": 0.4478,
+    "pf": 1.6329,
+    "exp_R": 0.2677,
+    "dd_pct_at_rung": 5.24
+   },
+   "base_oos_pf": 1.0856,
+   "cost2x_pf": 1.5297,
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAS-009",
+   "mine_id": "FBJh4rsi_ext-V10-V10-001338",
+   "base_sid": "V10-001338",
+   "tag": "BJ",
+   "k": "h4rsi_ext",
+   "filt_oos": {
+    "n": 108,
+    "wr": 0.5185,
+    "pf": 1.9024,
+    "exp_R": 0.4687,
+    "dd_pct_at_rung": 2.02
+   },
+   "base_oos_pf": 0.7036,
+   "cost2x_pf": 1.6852,
+   "p_t": 0.000546
+  },
+  {
+   "id": "TRACKAS-010",
+   "mine_id": "FBLd1rng_ext-V10-V10-001338",
+   "base_sid": "V10-001338",
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "filt_oos": {
+    "n": 88,
+    "wr": 0.6932,
+    "pf": 3.8855,
+    "exp_R": 0.9659,
+    "dd_pct_at_rung": 0.77
+   },
+   "base_oos_pf": 0.7036,
+   "cost2x_pf": 3.403,
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAS-011",
+   "mine_id": "FBPvr_lo-V10-V10-001338",
+   "base_sid": "V10-001338",
+   "tag": "BP",
+   "k": "vr_lo",
+   "filt_oos": {
+    "n": 75,
+    "wr": 0.6267,
+    "pf": 2.7097,
+    "exp_R": 0.7507,
+    "dd_pct_at_rung": 2.26
+   },
+   "base_oos_pf": 0.7036,
+   "cost2x_pf": 2.231,
+   "p_t": 6e-06
+  },
+  {
+   "id": "TRACKAS-012",
+   "mine_id": "FBLd1rng_ext-V10-V10-000195",
+   "base_sid": "V10-000195",
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "filt_oos": {
+    "n": 78,
+    "wr": 0.5,
+    "pf": 2.1805,
+    "exp_R": 0.7358,
+    "dd_pct_at_rung": 1.99
+   },
+   "base_oos_pf": 0.6067,
+   "cost2x_pf": 1.6317,
+   "p_t": 0.000532
+  },
+  {
+   "id": "TRACKAS-013",
+   "mine_id": "FBLd1rng_ext-V10-V10-000582",
+   "base_sid": "V10-000582",
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "filt_oos": {
+    "n": 87,
+    "wr": 0.4828,
+    "pf": 2.3294,
+    "exp_R": 0.781,
+    "dd_pct_at_rung": 1.71
+   },
+   "base_oos_pf": 0.5324,
+   "cost2x_pf": 1.9594,
+   "p_t": 0.000122
+  },
+  {
+   "id": "TRACKAS-014",
+   "mine_id": "FBLd1rng_ext-V10-V10-000202",
+   "base_sid": "V10-000202",
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "filt_oos": {
+    "n": 62,
+    "wr": 0.6774,
+    "pf": 5.3619,
+    "exp_R": 1.5901,
+    "dd_pct_at_rung": 1.22
+   },
+   "base_oos_pf": 0.9142,
+   "cost2x_pf": 4.6175,
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAS-015",
+   "mine_id": "FBMmstreak_mid-V10-V10-000202",
+   "base_sid": "V10-000202",
+   "tag": "BM",
+   "k": "mstreak_mid",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.5192,
+    "pf": 2.5333,
+    "exp_R": 0.8774,
+    "dd_pct_at_rung": 1.27
+   },
+   "base_oos_pf": 0.9142,
+   "cost2x_pf": 2.0215,
+   "p_t": 0.00074
+  },
+  {
+   "id": "TRACKAS-016",
+   "mine_id": "FBPvr_ext-V10-V10-000202",
+   "base_sid": "V10-000202",
+   "tag": "BP",
+   "k": "vr_ext",
+   "filt_oos": {
+    "n": 357,
+    "wr": 0.4398,
+    "pf": 1.8779,
+    "exp_R": 0.5797,
+    "dd_pct_at_rung": 5.43
+   },
+   "base_oos_pf": 0.9142,
+   "cost2x_pf": 1.5264,
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAS-017",
+   "mine_id": "FBAd1_green-V10-V10-000119",
+   "base_sid": "V10-000119",
+   "tag": "BA",
+   "k": "d1_green",
+   "filt_oos": {
+    "n": 102,
+    "wr": 0.598,
+    "pf": 3.2325,
+    "exp_R": 1.1367,
+    "dd_pct_at_rung": 1.47
+   },
+   "base_oos_pf": 0.9341,
+   "cost2x_pf": 2.4298,
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAS-018",
+   "mine_id": "FBPvr_mid-V10-V10-000119",
+   "base_sid": "V10-000119",
+   "tag": "BP",
+   "k": "vr_mid",
+   "filt_oos": {
+    "n": 80,
+    "wr": 0.5,
+    "pf": 2.1768,
+    "exp_R": 0.7411,
+    "dd_pct_at_rung": 1.47
+   },
+   "base_oos_pf": 0.9341,
+   "cost2x_pf": 1.6348,
+   "p_t": 0.000464
+  }
+ ]
+}
