@@ -978,7 +978,9 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
                                         _r2 = [float(x) for x in _a[:6]]
                                     except ValueError:
                                         continue
-                                    if _r2[0] > _h1_last:
+                                    if (_r2[0] // 3600 * 3600) > _h1_last:
+                                        # v52.1 ZB-fix: BUCKET-level filter (sub-bars of the
+                                        # last stored hour would pollute the stored OHLCV)
                                         _m1_tail_rows.append(_r2)
                     except Exception:
                         pass
