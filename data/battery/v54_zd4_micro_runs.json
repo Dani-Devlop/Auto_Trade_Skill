@@ -1,0 +1,283 @@
+{
+ "schema": "v54-zd4-micro-runs",
+ "battery": "ZD4-microstructure-IC",
+ "prereg_sha16": "07f354089e65f4ec",
+ "generated_utc": "2026-12-24T18:38:35Z",
+ "sandbox_side": true,
+ "data": "REAL Binance public spot 1h klines (takerBuyBase) + fapi fundingRate",
+ "n_pairs": 30,
+ "n_passers": 0,
+ "bh_survivors": [
+  {
+   "symbol": "BTCUSDT",
+   "feature": "fund_level",
+   "n": 3996,
+   "ic": 0.08247,
+   "perm_p": 0.0005,
+   "verdict": "BH_SURVIVOR"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "feature": "fund_delta24",
+   "n": 3996,
+   "ic": -0.05169,
+   "perm_p": 0.0015,
+   "verdict": "BH_SURVIVOR"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "feature": "fund_delta24",
+   "n": 3996,
+   "ic": 0.07866,
+   "perm_p": 0.0005,
+   "verdict": "BH_SURVIVOR"
+  }
+ ],
+ "results": [
+  {
+   "symbol": "BTCUSDT",
+   "feature": "fund_level",
+   "n": 3996,
+   "ic": 0.08247,
+   "perm_p": 0.0005,
+   "verdict": "BH_SURVIVOR"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "feature": "fund_delta24",
+   "n": 3996,
+   "ic": 0.02753,
+   "perm_p": 0.07396,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "feature": "taker_ratio",
+   "n": 3996,
+   "ic": -0.0113,
+   "perm_p": 0.48126,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "feature": "taker_delta12",
+   "n": 3984,
+   "ic": -0.00893,
+   "perm_p": 0.56822,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "feature": "vol_z",
+   "n": 3996,
+   "ic": 0.00145,
+   "perm_p": 0.92004,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BTCUSDT",
+   "feature": "rng_over_vol",
+   "n": 3996,
+   "ic": -0.03373,
+   "perm_p": 0.03298,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "feature": "fund_level",
+   "n": 3996,
+   "ic": 0.03256,
+   "perm_p": 0.04548,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "feature": "fund_delta24",
+   "n": 3996,
+   "ic": 0.04148,
+   "perm_p": 0.0085,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "feature": "taker_ratio",
+   "n": 3996,
+   "ic": -0.01913,
+   "perm_p": 0.21589,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "feature": "taker_delta12",
+   "n": 3984,
+   "ic": -0.02451,
+   "perm_p": 0.11494,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "feature": "vol_z",
+   "n": 3996,
+   "ic": 0.0311,
+   "perm_p": 0.05247,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "feature": "rng_over_vol",
+   "n": 3996,
+   "ic": -0.03923,
+   "perm_p": 0.01099,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "feature": "fund_level",
+   "n": 3996,
+   "ic": 0.03278,
+   "perm_p": 0.04298,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "feature": "fund_delta24",
+   "n": 3996,
+   "ic": 0.01047,
+   "perm_p": 0.50775,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "feature": "taker_ratio",
+   "n": 3996,
+   "ic": -0.02099,
+   "perm_p": 0.1944,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "feature": "taker_delta12",
+   "n": 3984,
+   "ic": -0.03698,
+   "perm_p": 0.01899,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "feature": "vol_z",
+   "n": 3996,
+   "ic": 0.03406,
+   "perm_p": 0.03148,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "feature": "rng_over_vol",
+   "n": 3996,
+   "ic": -0.03292,
+   "perm_p": 0.03798,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "feature": "fund_level",
+   "n": 3996,
+   "ic": 0.009,
+   "perm_p": 0.57971,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "feature": "fund_delta24",
+   "n": 3996,
+   "ic": -0.05169,
+   "perm_p": 0.0015,
+   "verdict": "BH_SURVIVOR"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "feature": "taker_ratio",
+   "n": 3996,
+   "ic": 0.01673,
+   "perm_p": 0.29585,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "feature": "taker_delta12",
+   "n": 3984,
+   "ic": 0.03163,
+   "perm_p": 0.05147,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "feature": "vol_z",
+   "n": 3996,
+   "ic": 0.02183,
+   "perm_p": 0.17491,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "feature": "rng_over_vol",
+   "n": 3996,
+   "ic": -0.00575,
+   "perm_p": 0.70315,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "feature": "fund_level",
+   "n": 3996,
+   "ic": 0.04997,
+   "perm_p": 0.002,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "feature": "fund_delta24",
+   "n": 3996,
+   "ic": 0.07866,
+   "perm_p": 0.0005,
+   "verdict": "BH_SURVIVOR"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "feature": "taker_ratio",
+   "n": 3996,
+   "ic": -0.01137,
+   "perm_p": 0.46627,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "feature": "taker_delta12",
+   "n": 3984,
+   "ic": -0.00057,
+   "perm_p": 0.96652,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "feature": "vol_z",
+   "n": 3996,
+   "ic": 0.01506,
+   "perm_p": 0.35432,
+   "verdict": "FAIL"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "feature": "rng_over_vol",
+   "n": 3996,
+   "ic": -0.02222,
+   "perm_p": 0.15342,
+   "verdict": "FAIL"
+  }
+ ],
+ "disclosures": [
+  "association evidence ONLY \u2014 no tradable cells without a base-engine pass",
+  "OBI/depth + term structure NOT available historically -> NOT tested (no fabricated proxies)",
+  "R45: crypto micro features NOT device-computable from MT5 M1 aggregates -> RESEARCH-ONLY enqueue"
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "schema": "trackzd3_cells_v54",
+ "phase": "PHASE 3X-FULL (v54.1) ZD3 regime refinement staging (owner word DEEP RESEARCH): 8 BH-FDR survivors of rvol-tercile x round-4-survivor conditioning N=51; ENQUEUED INERT \u2014 NO bind without owner word",
+ "generated_utc": "2026-12-24T18:49:15Z",
+ "n_declared": 51,
+ "gate_passers": 10,
+ "n_survivors": 8,
+ "bind_state": "INERT_ENQUEUED (mission text: enqueue only; NO bind without owner word; SPA SERIES-PENDING R158)",
+ "caveats": [
+  "walk-forward OOS of historical store, NOT fresh OOS",
+  "never summed with 8,125,655"
+ ],
+ "cells": [
+  {
+   "id": "TRACKZD3-001",
+   "mine_id": "ZR-EENnet5_dn-V10-V10-000364-vol_lo",
+   "base_sid": "V10-000364",
+   "symbol": "USDCHF",
+   "tf": "m15",
+   "leg": "EENnet5_dn-V10-V10-000364/vol_lo",
+   "filt_oos": {
+    "n": 116,
+    "wr": 0.5431,
+    "pf": 3.4213,
+    "exp_R": 0.915,
+    "dd_pct_at_rung": 1.01
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKZD3-002",
+   "mine_id": "ZR-EEKzdev_mid-V10-V10-000203-vol_lo",
+   "base_sid": "V10-000203",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "leg": "EEKzdev_mid-V10-V10-000203/vol_lo",
+   "filt_oos": {
+    "n": 118,
+    "wr": 0.4661,
+    "pf": 2.3818,
+    "exp_R": 0.7907,
+    "dd_pct_at_rung": 2.01
+   },
+   "p_t": 8e-06
+  },
+  {
+   "id": "TRACKZD3-003",
+   "mine_id": "ZR-EEJprs_dn-V10-V10-000201-vol_mid",
+   "base_sid": "V10-000201",
+   "symbol": "CHFJPY",
+   "tf": "m30",
+   "leg": "EEJprs_dn-V10-V10-000201/vol_mid",
+   "filt_oos": {
+    "n": 61,
+    "wr": 0.541,
+    "pf": 3.2411,
+    "exp_R": 1.0966,
+    "dd_pct_at_rung": 0.95
+   },
+   "p_t": 9e-06
+  },
+  {
+   "id": "TRACKZD3-004",
+   "mine_id": "ZR-EEFd1_dn3-V10-V10-000203-vol_lo",
+   "base_sid": "V10-000203",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "leg": "EEFd1_dn3-V10-V10-000203/vol_lo",
+   "filt_oos": {
+    "n": 110,
+    "wr": 0.4636,
+    "pf": 2.3536,
+    "exp_R": 0.7796,
+    "dd_pct_at_rung": 1.82
+   },
+   "p_t": 2.1e-05
+  },
+  {
+   "id": "TRACKZD3-005",
+   "mine_id": "ZR-EECd10_ext-V10-V10-000364-vol_lo",
+   "base_sid": "V10-000364",
+   "symbol": "USDCHF",
+   "tf": "m15",
+   "leg": "EECd10_ext-V10-V10-000364/vol_lo",
+   "filt_oos": {
+    "n": 67,
+    "wr": 0.5373,
+    "pf": 3.8368,
+    "exp_R": 1.1252,
+    "dd_pct_at_rung": 1.78
+   },
+   "p_t": 7.2e-05
+  },
+  {
+   "id": "TRACKZD3-006",
+   "mine_id": "ZR-EEIe20_2dn-V10-V10-000305-vol_hi",
+   "base_sid": "V10-000305",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "leg": "EEIe20_2dn-V10-V10-000305/vol_hi",
+   "filt_oos": {
+    "n": 68,
+    "wr": 0.5588,
+    "pf": 3.3792,
+    "exp_R": 0.8481,
+    "dd_pct_at_rung": 0.8
+   },
+   "p_t": 0.000135
+  },
+  {
+   "id": "TRACKZD3-007",
+   "mine_id": "ZR-EEEh4rng_ext-V10-V10-000305-vol_hi",
+   "base_sid": "V10-000305",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "leg": "EEEh4rng_ext-V10-V10-000305/vol_hi",
+   "filt_oos": {
+    "n": 74,
+    "wr": 0.5541,
+    "pf": 2.9889,
+    "exp_R": 0.7327,
+    "dd_pct_at_rung": 1.66
+   },
+   "p_t": 0.000181
+  },
+  {
+   "id": "TRACKZD3-008",
+   "mine_id": "ZR-EECd10_ext-V10-V10-000180-vol_hi",
+   "base_sid": "V10-000180",
+   "symbol": "AUDJPY",
+   "tf": "m15",
+   "leg": "EECd10_ext-V10-V10-000180/vol_hi",
+   "filt_oos": {
+    "n": 63,
+    "wr": 0.4921,
+    "pf": 2.5594,
+    "exp_R": 0.8652,
+    "dd_pct_at_rung": 1.48
+   },
+   "p_t": 0.000278
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "v54-zd-runs",
+ "battery": "ZD1-VE2-rerun",
+ "generated_utc": "2026-12-24T18:34:20Z",
+ "sandbox_side": true,
+ "n_declared": 96,
+ "gate_passers": 4,
+ "bh_survivors": [
+  {
+   "id": "VE2-V10-024378-vol_lo-fresh",
+   "base": "V10-024378",
+   "sym": "XAGUSD",
+   "leg": "vol_lo/fresh",
+   "filt_oos": {
+    "n": 103,
+    "wr": 0.6602,
+    "pf": 5.4836,
+    "exp_R": 1.5805,
+    "dd_pct_at_rung": 1.76
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "VE2-V10-024378-vol_hi-fresh",
+   "base": "V10-024378",
+   "sym": "XAGUSD",
+   "leg": "vol_hi/fresh",
+   "filt_oos": {
+    "n": 119,
+    "wr": 0.7227,
+    "pf": 5.8878,
+    "exp_R": 1.3506,
+    "dd_pct_at_rung": 1.31
+   },
+   "p_t": 0.0
+  }
+ ],
+ "gates_source": "docs/preregistration/v51_yf_research_prereg.json#gates VERBATIM",
+ "prereg_sha16": "036f5c26f0ae162d",
+ "disclosure": "re-run of the v49 WH1 VE2 grid verbatim on the CURRENT store"
+}
