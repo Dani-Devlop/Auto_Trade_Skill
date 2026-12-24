@@ -1,0 +1,40 @@
+{
+ "schema": "v47c_trackgc_cells",
+ "track": "GC",
+ "created_utc": "2026-12-24T21:59:07Z",
+ "provenance": "SG1 book-mining BH-FDR survivor BKE-div5-AVAXUSDT (R166 BOOK-BASED STRATEGIES; prereg docs/preregistration/v47c_sg1_book_strategies_prereg.json amendments 1-5 declared BEFORE runs R13; families module v47c_families_book.py sha16 084f632db207ff8f; standalone miner data/battery/v47c_sg1_book_mine.json survivor; device-parity re-verification data/battery/v47c_sg1_amendment5_reverify.json PASS n=51 wr .8039 pf 3.798 cost2x pf 3.2403 p_t 5e-06). Binding authorized by PHASE 4C message R166(4) owner instruction 'bind immediately'; forward-accrual-ONLY (R158); promotion still forward-gated R142/R145; lesson-26 UNBOUND until first post-patch cycle observed verbatim; counters monotonic; never summed with historical 8,125,655; kill armed; rc=7 LOCKED",
+ "strategy": {
+  "tag": "BKE",
+  "name": "RSI Divergence (Wilder 1978 'New Concepts in Technical Trading Systems')",
+  "k": "div5",
+  "left": 5,
+  "rsi_len": 14,
+  "bullish": "price lower-low + RSI higher-low with RSI<45 -> long entry at divergence completion bar i1 (single entry bar per divergence)",
+  "bearish": "price higher-high + RSI lower-high with RSI>55 -> short entry at i1",
+  "stop": "2*ATR(14) beyond close (protective, engine convention disclosed in prereg amendment_2)",
+  "exit": "z-rule: long exits when close>=ema50, short exits when close<=ema50 (book mean-reversion exit)",
+  "max_hold_bars": 720,
+  "engine": "vb.replay_fast via executor-native primitive p_book_bke_div5 (device-parity construction, amendment_5)"
+ },
+ "cells": [
+  {
+   "id": "TRACKGC-001-BKE-DIV5-AVAXUSDT",
+   "symbol": "AVAXUSDT",
+   "tf": "h1",
+   "family_id": "book_bke_div5",
+   "primitive": "p_book_bke_div5",
+   "params": {
+    "left": 5
+   },
+   "exit_family": "z_rule",
+   "dir": "both",
+   "bias": "none",
+   "klass": "book",
+   "session": "all",
+   "regime": "all",
+   "intel_gate": "none"
+  }
+ ],
+ "module_sha16": "084f632db207ff8f",
+ "forward_start_utc": null
+}

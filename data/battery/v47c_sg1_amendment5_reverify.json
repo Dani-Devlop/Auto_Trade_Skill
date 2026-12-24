@@ -1,0 +1,24 @@
+{
+ "schema": "v47c-sg1-amendment5-reverify",
+ "variant": "BKE-div5-AVAXUSDT",
+ "construction": "device-parity primitive p_book_bke_div5 via vb.replay_fast + trades_to_rows + CostEngine",
+ "oos": {
+  "n": 51,
+  "wr": 0.8039,
+  "pf": 3.798,
+  "exp_R": 0.5959,
+  "dd_pct_at_rung": 0.24
+ },
+ "cost2x": {
+  "n": 51,
+  "wr": 0.8039,
+  "pf": 3.2403,
+  "exp_R": 0.515,
+  "dd_pct_at_rung": 0.27
+ },
+ "p_t": 5e-06,
+ "fails": [],
+ "n_total_rows": 202,
+ "verdict": "PASS_BH_FDR_BIND",
+ "generated_utc": "2026-12-24T21:57:35Z"
+}
