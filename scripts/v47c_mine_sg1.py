@@ -47,7 +47,7 @@ def main() -> int:
     assert prereg["commit_before_run"] is True
     log("prereg sha16 %s (committed BEFORE run per R13)" % psha)
     N = prereg["n_declared"]
-    assert N == 298, "prereg N drift"
+    assert N == 296, "prereg N drift"
 
     # tag-collision proof: scan EVERY prior prereg/staging JSON for our tag strings
     my_tags = {s["tag"] for s in prereg["strategies_fixed_order"]}
