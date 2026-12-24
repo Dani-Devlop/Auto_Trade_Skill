@@ -42,11 +42,38 @@ def _restore():
         pass
 
 
+# v53.2 BF1 test-isolation fix (R159 minimality; FAILURE ATLAS lesson verbatim):
+# the v53 staging test modules insert z4a_staging/scripts at sys.path[0] at
+# COLLECTION time (module import), which shadows RUN-TIME module resolution for
+# every later test in the same session (observed: test_v33_trackx
+# test_executor_filter_parity_vs_miner imported v33_micro_ib1 from the staging
+# copy whose ROOT lacks data/historical crypto single-file stores =>
+# load_series_singlefile returned None => RuntimeError "series missing for
+# V10-000611"). Snapshot/restore sys.path around EVERY test so collection-time
+# path insertion cannot leak into run-time resolution (v48 VG1 pattern; purely
+# test hygiene, no behavior change to the code under test).
+# NOTE: purge (not freeze) — freezing the full sys.path snapshot taken at
+# conftest-import time removed pytest's rootdir insertion and broke repo-module
+# resolution (ModuleNotFoundError). Removing ONLY the staging entries (and any
+# staging-rooted cached modules) is the minimal invariant we need.
+_STAGING_MARK = "z4a_staging"
+
+
+def _restore_syspath():
+    sys.path[:] = [p for p in sys.path if _STAGING_MARK not in str(p)]
+    for _name, _mod in list(sys.modules.items()):
+        _f = getattr(_mod, "__file__", None)
+        if _f and _STAGING_MARK in str(_f):
+            del sys.modules[_name]
+
+
 @pytest.fixture(autouse=True)
 def _v48_restore_module_globals():
+    _restore_syspath()
     _restore()
     yield
     _restore()
+    _restore_syspath()
 
 
 # v50.1 XK1: script-style QA files (v39-era, executed standalone as
