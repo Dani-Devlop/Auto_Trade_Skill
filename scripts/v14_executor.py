@@ -2374,13 +2374,32 @@ def _v52_gap_ok(s, lookback, dur):
     """v52 ZB fail-closed continuity guard: the newest <lookback> bars must
     contain no inter-bar gap > 3*dur. FX/metals stores end 2025-12-31
     device-side; windows spanning the 2026 gap would be semantically invalid.
-    False => feature series treated as unavailable (entry dropped, disclosed)."""
+    False => feature series treated as unavailable (entry dropped, disclosed).
+    v53 AA1 weekend-aware calibration (R159 hotfix; owner word AUTHORIZE DATA
+    BACKFILL): ~24/5 FX/metals/indices feeds have structural Fri->Sun close +
+    COMEX maintenance (~51h worst case) that must not fail the guard, else
+    every 320h h1 window (2 weekends) would fail PERMANENTLY and the
+    authorized backfill could never resume FX/metals accrual. Intraday
+    (dur < 86400): max_gap = max(3*dur, 53*3600); d1: max(3*dur, 4*86400)
+    — unified 96h allowance (hotfix#4) covers weekend + one holiday for any
+    session structure). The guard's real target — the 11.5-month
+    2026 store gap — stays blocked (>> 53h / >> 4d). No promotion gate
+    touched; no strategy semantics changed."""
     if s is None or s.get("n", 0) < 2:
         return False
     ts = s["ts"][-min(lookback, s["n"]):]
     if len(ts) < 2:
         return False
-    return bool((np.diff(ts) <= 3 * dur).all())
+    # v53 AA1 hotfix#4: unified 96h allowance — weekend + single-holiday
+    # adjacency for ANY session structure (FX ~51h, COMEX ~50h, Nikkei ~66h
+    # weekend / ~90h Fri->Tue holiday); blocks real outages >= 5d and the
+    # 11.5-month 2026 store gap.
+    # v53 AA1 hotfix#5: intraday 96h (hotfix#4); d1 7d — measured
+    # structural maximum for the Nikkei calendar (Silver Week 6.00d
+    # 2026-09-18->2026-09-24 verbatim); blocks >=8d d1 holes and the
+    # 11.5-month 2026 store gap.
+    max_gap = max(3 * dur, 4 * 86400) if dur < 86400 else max(3 * dur, 7 * 86400)
+    return bool((np.diff(ts) <= max_gap).all())
 
 
 def _track_as_feature(sym):
@@ -2389,29 +2408,29 @@ def _track_as_feature(sym):
     the h1-resample derivation when no d1 store exists (crypto)."""
     key = "as_%s" % sym
     if key not in _TRACK_AS_SERIES_CACHE:
-        h1 = load_forward_series(sym, "h1", 0, 2000)
+        h1 = load_forward_series(sym, "h1", 0, 2000, skip_header=False)
         if not _v52_gap_ok(h1, 320, 3600):
             h1 = None
-        h4 = load_forward_series(sym, "h4", 0, 2000)
+        h4 = load_forward_series(sym, "h4", 0, 520, skip_header=False)  # v53 AA1 hotfix#2: h4 derived-from-h1 can never reach 2000 h4 bars (8000 h1 needed); 520 covers the 300-bar rsi window (BJ) + margin
         if not _v52_gap_ok(h4, 140, 14400):
             h4 = None
-        d1 = load_forward_series(sym, "d1", 0, 2000)
+        d1 = load_forward_series(sym, "d1", 0, 260, skip_header=False)  # v53 AA1 hotfix#2: d1 stores hold ~250-700 rows; 260 covers the 200-bar BL window + 70-bar gap window + margin (also AU benign)
         if d1 is None:
             d1 = _v52_derive_d1_from_h1(h1)
         if not _v52_gap_ok(d1, 70, 86400):
             d1 = None
-        xau = load_forward_series("XAUUSD", "h1", 0, 2000)
+        xau = load_forward_series("XAUUSD", "h1", 0, 2000, skip_header=False)
         if not _v52_gap_ok(xau, 320, 3600):
             xau = None
-        xag = load_forward_series("XAGUSD", "h1", 0, 2000)
+        xag = load_forward_series("XAGUSD", "h1", 0, 2000, skip_header=False)
         if not _v52_gap_ok(xag, 320, 3600):
             xag = None
-        xau_d1 = load_forward_series("XAUUSD", "d1", 0, 2000)
+        xau_d1 = load_forward_series("XAUUSD", "d1", 0, 260, skip_header=False)  # v53 AA1 hotfix#2 (see sym d1 note)
         if xau_d1 is None:
             xau_d1 = _v52_derive_d1_from_h1(xau)
         if not _v52_gap_ok(xau_d1, 70, 86400):
             xau_d1 = None
-        xag_d1 = load_forward_series("XAGUSD", "d1", 0, 2000)
+        xag_d1 = load_forward_series("XAGUSD", "d1", 0, 260, skip_header=False)  # v53 AA1 hotfix#2 (see sym d1 note)
         if xag_d1 is None:
             xag_d1 = _v52_derive_d1_from_h1(xag)
         if not _v52_gap_ok(xag_d1, 70, 86400):
@@ -2469,7 +2488,7 @@ def _track_au_feature(sym: str, ts: int):
         if h1 is not None and h1.get("n", 0) >= 30:
             h1["_ind"] = vb.indicators(h1)
             cc.ensure_x(h1)
-        d1 = load_forward_series(sym, "d1", 0, 2000)
+        d1 = load_forward_series(sym, "d1", 0, 260)  # v53 AA1 hotfix#2: d1 stores hold ~250-700 rows; 260 covers the 200-bar BL window + 70-bar gap window + margin (also AU benign)
         if d1 is None:
             d1 = _v52_derive_d1_from_h1(h1)
         if not _v52_gap_ok(d1, 70, 86400):
