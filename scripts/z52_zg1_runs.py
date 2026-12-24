@@ -23,7 +23,7 @@ import v33_conventions as cc        # noqa: E402
 import v51_families_q as ffq        # noqa: E402 (frozen shared predicates)
 
 PREREG = ROOT / "docs/preregistration/v52_zg1_mining_prereg_c1.json"
-PREREG_SHA = "01a4bcad4653441a"
+PREREG_SHA = "7d849fcaaf04ba03"
 OUT = ROOT / "data/battery/v52_zg1_mining_runs.json"
 V51_PREREG = ROOT / "docs/preregistration/v51_yf_research_prereg.json"
 
@@ -130,7 +130,7 @@ for sid in prereg["bases_registry"]:
         for k in ks_grid[t]:
             variants.append({"id": "C%s%s-V10-%s" % (t, k, sid), "sid": sid,
                              "sym": sym, "tag": t, "k": k})
-assert len(variants) == prereg["n_declared"] == 1024, len(variants)
+assert len(variants) == prereg["n_declared"], len(variants)
 log("grid: %d variants OK" % len(variants))
 
 res, res_all = [], []
@@ -175,7 +175,7 @@ surv = [res_all[i] for i in range(len(res_all)) if rej[i]]
 log("BH-FDR: survivors=%d / gate-passers=%d / N=%d" % (len(surv), len(res), len(res_all)))
 
 out = {"schema": "v52-zg1-mining-runs", "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-       "sandbox_side": True, "prereg_sha16": PREREG_SHA, "n_declared": 1024,
+       "sandbox_side": True, "prereg_sha16": PREREG_SHA, "n_declared": prereg["n_declared"],
        "gates_source": "docs/preregistration/v51_yf_research_prereg.json#gates (VERBATIM frozen)",
        "results": res_all, "gate_passers": len(res),
        "bh_survivors": [{"id": s["id"], "base": s["base"], "sym": s["sym"], "tag": s["tag"],
