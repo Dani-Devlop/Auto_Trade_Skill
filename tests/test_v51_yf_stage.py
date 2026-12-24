@@ -52,13 +52,20 @@ def test_au_spec_frozen_deterministic_weights():
 
 
 def test_executor_inert_absence_pins():
+    # SUPERSEDED v52.1 ZB0-ZB2 (owner words BIND AS/AT/AU; R158): the v51.1
+    # INERT absence pin is replaced by the authorized-bind pin — fail-closed
+    # spec loads + lesson-26 observed bind instant (audit seq 108/109).
     src = (ROOT / "scripts/v14_executor.py").read_text()
-    for needle in ("TRACK_AS", "TRACKAS", "TRACK_AT", "TRACKAT", "TRACK_AU", "TRACKAU"):
-        assert needle not in src, "INERT violation: %s found in executor" % needle
-    # composition unchanged
+    for needle in ('hexdigest()[:16] == "c8939121535e2e80"',
+                   'hexdigest()[:16] == "e9ce7255136a4c21"',
+                   'hexdigest()[:16] == "2ecb5b40d776eafe"',
+                   'TRACK_AS_FORWARD_START_UTC = "2026-12-24T11:05:24Z"',
+                   'TRACK_AT_FORWARD_START_UTC = "2026-12-24T11:05:24Z"',
+                   'TRACK_AU_FORWARD_START_UTC = "2026-12-24T11:05:24Z"'):
+        assert needle in src, "BIND pin missing: %s" % needle
     import v14_executor as ex
     scens, meta = ex.select_scenarios({})
-    assert len(scens) == 299  # composition 299 verbatim (staging INERT)
+    assert len(scens) == 320  # MOVED 299->320 owner words BIND AS/AT/AU v52.1 (AS 18 + AT 2 + AU 1; pins 2026-12-24T11:05:24Z verbatim executor.log '320 scenarios'; audit seq 108/109; R158 accrual-ONLY; AP HELD)  # composition 299 verbatim (staging INERT)
 
 
 def test_yf_honest_zeros_verbatim():

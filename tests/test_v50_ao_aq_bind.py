@@ -90,7 +90,7 @@ def test_ao_aq_builder_assembly_counters_pins():
         assert 'out["track_%s_bound_utc"]' % t in src
         assert ("%s_bound=%%s" % t) in src, "composition log bound token pin"
         assert "TRACK_%s_FWD_START is None" % T in src, "%s UNBOUND guard (lesson-26)" % T
-    assert "/ AK %d / AO %d / AQ %d / T %d" in src, "composition log order pin"
+    assert "/ AK %d / AO %d / AQ %d / AS %d / AT %d / AU %d / T %d" in src, "composition log order pin (v52.1: AS/AT/AU inserted after AQ per owner words BIND AS/AT/AU)"
     assert "if bool(v) is True:" in src, "np.bool_ trap lesson carried"
 
 
