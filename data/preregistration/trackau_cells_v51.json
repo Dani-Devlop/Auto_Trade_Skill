@@ -1,0 +1,51 @@
+{
+ "schema": "trackau_cells_v51",
+ "phase": "PHASE 3Y-FULL (v51.1) YF6 STAGING: meta-label model (WH6 protocol, purged 5-fold CV AUC 0.6470, folds [0.6643, 0.6407, 0.5516, 0.7201, 0.6585]) on base V10-000827 (DOGEUSDT)",
+ "generated_utc": "2026-12-24T00:29:39Z",
+ "source_results": "data/battery/v51_yf_research_runs.json#yf6",
+ "prereg": "docs/preregistration/v51_yf_research_prereg.json",
+ "prereg_sha16": "8f46abb730d4d64c",
+ "gate": "PASS",
+ "auc_cv": 0.6470455340053205,
+ "folds_auc": [
+  0.6642599277978339,
+  0.6406723484848484,
+  0.5516334604723887,
+  0.7201168929110106,
+  0.658545040360521
+ ],
+ "n_usable": 2061,
+ "base_positive_rate": 0.45754488112566716,
+ "features": [
+  "vol_pct_rank(h1)",
+  "adx14(h1)",
+  "rsi14(h1)",
+  "sin(2*pi*hour_utc/24)",
+  "cos(2*pi*hour_utc/24)",
+  "d1_close>=d1_ema20_mean20 (binary)"
+ ],
+ "weights_w6_plus_bias": [
+  0.0,
+  2.4840831607674043,
+  -1.002230465412953,
+  0.2800114691748403,
+  -0.19645723653821598,
+  1.0403578876099313,
+  0.11210108451185345
+ ],
+ "fit": "logistic regression, lr=0.1, 300 iters, full-batch, deterministic, fit on ALL 2061 usable OOS rows of V10-000827; weights PINNED (no on-device fit; Track G/K precedent)",
+ "entry_rule": "keep base entry iff model_prob >= 0.5 (pinned threshold; side-agnostic; None feature -> entry dropped fail-closed)",
+ "computability": "all features from own h1 indicators + UTC hour + d1 ema20 (device forward stores computable, R45)",
+ "caveats": [
+  "model trained on the same OOS rows it filters (IN-SAMPLE model fit disclosed; purged-CV AUC is the OOS-honest metric)",
+  "staging != promotion (R25); binding = owner word; INERT until then"
+ ],
+ "cells": [
+  {
+   "id": "TRACKAU-001",
+   "base_sid": "V10-000827",
+   "model": "meta_label_lr_v51",
+   "threshold": 0.5
+  }
+ ]
+}

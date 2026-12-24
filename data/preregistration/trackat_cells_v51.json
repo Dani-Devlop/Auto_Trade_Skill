@@ -1,0 +1,48 @@
+{
+ "schema": "trackat_cells_v51",
+ "phase": "PHASE 3Y-FULL (v51.1) YF1 STAGING: 2 BH-FDR survivors of the VE2 closure re-run N=96 (WH1 grid verbatim; prereg sha16 8f46abb730d4d64c commit 3fb310c BEFORE run)",
+ "generated_utc": "2026-12-24T00:29:39Z",
+ "source_results": "data/battery/v51_yf_research_runs.json#yf1",
+ "prereg": "docs/preregistration/v51_yf_research_prereg.json",
+ "prereg_sha16": "8f46abb730d4d64c",
+ "n_declared": 96,
+ "n_survivors": 2,
+ "ord_rule": "grid order (bases x states x freshness) filtered to BH-FDR survivors - mechanical",
+ "predicates": "scripts/v51_regime_rvol.py vol_state SHARED module (vol_pct_rank realized-vol terciles x 2h freshness; WH1 semantics verbatim)",
+ "drift_disclosure": "CARRIED WH1 ZERO AMENDED: the v49.1 WH1 artifact shows ALL 96 rows n=0 (state never evaluated on any row in that run's environment => a COMPUTABILITY ZERO, not an edge absence); the current canonical machinery computes states and yields 2 gate-passers/2 BH survivors; disclosed verbatim; the R134 closure claim is amended accordingly (VE2 grid was never validly tested until this run)",
+ "caveats": [
+  "staging != promotion (R25); binding = owner word; INERT until then"
+ ],
+ "cells": [
+  {
+   "id": "TRACKAT-001",
+   "mine_id": "RVOL-vol_lo-fresh-V10-024378",
+   "base_sid": "V10-024378",
+   "state": "vol_lo",
+   "fresh": "fresh",
+   "filt_oos": {
+    "n": 100,
+    "wr": 0.66,
+    "pf": 5.4729,
+    "exp_R": 1.5784,
+    "dd_pct_at_rung": 1.76
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKAT-002",
+   "mine_id": "RVOL-vol_hi-fresh-V10-024378",
+   "base_sid": "V10-024378",
+   "state": "vol_hi",
+   "fresh": "fresh",
+   "filt_oos": {
+    "n": 113,
+    "wr": 0.708,
+    "pf": 5.3837,
+    "exp_R": 1.2756,
+    "dd_pct_at_rung": 1.31
+   },
+   "p_t": 0.0
+  }
+ ]
+}
