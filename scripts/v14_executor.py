@@ -550,6 +550,70 @@ TRACK_AO_FWD_START = (calendar.timegm(time.strptime(TRACK_AO_FORWARD_START_UTC, 
 _TRACK_AO_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
 _TRACK_AO_IDS_SET = set(TRACK_AO_IDS)
 
+# =========================================================================
+# v52 ZB0/ZB1/ZB2 BIND AS / BIND AT / BIND AU (owner words, v52 message
+# 2026-12-24; R158 BIND-EXPLORATORY-ACCRUAL-ONLY): the three v51.1 INERT
+# stagings activate as FORWARD-ACCRUAL-ONLY tracks. Promotion STILL requires
+# the frozen forward gates R142/R145 on LIVE counters; SPA-fail => SERIES-
+# PENDING; no backtest promotion; counters monotonic (idempotent recompute);
+# never_summed intact; kill-switch/halt-guard armed; rc=7 LOCKED. UNBOUND
+# (lesson-26 mechanical bind): TRACK_*_FORWARD_START_UTC=None until the first
+# post-patch cycle is observed verbatim in device executor.log, then pinned by
+# the bind commit; trades counted ONLY from that instant (R114); never
+# retroactive. Shared predicate modules = parity by construction:
+#   AS: v51_families_q.fam_cond (18 cells, spec sha16 c8939121535e2e80)
+#   AT: v51_regime_rvol.vol_state (2 cells, spec sha16 e9ce7255136a4c21)
+#   AU: meta_label_lr_v51 pinned weights (1 cell, spec sha16 2ecb5b40d776eafe)
+# Device data disclosure: crypto h1 = bnv context (2024-12-27..2026-12-12) +
+# collector m1 tail continuation; crypto h4 derived h1-resample (loader
+# precedent); d1 derived h1-resample 86400s (feature path; prereg-declared
+# derivation); FX/metals stores end 2025-12-31 => _v52_gap_ok fail-closed =>
+# those cells accrue ZERO until data repair (owner fork). rc=7 LOCKED.
+# =========================================================================
+import v51_families_q as ffq  # noqa: E402 (v52 ZB0: AS shared predicates)
+import v51_regime_rvol as rvol  # noqa: E402 (v52 ZB1: AT shared state)
+
+_TRACK_AS_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackas_cells_v51.json"
+_TRACK_AS_SPEC = json.loads(_TRACK_AS_SPEC_PATH.read_text())
+assert _hashlib.sha256(_TRACK_AS_SPEC_PATH.read_bytes()).hexdigest()[:16] == "c8939121535e2e80", "Track AS spec sha16 drift (fail-closed)"
+TRACK_AS_IDS = [c["id"] for c in _TRACK_AS_SPEC["cells"]]
+TRACK_AS_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
+                       for c in _TRACK_AS_SPEC["cells"]}
+TRACK_AS_FORWARD_START_UTC = "2026-12-24T11:05:24Z"  # v52 ZB0 BIND AS (owner word BIND AS, v52.1 message 2026-12-24; R158/R133): first post-patch cycle observed verbatim in device executor.log at 2026-12-24T11:05:24Z ("320 scenarios (... AS 18 / AT 2 / AU 1 ...) ... as_bound=UNBOUND"); lesson-26 mechanical bind (Track E/F/G/K/H34/L2/M/N/P/R/AC/AJ/AK/AO/AQ/AD precedent); trades counted ONLY from this instant (R114); counters monotonic (idempotent recompute); never retroactive; R158 accrual-ONLY (promotion still forward-gated R142/R145); never summed with historical 8,125,655
+TRACK_AS_FWD_START = (calendar.timegm(time.strptime(TRACK_AS_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_AS_FORWARD_START_UTC else None)
+_TRACK_AS_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
+_TRACK_AS_IDS_SET = set(TRACK_AS_IDS)
+
+_TRACK_AT_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackat_cells_v51.json"
+_TRACK_AT_SPEC = json.loads(_TRACK_AT_SPEC_PATH.read_text())
+assert _hashlib.sha256(_TRACK_AT_SPEC_PATH.read_bytes()).hexdigest()[:16] == "e9ce7255136a4c21", "Track AT spec sha16 drift (fail-closed)"
+TRACK_AT_IDS = [c["id"] for c in _TRACK_AT_SPEC["cells"]]
+TRACK_AT_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "state": c["state"], "fresh": c["fresh"]}
+                       for c in _TRACK_AT_SPEC["cells"]}
+TRACK_AT_FORWARD_START_UTC = "2026-12-24T11:05:24Z"  # v52 ZB1 BIND AT (owner word BIND AT; R158/R133): same observed instant 2026-12-24T11:05:24Z (lesson-26 mechanical bind); trades counted ONLY from this instant (R114); accrual-ONLY (R158); never summed with historical 8,125,655
+TRACK_AT_FWD_START = (calendar.timegm(time.strptime(TRACK_AT_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_AT_FORWARD_START_UTC else None)
+_TRACK_AT_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
+_TRACK_AT_IDS_SET = set(TRACK_AT_IDS)
+
+_TRACK_AU_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackau_cells_v51.json"
+_TRACK_AU_SPEC = json.loads(_TRACK_AU_SPEC_PATH.read_text())
+assert _hashlib.sha256(_TRACK_AU_SPEC_PATH.read_bytes()).hexdigest()[:16] == "2ecb5b40d776eafe", "Track AU spec sha16 drift (fail-closed)"
+TRACK_AU_IDS = [c["id"] for c in _TRACK_AU_SPEC["cells"]]
+TRACK_AU_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "threshold": c.get("threshold", 0.5)}
+                       for c in _TRACK_AU_SPEC["cells"]}
+# weights_w6_plus_bias = [w1..w6, bias] (fit_lr layout: Xb=[X, ones], bias LAST;
+# stage-script v51_yf_stage.py layout verified verbatim). PINNED, no on-device fit.
+_TRACK_AU_W = [float(x) for x in _TRACK_AU_SPEC["weights_w6_plus_bias"]]
+TRACK_AU_FORWARD_START_UTC = "2026-12-24T11:05:24Z"  # v52 ZB2 BIND AU (owner word BIND AU; R158/R133): same observed instant 2026-12-24T11:05:24Z (lesson-26 mechanical bind); meta_label_lr_v51 pinned weights (no on-device fit); trades counted ONLY from this instant (R114); accrual-ONLY (R158); never summed with historical 8,125,655
+TRACK_AU_FWD_START = (calendar.timegm(time.strptime(TRACK_AU_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_AU_FORWARD_START_UTC else None)
+_TRACK_AU_SERIES_CACHE: dict = {}  # per-cycle feature series cache (perf only)
+_TRACK_AU_IDS_SET = set(TRACK_AU_IDS)
+
+_V52_DERIVE_M15_IDS = set(TRACK_AS_IDS) | set(TRACK_AT_IDS) | set(TRACK_AU_IDS)
+
 TRACK_AC_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
 TRACK_AC_FWD_START = (calendar.timegm(time.strptime(TRACK_AC_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_AC_FORWARD_START_UTC else None)
@@ -833,7 +897,8 @@ def _v45_shadow_emit(scen: dict, sym: str, tf: str, trades: list, meta: dict) ->
 
 
 def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
-                        skip_header: bool = True) -> dict | None:
+                        skip_header: bool = True,
+                        allow_derive_m15: bool = False) -> dict | None:
     """Assemble warmup + forward bars from collector stores (same column
     contract as vb.load_series; h4 derived from h1 with the historical
     UTC left-closed 14400s rule; strictly increasing ts).
@@ -862,6 +927,7 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
 
     raw: list[list[float]] = []
     derive_from_m1 = False
+    _m1_tail_rows: list = []  # v52 ZB: h1 files + m1 tail rows (crypto continuation)
     if tf == "h4":  # derived from h1 stores (historical resample rule)
         src_tf, bucket = "h1", 14400
         files = _glob(symbol, src_tf)
@@ -875,6 +941,60 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
             m1files = _glob(symbol, "m1")
             if m1files:
                 src_tf, bucket, files, derive_from_m1 = "m1", 3600, m1files, True
+        elif tf == "h1" and files:
+            # v52 ZB h1+m1 TAIL continuation: bnv h1 contexts end 2026-12-12 while
+            # the collector m1 store continues daily (crypto symbols only). The m1
+            # bars NEWER than the last h1 bar are aggregated into the SAME 3600
+            # bucket (idempotent for already-hourly rows: single-row buckets
+            # reproduce the stored OHLCV verbatim) => continuous series. Only
+            # crypto symbols carry m1 => XAU/XAG/JPY h1 paths unchanged; Track T2
+            # (UNBOUND) feature series affected, zero counted impact (disclosed).
+            m1files = _glob(symbol, "m1")
+            if m1files:
+                _h1_last = 0.0
+                for _p in files:
+                    try:
+                        with gzip.open(_p, "rt") as _fh2:
+                            if skip_header:
+                                next(_fh2, None)
+                            for _ln in _fh2:
+                                _a = _ln.strip().split(",")
+                                if len(_a) >= 6:
+                                    try:
+                                        _h1_last = max(_h1_last, float(_a[0]))
+                                    except ValueError:
+                                        pass
+                    except Exception:
+                        pass
+                for _p in m1files:
+                    try:
+                        with gzip.open(_p, "rt") as _fh2:
+                            if skip_header:
+                                next(_fh2, None)
+                            for _ln in _fh2:
+                                _a = _ln.strip().split(",")
+                                if len(_a) >= 6:
+                                    try:
+                                        _r2 = [float(x) for x in _a[:6]]
+                                    except ValueError:
+                                        continue
+                                    if _r2[0] > _h1_last:
+                                        _m1_tail_rows.append(_r2)
+                    except Exception:
+                        pass
+                if _m1_tail_rows:
+                    derive_from_m1 = True
+        if tf == "m15" and not files and allow_derive_m15:
+            # v52 ZB (R133/R143): GATED m15 derivation for the AS/AU/AT base
+            # engines ONLY (m1->m15 or m5->m15, 900s UTC left-closed bucket,
+            # IDENTICAL aggregation rule to the h4-from-h1 / m30-from-m15 /
+            # h1-from-m1 precedents). Gated => zero impact on any existing
+            # track series (regression-pinned sandbox-side). Disclosed.
+            for _src in ("m1", "m5"):
+                _files = _glob(symbol, _src)
+                if _files:
+                    src_tf, bucket, files, derive_from_m1 = _src, 900, _files, True
+                    break
     if not files:
         return None
     for p in files:
@@ -902,6 +1022,8 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
                                 log("store %s: header/malformed line skipped (verbatim)" % p.name)
         except Exception as e:  # noqa: BLE001
             log("store read FAIL %s: %s (verbatim)" % (p.name, e))
+    if _m1_tail_rows and tf == "h1":
+        bucket = 3600  # v52 ZB: aggregate h1 files + m1 tail in one pass
     if bucket:
         agg: dict[int, list] = {}
         for r in raw:
@@ -930,7 +1052,7 @@ def load_forward_series(symbol: str, tf: str, fwd_start: int, warmup: int,
            "v": np.maximum(v, 0.0), "n": int(len(ts)), "symbol": symbol, "tf": tf,
            "n_forward": int(len(fwd))}
     if derive_from_m1:
-        out["derived_from"] = "m1"  # v43 EA1 disclosure (BTCUSDT T2 lead)
+        out["derived_from"] = ("files+m1_tail" if _m1_tail_rows else "m1")  # v43 EA1 + v52 ZB disclosure
     return out
 
 
@@ -2193,6 +2315,220 @@ def _track_ac_scenarios() -> list[dict]:
     return out
 
 
+def _v52_derive_d1_from_h1(h1):
+    """v52 ZB feature-path d1 derivation (86400s UTC left-closed bucket,
+    IDENTICAL aggregation rule to the loader h4-from-h1 precedent; the
+    prereg-declared h1->d1 resample semantics). None in => None out."""
+    if h1 is None or h1.get("n", 0) == 0:
+        return None
+    agg = {}
+    for i in range(h1["n"]):
+        b = int(h1["ts"][i]) // 86400 * 86400
+        e = agg.get(b)
+        o_, h_, l_, c_, v_ = (float(h1["o"][i]), float(h1["h"][i]),
+                              float(h1["l"][i]), float(h1["c"][i]), float(h1["v"][i]))
+        if e is None:
+            agg[b] = [o_, h_, l_, c_, v_]
+        else:
+            e[1] = max(e[1], h_); e[2] = min(e[2], l_); e[3] = c_; e[4] += v_
+    items = sorted(agg.items())
+    ts = np.array([b for b, _ in items], dtype=np.int64)
+    arr = np.array([v for _, v in items], dtype=np.float64)
+    return {"ts": ts, "o": arr[:, 0], "h": arr[:, 1], "l": arr[:, 2], "c": arr[:, 3],
+            "v": np.maximum(arr[:, 4], 0.0), "n": int(len(ts)),
+            "symbol": h1.get("symbol"), "tf": "d1", "derived_from": "h1_resample"}
+
+
+def _v52_gap_ok(s, lookback, dur):
+    """v52 ZB fail-closed continuity guard: the newest <lookback> bars must
+    contain no inter-bar gap > 3*dur. FX/metals stores end 2025-12-31
+    device-side; windows spanning the 2026 gap would be semantically invalid.
+    False => feature series treated as unavailable (entry dropped, disclosed)."""
+    if s is None or s.get("n", 0) < 2:
+        return False
+    ts = s["ts"][-min(lookback, s["n"]):]
+    if len(ts) < 2:
+        return False
+    return bool((np.diff(ts) <= 3 * dur).all())
+
+
+def _track_as_feature(sym):
+    """v52 ZB0: cached feature series for Track AS filters (h1/h4/d1 of the
+    base + XAU/XAG context), each fail-closed gap-guarded; d1 falls back to
+    the h1-resample derivation when no d1 store exists (crypto)."""
+    key = "as_%s" % sym
+    if key not in _TRACK_AS_SERIES_CACHE:
+        h1 = load_forward_series(sym, "h1", 0, 2000)
+        if not _v52_gap_ok(h1, 320, 3600):
+            h1 = None
+        h4 = load_forward_series(sym, "h4", 0, 2000)
+        if not _v52_gap_ok(h4, 140, 14400):
+            h4 = None
+        d1 = load_forward_series(sym, "d1", 0, 2000)
+        if d1 is None:
+            d1 = _v52_derive_d1_from_h1(h1)
+        if not _v52_gap_ok(d1, 70, 86400):
+            d1 = None
+        xau = load_forward_series("XAUUSD", "h1", 0, 2000)
+        if not _v52_gap_ok(xau, 320, 3600):
+            xau = None
+        xag = load_forward_series("XAGUSD", "h1", 0, 2000)
+        if not _v52_gap_ok(xag, 320, 3600):
+            xag = None
+        xau_d1 = load_forward_series("XAUUSD", "d1", 0, 2000)
+        if xau_d1 is None:
+            xau_d1 = _v52_derive_d1_from_h1(xau)
+        if not _v52_gap_ok(xau_d1, 70, 86400):
+            xau_d1 = None
+        xag_d1 = load_forward_series("XAGUSD", "d1", 0, 2000)
+        if xag_d1 is None:
+            xag_d1 = _v52_derive_d1_from_h1(xag)
+        if not _v52_gap_ok(xag_d1, 70, 86400):
+            xag_d1 = None
+        for _s in (h1, h4, d1, xau, xag, xau_d1, xag_d1):
+            if _s is not None and _s.get("n", 0) >= 30:
+                _s["_ind"] = vb.indicators(_s)
+                cc.ensure_x(_s)
+        _TRACK_AS_SERIES_CACHE[key] = (h1, h4, d1, xau, xag, xau_d1, xag_d1)
+    return _TRACK_AS_SERIES_CACHE[key]
+
+
+def _track_as_keep(cell: dict, sym: str, ts: int, side: int):
+    """v52 ZB0 FROZEN entry-side filter: v51_families_q.fam_cond — the
+    IDENTICAL implementation the miner ran (parity by construction).
+    None = feature unavailable -> entry DROPPED (fail-closed, disclosed)."""
+    h1, h4, d1, xau, xag, xau_d1, xag_d1 = _track_as_feature(sym)
+    return ffq.fam_cond(cell["tag"], cell["k"], ts, side, h1, h4, d1,
+                        xau, xag, xau_d1, xag_d1)
+
+
+def _track_at_feature(sym):
+    """v52 ZB1: cached h1 series for Track AT vol_state (XAGUSD)."""
+    key = "at_%s" % sym
+    if key not in _TRACK_AT_SERIES_CACHE:
+        s = load_forward_series(sym, "h1", 0, 2000)
+        if not _v52_gap_ok(s, 320, 3600):
+            s = None
+        if s is not None and s.get("n", 0) >= 30:
+            s["_ind"] = vb.indicators(s)
+            cc.ensure_x(s)
+        _TRACK_AT_SERIES_CACHE[key] = s
+    return _TRACK_AT_SERIES_CACHE[key]
+
+
+def _track_at_keep(cell: dict, sym: str, ts: int, side: int):
+    """v52 ZB1 FROZEN entry-side filter: v51_regime_rvol.vol_state — WH1
+    semantics verbatim (vol tercile x 2h freshness); keep iff state AND
+    freshness match the frozen cell. None pair = unavailable -> dropped."""
+    s = _track_at_feature(sym)
+    st, fr = rvol.vol_state(s, ts)
+    if st is None:
+        return None
+    return bool(st == cell["state"] and fr == cell["fresh"])
+
+
+def _track_au_feature(sym: str, ts: int):
+    """v52 ZB2: meta-label feature vector (runner order VERBATIM:
+    [vol_pct_rank, adx14, rsi14, sin, cos, d1_close>=ema20_mean20])."""
+    key = "au_%s" % sym
+    if key not in _TRACK_AU_SERIES_CACHE:
+        h1 = load_forward_series(sym, "h1", 0, 2000)
+        if not _v52_gap_ok(h1, 320, 3600):
+            h1 = None
+        if h1 is not None and h1.get("n", 0) >= 30:
+            h1["_ind"] = vb.indicators(h1)
+            cc.ensure_x(h1)
+        d1 = load_forward_series(sym, "d1", 0, 2000)
+        if d1 is None:
+            d1 = _v52_derive_d1_from_h1(h1)
+        if not _v52_gap_ok(d1, 70, 86400):
+            d1 = None
+        _TRACK_AU_SERIES_CACHE[key] = (h1, d1)
+    h1, d1 = _TRACK_AU_SERIES_CACHE[key]
+    if h1 is None or d1 is None:
+        return None
+    j = cc.fidx_bisect(h1["ts"], ts, cc.DUR["h1"])
+    if j < 30:
+        return None
+    jd = int(np.searchsorted(d1["ts"], ts, side="right")) - 1
+    if jd < 20:
+        return None
+    hr = (int(ts) // 3600) % 24
+    f1 = float(h1["_ind"]["vol_pct_rank"][j])
+    f2 = float(h1["_ind"]["adx14"][j])
+    f3 = float(h1["_ind"]["rsi14"][j])
+    if not (np.isfinite(f1) and np.isfinite(f2) and np.isfinite(f3)):
+        return None
+    f6 = 1.0 if float(d1["c"][jd]) >= float(np.mean(d1["c"][max(0, jd - 19): jd + 1])) else 0.0
+    return [f1, f2, f3, float(np.sin(2 * np.pi * hr / 24)),
+            float(np.cos(2 * np.pi * hr / 24)), f6]
+
+
+def _track_au_keep(cell: dict, sym: str, ts: int, side: int):
+    """v52 ZB2 FROZEN meta-label gate: z = bias + w.f (runner layout, bias
+    LAST), prob = sigmoid(z) (clip +-30), keep iff prob >= pinned threshold.
+    None features -> entry DROPPED (fail-closed, disclosed)."""
+    feats = _track_au_feature(sym, ts)
+    if feats is None:
+        return None
+    z = _TRACK_AU_W[-1] + sum(w * f for w, f in zip(_TRACK_AU_W[:-1], feats))
+    p = 1.0 / (1.0 + np.exp(-min(max(z, -30.0), 30.0)))
+    return bool(p >= float(cell["threshold"]))
+
+
+def _track_as_scenarios() -> list[dict]:
+    """v52 ZB0 BIND AS: registry base scenario copied VERBATIM with ONLY the
+    id changed (AD/AJ/AK/AO/AQ pattern). Missing base = cell SKIPPED and
+    logged verbatim (no fabrication)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_AS_IDS:
+        cell = TRACK_AS_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK AS base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
+def _track_at_scenarios() -> list[dict]:
+    """v52 ZB1 BIND AT: registry base copy pattern (2 XAGUSD m30 cells)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_AT_IDS:
+        cell = TRACK_AT_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK AT base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
+def _track_au_scenarios() -> list[dict]:
+    """v52 ZB2 BIND AU: registry base copy pattern (1 DOGEUSDT m15 cell)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_AU_IDS:
+        cell = TRACK_AU_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK AU base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
+
+
 def _track_ad_scenarios() -> list[dict]:
     """3N v39 IC: Track AD cells = registry base scenario copied VERBATIM with
     ONLY the id changed (Track V/Y/AA/AB/AC pattern); the FROZEN regime gate is
@@ -2354,7 +2690,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
                        "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_ag": [], "track_y": [], "track_t": [], "track_t2": [],
-                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": [], "track_ad": [], "track_aj": [], "track_ak": [], "track_ao": [], "track_aq": []}
+                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": [], "track_ad": [], "track_aj": [], "track_ak": [], "track_ao": [], "track_aq": [], "track_as": [], "track_at": [], "track_au": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     # v44 FA3 PRE-STAGED A-REJECT (owner words PRE-STAGE GATE EVENTS 2026-12-19,
@@ -2466,6 +2802,15 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_aq in _track_aq_scenarios():  # v50.1 XA1 AQ BIND (own forward_start; own counters)
         if scen_aq["id"] not in seen:
             scens.append(scen_aq); meta["track_aq"].append(scen_aq["id"]); seen.add(scen_aq["id"])
+    for scen_as in _track_as_scenarios():  # v52 ZB0 BIND AS (own forward_start; own counters)
+        if scen_as["id"] not in seen:
+            scens.append(scen_as); meta["track_as"].append(scen_as["id"]); seen.add(scen_as["id"])
+    for scen_at in _track_at_scenarios():  # v52 ZB1 BIND AT (own forward_start; own counters)
+        if scen_at["id"] not in seen:
+            scens.append(scen_at); meta["track_at"].append(scen_at["id"]); seen.add(scen_at["id"])
+    for scen_au in _track_au_scenarios():  # v52 ZB2 BIND AU (own forward_start; own counters)
+        if scen_au["id"] not in seen:
+            scens.append(scen_au); meta["track_au"].append(scen_au["id"]); seen.add(scen_au["id"])
     for scen_w in _track_w_scenarios():  # v313l IE3 (own forward_start; own counters)
         if scen_w["id"] not in seen:
             scens.append(scen_w); meta["track_w"].append(scen_w["id"]); seen.add(scen_w["id"])
@@ -2645,8 +2990,8 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / AJ %d / AK %d / AO %d / AQ %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, aj_bound=%s, ak_bound=%s, ao_bound=%s, aq_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / AJ %d / AK %d / AO %d / AQ %d / AS %d / AT %d / AU %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, aj_bound=%s, ak_bound=%s, ao_bound=%s, aq_bound=%s, as_bound=%s, at_bound=%s, au_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
@@ -2658,6 +3003,7 @@ def main() -> int:
            len(meta.get("track_ak", [])),
            len(meta.get("track_ao", [])),
            len(meta.get("track_aq", [])),
+           len(meta.get("track_as", [])), len(meta.get("track_at", [])), len(meta.get("track_au", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -2676,6 +3022,9 @@ def main() -> int:
            TRACK_AK_FORWARD_START_UTC or "UNBOUND",
            TRACK_AO_FORWARD_START_UTC or "UNBOUND",
            TRACK_AQ_FORWARD_START_UTC or "UNBOUND",
+           TRACK_AS_FORWARD_START_UTC or "UNBOUND",
+           TRACK_AT_FORWARD_START_UTC or "UNBOUND",
+           TRACK_AU_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     def _v52_rotate_cells() -> None:
@@ -2726,7 +3075,8 @@ def main() -> int:
              "track_z": [], "track_w": [], "track_v": [], "track_x": [],
              "track_ag": [], "track_y": [], "track_aa": [], "track_ab": [],
              "track_ac": [], "track_ad": [], "track_aj": [], "track_ak": [],
-             "track_ao": [], "track_aq": [], "track_t": [], "track_t2": [],
+             "track_ao": [], "track_aq": [], "track_as": [], "track_at": [],
+             "track_au": [], "track_t": [], "track_t2": [],
              "track_u2": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
@@ -2753,6 +3103,9 @@ def main() -> int:
     track_ak_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AK ledger, v49.1 WA0)
     track_ao_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AO ledger, v50.1 XA0)
     track_aq_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AQ ledger, v50.1 XA1)
+    track_as_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AS ledger, v52 ZB0)
+    track_at_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AT ledger, v52 ZB1)
+    track_au_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AU ledger, v52 ZB2)
     track_ad_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AD ledger, 3N v39 IC)
     track_t_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T ledger, v41.1 CA1)
     track_t2_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track T2 ledger, v43 EA1)
@@ -2766,7 +3119,8 @@ def main() -> int:
         # the global 600-bar warmup_context is m5-centric. Warmup-entry trades are
         # NEVER counted (AD-017 FORWARD FILTER below, engine verbatim).
         w_scen = max(warmup, TRACK_U2_WARMUP_MIN) if scen["id"] in TRACK_U2_IDS else warmup
-        s = load_forward_series(sym, tf, fwd_start, w_scen)
+        s = load_forward_series(sym, tf, fwd_start, w_scen,
+                                allow_derive_m15=scen["id"] in _V52_DERIVE_M15_IDS)
         row = {"scenario": scen["id"], "symbol": sym, "tf": tf,
                "family_id": scen["family_id"], "forward_bars": (s or {}).get("n_forward", 0)}
         if s is None:
@@ -3212,6 +3566,63 @@ def main() -> int:
             trades = kept
             aq_fwd_trades = len(trades)
             track_aq_fwd[scen["id"]] = aq_fwd_trades
+        as_bound_row = None
+        if scen["id"] in _TRACK_AS_IDS_SET:  # v52 ZB0: bound Track AS to OWN forward_start
+            if TRACK_AS_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                as_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_AS_FWD_START]
+                as_bound_row = True
+            as_raw_fwd = len(trades)
+            cell_as = TRACK_AS_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_as_keep(cell_as, scen["symbol"], t[0],
+                                   1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            as_fwd_trades = len(trades)
+            track_as_fwd[scen["id"]] = as_fwd_trades
+        at_bound_row = None
+        if scen["id"] in _TRACK_AT_IDS_SET:  # v52 ZB1: bound Track AT to OWN forward_start
+            if TRACK_AT_FWD_START is None:
+                trades = []  # UNBOUND
+                at_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_AT_FWD_START]
+                at_bound_row = True
+            at_raw_fwd = len(trades)
+            cell_at = TRACK_AT_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_at_keep(cell_at, scen["symbol"], t[0],
+                                   1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            at_fwd_trades = len(trades)
+            track_at_fwd[scen["id"]] = at_fwd_trades
+        au_bound_row = None
+        if scen["id"] in _TRACK_AU_IDS_SET:  # v52 ZB2: bound Track AU to OWN forward_start
+            if TRACK_AU_FWD_START is None:
+                trades = []  # UNBOUND
+                au_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_AU_FWD_START]
+                au_bound_row = True
+            au_raw_fwd = len(trades)
+            cell_au = TRACK_AU_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_au_keep(cell_au, scen["symbol"], t[0],
+                                   1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            au_fwd_trades = len(trades)
+            track_au_fwd[scen["id"]] = au_fwd_trades
         ad_bound_row = None
         if scen["id"] in _TRACK_AD_IDS_SET:  # 3N v39 IC: bound Track AD to OWN forward_start
             if TRACK_AD_FWD_START is None:
@@ -3464,6 +3875,24 @@ def main() -> int:
                                     % (cell_ad["state"], cell_ad["mode"], cell_ad["F"]))
             m["trades_forward_since_bind"] = ad_fwd_trades
             m["trades_forward_raw_pre_filter"] = ad_raw_fwd
+        if scen["id"] in TRACK_AS_IDS:
+            m["track_as_bound"] = as_bound_row
+            if TRACK_AS_FWD_START is not None:
+                m["track_as_forward_start_utc"] = TRACK_AS_FORWARD_START_UTC
+                m["trades_forward_since_bind"] = as_fwd_trades
+                m["trades_forward_raw_pre_filter"] = as_raw_fwd
+        if scen["id"] in TRACK_AT_IDS:
+            m["track_at_bound"] = at_bound_row
+            if TRACK_AT_FWD_START is not None:
+                m["track_at_forward_start_utc"] = TRACK_AT_FORWARD_START_UTC
+                m["trades_forward_since_bind"] = at_fwd_trades
+                m["trades_forward_raw_pre_filter"] = at_raw_fwd
+        if scen["id"] in TRACK_AU_IDS:
+            m["track_au_bound"] = au_bound_row
+            if TRACK_AU_FWD_START is not None:
+                m["track_au_forward_start_utc"] = TRACK_AU_FORWARD_START_UTC
+                m["trades_forward_since_bind"] = au_fwd_trades
+                m["trades_forward_raw_pre_filter"] = au_raw_fwd
         if scen["id"] in _TRACK_X_IDS_SET:
             m["track_x_bound"] = x_bound_row
             m["track_x_forward_start_utc"] = TRACK_X_FORWARD_START_UTC or None
@@ -3586,7 +4015,10 @@ def main() -> int:
                      "track_aj" if scen["id"] in TRACK_AJ_IDS else
                      "track_ak" if scen["id"] in TRACK_AK_IDS else
                      "track_ao" if scen["id"] in TRACK_AO_IDS else
-                     "track_aq" if scen["id"] in TRACK_AQ_IDS else "track_c")
+                     "track_aq" if scen["id"] in TRACK_AQ_IDS else
+                     "track_as" if scen["id"] in TRACK_AS_IDS else
+                     "track_at" if scen["id"] in TRACK_AT_IDS else
+                     "track_au" if scen["id"] in TRACK_AU_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -3861,6 +4293,26 @@ def main() -> int:
     out["track_ao_bound_utc"] = TRACK_AO_FORWARD_START_UTC or None
     out["track_aq_trades_forward"] = int(sum(track_aq_fwd.values()))
     out["track_aq_cells_forward"] = dict(track_aq_fwd)
+    out["track_as_trades_forward"] = int(sum(track_as_fwd.values()))
+    out["track_as_cells_forward"] = dict(track_as_fwd)
+    out["track_at_trades_forward"] = int(sum(track_at_fwd.values()))
+    out["track_at_cells_forward"] = dict(track_at_fwd)
+    out["track_au_trades_forward"] = int(sum(track_au_fwd.values()))
+    out["track_au_cells_forward"] = dict(track_au_fwd)
+    out["track_as_note"] = ("Track AS cells (v52 ZB0 BIND AS, owner word, R158 accrual-only): 18 BH-FDR "
+                            "survivors of the v51.1 YF2 B-series mining (spec sha16 c8939121535e2e80; shared "
+                            "v51_families_q.fam_cond parity by construction); promotion still forward-gated "
+                            "R142/R145; crypto h1 = bnv context + m1 tail, h4/d1 h1-resample derived; FX/metals "
+                            "cells fail-closed zero-accrual until the 2026 store gap is repaired (owner fork); "
+                            "never summed with historical 8,125,655")
+    out["track_at_note"] = ("Track AT cells (v52 ZB1 BIND AT, owner word, R158 accrual-only): 2 BH survivors of "
+                            "the VE2 closure re-run (spec sha16 e9ce7255136a4c21; WH1 computability-zero amendment "
+                            "disclosed in the spec); v51_regime_rvol.vol_state parity by construction; promotion "
+                            "still forward-gated R142/R145; never summed with historical 8,125,655")
+    out["track_au_note"] = ("Track AU cell (v52 ZB2 BIND AU, owner word, R158 accrual-only): meta_label_lr_v51 "
+                            "pinned weights (spec sha16 2ecb5b40d776eafe; purged-CV AUC 0.6470 gate PASS; IN-SAMPLE "
+                            "fit disclosed in spec); runner feature order VERBATIM; promotion still forward-gated "
+                            "R142/R145; never summed with historical 8,125,655")
     out["track_aq_bound_utc"] = TRACK_AQ_FORWARD_START_UTC or None
     out["track_aq_note"] = ("Track AQ cell (v49.1 WH5 STAGING + v50.1 XA1 BIND, owner word "
                            "BIND AQ; prereg docs/preregistration/v49_wh5_seasonality_prereg.json "
