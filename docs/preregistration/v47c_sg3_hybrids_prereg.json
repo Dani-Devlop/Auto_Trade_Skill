@@ -1,0 +1,54 @@
+{
+ "schema": "v47c_sg3_hybrids_prereg",
+ "phase": "PHASE 4C (v47.1) SG3 STRATEGY COMBINATION/HYBRIDIZATION (R168): 8 message-mandated hybrid families (Turtle+regime / MA-Crossover+microstructure / RSI-Divergence+seasonality / MACD+cross-asset / BB+volatility-regime / VWAP+liquidity / ATR-Breakout+event / Momentum+carry) implemented as FROZEN predicate overlays on the CANONICAL variant of each source book strategy (canonical variant PRE-DECLARED HERE \u2014 no post-hoc choice), mined on the 10 cost-model-covered crypto h1 bases with the SAME frozen gates + BH-FDR + OOS. Enqueue ONLY gate-passers (staging spec, no bind without owner word). Honest zero if none pass.",
+ "generated_utc": "2026-12-25T00:20:00Z",
+ "n_declared": 320,
+ "n_arithmetic": "8 hybrids x 4 ks x 10 crypto h1 bases = 320 (HYF VWAP+liquidity volume-required: crypto only, all 10 bases have real volume).",
+ "canonical_source_variants": {
+  "HYA": "BKA-s1 (Turtle System 1, Faith ch5-6)",
+  "HYB": "BKD-x20_50 (MA cross, Murphy)",
+  "HYC": "BKE-div5 (RSI divergence, Wilder)",
+  "HYD": "BKF-macd_std (MACD, Appel)",
+  "HYE": "BKG-bb2 (BB mean-rev, Bollinger)",
+  "HYF": "BKI-vwap_day (institutional VWAP)",
+  "HYH": "BKJ-ab15 (ATR breakout, Wilder)",
+  "HYI": "BKK-mom6 (momentum, Jegadeesh/Titman)"
+ },
+ "carry_disclosure": "HYI 'carry' = PROXY: own 24h return minus XAUUSD 24h return (cross-asset differential). TRUE carry (funding/interest differential) NOT computable from sandbox stores for FX pairs; crypto funding exists in cost feed but per-entry funding at ENTRY time is not a standalone carry signal; proxy declared VERBATIM BEFORE run (no post-hoc substitution).",
+ "predicates": "scripts/v47c_families_hy.py fam_cond (frozen HY-series; thresholds absolute, declared in module)",
+ "predicates_module_sha16": "f62550afa443f375",
+ "gates_tuple": [
+  50,
+  1.5,
+  1.2,
+  15,
+  1.5,
+  0.05,
+  0.05,
+  1234
+ ],
+ "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234; BH-FDR alpha 0.05 across ALL 320 variants of THIS battery; shuffle seed 1234; OOS = last 25% by entry time",
+ "bases": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "BNBUSDT",
+  "XRPUSDT",
+  "ADAUSDT",
+  "DOGEUSDT",
+  "LINKUSDT",
+  "AVAXUSDT",
+  "DOTUSDT"
+ ],
+ "baseline_leg": "identical to SG1 prereg amendment_1 (registry-exact (symbol,h1) base rows via corrected_bias_rows first-sid-by-id; declared daily-hold fallback)",
+ "survivor_protocol": "PASS_BH_FDR => Track GE staging spec (data/preregistration/trackge_cells_v47c.json) ENQUEUE ONLY; binding requires owner word (lesson-26); forward-accrual-only if ever bound; counters monotonic; never summed with historical 8,125,655",
+ "honesty": {
+  "no_gate_re_shop": true,
+  "prereg_before_run": true,
+  "sandbox_side_only": true,
+  "no_counters_touched_in_runner": true,
+  "device_compute_forbidden": "R101/R143"
+ },
+ "seed": 20261225,
+ "commit_before_run": true
+}
