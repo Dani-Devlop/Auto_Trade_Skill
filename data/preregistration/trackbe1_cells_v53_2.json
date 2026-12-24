@@ -1,0 +1,70 @@
+{
+ "schema": "trackbe1_cells_v53_2",
+ "phase": "PHASE 4A-RESUME+PREDEMO (v53.2) BE1 STAGING (owner word RESEARCH; R154): 3 BH-FDR survivors of the E-series mining round-3 N=1024 (prereg sha16 7299a1db3f1afdb8 committed 85118dc BEFORE run; AF1-r2 target was zero-overflow of the queue; 3 survivors => ENQUEUED INERT, composition UNCHANGED at 338)",
+ "generated_utc": "2026-12-24T16:03:20Z",
+ "source_results": "data/battery/v53_be1_mining_runs.json",
+ "prereg": "docs/preregistration/v53_be1_mining_prereg.json",
+ "prereg_sha16": "7299a1db3f1afdb8",
+ "n_declared": 1024,
+ "gate_passers": 8,
+ "n_survivors": 3,
+ "ord_rule": "runner enumeration order (bases x tags x ks) filtered to BH-FDR survivors - fully mechanical",
+ "predicates": "scripts/v51_families_q.py fam_cond SHARED module (frozen, parity by construction)",
+ "bind_state": "INERT_UNBOUND (R158 accrual-only semantics; NO bind without owner word; promotion forward-gated; SPA registered SERIES-PENDING per R158 treatment of bound-before-SPA tracks; NOT in executor composition; counters untouched)",
+ "caveats": [
+  "BACKTEST survivors: walk-forward OOS rows of historical store, NOT fresh OOS (disclosed)",
+  "entry-side only (R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED at live cross",
+  "mine_id keeps the generator's verbatim 'V10-V10-' duplication format (same as CS spec; cosmetic, disclosed)",
+  "never summed with historical 8,125,655"
+ ],
+ "cells": [
+  {
+   "id": "TRACKBE1-001",
+   "mine_id": "EBLd1rng_ext-V10-V10-000153",
+   "base_sid": "V10-000153",
+   "symbol": "JPXJPY",
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "filt_oos": {
+    "n": 251,
+    "wr": 0.3785,
+    "pf": 1.6867,
+    "exp_R": 0.4527,
+    "dd_pct_at_rung": 3.93
+   },
+   "p_t": 0.000109
+  },
+  {
+   "id": "TRACKBE1-002",
+   "mine_id": "EBLd1rng_wide-V10-V10-000166",
+   "base_sid": "V10-000166",
+   "symbol": "CHFJPY",
+   "tag": "BL",
+   "k": "d1rng_wide",
+   "filt_oos": {
+    "n": 109,
+    "wr": 0.4404,
+    "pf": 2.1565,
+    "exp_R": 0.6911,
+    "dd_pct_at_rung": 2.14
+   },
+   "p_t": 0.000137
+  },
+  {
+   "id": "TRACKBE1-003",
+   "mine_id": "EBLd1rng_wide-V10-V10-000172",
+   "base_sid": "V10-000172",
+   "symbol": "NZDUSD",
+   "tag": "BL",
+   "k": "d1rng_wide",
+   "filt_oos": {
+    "n": 78,
+    "wr": 0.5769,
+    "pf": 3.065,
+    "exp_R": 1.0775,
+    "dd_pct_at_rung": 1.55
+   },
+   "p_t": 1e-06
+  }
+ ]
+}
