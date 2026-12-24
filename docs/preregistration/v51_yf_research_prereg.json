@@ -2,7 +2,7 @@
  "schema": "v51.1-YF-research-prereg",
  "commit_before_run": true,
  "phase": "PHASE 3Y-FULL (v51.1) YF RESEARCH EXPANSION (owner word RESEARCH EXPANSION; R154)",
- "generated_utc": "2026-12-24T00:11:06Z",
+ "generated_utc": "2026-12-24T00:18:55Z",
  "gates": {
   "note": "VERBATIM frozen gate set (v36/v39 identity asserted; NO re-shop R10/R113)",
   "filt_n_min": 50,
@@ -64,7 +64,7 @@
     "V10-000781",
     "V10-000119"
    ],
-   "families_module": "scripts/v51_families_q.py (16 NEW Q-series tags QA..QP; tag-collision proof vs ALL prior preregs in runner)",
+   "families_module": "scripts/v51_families_q.py (16 NEW B-series tags BA..BP; tag-collision proof vs ALL 228 prior tags in BOTH prereg dirs; v1 QA..QP ABORTED PRE-RUN zero data \u2014 WH2 v1 precedent)",
    "ks_per_family": 4
   },
   "yf3_er_regime": {

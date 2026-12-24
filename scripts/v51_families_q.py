@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""v51.1 YF2 — 16 NEW mining families, Q-series (QA..QP), zero tag overlap
+"""v51.1 YF2 — 16 NEW mining families, Q-series (BA..BP), zero tag overlap
 with ALL prior prereg tags (collision-proofed mechanically in the runner; the
 prefix Q chosen after a mechanical scan of docs/preregistration + data/
-preregistration found no exact 'QA'..'QP' tag strings). Constructions
+preregistration found no exact 'BA'..'BP' tag strings). Constructions
 arithmetically DISTINCT from every prior family set (J v471, K v48, O v49.1,
 T/U 3M, R/S v46, W/V/X/Y v45, P/Q v33, N-series micro):
-  QA d1 candle direction buckets          (d1 open->close dir; OA was ema-distance)
-  QB upper-shadow dominance buckets       (UB was lower wick; upper anatomy new)
-  QC 5-bar micro-range position           (intra 5-bar range position; OO was d1-high)
-  QD h1 ema20/ema50 distance in ATR units (own-TF fast-vs-mid; OA d1-ema20; KE %B)
-  QE 48h return tercile                   (2-day return rank; OH 8-bar)
-  QF expansion-bar count (12 bars, range>1.5*ATR) (count anatomy; OC single-bar)
-  QG UTC quadrant x dow-class             (4 quadrants x weekday/weekend; OI session vol)
-  QH bars since 20-bar-high break         (break age; OL was d1 cross age)
-  QI 72h mean-price deviation buckets     (3-day anchor; OB 24h)
-  QJ h4 rsi14 tercile                     (h4 rsi LEVEL; ON rsi slope own-TF)
-  QK 6-bar midpoint slope sign            (high-low midpoint drift; no prior slope-of-midpoint)
-  QL d1 range tercile                     (d1 range LEVEL anatomy; OE own-bar range pct)
-  QM closes-beyond-ema50 streak           (streak vs MA; OD raw close streak)
-  QN h1-close vs h4-close gap buckets     (cross-TF gap size; OK prior-close gap)
-  QO outside-bar count last 8             (engulfing/outside frequency; no prior)
-  QP d1 atr14/close ratio tercile         (vol-of-price level; OG atr slope; OM own atr)
+  BA d1 candle direction buckets          (d1 open->close dir; OA was ema-distance)
+  BB upper-shadow dominance buckets       (UB was lower wick; upper anatomy new)
+  BC 5-bar micro-range position           (intra 5-bar range position; OO was d1-high)
+  BD h1 ema20/ema50 distance in ATR units (own-TF fast-vs-mid; OA d1-ema20; KE %B)
+  BE 48h return tercile                   (2-day return rank; OH 8-bar)
+  BF expansion-bar count (12 bars, range>1.5*ATR) (count anatomy; OC single-bar)
+  BG UTC quadrant x dow-class             (4 quadrants x weekday/weekend; OI session vol)
+  BH bars since 20-bar-high break         (break age; OL was d1 cross age)
+  BI 72h mean-price deviation buckets     (3-day anchor; OB 24h)
+  BJ h4 rsi14 tercile                     (h4 rsi LEVEL; ON rsi slope own-TF)
+  BK 6-bar midpoint slope sign            (high-low midpoint drift; no prior slope-of-midpoint)
+  BL d1 range tercile                     (d1 range LEVEL anatomy; OE own-bar range pct)
+  BM closes-beyond-ema50 streak           (streak vs MA; OD raw close streak)
+  BN h1-close vs h4-close gap buckets     (cross-TF gap size; OK prior-close gap)
+  BO outside-bar count last 8             (engulfing/outside frequency; no prior)
+  BP d1 atr14/close ratio tercile         (vol-of-price level; OG atr slope; OM own atr)
 None = feature unavailable -> row dropped (fail-closed). Side-agnostic.
 Volume-free (metals volume ABSENT, R45 scope fact carried). No funding, no
 OBI/taker in THIS module (YF4 handles funding separately with its own module).
@@ -32,25 +32,25 @@ import numpy as np
 from v33_conventions import DUR, fidx_bisect  # frozen C1 helpers
 
 EPS = 1e-12
-TAGS = ("QA QB QC QD QE QF QG QH QI QJ QK QL QM QN QO QP").split()
+TAGS = ("BA BB BC BD BE BF BG BH BI BJ BK BL BM BN BO BP").split()
 
 TAG2KS = {
-    "QA": ("d1_red", "d1_flat", "d1_green", "d1_streak"),
-    "QB": ("ush_small", "ush_mid", "ush_big", "ush_dom"),
-    "QC": ("p5_lo", "p5_mid", "p5_hi", "p5_edge"),
-    "QD": ("fd_near", "fd_mid", "fd_far", "fd_ext"),
-    "QE": ("r48_lo", "r48_mid", "r48_hi", "r48_ext"),
-    "QF": ("exp_0", "exp_few", "exp_some", "exp_many"),
-    "QG": ("q_asia_wd", "q_eur_wd", "q_us_wd", "q_pac_wd"),
-    "QH": ("brk_fresh", "brk_young", "brk_mid", "brk_old"),
-    "QI": ("m72_lo", "m72_mid", "m72_hi", "m72_ext"),
-    "QJ": ("h4rsi_lo", "h4rsi_mid", "h4rsi_hi", "h4rsi_ext"),
-    "QK": ("mslope_dn", "mslope_flat", "mslope_up", "mslope_none"),
-    "QL": ("d1rng_narrow", "d1rng_norm", "d1rng_wide", "d1rng_ext"),
-    "QM": ("mstreak_0", "mstreak_lo", "mstreak_mid", "mstreak_hi"),
-    "QN": ("xgap_dn", "xgap_near", "xgap_up", "xgap_big"),
-    "QO": ("out_0", "out_few", "out_some", "out_many"),
-    "QP": ("vr_lo", "vr_mid", "vr_hi", "vr_ext"),
+    "BA": ("d1_red", "d1_flat", "d1_green", "d1_streak"),
+    "BB": ("ush_small", "ush_mid", "ush_big", "ush_dom"),
+    "BC": ("p5_lo", "p5_mid", "p5_hi", "p5_edge"),
+    "BD": ("fd_near", "fd_mid", "fd_far", "fd_ext"),
+    "BE": ("r48_lo", "r48_mid", "r48_hi", "r48_ext"),
+    "BF": ("exp_0", "exp_few", "exp_some", "exp_many"),
+    "BG": ("q_asia_wd", "q_eur_wd", "q_us_wd", "q_pac_wd"),
+    "BH": ("brk_fresh", "brk_young", "brk_mid", "brk_old"),
+    "BI": ("m72_lo", "m72_mid", "m72_hi", "m72_ext"),
+    "BJ": ("h4rsi_lo", "h4rsi_mid", "h4rsi_hi", "h4rsi_ext"),
+    "BK": ("mslope_dn", "mslope_flat", "mslope_up", "mslope_none"),
+    "BL": ("d1rng_narrow", "d1rng_norm", "d1rng_wide", "d1rng_ext"),
+    "BM": ("mstreak_0", "mstreak_lo", "mstreak_mid", "mstreak_hi"),
+    "BN": ("xgap_dn", "xgap_near", "xgap_up", "xgap_big"),
+    "BO": ("out_0", "out_few", "out_some", "out_many"),
+    "BP": ("vr_lo", "vr_mid", "vr_hi", "vr_ext"),
 }
 
 _KCACHE: dict = {}
@@ -102,7 +102,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
     hi = np.asarray(h1["h"], dtype=float)
     lo = np.asarray(h1["l"], dtype=float)
 
-    if tag == "QA":
+    if tag == "BA":
         jd = int(np.searchsorted(d1["ts"], ts, side="right")) - 1
         if jd < 1:
             return None
@@ -122,7 +122,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
             return cur_up != prev_up
         return None
 
-    if tag == "QB":
+    if tag == "BB":
         rng = hi[j] - lo[j]
         if rng <= EPS:
             return None
@@ -131,7 +131,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool(ratio >= {"ush_small": 0.0, "ush_mid": 0.25, "ush_big": 0.45, "ush_dom": 0.65}[k]
                     and ratio < {"ush_small": 0.25, "ush_mid": 0.45, "ush_big": 0.65, "ush_dom": 1.1}[k])
 
-    if tag == "QC":
+    if tag == "BC":
         lo5 = lo[max(0, j - 4): j + 1].min()
         hi5 = hi[max(0, j - 4): j + 1].max()
         rng5 = hi5 - lo5
@@ -141,7 +141,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"p5_lo": p < 0.33, "p5_mid": 0.33 <= p < 0.66,
                      "p5_hi": 0.66 <= p < 0.95, "p5_edge": p >= 0.95}[k])
 
-    if tag == "QD":
+    if tag == "BD":
         f8 = _ind(h1, "ema20", j)
         f21 = _ind(h1, "ema50", j)
         if f8 is None or f21 is None:
@@ -153,7 +153,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"fd_near": d < 0.25, "fd_mid": 0.25 <= d < 0.75,
                      "fd_far": 0.75 <= d < 1.5, "fd_ext": d >= 1.5}[k])
 
-    if tag == "QE":
+    if tag == "BE":
         if j < 48:
             return None
         r = (c[j] / c[j - 48] - 1.0) * 100.0
@@ -167,7 +167,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"r48_lo": pct < 0.33, "r48_mid": 0.33 <= pct < 0.66,
                      "r48_hi": 0.66 <= pct < 0.95, "r48_ext": pct >= 0.95}[k])
 
-    if tag == "QF":
+    if tag == "BF":
         a = _ind(h1, "atr", j)
         if a is None or a <= EPS:
             return None
@@ -177,7 +177,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"exp_0": cnt == 0, "exp_few": 1 <= cnt <= 2,
                      "exp_some": 3 <= cnt <= 5, "exp_many": cnt >= 6}[k])
 
-    if tag == "QG":
+    if tag == "BG":
         hr = (ts // 3600) % 24
         dow = __import__("time").gmtime(ts).tm_wday
         if dow >= 5:
@@ -186,7 +186,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
             ("q_us_wd" if hr < 18 else "q_pac_wd"))
         return k == q
 
-    if tag == "QH":
+    if tag == "BH":
         lo20 = hi[max(0, j - 20): j]  # PRIOR 20 bars (exclude current)
         if len(lo20) < 20:
             return None
@@ -209,7 +209,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"brk_fresh": since <= 2, "brk_young": 3 <= since <= 10,
                      "brk_mid": 11 <= since <= 40, "brk_old": since > 40}[k])
 
-    if tag == "QI":
+    if tag == "BI":
         m72 = _roll_mean(c, 72, j)
         if m72 is None:
             return None
@@ -220,7 +220,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"m72_lo": dev < -1.0, "m72_mid": -1.0 <= dev < 1.0,
                      "m72_hi": 1.0 <= dev < 2.5, "m72_ext": dev >= 2.5}[k])
 
-    if tag == "QJ":
+    if tag == "BJ":
         if h4 is None or h4.get("n", 0) < 30:
             return None
         j4 = fidx_bisect(h4["ts"], ts, DUR["h4"])
@@ -237,7 +237,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"h4rsi_lo": pct < 0.33, "h4rsi_mid": 0.33 <= pct < 0.66,
                      "h4rsi_hi": 0.66 <= pct < 0.95, "h4rsi_ext": pct >= 0.95}[k])
 
-    if tag == "QK":
+    if tag == "BK":
         if j < 6:
             return None
         mid = (hi + lo) / 2.0
@@ -249,7 +249,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"mslope_dn": z < -0.5, "mslope_flat": -0.5 <= z <= 0.5,
                      "mslope_up": z > 0.5, "mslope_none": False}[k])
 
-    if tag == "QL":
+    if tag == "BL":
         jd = int(np.searchsorted(d1["ts"], ts, side="right")) - 1
         if jd < 200:
             return None
@@ -261,7 +261,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"d1rng_narrow": pct < 0.33, "d1rng_norm": 0.33 <= pct < 0.66,
                      "d1rng_wide": 0.66 <= pct < 0.95, "d1rng_ext": pct >= 0.95}[k])
 
-    if tag == "QM":
+    if tag == "BM":
         f21 = _ind(h1, "ema50", j)
         if f21 is None:
             return None
@@ -277,7 +277,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"mstreak_0": cnt == 0, "mstreak_lo": 1 <= cnt <= 2,
                      "mstreak_mid": 3 <= cnt <= 5, "mstreak_hi": cnt >= 6}[k])
 
-    if tag == "QN":
+    if tag == "BN":
         if h4 is None or h4.get("n", 0) < 30:
             return None
         j4 = fidx_bisect(h4["ts"], ts, DUR["h4"])
@@ -290,7 +290,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"xgap_dn": gap < -0.5, "xgap_near": -0.5 <= gap <= 0.5,
                      "xgap_up": 0.5 < gap <= 1.5, "xgap_big": gap > 1.5}[k])
 
-    if tag == "QO":
+    if tag == "BO":
         lo8 = max(0, j - 7)
         cnt = 0
         for i in range(lo8, j + 1):
@@ -301,7 +301,7 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return bool({"out_0": cnt == 0, "out_few": 1 <= cnt <= 2,
                      "out_some": 3 <= cnt <= 4, "out_many": cnt >= 5}[k])
 
-    if tag == "QP":
+    if tag == "BP":
         jd = int(np.searchsorted(d1["ts"], ts, side="right")) - 1
         if jd < 30:
             return None
