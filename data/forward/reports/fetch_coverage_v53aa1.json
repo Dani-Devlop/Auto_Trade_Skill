@@ -1,0 +1,415 @@
+{
+ "generated_utc": "2026-12-24T15:00:39Z",
+ "symbols": {
+  "bnc_AAVEUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_ADAUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_APTUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_AVAXUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_BCHUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_BNBUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_BTCUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_DOGEUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_DOTUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_ETHUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_LINKUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_LTCUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_NEARUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_PEPEUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_SOLUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_SUIUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_TRXUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_UNIUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "bnc_XRPUSDT_m1": {
+   "files": 13,
+   "first_utc": "2026-12-12T16:54Z",
+   "last_utc": "2026-12-24T14:57Z",
+   "span_days": 11.92,
+   "staleness_h": 0.06
+  },
+  "yah_AUDJPY_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:28Z",
+   "span_days": 10.6,
+   "staleness_h": 0.54
+  },
+  "yah_AUDJPY_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_AUDJPY_m15": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.6,
+   "staleness_h": 0.51
+  },
+  "yah_AUDJPY_m5": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:50Z",
+   "span_days": 10.62,
+   "staleness_h": 0.18
+  },
+  "yah_CADJPY_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:28Z",
+   "span_days": 10.6,
+   "staleness_h": 0.53
+  },
+  "yah_CADJPY_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_CADJPY_m15": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.6,
+   "staleness_h": 0.51
+  },
+  "yah_CHFJPY_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T05:28Z",
+   "span_days": 10.23,
+   "staleness_h": 9.53
+  },
+  "yah_CHFJPY_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_CHFJPY_m15": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.6,
+   "staleness_h": 0.51
+  },
+  "yah_CHFJPY_m5": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:50Z",
+   "span_days": 10.62,
+   "staleness_h": 0.18
+  },
+  "yah_EURJPY_m5": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:50Z",
+   "span_days": 10.62,
+   "staleness_h": 0.18
+  },
+  "yah_EURUSD_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_GBPCHF_m5": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:50Z",
+   "span_days": 10.62,
+   "staleness_h": 0.18
+  },
+  "yah_GBPJPY_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:28Z",
+   "span_days": 10.6,
+   "staleness_h": 0.53
+  },
+  "yah_GBPJPY_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_GBPJPY_m15": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.6,
+   "staleness_h": 0.51
+  },
+  "yah_JPXJPY_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T06:45Z",
+   "span_days": 10.28,
+   "staleness_h": 8.26
+  },
+  "yah_JPXJPY_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T06:00Z",
+   "span_days": 10.25,
+   "staleness_h": 9.01
+  },
+  "yah_JPXJPY_m15": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T06:30Z",
+   "span_days": 10.27,
+   "staleness_h": 8.51
+  },
+  "yah_SPXUSD_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T05:00Z",
+   "last_utc": "2026-12-24T14:18Z",
+   "span_days": 10.39,
+   "staleness_h": 0.7
+  },
+  "yah_SPXUSD_h1": {
+   "files": 11,
+   "first_utc": "2026-12-13T23:00Z",
+   "last_utc": "2026-12-24T04:00Z",
+   "span_days": 10.21,
+   "staleness_h": 11.01
+  },
+  "yah_SPXUSD_m15": {
+   "files": 11,
+   "first_utc": "2026-12-13T23:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.65,
+   "staleness_h": 0.51
+  },
+  "yah_USDCAD_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:28Z",
+   "span_days": 10.6,
+   "staleness_h": 0.53
+  },
+  "yah_USDCAD_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_USDCHF_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:28Z",
+   "span_days": 10.6,
+   "staleness_h": 0.53
+  },
+  "yah_USDCHF_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_USDCHF_m15": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.6,
+   "staleness_h": 0.51
+  },
+  "yah_USDJPY_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:28Z",
+   "span_days": 10.6,
+   "staleness_h": 0.53
+  },
+  "yah_USDJPY_h1": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T13:00Z",
+   "span_days": 10.54,
+   "staleness_h": 2.01
+  },
+  "yah_USDJPY_m15": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.6,
+   "staleness_h": 0.51
+  },
+  "yah_USDJPY_m5": {
+   "files": 9,
+   "first_utc": "2026-12-14T00:00Z",
+   "last_utc": "2026-12-24T14:50Z",
+   "span_days": 10.62,
+   "staleness_h": 0.18
+  },
+  "yah_XAGUSD_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T05:00Z",
+   "last_utc": "2026-12-24T05:17Z",
+   "span_days": 10.01,
+   "staleness_h": 9.71
+  },
+  "yah_XAGUSD_h1": {
+   "files": 11,
+   "first_utc": "2026-12-13T23:00Z",
+   "last_utc": "2026-12-24T04:00Z",
+   "span_days": 10.21,
+   "staleness_h": 11.01
+  },
+  "yah_XAGUSD_m15": {
+   "files": 11,
+   "first_utc": "2026-12-13T23:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.65,
+   "staleness_h": 0.51
+  },
+  "yah_XAUUSD_d1": {
+   "files": 9,
+   "first_utc": "2026-12-14T05:00Z",
+   "last_utc": "2026-12-24T05:18Z",
+   "span_days": 10.01,
+   "staleness_h": 9.7
+  },
+  "yah_XAUUSD_h1": {
+   "files": 11,
+   "first_utc": "2026-12-13T23:00Z",
+   "last_utc": "2026-12-24T04:00Z",
+   "span_days": 10.21,
+   "staleness_h": 11.01
+  },
+  "yah_XAUUSD_m15": {
+   "files": 11,
+   "first_utc": "2026-12-13T23:00Z",
+   "last_utc": "2026-12-24T14:30Z",
+   "span_days": 10.65,
+   "staleness_h": 0.51
+  }
+ },
+ "gaps": [
+  {
+   "key": "yah_JPXJPY_m15",
+   "kind": "stale_tail",
+   "staleness_h": 8.51,
+   "threshold_h": 6.0
+  }
+ ],
+ "alerts": [
+  "AF5 COVERAGE yah_JPXJPY_m15: last bar 8.5h old (threshold 6h) \u2014 silent chunk gap suspected; retry+sha next cycle"
+ ]
+}
