@@ -308,7 +308,7 @@ def test_zb_executor_import_pins():
     assert ex.TRACK_AS_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
     assert ex.TRACK_AT_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
     assert ex.TRACK_AU_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
-    assert len(ex._V52_DERIVE_M15_IDS) == 21
+    assert len(ex._V52_DERIVE_M15_IDS) == 39  # v53 AA0: AS 18 + AT 2 + AU 1 + CS 18
     assert len(ex._TRACK_AU_W) == 7  # [w1..w6, bias]
     # AU feature-order parity: spec features vs runner order
     spec = (ROOT / "data/preregistration/trackau_cells_v51.json").read_text()
