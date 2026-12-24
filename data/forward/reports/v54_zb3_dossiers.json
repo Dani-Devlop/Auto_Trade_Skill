@@ -1,0 +1,340 @@
+{
+ "schema": "v54_zb3_prebuilt_dossiers",
+ "generated_utc": "2026-12-24T18:00:32Z",
+ "source": "v38_autofire_latest.json (LIVE counters) + bind 17:50:21Z",
+ "gates_frozen": {
+  "wr_min": 0.55,
+  "pf_min": 1.5,
+  "dd_max": 15.0,
+  "expR_min": 0.0,
+  "n_min": 30
+ },
+ "first_confirm": "ABSENT",
+ "promote_actions": 0,
+ "dossiers": [
+  {
+   "cell": "V10-017900",
+   "track": "track_a",
+   "n": 4,
+   "wr": 0.75,
+   "pf": 160.6216,
+   "dd_pct": 0.05,
+   "exp_R": 1.9944,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": true,
+    "dd<=15": true,
+    "expR>0": true
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "V10-017853",
+   "track": "track_a",
+   "n": 22,
+   "wr": 0.5455,
+   "pf": 0.7629,
+   "dd_pct": 28.25,
+   "exp_R": -0.3844,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": false,
+    "expR>0": false
+   },
+   "verdict": "PRESTAGED-REJECT (dd 28.25>15; executes verbatim at n>=30)",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKAJ-001",
+   "track": "track_aj",
+   "n": 1,
+   "wr": 1.0,
+   "pf": 999.0,
+   "dd_pct": 0.0,
+   "exp_R": 0.2052,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": true
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKAJ-003",
+   "track": "track_aj",
+   "n": 1,
+   "wr": 1.0,
+   "pf": 999.0,
+   "dd_pct": 0.0,
+   "exp_R": 0.2052,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": true
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKAJ-004",
+   "track": "track_aj",
+   "n": 1,
+   "wr": 1.0,
+   "pf": 999.0,
+   "dd_pct": 0.0,
+   "exp_R": 0.2052,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": true
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKAO-007",
+   "track": "track_ao",
+   "n": 2,
+   "wr": 0.0,
+   "pf": 0.0,
+   "dd_pct": 0.22,
+   "exp_R": -0.1081,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "V10-023912",
+   "track": "track_e",
+   "n": 4,
+   "wr": 0.0,
+   "pf": 0.0,
+   "dd_pct": 2.25,
+   "exp_R": -0.5666,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "V10-024378",
+   "track": "track_e",
+   "n": 10,
+   "wr": 0.1,
+   "pf": 0.0277,
+   "dd_pct": 6.97,
+   "exp_R": -0.7192,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "V10-002209",
+   "track": "track_e",
+   "n": 1,
+   "wr": 0.0,
+   "pf": 0.0,
+   "dd_pct": 2.01,
+   "exp_R": -2.0132,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKF-001-EWMAC-EURJPY",
+   "track": "track_f",
+   "n": 7,
+   "wr": 0.0,
+   "pf": 0.0,
+   "dd_pct": 7.25,
+   "exp_R": -1.07,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKF-002-PEF-AUDJPY",
+   "track": "track_f",
+   "n": 3,
+   "wr": 0.6667,
+   "pf": 4.8442,
+   "dd_pct": 0.48,
+   "exp_R": 0.6101,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": true,
+    "dd<=15": true,
+    "expR>0": true
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKF-003-PEF-CHFJPY",
+   "track": "track_f",
+   "n": 4,
+   "wr": 0.75,
+   "pf": 0.3344,
+   "dd_pct": 1.03,
+   "exp_R": -0.1716,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKF-005-PEF-USDJPY",
+   "track": "track_f",
+   "n": 2,
+   "wr": 0.5,
+   "pf": 0.77,
+   "dd_pct": 0.91,
+   "exp_R": -0.1049,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKG-001-ML-XAUUSD",
+   "track": "track_g",
+   "n": 8,
+   "wr": 0.375,
+   "pf": 0.5938,
+   "dd_pct": 3.44,
+   "exp_R": -0.1765,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKG-002-ML-XAGUSD",
+   "track": "track_g",
+   "n": 5,
+   "wr": 0.6,
+   "pf": 1.8701,
+   "dd_pct": 3.4,
+   "exp_R": 0.5925,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": true,
+    "dd<=15": true,
+    "expR>0": true
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKH34-001-REGDIV-XAGUSD",
+   "track": "track_h34",
+   "n": 9,
+   "wr": 0.5556,
+   "pf": 1.2152,
+   "dd_pct": 5.29,
+   "exp_R": 0.129,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": true,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": true
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKK-002-ML-XAUUSD",
+   "track": "track_k",
+   "n": 16,
+   "wr": 0.375,
+   "pf": 0.9936,
+   "dd_pct": 8.33,
+   "exp_R": -0.0054,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  },
+  {
+   "cell": "TRACKP-001-LL2-XAUUSD",
+   "track": "track_p",
+   "n": 1,
+   "wr": 0.0,
+   "pf": 0.0,
+   "dd_pct": 0.88,
+   "exp_R": -0.8764,
+   "gate_legs": {
+    "n>=30": false,
+    "wr>=0.55": false,
+    "pf>=1.5": false,
+    "dd<=15": true,
+    "expR>0": false
+   },
+   "verdict": "FAIL",
+   "promotion": "NO-PROMOTE (R25/R50; forward-gated R142/R145)"
+  }
+ ]
+}
