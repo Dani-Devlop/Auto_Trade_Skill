@@ -1,0 +1,7 @@
+{
+ "schema": "v47c-SF5-ensemble",
+ "validated_members": [
+  "BKE-div5-AVAXUSDT"
+ ],
+ "verdict": "HONEST ZERO \u2014 ensemble requires >=2 validated strategies in DIFFERENT families (R148); validated set = ['BKE-div5-AVAXUSDT']; families = ['BKE']"
+}

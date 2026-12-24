@@ -1,0 +1,7384 @@
+{
+ "schema": "v47c-SF3-metalabel",
+ "prereg": "docs/preregistration/v47c_sf3_metalabel_prereg.json",
+ "prereg_sha16": "be92d81b8f361db5",
+ "n_declared": 213,
+ "survivors": [],
+ "results": [
+  {
+   "id": "BKA-s1-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 122,
+     "wr": 0.3115,
+     "pf": 1.147,
+     "exp_R": 0.0971,
+     "dd_pct_at_rung": 2.33
+    },
+    "meta_oos": {
+     "n": 16,
+     "wr": 0.4375,
+     "pf": 1.0306,
+     "exp_R": 0.0136,
+     "dd_pct_at_rung": 0.47
+    },
+    "cost2x": {
+     "n": 16,
+     "wr": 0.4375,
+     "pf": 0.7693,
+     "exp_R": -0.1193,
+     "dd_pct_at_rung": 0.54
+    },
+    "p_t": 0.484169
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 116,
+     "wr": 0.2586,
+     "pf": 0.9425,
+     "exp_R": -0.0381,
+     "dd_pct_at_rung": 2.23
+    },
+    "meta_oos": {
+     "n": 15,
+     "wr": 0.2,
+     "pf": 0.3533,
+     "exp_R": -0.3372,
+     "dd_pct_at_rung": 0.6
+    },
+    "cost2x": {
+     "n": 15,
+     "wr": 0.1333,
+     "pf": 0.2855,
+     "exp_R": -0.4225,
+     "dd_pct_at_rung": 0.7
+    },
+    "p_t": 0.068297
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 121,
+     "wr": 0.3058,
+     "pf": 0.9699,
+     "exp_R": -0.0187,
+     "dd_pct_at_rung": 2.42
+    },
+    "meta_oos": {
+     "n": 17,
+     "wr": 0.4706,
+     "pf": 0.9713,
+     "exp_R": -0.0116,
+     "dd_pct_at_rung": 0.5
+    },
+    "cost2x": {
+     "n": 17,
+     "wr": 0.4706,
+     "pf": 0.7457,
+     "exp_R": -0.117,
+     "dd_pct_at_rung": 0.61
+    },
+    "p_t": 0.480928
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 113,
+     "wr": 0.2832,
+     "pf": 1.1791,
+     "exp_R": 0.1136,
+     "dd_pct_at_rung": 2.09
+    },
+    "meta_oos": {
+     "n": 13,
+     "wr": 0.4615,
+     "pf": 1.8744,
+     "exp_R": 0.2545,
+     "dd_pct_at_rung": 0.15
+    },
+    "cost2x": {
+     "n": 13,
+     "wr": 0.3077,
+     "pf": 1.277,
+     "exp_R": 0.1084,
+     "dd_pct_at_rung": 0.2
+    },
+    "p_t": 0.215521
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 111,
+     "wr": 0.2793,
+     "pf": 1.6745,
+     "exp_R": 0.3999,
+     "dd_pct_at_rung": 1.86
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.5074,
+     "exp_R": -0.2009,
+     "dd_pct_at_rung": 0.2
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.3617,
+     "exp_R": -0.3152,
+     "dd_pct_at_rung": 0.25
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 107,
+     "wr": 0.3178,
+     "pf": 1.0958,
+     "exp_R": 0.0595,
+     "dd_pct_at_rung": 1.56
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.0107,
+     "exp_R": -0.7246,
+     "dd_pct_at_rung": 0.51
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.0029,
+     "exp_R": -0.8035,
+     "dd_pct_at_rung": 0.56
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 111,
+     "wr": 0.3063,
+     "pf": 1.149,
+     "exp_R": 0.0949,
+     "dd_pct_at_rung": 2.45
+    },
+    "meta_oos": {
+     "n": 12,
+     "wr": 0.0833,
+     "pf": 0.4029,
+     "exp_R": -0.4038,
+     "dd_pct_at_rung": 0.53
+    },
+    "cost2x": {
+     "n": 12,
+     "wr": 0.0833,
+     "pf": 0.3298,
+     "exp_R": -0.5201,
+     "dd_pct_at_rung": 0.62
+    },
+    "p_t": 0.119185
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 117,
+     "wr": 0.2991,
+     "pf": 0.8833,
+     "exp_R": -0.0728,
+     "dd_pct_at_rung": 1.81
+    },
+    "meta_oos": {
+     "n": 15,
+     "wr": 0.3333,
+     "pf": 0.5496,
+     "exp_R": -0.2496,
+     "dd_pct_at_rung": 0.48
+    },
+    "cost2x": {
+     "n": 15,
+     "wr": 0.3333,
+     "pf": 0.4407,
+     "exp_R": -0.3466,
+     "dd_pct_at_rung": 0.53
+    },
+    "p_t": 0.160675
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 122,
+     "wr": 0.2541,
+     "pf": 0.8979,
+     "exp_R": -0.0647,
+     "dd_pct_at_rung": 1.99
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.141,
+     "exp_R": -0.4586,
+     "dd_pct_at_rung": 0.37
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.1078,
+     "exp_R": -0.5312,
+     "dd_pct_at_rung": 0.42
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 105,
+     "wr": 0.3429,
+     "pf": 1.0568,
+     "exp_R": 0.0331,
+     "dd_pct_at_rung": 1.74
+    },
+    "meta_oos": {
+     "n": 23,
+     "wr": 0.5217,
+     "pf": 1.8387,
+     "exp_R": 0.332,
+     "dd_pct_at_rung": 0.21
+    },
+    "cost2x": {
+     "n": 23,
+     "wr": 0.4783,
+     "pf": 1.5595,
+     "exp_R": 0.2445,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 0.117072
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 90,
+     "wr": 0.3222,
+     "pf": 1.0455,
+     "exp_R": 0.0269,
+     "dd_pct_at_rung": 1.23
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.1867,
+     "exp_R": -0.5393,
+     "dd_pct_at_rung": 0.38
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.1768,
+     "exp_R": -0.5536,
+     "dd_pct_at_rung": 0.39
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s1-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 76,
+     "wr": 0.4342,
+     "pf": 1.8237,
+     "exp_R": 0.3693,
+     "dd_pct_at_rung": 0.63
+    },
+    "meta_oos": {
+     "n": 27,
+     "wr": 0.4444,
+     "pf": 2.1339,
+     "exp_R": 0.5205,
+     "dd_pct_at_rung": 0.32
+    },
+    "cost2x": {
+     "n": 27,
+     "wr": 0.4074,
+     "pf": 1.9011,
+     "exp_R": 0.4491,
+     "dd_pct_at_rung": 0.33
+    },
+    "p_t": 0.102366
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 69,
+     "wr": 0.2174,
+     "pf": 1.4049,
+     "exp_R": 0.3389,
+     "dd_pct_at_rung": 2.08
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.9925,
+     "dd_pct_at_rung": 0.3
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.0996,
+     "dd_pct_at_rung": 0.33
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 67,
+     "wr": 0.1642,
+     "pf": 0.8083,
+     "exp_R": -0.1598,
+     "dd_pct_at_rung": 2.94
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.5869,
+     "exp_R": -0.3377,
+     "dd_pct_at_rung": 0.22
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.4879,
+     "exp_R": -0.4591,
+     "dd_pct_at_rung": 0.24
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 72,
+     "wr": 0.1806,
+     "pf": 0.9627,
+     "exp_R": -0.0309,
+     "dd_pct_at_rung": 2.23
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.124,
+     "dd_pct_at_rung": 0.45
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.2608,
+     "dd_pct_at_rung": 0.5
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 65,
+     "wr": 0.2615,
+     "pf": 1.261,
+     "exp_R": 0.214,
+     "dd_pct_at_rung": 1.74
+    },
+    "meta_oos": {
+     "n": 8,
+     "wr": 0.25,
+     "pf": 1.4648,
+     "exp_R": 0.3787,
+     "dd_pct_at_rung": 0.65
+    },
+    "cost2x": {
+     "n": 8,
+     "wr": 0.25,
+     "pf": 1.198,
+     "exp_R": 0.1857,
+     "dd_pct_at_rung": 0.75
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 58,
+     "wr": 0.2759,
+     "pf": 2.4749,
+     "exp_R": 0.9774,
+     "dd_pct_at_rung": 1.32
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.1857,
+     "exp_R": -0.5257,
+     "dd_pct_at_rung": 0.53
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.1347,
+     "exp_R": -0.6291,
+     "dd_pct_at_rung": 0.59
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 61,
+     "wr": 0.2787,
+     "pf": 1.0491,
+     "exp_R": 0.0345,
+     "dd_pct_at_rung": 1.84
+    },
+    "meta_oos": {
+     "n": 11,
+     "wr": 0.0909,
+     "pf": 0.2228,
+     "exp_R": -0.7321,
+     "dd_pct_at_rung": 0.8
+    },
+    "cost2x": {
+     "n": 11,
+     "wr": 0.0909,
+     "pf": 0.1933,
+     "exp_R": -0.823,
+     "dd_pct_at_rung": 0.9
+    },
+    "p_t": 0.006104
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 61,
+     "wr": 0.2623,
+     "pf": 1.3135,
+     "exp_R": 0.2304,
+     "dd_pct_at_rung": 1.38
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.6687,
+     "exp_R": -0.2321,
+     "dd_pct_at_rung": 0.45
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.59,
+     "exp_R": -0.3101,
+     "dd_pct_at_rung": 0.49
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 65,
+     "wr": 0.2615,
+     "pf": 0.727,
+     "exp_R": -0.2051,
+     "dd_pct_at_rung": 2.32
+    },
+    "meta_oos": {
+     "n": 10,
+     "wr": 0.3,
+     "pf": 0.4747,
+     "exp_R": -0.3718,
+     "dd_pct_at_rung": 0.58
+    },
+    "cost2x": {
+     "n": 10,
+     "wr": 0.2,
+     "pf": 0.3759,
+     "exp_R": -0.4932,
+     "dd_pct_at_rung": 0.68
+    },
+    "p_t": 0.140012
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 69,
+     "wr": 0.1304,
+     "pf": 0.7014,
+     "exp_R": -0.2586,
+     "dd_pct_at_rung": 2.92
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.1921,
+     "exp_R": -0.7043,
+     "dd_pct_at_rung": 0.35
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.1555,
+     "exp_R": -0.8067,
+     "dd_pct_at_rung": 0.4
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKA-s2-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 54,
+     "wr": 0.3148,
+     "pf": 1.2787,
+     "exp_R": 0.1757,
+     "dd_pct_at_rung": 1.0
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.248,
+     "exp_R": -0.57,
+     "dd_pct_at_rung": 0.42
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.2117,
+     "exp_R": -0.6348,
+     "dd_pct_at_rung": 0.45
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 121,
+     "wr": 0.314,
+     "pf": 1.1565,
+     "exp_R": 0.1035,
+     "dd_pct_at_rung": 2.2
+    },
+    "meta_oos": {
+     "n": 19,
+     "wr": 0.4737,
+     "pf": 1.1877,
+     "exp_R": 0.0733,
+     "dd_pct_at_rung": 0.47
+    },
+    "cost2x": {
+     "n": 19,
+     "wr": 0.4737,
+     "pf": 0.8708,
+     "exp_R": -0.0588,
+     "dd_pct_at_rung": 0.54
+    },
+    "p_t": 0.404584
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 116,
+     "wr": 0.2586,
+     "pf": 0.9131,
+     "exp_R": -0.0587,
+     "dd_pct_at_rung": 2.29
+    },
+    "meta_oos": {
+     "n": 18,
+     "wr": 0.2778,
+     "pf": 0.5597,
+     "exp_R": -0.2367,
+     "dd_pct_at_rung": 0.53
+    },
+    "cost2x": {
+     "n": 18,
+     "wr": 0.2222,
+     "pf": 0.4666,
+     "exp_R": -0.3185,
+     "dd_pct_at_rung": 0.63
+    },
+    "p_t": 0.166368
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 121,
+     "wr": 0.3058,
+     "pf": 0.9477,
+     "exp_R": -0.0327,
+     "dd_pct_at_rung": 2.54
+    },
+    "meta_oos": {
+     "n": 17,
+     "wr": 0.4706,
+     "pf": 0.9724,
+     "exp_R": -0.0112,
+     "dd_pct_at_rung": 0.5
+    },
+    "cost2x": {
+     "n": 17,
+     "wr": 0.4706,
+     "pf": 0.7462,
+     "exp_R": -0.1175,
+     "dd_pct_at_rung": 0.62
+    },
+    "p_t": 0.481646
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 114,
+     "wr": 0.2807,
+     "pf": 1.1361,
+     "exp_R": 0.088,
+     "dd_pct_at_rung": 2.03
+    },
+    "meta_oos": {
+     "n": 12,
+     "wr": 0.4167,
+     "pf": 1.8389,
+     "exp_R": 0.2658,
+     "dd_pct_at_rung": 0.15
+    },
+    "cost2x": {
+     "n": 12,
+     "wr": 0.3333,
+     "pf": 1.2598,
+     "exp_R": 0.1105,
+     "dd_pct_at_rung": 0.2
+    },
+    "p_t": 0.220878
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 114,
+     "wr": 0.2632,
+     "pf": 1.558,
+     "exp_R": 0.3456,
+     "dd_pct_at_rung": 2.01
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.5,
+     "pf": 1.7838,
+     "exp_R": 0.1597,
+     "dd_pct_at_rung": 0.04
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 1.1663,
+     "exp_R": 0.0447,
+     "dd_pct_at_rung": 0.05
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 111,
+     "wr": 0.3063,
+     "pf": 1.0045,
+     "exp_R": 0.0028,
+     "dd_pct_at_rung": 1.76
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.0115,
+     "exp_R": -0.7231,
+     "dd_pct_at_rung": 0.51
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.0031,
+     "exp_R": -0.8016,
+     "dd_pct_at_rung": 0.56
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 112,
+     "wr": 0.3036,
+     "pf": 1.1234,
+     "exp_R": 0.0795,
+     "dd_pct_at_rung": 2.63
+    },
+    "meta_oos": {
+     "n": 12,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7747,
+     "dd_pct_at_rung": 0.93
+    },
+    "cost2x": {
+     "n": 12,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.889,
+     "dd_pct_at_rung": 1.06
+    },
+    "p_t": 0.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 118,
+     "wr": 0.2966,
+     "pf": 0.8697,
+     "exp_R": -0.0819,
+     "dd_pct_at_rung": 1.86
+    },
+    "meta_oos": {
+     "n": 13,
+     "wr": 0.3077,
+     "pf": 0.4332,
+     "exp_R": -0.3404,
+     "dd_pct_at_rung": 0.47
+    },
+    "cost2x": {
+     "n": 13,
+     "wr": 0.3077,
+     "pf": 0.3466,
+     "exp_R": -0.437,
+     "dd_pct_at_rung": 0.57
+    },
+    "p_t": 0.098753
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 122,
+     "wr": 0.2541,
+     "pf": 0.8718,
+     "exp_R": -0.0824,
+     "dd_pct_at_rung": 2.17
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.3821,
+     "exp_R": -0.2806,
+     "dd_pct_at_rung": 0.32
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.2803,
+     "exp_R": -0.3642,
+     "dd_pct_at_rung": 0.35
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 104,
+     "wr": 0.3462,
+     "pf": 1.0495,
+     "exp_R": 0.0286,
+     "dd_pct_at_rung": 1.66
+    },
+    "meta_oos": {
+     "n": 23,
+     "wr": 0.5217,
+     "pf": 1.8155,
+     "exp_R": 0.3248,
+     "dd_pct_at_rung": 0.2
+    },
+    "cost2x": {
+     "n": 23,
+     "wr": 0.4783,
+     "pf": 1.5371,
+     "exp_R": 0.2362,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 0.120676
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 88,
+     "wr": 0.3295,
+     "pf": 1.1208,
+     "exp_R": 0.0687,
+     "dd_pct_at_rung": 1.23
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.1815,
+     "exp_R": -0.5414,
+     "dd_pct_at_rung": 0.38
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.1709,
+     "exp_R": -0.5591,
+     "dd_pct_at_rung": 0.39
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc20-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 77,
+     "wr": 0.4286,
+     "pf": 1.6701,
+     "exp_R": 0.3046,
+     "dd_pct_at_rung": 0.86
+    },
+    "meta_oos": {
+     "n": 27,
+     "wr": 0.4444,
+     "pf": 1.9908,
+     "exp_R": 0.4783,
+     "dd_pct_at_rung": 0.38
+    },
+    "cost2x": {
+     "n": 27,
+     "wr": 0.4074,
+     "pf": 1.7749,
+     "exp_R": 0.407,
+     "dd_pct_at_rung": 0.43
+    },
+    "p_t": 0.103527
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 68,
+     "wr": 0.2206,
+     "pf": 1.3625,
+     "exp_R": 0.3,
+     "dd_pct_at_rung": 2.08
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.1244,
+     "dd_pct_at_rung": 0.11
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.2488,
+     "dd_pct_at_rung": 0.12
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 67,
+     "wr": 0.1642,
+     "pf": 0.7818,
+     "exp_R": -0.1841,
+     "dd_pct_at_rung": 3.02
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.6173,
+     "exp_R": -0.3116,
+     "dd_pct_at_rung": 0.21
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.515,
+     "exp_R": -0.4315,
+     "dd_pct_at_rung": 0.23
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 72,
+     "wr": 0.1806,
+     "pf": 0.9537,
+     "exp_R": -0.0378,
+     "dd_pct_at_rung": 2.2
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.126,
+     "dd_pct_at_rung": 0.45
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.2647,
+     "dd_pct_at_rung": 0.5
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 65,
+     "wr": 0.2615,
+     "pf": 1.2267,
+     "exp_R": 0.1856,
+     "dd_pct_at_rung": 1.75
+    },
+    "meta_oos": {
+     "n": 8,
+     "wr": 0.25,
+     "pf": 1.4634,
+     "exp_R": 0.3761,
+     "dd_pct_at_rung": 0.65
+    },
+    "cost2x": {
+     "n": 8,
+     "wr": 0.25,
+     "pf": 1.1988,
+     "exp_R": 0.1853,
+     "dd_pct_at_rung": 0.74
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 58,
+     "wr": 0.2759,
+     "pf": 2.4743,
+     "exp_R": 0.9726,
+     "dd_pct_at_rung": 1.31
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.19,
+     "exp_R": -0.5127,
+     "dd_pct_at_rung": 0.51
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.138,
+     "exp_R": -0.6137,
+     "dd_pct_at_rung": 0.57
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 63,
+     "wr": 0.2698,
+     "pf": 0.9422,
+     "exp_R": -0.0409,
+     "dd_pct_at_rung": 1.83
+    },
+    "meta_oos": {
+     "n": 10,
+     "wr": 0.1,
+     "pf": 0.249,
+     "exp_R": -0.6855,
+     "dd_pct_at_rung": 0.68
+    },
+    "cost2x": {
+     "n": 10,
+     "wr": 0.1,
+     "pf": 0.2171,
+     "exp_R": -0.7707,
+     "dd_pct_at_rung": 0.77
+    },
+    "p_t": 0.014714
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 61,
+     "wr": 0.2623,
+     "pf": 1.291,
+     "exp_R": 0.2132,
+     "dd_pct_at_rung": 1.38
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.6207,
+     "exp_R": -0.2649,
+     "dd_pct_at_rung": 0.45
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.5481,
+     "exp_R": -0.3404,
+     "dd_pct_at_rung": 0.49
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 65,
+     "wr": 0.2615,
+     "pf": 0.7118,
+     "exp_R": -0.2163,
+     "dd_pct_at_rung": 2.34
+    },
+    "meta_oos": {
+     "n": 10,
+     "wr": 0.3,
+     "pf": 0.4561,
+     "exp_R": -0.3857,
+     "dd_pct_at_rung": 0.59
+    },
+    "cost2x": {
+     "n": 10,
+     "wr": 0.2,
+     "pf": 0.3602,
+     "exp_R": -0.5074,
+     "dd_pct_at_rung": 0.69
+    },
+    "p_t": 0.12678
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 68,
+     "wr": 0.1324,
+     "pf": 0.7264,
+     "exp_R": -0.2338,
+     "dd_pct_at_rung": 2.77
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.1879,
+     "exp_R": -0.7078,
+     "dd_pct_at_rung": 0.35
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.152,
+     "exp_R": -0.81,
+     "dd_pct_at_rung": 0.4
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKB-dc55-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 54,
+     "wr": 0.3148,
+     "pf": 1.2401,
+     "exp_R": 0.151,
+     "dd_pct_at_rung": 1.01
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.2359,
+     "exp_R": -0.5779,
+     "dd_pct_at_rung": 0.42
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.2016,
+     "exp_R": -0.6401,
+     "dd_pct_at_rung": 0.45
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 134,
+     "wr": 0.2612,
+     "pf": 1.1937,
+     "exp_R": 0.1075,
+     "dd_pct_at_rung": 2.68
+    },
+    "meta_oos": {
+     "n": 22,
+     "wr": 0.4091,
+     "pf": 1.0537,
+     "exp_R": 0.0181,
+     "dd_pct_at_rung": 0.29
+    },
+    "cost2x": {
+     "n": 22,
+     "wr": 0.4091,
+     "pf": 0.7174,
+     "exp_R": -0.1208,
+     "dd_pct_at_rung": 0.56
+    },
+    "p_t": 0.45598
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 140,
+     "wr": 0.2143,
+     "pf": 0.9217,
+     "exp_R": -0.039,
+     "dd_pct_at_rung": 2.63
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.2102,
+     "dd_pct_at_rung": 0.04
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.2688,
+     "dd_pct_at_rung": 0.05
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 125,
+     "wr": 0.312,
+     "pf": 0.6949,
+     "exp_R": -0.1477,
+     "dd_pct_at_rung": 2.48
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.6667,
+     "pf": 2.5587,
+     "exp_R": 0.5521,
+     "dd_pct_at_rung": 0.11
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.6667,
+     "pf": 2.2634,
+     "exp_R": 0.4738,
+     "dd_pct_at_rung": 0.11
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 127,
+     "wr": 0.2441,
+     "pf": 0.976,
+     "exp_R": -0.0121,
+     "dd_pct_at_rung": 2.34
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 0.5214,
+     "dd_pct_at_rung": 0.0
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 19.826,
+     "exp_R": 0.3619,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.dd>15",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 140,
+     "wr": 0.2357,
+     "pf": 0.5855,
+     "exp_R": -0.2035,
+     "dd_pct_at_rung": 3.23
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 2.0587,
+     "exp_R": 0.2083,
+     "dd_pct_at_rung": 0.07
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 1.3851,
+     "exp_R": 0.1068,
+     "dd_pct_at_rung": 0.1
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 136,
+     "wr": 0.2132,
+     "pf": 1.0926,
+     "exp_R": 0.0451,
+     "dd_pct_at_rung": 2.27
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.3118,
+     "exp_R": -0.3384,
+     "dd_pct_at_rung": 0.34
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.2673,
+     "exp_R": -0.408,
+     "dd_pct_at_rung": 0.39
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 141,
+     "wr": 0.2057,
+     "pf": 1.4269,
+     "exp_R": 0.1982,
+     "dd_pct_at_rung": 1.4
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.1698,
+     "exp_R": -0.3504,
+     "dd_pct_at_rung": 0.38
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.1211,
+     "exp_R": -0.4571,
+     "dd_pct_at_rung": 0.47
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 132,
+     "wr": 0.2424,
+     "pf": 0.8825,
+     "exp_R": -0.0595,
+     "dd_pct_at_rung": 1.81
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 137,
+     "wr": 0.2482,
+     "pf": 0.7422,
+     "exp_R": -0.1303,
+     "dd_pct_at_rung": 2.68
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.3333,
+     "pf": 1.291,
+     "exp_R": 0.0444,
+     "dd_pct_at_rung": 0.05
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.3333,
+     "pf": 0.8153,
+     "exp_R": -0.0364,
+     "dd_pct_at_rung": 0.06
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 127,
+     "wr": 0.2677,
+     "pf": 0.8276,
+     "exp_R": -0.0844,
+     "dd_pct_at_rung": 1.78
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7519,
+     "dd_pct_at_rung": 0.3
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.8312,
+     "dd_pct_at_rung": 0.33
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 84,
+     "wr": 0.3095,
+     "pf": 1.2468,
+     "exp_R": 0.1119,
+     "dd_pct_at_rung": 1.03
+    },
+    "meta_oos": {
+     "n": 10,
+     "wr": 0.1,
+     "pf": 0.1943,
+     "exp_R": -0.4525,
+     "dd_pct_at_rung": 0.45
+    },
+    "cost2x": {
+     "n": 10,
+     "wr": 0.1,
+     "pf": 0.1858,
+     "exp_R": -0.4666,
+     "dd_pct_at_rung": 0.47
+    },
+    "p_t": 0.008317
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x5_20-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 80,
+     "wr": 0.2625,
+     "pf": 1.3605,
+     "exp_R": 0.1678,
+     "dd_pct_at_rung": 0.85
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.2347,
+     "exp_R": -0.2386,
+     "dd_pct_at_rung": 0.16
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.1525,
+     "exp_R": -0.3245,
+     "dd_pct_at_rung": 0.19
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 89,
+     "wr": 0.2247,
+     "pf": 1.19,
+     "exp_R": 0.1277,
+     "dd_pct_at_rung": 1.79
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.3333,
+     "pf": 1.7803,
+     "exp_R": 0.3035,
+     "dd_pct_at_rung": 0.29
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.3333,
+     "pf": 1.3212,
+     "exp_R": 0.1591,
+     "dd_pct_at_rung": 0.37
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 99,
+     "wr": 0.1717,
+     "pf": 0.394,
+     "exp_R": -0.3871,
+     "dd_pct_at_rung": 4.1
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.2823,
+     "dd_pct_at_rung": 0.06
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.3464,
+     "dd_pct_at_rung": 0.07
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 74,
+     "wr": 0.2568,
+     "pf": 0.8611,
+     "exp_R": -0.0828,
+     "dd_pct_at_rung": 1.24
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7521,
+     "dd_pct_at_rung": 0.23
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.9041,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 86,
+     "wr": 0.2674,
+     "pf": 1.0771,
+     "exp_R": 0.0504,
+     "dd_pct_at_rung": 1.96
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.9163,
+     "dd_pct_at_rung": 0.27
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.0702,
+     "dd_pct_at_rung": 0.32
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 88,
+     "wr": 0.2159,
+     "pf": 0.8235,
+     "exp_R": -0.1182,
+     "dd_pct_at_rung": 2.94
+    },
+    "meta_oos": {
+     "n": 11,
+     "wr": 0.4545,
+     "pf": 2.5006,
+     "exp_R": 0.81,
+     "dd_pct_at_rung": 0.34
+    },
+    "cost2x": {
+     "n": 11,
+     "wr": 0.4545,
+     "pf": 2.1827,
+     "exp_R": 0.7067,
+     "dd_pct_at_rung": 0.37
+    },
+    "p_t": 0.188976
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 81,
+     "wr": 0.2593,
+     "pf": 1.3377,
+     "exp_R": 0.1918,
+     "dd_pct_at_rung": 0.93
+    },
+    "meta_oos": {
+     "n": 10,
+     "wr": 0.1,
+     "pf": 0.0314,
+     "exp_R": -0.5523,
+     "dd_pct_at_rung": 0.57
+    },
+    "cost2x": {
+     "n": 10,
+     "wr": 0.1,
+     "pf": 0.0206,
+     "exp_R": -0.651,
+     "dd_pct_at_rung": 0.66
+    },
+    "p_t": 2.7e-05
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 92,
+     "wr": 0.1739,
+     "pf": 0.4991,
+     "exp_R": -0.3411,
+     "dd_pct_at_rung": 3.77
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7165,
+     "dd_pct_at_rung": 0.29
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7927,
+     "dd_pct_at_rung": 0.32
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 77,
+     "wr": 0.3377,
+     "pf": 1.6412,
+     "exp_R": 0.3342,
+     "dd_pct_at_rung": 1.1
+    },
+    "meta_oos": {
+     "n": 26,
+     "wr": 0.4231,
+     "pf": 1.833,
+     "exp_R": 0.3889,
+     "dd_pct_at_rung": 0.31
+    },
+    "cost2x": {
+     "n": 26,
+     "wr": 0.4231,
+     "pf": 1.5256,
+     "exp_R": 0.2748,
+     "dd_pct_at_rung": 0.38
+    },
+    "p_t": 0.136666
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 100,
+     "wr": 0.18,
+     "pf": 0.6366,
+     "exp_R": -0.2364,
+     "dd_pct_at_rung": 3.06
+    },
+    "meta_oos": {
+     "n": 15,
+     "wr": 0.2667,
+     "pf": 0.559,
+     "exp_R": -0.2617,
+     "dd_pct_at_rung": 0.41
+    },
+    "cost2x": {
+     "n": 15,
+     "wr": 0.2667,
+     "pf": 0.4475,
+     "exp_R": -0.3624,
+     "dd_pct_at_rung": 0.55
+    },
+    "p_t": 0.177385
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x10_30-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 79,
+     "wr": 0.3291,
+     "pf": 1.1589,
+     "exp_R": 0.0811,
+     "dd_pct_at_rung": 1.0
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.4128,
+     "exp_R": -0.3717,
+     "dd_pct_at_rung": 0.33
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.3664,
+     "exp_R": -0.4248,
+     "dd_pct_at_rung": 0.36
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 51,
+     "wr": 0.2353,
+     "pf": 1.6938,
+     "exp_R": 0.5336,
+     "dd_pct_at_rung": 1.95
+    },
+    "meta_oos": {
+     "n": 6,
+     "wr": 0.3333,
+     "pf": 0.6174,
+     "exp_R": -0.1813,
+     "dd_pct_at_rung": 0.17
+    },
+    "cost2x": {
+     "n": 6,
+     "wr": 0.3333,
+     "pf": 0.4469,
+     "exp_R": -0.2983,
+     "dd_pct_at_rung": 0.2
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 68,
+     "wr": 0.1324,
+     "pf": 0.6106,
+     "exp_R": -0.3311,
+     "dd_pct_at_rung": 3.93
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7459,
+     "dd_pct_at_rung": 0.07
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.8153,
+     "dd_pct_at_rung": 0.08
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 56,
+     "wr": 0.25,
+     "pf": 0.7918,
+     "exp_R": -0.1452,
+     "dd_pct_at_rung": 2.51
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.1135,
+     "exp_R": -0.601,
+     "dd_pct_at_rung": 0.54
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.0815,
+     "exp_R": -0.7278,
+     "dd_pct_at_rung": 0.65
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 63,
+     "wr": 0.1587,
+     "pf": 0.531,
+     "exp_R": -0.4172,
+     "dd_pct_at_rung": 3.26
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.1199,
+     "dd_pct_at_rung": 0.45
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.2403,
+     "dd_pct_at_rung": 0.5
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 55,
+     "wr": 0.2909,
+     "pf": 2.8229,
+     "exp_R": 1.2386,
+     "dd_pct_at_rung": 1.24
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.3507,
+     "exp_R": -0.4572,
+     "dd_pct_at_rung": 0.35
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.2969,
+     "exp_R": -0.5518,
+     "dd_pct_at_rung": 0.39
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 60,
+     "wr": 0.2667,
+     "pf": 1.9535,
+     "exp_R": 0.6656,
+     "dd_pct_at_rung": 1.91
+    },
+    "meta_oos": {
+     "n": 10,
+     "wr": 0.4,
+     "pf": 1.5352,
+     "exp_R": 0.3358,
+     "dd_pct_at_rung": 0.32
+    },
+    "cost2x": {
+     "n": 10,
+     "wr": 0.4,
+     "pf": 1.361,
+     "exp_R": 0.2446,
+     "dd_pct_at_rung": 0.34
+    },
+    "p_t": 0.308874
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 54,
+     "wr": 0.3148,
+     "pf": 1.4737,
+     "exp_R": 0.3325,
+     "dd_pct_at_rung": 1.34
+    },
+    "meta_oos": {
+     "n": 17,
+     "wr": 0.3529,
+     "pf": 1.0095,
+     "exp_R": 0.0059,
+     "dd_pct_at_rung": 0.56
+    },
+    "cost2x": {
+     "n": 17,
+     "wr": 0.3529,
+     "pf": 0.8644,
+     "exp_R": -0.0916,
+     "dd_pct_at_rung": 0.63
+    },
+    "p_t": 0.494158
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKD-x20_50-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 62,
+     "wr": 0.1935,
+     "pf": 0.9142,
+     "exp_R": -0.0624,
+     "dd_pct_at_rung": 2.01
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 0.2042,
+     "exp_R": -0.4356,
+     "dd_pct_at_rung": 0.11
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 0.1149,
+     "exp_R": -0.5419,
+     "dd_pct_at_rung": 0.12
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKE-div3-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 52,
+     "wr": 0.6346,
+     "pf": 1.5453,
+     "exp_R": 0.2165,
+     "dd_pct_at_rung": 0.56
+    },
+    "meta_oos": {
+     "n": 43,
+     "wr": 0.6744,
+     "pf": 1.7509,
+     "exp_R": 0.2636,
+     "dd_pct_at_rung": 0.48
+    },
+    "cost2x": {
+     "n": 43,
+     "wr": 0.6512,
+     "pf": 1.4663,
+     "exp_R": 0.1774,
+     "dd_pct_at_rung": 0.56
+    },
+    "p_t": 0.051551
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKE-div3-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 60,
+     "wr": 0.7167,
+     "pf": 1.937,
+     "exp_R": 0.2933,
+     "dd_pct_at_rung": 0.34
+    },
+    "meta_oos": {
+     "n": 52,
+     "wr": 0.7692,
+     "pf": 2.6046,
+     "exp_R": 0.4116,
+     "dd_pct_at_rung": 0.23
+    },
+    "cost2x": {
+     "n": 52,
+     "wr": 0.75,
+     "pf": 2.0866,
+     "exp_R": 0.3079,
+     "dd_pct_at_rung": 0.26
+    },
+    "p_t": 0.000609
+   },
+   "fails": [],
+   "verdict": "FAIL_BH_FDR"
+  },
+  {
+   "id": "BKE-div3-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 52,
+     "wr": 0.5577,
+     "pf": 1.072,
+     "exp_R": 0.0349,
+     "dd_pct_at_rung": 0.39
+    },
+    "meta_oos": {
+     "n": 30,
+     "wr": 0.5333,
+     "pf": 0.9905,
+     "exp_R": -0.0049,
+     "dd_pct_at_rung": 0.47
+    },
+    "cost2x": {
+     "n": 30,
+     "wr": 0.5333,
+     "pf": 0.7928,
+     "exp_R": -0.1179,
+     "dd_pct_at_rung": 0.65
+    },
+    "p_t": 0.490163
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKE-div3-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 54,
+     "wr": 0.6296,
+     "pf": 1.3032,
+     "exp_R": 0.1215,
+     "dd_pct_at_rung": 0.45
+    },
+    "meta_oos": {
+     "n": 42,
+     "wr": 0.5952,
+     "pf": 1.1237,
+     "exp_R": 0.054,
+     "dd_pct_at_rung": 0.49
+    },
+    "cost2x": {
+     "n": 42,
+     "wr": 0.5952,
+     "pf": 0.9353,
+     "exp_R": -0.0304,
+     "dd_pct_at_rung": 0.63
+    },
+    "p_t": 0.359913
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKE-div3-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 62,
+     "wr": 0.6613,
+     "pf": 1.8899,
+     "exp_R": 0.3096,
+     "dd_pct_at_rung": 0.43
+    },
+    "meta_oos": {
+     "n": 48,
+     "wr": 0.6458,
+     "pf": 1.6536,
+     "exp_R": 0.2495,
+     "dd_pct_at_rung": 0.33
+    },
+    "cost2x": {
+     "n": 48,
+     "wr": 0.625,
+     "pf": 1.4055,
+     "exp_R": 0.1667,
+     "dd_pct_at_rung": 0.4
+    },
+    "p_t": 0.052457
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKE-div3-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 53,
+     "wr": 0.6415,
+     "pf": 1.5173,
+     "exp_R": 0.1895,
+     "dd_pct_at_rung": 0.42
+    },
+    "meta_oos": {
+     "n": 35,
+     "wr": 0.7429,
+     "pf": 2.596,
+     "exp_R": 0.3946,
+     "dd_pct_at_rung": 0.32
+    },
+    "cost2x": {
+     "n": 35,
+     "wr": 0.7429,
+     "pf": 2.1995,
+     "exp_R": 0.3231,
+     "dd_pct_at_rung": 0.34
+    },
+    "p_t": 0.003823
+   },
+   "fails": [
+    "meta.n<50"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKE-div5-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 54,
+     "wr": 0.7778,
+     "pf": 3.3249,
+     "exp_R": 0.5568,
+     "dd_pct_at_rung": 0.24
+    },
+    "meta_oos": {
+     "n": 49,
+     "wr": 0.7959,
+     "pf": 3.491,
+     "exp_R": 0.5483,
+     "dd_pct_at_rung": 0.24
+    },
+    "cost2x": {
+     "n": 49,
+     "wr": 0.7959,
+     "pf": 2.9655,
+     "exp_R": 0.4658,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 1.7e-05
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 126,
+     "wr": 0.4841,
+     "pf": 0.5919,
+     "exp_R": -0.2279,
+     "dd_pct_at_rung": 3.4
+    },
+    "meta_oos": {
+     "n": 59,
+     "wr": 0.5254,
+     "pf": 0.6109,
+     "exp_R": -0.2072,
+     "dd_pct_at_rung": 1.52
+    },
+    "cost2x": {
+     "n": 59,
+     "wr": 0.4237,
+     "pf": 0.4052,
+     "exp_R": -0.3644,
+     "dd_pct_at_rung": 2.41
+    },
+    "p_t": 0.041166
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 113,
+     "wr": 0.5398,
+     "pf": 0.776,
+     "exp_R": -0.109,
+     "dd_pct_at_rung": 1.74
+    },
+    "meta_oos": {
+     "n": 80,
+     "wr": 0.5,
+     "pf": 0.5674,
+     "exp_R": -0.2264,
+     "dd_pct_at_rung": 2.06
+    },
+    "cost2x": {
+     "n": 80,
+     "wr": 0.475,
+     "pf": 0.4259,
+     "exp_R": -0.3283,
+     "dd_pct_at_rung": 2.81
+    },
+    "p_t": 0.00975
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 122,
+     "wr": 0.5164,
+     "pf": 0.7803,
+     "exp_R": -0.1074,
+     "dd_pct_at_rung": 1.88
+    },
+    "meta_oos": {
+     "n": 78,
+     "wr": 0.4615,
+     "pf": 0.547,
+     "exp_R": -0.2497,
+     "dd_pct_at_rung": 2.32
+    },
+    "cost2x": {
+     "n": 78,
+     "wr": 0.4231,
+     "pf": 0.4197,
+     "exp_R": -0.3498,
+     "dd_pct_at_rung": 3.02
+    },
+    "p_t": 0.008135
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 118,
+     "wr": 0.5169,
+     "pf": 0.6928,
+     "exp_R": -0.1583,
+     "dd_pct_at_rung": 2.33
+    },
+    "meta_oos": {
+     "n": 72,
+     "wr": 0.4722,
+     "pf": 0.5755,
+     "exp_R": -0.2406,
+     "dd_pct_at_rung": 2.0
+    },
+    "cost2x": {
+     "n": 72,
+     "wr": 0.4444,
+     "pf": 0.3904,
+     "exp_R": -0.3991,
+     "dd_pct_at_rung": 3.07
+    },
+    "p_t": 0.014546
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 128,
+     "wr": 0.4844,
+     "pf": 0.6457,
+     "exp_R": -0.1923,
+     "dd_pct_at_rung": 2.81
+    },
+    "meta_oos": {
+     "n": 64,
+     "wr": 0.5156,
+     "pf": 0.7751,
+     "exp_R": -0.1175,
+     "dd_pct_at_rung": 0.98
+    },
+    "cost2x": {
+     "n": 64,
+     "wr": 0.4844,
+     "pf": 0.6086,
+     "exp_R": -0.2271,
+     "dd_pct_at_rung": 1.6
+    },
+    "p_t": 0.172869
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 122,
+     "wr": 0.541,
+     "pf": 0.8265,
+     "exp_R": -0.0794,
+     "dd_pct_at_rung": 1.24
+    },
+    "meta_oos": {
+     "n": 80,
+     "wr": 0.5,
+     "pf": 0.6934,
+     "exp_R": -0.1581,
+     "dd_pct_at_rung": 1.61
+    },
+    "cost2x": {
+     "n": 80,
+     "wr": 0.4625,
+     "pf": 0.5835,
+     "exp_R": -0.231,
+     "dd_pct_at_rung": 2.14
+    },
+    "p_t": 0.063551
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 117,
+     "wr": 0.5385,
+     "pf": 0.8109,
+     "exp_R": -0.087,
+     "dd_pct_at_rung": 1.3
+    },
+    "meta_oos": {
+     "n": 63,
+     "wr": 0.5714,
+     "pf": 0.9505,
+     "exp_R": -0.0225,
+     "dd_pct_at_rung": 0.9
+    },
+    "cost2x": {
+     "n": 63,
+     "wr": 0.5397,
+     "pf": 0.7464,
+     "exp_R": -0.1266,
+     "dd_pct_at_rung": 1.17
+    },
+    "p_t": 0.426639
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 113,
+     "wr": 0.4956,
+     "pf": 0.7413,
+     "exp_R": -0.1342,
+     "dd_pct_at_rung": 2.7
+    },
+    "meta_oos": {
+     "n": 68,
+     "wr": 0.4853,
+     "pf": 0.7236,
+     "exp_R": -0.1485,
+     "dd_pct_at_rung": 1.63
+    },
+    "cost2x": {
+     "n": 68,
+     "wr": 0.4853,
+     "pf": 0.6043,
+     "exp_R": -0.2281,
+     "dd_pct_at_rung": 2.01
+    },
+    "p_t": 0.105575
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 118,
+     "wr": 0.5,
+     "pf": 0.6847,
+     "exp_R": -0.1608,
+     "dd_pct_at_rung": 2.05
+    },
+    "meta_oos": {
+     "n": 66,
+     "wr": 0.4848,
+     "pf": 0.6338,
+     "exp_R": -0.2029,
+     "dd_pct_at_rung": 1.53
+    },
+    "cost2x": {
+     "n": 66,
+     "wr": 0.4848,
+     "pf": 0.526,
+     "exp_R": -0.2813,
+     "dd_pct_at_rung": 2.0
+    },
+    "p_t": 0.038586
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 118,
+     "wr": 0.5,
+     "pf": 0.6872,
+     "exp_R": -0.1516,
+     "dd_pct_at_rung": 2.07
+    },
+    "meta_oos": {
+     "n": 75,
+     "wr": 0.5067,
+     "pf": 0.6861,
+     "exp_R": -0.16,
+     "dd_pct_at_rung": 1.38
+    },
+    "cost2x": {
+     "n": 75,
+     "wr": 0.5067,
+     "pf": 0.5711,
+     "exp_R": -0.2352,
+     "dd_pct_at_rung": 1.9
+    },
+    "p_t": 0.066747
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 66,
+     "wr": 0.6364,
+     "pf": 1.4733,
+     "exp_R": 0.174,
+     "dd_pct_at_rung": 0.42
+    },
+    "meta_oos": {
+     "n": 49,
+     "wr": 0.6735,
+     "pf": 1.653,
+     "exp_R": 0.2158,
+     "dd_pct_at_rung": 0.3
+    },
+    "cost2x": {
+     "n": 49,
+     "wr": 0.6735,
+     "pf": 1.6073,
+     "exp_R": 0.2031,
+     "dd_pct_at_rung": 0.3
+    },
+    "p_t": 0.047412
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb2-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 71,
+     "wr": 0.6761,
+     "pf": 1.5561,
+     "exp_R": 0.1909,
+     "dd_pct_at_rung": 0.42
+    },
+    "meta_oos": {
+     "n": 71,
+     "wr": 0.6761,
+     "pf": 1.5561,
+     "exp_R": 0.1909,
+     "dd_pct_at_rung": 0.42
+    },
+    "cost2x": {
+     "n": 71,
+     "wr": 0.662,
+     "pf": 1.3649,
+     "exp_R": 0.1327,
+     "dd_pct_at_rung": 0.47
+    },
+    "p_t": 0.060195
+   },
+   "fails": [
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 67,
+     "wr": 0.5224,
+     "pf": 0.7825,
+     "exp_R": -0.1098,
+     "dd_pct_at_rung": 1.29
+    },
+    "meta_oos": {
+     "n": 44,
+     "wr": 0.5455,
+     "pf": 0.7673,
+     "exp_R": -0.1117,
+     "dd_pct_at_rung": 1.0
+    },
+    "cost2x": {
+     "n": 44,
+     "wr": 0.4773,
+     "pf": 0.5309,
+     "exp_R": -0.2543,
+     "dd_pct_at_rung": 1.31
+    },
+    "p_t": 0.211086
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 69,
+     "wr": 0.4928,
+     "pf": 0.73,
+     "exp_R": -0.1418,
+     "dd_pct_at_rung": 1.51
+    },
+    "meta_oos": {
+     "n": 40,
+     "wr": 0.475,
+     "pf": 0.7436,
+     "exp_R": -0.1349,
+     "dd_pct_at_rung": 1.08
+    },
+    "cost2x": {
+     "n": 40,
+     "wr": 0.475,
+     "pf": 0.612,
+     "exp_R": -0.2222,
+     "dd_pct_at_rung": 1.39
+    },
+    "p_t": 0.191935
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 62,
+     "wr": 0.5806,
+     "pf": 1.0342,
+     "exp_R": 0.0152,
+     "dd_pct_at_rung": 0.6
+    },
+    "meta_oos": {
+     "n": 48,
+     "wr": 0.5833,
+     "pf": 1.053,
+     "exp_R": 0.0232,
+     "dd_pct_at_rung": 0.44
+    },
+    "cost2x": {
+     "n": 48,
+     "wr": 0.5417,
+     "pf": 0.8316,
+     "exp_R": -0.0812,
+     "dd_pct_at_rung": 0.58
+    },
+    "p_t": 0.436813
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 66,
+     "wr": 0.5303,
+     "pf": 0.8406,
+     "exp_R": -0.0785,
+     "dd_pct_at_rung": 1.46
+    },
+    "meta_oos": {
+     "n": 35,
+     "wr": 0.4857,
+     "pf": 0.6527,
+     "exp_R": -0.1844,
+     "dd_pct_at_rung": 0.99
+    },
+    "cost2x": {
+     "n": 35,
+     "wr": 0.4857,
+     "pf": 0.4515,
+     "exp_R": -0.336,
+     "dd_pct_at_rung": 1.48
+    },
+    "p_t": 0.124856
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 62,
+     "wr": 0.4194,
+     "pf": 0.5936,
+     "exp_R": -0.2294,
+     "dd_pct_at_rung": 1.9
+    },
+    "meta_oos": {
+     "n": 24,
+     "wr": 0.4167,
+     "pf": 0.4795,
+     "exp_R": -0.3197,
+     "dd_pct_at_rung": 0.87
+    },
+    "cost2x": {
+     "n": 24,
+     "wr": 0.375,
+     "pf": 0.3553,
+     "exp_R": -0.4464,
+     "dd_pct_at_rung": 1.12
+    },
+    "p_t": 0.046935
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 67,
+     "wr": 0.5821,
+     "pf": 1.1671,
+     "exp_R": 0.0675,
+     "dd_pct_at_rung": 0.53
+    },
+    "meta_oos": {
+     "n": 44,
+     "wr": 0.4773,
+     "pf": 0.7334,
+     "exp_R": -0.143,
+     "dd_pct_at_rung": 1.0
+    },
+    "cost2x": {
+     "n": 44,
+     "wr": 0.4773,
+     "pf": 0.6298,
+     "exp_R": -0.2117,
+     "dd_pct_at_rung": 1.2
+    },
+    "p_t": 0.161751
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 79,
+     "wr": 0.5949,
+     "pf": 1.1838,
+     "exp_R": 0.0786,
+     "dd_pct_at_rung": 0.49
+    },
+    "meta_oos": {
+     "n": 56,
+     "wr": 0.6429,
+     "pf": 1.5118,
+     "exp_R": 0.1997,
+     "dd_pct_at_rung": 0.61
+    },
+    "cost2x": {
+     "n": 56,
+     "wr": 0.6429,
+     "pf": 1.2188,
+     "exp_R": 0.0926,
+     "dd_pct_at_rung": 0.77
+    },
+    "p_t": 0.072414
+   },
+   "fails": [
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 60,
+     "wr": 0.4833,
+     "pf": 0.7859,
+     "exp_R": -0.1085,
+     "dd_pct_at_rung": 1.94
+    },
+    "meta_oos": {
+     "n": 30,
+     "wr": 0.4,
+     "pf": 0.5544,
+     "exp_R": -0.2577,
+     "dd_pct_at_rung": 1.53
+    },
+    "cost2x": {
+     "n": 30,
+     "wr": 0.4,
+     "pf": 0.4626,
+     "exp_R": -0.3343,
+     "dd_pct_at_rung": 1.68
+    },
+    "p_t": 0.064535
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 69,
+     "wr": 0.5072,
+     "pf": 0.6669,
+     "exp_R": -0.1684,
+     "dd_pct_at_rung": 1.25
+    },
+    "meta_oos": {
+     "n": 34,
+     "wr": 0.5,
+     "pf": 0.674,
+     "exp_R": -0.1759,
+     "dd_pct_at_rung": 0.8
+    },
+    "cost2x": {
+     "n": 34,
+     "wr": 0.5,
+     "pf": 0.5545,
+     "exp_R": -0.2581,
+     "dd_pct_at_rung": 1.06
+    },
+    "p_t": 0.136591
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKG-bb25-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 65,
+     "wr": 0.4615,
+     "pf": 0.6959,
+     "exp_R": -0.1582,
+     "dd_pct_at_rung": 1.24
+    },
+    "meta_oos": {
+     "n": 29,
+     "wr": 0.3448,
+     "pf": 0.4191,
+     "exp_R": -0.3696,
+     "dd_pct_at_rung": 1.12
+    },
+    "cost2x": {
+     "n": 29,
+     "wr": 0.3448,
+     "pf": 0.3526,
+     "exp_R": -0.4451,
+     "dd_pct_at_rung": 1.33
+    },
+    "p_t": 0.016402
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 164,
+     "wr": 0.3171,
+     "pf": 0.967,
+     "exp_R": -0.0161,
+     "dd_pct_at_rung": 2.24
+    },
+    "meta_oos": {
+     "n": 12,
+     "wr": 0.3333,
+     "pf": 0.5721,
+     "exp_R": -0.2094,
+     "dd_pct_at_rung": 0.45
+    },
+    "cost2x": {
+     "n": 12,
+     "wr": 0.3333,
+     "pf": 0.415,
+     "exp_R": -0.3361,
+     "dd_pct_at_rung": 0.59
+    },
+    "p_t": 0.205649
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 171,
+     "wr": 0.2632,
+     "pf": 0.5948,
+     "exp_R": -0.2236,
+     "dd_pct_at_rung": 4.0
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.4286,
+     "pf": 0.5228,
+     "exp_R": -0.1449,
+     "dd_pct_at_rung": 0.16
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.3736,
+     "exp_R": -0.2153,
+     "dd_pct_at_rung": 0.17
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 162,
+     "wr": 0.2531,
+     "pf": 0.7203,
+     "exp_R": -0.1601,
+     "dd_pct_at_rung": 2.62
+    },
+    "meta_oos": {
+     "n": 6,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.5708,
+     "dd_pct_at_rung": 0.34
+    },
+    "cost2x": {
+     "n": 6,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.6317,
+     "dd_pct_at_rung": 0.38
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 171,
+     "wr": 0.3099,
+     "pf": 0.6055,
+     "exp_R": -0.2094,
+     "dd_pct_at_rung": 4.09
+    },
+    "meta_oos": {
+     "n": 13,
+     "wr": 0.3077,
+     "pf": 0.2207,
+     "exp_R": -0.3058,
+     "dd_pct_at_rung": 0.41
+    },
+    "cost2x": {
+     "n": 13,
+     "wr": 0.3077,
+     "pf": 0.1287,
+     "exp_R": -0.4042,
+     "dd_pct_at_rung": 0.53
+    },
+    "p_t": 0.0148
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 176,
+     "wr": 0.2727,
+     "pf": 0.5609,
+     "exp_R": -0.2382,
+     "dd_pct_at_rung": 4.51
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 0.8793,
+     "exp_R": -0.0379,
+     "dd_pct_at_rung": 0.11
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 0.6902,
+     "exp_R": -0.1079,
+     "dd_pct_at_rung": 0.12
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 179,
+     "wr": 0.2793,
+     "pf": 0.8654,
+     "exp_R": -0.0601,
+     "dd_pct_at_rung": 1.61
+    },
+    "meta_oos": {
+     "n": 14,
+     "wr": 0.5714,
+     "pf": 1.7607,
+     "exp_R": 0.1983,
+     "dd_pct_at_rung": 0.18
+    },
+    "cost2x": {
+     "n": 14,
+     "wr": 0.5,
+     "pf": 1.4648,
+     "exp_R": 0.1345,
+     "dd_pct_at_rung": 0.19
+    },
+    "p_t": 0.188379
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 171,
+     "wr": 0.2456,
+     "pf": 0.7824,
+     "exp_R": -0.1125,
+     "dd_pct_at_rung": 2.57
+    },
+    "meta_oos": {
+     "n": 6,
+     "wr": 0.5,
+     "pf": 3.7061,
+     "exp_R": 0.5211,
+     "dd_pct_at_rung": 0.07
+    },
+    "cost2x": {
+     "n": 6,
+     "wr": 0.5,
+     "pf": 2.8297,
+     "exp_R": 0.43,
+     "dd_pct_at_rung": 0.07
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 167,
+     "wr": 0.2994,
+     "pf": 0.9408,
+     "exp_R": -0.0274,
+     "dd_pct_at_rung": 1.5
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 1.092,
+     "exp_R": 0.0545,
+     "dd_pct_at_rung": 0.21
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.9582,
+     "exp_R": -0.0275,
+     "dd_pct_at_rung": 0.23
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 163,
+     "wr": 0.3252,
+     "pf": 0.9327,
+     "exp_R": -0.03,
+     "dd_pct_at_rung": 2.35
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.3333,
+     "pf": 0.4773,
+     "exp_R": -0.2124,
+     "dd_pct_at_rung": 0.3
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.3333,
+     "pf": 0.4072,
+     "exp_R": -0.2608,
+     "dd_pct_at_rung": 0.33
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 166,
+     "wr": 0.2831,
+     "pf": 0.6485,
+     "exp_R": -0.1655,
+     "dd_pct_at_rung": 2.82
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 0.1569,
+     "exp_R": -0.4905,
+     "dd_pct_at_rung": 0.25
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 0.1247,
+     "exp_R": -0.5333,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 113,
+     "wr": 0.3451,
+     "pf": 1.136,
+     "exp_R": 0.0563,
+     "dd_pct_at_rung": 1.34
+    },
+    "meta_oos": {
+     "n": 16,
+     "wr": 0.5625,
+     "pf": 2.2975,
+     "exp_R": 0.3304,
+     "dd_pct_at_rung": 0.2
+    },
+    "cost2x": {
+     "n": 16,
+     "wr": 0.5625,
+     "pf": 2.2105,
+     "exp_R": 0.3157,
+     "dd_pct_at_rung": 0.21
+    },
+    "p_t": 0.094705
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_std-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 111,
+     "wr": 0.3333,
+     "pf": 1.2845,
+     "exp_R": 0.1298,
+     "dd_pct_at_rung": 1.0
+    },
+    "meta_oos": {
+     "n": 17,
+     "wr": 0.3529,
+     "pf": 1.6082,
+     "exp_R": 0.2314,
+     "dd_pct_at_rung": 0.42
+    },
+    "cost2x": {
+     "n": 17,
+     "wr": 0.3529,
+     "pf": 1.385,
+     "exp_R": 0.165,
+     "dd_pct_at_rung": 0.49
+    },
+    "p_t": 0.229284
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 207,
+     "wr": 0.2609,
+     "pf": 0.767,
+     "exp_R": -0.1221,
+     "dd_pct_at_rung": 2.9
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.6685,
+     "dd_pct_at_rung": 0.07
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.8091,
+     "dd_pct_at_rung": 0.08
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 194,
+     "wr": 0.2784,
+     "pf": 0.7782,
+     "exp_R": -0.1069,
+     "dd_pct_at_rung": 2.24
+    },
+    "meta_oos": {
+     "n": 12,
+     "wr": 0.25,
+     "pf": 0.5464,
+     "exp_R": -0.2609,
+     "dd_pct_at_rung": 0.59
+    },
+    "cost2x": {
+     "n": 12,
+     "wr": 0.25,
+     "pf": 0.4637,
+     "exp_R": -0.3427,
+     "dd_pct_at_rung": 0.67
+    },
+    "p_t": 0.171571
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 195,
+     "wr": 0.3231,
+     "pf": 0.6879,
+     "exp_R": -0.1435,
+     "dd_pct_at_rung": 2.96
+    },
+    "meta_oos": {
+     "n": 11,
+     "wr": 0.0909,
+     "pf": 0.0786,
+     "exp_R": -0.6464,
+     "dd_pct_at_rung": 0.71
+    },
+    "cost2x": {
+     "n": 11,
+     "wr": 0.0909,
+     "pf": 0.0506,
+     "exp_R": -0.7672,
+     "dd_pct_at_rung": 0.84
+    },
+    "p_t": 1.2e-05
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 198,
+     "wr": 0.3333,
+     "pf": 0.84,
+     "exp_R": -0.0814,
+     "dd_pct_at_rung": 2.19
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 0.5697,
+     "exp_R": -0.2305,
+     "dd_pct_at_rung": 0.27
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.4377,
+     "exp_R": -0.3384,
+     "dd_pct_at_rung": 0.3
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 213,
+     "wr": 0.2817,
+     "pf": 0.5949,
+     "exp_R": -0.205,
+     "dd_pct_at_rung": 4.37
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.4286,
+     "pf": 0.6987,
+     "exp_R": -0.1063,
+     "dd_pct_at_rung": 0.1
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.4286,
+     "pf": 0.5243,
+     "exp_R": -0.1907,
+     "dd_pct_at_rung": 0.13
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 221,
+     "wr": 0.267,
+     "pf": 0.7199,
+     "exp_R": -0.1234,
+     "dd_pct_at_rung": 2.7
+    },
+    "meta_oos": {
+     "n": 8,
+     "wr": 0.5,
+     "pf": 3.2758,
+     "exp_R": 0.5088,
+     "dd_pct_at_rung": 0.15
+    },
+    "cost2x": {
+     "n": 8,
+     "wr": 0.5,
+     "pf": 2.826,
+     "exp_R": 0.4553,
+     "dd_pct_at_rung": 0.17
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 203,
+     "wr": 0.2709,
+     "pf": 0.8674,
+     "exp_R": -0.0581,
+     "dd_pct_at_rung": 1.96
+    },
+    "meta_oos": {
+     "n": 20,
+     "wr": 0.35,
+     "pf": 1.1762,
+     "exp_R": 0.0632,
+     "dd_pct_at_rung": 0.33
+    },
+    "cost2x": {
+     "n": 20,
+     "wr": 0.35,
+     "pf": 0.9761,
+     "exp_R": -0.0096,
+     "dd_pct_at_rung": 0.39
+    },
+    "p_t": 0.379857
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 209,
+     "wr": 0.2632,
+     "pf": 0.6711,
+     "exp_R": -0.1493,
+     "dd_pct_at_rung": 3.32
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.6372,
+     "dd_pct_at_rung": 0.13
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.692,
+     "dd_pct_at_rung": 0.14
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 192,
+     "wr": 0.3594,
+     "pf": 0.93,
+     "exp_R": -0.0292,
+     "dd_pct_at_rung": 2.52
+    },
+    "meta_oos": {
+     "n": 42,
+     "wr": 0.3333,
+     "pf": 0.5459,
+     "exp_R": -0.2316,
+     "dd_pct_at_rung": 1.16
+    },
+    "cost2x": {
+     "n": 42,
+     "wr": 0.3095,
+     "pf": 0.4599,
+     "exp_R": -0.303,
+     "dd_pct_at_rung": 1.45
+    },
+    "p_t": 0.048352
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 201,
+     "wr": 0.3284,
+     "pf": 0.8007,
+     "exp_R": -0.08,
+     "dd_pct_at_rung": 2.05
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 1.5876,
+     "exp_R": 0.2131,
+     "dd_pct_at_rung": 0.21
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 1.3726,
+     "exp_R": 0.1523,
+     "dd_pct_at_rung": 0.25
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 137,
+     "wr": 0.3212,
+     "pf": 0.8758,
+     "exp_R": -0.0521,
+     "dd_pct_at_rung": 1.7
+    },
+    "meta_oos": {
+     "n": 11,
+     "wr": 0.6364,
+     "pf": 2.8215,
+     "exp_R": 0.4529,
+     "dd_pct_at_rung": 0.18
+    },
+    "cost2x": {
+     "n": 11,
+     "wr": 0.6364,
+     "pf": 2.7429,
+     "exp_R": 0.4401,
+     "dd_pct_at_rung": 0.18
+    },
+    "p_t": 0.11903
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKF-macd_fast-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 139,
+     "wr": 0.295,
+     "pf": 1.0928,
+     "exp_R": 0.0425,
+     "dd_pct_at_rung": 1.58
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.6667,
+     "pf": 12.8376,
+     "exp_R": 1.2677,
+     "dd_pct_at_rung": 0.05
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.6667,
+     "pf": 10.4221,
+     "exp_R": 1.2079,
+     "dd_pct_at_rung": 0.06
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 166,
+     "wr": 0.3855,
+     "pf": 0.9209,
+     "exp_R": -0.0546,
+     "dd_pct_at_rung": 1.99
+    },
+    "meta_oos": {
+     "n": 27,
+     "wr": 0.1852,
+     "pf": 0.3335,
+     "exp_R": -0.593,
+     "dd_pct_at_rung": 1.72
+    },
+    "cost2x": {
+     "n": 27,
+     "wr": 0.1852,
+     "pf": 0.293,
+     "exp_R": -0.6854,
+     "dd_pct_at_rung": 1.92
+    },
+    "p_t": 0.002022
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 138,
+     "wr": 0.3986,
+     "pf": 0.9983,
+     "exp_R": -0.0011,
+     "dd_pct_at_rung": 1.99
+    },
+    "meta_oos": {
+     "n": 13,
+     "wr": 0.1538,
+     "pf": 0.2895,
+     "exp_R": -0.6507,
+     "dd_pct_at_rung": 0.97
+    },
+    "cost2x": {
+     "n": 13,
+     "wr": 0.1538,
+     "pf": 0.2542,
+     "exp_R": -0.7367,
+     "dd_pct_at_rung": 1.06
+    },
+    "p_t": 0.01212
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 158,
+     "wr": 0.3987,
+     "pf": 0.7152,
+     "exp_R": -0.1836,
+     "dd_pct_at_rung": 3.55
+    },
+    "meta_oos": {
+     "n": 46,
+     "wr": 0.4348,
+     "pf": 0.706,
+     "exp_R": -0.1734,
+     "dd_pct_at_rung": 1.42
+    },
+    "cost2x": {
+     "n": 46,
+     "wr": 0.413,
+     "pf": 0.6007,
+     "exp_R": -0.2545,
+     "dd_pct_at_rung": 1.7
+    },
+    "p_t": 0.137238
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 163,
+     "wr": 0.411,
+     "pf": 0.7393,
+     "exp_R": -0.1719,
+     "dd_pct_at_rung": 2.78
+    },
+    "meta_oos": {
+     "n": 48,
+     "wr": 0.3958,
+     "pf": 0.6763,
+     "exp_R": -0.2245,
+     "dd_pct_at_rung": 1.34
+    },
+    "cost2x": {
+     "n": 48,
+     "wr": 0.3958,
+     "pf": 0.526,
+     "exp_R": -0.3725,
+     "dd_pct_at_rung": 1.96
+    },
+    "p_t": 0.097661
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 156,
+     "wr": 0.4295,
+     "pf": 0.9402,
+     "exp_R": -0.0369,
+     "dd_pct_at_rung": 1.55
+    },
+    "meta_oos": {
+     "n": 69,
+     "wr": 0.3478,
+     "pf": 0.7672,
+     "exp_R": -0.1621,
+     "dd_pct_at_rung": 1.36
+    },
+    "cost2x": {
+     "n": 69,
+     "wr": 0.3478,
+     "pf": 0.6619,
+     "exp_R": -0.2551,
+     "dd_pct_at_rung": 1.8
+    },
+    "p_t": 0.155955
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 146,
+     "wr": 0.3973,
+     "pf": 0.9898,
+     "exp_R": -0.0065,
+     "dd_pct_at_rung": 2.14
+    },
+    "meta_oos": {
+     "n": 29,
+     "wr": 0.3448,
+     "pf": 0.7082,
+     "exp_R": -0.2018,
+     "dd_pct_at_rung": 1.06
+    },
+    "cost2x": {
+     "n": 29,
+     "wr": 0.3448,
+     "pf": 0.6482,
+     "exp_R": -0.2561,
+     "dd_pct_at_rung": 1.2
+    },
+    "p_t": 0.1906
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 145,
+     "wr": 0.4276,
+     "pf": 0.8523,
+     "exp_R": -0.0911,
+     "dd_pct_at_rung": 2.3
+    },
+    "meta_oos": {
+     "n": 46,
+     "wr": 0.5,
+     "pf": 1.1927,
+     "exp_R": 0.1049,
+     "dd_pct_at_rung": 0.53
+    },
+    "cost2x": {
+     "n": 46,
+     "wr": 0.5,
+     "pf": 1.0325,
+     "exp_R": 0.0192,
+     "dd_pct_at_rung": 0.68
+    },
+    "p_t": 0.305813
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 156,
+     "wr": 0.4103,
+     "pf": 0.9457,
+     "exp_R": -0.0341,
+     "dd_pct_at_rung": 2.02
+    },
+    "meta_oos": {
+     "n": 37,
+     "wr": 0.4054,
+     "pf": 0.9348,
+     "exp_R": -0.0386,
+     "dd_pct_at_rung": 0.94
+    },
+    "cost2x": {
+     "n": 37,
+     "wr": 0.4054,
+     "pf": 0.8193,
+     "exp_R": -0.115,
+     "dd_pct_at_rung": 1.08
+    },
+    "p_t": 0.425635
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 151,
+     "wr": 0.4768,
+     "pf": 1.2663,
+     "exp_R": 0.1487,
+     "dd_pct_at_rung": 1.14
+    },
+    "meta_oos": {
+     "n": 76,
+     "wr": 0.4868,
+     "pf": 1.3498,
+     "exp_R": 0.1936,
+     "dd_pct_at_rung": 1.09
+    },
+    "cost2x": {
+     "n": 76,
+     "wr": 0.4868,
+     "pf": 1.1925,
+     "exp_R": 0.1145,
+     "dd_pct_at_rung": 1.27
+    },
+    "p_t": 0.126216
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 159,
+     "wr": 0.4214,
+     "pf": 0.8605,
+     "exp_R": -0.0863,
+     "dd_pct_at_rung": 2.31
+    },
+    "meta_oos": {
+     "n": 48,
+     "wr": 0.3125,
+     "pf": 0.4336,
+     "exp_R": -0.4138,
+     "dd_pct_at_rung": 2.08
+    },
+    "cost2x": {
+     "n": 48,
+     "wr": 0.3125,
+     "pf": 0.3835,
+     "exp_R": -0.4786,
+     "dd_pct_at_rung": 2.37
+    },
+    "p_t": 0.003887
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 126,
+     "wr": 0.3571,
+     "pf": 1.0132,
+     "exp_R": 0.0085,
+     "dd_pct_at_rung": 1.96
+    },
+    "meta_oos": {
+     "n": 33,
+     "wr": 0.3636,
+     "pf": 0.8971,
+     "exp_R": -0.0662,
+     "dd_pct_at_rung": 1.31
+    },
+    "cost2x": {
+     "n": 33,
+     "wr": 0.3636,
+     "pf": 0.8777,
+     "exp_R": -0.0796,
+     "dd_pct_at_rung": 1.33
+    },
+    "p_t": 0.3929
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st14-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 115,
+     "wr": 0.2696,
+     "pf": 0.5804,
+     "exp_R": -0.324,
+     "dd_pct_at_rung": 3.85
+    },
+    "meta_oos": {
+     "n": 17,
+     "wr": 0.5294,
+     "pf": 1.3032,
+     "exp_R": 0.1511,
+     "dd_pct_at_rung": 0.31
+    },
+    "cost2x": {
+     "n": 17,
+     "wr": 0.5294,
+     "pf": 1.1898,
+     "exp_R": 0.0998,
+     "dd_pct_at_rung": 0.33
+    },
+    "p_t": 0.329721
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 150,
+     "wr": 0.42,
+     "pf": 0.8047,
+     "exp_R": -0.1273,
+     "dd_pct_at_rung": 1.99
+    },
+    "meta_oos": {
+     "n": 49,
+     "wr": 0.2449,
+     "pf": 0.2683,
+     "exp_R": -0.6246,
+     "dd_pct_at_rung": 3.02
+    },
+    "cost2x": {
+     "n": 49,
+     "wr": 0.2449,
+     "pf": 0.2101,
+     "exp_R": -0.756,
+     "dd_pct_at_rung": 3.64
+    },
+    "p_t": 2e-06
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 116,
+     "wr": 0.4741,
+     "pf": 1.2379,
+     "exp_R": 0.1346,
+     "dd_pct_at_rung": 1.46
+    },
+    "meta_oos": {
+     "n": 45,
+     "wr": 0.4222,
+     "pf": 0.8072,
+     "exp_R": -0.1165,
+     "dd_pct_at_rung": 1.44
+    },
+    "cost2x": {
+     "n": 45,
+     "wr": 0.4,
+     "pf": 0.6866,
+     "exp_R": -0.2068,
+     "dd_pct_at_rung": 1.75
+    },
+    "p_t": 0.261733
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 156,
+     "wr": 0.3654,
+     "pf": 0.6236,
+     "exp_R": -0.2573,
+     "dd_pct_at_rung": 4.93
+    },
+    "meta_oos": {
+     "n": 22,
+     "wr": 0.3182,
+     "pf": 0.3906,
+     "exp_R": -0.4543,
+     "dd_pct_at_rung": 1.09
+    },
+    "cost2x": {
+     "n": 22,
+     "wr": 0.3182,
+     "pf": 0.3284,
+     "exp_R": -0.5458,
+     "dd_pct_at_rung": 1.28
+    },
+    "p_t": 0.019544
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 162,
+     "wr": 0.4136,
+     "pf": 0.6832,
+     "exp_R": -0.2087,
+     "dd_pct_at_rung": 3.46
+    },
+    "meta_oos": {
+     "n": 61,
+     "wr": 0.4754,
+     "pf": 0.8235,
+     "exp_R": -0.1029,
+     "dd_pct_at_rung": 0.95
+    },
+    "cost2x": {
+     "n": 61,
+     "wr": 0.4262,
+     "pf": 0.6499,
+     "exp_R": -0.2305,
+     "dd_pct_at_rung": 1.5
+    },
+    "p_t": 0.247819
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 164,
+     "wr": 0.4085,
+     "pf": 0.7774,
+     "exp_R": -0.1406,
+     "dd_pct_at_rung": 2.79
+    },
+    "meta_oos": {
+     "n": 51,
+     "wr": 0.451,
+     "pf": 1.0078,
+     "exp_R": 0.0045,
+     "dd_pct_at_rung": 0.92
+    },
+    "cost2x": {
+     "n": 51,
+     "wr": 0.451,
+     "pf": 0.8646,
+     "exp_R": -0.0844,
+     "dd_pct_at_rung": 1.21
+    },
+    "p_t": 0.49004
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 150,
+     "wr": 0.4,
+     "pf": 1.0465,
+     "exp_R": 0.029,
+     "dd_pct_at_rung": 1.92
+    },
+    "meta_oos": {
+     "n": 39,
+     "wr": 0.2821,
+     "pf": 0.5772,
+     "exp_R": -0.3134,
+     "dd_pct_at_rung": 1.34
+    },
+    "cost2x": {
+     "n": 39,
+     "wr": 0.2821,
+     "pf": 0.5136,
+     "exp_R": -0.3864,
+     "dd_pct_at_rung": 1.57
+    },
+    "p_t": 0.061093
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 148,
+     "wr": 0.4392,
+     "pf": 0.9231,
+     "exp_R": -0.0461,
+     "dd_pct_at_rung": 2.16
+    },
+    "meta_oos": {
+     "n": 66,
+     "wr": 0.4848,
+     "pf": 1.1334,
+     "exp_R": 0.0746,
+     "dd_pct_at_rung": 0.92
+    },
+    "cost2x": {
+     "n": 66,
+     "wr": 0.4697,
+     "pf": 0.9795,
+     "exp_R": -0.0125,
+     "dd_pct_at_rung": 1.19
+    },
+    "p_t": 0.335495
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 141,
+     "wr": 0.3972,
+     "pf": 0.9116,
+     "exp_R": -0.0561,
+     "dd_pct_at_rung": 2.11
+    },
+    "meta_oos": {
+     "n": 25,
+     "wr": 0.24,
+     "pf": 0.3865,
+     "exp_R": -0.5096,
+     "dd_pct_at_rung": 1.27
+    },
+    "cost2x": {
+     "n": 25,
+     "wr": 0.24,
+     "pf": 0.3318,
+     "exp_R": -0.6032,
+     "dd_pct_at_rung": 1.5
+    },
+    "p_t": 0.014301
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 122,
+     "wr": 0.4426,
+     "pf": 1.1746,
+     "exp_R": 0.1017,
+     "dd_pct_at_rung": 0.96
+    },
+    "meta_oos": {
+     "n": 61,
+     "wr": 0.4918,
+     "pf": 1.6361,
+     "exp_R": 0.3361,
+     "dd_pct_at_rung": 0.63
+    },
+    "cost2x": {
+     "n": 61,
+     "wr": 0.4754,
+     "pf": 1.452,
+     "exp_R": 0.2564,
+     "dd_pct_at_rung": 0.67
+    },
+    "p_t": 0.045728
+   },
+   "fails": [
+    "cost2x.pf<1.5"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 163,
+     "wr": 0.3865,
+     "pf": 0.7245,
+     "exp_R": -0.1793,
+     "dd_pct_at_rung": 3.51
+    },
+    "meta_oos": {
+     "n": 51,
+     "wr": 0.2941,
+     "pf": 0.467,
+     "exp_R": -0.3973,
+     "dd_pct_at_rung": 2.35
+    },
+    "cost2x": {
+     "n": 51,
+     "wr": 0.2941,
+     "pf": 0.4222,
+     "exp_R": -0.4541,
+     "dd_pct_at_rung": 2.61
+    },
+    "p_t": 0.004657
+   },
+   "fails": [
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 125,
+     "wr": 0.352,
+     "pf": 0.8363,
+     "exp_R": -0.1064,
+     "dd_pct_at_rung": 2.32
+    },
+    "meta_oos": {
+     "n": 28,
+     "wr": 0.4643,
+     "pf": 1.0745,
+     "exp_R": 0.0405,
+     "dd_pct_at_rung": 0.53
+    },
+    "cost2x": {
+     "n": 28,
+     "wr": 0.4643,
+     "pf": 1.0462,
+     "exp_R": 0.0255,
+     "dd_pct_at_rung": 0.54
+    },
+    "p_t": 0.435249
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKH-st9-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 122,
+     "wr": 0.2705,
+     "pf": 0.4959,
+     "exp_R": -0.3738,
+     "dd_pct_at_rung": 4.67
+    },
+    "meta_oos": {
+     "n": 25,
+     "wr": 0.6,
+     "pf": 1.4758,
+     "exp_R": 0.187,
+     "dd_pct_at_rung": 0.57
+    },
+    "cost2x": {
+     "n": 25,
+     "wr": 0.6,
+     "pf": 1.3212,
+     "exp_R": 0.1326,
+     "dd_pct_at_rung": 0.59
+    },
+    "p_t": 0.204478
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 358,
+     "wr": 0.2123,
+     "pf": 0.6603,
+     "exp_R": -0.1128,
+     "dd_pct_at_rung": 4.81
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 374,
+     "wr": 0.2273,
+     "pf": 0.579,
+     "exp_R": -0.1352,
+     "dd_pct_at_rung": 5.57
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.5,
+     "pf": 0.5363,
+     "exp_R": -0.1153,
+     "dd_pct_at_rung": 0.1
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.5,
+     "pf": 0.3978,
+     "exp_R": -0.167,
+     "dd_pct_at_rung": 0.11
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 371,
+     "wr": 0.2129,
+     "pf": 0.7854,
+     "exp_R": -0.0635,
+     "dd_pct_at_rung": 2.85
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 372,
+     "wr": 0.2231,
+     "pf": 0.768,
+     "exp_R": -0.0806,
+     "dd_pct_at_rung": 3.89
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.1429,
+     "pf": 0.0106,
+     "exp_R": -0.459,
+     "dd_pct_at_rung": 0.32
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.5974,
+     "dd_pct_at_rung": 0.42
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 377,
+     "wr": 0.2334,
+     "pf": 0.8457,
+     "exp_R": -0.0467,
+     "dd_pct_at_rung": 2.59
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 16.8117,
+     "exp_R": 2.6217,
+     "dd_pct_at_rung": 0.05
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 13.8125,
+     "exp_R": 2.5604,
+     "dd_pct_at_rung": 0.07
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 381,
+     "wr": 0.1916,
+     "pf": 0.6593,
+     "exp_R": -0.1031,
+     "dd_pct_at_rung": 4.55
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 5.7602,
+     "exp_R": 0.2693,
+     "dd_pct_at_rung": 0.01
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 3.6568,
+     "exp_R": 0.2297,
+     "dd_pct_at_rung": 0.02
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 360,
+     "wr": 0.2417,
+     "pf": 0.83,
+     "exp_R": -0.0511,
+     "dd_pct_at_rung": 2.82
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 1.4186,
+     "dd_pct_at_rung": 0.0
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 1.2701,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.dd>15",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 372,
+     "wr": 0.2527,
+     "pf": 0.7192,
+     "exp_R": -0.0794,
+     "dd_pct_at_rung": 3.56
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 390,
+     "wr": 0.2154,
+     "pf": 0.6757,
+     "exp_R": -0.0986,
+     "dd_pct_at_rung": 3.97
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.3398,
+     "dd_pct_at_rung": 0.07
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.3794,
+     "dd_pct_at_rung": 0.08
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_day-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 380,
+     "wr": 0.2263,
+     "pf": 0.7407,
+     "exp_R": -0.0751,
+     "dd_pct_at_rung": 2.92
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 196,
+     "wr": 0.2245,
+     "pf": 0.7042,
+     "exp_R": -0.125,
+     "dd_pct_at_rung": 3.74
+    },
+    "meta_oos": {
+     "n": 11,
+     "wr": 0.1818,
+     "pf": 0.9105,
+     "exp_R": -0.0257,
+     "dd_pct_at_rung": 0.31
+    },
+    "cost2x": {
+     "n": 11,
+     "wr": 0.1818,
+     "pf": 0.6529,
+     "exp_R": -0.1316,
+     "dd_pct_at_rung": 0.4
+    },
+    "p_t": 0.453125
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 214,
+     "wr": 0.215,
+     "pf": 0.6091,
+     "exp_R": -0.1476,
+     "dd_pct_at_rung": 3.35
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.4286,
+     "pf": 1.0303,
+     "exp_R": 0.0065,
+     "dd_pct_at_rung": 0.1
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.2857,
+     "pf": 0.7606,
+     "exp_R": -0.0639,
+     "dd_pct_at_rung": 0.12
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 204,
+     "wr": 0.2304,
+     "pf": 1.1749,
+     "exp_R": 0.059,
+     "dd_pct_at_rung": 1.37
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 0.5951,
+     "dd_pct_at_rung": 0.0
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 0.5003,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.dd>15",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 215,
+     "wr": 0.2279,
+     "pf": 1.0058,
+     "exp_R": 0.0024,
+     "dd_pct_at_rung": 2.26
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.2511,
+     "dd_pct_at_rung": 0.08
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.3123,
+     "dd_pct_at_rung": 0.09
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 204,
+     "wr": 0.1961,
+     "pf": 0.8093,
+     "exp_R": -0.073,
+     "dd_pct_at_rung": 2.8
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.921,
+     "exp_R": -0.0075,
+     "dd_pct_at_rung": 0.03
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.5677,
+     "exp_R": -0.0569,
+     "dd_pct_at_rung": 0.04
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 233,
+     "wr": 0.1888,
+     "pf": 0.6136,
+     "exp_R": -0.1291,
+     "dd_pct_at_rung": 3.06
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.5753,
+     "dd_pct_at_rung": 0.06
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.6356,
+     "dd_pct_at_rung": 0.06
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 241,
+     "wr": 0.1784,
+     "pf": 0.6057,
+     "exp_R": -0.1346,
+     "dd_pct_at_rung": 3.26
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 2.4132,
+     "exp_R": 0.2277,
+     "dd_pct_at_rung": 0.06
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 1.8328,
+     "exp_R": 0.1732,
+     "dd_pct_at_rung": 0.08
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 214,
+     "wr": 0.2056,
+     "pf": 0.6986,
+     "exp_R": -0.1087,
+     "dd_pct_at_rung": 2.63
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 0.4086,
+     "dd_pct_at_rung": 0.0
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 0.3776,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.dd>15",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 214,
+     "wr": 0.2383,
+     "pf": 0.9591,
+     "exp_R": -0.0135,
+     "dd_pct_at_rung": 1.23
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 2.1165,
+     "exp_R": 0.2808,
+     "dd_pct_at_rung": 0.05
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.5,
+     "pf": 1.4264,
+     "exp_R": 0.1327,
+     "dd_pct_at_rung": 0.06
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKI-vwap_24h-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 221,
+     "wr": 0.2489,
+     "pf": 1.079,
+     "exp_R": 0.0257,
+     "dd_pct_at_rung": 1.43
+    },
+    "meta_oos": {
+     "n": 6,
+     "wr": 0.1667,
+     "pf": 0.4128,
+     "exp_R": -0.1538,
+     "dd_pct_at_rung": 0.1
+    },
+    "cost2x": {
+     "n": 6,
+     "wr": 0.1667,
+     "pf": 0.3124,
+     "exp_R": -0.2139,
+     "dd_pct_at_rung": 0.13
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 160,
+     "wr": 0.3625,
+     "pf": 1.2364,
+     "exp_R": 0.1273,
+     "dd_pct_at_rung": 1.77
+    },
+    "meta_oos": {
+     "n": 33,
+     "wr": 0.3333,
+     "pf": 0.729,
+     "exp_R": -0.1375,
+     "dd_pct_at_rung": 0.94
+    },
+    "cost2x": {
+     "n": 33,
+     "wr": 0.303,
+     "pf": 0.5628,
+     "exp_R": -0.2568,
+     "dd_pct_at_rung": 1.16
+    },
+    "p_t": 0.231807
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 141,
+     "wr": 0.3759,
+     "pf": 1.3691,
+     "exp_R": 0.1915,
+     "dd_pct_at_rung": 1.03
+    },
+    "meta_oos": {
+     "n": 19,
+     "wr": 0.5263,
+     "pf": 1.1588,
+     "exp_R": 0.0734,
+     "dd_pct_at_rung": 0.69
+    },
+    "cost2x": {
+     "n": 19,
+     "wr": 0.4211,
+     "pf": 0.8996,
+     "exp_R": -0.0529,
+     "dd_pct_at_rung": 0.8
+    },
+    "p_t": 0.391207
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 152,
+     "wr": 0.3092,
+     "pf": 0.7653,
+     "exp_R": -0.1324,
+     "dd_pct_at_rung": 2.82
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.3322,
+     "exp_R": -0.3984,
+     "dd_pct_at_rung": 0.24
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 0.2553,
+     "exp_R": -0.5155,
+     "dd_pct_at_rung": 0.28
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 153,
+     "wr": 0.3007,
+     "pf": 0.7678,
+     "exp_R": -0.1349,
+     "dd_pct_at_rung": 3.35
+    },
+    "meta_oos": {
+     "n": 16,
+     "wr": 0.375,
+     "pf": 1.5286,
+     "exp_R": 0.2701,
+     "dd_pct_at_rung": 0.27
+    },
+    "cost2x": {
+     "n": 16,
+     "wr": 0.3125,
+     "pf": 1.1171,
+     "exp_R": 0.0754,
+     "dd_pct_at_rung": 0.35
+    },
+    "p_t": 0.255854
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 140,
+     "wr": 0.3357,
+     "pf": 1.1005,
+     "exp_R": 0.0555,
+     "dd_pct_at_rung": 2.24
+    },
+    "meta_oos": {
+     "n": 21,
+     "wr": 0.381,
+     "pf": 1.2916,
+     "exp_R": 0.1319,
+     "dd_pct_at_rung": 0.41
+    },
+    "cost2x": {
+     "n": 21,
+     "wr": 0.3333,
+     "pf": 1.0751,
+     "exp_R": 0.0388,
+     "dd_pct_at_rung": 0.5
+    },
+    "p_t": 0.329801
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 137,
+     "wr": 0.3285,
+     "pf": 0.9841,
+     "exp_R": -0.0087,
+     "dd_pct_at_rung": 1.39
+    },
+    "meta_oos": {
+     "n": 12,
+     "wr": 0.0833,
+     "pf": 0.4684,
+     "exp_R": -0.3549,
+     "dd_pct_at_rung": 0.8
+    },
+    "cost2x": {
+     "n": 12,
+     "wr": 0.0833,
+     "pf": 0.4247,
+     "exp_R": -0.4168,
+     "dd_pct_at_rung": 0.87
+    },
+    "p_t": 0.168164
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 138,
+     "wr": 0.3623,
+     "pf": 1.0322,
+     "exp_R": 0.0182,
+     "dd_pct_at_rung": 2.11
+    },
+    "meta_oos": {
+     "n": 30,
+     "wr": 0.5667,
+     "pf": 2.7808,
+     "exp_R": 0.5648,
+     "dd_pct_at_rung": 0.4
+    },
+    "cost2x": {
+     "n": 30,
+     "wr": 0.5667,
+     "pf": 2.3523,
+     "exp_R": 0.4724,
+     "dd_pct_at_rung": 0.42
+    },
+    "p_t": 0.0336
+   },
+   "fails": [
+    "meta.n<50"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 148,
+     "wr": 0.2973,
+     "pf": 0.7345,
+     "exp_R": -0.1474,
+     "dd_pct_at_rung": 2.97
+    },
+    "meta_oos": {
+     "n": 19,
+     "wr": 0.3158,
+     "pf": 0.3415,
+     "exp_R": -0.3763,
+     "dd_pct_at_rung": 0.9
+    },
+    "cost2x": {
+     "n": 19,
+     "wr": 0.3158,
+     "pf": 0.2583,
+     "exp_R": -0.4663,
+     "dd_pct_at_rung": 1.07
+    },
+    "p_t": 0.020127
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 150,
+     "wr": 0.3333,
+     "pf": 0.8499,
+     "exp_R": -0.0856,
+     "dd_pct_at_rung": 2.22
+    },
+    "meta_oos": {
+     "n": 16,
+     "wr": 0.0625,
+     "pf": 0.0184,
+     "exp_R": -0.6917,
+     "dd_pct_at_rung": 1.1
+    },
+    "cost2x": {
+     "n": 16,
+     "wr": 0.0625,
+     "pf": 0.0095,
+     "exp_R": -0.7702,
+     "dd_pct_at_rung": 1.23
+    },
+    "p_t": 0.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 143,
+     "wr": 0.3077,
+     "pf": 0.874,
+     "exp_R": -0.0654,
+     "dd_pct_at_rung": 1.96
+    },
+    "meta_oos": {
+     "n": 15,
+     "wr": 0.4667,
+     "pf": 2.0209,
+     "exp_R": 0.3339,
+     "dd_pct_at_rung": 0.3
+    },
+    "cost2x": {
+     "n": 15,
+     "wr": 0.4667,
+     "pf": 1.7516,
+     "exp_R": 0.2696,
+     "dd_pct_at_rung": 0.33
+    },
+    "p_t": 0.179348
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-XAUUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 110,
+     "wr": 0.3,
+     "pf": 1.3372,
+     "exp_R": 0.1564,
+     "dd_pct_at_rung": 1.22
+    },
+    "meta_oos": {
+     "n": 12,
+     "wr": 0.1667,
+     "pf": 0.2294,
+     "exp_R": -0.3902,
+     "dd_pct_at_rung": 0.54
+    },
+    "cost2x": {
+     "n": 12,
+     "wr": 0.1667,
+     "pf": 0.2226,
+     "exp_R": -0.4002,
+     "dd_pct_at_rung": 0.54
+    },
+    "p_t": 0.011751
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab10-XAGUSD",
+   "legs": {
+    "pool_oos": {
+     "n": 108,
+     "wr": 0.4074,
+     "pf": 1.2565,
+     "exp_R": 0.1155,
+     "dd_pct_at_rung": 0.8
+    },
+    "meta_oos": {
+     "n": 30,
+     "wr": 0.5333,
+     "pf": 1.6558,
+     "exp_R": 0.2434,
+     "dd_pct_at_rung": 0.31
+    },
+    "cost2x": {
+     "n": 30,
+     "wr": 0.5333,
+     "pf": 1.4446,
+     "exp_R": 0.1794,
+     "dd_pct_at_rung": 0.35
+    },
+    "p_t": 0.155
+   },
+   "fails": [
+    "meta.n<50",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 77,
+     "wr": 0.2208,
+     "pf": 1.0811,
+     "exp_R": 0.0677,
+     "dd_pct_at_rung": 2.88
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.058,
+     "dd_pct_at_rung": 0.11
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.116,
+     "dd_pct_at_rung": 0.11
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 63,
+     "wr": 0.2857,
+     "pf": 2.0306,
+     "exp_R": 0.7346,
+     "dd_pct_at_rung": 1.22
+    },
+    "meta_oos": {
+     "n": 11,
+     "wr": 0.1818,
+     "pf": 0.3214,
+     "exp_R": -0.54,
+     "dd_pct_at_rung": 0.72
+    },
+    "cost2x": {
+     "n": 11,
+     "wr": 0.1818,
+     "pf": 0.2493,
+     "exp_R": -0.6579,
+     "dd_pct_at_rung": 0.8
+    },
+    "p_t": 0.042018
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 52,
+     "wr": 0.3846,
+     "pf": 1.974,
+     "exp_R": 0.5742,
+     "dd_pct_at_rung": 0.67
+    },
+    "meta_oos": {
+     "n": 16,
+     "wr": 0.3125,
+     "pf": 1.0536,
+     "exp_R": 0.0341,
+     "dd_pct_at_rung": 0.62
+    },
+    "cost2x": {
+     "n": 16,
+     "wr": 0.3125,
+     "pf": 0.8882,
+     "exp_R": -0.0784,
+     "dd_pct_at_rung": 0.73
+    },
+    "p_t": 0.467499
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 75,
+     "wr": 0.1867,
+     "pf": 0.5766,
+     "exp_R": -0.3602,
+     "dd_pct_at_rung": 3.48
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 64,
+     "wr": 0.2344,
+     "pf": 0.727,
+     "exp_R": -0.2032,
+     "dd_pct_at_rung": 1.92
+    },
+    "meta_oos": {
+     "n": 6,
+     "wr": 0.3333,
+     "pf": 0.6676,
+     "exp_R": -0.2144,
+     "dd_pct_at_rung": 0.31
+    },
+    "cost2x": {
+     "n": 6,
+     "wr": 0.1667,
+     "pf": 0.5936,
+     "exp_R": -0.2792,
+     "dd_pct_at_rung": 0.32
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 64,
+     "wr": 0.25,
+     "pf": 0.795,
+     "exp_R": -0.1563,
+     "dd_pct_at_rung": 2.01
+    },
+    "meta_oos": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.0239,
+     "exp_R": -0.9179,
+     "dd_pct_at_rung": 0.82
+    },
+    "cost2x": {
+     "n": 9,
+     "wr": 0.1111,
+     "pf": 0.01,
+     "exp_R": -0.9913,
+     "dd_pct_at_rung": 0.89
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 62,
+     "wr": 0.2419,
+     "pf": 1.0203,
+     "exp_R": 0.0145,
+     "dd_pct_at_rung": 1.21
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 1.7958,
+     "exp_R": 0.5389,
+     "dd_pct_at_rung": 0.15
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.25,
+     "pf": 1.5916,
+     "exp_R": 0.4445,
+     "dd_pct_at_rung": 0.16
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 63,
+     "wr": 0.2222,
+     "pf": 0.9432,
+     "exp_R": -0.045,
+     "dd_pct_at_rung": 1.38
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.5463,
+     "dd_pct_at_rung": 0.16
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.6209,
+     "dd_pct_at_rung": 0.19
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 63,
+     "wr": 0.2857,
+     "pf": 0.8841,
+     "exp_R": -0.0835,
+     "dd_pct_at_rung": 1.8
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 1.228,
+     "exp_R": 0.1476,
+     "dd_pct_at_rung": 0.12
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.4,
+     "pf": 1.0768,
+     "exp_R": 0.0537,
+     "dd_pct_at_rung": 0.15
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "cost2x.pf<1.5",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKJ-ab15-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 60,
+     "wr": 0.2167,
+     "pf": 0.6855,
+     "exp_R": -0.2391,
+     "dd_pct_at_rung": 2.23
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.9437,
+     "dd_pct_at_rung": 0.38
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.0178,
+     "dd_pct_at_rung": 0.41
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 54,
+     "wr": 0.1667,
+     "pf": 0.9095,
+     "exp_R": -0.0772,
+     "dd_pct_at_rung": 2.55
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.1257,
+     "dd_pct_at_rung": 0.34
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.2648,
+     "dd_pct_at_rung": 0.38
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 53,
+     "wr": 0.1887,
+     "pf": 1.1043,
+     "exp_R": 0.0839,
+     "dd_pct_at_rung": 1.45
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7953,
+     "dd_pct_at_rung": 0.56
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.9009,
+     "dd_pct_at_rung": 0.63
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 58,
+     "wr": 0.2414,
+     "pf": 2.0198,
+     "exp_R": 0.7779,
+     "dd_pct_at_rung": 2.01
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.3333,
+     "pf": 2.1228,
+     "exp_R": 0.4033,
+     "dd_pct_at_rung": 0.11
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.3333,
+     "pf": 1.741,
+     "exp_R": 0.3155,
+     "dd_pct_at_rung": 0.13
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.2xpool",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 60,
+     "wr": 0.1667,
+     "pf": 1.0301,
+     "exp_R": 0.0245,
+     "dd_pct_at_rung": 1.82
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 67,
+     "wr": 0.2537,
+     "pf": 1.1525,
+     "exp_R": 0.1047,
+     "dd_pct_at_rung": 1.82
+    },
+    "meta_oos": {
+     "n": 7,
+     "wr": 0.4286,
+     "pf": 3.4271,
+     "exp_R": 1.5881,
+     "dd_pct_at_rung": 0.34
+    },
+    "cost2x": {
+     "n": 7,
+     "wr": 0.4286,
+     "pf": 2.8704,
+     "exp_R": 1.3852,
+     "dd_pct_at_rung": 0.39
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 69,
+     "wr": 0.2029,
+     "pf": 0.6251,
+     "exp_R": -0.2601,
+     "dd_pct_at_rung": 3.43
+    },
+    "meta_oos": {
+     "n": 8,
+     "wr": 0.125,
+     "pf": 0.1808,
+     "exp_R": -0.6984,
+     "dd_pct_at_rung": 0.68
+    },
+    "cost2x": {
+     "n": 8,
+     "wr": 0.125,
+     "pf": 0.1551,
+     "exp_R": -0.7727,
+     "dd_pct_at_rung": 0.73
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 70,
+     "wr": 0.2143,
+     "pf": 0.9459,
+     "exp_R": -0.0429,
+     "dd_pct_at_rung": 2.08
+    },
+    "meta_oos": {
+     "n": 6,
+     "wr": 0.3333,
+     "pf": 0.717,
+     "exp_R": -0.2017,
+     "dd_pct_at_rung": 0.42
+    },
+    "cost2x": {
+     "n": 6,
+     "wr": 0.3333,
+     "pf": 0.6482,
+     "exp_R": -0.2675,
+     "dd_pct_at_rung": 0.46
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 59,
+     "wr": 0.1864,
+     "pf": 1.1527,
+     "exp_R": 0.1149,
+     "dd_pct_at_rung": 1.37
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.6564,
+     "dd_pct_at_rung": 0.26
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.7408,
+     "dd_pct_at_rung": 0.3
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 79,
+     "wr": 0.2025,
+     "pf": 0.9998,
+     "exp_R": -0.0001,
+     "dd_pct_at_rung": 2.88
+    },
+    "meta_oos": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 1.0802,
+     "dd_pct_at_rung": 0.0
+    },
+    "cost2x": {
+     "n": 1,
+     "wr": 1.0,
+     "pf": 999.0,
+     "exp_R": 1.0258,
+     "dd_pct_at_rung": 0.0
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.dd>15",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom12-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 70,
+     "wr": 0.2143,
+     "pf": 0.7954,
+     "exp_R": -0.1467,
+     "dd_pct_at_rung": 2.85
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.015,
+     "exp_R": -0.7838,
+     "dd_pct_at_rung": 0.39
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.0013,
+     "exp_R": -0.852,
+     "dd_pct_at_rung": 0.43
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-BTCUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 59,
+     "wr": 0.2034,
+     "pf": 1.5472,
+     "exp_R": 0.4374,
+     "dd_pct_at_rung": 1.63
+    },
+    "meta_oos": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.1759,
+     "dd_pct_at_rung": 0.24
+    },
+    "cost2x": {
+     "n": 2,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.3609,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-ETHUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 72,
+     "wr": 0.2639,
+     "pf": 2.0432,
+     "exp_R": 0.7582,
+     "dd_pct_at_rung": 1.66
+    },
+    "meta_oos": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.1031,
+     "dd_pct_at_rung": 0.44
+    },
+    "cost2x": {
+     "n": 4,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -1.2074,
+     "dd_pct_at_rung": 0.48
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-SOLUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 71,
+     "wr": 0.3099,
+     "pf": 1.8104,
+     "exp_R": 0.52,
+     "dd_pct_at_rung": 0.93
+    },
+    "meta_oos": {
+     "n": 8,
+     "wr": 0.625,
+     "pf": 10.693,
+     "exp_R": 3.9878,
+     "dd_pct_at_rung": 0.11
+    },
+    "cost2x": {
+     "n": 8,
+     "wr": 0.625,
+     "pf": 9.3749,
+     "exp_R": 3.7969,
+     "dd_pct_at_rung": 0.13
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-BNBUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 61,
+     "wr": 0.2295,
+     "pf": 1.3315,
+     "exp_R": 0.2655,
+     "dd_pct_at_rung": 1.37
+    },
+    "meta_oos": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.4429,
+     "exp_R": -0.3925,
+     "dd_pct_at_rung": 0.24
+    },
+    "cost2x": {
+     "n": 5,
+     "wr": 0.2,
+     "pf": 0.3374,
+     "exp_R": -0.5378,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-XRPUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 72,
+     "wr": 0.2778,
+     "pf": 1.6832,
+     "exp_R": 0.4825,
+     "dd_pct_at_rung": 1.73
+    },
+    "meta_oos": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.8279,
+     "dd_pct_at_rung": 0.25
+    },
+    "cost2x": {
+     "n": 3,
+     "wr": 0.0,
+     "pf": 0.0,
+     "exp_R": -0.8974,
+     "dd_pct_at_rung": 0.27
+    },
+    "p_t": 1.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-ADAUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 65,
+     "wr": 0.3538,
+     "pf": 1.7171,
+     "exp_R": 0.3733,
+     "dd_pct_at_rung": 1.04
+    },
+    "meta_oos": {
+     "n": 20,
+     "wr": 0.5,
+     "pf": 3.9285,
+     "exp_R": 1.278,
+     "dd_pct_at_rung": 0.33
+    },
+    "cost2x": {
+     "n": 20,
+     "wr": 0.5,
+     "pf": 3.3909,
+     "exp_R": 1.1484,
+     "dd_pct_at_rung": 0.37
+    },
+    "p_t": 0.024538
+   },
+   "fails": [
+    "meta.n<50"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-DOGEUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 72,
+     "wr": 0.3194,
+     "pf": 1.2583,
+     "exp_R": 0.1581,
+     "dd_pct_at_rung": 2.03
+    },
+    "meta_oos": {
+     "n": 14,
+     "wr": 0.3571,
+     "pf": 1.0382,
+     "exp_R": 0.0221,
+     "dd_pct_at_rung": 0.75
+    },
+    "cost2x": {
+     "n": 14,
+     "wr": 0.3571,
+     "pf": 0.8757,
+     "exp_R": -0.0803,
+     "dd_pct_at_rung": 0.86
+    },
+    "p_t": 0.484304
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-LINKUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 67,
+     "wr": 0.3134,
+     "pf": 2.1856,
+     "exp_R": 0.629,
+     "dd_pct_at_rung": 0.81
+    },
+    "meta_oos": {
+     "n": 17,
+     "wr": 0.3529,
+     "pf": 7.705,
+     "exp_R": 2.3306,
+     "dd_pct_at_rung": 0.26
+    },
+    "cost2x": {
+     "n": 17,
+     "wr": 0.3529,
+     "pf": 6.2402,
+     "exp_R": 2.1606,
+     "dd_pct_at_rung": 0.3
+    },
+    "p_t": 0.107318
+   },
+   "fails": [
+    "meta.n<50",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-AVAXUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 92,
+     "wr": 0.25,
+     "pf": 1.0102,
+     "exp_R": 0.0068,
+     "dd_pct_at_rung": 2.28
+    },
+    "meta_oos": {
+     "n": 0,
+     "wr": null,
+     "pf": null,
+     "exp_R": null,
+     "dd_pct_at_rung": null
+    }
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "meta.dd>15",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "verdict": "FAIL"
+  },
+  {
+   "id": "BKK-mom6-DOTUSDT",
+   "legs": {
+    "pool_oos": {
+     "n": 79,
+     "wr": 0.3544,
+     "pf": 1.1089,
+     "exp_R": 0.0616,
+     "dd_pct_at_rung": 1.2
+    },
+    "meta_oos": {
+     "n": 16,
+     "wr": 0.0625,
+     "pf": 0.0063,
+     "exp_R": -0.8051,
+     "dd_pct_at_rung": 1.28
+    },
+    "cost2x": {
+     "n": 16,
+     "wr": 0.0625,
+     "pf": 0.0024,
+     "exp_R": -0.8833,
+     "dd_pct_at_rung": 1.4
+    },
+    "p_t": 0.0
+   },
+   "fails": [
+    "meta.n<50",
+    "meta.pf<1.5",
+    "meta.pf<1.2xpool",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0"
+   ],
+   "verdict": "FAIL"
+  }
+ ],
+ "honesty": {
+  "sandbox_side": true,
+  "no_counters_touched": true
+ }
+}

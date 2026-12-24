@@ -1,0 +1,14 @@
+{
+ "schema": "v47c-SF4-confirmatory",
+ "prereg_sha16": "1bdcd502d0ac7b0d",
+ "hypothesis": "BKE-div5-AVAXUSDT",
+ "n": 54,
+ "obs_mean_R": 0.5568,
+ "perm_p_one_sided": 0.0001,
+ "wr": 0.7778,
+ "verdict": "CONFIRMED",
+ "honesty": {
+  "single_test": true,
+  "no_multiple_testing": true
+ }
+}
