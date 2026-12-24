@@ -1,0 +1,23 @@
+{
+ "schema": "v53-aa2-accel-measurement",
+ "generated_utc": "2026-12-24T14:56:36Z",
+ "note": "shadow signals are UNCOUNTED (R52); forward counters move only on counted entries",
+ "shadow_signals_per_utc_day": {
+  "2026-12-22": 266,
+  "2026-12-23": 299,
+  "2026-12-24": 7774
+ },
+ "shadow_emit_lines_per_day": {
+  "2026-12-22": 29,
+  "2026-12-23": 60,
+  "2026-12-24": 1317
+ },
+ "executor_cycles_per_utc_day": {
+  "2026-12-22": 19,
+  "2026-12-23": 1097,
+  "2026-12-24": 620
+ },
+ "t3_admitted_by_day_sampled": {},
+ "t3_current": "heartbeat t3_admitted + gate re-probe 6h",
+ "crypto_24_7": "collector+executor run continuously (heartbeat cycles + coverage AF5); no session gating on crypto universe"
+}
