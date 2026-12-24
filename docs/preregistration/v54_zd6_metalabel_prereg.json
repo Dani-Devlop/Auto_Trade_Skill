@@ -1,0 +1,19 @@
+{
+ "schema": "v54_zd6_metalabel_prereg",
+ "phase": "PHASE 3X-FULL (v54.1) ZD6 ML META-LABEL (owner word DEEP RESEARCH; R118; prereg committed BEFORE run R13): meta-label P(win|entry) on the VALIDATED-ONLY input set = the 20 BOUND survivors (Track BE1 3 + Track DA 17; accrual-only binds under the standing ZC2 owner word). Model: numpy logistic regression, 8 FROZEN meta features (atr/close vol, 8-bar return, rsi14 level, ema20 distance in ATR, adx14, vol_pct_rank, hour-of-day, 1-lag range ratio; all closed-bar, fail-closed NaN drop). Labels: be1r_t outcome rows (1R target/trailing) => binary win \u2014 outcome-label semantics carried by the frozen base engine (R15 mapping, disclosed). Purged 6-fold CV ordered by entry ts with embargo 24 rows (no leakage). Gates: mean OOS AUC >= 0.55 AND label-permutation perm_p <= 0.05 (200 label-rand perms, CV retrained each) AND BH-FDR alpha 0.05 across the 20 cells. Survivors enqueue as meta-label hypotheses (RESEARCH-ONLY; no gate re-shop R10; promotion forward-gated R142/R145; never summed with 8,125,655).",
+ "generated_utc": "2026-12-24T18:35:25Z",
+ "n_cells": 20,
+ "n_features": 8,
+ "cv": {
+  "folds": 6,
+  "embargo_rows": 24,
+  "ordered_by": "entry ts"
+ },
+ "gates": {
+  "oos_auc_min": 0.55,
+  "perm_p_max": 0.05,
+  "perms": 200,
+  "bh_alpha": 0.05
+ },
+ "seed": 20261225
+}
