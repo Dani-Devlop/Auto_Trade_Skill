@@ -37,7 +37,10 @@ TESTS/OBSERVABILITY/KNOWLEDGE ; RUBRIC HONEST ; FORKS ; CONTINGENCY.
 
 - forward_paper_trades 21 → **22**; research_trades 116; forward_demo_trades 0; pass-set orders 0;
   historical 8,125,655 NEVER summed; forward_start 2026-12-12T16:53:54Z; composition **338**;
-  audit seq 115 → 116+ (v53.2 appends); origin fresh; MT5 demo-CONNECTED; EA green; counters monotonic.
+  audit: committed ledger ended at seq 110 (v53's claimed seq 111..115 rows were unstaged and lost —
+  DEFECT DISCLOSED; repaired this cycle: consolidated v53 repair row + 4 v53_2 rows = seq 0..115 chain
+  verified); live state-tree ledger stale at seq 85 (2026-23 writer duality) flagged for owner-worded
+  resync (R51: not silently rewritten); origin fresh; MT5 demo-CONNECTED; EA green; counters monotonic.
 
 ## Honesty contract
 
