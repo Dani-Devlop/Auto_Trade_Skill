@@ -710,7 +710,7 @@ TRACK_DB_FORWARD_START_UTC = "2026-12-24T18:44:19Z"  # v54.1 ZD2 pin: first post
 # =========================================================================
 # v47c R166(4) BIND GC (owner instruction 'bind immediately' in the PHASE 4C
 # message): the SG1 book-mining BH-FDR survivor BKE-div5-AVAXUSDT (RSI
-# Divergence, Wilder 1978; module sha16 084f632db207ff8f; spec sha16 bd4e04fe5d9b4147) activates as
+# Divergence, Wilder 1978; module sha16 084f632db207ff8f; spec sha16 197827f47e00c040) activates as
 # FORWARD-ACCRUAL-ONLY Track GC via the DEVICE-PARITY primitive construction
 # (amendment_5 re-verification PASS p_t 5e-06 BEFORE bind). Promotion STILL
 # requires the frozen forward gates R142/R145 on LIVE counters; counters
@@ -724,7 +724,7 @@ TRACK_DB_FORWARD_START_UTC = "2026-12-24T18:44:19Z"  # v54.1 ZD2 pin: first post
 # =========================================================================
 _TRACK_GC_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackgc_cells_v47c.json"
 _TRACK_GC_SPEC = json.loads(_TRACK_GC_SPEC_PATH.read_text())
-assert _hashlib.sha256(_TRACK_GC_SPEC_PATH.read_bytes()).hexdigest()[:16] == "bd4e04fe5d9b4147", "Track GC spec sha16 drift (fail-closed)"
+assert _hashlib.sha256(_TRACK_GC_SPEC_PATH.read_bytes()).hexdigest()[:16] == "197827f47e00c040", "Track GC spec sha16 drift (fail-closed)"
 assert _hashlib.sha256((pathlib.Path(__file__).resolve().parents[1] / "scripts" / "v47c_families_book.py").read_bytes()).hexdigest()[:16] == "084f632db207ff8f", "Track GC module sha16 drift (fail-closed)"
 TRACK_GC_FORWARD_START_UTC = "2026-12-24T22:12:11Z"  # v47c R166(4) PIN: first post-patch cycle observed verbatim in device executor.log at 22:12:11Z (composition 379, gc_bound=UNBOUND; cycle completed counters 22:15:15Z with track_gc_trades_forward=0 UNBOUND); lesson-26 mechanical bind (E/F/G/K/H34/L2/M/N/P/R/AC/AJ/AK/AO/AQ/AS/AT/AU/CS/BE1/DA/DB precedent); trades counted ONLY from this instant (R114); never retroactive
 TRACK_GC_FWD_START = (calendar.timegm(time.strptime(TRACK_GC_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
@@ -4331,7 +4331,7 @@ def main() -> int:
                                     "amendment_5 re-verification PASS p_t 5e-06 BEFORE bind); "
                                     "no registry-base overlay — mined->bound parity by "
                                     "construction; promotion still forward-gated R142/R145"
-                                    % ("bd4e04fe5d9b4147", "084f632db207ff8f"))
+                                    % ("197827f47e00c040", "084f632db207ff8f"))
         if scen["id"] in _TRACK_X_IDS_SET:
             m["track_x_bound"] = x_bound_row
             m["track_x_forward_start_utc"] = TRACK_X_FORWARD_START_UTC or None
@@ -4775,7 +4775,7 @@ def main() -> int:
                             "runs; spec sha16 %s; module sha16 %s; device-parity re-verification PASS "
                             "p_t 5e-06 BEFORE bind); UNBOUND lesson-26 until first post-patch cycle "
                             "observed verbatim; promotion still forward-gated R142/R145; never summed "
-                            "with historical 8,125,655" % ("bd4e04fe5d9b4147", "084f632db207ff8f"))
+                            "with historical 8,125,655" % ("197827f47e00c040", "084f632db207ff8f"))
     out["track_db_trades_forward"] = int(sum(track_db_fwd.values()))
     out["track_db_cells_forward"] = dict(track_db_fwd)
     out["track_db_note"] = ("Track DB cells (v54.1 ZD2 BIND, R167 bind immediately + standing owner word "
