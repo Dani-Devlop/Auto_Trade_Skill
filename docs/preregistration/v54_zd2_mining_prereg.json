@@ -4,7 +4,7 @@
  "generated_utc": "2026-12-24T18:19:10Z",
  "predicates": "scripts/v54_families_l.py fam_cond (NEW frozen L-series; sha16 6635def9c6399898; zero tag overlap vs 236 used tags mechanically asserted)",
  "predicates_module_sha16": "6635def9c6399898",
- "n_declared": 5120,
+ "n_declared": 5504,
  "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234 from docs/preregistration/v51_yf_research_prereg.json#gates; BH-FDR alpha 0.05 across ALL variants of the respective battery",
  "gates_tuple": [
   50,
@@ -195,7 +195,13 @@
   "V10-000716",
   "V10-000730",
   "V10-000731",
-  "V10-000735"
+  "V10-000735",
+  "V10-001192",
+  "V10-001196",
+  "V10-001200",
+  "V10-001206",
+  "V10-001215",
+  "V10-001218"
  ],
  "bases_detail": [
   {
@@ -677,7 +683,49 @@
    "symbol": "EURCHF",
    "tf": "m15",
    "oos_n": 224
+  },
+  {
+   "sid": "V10-001192",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "oos_n": 300
+  },
+  {
+   "sid": "V10-001196",
+   "symbol": "USDJPY",
+   "tf": "h1",
+   "oos_n": 54
+  },
+  {
+   "sid": "V10-001200",
+   "symbol": "GBPUSD",
+   "tf": "h1",
+   "oos_n": 125
+  },
+  {
+   "sid": "V10-001206",
+   "symbol": "EURGBP",
+   "tf": "m15",
+   "oos_n": 84
+  },
+  {
+   "sid": "V10-001215",
+   "symbol": "USDJPY",
+   "tf": "m30",
+   "oos_n": 223
+  },
+  {
+   "sid": "V10-001218",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "oos_n": 110
   }
  ],
- "excluded_count": 157
+ "excluded_count": 157,
+ "amendment_1": {
+  "utc": "2026-12-24T18:30:50Z",
+  "reason": "LK family (ema8/ema21 signed-spread persistence) is EXPECTED computability-zero in the sandbox miner: vb.indicators computes ema20/50/200 only (frozen set) -> _ind(h1,'ema8') returns None -> LK rows dropped fail-closed (disclosed). To keep the MASSIVE N>=5000 EVALUATED bar honest, bases extended 80->86 by mechanical registry continuation; N declared 5120->5504; expected evaluated 5504-344(LK=86x4)=5160 >= 5000.",
+  "orig_sha16": "035af6b329c77792",
+  "lk_expected_evaluated": 0
+ }
 }
