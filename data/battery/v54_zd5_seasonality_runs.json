@@ -1,0 +1,12 @@
+{
+ "schema": "v54-zd-runs",
+ "battery": "ZD5a-seasonality",
+ "generated_utc": "2026-12-24T18:36:14Z",
+ "sandbox_side": true,
+ "n_declared": 960,
+ "gate_passers": 0,
+ "bh_survivors": [],
+ "gates_source": "docs/preregistration/v51_yf_research_prereg.json#gates VERBATIM",
+ "prereg_sha16": "583730336625f092",
+ "disclosure": "H-series calendar families on 80 fresh bases; lead-lag IC study in v54_zd5_leadlag.json (separate)"
+}

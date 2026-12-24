@@ -1,0 +1,30 @@
+{
+ "schema": "v54-zd5-leadlag",
+ "battery": "ZD5b-cross-asset-lead-lag",
+ "prereg_sha16": "583730336625f092",
+ "gates": {
+  "abs_ic_min": 0.05,
+  "perm_p_max": 0.05,
+  "perms": 2000,
+  "bh_alpha": 0.05
+ },
+ "generated_utc": "2026-12-24T18:49:33Z",
+ "pairs": [
+  {
+   "n": 11836,
+   "ic": -0.03084,
+   "perm_p": 0.002,
+   "verdict": "FAIL",
+   "pair": "XAUUSD_h1 -> XAGUSD_next_h1"
+  },
+  {
+   "n": 3998,
+   "ic": -0.02517,
+   "perm_p": 0.12094,
+   "verdict": "FAIL",
+   "pair": "BTCUSDT_1h -> ETHUSDT_next_1h"
+  }
+ ],
+ "bh_survivors": [],
+ "disclosure": "association evidence only; no cells; real data (registry store + Binance public)"
+}

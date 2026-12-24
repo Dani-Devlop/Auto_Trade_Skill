@@ -1,0 +1,129 @@
+{
+ "schema": "v54-zd6-metalabel-runs",
+ "battery": "ZD6-ml-meta-label",
+ "prereg_sha16": "e77df92c283f7a76",
+ "generated_utc": "2026-12-24T18:41:54Z",
+ "sandbox_side": true,
+ "inputs": "validated-only bound survivors (Track BE1 3 + Track DA 17)",
+ "model": "numpy logistic, 8 frozen meta features, purged 6-fold CV (embargo 24 bars)",
+ "label_semantics": "be1r_t outcome rows (1R target/trailing) => binary win label; disclosed as outcome-label semantics carried by the base engine (R15)",
+ "gates": {
+  "oos_auc_min": 0.55,
+  "perm_p_max": 0.05,
+  "perms": 200,
+  "bh_alpha": 0.05
+ },
+ "n_cells": 20,
+ "bh_survivors": [],
+ "results": [
+  {
+   "cell": "EEJprs_dn-V10-V10-000201",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEJprs_up-V10-V10-000203",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EENnet5_dn-V10-V10-000364",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEFd1_up3-V10-V10-000344",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEFd1_up3-V10-V10-000345",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EECd10_near-V10-V10-000356",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EECd10_ext-V10-V10-000180",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEKzdev_mid-V10-V10-000203",
+   "n_entries": 296,
+   "oos_auc": 0.4024,
+   "perm_p": 0.9801,
+   "verdict": "FAIL"
+  },
+  {
+   "cell": "EEIe20_2dn-V10-V10-000305",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEFd1_dn3-V10-V10-000203",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EENnet5_dn-V10-V10-000180",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EECd10_mid-V10-V10-000203",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EECd10_near-V10-V10-000357",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEBhh_hi-V10-V10-000311",
+   "n_entries": 50,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEEh4rng_ext-V10-V10-000305",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EECd10_ext-V10-V10-000364",
+   "n_entries": 0,
+   "verdict": "FAIL_n_entries<60"
+  },
+  {
+   "cell": "EEOwick_dn-V10-V10-000203",
+   "n_entries": 127,
+   "oos_auc": 0.3133,
+   "perm_p": 1.0,
+   "verdict": "FAIL"
+  },
+  {
+   "cell": "TRACKBE1-001",
+   "n_entries": 251,
+   "oos_auc": 0.5546,
+   "perm_p": 0.0995,
+   "verdict": "FAIL"
+  },
+  {
+   "cell": "TRACKBE1-002",
+   "n_entries": 109,
+   "oos_auc": 0.7213,
+   "perm_p": 0.005,
+   "verdict": "FAIL_BH"
+  },
+  {
+   "cell": "TRACKBE1-003",
+   "n_entries": 78,
+   "verdict": "FAIL_cv_coverage"
+  }
+ ],
+ "disclosure": "survivors enqueue as meta-label hypotheses; NO gate re-shop; promotion forward-gated"
+}

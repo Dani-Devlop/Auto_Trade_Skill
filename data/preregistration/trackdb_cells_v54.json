@@ -1,0 +1,366 @@
+{
+ "schema": "trackdb_cells_v54",
+ "phase": "PHASE 3X-FULL (v54.1) ZD2 MASSIVE MINING round-5 (owner words DEEP RESEARCH + MASSIVE MINING N=5000+; R167 bind immediately): 20 BH-FDR survivors of N=5504 = 86 NEW zero-overlap bases x 16 NEW L-series tags (LA..LP, module sha16 66b3dce6d02102e6) x 4ks; prereg sha16 86d46332f4ee452c (amendments 1+2 disclosed BEFORE run); 63 gate-passers; BH-FDR alpha 0.05 across ALL variants",
+ "generated_utc": "2026-12-24T18:40:30Z",
+ "source_results": "data/battery/v54_zd2_mining_runs.json",
+ "prereg": "docs/preregistration/v54_zd2_mining_prereg.json",
+ "prereg_sha16": "86d46332f4ee452c",
+ "predicates_module": "scripts/v54_families_l.py",
+ "predicates_module_sha16": "66b3dce6d02102e6",
+ "n_declared": 5504,
+ "gate_passers": 63,
+ "n_survivors": 20,
+ "target_disclosure": "R167 target >=50 new survivors NOT MET round-4 17 + round-5 20 = 37 cumulative (honest; no inflation)",
+ "ord_rule": "BH-FDR survivors sorted by p_t ascending then id (mechanical)",
+ "bind_state": "BOUND_FORWARD_ACCRUAL_ONLY (R167 bind immediately; ZC2 owner word BIND ALL SURVIVORS standing; lesson-26 UNBOUND first cycle then pinned; SPA SERIES-PENDING R158; counters monotonic; kill armed; rc=7 LOCKED)",
+ "caveats": [
+  "BACKTEST survivors: walk-forward OOS rows of historical store, NOT fresh OOS",
+  "entry-side only (R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED at live cross",
+  "ELMfm_edge-000478/000479 JPXJPY registry twins (mechanical bind, disclosed)",
+  "LK family computability-zero in miner (disclosed amendment-1); LK cells absent from survivors accordingly",
+  "cells on symbols without live stores fail-closed zero-accrual",
+  "never summed with historical 8,125,655"
+ ],
+ "cells": [
+  {
+   "id": "TRACKDB-001",
+   "mine_id": "ELDll_lo-V10-V10-001192",
+   "base_sid": "V10-001192",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "tag": "LD",
+   "k": "ll_lo",
+   "filt_oos": {
+    "n": 95,
+    "wr": 0.5368,
+    "pf": 2.9937,
+    "exp_R": 0.986,
+    "dd_pct_at_rung": 1.46
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKDB-002",
+   "mine_id": "ELEfe_strong-V10-V10-001192",
+   "base_sid": "V10-001192",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "tag": "LE",
+   "k": "fe_strong",
+   "filt_oos": {
+    "n": 124,
+    "wr": 0.5565,
+    "pf": 3.2438,
+    "exp_R": 1.0481,
+    "dd_pct_at_rung": 0.82
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKDB-003",
+   "mine_id": "ELJfj_dn-V10-V10-001192",
+   "base_sid": "V10-001192",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "tag": "LJ",
+   "k": "fj_dn",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.6275,
+    "pf": 4.3871,
+    "exp_R": 1.3261,
+    "dd_pct_at_rung": 1.13
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKDB-004",
+   "mine_id": "ELMfm_edge-V10-V10-000488",
+   "base_sid": "V10-000488",
+   "symbol": "EURAUD",
+   "tf": "m30",
+   "tag": "LM",
+   "k": "fm_edge",
+   "filt_oos": {
+    "n": 84,
+    "wr": 0.6786,
+    "pf": 5.4161,
+    "exp_R": 1.5331,
+    "dd_pct_at_rung": 0.97
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKDB-005",
+   "mine_id": "ELMfm_lo-V10-V10-000571",
+   "base_sid": "V10-000571",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "tag": "LM",
+   "k": "fm_lo",
+   "filt_oos": {
+    "n": 304,
+    "wr": 0.4046,
+    "pf": 1.8836,
+    "exp_R": 0.5577,
+    "dd_pct_at_rung": 3.41
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKDB-006",
+   "mine_id": "ELMfm_lo-V10-V10-000625",
+   "base_sid": "V10-000625",
+   "symbol": "NSXUSD",
+   "tf": "m30",
+   "tag": "LM",
+   "k": "fm_lo",
+   "filt_oos": {
+    "n": 92,
+    "wr": 0.5761,
+    "pf": 3.9217,
+    "exp_R": 1.2764,
+    "dd_pct_at_rung": 1.44
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKDB-007",
+   "mine_id": "ELOfo_lo-V10-V10-001192",
+   "base_sid": "V10-001192",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "tag": "LO",
+   "k": "fo_lo",
+   "filt_oos": {
+    "n": 101,
+    "wr": 0.6733,
+    "pf": 5.3442,
+    "exp_R": 1.529,
+    "dd_pct_at_rung": 1.21
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKDB-008",
+   "mine_id": "ELFff_0-V10-V10-000434",
+   "base_sid": "V10-000434",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "tag": "LF",
+   "k": "ff_0",
+   "filt_oos": {
+    "n": 346,
+    "wr": 0.3988,
+    "pf": 1.7581,
+    "exp_R": 0.4988,
+    "dd_pct_at_rung": 3.17
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "TRACKDB-009",
+   "mine_id": "ELMfm_lo-V10-V10-000603",
+   "base_sid": "V10-000603",
+   "symbol": "USDCHF",
+   "tf": "h1",
+   "tag": "LM",
+   "k": "fm_lo",
+   "filt_oos": {
+    "n": 62,
+    "wr": 0.5645,
+    "pf": 3.4508,
+    "exp_R": 1.1639,
+    "dd_pct_at_rung": 1.35
+   },
+   "p_t": 2e-06
+  },
+  {
+   "id": "TRACKDB-010",
+   "mine_id": "ELPfp_0-V10-V10-000625",
+   "base_sid": "V10-000625",
+   "symbol": "NSXUSD",
+   "tf": "m30",
+   "tag": "LP",
+   "k": "fp_0",
+   "filt_oos": {
+    "n": 74,
+    "wr": 0.527,
+    "pf": 3.2366,
+    "exp_R": 1.0843,
+    "dd_pct_at_rung": 1.23
+   },
+   "p_t": 2e-06
+  },
+  {
+   "id": "TRACKDB-011",
+   "mine_id": "ELFff_0-V10-V10-000488",
+   "base_sid": "V10-000488",
+   "symbol": "EURAUD",
+   "tf": "m30",
+   "tag": "LF",
+   "k": "ff_0",
+   "filt_oos": {
+    "n": 140,
+    "wr": 0.4643,
+    "pf": 2.2363,
+    "exp_R": 0.7157,
+    "dd_pct_at_rung": 1.33
+   },
+   "p_t": 8e-06
+  },
+  {
+   "id": "TRACKDB-012",
+   "mine_id": "ELDll_0-V10-V10-001200",
+   "base_sid": "V10-001200",
+   "symbol": "GBPUSD",
+   "tf": "h1",
+   "tag": "LD",
+   "k": "ll_0",
+   "filt_oos": {
+    "n": 74,
+    "wr": 0.5135,
+    "pf": 2.9264,
+    "exp_R": 0.9801,
+    "dd_pct_at_rung": 0.73
+   },
+   "p_t": 1.1e-05
+  },
+  {
+   "id": "TRACKDB-013",
+   "mine_id": "ELMfm_edge-V10-V10-000478",
+   "base_sid": "V10-000478",
+   "symbol": "JPXJPY",
+   "tf": "h4",
+   "tag": "LM",
+   "k": "fm_edge",
+   "filt_oos": {
+    "n": 145,
+    "wr": 0.4276,
+    "pf": 2.1481,
+    "exp_R": 0.6393,
+    "dd_pct_at_rung": 2.89
+   },
+   "p_t": 3.1e-05
+  },
+  {
+   "id": "TRACKDB-014",
+   "mine_id": "ELMfm_edge-V10-V10-000479",
+   "base_sid": "V10-000479",
+   "symbol": "JPXJPY",
+   "tf": "h4",
+   "tag": "LM",
+   "k": "fm_edge",
+   "filt_oos": {
+    "n": 145,
+    "wr": 0.4276,
+    "pf": 2.1481,
+    "exp_R": 0.6393,
+    "dd_pct_at_rung": 2.89
+   },
+   "p_t": 3.1e-05
+  },
+  {
+   "id": "TRACKDB-015",
+   "mine_id": "ELJfj_dn-V10-V10-000495",
+   "base_sid": "V10-000495",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "tag": "LJ",
+   "k": "fj_dn",
+   "filt_oos": {
+    "n": 55,
+    "wr": 0.5455,
+    "pf": 3.0988,
+    "exp_R": 1.0735,
+    "dd_pct_at_rung": 1.73
+   },
+   "p_t": 3.7e-05
+  },
+  {
+   "id": "TRACKDB-016",
+   "mine_id": "ELMfm_edge-V10-V10-000450",
+   "base_sid": "V10-000450",
+   "symbol": "CADJPY",
+   "tf": "m30",
+   "tag": "LM",
+   "k": "fm_edge",
+   "filt_oos": {
+    "n": 126,
+    "wr": 0.4524,
+    "pf": 2.1375,
+    "exp_R": 0.6943,
+    "dd_pct_at_rung": 2.48
+   },
+   "p_t": 4.5e-05
+  },
+  {
+   "id": "TRACKDB-017",
+   "mine_id": "ELMfm_lo-V10-V10-000627",
+   "base_sid": "V10-000627",
+   "symbol": "NZDUSD",
+   "tf": "m30",
+   "tag": "LM",
+   "k": "fm_lo",
+   "filt_oos": {
+    "n": 179,
+    "wr": 0.4246,
+    "pf": 1.8649,
+    "exp_R": 0.555,
+    "dd_pct_at_rung": 2.74
+   },
+   "p_t": 6.9e-05
+  },
+  {
+   "id": "TRACKDB-018",
+   "mine_id": "ELJfj_up-V10-V10-000598",
+   "base_sid": "V10-000598",
+   "symbol": "EURJPY",
+   "tf": "h1",
+   "tag": "LJ",
+   "k": "fj_up",
+   "filt_oos": {
+    "n": 60,
+    "wr": 0.5,
+    "pf": 2.8443,
+    "exp_R": 0.9591,
+    "dd_pct_at_rung": 1.24
+   },
+   "p_t": 0.000101
+  },
+  {
+   "id": "TRACKDB-019",
+   "mine_id": "ELOfo_lo-V10-V10-000475",
+   "base_sid": "V10-000475",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "tag": "LO",
+   "k": "fo_lo",
+   "filt_oos": {
+    "n": 55,
+    "wr": 0.5455,
+    "pf": 2.7957,
+    "exp_R": 0.9929,
+    "dd_pct_at_rung": 0.91
+   },
+   "p_t": 0.000132
+  },
+  {
+   "id": "TRACKDB-020",
+   "mine_id": "ELJfj_bal-V10-V10-001215",
+   "base_sid": "V10-001215",
+   "symbol": "USDJPY",
+   "tf": "m30",
+   "tag": "LJ",
+   "k": "fj_bal",
+   "filt_oos": {
+    "n": 101,
+    "wr": 0.4356,
+    "pf": 2.2711,
+    "exp_R": 0.7081,
+    "dd_pct_at_rung": 1.79
+   },
+   "p_t": 0.000137
+  }
+ ]
+}

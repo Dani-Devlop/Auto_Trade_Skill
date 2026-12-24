@@ -1,0 +1,47 @@
+{
+ "schema": "trackzd1_cells_v54",
+ "phase": "PHASE 3X-FULL (v54.1) ZD1 VE2 re-run proper staging (owner word DEEP RESEARCH; R134): 2 BH-FDR survivors of the verbatim v49 WH1 grid re-run N=96; ENQUEUED INERT \u2014 NO bind without owner word",
+ "generated_utc": "2026-12-24T18:49:15Z",
+ "n_declared": 96,
+ "gate_passers": 4,
+ "n_survivors": 2,
+ "bind_state": "INERT_ENQUEUED (mission text: enqueue only; NO bind without owner word; SPA SERIES-PENDING R158)",
+ "caveats": [
+  "walk-forward OOS of historical store, NOT fresh OOS",
+  "never summed with 8,125,655"
+ ],
+ "cells": [
+  {
+   "id": "TRACKZD1-001",
+   "mine_id": "VE2-V10-024378-vol_hi-fresh",
+   "base_sid": "V10-024378",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "leg": "vol_hi/fresh",
+   "filt_oos": {
+    "n": 119,
+    "wr": 0.7227,
+    "pf": 5.8878,
+    "exp_R": 1.3506,
+    "dd_pct_at_rung": 1.31
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "TRACKZD1-002",
+   "mine_id": "VE2-V10-024378-vol_lo-fresh",
+   "base_sid": "V10-024378",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "leg": "vol_lo/fresh",
+   "filt_oos": {
+    "n": 103,
+    "wr": 0.6602,
+    "pf": 5.4836,
+    "exp_R": 1.5805,
+    "dd_pct_at_rung": 1.76
+   },
+   "p_t": 0.0
+  }
+ ]
+}

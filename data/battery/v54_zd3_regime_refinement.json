@@ -1,0 +1,125 @@
+{
+ "schema": "v54-zd-runs",
+ "battery": "ZD3-regime-refinement",
+ "generated_utc": "2026-12-24T18:35:49Z",
+ "sandbox_side": true,
+ "n_declared": 51,
+ "gate_passers": 10,
+ "bh_survivors": [
+  {
+   "id": "ZR-EEJprs_dn-V10-V10-000201-vol_mid",
+   "base": "V10-000201",
+   "sym": "CHFJPY",
+   "leg": "EEJprs_dn-V10-V10-000201/vol_mid",
+   "filt_oos": {
+    "n": 61,
+    "wr": 0.541,
+    "pf": 3.2411,
+    "exp_R": 1.0966,
+    "dd_pct_at_rung": 0.95
+   },
+   "p_t": 9e-06
+  },
+  {
+   "id": "ZR-EENnet5_dn-V10-V10-000364-vol_lo",
+   "base": "V10-000364",
+   "sym": "USDCHF",
+   "leg": "EENnet5_dn-V10-V10-000364/vol_lo",
+   "filt_oos": {
+    "n": 116,
+    "wr": 0.5431,
+    "pf": 3.4213,
+    "exp_R": 0.915,
+    "dd_pct_at_rung": 1.01
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "ZR-EECd10_ext-V10-V10-000180-vol_hi",
+   "base": "V10-000180",
+   "sym": "AUDJPY",
+   "leg": "EECd10_ext-V10-V10-000180/vol_hi",
+   "filt_oos": {
+    "n": 63,
+    "wr": 0.4921,
+    "pf": 2.5594,
+    "exp_R": 0.8652,
+    "dd_pct_at_rung": 1.48
+   },
+   "p_t": 0.000278
+  },
+  {
+   "id": "ZR-EEKzdev_mid-V10-V10-000203-vol_lo",
+   "base": "V10-000203",
+   "sym": "EURAUD",
+   "leg": "EEKzdev_mid-V10-V10-000203/vol_lo",
+   "filt_oos": {
+    "n": 118,
+    "wr": 0.4661,
+    "pf": 2.3818,
+    "exp_R": 0.7907,
+    "dd_pct_at_rung": 2.01
+   },
+   "p_t": 8e-06
+  },
+  {
+   "id": "ZR-EEIe20_2dn-V10-V10-000305-vol_hi",
+   "base": "V10-000305",
+   "sym": "JPXJPY",
+   "leg": "EEIe20_2dn-V10-V10-000305/vol_hi",
+   "filt_oos": {
+    "n": 68,
+    "wr": 0.5588,
+    "pf": 3.3792,
+    "exp_R": 0.8481,
+    "dd_pct_at_rung": 0.8
+   },
+   "p_t": 0.000135
+  },
+  {
+   "id": "ZR-EEFd1_dn3-V10-V10-000203-vol_lo",
+   "base": "V10-000203",
+   "sym": "EURAUD",
+   "leg": "EEFd1_dn3-V10-V10-000203/vol_lo",
+   "filt_oos": {
+    "n": 110,
+    "wr": 0.4636,
+    "pf": 2.3536,
+    "exp_R": 0.7796,
+    "dd_pct_at_rung": 1.82
+   },
+   "p_t": 2.1e-05
+  },
+  {
+   "id": "ZR-EEEh4rng_ext-V10-V10-000305-vol_hi",
+   "base": "V10-000305",
+   "sym": "JPXJPY",
+   "leg": "EEEh4rng_ext-V10-V10-000305/vol_hi",
+   "filt_oos": {
+    "n": 74,
+    "wr": 0.5541,
+    "pf": 2.9889,
+    "exp_R": 0.7327,
+    "dd_pct_at_rung": 1.66
+   },
+   "p_t": 0.000181
+  },
+  {
+   "id": "ZR-EECd10_ext-V10-V10-000364-vol_lo",
+   "base": "V10-000364",
+   "sym": "USDCHF",
+   "leg": "EECd10_ext-V10-V10-000364/vol_lo",
+   "filt_oos": {
+    "n": 67,
+    "wr": 0.5373,
+    "pf": 3.8368,
+    "exp_R": 1.1252,
+    "dd_pct_at_rung": 1.78
+   },
+   "p_t": 7.2e-05
+  }
+ ],
+ "gates_source": "docs/preregistration/v51_yf_research_prereg.json#gates VERBATIM",
+ "prereg_sha16": "93d52f73d4cadd1c",
+ "disclosure": "rvol tercile x the 17 round-4 survivors (51 variants)"
+}

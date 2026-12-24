@@ -1,0 +1,26 @@
+{
+ "schema": "v54-zd8-confirmatory-runs",
+ "battery": "ZD8-confirmatory-carry",
+ "prereg_sha16": "b56384abaa6458bf",
+ "hypothesis": {
+  "variant": "EEJprs_up-V10-V10-000203",
+  "base": "V10-000203",
+  "symbol": "EURAUD",
+  "tag": "EJ",
+  "k": "prs_up",
+  "track_cell": "TRACKDA-006"
+ },
+ "n_kept": 0,
+ "obs_mean_R": NaN,
+ "wr": NaN,
+ "perm_p": 0.0,
+ "perms": 10000,
+ "split_half": {
+  "first_mean_R": NaN,
+  "second_mean_R": NaN
+ },
+ "decision_rule": "perm_p<=0.05 AND split-half expR>0 both => CONFIRMED (evidence upgrade only); otherwise NOT CONFIRMED (honest; cell remains accrual-only, gates unchanged)",
+ "verdict": "NOT CONFIRMED",
+ "generated_utc": "2026-12-24T18:38:14Z",
+ "disclosure": "confirmatory evidence ONLY; cell remains accrual-only; promotion forward-gated R142/R145"
+}
