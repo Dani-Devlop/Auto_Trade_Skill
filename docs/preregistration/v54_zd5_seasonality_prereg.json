@@ -1,0 +1,609 @@
+{
+ "schema": "v54_zd5_seasonality_prereg",
+ "phase": "PHASE 3X-FULL (v54.1) ZD5 SEASONALITY + CROSS-ASSET + EVENT-DRIVEN (owner word DEEP RESEARCH; prereg committed BEFORE run R13): (a) H-series calendar families HA/HB/HC x 4 ks x 80 NEW zero-overlap bases (selection continues AFTER ZD2's allocation; same data test + gates + BH-FDR) = 960 variants; (b) CROSS-ASSET lead-lag IC study (XAUUSD h1 -> XAGUSD next-bar; BTCUSDT 1h -> ETHUSDT next-bar; spearman IC + 2000-perm p + BH-FDR alpha 0.05; association evidence only \u2014 enqueue as preregistered hypotheses, no cells) \u2014 gates |IC|>=0.05, perm_p<=0.05, n>=1000; (c) EVENT windows are the mechanical calendar set in HB (month-end \u00b12d, quarter-end \u00b13d, third-Friday \u00b11d) \u2014 NO external calendar claims (no fabricated dates).",
+ "generated_utc": "2026-12-24T18:19:10Z",
+ "h_series_tags": {
+  "HA": [
+   "h_months_q1",
+   "h_months_q2",
+   "h_months_q3",
+   "h_months_q4"
+  ],
+  "HB": [
+   "h_monthend",
+   "h_quarterend",
+   "h_thirdfri",
+   "h_other"
+  ],
+  "HC": [
+   "h_week1",
+   "h_week2",
+   "h_week3",
+   "h_week45"
+  ]
+ },
+ "n_declared_variants_a": 960,
+ "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234 from docs/preregistration/v51_yf_research_prereg.json#gates; BH-FDR alpha 0.05 across ALL variants of the respective battery",
+ "gates_tuple": [
+  50,
+  1.5,
+  1.2,
+  15,
+  1.5,
+  0.05,
+  0.05,
+  1234
+ ],
+ "ic_gates": {
+  "abs_ic_min": 0.05,
+  "perm_p_max": 0.05,
+  "min_n": 1000,
+  "perms": 2000,
+  "bh_alpha": 0.05
+ },
+ "seed": 20261225,
+ "bases_registry": [
+  "V10-000736",
+  "V10-000740",
+  "V10-000745",
+  "V10-000746",
+  "V10-000751",
+  "V10-000752",
+  "V10-000754",
+  "V10-000757",
+  "V10-000758",
+  "V10-000760",
+  "V10-000763",
+  "V10-000766",
+  "V10-000768",
+  "V10-000769",
+  "V10-000772",
+  "V10-000773",
+  "V10-000774",
+  "V10-000777",
+  "V10-000778",
+  "V10-000782",
+  "V10-000783",
+  "V10-000784",
+  "V10-000785",
+  "V10-000786",
+  "V10-000792",
+  "V10-000793",
+  "V10-000798",
+  "V10-000803",
+  "V10-000805",
+  "V10-000806",
+  "V10-000810",
+  "V10-000811",
+  "V10-000812",
+  "V10-000813",
+  "V10-000814",
+  "V10-000821",
+  "V10-000822",
+  "V10-000823",
+  "V10-000824",
+  "V10-000825",
+  "V10-000826",
+  "V10-000828",
+  "V10-000831",
+  "V10-000832",
+  "V10-000833",
+  "V10-000836",
+  "V10-000838",
+  "V10-000842",
+  "V10-000845",
+  "V10-000846",
+  "V10-000847",
+  "V10-000848",
+  "V10-000849",
+  "V10-000850",
+  "V10-000851",
+  "V10-000852",
+  "V10-000924",
+  "V10-000925",
+  "V10-000931",
+  "V10-000942",
+  "V10-001034",
+  "V10-001036",
+  "V10-001076",
+  "V10-001137",
+  "V10-001138",
+  "V10-001149",
+  "V10-001152",
+  "V10-001157",
+  "V10-001160",
+  "V10-001161",
+  "V10-001164",
+  "V10-001165",
+  "V10-001171",
+  "V10-001172",
+  "V10-001173",
+  "V10-001174",
+  "V10-001176",
+  "V10-001182",
+  "V10-001190",
+  "V10-001191"
+ ],
+ "bases_detail": [
+  {
+   "sid": "V10-000736",
+   "symbol": "GBPUSD",
+   "tf": "h4",
+   "oos_n": 71
+  },
+  {
+   "sid": "V10-000740",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "oos_n": 1599
+  },
+  {
+   "sid": "V10-000745",
+   "symbol": "EURUSD",
+   "tf": "m30",
+   "oos_n": 136
+  },
+  {
+   "sid": "V10-000746",
+   "symbol": "GBPCHF",
+   "tf": "m30",
+   "oos_n": 77
+  },
+  {
+   "sid": "V10-000751",
+   "symbol": "EURGBP",
+   "tf": "h1",
+   "oos_n": 300
+  },
+  {
+   "sid": "V10-000752",
+   "symbol": "EURGBP",
+   "tf": "h1",
+   "oos_n": 171
+  },
+  {
+   "sid": "V10-000754",
+   "symbol": "CADJPY",
+   "tf": "m30",
+   "oos_n": 288
+  },
+  {
+   "sid": "V10-000757",
+   "symbol": "EURGBP",
+   "tf": "m30",
+   "oos_n": 265
+  },
+  {
+   "sid": "V10-000758",
+   "symbol": "GBPJPY",
+   "tf": "h4",
+   "oos_n": 68
+  },
+  {
+   "sid": "V10-000760",
+   "symbol": "BCOUSD",
+   "tf": "m15",
+   "oos_n": 186
+  },
+  {
+   "sid": "V10-000763",
+   "symbol": "USDJPY",
+   "tf": "m30",
+   "oos_n": 257
+  },
+  {
+   "sid": "V10-000766",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "oos_n": 623
+  },
+  {
+   "sid": "V10-000768",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 172
+  },
+  {
+   "sid": "V10-000769",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 124
+  },
+  {
+   "sid": "V10-000772",
+   "symbol": "XAUUSD",
+   "tf": "m30",
+   "oos_n": 332
+  },
+  {
+   "sid": "V10-000773",
+   "symbol": "SPXUSD",
+   "tf": "m15",
+   "oos_n": 362
+  },
+  {
+   "sid": "V10-000774",
+   "symbol": "NZDUSD",
+   "tf": "m15",
+   "oos_n": 354
+  },
+  {
+   "sid": "V10-000777",
+   "symbol": "AUDUSD",
+   "tf": "h4",
+   "oos_n": 135
+  },
+  {
+   "sid": "V10-000778",
+   "symbol": "AUDUSD",
+   "tf": "h4",
+   "oos_n": 120
+  },
+  {
+   "sid": "V10-000782",
+   "symbol": "GBPJPY",
+   "tf": "h4",
+   "oos_n": 150
+  },
+  {
+   "sid": "V10-000783",
+   "symbol": "GBPJPY",
+   "tf": "h4",
+   "oos_n": 85
+  },
+  {
+   "sid": "V10-000784",
+   "symbol": "GBPJPY",
+   "tf": "h1",
+   "oos_n": 271
+  },
+  {
+   "sid": "V10-000785",
+   "symbol": "GBPJPY",
+   "tf": "h1",
+   "oos_n": 158
+  },
+  {
+   "sid": "V10-000786",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "oos_n": 110
+  },
+  {
+   "sid": "V10-000792",
+   "symbol": "GBPCHF",
+   "tf": "h4",
+   "oos_n": 191
+  },
+  {
+   "sid": "V10-000793",
+   "symbol": "GBPCHF",
+   "tf": "h4",
+   "oos_n": 117
+  },
+  {
+   "sid": "V10-000798",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "oos_n": 96
+  },
+  {
+   "sid": "V10-000803",
+   "symbol": "NSXUSD",
+   "tf": "m15",
+   "oos_n": 201
+  },
+  {
+   "sid": "V10-000805",
+   "symbol": "GBPUSD",
+   "tf": "m30",
+   "oos_n": 1303
+  },
+  {
+   "sid": "V10-000806",
+   "symbol": "EURGBP",
+   "tf": "h1",
+   "oos_n": 112
+  },
+  {
+   "sid": "V10-000810",
+   "symbol": "AUDJPY",
+   "tf": "m30",
+   "oos_n": 496
+  },
+  {
+   "sid": "V10-000811",
+   "symbol": "BCOUSD",
+   "tf": "m15",
+   "oos_n": 177
+  },
+  {
+   "sid": "V10-000812",
+   "symbol": "CADJPY",
+   "tf": "m15",
+   "oos_n": 667
+  },
+  {
+   "sid": "V10-000813",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "oos_n": 348
+  },
+  {
+   "sid": "V10-000814",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "oos_n": 152
+  },
+  {
+   "sid": "V10-000821",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "oos_n": 101
+  },
+  {
+   "sid": "V10-000822",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "oos_n": 101
+  },
+  {
+   "sid": "V10-000823",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "oos_n": 103
+  },
+  {
+   "sid": "V10-000824",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "oos_n": 52
+  },
+  {
+   "sid": "V10-000825",
+   "symbol": "EURAUD",
+   "tf": "h4",
+   "oos_n": 136
+  },
+  {
+   "sid": "V10-000826",
+   "symbol": "EURAUD",
+   "tf": "h4",
+   "oos_n": 50
+  },
+  {
+   "sid": "V10-000828",
+   "symbol": "XAGUSD",
+   "tf": "m15",
+   "oos_n": 252
+  },
+  {
+   "sid": "V10-000831",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "oos_n": 140
+  },
+  {
+   "sid": "V10-000832",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "oos_n": 140
+  },
+  {
+   "sid": "V10-000833",
+   "symbol": "NSXUSD",
+   "tf": "m15",
+   "oos_n": 564
+  },
+  {
+   "sid": "V10-000836",
+   "symbol": "GBPCHF",
+   "tf": "m30",
+   "oos_n": 87
+  },
+  {
+   "sid": "V10-000838",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "oos_n": 125
+  },
+  {
+   "sid": "V10-000842",
+   "symbol": "EURAUD",
+   "tf": "m30",
+   "oos_n": 98
+  },
+  {
+   "sid": "V10-000845",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "oos_n": 739
+  },
+  {
+   "sid": "V10-000846",
+   "symbol": "GBPJPY",
+   "tf": "h1",
+   "oos_n": 91
+  },
+  {
+   "sid": "V10-000847",
+   "symbol": "GBPJPY",
+   "tf": "h1",
+   "oos_n": 54
+  },
+  {
+   "sid": "V10-000848",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 272
+  },
+  {
+   "sid": "V10-000849",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 74
+  },
+  {
+   "sid": "V10-000850",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "oos_n": 250
+  },
+  {
+   "sid": "V10-000851",
+   "symbol": "GBPUSD",
+   "tf": "h4",
+   "oos_n": 122
+  },
+  {
+   "sid": "V10-000852",
+   "symbol": "GBPUSD",
+   "tf": "h4",
+   "oos_n": 77
+  },
+  {
+   "sid": "V10-000924",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "oos_n": 61
+  },
+  {
+   "sid": "V10-000925",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "oos_n": 61
+  },
+  {
+   "sid": "V10-000931",
+   "symbol": "USDJPY",
+   "tf": "m15",
+   "oos_n": 54
+  },
+  {
+   "sid": "V10-000942",
+   "symbol": "BCOUSD",
+   "tf": "m15",
+   "oos_n": 70
+  },
+  {
+   "sid": "V10-001034",
+   "symbol": "BCOUSD",
+   "tf": "m30",
+   "oos_n": 100
+  },
+  {
+   "sid": "V10-001036",
+   "symbol": "CADJPY",
+   "tf": "m30",
+   "oos_n": 52
+  },
+  {
+   "sid": "V10-001076",
+   "symbol": "JPXJPY",
+   "tf": "m15",
+   "oos_n": 164
+  },
+  {
+   "sid": "V10-001137",
+   "symbol": "NSXUSD",
+   "tf": "h1",
+   "oos_n": 406
+  },
+  {
+   "sid": "V10-001138",
+   "symbol": "NSXUSD",
+   "tf": "h1",
+   "oos_n": 406
+  },
+  {
+   "sid": "V10-001149",
+   "symbol": "SPXUSD",
+   "tf": "m30",
+   "oos_n": 136
+  },
+  {
+   "sid": "V10-001152",
+   "symbol": "EURGBP",
+   "tf": "m30",
+   "oos_n": 100
+  },
+  {
+   "sid": "V10-001157",
+   "symbol": "AUDUSD",
+   "tf": "m30",
+   "oos_n": 583
+  },
+  {
+   "sid": "V10-001160",
+   "symbol": "CHFJPY",
+   "tf": "h4",
+   "oos_n": 81
+  },
+  {
+   "sid": "V10-001161",
+   "symbol": "CHFJPY",
+   "tf": "h4",
+   "oos_n": 62
+  },
+  {
+   "sid": "V10-001164",
+   "symbol": "EURAUD",
+   "tf": "m15",
+   "oos_n": 102
+  },
+  {
+   "sid": "V10-001165",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "oos_n": 50
+  },
+  {
+   "sid": "V10-001171",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 94
+  },
+  {
+   "sid": "V10-001172",
+   "symbol": "CADJPY",
+   "tf": "h1",
+   "oos_n": 63
+  },
+  {
+   "sid": "V10-001173",
+   "symbol": "EURCHF",
+   "tf": "h1",
+   "oos_n": 122
+  },
+  {
+   "sid": "V10-001174",
+   "symbol": "EURCHF",
+   "tf": "h1",
+   "oos_n": 52
+  },
+  {
+   "sid": "V10-001176",
+   "symbol": "EURUSD",
+   "tf": "m30",
+   "oos_n": 54
+  },
+  {
+   "sid": "V10-001182",
+   "symbol": "SPXUSD",
+   "tf": "m30",
+   "oos_n": 66
+  },
+  {
+   "sid": "V10-001190",
+   "symbol": "CADJPY",
+   "tf": "m30",
+   "oos_n": 292
+  },
+  {
+   "sid": "V10-001191",
+   "symbol": "JPXJPY",
+   "tf": "m15",
+   "oos_n": 64
+  }
+ ]
+}

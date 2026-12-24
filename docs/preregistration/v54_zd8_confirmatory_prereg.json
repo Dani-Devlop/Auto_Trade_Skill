@@ -1,0 +1,16 @@
+{
+ "schema": "v54_zd8_confirmatory_prereg",
+ "phase": "PHASE 3X-FULL (v54.1) ZD8 CONFIRMATORY CARRY (owner word DEEP RESEARCH; R113 single pre-reg own alpha; prereg committed BEFORE run R13): ONE hypothesis ONLY \u2014 EEJprs_up-V10-V10-000203 (EURAUD, EJ prs_up filter on base V10-000203; round-4 BH survivor, filt_oos n=50 pf=4.143 expR=+1.336 dd=0.64 p_t=1e-6). Test: 10,000 sign-flip permutations of the kept-row pnl vector; two-sided perm_p vs the observed mean; PLUS walk-forward split-half replication (first half vs second half of the OOS window, both must keep expR>0). NO re-selection, NO gate re-shop (R10); the cell is ALREADY bound (Track DA-006 order) \u2014 this is confirmatory evidence only; promotion still forward-gated R142/R145.",
+ "generated_utc": "2026-12-24T18:19:10Z",
+ "hypothesis": {
+  "variant": "EEJprs_up-V10-V10-000203",
+  "base": "V10-000203",
+  "symbol": "EURAUD",
+  "tag": "EJ",
+  "k": "prs_up",
+  "track_cell": "TRACKDA-006"
+ },
+ "perms": 10000,
+ "seed": 20261225,
+ "decision_rule": "perm_p<=0.05 AND split-half expR>0 both => CONFIRMED (evidence upgrade only); otherwise NOT CONFIRMED (honest; cell remains accrual-only, gates unchanged)"
+}

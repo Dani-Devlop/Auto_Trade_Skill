@@ -1,0 +1,51 @@
+{
+ "schema": "v54_zd1_ve2_rerun_prereg",
+ "phase": "PHASE 3X-FULL (v54.1) ZD1 VE2 RE-RUN PROPER (owner word DEEP RESEARCH; R134; prereg committed BEFORE run R13): the v49 WH1 VE2 grid RE-RUN VERBATIM \u2014 same 16 original bases, same state variable (vol_pct_rank terciles), same freshness split, same frozen gates. This re-run uses the CURRENT historical store (refreshed data since v49) and discloses survivors honestly; survivors enqueue as preregistered regime-refinement hypotheses (accrual-only binding ONLY under the standing ZC2 owner word, UNBOUND lesson-26).",
+ "generated_utc": "2026-12-24T18:19:10Z",
+ "source_prereg": "docs/preregistration/v49_wh1_ve2_regime_prereg.json",
+ "source_schema": "v49.1-WH1-VE2-rerun-prereg",
+ "state_variable": "vol_pct_rank (h1 20-bar realized-vol log-return percentile rank, trailing 250; vb.indicators)",
+ "states": [
+  "vol_lo (<0.33)",
+  "vol_mid (0.33-0.66)",
+  "vol_hi (>=0.66)"
+ ],
+ "freshness": [
+  "fresh (state bar age <=2 completed h1 bars at entry)",
+  "stale (>2)"
+ ],
+ "bases_registry": [
+  "V10-017853",
+  "V10-017850",
+  "V10-017900",
+  "V10-024378",
+  "V10-002209",
+  "V10-005713",
+  "V10-016567",
+  "V10-017311",
+  "V10-019282",
+  "V10-019283",
+  "V10-019305",
+  "V10-019306",
+  "V10-022785",
+  "V10-019311",
+  "V10-022790",
+  "V10-022791"
+ ],
+ "n_declared": 96,
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 identity asserted)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1
+ },
+ "data_scope": "repo data/historical via vb.load_series; sandbox-side compute per R101"
+}

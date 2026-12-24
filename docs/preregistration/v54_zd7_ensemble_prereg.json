@@ -1,0 +1,7 @@
+{
+ "schema": "v54_zd7_ensemble_prereg",
+ "phase": "PHASE 3X-FULL (v54.1) ZD7 ENSEMBLE VALIDATED-ONLY (owner word DEEP RESEARCH; R148): eligible inputs = CONFIRMED cells with pass-set>0 (forward gates met on LIVE counters). Structural fact asserted BEFORE any run: the confirmed set is EMPTY (0 active@30, pass-set=0, demo=0). Therefore NO ensemble can be constructed without fabricating eligibility -> declared honest ZERO outcome; no combination weights, no backtest ensemble metrics (R118: ensemble of unvalidated legs is forbidden). Unlock: first-confirm on a LIVE cell -> re-run this prereg as amendment with the confirmed set enumerated.",
+ "generated_utc": "2026-12-24T18:19:10Z",
+ "eligible_set": [],
+ "expected_outcome": "honest zero (no eligible legs)"
+}
