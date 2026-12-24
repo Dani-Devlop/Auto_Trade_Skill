@@ -1,0 +1,32 @@
+{
+ "schema": "v51.1-rubric",
+ "generated_utc": "2026-12-24T00:47:41Z",
+ "base": 92.6,
+ "deltas": [
+  {
+   "cat": "binds_ops",
+   "delta": 0.1,
+   "evidence": "BIND CONFIRMATORY executed per R151 (S3 TRACKAD-001/002 bind pin 2026-12-23T23:32:26Z verbatim lesson-26 echo; device==repo sha16 d77169a53004838d; composition 299 UNCHANGED; counters monotonic); AD overfitting-defense re-run HONEST FAIL disclosed (wc6: PBO 0.1044 PASS leg, DSR degenerate small-n, SPA_c 1.0) => SERIES-PENDING forward-only, bind unchanged \u2014 register updated, no bar movement"
+  },
+  {
+   "cat": "production",
+   "delta": 0.1,
+   "evidence": "R153 production-proof package compiled (sustain BOTH legs + reconcile MISMATCH=0 fresh + parity 2/2 AD + chaos kill-drill device fresh PASS rc=137->respawn with ad_bound surviving restart + rc7 7/7 + audit chain 0..106 verified + DR backups); YC2 canonical mock rehearsal 5/5 (under-lock=0 structural)"
+  },
+  {
+   "cat": "engineering",
+   "delta": 0.1,
+   "evidence": "tests 662->667/0 (+5 YF staging pins: spec sha16s, mechanical ids, executor-absence INERT pins, honest-zero pins, weight determinism); prereg-first discipline held through a PRE-RUN ABORT (v1 Q-series tag collision, zero data, WH2 precedent); YF batch double-run determinism identical (453s/458s)"
+  }
+ ],
+ "score": 92.9,
+ "band_note": "owner band 85-90 long since crossed; rubric maintained with R89 no-inflation: research stagings (AS/AT/AU) deliberately scored 0 (INERT, SPA-defense pending, exploratory) \u2014 evidence recorded but NOT credited",
+ "negatives_disclosed": [
+  "portfolio REFUSE stands (fresh LC: 29 ledgers/327 trades; p_ruin 0.9092 at cap >> 0.01)",
+  "YF3/YF4/YF5/YF8 honest zeros disclosed verbatim (incl carry alpha negative-net-of-costs)",
+  "carried WH1/WH3 zeros AMENDED as computability zeros (machinery drift) \u2014 drift disclosure in AT spec",
+  "AS/AT SPA/ADA defenses PENDING (R125 rider) \u2014 exploratory until run",
+  "realized fills 0 => realized TCA undefined (disclosed every cycle)",
+  "trust-dossier v3 DELIVERED but NOT accepted-for-activation (gate chain pass-set=0 + first-confirm unfired + rung1 unmet)"
+ ]
+}
