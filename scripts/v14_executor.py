@@ -573,6 +573,8 @@ _TRACK_AO_IDS_SET = set(TRACK_AO_IDS)
 import v51_families_q as ffq  # noqa: E402 (v52 ZB0: AS shared predicates)
 import v54_families_e as fe54  # noqa: E402 (v54.1 ZC2: DA E-series predicates, sha16 3b4d889ea0322884)
 import v54_families_l as fl54  # noqa: E402 (v54.1 ZD2: DB L-series predicates, sha16 66b3dce6d02102e6)
+import v47c_families_book as fbGC  # noqa: E402 (v47c R166(4): GC BOOK-BASED strategies, sha16 084f632db207ff8f)
+prim.PRIMITIVES.setdefault("p_book_bke_div5", fbGC.p_book_bke_div5)  # v47c GC: book primitive (device-parity, amendment_5)
 import v51_regime_rvol as rvol  # noqa: E402 (v52 ZB1: AT shared state)
 
 _TRACK_AS_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackas_cells_v51.json"
@@ -704,7 +706,31 @@ assert _hashlib.sha256(_TRACK_DB_SPEC_PATH.read_bytes()).hexdigest()[:16] == "74
 TRACK_DB_IDS = [c["id"] for c in _TRACK_DB_SPEC["cells"]]
 TRACK_DB_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "tag": c["tag"], "k": c["k"]}
                        for c in _TRACK_DB_SPEC["cells"]}
-TRACK_DB_FORWARD_START_UTC = "2026-12-24T18:44:19Z"  # v54.1 ZD2 pin: first post-patch cycle observed verbatim in device executor.log at 18:44:19Z (composition 378, db_bound=UNBOUND)
+# =========================================================================
+# v47c R166(4) BIND GC (owner instruction 'bind immediately' in the PHASE 4C
+# message): the SG1 book-mining BH-FDR survivor BKE-div5-AVAXUSDT (RSI
+# Divergence, Wilder 1978; module sha16 084f632db207ff8f; spec sha16 bd4e04fe5d9b4147) activates as
+# FORWARD-ACCRUAL-ONLY Track GC via the DEVICE-PARITY primitive construction
+# (amendment_5 re-verification PASS p_t 5e-06 BEFORE bind). Promotion STILL
+# requires the frozen forward gates R142/R145 on LIVE counters; counters
+# monotonic; never_summed intact; kill armed; rc=7 LOCKED. UNBOUND
+# (lesson-26): TRACK_GC_FORWARD_START_UTC=None until the first post-patch
+# cycle is observed verbatim in executor.log (composition 379, gc_bound=
+# UNBOUND), then pinned by the bind commit; trades counted ONLY from that
+# instant (R114); never retroactive. NOTE: GC is a STANDALONE book strategy
+# (not a registry-base overlay) — the scenario is the primitive construction
+# itself, mined->bound parity by construction (same module, same engine).
+# =========================================================================
+_TRACK_GC_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackgc_cells_v47c.json"
+_TRACK_GC_SPEC = json.loads(_TRACK_GC_SPEC_PATH.read_text())
+assert _hashlib.sha256(_TRACK_GC_SPEC_PATH.read_bytes()).hexdigest()[:16] == "bd4e04fe5d9b4147", "Track GC spec sha16 drift (fail-closed)"
+assert _hashlib.sha256((pathlib.Path(__file__).resolve().parents[1] / "scripts" / "v47c_families_book.py").read_bytes()).hexdigest()[:16] == "084f632db207ff8f", "Track GC module sha16 drift (fail-closed)"
+TRACK_GC_FORWARD_START_UTC = None  # UNBOUND (lesson-26): pinned by SECOND deploy after first post-patch cycle observed verbatim
+TRACK_GC_FWD_START = (calendar.timegm(time.strptime(TRACK_GC_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_GC_FORWARD_START_UTC else None)
+TRACK_GC_IDS = [c["id"] for c in _TRACK_GC_SPEC["cells"]]
+_TRACK_GC_IDS_SET = set(TRACK_GC_IDS)
+TRACK_GC_FORWARD_START_UTC = "2026-12-24T18:44:19Z"  # v54.1 ZD2 pin: first post-patch cycle observed verbatim in device executor.log at 18:44:19Z (composition 378, db_bound=UNBOUND)
 TRACK_DB_FWD_START = (calendar.timegm(time.strptime(TRACK_DB_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_DB_FORWARD_START_UTC else None)
 _TRACK_DB_IDS_SET = set(TRACK_DB_IDS)
@@ -2769,6 +2795,27 @@ def _track_db_scenarios() -> list[dict]:
     return out
 
 
+def _track_gc_scenarios() -> list[dict]:
+    """v47c R166(4) BIND GC: STANDALONE book-strategy scenario (NOT a registry
+    copy) — the mined->bound construction IS the primitive p_book_bke_div5 run
+    through the SAME replay engine (parity by construction with the amendment_5
+    re-verification). Missing primitive = cell SKIPPED and logged verbatim."""
+    out = []
+    for cell in _TRACK_GC_SPEC["cells"]:
+        if cell["primitive"] not in prim.PRIMITIVES:
+            log("TRACK GC primitive %s MISSING - cell %s skipped (verbatim)"
+                % (cell["primitive"], cell["id"]))
+            continue
+        scen = {"id": cell["id"], "symbol": cell["symbol"], "tf": cell["tf"],
+                "family_id": cell["family_id"], "primitive": cell["primitive"],
+                "params": dict(cell["params"]), "exit_family": cell["exit_family"],
+                "dir": cell["dir"], "bias": cell["bias"], "klass": cell["klass"],
+                "session": cell["session"], "regime": cell["regime"],
+                "intel_gate": cell["intel_gate"]}
+        out.append(scen)
+    return out
+
+
 def _track_ad_scenarios() -> list[dict]:
     """3N v39 IC: Track AD cells = registry base scenario copied VERBATIM with
     ONLY the id changed (Track V/Y/AA/AB/AC pattern); the FROZEN regime gate is
@@ -3063,6 +3110,10 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_db in _track_db_scenarios():  # v54.1 ZD2 BIND DB (own forward_start; own counters)
         if scen_db["id"] not in seen:
             scens.append(scen_db); meta["track_db"].append(scen_db["id"]); seen.add(scen_db["id"])
+    for scen_gc in _track_gc_scenarios():  # v47c R166(4) BIND GC (own forward_start; own counters)
+        if scen_gc["id"] not in seen:
+            scens.append(scen_gc); meta["track_gc"] = meta.get("track_gc", []) + [scen_gc["id"]]
+            seen.add(scen_gc["id"])
     for scen_w in _track_w_scenarios():  # v313l IE3 (own forward_start; own counters)
         if scen_w["id"] not in seen:
             scens.append(scen_w); meta["track_w"].append(scen_w["id"]); seen.add(scen_w["id"])
@@ -3242,8 +3293,8 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / AJ %d / AK %d / AO %d / AQ %d / AS %d / AT %d / AU %d / CS %d / BE1 %d / DA %d / DB %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, aj_bound=%s, ak_bound=%s, ao_bound=%s, aq_bound=%s, as_bound=%s, at_bound=%s, au_bound=%s, cs_bound=%s, be1_bound=%s, da_bound=%s, db_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / AJ %d / AK %d / AO %d / AQ %d / AS %d / AT %d / AU %d / CS %d / BE1 %d / DA %d / DB %d / GC %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, aj_bound=%s, ak_bound=%s, ao_bound=%s, aq_bound=%s, as_bound=%s, at_bound=%s, au_bound=%s, cs_bound=%s, be1_bound=%s, da_bound=%s, db_bound=%s, gc_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
@@ -3257,7 +3308,7 @@ def main() -> int:
            len(meta.get("track_aq", [])),
            len(meta.get("track_as", [])), len(meta.get("track_at", [])), len(meta.get("track_au", [])),
            len(meta.get("track_cs", [])),
-           len(meta.get("track_be1", [])), len(meta.get("track_da", [])),
+           len(meta.get("track_be1", [])), len(meta.get("track_da", [])), len(meta.get("track_gc", [])),
            len(meta.get("track_db", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
@@ -3285,7 +3336,8 @@ def main() -> int:
            TRACK_DA_FORWARD_START_UTC or "UNBOUND",
            TRACK_DB_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
-           TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
+           TRACK_U2_FORWARD_START_UTC or "UNBOUND",
+           TRACK_GC_FORWARD_START_UTC or "UNBOUND"))
     def _v52_rotate_cells() -> None:
         """v52 ZA1 (R135/R156): cells_v14.jsonl grows ~3.6MB/h (rows appended
         per cycle); the git mirror hit GitHub's 100MB hard file limit
@@ -3366,6 +3418,7 @@ def main() -> int:
     track_be1_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track BE1 ledger, v54.1 ZC2)
     track_da_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track DA ledger, v54.1 ZC2)
     track_db_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track DB ledger, v54.1 ZD2)
+    track_gc_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track GC ledger, v47c R166(4))
     track_as_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AS ledger, v52 ZB0)
     track_at_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AT ledger, v52 ZB1)
     track_au_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AU ledger, v52 ZB2)
@@ -3435,6 +3488,16 @@ def main() -> int:
                 trades = [t for t in trades if t[0] >= TRACK_F_FWD_START]
                 f_bound_row = True
             f_fwd_trades = len(trades)
+        gc_bound_row = None
+        if scen["id"] in _TRACK_GC_IDS_SET:  # v47c R166(4): bound Track GC to OWN forward_start
+            if TRACK_GC_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                gc_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_GC_FWD_START]
+                gc_bound_row = True
+            gc_fwd_trades = len(trades)
+            track_gc_fwd[scen["id"]] = gc_fwd_trades
         g_bound_row = None
         if scen["id"] in TRACK_G_IDS:  # v32.1 H3: bound Track G to OWN forward_start
             if TRACK_G_FWD_START is None:
@@ -4256,6 +4319,18 @@ def main() -> int:
                 m["track_db_forward_start_utc"] = TRACK_DB_FORWARD_START_UTC
                 m["trades_forward_since_bind"] = db_fwd_trades
                 m["trades_forward_raw_pre_filter"] = db_raw_fwd
+        if scen["id"] in _TRACK_GC_IDS_SET:
+            m["track_gc_bound"] = gc_bound_row
+            if TRACK_GC_FWD_START is not None:
+                m["track_gc_forward_start_utc"] = TRACK_GC_FORWARD_START_UTC
+                m["trades_forward_since_bind"] = gc_fwd_trades
+            m["track_gc_filter"] = ("v47c R166(4) STANDALONE book strategy BKE-div5 "
+                                    "(RSI Divergence, Wilder 1978; spec sha16 %s; module "
+                                    "sha16 %s; device-parity primitive p_book_bke_div5 via "
+                                    "amendment_5 re-verification PASS p_t 5e-06 BEFORE bind); "
+                                    "no registry-base overlay — mined->bound parity by "
+                                    "construction; promotion still forward-gated R142/R145"
+                                    % (spec_sha, mod_sha))
         if scen["id"] in _TRACK_X_IDS_SET:
             m["track_x_bound"] = x_bound_row
             m["track_x_forward_start_utc"] = TRACK_X_FORWARD_START_UTC or None
@@ -4691,6 +4766,15 @@ def main() -> int:
                             "survivors NOT MET: 17 honest); promotion still forward-gated R142/R145; "
                             "cells on symbols without live stores fail-closed zero-accrual; never summed "
                             "with historical 8,125,655")
+    out["track_gc_trades_forward"] = int(sum(track_gc_fwd.values()))
+    out["track_gc_cells_forward"] = dict(track_gc_fwd)
+    out["track_gc_note"] = ("Track GC cell (v47c R166(4) BIND, owner instruction 'bind immediately' in the "
+                            "PHASE 4C message; R158 accrual-ONLY): 1 SG1 book-mining BH-FDR survivor "
+                            "BKE-div5-AVAXUSDT (RSI Divergence, Wilder 1978; prereg amendments 1-5 BEFORE "
+                            "runs; spec sha16 %s; module sha16 %s; device-parity re-verification PASS "
+                            "p_t 5e-06 BEFORE bind); UNBOUND lesson-26 until first post-patch cycle "
+                            "observed verbatim; promotion still forward-gated R142/R145; never summed "
+                            "with historical 8,125,655" % (spec_sha, mod_sha))
     out["track_db_trades_forward"] = int(sum(track_db_fwd.values()))
     out["track_db_cells_forward"] = dict(track_db_fwd)
     out["track_db_note"] = ("Track DB cells (v54.1 ZD2 BIND, R167 bind immediately + standing owner word "

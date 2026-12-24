@@ -402,3 +402,89 @@ def baseline_daily_hold(sym, s, ce):
                      float(net), float(net / 0.01), float(j - i), 0.01, ts_out,
                      (ts_in // 3600) % 24, reg, oosf, sess, sym))
     return rows
+
+
+# ---------------------------------------------------------------------------
+# v47c amendment_5 DEVICE-PARITY CONSTRUCTION (declared BEFORE re-run, R13):
+# the standalone book evaluator re-expressed as an executor-native PRIMITIVE so
+# the device replay engine (vb.replay_fast, the SAME engine every bound track
+# uses) produces the IDENTICAL construction that is mined -> staged -> bound.
+# Divergence signal: single entry bar per divergence (i1; the sandbox standalone
+# also marked i1+1 — disclosed difference, the re-run below is the binding
+# candidate). Exit: z-rule (close vs ema50, exit_z=0.0) + protective stop
+# 2*ATR(14) + max_hold 720 bars. Overlapping entries = replay semantics.
+# ---------------------------------------------------------------------------
+def _wb_rsi(c, n=14):
+    d = np.diff(c, prepend=c[0])
+    up = np.maximum(d, 0.0)
+    dn = np.maximum(-d, 0.0)
+    au = np.empty(len(c)); ad = np.empty(len(c))
+    au[0] = up.mean() if len(up) else 0.0
+    ad[0] = dn.mean() if len(dn) else 0.0
+    for i in range(1, len(c)):
+        au[i] = (au[i - 1] * (n - 1) + up[i]) / n
+        ad[i] = (ad[i - 1] * (n - 1) + dn[i]) / n
+    rs = au / np.maximum(ad, EPS)
+    return 100.0 - 100.0 / (1.0 + rs)
+
+
+def _wb_atr(h, l, c, n=14):
+    pc = np.roll(c, 1); pc[0] = c[0]
+    tr = np.maximum(h - l, np.maximum(np.abs(h - pc), np.abs(l - pc)))
+    a = np.empty(len(tr)); a[0] = tr[0]
+    for i in range(1, len(tr)):
+        a[i] = (a[i - 1] * (n - 1) + tr[i]) / n
+    return a
+
+
+def _wb_ema(x, n=50):
+    a = 2.0 / (n + 1.0)
+    out = np.empty_like(x)
+    out[0] = x[0]
+    for i in range(1, len(x)):
+        out[i] = a * x[i] + (1 - a) * out[i - 1]
+    return out
+
+
+def p_book_bke_div5(o, h, l, c, v, ts, P, ind):
+    """BKE-div5 device-parity primitive: Wilder RSI(14) divergence, 5-bar pivots.
+    Bullish: price lower-low + RSI higher-low (RSI<45 side) -> dirr +1 at i1.
+    Bearish: price higher-high + RSI lower-high (RSI>55 side) -> dirr -1 at i1.
+    stop = 2*ATR(14) beyond close; flags carry z-rule exit (close vs ema50) +
+    max_hold 720. Volume-free (metals-compatible). Closed-bar only."""
+    n = len(c)
+    left = int(P.get("left", 5))
+    rsi = _wb_rsi(c, 14)
+    atr14 = ind.get("atr")
+    if atr14 is None or not np.isfinite(atr14).any():
+        atr14 = _wb_atr(h, l, c, 14)
+    ema50 = _wb_ema(c, 50)
+    dirr = np.zeros(n, dtype=np.int8)
+    lp = []
+    for i in range(left, n - left):
+        w = l[i - left:i + left + 1]
+        if l[i] == w.min():
+            lp.append(i)
+    for a in range(1, len(lp)):
+        i0, i1 = lp[a - 1], lp[a]
+        if i1 <= i0 + left or i1 >= n - 2:
+            continue
+        if l[i1] < l[i0] and rsi[i1] > rsi[i0] + 1e-9 and rsi[i1] < 45.0:
+            dirr[i1] = 1
+    hp = []
+    for i in range(left, n - left):
+        w = h[i - left:i + left + 1]
+        if h[i] == w.max():
+            hp.append(i)
+    for a in range(1, len(hp)):
+        i0, i1 = hp[a - 1], hp[a]
+        if i1 <= i0 + left or i1 >= n - 2:
+            continue
+        if h[i1] > h[i0] and rsi[i1] < rsi[i0] - 1e-9 and rsi[i1] > 55.0:
+            dirr[i1] = -1
+    stop = np.where(dirr == 1, c - 2.0 * atr14,
+                    np.where(dirr == -1, c + 2.0 * atr14, 0.0))
+    z = (c - ema50) / np.maximum(atr14, EPS)
+    return {"dir": dirr, "dirr": dirr, "stop": stop,
+            "flags": {"primitive": "p_book_bke_div5", "z": z, "exit_z": 0.0,
+                      "max_hold": 720}}
