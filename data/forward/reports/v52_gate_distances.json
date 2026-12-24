@@ -1,0 +1,139 @@
+{
+ "schema": "v52_zc1_gate_distances",
+ "generated_utc": "2026-12-24T12:21:36Z",
+ "active_cells": 304,
+ "retired_cells": 0,
+ "nearest_to_n30": [
+  {
+   "track": "track_a",
+   "cell": "V10-017853",
+   "n": 21,
+   "to_30": 9,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_k",
+   "cell": "TRACKK-002-ML-XAUUSD",
+   "n": 15,
+   "to_30": 15,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_h34",
+   "cell": "TRACKH34-001-REGDIV-XAGUSD",
+   "n": 9,
+   "to_30": 21,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_e",
+   "cell": "V10-024378",
+   "n": 8,
+   "to_30": 22,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_g",
+   "cell": "TRACKG-001-ML-XAUUSD",
+   "n": 8,
+   "to_30": 22,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_f",
+   "cell": "TRACKF-001-EWMAC-EURJPY",
+   "n": 7,
+   "to_30": 23,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_g",
+   "cell": "TRACKG-002-ML-XAGUSD",
+   "n": 5,
+   "to_30": 25,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_f",
+   "cell": "TRACKF-003-PEF-CHFJPY",
+   "n": 4,
+   "to_30": 26,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_a",
+   "cell": "V10-017900",
+   "n": 3,
+   "to_30": 27,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_f",
+   "cell": "TRACKF-002-PEF-AUDJPY",
+   "n": 3,
+   "to_30": 27,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_e",
+   "cell": "V10-023912",
+   "n": 2,
+   "to_30": 28,
+   "status": "ACTIVE",
+   "eta_days": null
+  },
+  {
+   "track": "track_f",
+   "cell": "TRACKF-005-PEF-USDJPY",
+   "n": 2,
+   "to_30": 28,
+   "status": "ACTIVE",
+   "eta_days": null
+  }
+ ],
+ "eta_note": "ETA honest: signals/day per cell computed from LIVE bind-window accrual only; most cells 0 signals so far (bind hours old) => ETA = UNOBSERVABLE (disclosed) until per-cell signal flow establishes; retired excluded per R152",
+ "rows_total": 304,
+ "active_by_track": {
+  "track_a": 3,
+  "track_aa": 10,
+  "track_ab": 1,
+  "track_ac": 25,
+  "track_ad": 2,
+  "track_ag": 3,
+  "track_aj": 9,
+  "track_ak": 29,
+  "track_ao": 19,
+  "track_aq": 1,
+  "track_as": 18,
+  "track_at": 2,
+  "track_au": 1,
+  "track_e": 5,
+  "track_f": 5,
+  "track_g": 2,
+  "track_h34": 1,
+  "track_k": 1,
+  "track_l2": 1,
+  "track_m": 1,
+  "track_n": 1,
+  "track_p": 1,
+  "track_r": 1,
+  "track_t": 5,
+  "track_t2": 7,
+  "track_u2": 4,
+  "track_v": 46,
+  "track_w": 37,
+  "track_x": 2,
+  "track_y": 59,
+  "track_z": 2
+ }
+}
