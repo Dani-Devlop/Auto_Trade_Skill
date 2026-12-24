@@ -194,17 +194,17 @@
   },
   "cftc_disagg_2025": {
    "bytes": 2420076,
-   "fetched_at": "2026-12-16T00:04:31.499967+00:00",
-   "fetched_at_ts": 1797379471.4145377,
+   "fetched_at": "2026-12-24T05:19:51.683372+00:00",
+   "fetched_at_ts": 1798089591.606764,
    "sha256_12": "17ac2fef1b53",
    "status": 200,
    "url": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2025.zip"
   },
   "cftc_disagg_2026": {
-   "bytes": 2373940,
-   "fetched_at": "2026-12-16T00:04:36.294619+00:00",
-   "fetched_at_ts": 1797379476.217703,
-   "sha256_12": "4f29df3a8729",
+   "bytes": 2508875,
+   "fetched_at": "2026-12-24T05:20:20.064959+00:00",
+   "fetched_at_ts": 1798089620.0014641,
+   "sha256_12": "81637a43500b",
    "status": 200,
    "url": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip"
   },
@@ -305,5 +305,5 @@
    "url": "https://gamma-api.polymarket.com/markets?limit=50&closed=false&order=volume24hr&ascending=false"
   }
  },
- "updated_at_utc": "2026-12-16T00:04:36.294642+00:00"
+ "updated_at_utc": "2026-12-24T05:20:20.065000+00:00"
 }

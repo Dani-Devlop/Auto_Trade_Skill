@@ -52,7 +52,14 @@ def state_age_cache(s):
     n = len(a)
     pct = np.full(n, np.nan)
     if n >= 300:
-        sw = np.lib.stride_tricks.sliding_window_view(a, 300)
+        # v52 ZA1 device-compat fix (R143): numpy 1.19.5 (device interpreter) lacks
+        # sliding_window_view (added numpy 1.20); the sandbox ran 1.26 where the
+        # v51.1 YA0 AD-bind module was authored. as_strided produces the IDENTICAL
+        # read-only window view (shape (n-300+1, 300), same strides), byte-compatible
+        # semantics on finite input; disclosed verbatim.
+        sw = np.lib.stride_tricks.as_strided(
+            a, shape=(a.shape[0] - 300 + 1, 300),
+            strides=(a.strides[0], a.strides[0]))
         fin = np.isfinite(sw).all(axis=1)
         idx = np.where(fin)[0]
         # sw[i] covers bars i..i+299 (window ENDING at index i+299)
