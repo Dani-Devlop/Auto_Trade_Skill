@@ -1,0 +1,107 @@
+{
+ "schema": "v54_zb_gate_distances",
+ "generated_utc": "2026-12-24T18:09:43Z",
+ "counters": {
+  "fwd": 23,
+  "res": 117,
+  "demo": 0,
+  "hist": 8125655,
+  "never_summed": true
+ },
+ "composition": 358,
+ "active_at_30": 0,
+ "first_confirm": "ABSENT",
+ "first_possible_confirm_eta": "2026-12-30 (K-002 @ 2.333/d)",
+ "rows": [
+  {
+   "cell": "V10-017853",
+   "track": "track_a",
+   "n": 22,
+   "to_30": 8,
+   "rate_per_day": 1.834,
+   "eta_days": 4.4,
+   "dd_pct": 28.25,
+   "status": "ACTIVE_PRESTAGED_REJECT"
+  },
+  {
+   "cell": "TRACKK-002-ML-XAUUSD",
+   "track": "track_k",
+   "n": 16,
+   "to_30": 14,
+   "rate_per_day": 2.333,
+   "eta_days": 6.0,
+   "dd_pct": 8.33,
+   "status": "ACTIVE_FIRST_CONFIRM_CANDIDATE"
+  },
+  {
+   "cell": "V10-024378",
+   "track": "track_e",
+   "n": 10,
+   "to_30": 20,
+   "rate_per_day": null,
+   "eta_days": null,
+   "dd_pct": 6.96,
+   "status": "ACTIVE"
+  },
+  {
+   "cell": "TRACKH34-001-REGDIV-XAGUSD",
+   "track": "track_h34",
+   "n": 9,
+   "to_30": 21,
+   "rate_per_day": 1.312,
+   "eta_days": 16.0,
+   "dd_pct": 5.29,
+   "status": "ACTIVE"
+  },
+  {
+   "cell": "TRACKF-001-EWMAC-EURJPY",
+   "track": "track_f",
+   "n": 7,
+   "to_30": 23,
+   "rate_per_day": 0.958,
+   "eta_days": 24.0,
+   "dd_pct": 7.25,
+   "status": "ACTIVE"
+  },
+  {
+   "cell": "TRACKF-003-PEF-CHFJPY",
+   "track": "track_f",
+   "n": 4,
+   "to_30": 26,
+   "rate_per_day": 0.548,
+   "eta_days": 47.5,
+   "dd_pct": 1.03,
+   "status": "ACTIVE"
+  },
+  {
+   "cell": "TRACKF-002-PEF-AUDJPY",
+   "track": "track_f",
+   "n": 3,
+   "to_30": 27,
+   "rate_per_day": 0.411,
+   "eta_days": 65.7,
+   "dd_pct": 0.48,
+   "status": "ACTIVE"
+  },
+  {
+   "cell": "TRACKBE1-*",
+   "track": "track_be1",
+   "n": 0,
+   "to_30": 30,
+   "rate_per_day": null,
+   "eta_days": null,
+   "dd_pct": null,
+   "status": "BOUND_ACCRUAL_ONLY_2026-12-24T17:50:21Z"
+  },
+  {
+   "cell": "TRACKDA-*",
+   "track": "track_da",
+   "n": 0,
+   "to_30": 30,
+   "rate_per_day": null,
+   "eta_days": null,
+   "dd_pct": null,
+   "status": "BOUND_ACCRUAL_ONLY_2026-12-24T17:50:21Z"
+  }
+ ]
+}
