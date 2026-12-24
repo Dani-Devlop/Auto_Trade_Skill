@@ -228,6 +228,17 @@ def main() -> int:
         "broker_latest_account": check_broker(fwd),
         "r53_note": "read-only reconciliation; BUILD-ONLY; enables nothing",
     }
+    # v52 ZA1 (R157): bounded re-read — counters.json is written at END of an
+    # executor cycle while cells rows are streamed DURING the cycle; a reconcile
+    # sampling mid-cycle can see cells(N+1) vs counters(N) (observed 2026-12-24:
+    # track_k counter 13 vs cells 14; self-healed next cycle). Re-read BOTH once
+    # after 3s; report the mismatch only if it persists. Deterministic,
+    # disclosed, never fudged.
+    if report["counters_vs_cells"]["mismatch"]:
+        time.sleep(3.0)
+        _cv2 = check_counters_vs_cells(fwd)
+        report["counters_vs_cells"] = _cv2
+        report["r157_reread_used"] = True
     mismatches = report["shadow"]["mismatch"] + report["counters_vs_cells"]["mismatch"]
     report["mismatch_count"] = len(mismatches)
     out = fwd / "reports"

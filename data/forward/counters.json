@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-23T22:09:59Z",
+ "generated_utc": "2026-12-24T09:15:37Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -352,11 +352,11 @@
   "rung_frac": 0.001,
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
   "n": 21,
-  "wr": 0.6667,
-  "pf": 1.7073,
-  "exp_R": 0.5554,
+  "wr": 0.7143,
+  "pf": 1.9153,
+  "exp_R": 0.6992,
   "dd_pct_at_rung_3k": 1.34,
-  "final_equity_3k": 3034.92,
+  "final_equity_3k": 3044.1,
   "rejected": 3,
   "kill_switch": false,
   "kill_switch_ts": null,
@@ -370,36 +370,36 @@
    "pause_3loss": 3
   }
  },
- "track_e_trades_forward": 10,
+ "track_e_trades_forward": 11,
  "track_e_cells_forward": {
   "V10-023912": 2,
-  "V10-024378": 7,
+  "V10-024378": 8,
   "V10-005713": 0,
   "V10-016567": 0,
   "V10-002209": 1
  },
  "track_e_note": "Track E cells: own forward_start (first cycle after device refresh with these ids); n>=30/cell gate before any per-cell verdict; FULL B6 bar unchanged; N_confirm=1 PSR on forward returns (AD-017)",
- "track_f_trades_forward": 14,
+ "track_f_trades_forward": 16,
  "track_f_cells_forward": {
   "TRACKF-001-EWMAC-EURJPY": 7,
-  "TRACKF-002-PEF-AUDJPY": 2,
-  "TRACKF-003-PEF-CHFJPY": 3,
+  "TRACKF-002-PEF-AUDJPY": 3,
+  "TRACKF-003-PEF-CHFJPY": 4,
   "TRACKF-004-PEF-GBPCHF": 0,
   "TRACKF-005-PEF-USDJPY": 2
  },
  "track_f_bound_utc": "2026-12-17T09:32:37Z",
  "track_f_note": "Track F cells (v31 F4 ENQUEUE, owner word): 5 m5 mining survivors per trackF_v28.md; own forward_start = first executor cycle after the v31 refresh (UNBOUND until observed, nothing before counts); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
- "track_g_trades_forward": 11,
+ "track_g_trades_forward": 13,
  "track_g_cells_forward": {
-  "TRACKG-001-ML-XAUUSD": 6,
+  "TRACKG-001-ML-XAUUSD": 8,
   "TRACKG-002-ML-XAGUSD": 5
  },
  "track_g_bound_utc": "2026-12-17T13:13:52Z",
  "track_g_status": "RESEARCH",
  "track_g_note": "Track G cells (v32.1 H3 ENQUEUE, owner word): meta-label filtered pullback_ma m15 XAUUSD/XAGUSD per trackG_metalabel_v32.md; weights pinned (no on-device fit); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26 mechanical bound); v41.1 CA7 owner word RECLASSIFY G RESEARCH (R47): G is NOT COUNTED \u2014 excluded from counted verdict accounting (n>=30 gates, CONFIRM/REJECT, auto-fire) and from any promotion book; trades/ledgers continue to accrue for research (R36); re-classification requires an explicit owner word; never summed with historical 8,125,655",
- "track_k_trades_forward": 10,
+ "track_k_trades_forward": 15,
  "track_k_cells_forward": {
-  "TRACKK-002-ML-XAUUSD": 10
+  "TRACKK-002-ML-XAUUSD": 15
  },
  "track_k_bound_utc": "2026-12-17T20:15:24Z",
  "track_k_note": "Track K cells (v34.1 Z2 ENQUEUE, owner word MULTI-CANDIDATE MINING): meta-label variants on pre-registered bases (K1 pullback_ma p1 SHORT XAUUSD theta .55; K3 pullback_ma p0 LONG XAUUSD theta .50) per trackK_metalabel_v34.md; per-cell weights PINNED (no on-device fit); SHORT features mirrored (f4/f5); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
@@ -659,12 +659,12 @@
  },
  "track_ac_bound_utc": null,
  "track_ac_note": "Track AC cells (3N v39 IB1/IB3 ENQUEUE, owner word MASSIVE MINING 500+ candidates, prereg b577f4119161ea8e commit e596c71 BEFORE run R13; N=576 disclosed = 24 NEW families UA..UX x 4 ks x 6 SAME registry metals bases + BH alpha 0.05 across ALL 576 + shuffle seed 1234): 25 BH-FDR survivors, mechanical order NO selection; each cell = registry base VERBATIM + FROZEN entry-side filter (trackac_cells_v49.json sha16 6147c0e319f0ff99; predicates SHARED with miner via v49_families.fam_cond); C1/C2 corrected conventions from the first line; metals volume ABSENT => no volume predicate in the grid (disclosed); CAVEATS disclosed (regime concentration, base-edge inheritance 017850 9/25 mirrors base PF 5.0, persistence/level keep rates); entry-side only (R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); never summed with historical 8,125,655",
- "track_aj_trades_forward": 0,
+ "track_aj_trades_forward": 3,
  "track_aj_cells_forward": {
-  "TRACKAJ-001": 0,
+  "TRACKAJ-001": 1,
   "TRACKAJ-002": 0,
-  "TRACKAJ-003": 0,
-  "TRACKAJ-004": 0,
+  "TRACKAJ-003": 1,
+  "TRACKAJ-004": 1,
   "TRACKAJ-005": 0,
   "TRACKAJ-006": 0,
   "TRACKAJ-007": 0,
@@ -799,14 +799,14 @@
  "track_r_note": "Track R cell (v39.1 AE4 ENQUEUE, owner word NEW-FEATURE MINING): XAU h1 24h-return trend-alignment filter on registry cell V10-017850 (XAGUSD h4 pullback long) per trackR_leadlag_xag_v39.md; survivor F1-V10-017850-k24 (filt n=76 PF 16.3527 vs base 4.999) from FROZEN prereg v39_mining_prereg.json (sha16 ab061ba...); deterministic filter, no learned weights, entry-side only (R15), missing feature dropped (structural, disclosed); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
  "track_q_note": "Track Q family (v39.1 AE4, research-only): UPX-inverse filter survivor F3-V10-017853-k24 (filt n=103 PF 3.6768) NOT enqueued - forward feature UNAVAILABLE: UPX needs EURUSD/GBPUSD/USDCAD/USDCHF h1 forward stores which the collector does not fetch (disclosed; fellow survivors F1-k12/F3-k4/F3-k12/F6-DOW recorded research-only by the one-cell-per-family dedup policy stated in the AE4 checkpoint)",
  "track_h34_note": "Track H34 cell (v34.1 Z2 ENQUEUE, owner word): klass-regime rule (divergence meanrev long XAGUSD kept ONLY when entry-bar ADX<25) per trackH34_regimealloc_v34.md; constants pinned, no learned model; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
- "research_trades": 116,
+ "research_trades": 119,
  "track_c_metrics": {
-  "n": 116,
-  "wr": 0.6034,
-  "pf": 1.9572,
-  "exp_R": 0.7056,
+  "n": 119,
+  "wr": 0.5882,
+  "pf": 1.9585,
+  "exp_R": 0.6903,
   "dd_pct_at_rung_3k": 2.94,
-  "final_equity_3k": 3254.32
+  "final_equity_3k": 3255.27
  },
  "target_research_trades": 10000
 }

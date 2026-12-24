@@ -2678,11 +2678,55 @@ def main() -> int:
            TRACK_AQ_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
+    def _v52_rotate_cells() -> None:
+        """v52 ZA1 (R135/R156): cells_v14.jsonl grows ~3.6MB/h (rows appended
+        per cycle); the git mirror hit GitHub's 100MB hard file limit
+        2026-12-24 (GH001 pre-receive declined). Policy: archive the FULL
+        ledger device-side (state volume = source of truth per V1, gzip) and
+        keep the LAST 10MB tail as the live file; last-row-per-scenario
+        semantics preserved for every consumer (reconcile/dashboard/gate
+        checkers). Runs at cycle START (previous cycle's cells_fh is closed:
+        no write race). Fail-open, disclosed."""
+        import gzip
+        import shutil
+        _c = FWD / "cells_v14.jsonl"
+        _MAX, _TAIL = 60 * 1024 * 1024, 10 * 1024 * 1024
+        try:
+            if not _c.exists() or _c.stat().st_size <= _MAX:
+                return
+            _arc = FWD / "archive"
+            _arc.mkdir(parents=True, exist_ok=True)
+            _gz = _arc / ("cells_v14_full_%s.jsonl.gz" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
+            with open(_c, "rb") as fi, gzip.open(_gz, "wb", compresslevel=6) as fo:
+                shutil.copyfileobj(fi, fo, length=1024 * 1024)
+            with open(_c, "rb") as fi:
+                fi.seek(0, 2)
+                _sz = fi.tell()
+                fi.seek(max(0, _sz - _TAIL))
+                _tail = fi.read().splitlines(True)
+            if _tail and not _tail[0].endswith(b"\n"):
+                _tail = _tail[1:]
+            _tmp = _c.with_suffix(".jsonl.rotating")
+            with open(_tmp, "wb") as fo:
+                fo.writelines(_tail)
+            _tmp.replace(_c)
+            log("v52 R135 cells rotation: %d bytes archived -> %s; live tail=%d bytes (last-row-per-scenario preserved)"
+                % (_sz, _gz.name, sum(len(x) for x in _tail)))
+        except Exception as exc:  # noqa: BLE001
+            log("v52 R135 cells rotation FAILED (fail-open, disclosed): %r" % (exc,))
+    _v52_rotate_cells()
     cells_fh = open(FWD / "cells_v14.jsonl", "a")
+    # v52 ZA1 (R157): FULL track coverage — the previous dict omitted 12 tracks
+    # whose trades then fell through the attribution chain's `else` into the
+    # track_c pool, inflating research_trades (observed 2026-12-24: research
+    # counter 119 vs track_c cells sum 116 = AJ's 3 trades misattributed).
     pools = {"track_a": [], "track_b": [], "track_e": [], "track_f": [],
              "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
              "track_m": [], "track_n": [], "track_p": [], "track_r": [],
-             "track_z": [], "track_w": [], "track_t": [], "track_t2": [],
+             "track_z": [], "track_w": [], "track_v": [], "track_x": [],
+             "track_ag": [], "track_y": [], "track_aa": [], "track_ab": [],
+             "track_ac": [], "track_ad": [], "track_aj": [], "track_ak": [],
+             "track_ao": [], "track_aq": [], "track_t": [], "track_t2": [],
              "track_u2": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
@@ -3527,7 +3571,22 @@ def main() -> int:
                      "track_p" if scen["id"] in TRACK_P_IDS else
                      "track_r" if scen["id"] in TRACK_R_IDS else
                      "track_t" if scen["id"] in TRACK_T_IDS else
-                     "track_t2" if scen["id"] in TRACK_T2_IDS else "track_c")
+                     "track_t2" if scen["id"] in TRACK_T2_IDS else
+                     "track_z" if scen["id"] in TRACK_Z_IDS else
+                     "track_w" if scen["id"] in _TRACK_W_IDS_SET else
+                     "track_u2" if scen["id"] in TRACK_U2_IDS else
+                     "track_v" if scen["id"] in TRACK_V_IDS else
+                     "track_x" if scen["id"] in TRACK_X_IDS else
+                     "track_ag" if scen["id"] in TRACK_AG_IDS else
+                     "track_y" if scen["id"] in TRACK_Y_IDS else
+                     "track_aa" if scen["id"] in TRACK_AA_IDS else
+                     "track_ab" if scen["id"] in TRACK_AB_IDS else
+                     "track_ac" if scen["id"] in TRACK_AC_IDS else
+                     "track_ad" if scen["id"] in TRACK_AD_IDS else
+                     "track_aj" if scen["id"] in TRACK_AJ_IDS else
+                     "track_ak" if scen["id"] in TRACK_AK_IDS else
+                     "track_ao" if scen["id"] in TRACK_AO_IDS else
+                     "track_aq" if scen["id"] in TRACK_AQ_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
