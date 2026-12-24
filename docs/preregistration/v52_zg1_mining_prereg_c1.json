@@ -1,26 +1,26 @@
 {
- "schema": "v52_zg1_mining_prereg_c1",
- "phase": "PHASE 3Z (v52.1) ZG1 MINING N=1024 = 16 NEW zero-overlap bases x 16 FROZEN B-series predicates x 4 ks (owner word RESEARCH; R154; prereg committed BEFORE run R13)",
+ "schema": "v52_zg1_mining_prereg_c1_amendment_1",
+ "phase": "PHASE 3Z (v52.1) ZG1 MINING N=1024 = 16 NEW zero-overlap bases x 16 FROZEN B-series predicates x 4 ks (owner word RESEARCH; R154; prereg committed BEFORE run R13) \u2014 AMENDMENT-1 (R13, committed BEFORE run; WH2 v1-abort precedent): v1 base scan used a file-glob heuristic; walk-forward data test rejected some sids; ZERO data produced from v1; bases re-selected mechanically WITH the actual data test; gates/predicates/ks UNCHANGED",
  "generated_utc": "2026-12-24T12:30:00Z",
  "predicates": "scripts/v51_families_q.py fam_cond SHARED (parity by construction; frozen; no edits)",
  "base_selection": "mechanical: registry order; exclude EVERY base_sid in any prior staging spec or prereg (36 excluded); require local sandbox series; first 16",
  "bases_registry": [
-  "V10-000000",
   "V10-000001",
-  "V10-000002",
   "V10-000003",
   "V10-000004",
   "V10-000005",
-  "V10-000006",
-  "V10-000007",
   "V10-000008",
-  "V10-000009",
   "V10-000010",
-  "V10-000011",
-  "V10-000012",
   "V10-000013",
   "V10-000014",
-  "V10-000015"
+  "V10-000015",
+  "V10-000016",
+  "V10-000018",
+  "V10-000021",
+  "V10-000022",
+  "V10-000025",
+  "V10-000026",
+  "V10-000030"
  ],
  "ks_grid": {
   "BA": [
@@ -123,5 +123,85 @@
  "n_declared": 1024,
  "gates": "VERBATIM from docs/preregistration/v51_yf_research_prereg.json sections.yf2_q_mining.gates (frozen; shuffle 1234; t-test; BH-FDR alpha 0.05 across ALL variants)",
  "seed": 20261224,
- "enqueue": "gate-passers staged INERT ONLY (R158 accrual-only semantics; NO bind without owner word)"
+ "enqueue": "gate-passers staged INERT ONLY (R158 accrual-only semantics; NO bind without owner word)",
+ "amendment_1_rejected": [
+  [
+   "V10-000000",
+   "oos<50"
+  ],
+  [
+   "V10-000002",
+   "oos<50"
+  ],
+  [
+   "V10-000006",
+   "series missing for V10-000006"
+  ],
+  [
+   "V10-000007",
+   "series missing for V10-000007"
+  ],
+  [
+   "V10-000009",
+   "oos<50"
+  ],
+  [
+   "V10-000011",
+   "series missing for V10-000011"
+  ],
+  [
+   "V10-000012",
+   "series missing for V10-000012"
+  ],
+  [
+   "V10-000017",
+   "series missing for V10-000017"
+  ],
+  [
+   "V10-000019",
+   "oos<50"
+  ],
+  [
+   "V10-000020",
+   "oos<50"
+  ],
+  [
+   "V10-000023",
+   "series missing for V10-000023"
+  ],
+  [
+   "V10-000024",
+   "series missing for V10-000024"
+  ],
+  [
+   "V10-000027",
+   "series missing for V10-000027"
+  ],
+  [
+   "V10-000028",
+   "series missing for V10-000028"
+  ],
+  [
+   "V10-000029",
+   "series missing for V10-000029"
+  ]
+ ],
+ "amendment_1_v1_bases": [
+  "V10-000000",
+  "V10-000001",
+  "V10-000002",
+  "V10-000003",
+  "V10-000004",
+  "V10-000005",
+  "V10-000006",
+  "V10-000007",
+  "V10-000008",
+  "V10-000009",
+  "V10-000010",
+  "V10-000011",
+  "V10-000012",
+  "V10-000013",
+  "V10-000014",
+  "V10-000015"
+ ]
 }
