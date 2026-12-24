@@ -1,6 +1,6 @@
 {
  "schema": "v45.1-GB2-reconcile",
- "generated_utc": "2026-12-24T12:27:01Z",
+ "generated_utc": "2026-12-24T15:52:08Z",
  "state_root": "/root/forward_state",
  "shadow": {
   "journal": {
@@ -15,10 +15,10 @@
   "mismatch": []
  },
  "counters_vs_cells": {
-  "counters_fwd": 21,
-  "forward_execution_n": 21,
+  "counters_fwd": 22,
+  "forward_execution_n": 22,
   "cells_track_sums": {
-   "track_a": 24,
+   "track_a": 25,
    "track_aa": 0,
    "track_ab": 0,
    "track_ac": 0,
@@ -26,21 +26,22 @@
    "track_ag": 0,
    "track_aj": 3,
    "track_ak": 0,
-   "track_ao": 0,
+   "track_ao": 1,
    "track_aq": 0,
    "track_as": 0,
    "track_at": 0,
    "track_au": 0,
    "track_c": 116,
-   "track_e": 11,
+   "track_cs": 0,
+   "track_e": 13,
    "track_f": 16,
    "track_g": 13,
    "track_h34": 9,
-   "track_k": 15,
+   "track_k": 16,
    "track_l2": 0,
    "track_m": 0,
    "track_n": 0,
-   "track_p": 0,
+   "track_p": 1,
    "track_r": 0,
    "track_t": 0,
    "track_t2": 0,
