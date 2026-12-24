@@ -1,6 +1,6 @@
 {
  "schema": "v45.1-GB2-reconcile",
- "generated_utc": "2026-12-24T10:11:48Z",
+ "generated_utc": "2026-12-24T10:25:22Z",
  "state_root": "/root/forward_state",
  "shadow": {
   "journal": {
@@ -26,6 +26,8 @@
    "track_ag": 0,
    "track_aj": 3,
    "track_ak": 0,
+   "track_ao": 0,
+   "track_aq": 0,
    "track_c": 116,
    "track_e": 11,
    "track_f": 16,
@@ -46,11 +48,9 @@
    "track_y": 0,
    "track_z": 0
   },
-  "counters_res": 119,
+  "counters_res": 116,
   "cells_res_sum": 116,
-  "mismatch": [
-   "research_trades=119 != track_c last-row sum=116"
-  ]
+  "mismatch": []
  },
  "broker_latest_account": {
   "balance": 3000.0,
@@ -59,6 +59,5 @@
   "server": "MetaQuotes-Demo"
  },
  "r53_note": "read-only reconciliation; BUILD-ONLY; enables nothing",
- "r157_reread_used": true,
- "mismatch_count": 1
+ "mismatch_count": 0
 }

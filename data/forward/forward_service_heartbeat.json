@@ -1,11 +1,11 @@
 {
  "collector_rc": 0,
- "consecutive_failures": 31,
- "cycle_s": 54.1,
- "cycles": 31,
- "degraded": true,
- "executor_rc": 1,
+ "consecutive_failures": 0,
+ "cycle_s": 83.8,
+ "cycles": 1,
+ "degraded": false,
+ "executor_rc": 0,
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "mode": "PAPER (research, V8) \u2014 no order code",
- "utc": "2026-12-24T10:12:49Z"
+ "utc": "2026-12-24T10:25:03Z"
 }
