@@ -1,0 +1,127 @@
+{
+ "schema": "v52_zg1_mining_prereg_c1",
+ "phase": "PHASE 3Z (v52.1) ZG1 MINING N=1024 = 16 NEW zero-overlap bases x 16 FROZEN B-series predicates x 4 ks (owner word RESEARCH; R154; prereg committed BEFORE run R13)",
+ "generated_utc": "2026-12-24T12:30:00Z",
+ "predicates": "scripts/v51_families_q.py fam_cond SHARED (parity by construction; frozen; no edits)",
+ "base_selection": "mechanical: registry order; exclude EVERY base_sid in any prior staging spec or prereg (36 excluded); require local sandbox series; first 16",
+ "bases_registry": [
+  "V10-000000",
+  "V10-000001",
+  "V10-000002",
+  "V10-000003",
+  "V10-000004",
+  "V10-000005",
+  "V10-000006",
+  "V10-000007",
+  "V10-000008",
+  "V10-000009",
+  "V10-000010",
+  "V10-000011",
+  "V10-000012",
+  "V10-000013",
+  "V10-000014",
+  "V10-000015"
+ ],
+ "ks_grid": {
+  "BA": [
+   "d1_red",
+   "d1_flat",
+   "d1_green",
+   "d1_streak"
+  ],
+  "BB": [
+   "ush_small",
+   "ush_mid",
+   "ush_big",
+   "ush_dom"
+  ],
+  "BC": [
+   "p5_lo",
+   "p5_mid",
+   "p5_hi",
+   "p5_edge"
+  ],
+  "BD": [
+   "fd_near",
+   "fd_mid",
+   "fd_far",
+   "fd_ext"
+  ],
+  "BE": [
+   "r48_lo",
+   "r48_mid",
+   "r48_hi",
+   "r48_ext"
+  ],
+  "BF": [
+   "exp_0",
+   "exp_few",
+   "exp_some",
+   "exp_many"
+  ],
+  "BG": [
+   "q_asia_wd",
+   "q_eur_wd",
+   "q_us_wd",
+   "q_pac_wd"
+  ],
+  "BH": [
+   "brk_fresh",
+   "brk_young",
+   "brk_mid",
+   "brk_old"
+  ],
+  "BI": [
+   "m72_lo",
+   "m72_mid",
+   "m72_hi",
+   "m72_ext"
+  ],
+  "BJ": [
+   "h4rsi_lo",
+   "h4rsi_mid",
+   "h4rsi_hi",
+   "h4rsi_ext"
+  ],
+  "BK": [
+   "mslope_dn",
+   "mslope_flat",
+   "mslope_up",
+   "mslope_none"
+  ],
+  "BL": [
+   "d1rng_narrow",
+   "d1rng_norm",
+   "d1rng_wide",
+   "d1rng_ext"
+  ],
+  "BM": [
+   "mstreak_0",
+   "mstreak_lo",
+   "mstreak_mid",
+   "mstreak_hi"
+  ],
+  "BN": [
+   "xgap_dn",
+   "xgap_near",
+   "xgap_up",
+   "xgap_big"
+  ],
+  "BO": [
+   "out_0",
+   "out_few",
+   "out_some",
+   "out_many"
+  ],
+  "BP": [
+   "vr_lo",
+   "vr_mid",
+   "vr_hi",
+   "vr_ext"
+  ]
+ },
+ "n_declared": 1024,
+ "gates": "VERBATIM from docs/preregistration/v51_yf_research_prereg.json sections.yf2_q_mining.gates (frozen; shuffle 1234; t-test; BH-FDR alpha 0.05 across ALL variants)",
+ "seed": 20261224,
+ "enqueue": "gate-passers staged INERT ONLY (R158 accrual-only semantics; NO bind without owner word)"
+}
