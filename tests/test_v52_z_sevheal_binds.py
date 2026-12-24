@@ -308,7 +308,7 @@ def test_zb_executor_import_pins():
     assert ex.TRACK_AS_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
     assert ex.TRACK_AT_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
     assert ex.TRACK_AU_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
-    assert len(ex._V52_DERIVE_M15_IDS) == 39  # v53 AA0: AS 18 + AT 2 + AU 1 + CS 18
+    assert len(ex._V52_DERIVE_M15_IDS) == 59  # MOVED 39->59 v54.1 ZC2 owner word BIND ALL SURVIVORS: AS 18 + AT 2 + AU 1 + CS 18 + BE1 3 + DA 17 (pins 2026-12-24T17:50:21Z verbatim executor.log '358 scenarios')
     assert len(ex._TRACK_AU_W) == 7  # [w1..w6, bias]
     # AU feature-order parity: spec features vs runner order
     spec = (ROOT / "data/preregistration/trackau_cells_v51.json").read_text()
