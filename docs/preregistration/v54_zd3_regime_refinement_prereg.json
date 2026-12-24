@@ -1,0 +1,123 @@
+{
+ "schema": "v54_zd3_regime_refinement_prereg",
+ "phase": "PHASE 3X-FULL (v54.1) ZD3 REGIME REFINEMENT (owner word DEEP RESEARCH; prereg committed BEFORE run R13): for EACH of the 17 round-4 BH survivors, condition the SAME filter with the h1 realized-vol percentile state (vol_pct_rank terciles: vol_lo <0.33 / vol_mid / vol_hi, trailing 250, vb.indicators \u2014 the v49 WH1 state variable, parity by reuse) => 51 variants; gates VERBATIM frozen tuple; BH-FDR alpha 0.05 across ALL 51. Survivors enqueue as refinement hypotheses; binding only under the standing ZC2 owner word (accrual-only).",
+ "generated_utc": "2026-12-24T18:19:10Z",
+ "state_variable": "vol_pct_rank (h1 20-bar realized-vol log-return percentile rank, trailing 250)",
+ "survivor_variants": [
+  {
+   "variant": "EEJprs_dn-V10-V10-000201",
+   "base": "V10-000201",
+   "tag": "EJ",
+   "k": "prs_dn"
+  },
+  {
+   "variant": "EEJprs_up-V10-V10-000203",
+   "base": "V10-000203",
+   "tag": "EJ",
+   "k": "prs_up"
+  },
+  {
+   "variant": "EENnet5_dn-V10-V10-000364",
+   "base": "V10-000364",
+   "tag": "EN",
+   "k": "net5_dn"
+  },
+  {
+   "variant": "EEFd1_up3-V10-V10-000344",
+   "base": "V10-000344",
+   "tag": "EF",
+   "k": "d1_up3"
+  },
+  {
+   "variant": "EEFd1_up3-V10-V10-000345",
+   "base": "V10-000345",
+   "tag": "EF",
+   "k": "d1_up3"
+  },
+  {
+   "variant": "EECd10_near-V10-V10-000356",
+   "base": "V10-000356",
+   "tag": "EC",
+   "k": "d10_near"
+  },
+  {
+   "variant": "EECd10_ext-V10-V10-000180",
+   "base": "V10-000180",
+   "tag": "EC",
+   "k": "d10_ext"
+  },
+  {
+   "variant": "EEKzdev_mid-V10-V10-000203",
+   "base": "V10-000203",
+   "tag": "EK",
+   "k": "zdev_mid"
+  },
+  {
+   "variant": "EEIe20_2dn-V10-V10-000305",
+   "base": "V10-000305",
+   "tag": "EI",
+   "k": "e20_2dn"
+  },
+  {
+   "variant": "EEFd1_dn3-V10-V10-000203",
+   "base": "V10-000203",
+   "tag": "EF",
+   "k": "d1_dn3"
+  },
+  {
+   "variant": "EENnet5_dn-V10-V10-000180",
+   "base": "V10-000180",
+   "tag": "EN",
+   "k": "net5_dn"
+  },
+  {
+   "variant": "EECd10_mid-V10-V10-000203",
+   "base": "V10-000203",
+   "tag": "EC",
+   "k": "d10_mid"
+  },
+  {
+   "variant": "EECd10_near-V10-V10-000357",
+   "base": "V10-000357",
+   "tag": "EC",
+   "k": "d10_near"
+  },
+  {
+   "variant": "EEBhh_hi-V10-V10-000311",
+   "base": "V10-000311",
+   "tag": "EB",
+   "k": "hh_hi"
+  },
+  {
+   "variant": "EEEh4rng_ext-V10-V10-000305",
+   "base": "V10-000305",
+   "tag": "EE",
+   "k": "h4rng_ext"
+  },
+  {
+   "variant": "EECd10_ext-V10-V10-000364",
+   "base": "V10-000364",
+   "tag": "EC",
+   "k": "d10_ext"
+  },
+  {
+   "variant": "EEOwick_dn-V10-V10-000203",
+   "base": "V10-000203",
+   "tag": "EO",
+   "k": "wick_dn"
+  }
+ ],
+ "n_declared": 51,
+ "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234 from docs/preregistration/v51_yf_research_prereg.json#gates; BH-FDR alpha 0.05 across ALL variants of the respective battery",
+ "gates_tuple": [
+  50,
+  1.5,
+  1.2,
+  15,
+  1.5,
+  0.05,
+  0.05,
+  1234
+ ],
+ "seed": 20261225
+}

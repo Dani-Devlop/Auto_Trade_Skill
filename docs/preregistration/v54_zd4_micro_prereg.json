@@ -1,0 +1,28 @@
+{
+ "schema": "v54_zd4_micro_prereg",
+ "phase": "PHASE 3X-FULL (v54.1) ZD4 MICROSTRUCTURE (owner word DEEP RESEARCH; prereg committed BEFORE run R13): REAL Binance public data ONLY (spot 1h klines incl. takerBuyBaseVolume + fapi fundingRate history) for BTCUSDT/ETHUSDT/SOLUSDT/BNBUSDT/XRPUSDT (T1 set; R166 liquidity context). Features (per symbol, 1h bars, ~3000 recent hours): funding rate level, funding rate 24h delta, taker-buy volume ratio (takerBase/volume), taker ratio 12h delta, volume z-score, range/volume ratio. Target: forward 4h return sign+mag. Gates: |IC|>=0.05 (spearman), perm_p<=0.05 (2000 shuffles), n>=1000, BH-FDR alpha 0.05 across ALL 30 feature-symbol pairs. HONESTY: OBI/depth NOT available historically -> NOT tested (no fabricated proxies); term structure NOT available from these endpoints -> NOT tested; association evidence ONLY \u2014 no tradable cells without a base-engine pass; crypto micro features are NOT device-computable from MT5 bridge M1 aggregates (R45) -> RESEARCH-ONLY hypothesis enqueue.",
+ "generated_utc": "2026-12-24T18:19:10Z",
+ "symbols": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "BNBUSDT",
+  "XRPUSDT"
+ ],
+ "features": [
+  "fund_level",
+  "fund_delta24",
+  "taker_ratio",
+  "taker_delta12",
+  "vol_z",
+  "rng_over_vol"
+ ],
+ "gates": {
+  "abs_ic_min": 0.05,
+  "perm_p_max": 0.05,
+  "min_n": 1000,
+  "perms": 2000,
+  "bh_alpha": 0.05
+ },
+ "seed": 20261225
+}
