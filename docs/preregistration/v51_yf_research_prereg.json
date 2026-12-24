@@ -1,0 +1,246 @@
+{
+ "schema": "v51.1-YF-research-prereg",
+ "commit_before_run": true,
+ "phase": "PHASE 3Y-FULL (v51.1) YF RESEARCH EXPANSION (owner word RESEARCH EXPANSION; R154)",
+ "generated_utc": "2026-12-24T00:11:06Z",
+ "gates": {
+  "note": "VERBATIM frozen gate set (v36/v39 identity asserted; NO re-shop R10/R113)",
+  "filt_n_min": 50,
+  "filt_pf_min": 1.5,
+  "filt_pf_vs_base": 1.2,
+  "filt_dd_max": 15,
+  "cost2x_pf_min": 1.5,
+  "cost2x_expR_gt": 0,
+  "shuffle_lt_filt": true,
+  "p_t_max": 0.05,
+  "bh_alpha": 0.05,
+  "shuffle_seed": 1234,
+  "is_oos_row_flag": 1
+ },
+ "base_selection_rule": "per symbol: registry cells with tf in (h1,m15,m30), first 30 by id order, pick MAX OOS-row count (ties -> lowest id); selection uses ONLY row counts (computability), never returns/pf \u2014 no cherry-picking",
+ "crypto_d1_h4_derivation": "crypto registry bases have NO native d1/h4 files; d1 and h4 are synthesized by UTC-aligned resample of the repo h1 store (d1=86400s o/h/l/c aggregation, v summed; h4=14400s; deterministic, device-reproducible from forward h1 stores); disclosed BEFORE run; metals/FX d1/h4 = histdata files verbatim",
+ "crypto_series_placement": "data/historical/*USDT_*.csv.gz copied byte-identical (sha-verified) to data/universe/binance_vision/<sym>_<tf>_full.csv.gz so vb.load_series resolves them; local-only files (gitignored), manifest committed",
+ "sections": {
+  "yf1_ve2_closure": {
+   "n_declared": 96,
+   "bases_registry": [
+    "V10-017853",
+    "V10-017850",
+    "V10-017900",
+    "V10-024378",
+    "V10-002209",
+    "V10-005713",
+    "V10-016567",
+    "V10-017311",
+    "V10-019282",
+    "V10-019283",
+    "V10-019305",
+    "V10-019306",
+    "V10-022785",
+    "V10-019311",
+    "V10-022790",
+    "V10-022791"
+   ],
+   "state": "vol_pct_rank terciles x freshness (WH1 grid VERBATIM; closure re-run, NOT a new search)",
+   "expectation": "honest zero (WH1 R134 closure carried); any non-zero survivor disclosed verbatim"
+  },
+  "yf2_q_mining": {
+   "n_declared": 1024,
+   "bases_registry": [
+    "V10-000620",
+    "V10-000400",
+    "V10-000181",
+    "V10-000210",
+    "V10-000805",
+    "V10-000526",
+    "V10-000507",
+    "V10-000306",
+    "V10-001338",
+    "V10-000614",
+    "V10-000195",
+    "V10-000582",
+    "V10-000827",
+    "V10-000202",
+    "V10-000781",
+    "V10-000119"
+   ],
+   "families_module": "scripts/v51_families_q.py (16 NEW Q-series tags QA..QP; tag-collision proof vs ALL prior preregs in runner)",
+   "ks_per_family": 4
+  },
+  "yf3_er_regime": {
+   "n_declared": 96,
+   "bases_registry": [
+    "V10-000620",
+    "V10-000400",
+    "V10-000181",
+    "V10-000210",
+    "V10-000805",
+    "V10-000526",
+    "V10-000507",
+    "V10-000306",
+    "V10-001338",
+    "V10-000614",
+    "V10-000195",
+    "V10-000582",
+    "V10-000827",
+    "V10-000202",
+    "V10-000781",
+    "V10-000119"
+   ],
+   "state": "Kaufman efficiency-ratio(20) terciles (er_lo/er_mid/er_hi) x dwell (fresh: last h1 bar age<=2h / stale) \u2014 NEW state variable vs WH3 adx-pctile (efficiency ratio unused prior)"
+  },
+  "yf4_funding_gates": {
+   "n_declared": 48,
+   "bases_registry": [
+    "V10-000582",
+    "V10-000781",
+    "V10-000791",
+    "V10-000195",
+    "V10-000706",
+    "V10-001338"
+   ],
+   "families": [
+    {
+     "tag": "FA",
+     "ks": [
+      "w90",
+      "w180"
+     ],
+     "def": "keep entry iff last funding obs (8h, at/before ts) is in BOTTOM tercile of trailing window (w) \u2014 shorts pay longs crowded-out; long-bias-agnostic (side-agnostic keep)"
+    },
+    {
+     "tag": "FB",
+     "ks": [
+      "w90",
+      "w180"
+     ],
+     "def": "keep iff last funding obs in TOP tercile of trailing window"
+    },
+    {
+     "tag": "FC",
+     "ks": [
+      "neg",
+      "pos"
+     ],
+     "def": "keep iff funding sign matches k (neg/pos)"
+    },
+    {
+     "tag": "FD",
+     "ks": [
+      "z1",
+      "z2"
+     ],
+     "def": "keep iff |funding z vs trailing w mean/sd| >= 1 (z1) / >= 2 (z2)"
+    }
+   ],
+   "source": "data/universe/funding_history_v10.json (2,400 8h obs/sym 2024-10->2026-12); missing funding for a base symbol's rows -> row dropped fail-closed"
+  },
+  "yf5_cross_season_event": {
+   "n_declared": 222,
+   "cross_btc_lead": {
+    "bases_registry": [
+     "V10-001338",
+     "V10-000614",
+     "V10-000195",
+     "V10-000827",
+     "V10-000202",
+     "V10-000781",
+     "V10-000119",
+     "V10-000791",
+     "V10-000706"
+    ],
+    "n": 18,
+    "ks": [
+     "r24_0",
+     "r24_5"
+    ],
+    "def": "keep iff BTCUSDT h1 24h-return sign matches the base row's side with threshold k (0%/0.5%) \u2014 crypto cross-asset lead-lag; NEW vs Track P/R (XAU->XAG lead-lag, different pair)"
+   },
+   "seasonality": {
+    "bases_registry": [
+     "V10-000620",
+     "V10-000400",
+     "V10-000181",
+     "V10-000210",
+     "V10-000805",
+     "V10-000526",
+     "V10-000507",
+     "V10-000306",
+     "V10-001338",
+     "V10-000614",
+     "V10-000195",
+     "V10-000582",
+     "V10-000827",
+     "V10-000202",
+     "V10-000781",
+     "V10-000119"
+    ],
+    "n": 192,
+    "bands_utc": [
+     "0-4",
+     "4-8",
+     "8-12",
+     "12-16",
+     "16-20",
+     "20-24"
+    ],
+    "dow": [
+     "weekday",
+     "weekend"
+    ],
+    "note": "band grid x dow on the 16 Q bases; WH5 used 7 AK bases x 14 bands \u2014 different bases+bands (mechanical, disclosed)"
+   },
+   "event_funding_flip": {
+    "bases_registry": [
+     "V10-000582",
+     "V10-000781",
+     "V10-000791",
+     "V10-000195",
+     "V10-000706",
+     "V10-001338"
+    ],
+    "n": 12,
+    "ks": [
+     "flip_up",
+     "flip_dn"
+    ],
+    "def": "keep iff last funding obs flipped sign vs previous obs (flip_up: prev<=0 now>0; flip_dn: prev>=0 now<0) \u2014 funding-transition event state"
+   }
+  },
+  "yf6_metalabel": {
+   "base": "V10-000827",
+   "protocol": "WH6 VERBATIM: triple-barrier labels on base OOS rows, purged 5-fold CV (2-slot embargo), logistic-regression AUC; AUC ~0.5 => no discriminative power => honest zero",
+   "gates": "R118 same frozen bar: model must reach AUC>=0.60 AND purged-CV stable (3/5 folds AUC>=0.55) to enqueue; else disclose zero"
+  },
+  "yf7_ensemble_validated": {
+   "members": [
+    "TRACKAQ-001",
+    "TRACKAD-001",
+    "TRACKAD-002",
+    "TRACKAK-008"
+   ],
+   "member_evidence": "S1 perm_p 0.0000 (XB2) + S3 pooled perm_p 0.0000 (XB2) + WH8 perm_p 0.0000 REJECT H0",
+   "construction": "pooled OOS rows of members, dedup by (ts,side) (XB3 pattern); SAME frozen gates + BH-FDR (alpha 0.05, candidates = 1 pooled set)",
+   "disposition": "RESEARCH ARTIFACT ONLY if pass; AP stays HELD (R148/R118; binding = owner word)"
+  },
+  "yf8_carry_own_alpha": {
+   "single_hypothesis": true,
+   "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "ADAUSDT"
+   ],
+   "def": "at each funding obs ts (8h): if funding in TOP tercile of trailing 90 obs -> SHORT; if BOTTOM tercile -> LONG; horizon 24 h1 bars; R = direction-adj % return over horizon + accrued funding (sum of obs over horizon x side-sign) - 0.10% round-trip cost; 1R := 1% (perm scale-invariant); NO registry base needed (own alpha, R113 single pre-reg)",
+   "test": "ONE sign-flip permutation 10k seed 20261224 two-sided alpha 0.025 (WH8/S1/S3 confirmatory discipline); PLUS frozen descriptive gates n>=50 PF>=1.5 dd<=15% expR>0 reported alongside",
+   "expectation": "honest verdict either way; no re-shopping"
+  }
+ },
+ "honesty": {
+  "enqueue_rule": "gate-passers => staged INERT spec ONLY (separate commit); binding requires owner word (lesson-26)",
+  "no_orders": true,
+  "no_counters_touched": true
+ }
+}
