@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-24T16:45:04Z",
+ "generated_utc": "2026-12-24T19:32:05Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -414,20 +414,66 @@
    "TRACKCS-016",
    "TRACKCS-017",
    "TRACKCS-018"
+  ],
+  "track_be1": [
+   "TRACKBE1-001",
+   "TRACKBE1-002",
+   "TRACKBE1-003"
+  ],
+  "track_da": [
+   "TRACKDA-001",
+   "TRACKDA-002",
+   "TRACKDA-003",
+   "TRACKDA-004",
+   "TRACKDA-005",
+   "TRACKDA-006",
+   "TRACKDA-007",
+   "TRACKDA-008",
+   "TRACKDA-009",
+   "TRACKDA-010",
+   "TRACKDA-011",
+   "TRACKDA-012",
+   "TRACKDA-013",
+   "TRACKDA-014",
+   "TRACKDA-015",
+   "TRACKDA-016",
+   "TRACKDA-017"
+  ],
+  "track_db": [
+   "TRACKDB-001",
+   "TRACKDB-002",
+   "TRACKDB-003",
+   "TRACKDB-004",
+   "TRACKDB-005",
+   "TRACKDB-006",
+   "TRACKDB-007",
+   "TRACKDB-008",
+   "TRACKDB-009",
+   "TRACKDB-010",
+   "TRACKDB-011",
+   "TRACKDB-012",
+   "TRACKDB-013",
+   "TRACKDB-014",
+   "TRACKDB-015",
+   "TRACKDB-016",
+   "TRACKDB-017",
+   "TRACKDB-018",
+   "TRACKDB-019",
+   "TRACKDB-020"
   ]
  },
  "postmortems_path": "data/forward/postmortems_v14.jsonl",
- "forward_paper_trades": 22,
+ "forward_paper_trades": 23,
  "forward_execution": {
   "mode": "PAPER (research, V8)",
   "rung_frac": 0.001,
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
-  "n": 22,
-  "wr": 0.6818,
-  "pf": 2.1055,
-  "exp_R": 0.8427,
+  "n": 23,
+  "wr": 0.6957,
+  "pf": 2.1599,
+  "exp_R": 0.8466,
   "dd_pct_at_rung_3k": 1.34,
-  "final_equity_3k": 3055.83,
+  "final_equity_3k": 3058.67,
   "rejected": 3,
   "kill_switch": false,
   "kill_switch_ts": null,
@@ -499,10 +545,10 @@
  "track_l2_note": "Track L2 cell (v36 AC1 ENQUEUE, owner word ENQUEUE TRACK L2): HTF h1 EMA50-slope-confirmation variant on registry cell V10-017853 (XAUUSD m15) per trackL2_htfalign_v35.md; overlay FROZEN (slope sign==+1 at entry, long side), no learned weights, entry-side only (R15); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
  "track_a_cells_forward": {
   "V10-017850": 0,
-  "V10-017900": 3,
+  "V10-017900": 4,
   "V10-017853": 22
  },
- "track_a_trades_forward": 25,
+ "track_a_trades_forward": 26,
  "track_a_note": "Track A cells (registry pullback_ma p1 be1r_t long, v14 original 3 cells): counted under the campaign forward_start (2026-12-12); A-017853 auto-REJECT at first n>=30 checkpoint pre-declared v39.1 (DD-breach, checkpoint 03); never summed with historical 8,125,655",
  "track_p_trades_forward": 1,
  "track_p_cells_forward": {
@@ -855,6 +901,40 @@
   "TRACKCS-018": 0
  },
  "track_cs_note": "Track CS cells (v53 AA0 BIND CS, owner word, R158 accrual-only): 18 BH-FDR survivors of the v52.1 ZG1 C-series mining N=1024 (prereg sha16 7d849fcaaf04ba03 AMENDMENT-1 committed 49d077b BEFORE run; spec sha16 8f0bb143e9fe5843; shared v51_families_q.fam_cond parity by construction); promotion still forward-gated R142/R145; FX/metals/indices cells fail-closed zero-accrual until the 2026 store gap is repaired (owner word AUTHORIZE DATA BACKFILL v53, R161); never summed with historical 8,125,655",
+ "track_be1_trades_forward": 0,
+ "track_be1_cells_forward": {
+  "TRACKBE1-001": 0,
+  "TRACKBE1-002": 0
+ },
+ "track_be1_note": "Track BE1 cells (v54.1 ZC2 BIND ALL SURVIVORS, owner word, R158 accrual-only): 3 v53.2 BE1 staged BH-FDR survivors of round-3 N=1024 (prereg sha16 7299a1db3f1afdb8; spec sha16 a29a8c8393da89fa; shared v51_families_q.fam_cond parity by construction); promotion still forward-gated R142/R145; never summed with historical 8,125,655",
+ "track_da_trades_forward": 0,
+ "track_da_cells_forward": {
+  "TRACKDA-001": 0,
+  "TRACKDA-003": 0,
+  "TRACKDA-006": 0,
+  "TRACKDA-007": 0,
+  "TRACKDA-011": 0,
+  "TRACKDA-013": 0,
+  "TRACKDA-014": 0,
+  "TRACKDA-016": 0
+ },
+ "track_da_note": "Track DA cells (v54.1 ZC2 BIND ALL SURVIVORS, owner word, R158 accrual-only): 17 BH-FDR survivors of round-4 MASSIVE MINING N=5120 (prereg sha16 c8a0dd78d4b602b2 commit 5abf5bc BEFORE run R13; spec sha16 916126ff5dba4900; v54_families_e.fam_cond E-series parity by construction; R167 target >=50 survivors NOT MET: 17 honest); promotion still forward-gated R142/R145; cells on symbols without live stores fail-closed zero-accrual; never summed with historical 8,125,655",
+ "track_db_trades_forward": 0,
+ "track_db_cells_forward": {
+  "TRACKDB-001": 0,
+  "TRACKDB-002": 0,
+  "TRACKDB-003": 0,
+  "TRACKDB-007": 0,
+  "TRACKDB-008": 0,
+  "TRACKDB-009": 0,
+  "TRACKDB-013": 0,
+  "TRACKDB-014": 0,
+  "TRACKDB-015": 0,
+  "TRACKDB-016": 0,
+  "TRACKDB-019": 0,
+  "TRACKDB-020": 0
+ },
+ "track_db_note": "Track DB cells (v54.1 ZD2 BIND, R167 bind immediately + standing owner word BIND ALL SURVIVORS, R158 accrual-only): 20 BH-FDR survivors of round-5 MASSIVE MINING N=5504 (prereg sha16 86d46332f4ee452c w/ amendments 1+2 BEFORE run; spec sha16 74a6778cf436ab8f; v54_families_l.fam_cond L-series parity by construction; R167 target >=50 NOT MET: 37 cumulative honest); promotion still forward-gated R142/R145; cells on symbols without live stores fail-closed zero-accrual; never summed with historical 8,125,655",
  "track_as_note": "Track AS cells (v52 ZB0 BIND AS, owner word, R158 accrual-only): 18 BH-FDR survivors of the v51.1 YF2 B-series mining (spec sha16 c8939121535e2e80; shared v51_families_q.fam_cond parity by construction); promotion still forward-gated R142/R145; crypto h1 = bnv context + m1 tail, h4/d1 h1-resample derived; FX/metals cells fail-closed zero-accrual until the 2026 store gap is repaired (owner fork); never summed with historical 8,125,655",
  "track_at_note": "Track AT cells (v52 ZB1 BIND AT, owner word, R158 accrual-only): 2 BH survivors of the VE2 closure re-run (spec sha16 e9ce7255136a4c21; WH1 computability-zero amendment disclosed in the spec); v51_regime_rvol.vol_state parity by construction; promotion still forward-gated R142/R145; never summed with historical 8,125,655",
  "track_au_note": "Track AU cell (v52 ZB2 BIND AU, owner word, R158 accrual-only): meta_label_lr_v51 pinned weights (spec sha16 2ecb5b40d776eafe; purged-CV AUC 0.6470 gate PASS; IN-SAMPLE fit disclosed in spec); runner feature order VERBATIM; promotion still forward-gated R142/R145; never summed with historical 8,125,655",
@@ -959,10 +1039,10 @@
  "track_c_metrics": {
   "n": 117,
   "wr": 0.5983,
-  "pf": 1.9606,
-  "exp_R": 0.7028,
+  "pf": 1.9542,
+  "exp_R": 0.7004,
   "dd_pct_at_rung_3k": 2.94,
-  "final_equity_3k": 3255.56
+  "final_equity_3k": 3254.65
  },
  "target_research_trades": 10000
 }
