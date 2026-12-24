@@ -635,3 +635,30 @@ path. Phase memory for future cycles:
 16. **Confirmatory discipline pays** (F20): prereg commit BEFORE run (ae67bb3) made S1/S3
     single-test verdicts final at alpha 0.025 with zero re-shopping temptation; NOT-COMPUTABLE
     hypotheses (S2/S4, R45) are declared in the prereg, not silently dropped.
+
+## v51.1 lessons (playbook v27; 3Y cycle-1, owner words BIND CONFIRMATORY/ACCEL/GATE MONITOR/FIRST-CONFIRM/TRUST DOSSIER v3/RESEARCH EXPANSION)
+
+16. **Mechanical tag-collision proofs fire PRE-RUN — let them** (F21): the YF
+    prereg v1 (Q-series) was aborted by the runner's collision assert BEFORE
+    any evaluation (zero data). The v33 prereg had already taken QA..QP. A
+    prereg sha16 is cheap; a duplicated family name silently poisons lineage.
+    Scan BOTH prereg dirs (docs/ + data/) — 228 prior tags at v51.
+17. **A "honest zero" can be a computability zero — re-runs expose it** (F22):
+    the carried WH1/WH3 zeros had ALL 96 rows at n=0 (states never evaluated
+    in that environment). The v51 re-run with the current canonical machinery
+    yielded 2 BH survivors. Amend the closure claim verbatim; embed the drift
+    disclosure in the staged spec; never quietly rewrite history.
+18. **Unit bugs show up as n=0, not as errors** (F23): YF8 carry produced
+    n=0 because funding epochs are milliseconds while bar timestamps are
+    seconds — searchsorted silently found nothing. Any silent-zero result
+    deserves a unit audit before an honest-zero verdict is written.
+19. **Derivations must be declared in the prereg, not improvised at runtime**
+    (F24): crypto registry bases had no native d1/h4; the UTC-aligned h1
+    resample rule was declared in the prereg BEFORE the run and is
+    device-reproducible from forward h1 stores. Undeclared derivations
+    invalidate parity later.
+20. **Staging is INERT until the owner word — and tests prove the absence**
+    (F25): the YF survivors (AS 18 + AT 2 + AU 1) got spec files, shared
+    predicate modules, sha16 pins and executor-ABSENCE tests; composition
+    stayed 299. Bind adds a clock pin, not cells; the next owner word is the
+    only gate.

@@ -97,3 +97,24 @@ operate and verify.
 - TINY-SIZE LIVE (rung2): demo campaign pass + your word TINY-SIZE-ACK.
 - SCALE (rung3): never auto-advanced (R111).
 - Day-30 contingency: 2027-01-11 (no decisions beyond ruin defaults, R131).
+
+## v51.1 addendum (3Y cycle-1, 2026-12-24)
+
+- STATE NOW: 299 executor scenarios; bound confirmatory tracks AJ(9)/AK(29)/
+  AO(19)/AQ(1)/AD(2) accruing since their verbatim bind instants (latest AD
+  2026-12-23T23:32:26Z); INERT research stagings AS(18)/AT(2)/AU(1) await
+  owner words + SPA defenses. counters fwd=21 res=116 demo=0; pass-set=0.
+- VERIFY ALIVE unchanged (manual section 1) — expect composition line
+  "299 scenarios (... AJ 9 / AK 29 / AO 19 / AQ 1 / AD 2 ...)" and
+  ad_bound=2026-12-23T23:32:26Z in the executor log.
+- NEW OWNER WORDS this cycle: BIND CONFIRMATORY (executed), ACCEL
+  (T3 gate re-verified 3/13, $5M unchanged), GATE MONITOR + FIRST-CONFIRM
+  (armed; fires only at live n>=30 cross), TRUST DOSSIER v3 (delivered).
+- WHAT TRIGGERS THE NEXT OWNER DECISION: an ACTIVE cell reaching n>=30 on
+  LIVE accrual => gate fire => first-confirm PROPOSE (TG + chat) => owner
+  words AUTONOMOUS DEMO / TINY-SIZE-ACK etc. Honest ETAs: A-017853 dist 9
+  (>=4.8d lower bound), V10-022775 dist 11 (>=6.5d).
+- ROLLBACK: heal_backup_v51/ holds the pre-AD-bind executor bytes; the bind
+  pin is a one-line constant (TRACK_AD_FORWARD_START_UTC) — reverting it
+  returns the executor to UNBOUND without touching counters (counters are
+  append-only; frozen rows never rewritten).

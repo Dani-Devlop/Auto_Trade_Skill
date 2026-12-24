@@ -68,11 +68,18 @@ def track_rows(counters, now):
         "track_r": iso_to_dt(ex.TRACK_R_FORWARD_START_UTC),
         "track_t": iso_to_dt(ex.TRACK_T_FORWARD_START_UTC),
         "track_t2": iso_to_dt(ex.TRACK_T2_FORWARD_START_UTC),
+        # v51.1 YG2 refresh: bound confirmatory tracks (AJ/AK/AO/AQ/AD)
+        "track_aj": iso_to_dt(getattr(ex, "TRACK_AJ_FORWARD_START_UTC", None)),
+        "track_ak": iso_to_dt(getattr(ex, "TRACK_AK_FORWARD_START_UTC", None)),
+        "track_ao": iso_to_dt(getattr(ex, "TRACK_AO_FORWARD_START_UTC", None)),
+        "track_aq": iso_to_dt(getattr(ex, "TRACK_AQ_FORWARD_START_UTC", None)),
+        "track_ad": iso_to_dt(getattr(ex, "TRACK_AD_FORWARD_START_UTC", None)),
     }
     rows = []
     for tk in ["track_a", "track_e", "track_f", "track_g", "track_k", "track_h34",
                "track_l2", "track_m", "track_n", "track_p", "track_r",
-               "track_t", "track_t2", "track_c"]:
+               "track_t", "track_t2", "track_c",
+               "track_aj", "track_ak", "track_ao", "track_aq", "track_ad"]:
         ids = sm.get(tk, [])
         n = counters.get("%s_trades_forward" % tk)
         if tk == "track_c":
