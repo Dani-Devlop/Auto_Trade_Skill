@@ -1,0 +1,111 @@
+{
+ "schema": "v47c_sg1_book_strategies_prereg",
+ "phase": "PHASE 4C (v47.1) SG1 BOOK-BASED CLASSIC STRATEGIES (R166): 11 classic strategies implemented from book specs VERBATIM as self-contained evaluators (entry+exit+stop+sizing), mined on real local data with the SAME frozen gates + BH-FDR + OOS as every prior battery. Enqueue ONLY gate-passers; SG1 survivors BIND IMMEDIATELY per R166(4) owner instruction in the PHASE 4C message (forward-accrual-only, lesson-26 UNBOUND-then-pin, R114/R158 discipline). Honest zero if none pass.",
+ "generated_utc": "2026-12-24T22:00:00Z",
+ "n_declared": 448,
+ "n_arithmetic": "25 grid entries x 16 crypto h1 bases = 400, + 24 OHLC-only grid entries x 2 metals h1 bases = 48, total 448. VWAP (BKI, volume-required) is crypto-only (metals volume ABSENT, R45 scope fact) => BKI contributes 2x16=32 not 2x18=36; 400+48=448.",
+ "data": {
+  "crypto_h1_bases": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "DOGEUSDT",
+   "SOLUSDT",
+   "DOTUSDT",
+   "LINKUSDT",
+   "LTCUSDT",
+   "AVAXUSDT",
+   "NEARUSDT",
+   "APTUSDT",
+   "SUIUSDT",
+   "TONUSDT",
+   "TRXUSDT"
+  ],
+  "crypto_source": "data/historical/<SYM>_h1.csv.gz (real Binance klines, span 2024-12-27..2026-12-13, 17160 bars each; mirrored to data/universe/histdata/<SYM>_h1_hist_mirror.csv.gz mechanically for v10_battery.load_series)",
+  "metals_h1_bases": [
+   "XAUUSD",
+   "XAGUSD"
+  ],
+  "metals_source": "data/universe/histdata/<SYM>_h1_2024/2025.csv.gz (real HistData, span 2024-01-01..2025-12-31)",
+  "fx_bases_excluded": "FX pairs excluded from SG1 (crypto+metals only) to keep the book battery on 24/7 and liquid metals; disclosed"
+ },
+ "strategies_fixed_order": [
+  {
+   "tag": "BKA",
+   "name": "Turtle S1/S2 (Donchian breakout + ATR sizing)",
+   "provenance": "Curtis Faith, 'Way of the Turtle' (2007), ch.5-6: System 1 entry 20-day high break, exit 10-day low; System 2 entry 55-day high, exit 20-day low; N=ATR(20); stop 2N; unit sizing 1 unit per 1% account/N. Grid ks: s1 (20/10/2N), s2 (55/20/2N)."
+  },
+  {
+   "tag": "BKB",
+   "name": "Donchian Channel breakout",
+   "provenance": "Richard Donchian channel rules (1950s-60s, public domain; via Dunnigan/Donchian literature): buy N-bar channel high breakout, sell N-bar channel low breakout. Grid ks: dc20 (20/10), dc55 (55/20)."
+  },
+  {
+   "tag": "BKD",
+   "name": "MA Crossover (Guppy/Murphy)",
+   "provenance": "John J. Murphy, 'Technical Analysis of the Financial Markets' (1999), ch.10 MA crossovers; Daryl Guppy multiple-MA tradition. Grid ks: x5_20, x10_30, x20_50, x50_100 (EMA fast/slow cross)."
+  },
+  {
+   "tag": "BKE",
+   "name": "RSI Divergence (Wilder)",
+   "provenance": "J. Welles Wilder, 'New Concepts in Technical Trading Systems' (1978), RSI ch.: price makes lower low while RSI(14) makes higher low => bullish divergence entry. Grid ks: div3 (3-bar pivots), div5 (5-bar pivots)."
+  },
+  {
+   "tag": "BKG",
+   "name": "Bollinger Mean-Reversion",
+   "provenance": "John Bollinger, 'Bollinger on Bollinger Bands' (2001): close below lower BB(20,2) => long mean-reversion; exit at middle band touch. Grid ks: bb2 (20,2.0), bb25 (20,2.5)."
+  },
+  {
+   "tag": "BKF",
+   "name": "MACD Momentum (Appel)",
+   "provenance": "Gerald Appel, MACD (1970s; 'Technical Analysis' 2005): MACD(12,26,9) histogram sign flip => entry. Grid ks: macd_std (12,26,9), macd_fast (8,21,9)."
+  },
+  {
+   "tag": "BKH",
+   "name": "Stochastic Oscillator (Lane)",
+   "provenance": "George Lane, Stochastic %K/%D (1950s-70s): %K(14,3)/%D(3) cross up below 20 => long; exit on cross down above 80. Grid ks: st14 (14,3,3), st9 (9,3,3)."
+  },
+  {
+   "tag": "BKI",
+   "name": "VWAP session/rolling (institutional)",
+   "provenance": "Institutional VWAP execution benchmark literature (Berkowitz/Logue/Noser 1988; market-microstructure practice): price crossing daily session VWAP => directional entry. Grid ks: vwap_day (UTC daily session VWAP), vwap_24h (rolling 24h VWAP). CRYPTO ONLY (real volume; metals volume absent)."
+  },
+  {
+   "tag": "BKJ",
+   "name": "ATR Breakout (Wilder)",
+   "provenance": "J. Welles Wilder, 'New Concepts' (1978), ATR ch. + volatility breakout practice: close > prior close + k*ATR(14) => long. Grid ks: ab10 (k=1.0), ab15 (k=1.5), ab20 (k=2.0)."
+  },
+  {
+   "tag": "BKK",
+   "name": "Momentum (Jegadeesh/Titman, short-term)",
+   "provenance": "Jegadeesh & Titman (1993) 'Returns to Buying Winners and Selling Losers': past-12w winners outperform; applied short-horizon intraday-crypto: enter in direction of past-L-day return. Grid ks: mom12 (L=12d), mom6 (L=6d)."
+  },
+  {
+   "tag": "BKL",
+   "name": "Long-term Mean-Reversion (De Bondt/Thaler)",
+   "provenance": "De Bondt & Thaler (1985) 'Does the Stock Market Overreact?': past long-horizon losers outperform (reversal): enter long after L-day drawdown. Grid ks: mr30 (L=30d), mr45 (L=45d)."
+  }
+ ],
+ "engine_spec": {
+  "execution": "closed-bar signals only (C1 convention: signal computed on completed bars, entry at next bar open); long AND short allowed except where book spec is long-only (BKG mean-reversion long-only, BKL long-only); exit per book spec; stop per book spec where defined (BKA 2N stop; BKJ stop = 2*ATR(14); BKD stop = 2*ATR(14) default disclosed as engine convention; others exit-rule-only); position R normalized to initial stop distance (R=1 at stop) => pool_metrics-compatible R rows; one position at a time per (variant, base).",
+  "costs": "v10_battery.CostEngine verbatim (taker+slip model data/universe/cost_model_v10.json; funding for USDT via funding_cost_frac); cost2x leg at multiplier 2.0 identical to frozen framework",
+  "splits": "IS/OOS 75/25 by trade count time-sorted; OOS rows carry oosf=1; walk-forward = 3 anchored folds (w=n//4, test=n//8) for stability leg (reported, NOT a gate); gates evaluated on OOS rows ONLY (identical to prior batteries)",
+  "row_format": "16-tuple engine-exact (ts_in, side, entry, ex, gross, c1, net1, net_r1, hold, rr, ts_out, hour_in, reg, oosf, sess, sym) with r[7]=net_r1, r[13]=oosf \u2014 pool_metrics/rerow_cost compatible"
+ },
+ "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234 from docs/preregistration/v51_yf_research_prereg.json#gates: filt_n_min 50, filt_pf_min 1.5, filt_pf_vs_base 1.2, filt_dd_max 15, cost2x_pf_min 1.5, p_t_max 0.05, bh_alpha 0.05 across ALL 448 variants of THIS battery, shuffle_seed 1234",
+ "base_comparison_leg": "for pf_vs_base 1.2x the mechanical base pool = the SAME symbol h1 registry-base rows if an exact (symbol,tf) registry base exists and loads, ELSE the symbol's buy-and-hold-equivalent baseline (side=+1 full-span rows) computed by the same engine+costs \u2014 declared NOW, mechanical, no post-hoc choice",
+ "survivor_protocol": "PASS_BH_FDR survivors => Track GC staging spec (data/preregistration/trackgc_cells_v47c.json) + BIND IMMEDIATELY as forward-accrual-only Track GC per R166(4) owner instruction (lesson-26 UNBOUND then pin by second deploy; R114 counted-from-pin; R158 accrual-ONLY; SPA registered at bind; counters monotonic; never summed with historical 8,125,655; kill armed; rc=7 LOCKED)",
+ "honesty": {
+  "no_gate_re_shop": true,
+  "prereg_before_run": true,
+  "sandbox_side_only": true,
+  "no_counters_touched_in_runner": true,
+  "device_compute_forbidden": "R101/R143"
+ },
+ "seed": 20261225,
+ "commit_before_run": true,
+ "amendment_1": "BASELINE LEG MECHANICS (declared BEFORE run, R13): registry-exact (symbol,tf) base rows via cc.corrected_bias_rows(first sid by id order matching symbol+tf) exist for ALL declared bases (crypto h1 and metals h1 both present in the 29,586-scenario registry: e.g. BTCUSDT h1 -> 366 sids, XAUUSD h1 -> 312); fallback if a base fails to load = mechanical daily-24h-hold long pool entered every UTC 00:00 (v47c_families_book.baseline_daily_hold). No post-hoc choice.",
+ "amendment_2": "STOP CONVENTION (declared BEFORE run, R13): protective stop = 2*ATR(14) fraction for strategies without a book-defined stop (BKB/BKD/BKE/BKF/BKH/BKI/BKK); BKA uses book-faithful 2N with N=ATR(20); BKG (BB mean-rev) stop capped at 3*ATR(14); BKL capped at 4*ATR(14); BKJ stop = 2*ATR(14) per Wilder trailing-breakout practice. Stop-first intrabar fill convention. Timeout exit 720 h1 bars (30d). LONG-ONLY per book: BKG, BKL. Entry R normalization rr = stop distance fraction."
+}
