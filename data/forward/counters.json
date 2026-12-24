@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-24T09:15:37Z",
+ "generated_utc": "2026-12-24T10:25:03Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -343,6 +343,30 @@
    "TRACKAK-027",
    "TRACKAK-028",
    "TRACKAK-029"
+  ],
+  "track_ao": [
+   "TRACKAO-001",
+   "TRACKAO-002",
+   "TRACKAO-003",
+   "TRACKAO-004",
+   "TRACKAO-005",
+   "TRACKAO-006",
+   "TRACKAO-007",
+   "TRACKAO-008",
+   "TRACKAO-009",
+   "TRACKAO-010",
+   "TRACKAO-011",
+   "TRACKAO-012",
+   "TRACKAO-013",
+   "TRACKAO-014",
+   "TRACKAO-015",
+   "TRACKAO-016",
+   "TRACKAO-017",
+   "TRACKAO-018",
+   "TRACKAO-019"
+  ],
+  "track_aq": [
+   "TRACKAQ-001"
   ]
  },
  "postmortems_path": "data/forward/postmortems_v14.jsonl",
@@ -353,10 +377,10 @@
   "trade_selection_basis": "RISK 0.01 (Amendment A)",
   "n": 21,
   "wr": 0.7143,
-  "pf": 1.9153,
-  "exp_R": 0.6992,
+  "pf": 1.8347,
+  "exp_R": 0.6376,
   "dd_pct_at_rung_3k": 1.34,
-  "final_equity_3k": 3044.1,
+  "final_equity_3k": 3040.17,
   "rejected": 3,
   "kill_switch": false,
   "kill_switch_ts": null,
@@ -705,6 +729,36 @@
   "TRACKAK-029": 0
  },
  "track_ak_bound_utc": "2026-12-23T17:24:11Z",
+ "track_ao_trades_forward": 0,
+ "track_ao_cells_forward": {
+  "TRACKAO-001": 0,
+  "TRACKAO-002": 0,
+  "TRACKAO-003": 0,
+  "TRACKAO-004": 0,
+  "TRACKAO-005": 0,
+  "TRACKAO-006": 0,
+  "TRACKAO-007": 0,
+  "TRACKAO-008": 0,
+  "TRACKAO-009": 0,
+  "TRACKAO-010": 0,
+  "TRACKAO-011": 0,
+  "TRACKAO-012": 0,
+  "TRACKAO-013": 0,
+  "TRACKAO-014": 0,
+  "TRACKAO-015": 0,
+  "TRACKAO-016": 0,
+  "TRACKAO-017": 0,
+  "TRACKAO-018": 0,
+  "TRACKAO-019": 0
+ },
+ "track_ao_bound_utc": "2026-12-23T22:11:25Z",
+ "track_aq_trades_forward": 0,
+ "track_aq_cells_forward": {
+  "TRACKAQ-001": 0
+ },
+ "track_aq_bound_utc": "2026-12-23T22:15:06Z",
+ "track_aq_note": "Track AQ cell (v49.1 WH5 STAGING + v50.1 XA1 BIND, owner word BIND AQ; prereg docs/preregistration/v49_wh5_seasonality_prereg.json commit 8ecb870 BEFORE run R13; N=98 = 7 AK bases x 7 hour-bands x 2 dow-classes; frozen gates + shuffle + t-test + BH-FDR alpha 0.05 => 1 survivor SEAS-11_15-weekday-V10-024378 (base V10-024378) n=86 PF 5.80 exp_R 1.42 dd 1.21 p_t 0.0000; single-survivor class exploratory-grade flag carried R113; spec sha16 a196cc8b38f78f2a = CORRECTED spec (base_sid truncation defect fixed BEFORE bind, disclosure inside spec; old sha16 c0c05035a5248197); predicate pure ts-derived (identical to miner loop, parity by construction); FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); never summed with historical 8,125,655",
+ "track_ao_note": "Track AO cells (v49.1 WH2 STAGING + v50.1 XA0 BIND, owner word BIND AO; prereg docs/preregistration/v49_wh2_mining_prereg_m1.json sha16 cb66f2894ea04ad8 commit 7313d2c BEFORE run R13; N=1024 = 16 bases x 16 NEW O-series tags OA..OP x 4 ks; frozen gates + shuffle + t-test + BH-FDR alpha 0.05 => 19 survivors >= target 10 MET; spec data/preregistration/trackao_cells_v49.json sha16 9a2171488842fd5b asserted fail-closed at executor load; predicates v49_families_m.fam_cond SHARED with miner (parity by construction); FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); never summed with historical 8,125,655",
  "track_ak_note": "Track AK cells (v48 VE1 STAGING + v49.1 WA0 BIND, owner words RESEARCH EXPANSION + BIND AK; prereg docs/preregistration/v48_mining_prereg_k1.json sha16 23f43a0aa70454d3 commit 98da4f5 BEFORE run R13; N=1024 = 7 bases x 16 NEW K-series tags KA..KP x 4 ks; frozen gates + shuffle + t-test + BH-FDR alpha 0.05 => 29 survivors >= target 10 MET; spec data/preregistration/trackak_cells_v48.json sha16 b44ee00f9d619f2e asserted fail-closed at executor load; predicates v48_families_k.fam_cond SHARED with miner (parity by construction); all 16 families device-computable from bridge M1 aggregates (own h1/d1 OHLC + atr/adx/rsi + inline ema(8/21/100)/macd(12,26); no volume/funding/OBI/taker - R45); CAVEATS disclosed (2024-25 historical regime concentration; base rows are OOS rows of the base cells (is_oos flag), NOT fresh out-of-sample; KC side-conditioned BY DESIGN; composition order = prereg bases x fixed families x ks, BH-FDR survivors - fully mechanical, no selection either direction); entry-side only (R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); never summed with historical 8,125,655",
  "track_aj_note": "Track AJ cells (v47.1 UG1 ENQUEUE + v48 VA0 BIND, owner words RESEARCH EXPANSION + AJ BIND; prereg docs/preregistration/v471_mining_prereg_j1.json sha16 ca2a6bff4eb5a59b commit e70649a BEFORE run R13; N=1024 = 16 bases x 16 NEW J-series tags x 4 ks; frozen gate set VERBATIM + shuffle + t-test + BH-FDR alpha 0.05 across ALL 1024 => 9 survivors; target >=10 => 9 BELOW target disclosed verbatim R55): 9 BH-FDR survivors, mechanical order NO selection; each cell = registry base VERBATIM + FROZEN entry-side filter (data/preregistration/trackaj_cells_v471.json sha16 25876d975839b407; predicates SHARED with miner via v471_families.fam_cond, parity by construction); C1/C2 corrected conventions; bases XAUUSD m30/h1 + XAGUSD m30; metals volume ABSENT => no volume predicate in the grid (disclosed); CAVEATS disclosed (2024-25 regime concentration, base OOS rows not fresh OOS); entry-side only (R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED at live cross; enqueue+bind != promotion (R25); kill-switch/halt-guard armed; never summed with historical 8,125,655",
  "track_ad_trades_forward": 0,
@@ -712,7 +766,7 @@
   "TRACKAD-001": 0,
   "TRACKAD-002": 0
  },
- "track_ad_bound_utc": null,
+ "track_ad_bound_utc": "2026-12-23T23:32:26Z",
  "track_ad_note": "Track AD cells (3N v39 IC2 ENQUEUE, owner word DEEP REGIME RESEARCH, prereg 8baf3e2a0a1ce901 commit 6567a11 BEFORE run R13; N=48 disclosed = 6 SAME registry metals bases x 2 states x 2 modes x 2 windows + BH alpha 0.05 across ALL 48 + shuffle seed 1234; DETERMINISTIC rolling ADX14 pctile(300) TREND-STRENGTH states - NO model params, device-computable R45, unlike 3M IA2/3L IC2 frozen GMM/HMM classes; different state variable vs 3M MC ATR-pctile, disclosed): 2 BH-FDR survivors (IC2 target 2-3 => 2 = TARGET MET), mechanical order NO selection; cell = registry base VERBATIM + FROZEN regime gate (trackad_cells_v49.json sha16 df66400fd5c96e27; predicates SHARED with runner via v49_regime_nc); C1 corrected conventions from the first line; CAVEATS disclosed (regime concentration, base-edge inheritance); entry-side only (R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); never summed with historical 8,125,655",
  "track_x_trades_forward": 0,
  "track_x_cells_forward": {},
@@ -799,14 +853,14 @@
  "track_r_note": "Track R cell (v39.1 AE4 ENQUEUE, owner word NEW-FEATURE MINING): XAU h1 24h-return trend-alignment filter on registry cell V10-017850 (XAGUSD h4 pullback long) per trackR_leadlag_xag_v39.md; survivor F1-V10-017850-k24 (filt n=76 PF 16.3527 vs base 4.999) from FROZEN prereg v39_mining_prereg.json (sha16 ab061ba...); deterministic filter, no learned weights, entry-side only (R15), missing feature dropped (structural, disclosed); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
  "track_q_note": "Track Q family (v39.1 AE4, research-only): UPX-inverse filter survivor F3-V10-017853-k24 (filt n=103 PF 3.6768) NOT enqueued - forward feature UNAVAILABLE: UPX needs EURUSD/GBPUSD/USDCAD/USDCHF h1 forward stores which the collector does not fetch (disclosed; fellow survivors F1-k12/F3-k4/F3-k12/F6-DOW recorded research-only by the one-cell-per-family dedup policy stated in the AE4 checkpoint)",
  "track_h34_note": "Track H34 cell (v34.1 Z2 ENQUEUE, owner word): klass-regime rule (divergence meanrev long XAGUSD kept ONLY when entry-bar ADX<25) per trackH34_regimealloc_v34.md; constants pinned, no learned model; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
- "research_trades": 119,
+ "research_trades": 116,
  "track_c_metrics": {
-  "n": 119,
-  "wr": 0.5882,
-  "pf": 1.9585,
-  "exp_R": 0.6903,
+  "n": 116,
+  "wr": 0.6034,
+  "pf": 1.9628,
+  "exp_R": 0.7097,
   "dd_pct_at_rung_3k": 2.94,
-  "final_equity_3k": 3255.27
+  "final_equity_3k": 3255.87
  },
  "target_research_trades": 10000
 }
