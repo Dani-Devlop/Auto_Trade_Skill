@@ -1,0 +1,10 @@
+{
+ "schema": "v47c_spa_registration",
+ "track": "GC",
+ "cell": "TRACKGC-001-BKE-DIV5-AVAXUSDT",
+ "registered_utc": "2026-12-24T22:43:03Z",
+ "status": "SERIES-PENDING",
+ "note": "R158 SPA registration at bind: Track GC series registered SERIES-PENDING \u2014 SPA test requires the forward R-series (accruing from pinned forward start 2026-12-24T22:12:11Z); test executes when the series reaches the pre-registered minimum window (n>=30 per the forward gate protocol R142/R145); NO promotion before PASS; never summed with historical 8,125,655",
+ "prereg_ref": "docs/preregistration/trackgc_cells_v47c.json sha16 197827f47e00c040",
+ "alpha": 0.05
+}
