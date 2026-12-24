@@ -1,20 +1,20 @@
 {
  "schema": "v36m-IB3-portfolio-deep-results",
- "generated_utc": "2026-12-19T11:22:32Z",
+ "generated_utc": "2026-12-24T16:44:00Z",
  "prereg": "v36m_portfolio_prereg_ib3.json",
  "prereg_commit": "ed52583",
  "locked": true,
  "locked_reason": "BUILD-ONLY / LOCKED (R53/R58): applies only after owner word CONNECT MT5 AND pass-set>0; today pass-set=0, investable universe EMPTY",
  "universe": {
-  "n_hb4_series": 54,
+  "n_hb4_series": 72,
   "n_ib1_pools": 69,
-  "n_total": 123
+  "n_total": 141
  },
  "full_window_rho": {
   "pairs": 4576,
-  "excluded_below_20_overlap": 2927,
+  "excluded_below_20_overlap": 5294,
   "cluster_rho": 0.5,
-  "clusters": 37,
+  "clusters": 55,
   "multi_member": 13
  },
  "rolling_90d_rho": {
