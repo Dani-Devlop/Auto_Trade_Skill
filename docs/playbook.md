@@ -662,3 +662,24 @@ path. Phase memory for future cycles:
     predicate modules, sha16 pins and executor-ABSENCE tests; composition
     stayed 299. Bind adds a clock pin, not cells; the next owner word is the
     only gate.
+
+## v47c lessons (playbook v28; PHASE 4C cycle-1, owner words PRE-DEMO GATE EXHAUSTIVE / BOOK-BASED STRATEGIES / AGENT-LEARNED / HYBRIDIZATION / TAXONOMY / ALL BINDS / GATE ACCEL MAX / FIRST-CONFIRM PUSH)
+
+19. **Bind-immediately needs a device-parity gate BEFORE the patch** (F24): the mined
+    standalone engine and the executor replay engine diverge on entry-mark and exit-price
+    conventions (i1 vs i1+1; close vs next-open). Amendment the prereg with the
+    device-parity construction and re-run the FULL gates BEFORE binding; never bind a
+    "close enough" variant (BKE-div5 re-verified p_t 5e-06 before bind).
+20. **Fail-closed anchors fire late in deploy — verify the FULL log path** (F25): I-47c.1
+    was 3 defects (anchor-replace consuming a sibling constant; bind-script locals leaked
+    into module code; spec sha stale after pin mutation). All caught by executor.log
+    verification within one accrual window; zero state drift (idempotent recompute). Rule:
+    after ANY executor patch, wait ONE full cycle and grep FAILED + composition line.
+21. **Spec mutations invalidate pinned sha16s** (F26): pinning = (spec sha in executor) +
+    (spec content) must change TOGETHER in one commit+deploy. A post-pin spec edit without
+    a sha update fails-closed at import (by design) — the failure is the system working.
+22. **Book classics are not free alpha at a real bar** (F27): 11 classic strategy families
+    x 25 grids x 12 symbols = 1 BH survivor (Wilder RSI divergence on one crypto symbol);
+    trend classics are 0.998 correlated with each other; mean-reversion classics die at
+    cost2x. The bar (50/1.5/1.2/15/1.5/0.05/0.05) is doing exactly what it was designed
+    to do — KEEP BAR.

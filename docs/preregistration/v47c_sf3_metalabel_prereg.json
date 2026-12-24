@@ -1,0 +1,31 @@
+{
+ "schema": "v47c_sf3_metalabel_prereg",
+ "phase": "PHASE 4C SF3 ML META-LABEL (owner word ML META-LABEL + triple-barrier purged-CV; SAME gates+BH-FDR+OOS). Pools = ALL SG1 book-mining results with filt_oos n>=50 (mechanical list from committed battery v47c_sg1_book_mine.json: ['BKA-s1-BTCUSDT', 'BKA-s1-ETHUSDT', 'BKA-s1-SOLUSDT', 'BKA-s1-BNBUSDT', 'BKA-s1-XRPUSDT', 'BKA-s1-ADAUSDT', 'BKA-s1-DOGEUSDT', 'BKA-s1-LINKUSDT', 'BKA-s1-AVAXUSDT', 'BKA-s1-DOTUSDT', 'BKA-s1-XAUUSD', 'BKA-s1-XAGUSD', 'BKA-s2-BTCUSDT', 'BKA-s2-ETHUSDT', 'BKA-s2-SOLUSDT', 'BKA-s2-BNBUSDT', 'BKA-s2-XRPUSDT', 'BKA-s2-ADAUSDT', 'BKA-s2-DOGEUSDT', 'BKA-s2-LINKUSDT', 'BKA-s2-AVAXUSDT', 'BKA-s2-DOTUSDT', 'BKB-dc20-BTCUSDT', 'BKB-dc20-ETHUSDT', 'BKB-dc20-SOLUSDT', 'BKB-dc20-BNBUSDT', 'BKB-dc20-XRPUSDT', 'BKB-dc20-ADAUSDT', 'BKB-dc20-DOGEUSDT', 'BKB-dc20-LINKUSDT', 'BKB-dc20-AVAXUSDT', 'BKB-dc20-DOTUSDT', 'BKB-dc20-XAUUSD', 'BKB-dc20-XAGUSD', 'BKB-dc55-BTCUSDT', 'BKB-dc55-ETHUSDT', 'BKB-dc55-SOLUSDT', 'BKB-dc55-BNBUSDT', 'BKB-dc55-XRPUSDT', 'BKB-dc55-ADAUSDT', 'BKB-dc55-DOGEUSDT', 'BKB-dc55-LINKUSDT', 'BKB-dc55-AVAXUSDT', 'BKB-dc55-DOTUSDT', 'BKD-x5_20-BTCUSDT', 'BKD-x5_20-ETHUSDT', 'BKD-x5_20-SOLUSDT', 'BKD-x5_20-BNBUSDT', 'BKD-x5_20-XRPUSDT', 'BKD-x5_20-ADAUSDT', 'BKD-x5_20-DOGEUSDT', 'BKD-x5_20-LINKUSDT', 'BKD-x5_20-AVAXUSDT', 'BKD-x5_20-DOTUSDT', 'BKD-x5_20-XAUUSD', 'BKD-x5_20-XAGUSD', 'BKD-x10_30-BTCUSDT', 'BKD-x10_30-ETHUSDT', 'BKD-x10_30-SOLUSDT', 'BKD-x10_30-BNBUSDT', 'BKD-x10_30-XRPUSDT', 'BKD-x10_30-ADAUSDT', 'BKD-x10_30-DOGEUSDT', 'BKD-x10_30-LINKUSDT', 'BKD-x10_30-AVAXUSDT', 'BKD-x10_30-DOTUSDT', 'BKD-x20_50-BTCUSDT', 'BKD-x20_50-ETHUSDT', 'BKD-x20_50-SOLUSDT', 'BKD-x20_50-BNBUSDT', 'BKD-x20_50-XRPUSDT', 'BKD-x20_50-DOGEUSDT', 'BKD-x20_50-LINKUSDT', 'BKD-x20_50-AVAXUSDT', 'BKE-div3-ETHUSDT', 'BKE-div3-SOLUSDT', 'BKE-div3-XRPUSDT', 'BKE-div3-DOGEUSDT', 'BKE-div3-AVAXUSDT', 'BKE-div3-DOTUSDT', 'BKE-div5-AVAXUSDT', 'BKG-bb2-BTCUSDT', 'BKG-bb2-ETHUSDT', 'BKG-bb2-SOLUSDT', 'BKG-bb2-BNBUSDT', 'BKG-bb2-XRPUSDT', 'BKG-bb2-ADAUSDT', 'BKG-bb2-DOGEUSDT', 'BKG-bb2-LINKUSDT', 'BKG-bb2-AVAXUSDT', 'BKG-bb2-DOTUSDT', 'BKG-bb2-XAUUSD', 'BKG-bb2-XAGUSD', 'BKG-bb25-BTCUSDT', 'BKG-bb25-ETHUSDT', 'BKG-bb25-SOLUSDT', 'BKG-bb25-BNBUSDT', 'BKG-bb25-XRPUSDT', 'BKG-bb25-ADAUSDT', 'BKG-bb25-DOGEUSDT', 'BKG-bb25-LINKUSDT', 'BKG-bb25-AVAXUSDT', 'BKG-bb25-DOTUSDT', 'BKF-macd_std-BTCUSDT', 'BKF-macd_std-ETHUSDT', 'BKF-macd_std-SOLUSDT', 'BKF-macd_std-BNBUSDT', 'BKF-macd_std-XRPUSDT', 'BKF-macd_std-ADAUSDT', 'BKF-macd_std-DOGEUSDT', 'BKF-macd_std-LINKUSDT', 'BKF-macd_std-AVAXUSDT', 'BKF-macd_std-DOTUSDT', 'BKF-macd_std-XAUUSD', 'BKF-macd_std-XAGUSD', 'BKF-macd_fast-BTCUSDT', 'BKF-macd_fast-ETHUSDT', 'BKF-macd_fast-SOLUSDT', 'BKF-macd_fast-BNBUSDT', 'BKF-macd_fast-XRPUSDT', 'BKF-macd_fast-ADAUSDT', 'BKF-macd_fast-DOGEUSDT', 'BKF-macd_fast-LINKUSDT', 'BKF-macd_fast-AVAXUSDT', 'BKF-macd_fast-DOTUSDT', 'BKF-macd_fast-XAUUSD', 'BKF-macd_fast-XAGUSD', 'BKH-st14-BTCUSDT', 'BKH-st14-ETHUSDT', 'BKH-st14-SOLUSDT', 'BKH-st14-BNBUSDT', 'BKH-st14-XRPUSDT', 'BKH-st14-ADAUSDT', 'BKH-st14-DOGEUSDT', 'BKH-st14-LINKUSDT', 'BKH-st14-AVAXUSDT', 'BKH-st14-DOTUSDT', 'BKH-st14-XAUUSD', 'BKH-st14-XAGUSD', 'BKH-st9-BTCUSDT', 'BKH-st9-ETHUSDT', 'BKH-st9-SOLUSDT', 'BKH-st9-BNBUSDT', 'BKH-st9-XRPUSDT', 'BKH-st9-ADAUSDT', 'BKH-st9-DOGEUSDT', 'BKH-st9-LINKUSDT', 'BKH-st9-AVAXUSDT', 'BKH-st9-DOTUSDT', 'BKH-st9-XAUUSD', 'BKH-st9-XAGUSD', 'BKI-vwap_day-BTCUSDT', 'BKI-vwap_day-ETHUSDT', 'BKI-vwap_day-SOLUSDT', 'BKI-vwap_day-BNBUSDT', 'BKI-vwap_day-XRPUSDT', 'BKI-vwap_day-ADAUSDT', 'BKI-vwap_day-DOGEUSDT', 'BKI-vwap_day-LINKUSDT', 'BKI-vwap_day-AVAXUSDT', 'BKI-vwap_day-DOTUSDT', 'BKI-vwap_24h-BTCUSDT', 'BKI-vwap_24h-ETHUSDT', 'BKI-vwap_24h-SOLUSDT', 'BKI-vwap_24h-BNBUSDT', 'BKI-vwap_24h-XRPUSDT', 'BKI-vwap_24h-ADAUSDT', 'BKI-vwap_24h-DOGEUSDT', 'BKI-vwap_24h-LINKUSDT', 'BKI-vwap_24h-AVAXUSDT', 'BKI-vwap_24h-DOTUSDT', 'BKJ-ab10-BTCUSDT', 'BKJ-ab10-ETHUSDT', 'BKJ-ab10-SOLUSDT', 'BKJ-ab10-BNBUSDT', 'BKJ-ab10-XRPUSDT', 'BKJ-ab10-ADAUSDT', 'BKJ-ab10-DOGEUSDT', 'BKJ-ab10-LINKUSDT', 'BKJ-ab10-AVAXUSDT', 'BKJ-ab10-DOTUSDT', 'BKJ-ab10-XAUUSD', 'BKJ-ab10-XAGUSD', 'BKJ-ab15-BTCUSDT', 'BKJ-ab15-ETHUSDT', 'BKJ-ab15-SOLUSDT', 'BKJ-ab15-BNBUSDT', 'BKJ-ab15-XRPUSDT', 'BKJ-ab15-ADAUSDT', 'BKJ-ab15-DOGEUSDT', 'BKJ-ab15-LINKUSDT', 'BKJ-ab15-AVAXUSDT', 'BKJ-ab15-DOTUSDT', 'BKK-mom12-BTCUSDT', 'BKK-mom12-ETHUSDT', 'BKK-mom12-SOLUSDT', 'BKK-mom12-BNBUSDT', 'BKK-mom12-XRPUSDT', 'BKK-mom12-ADAUSDT', 'BKK-mom12-DOGEUSDT', 'BKK-mom12-LINKUSDT', 'BKK-mom12-AVAXUSDT', 'BKK-mom12-DOTUSDT', 'BKK-mom6-BTCUSDT', 'BKK-mom6-ETHUSDT', 'BKK-mom6-SOLUSDT', 'BKK-mom6-BNBUSDT', 'BKK-mom6-XRPUSDT', 'BKK-mom6-ADAUSDT', 'BKK-mom6-DOGEUSDT', 'BKK-mom6-LINKUSDT', 'BKK-mom6-AVAXUSDT', 'BKK-mom6-DOTUSDT']). Triple-barrier labels: y=1 if trade pnl_r>0 else 0 (the trade's OWN ATR-stop barrier IS the triple-barrier vertical+profit+loss construction, disclosed \u2014 the book engine already encodes barrier exits). Meta model: logistic regression (IRLS, L2 1e-3, deterministic) on FROZEN 7 features [ret_24h, ret_72h, vol_regime_binary, atr_frac, dow, session, side] computed at ENTRY TIME ONLY (closed-bar, no lookahead). PURGED 3-fold CV: folds by entry-ts order, 24h purge gap at fold boundaries; OOS = out-of-fold predictions pooled. Trade filter: meta p>=0.5. GATE on CV-OOS pooled rows VERBATIM: n>=50, pf>=1.5, pf>=1.2x pool pf, dd<=15, cost2x pf>=1.5, cost2x expR>0, shuffle<pool-side, p_t<=0.05; BH-FDR alpha 0.05 across ALL eligible pools of THIS battery; shuffle seed 1234. Enqueue passers ONLY (staging, no bind without owner word). Honest zero if none pass.",
+ "generated_utc": "2026-12-24T21:53:31Z",
+ "n_declared": 213,
+ "features_frozen": [
+  "ret_24h",
+  "ret_72h",
+  "vol_regime_binary",
+  "atr_frac",
+  "dow",
+  "session",
+  "side"
+ ],
+ "purge_gap_hours": 24,
+ "folds": 3,
+ "threshold": 0.5,
+ "gates_tuple": [
+  50,
+  1.5,
+  1.2,
+  15,
+  1.5,
+  0.05,
+  0.05,
+  1234
+ ],
+ "commit_before_run": true,
+ "sandbox_side_only": true,
+ "no_counters_touched_in_runner": true
+}
