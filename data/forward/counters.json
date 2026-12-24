@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-24T14:12:52Z",
+ "generated_utc": "2026-12-24T14:25:02Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -805,6 +805,9 @@
  },
  "track_as_trades_forward": 0,
  "track_as_cells_forward": {
+  "TRACKAS-001": 0,
+  "TRACKAS-002": 0,
+  "TRACKAS-003": 0,
   "TRACKAS-004": 0,
   "TRACKAS-005": 0,
   "TRACKAS-006": 0,
@@ -832,8 +835,20 @@
  },
  "track_cs_trades_forward": 0,
  "track_cs_cells_forward": {
+  "TRACKCS-001": 0,
+  "TRACKCS-002": 0,
   "TRACKCS-003": 0,
-  "TRACKCS-004": 0
+  "TRACKCS-004": 0,
+  "TRACKCS-005": 0,
+  "TRACKCS-006": 0,
+  "TRACKCS-007": 0,
+  "TRACKCS-008": 0,
+  "TRACKCS-009": 0,
+  "TRACKCS-010": 0,
+  "TRACKCS-011": 0,
+  "TRACKCS-012": 0,
+  "TRACKCS-013": 0,
+  "TRACKCS-014": 0
  },
  "track_cs_note": "Track CS cells (v53 AA0 BIND CS, owner word, R158 accrual-only): 18 BH-FDR survivors of the v52.1 ZG1 C-series mining N=1024 (prereg sha16 7d849fcaaf04ba03 AMENDMENT-1 committed 49d077b BEFORE run; spec sha16 8f0bb143e9fe5843; shared v51_families_q.fam_cond parity by construction); promotion still forward-gated R142/R145; FX/metals/indices cells fail-closed zero-accrual until the 2026 store gap is repaired (owner word AUTHORIZE DATA BACKFILL v53, R161); never summed with historical 8,125,655",
  "track_as_note": "Track AS cells (v52 ZB0 BIND AS, owner word, R158 accrual-only): 18 BH-FDR survivors of the v51.1 YF2 B-series mining (spec sha16 c8939121535e2e80; shared v51_families_q.fam_cond parity by construction); promotion still forward-gated R142/R145; crypto h1 = bnv context + m1 tail, h4/d1 h1-resample derived; FX/metals cells fail-closed zero-accrual until the 2026 store gap is repaired (owner fork); never summed with historical 8,125,655",
