@@ -1,0 +1,204 @@
+{
+ "schema": "v48_sd2_conditioned_prereg",
+ "phase": "PHASE v48-FULL SD2 CONDITIONED battery N=20480 = 16 SD predicates x 4 ks x 80 bases (SAME zero-overlap selection as round-7, artifact docs/preregistration/v48_sd1_bases_selected.json) x 4 PRE-DECLARED conditioner states: regime=0/1 (XAU/XAG h1 close-ratio 50-bar rolling pctrank <0.5 / >=0.5; CROSS-ASSET conditioner) x season=0/1 (UTC months 1-6 / 7-12). Gates VERBATIM 50/1.5/1.2/15/1.5/0.05/0.05/1234 (same frozen tuple); BH-FDR alpha 0.05 across ALL 20480 variants of THIS battery; shuffle seed 1234. DIMENSION DISCLOSURE: microstructure NOT computable in this battery's data scope (h1 OHLC; prior N-series micro batteries + bound micro tracks carried); EVENT dimension: prior AG event track + R166 event studies carried (weekly-event conditioning NOT re-declared here to avoid dilution). Survivors => Track SD2 STAGING ENQUEUE-ONLY (no bind without owner word; lesson-26). Sandbox-only R101/R143.",
+ "generated_utc": "2026-12-25T10:44:00Z",
+ "predicates": "scripts/v48_families_sd.py fam_cond (module sha16 9fba3f78744cdf11; semantics UNCHANGED from round-7 run)",
+ "conditioners": {
+  "regime": "XAU/XAG h1 close-ratio 50-bar rolling pctrank <0.5 -> 0 else 1 (causal; cross-asset)",
+  "season": "UTC month 1-6 -> 0 else 1"
+ },
+ "n_declared": 20480,
+ "gates_tuple": [
+  50,
+  1.5,
+  1.2,
+  15,
+  1.5,
+  0.05,
+  0.05,
+  1234
+ ],
+ "seed": 20261225,
+ "ks_grid": {
+  "NDA": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDB": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDC": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDD": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDE": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDF": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDG": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDH": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDI": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDJ": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDK": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDL": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDM": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDN": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDO": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDP": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ]
+ },
+ "bases_registry": [
+  "V10-000454",
+  "V10-000461",
+  "V10-000462",
+  "V10-000464",
+  "V10-000477",
+  "V10-000485",
+  "V10-000486",
+  "V10-000496",
+  "V10-000497",
+  "V10-000498",
+  "V10-000499",
+  "V10-000500",
+  "V10-000501",
+  "V10-000502",
+  "V10-000503",
+  "V10-000505",
+  "V10-000509",
+  "V10-000512",
+  "V10-000513",
+  "V10-000516",
+  "V10-000519",
+  "V10-000520",
+  "V10-000521",
+  "V10-000522",
+  "V10-000523",
+  "V10-000524",
+  "V10-000528",
+  "V10-000529",
+  "V10-000530",
+  "V10-000533",
+  "V10-000535",
+  "V10-000538",
+  "V10-000539",
+  "V10-000540",
+  "V10-000541",
+  "V10-000543",
+  "V10-000544",
+  "V10-000545",
+  "V10-000546",
+  "V10-000547",
+  "V10-000548",
+  "V10-000549",
+  "V10-000550",
+  "V10-000551",
+  "V10-000554",
+  "V10-000555",
+  "V10-000556",
+  "V10-000557",
+  "V10-000560",
+  "V10-000561",
+  "V10-000562",
+  "V10-000563",
+  "V10-000564",
+  "V10-000576",
+  "V10-000633",
+  "V10-000634",
+  "V10-000635",
+  "V10-000637",
+  "V10-000638",
+  "V10-000639",
+  "V10-000643",
+  "V10-000644",
+  "V10-000647",
+  "V10-000648",
+  "V10-000649",
+  "V10-000651",
+  "V10-000657",
+  "V10-000675",
+  "V10-000680",
+  "V10-000682",
+  "V10-000687",
+  "V10-000688",
+  "V10-000690",
+  "V10-000691",
+  "V10-000697",
+  "V10-000698",
+  "V10-000704",
+  "V10-000719",
+  "V10-000720",
+  "V10-000721"
+ ],
+ "bases_selection_artifact": "docs/preregistration/v48_sd1_bases_selected.json",
+ "commit_before_run": true
+}

@@ -81,7 +81,6 @@ def lr_fit(X, y, seed=1234):
         if np.max(np.abs(w_new - w)) < 1e-9:
             w = w_new
             break
-        w_new = w_new  # no-op keep
         w = w_new
     return w
 
@@ -146,7 +145,7 @@ def main() -> int:
         body = r["id"][1:]
         tag, rest = body[:3], body[3:]
         k, sidsuf = rest.split("-V10-")
-        sid = "V10-" + sidsuf
+        sid = sidsuf if sidsuf.startswith("V10-") else "V10-" + sidsuf
         if sid not in B:
             rows_all, bc = cc.corrected_bias_rows(sid, ab1, vb, g1)
             sc = ab1.SCENS[sid]
@@ -169,7 +168,7 @@ def main() -> int:
         body = vid[1:]
         tag, rest = body[:3], body[3:]
         k, sidsuf = rest.split("-V10-")
-        sid = "V10-" + sidsuf
+        sid = sidsuf if sidsuf.startswith("V10-") else "V10-" + sidsuf
         b = B[sid]
         sym = b["sym"]
         s = S.get(sym)
