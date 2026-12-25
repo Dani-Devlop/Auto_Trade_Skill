@@ -1,0 +1,15 @@
+{
+ "schema": "v48-SD4-confirmatory",
+ "prereg_sha16": "af3c6172c0575670",
+ "hypothesis": "EBLd1rng_ext-V10-V10-000153",
+ "n": 251,
+ "obs_mean_R": 0.4527,
+ "perm_p_one_sided": 0.0002,
+ "wr": 0.3785,
+ "verdict": "CONFIRMED",
+ "honesty": {
+  "single_test": true,
+  "no_multiple_testing": true,
+  "selection_rule": "first committed bh_survivors entry (mechanical)"
+ }
+}
