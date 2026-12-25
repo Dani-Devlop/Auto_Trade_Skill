@@ -265,8 +265,8 @@ def _feat(tag, h1, h4, d1):
     return F
 
 
-def _bucket(F, i, tag):
-    key = ("rank_" + tag)
+def _bucket(F, i, tag, h1=None):
+    key = ("rank", tag, id(h1) if h1 is not None else 0)
     R = _C.get(key)
     if R is None or len(R) != len(F):
         R = _pctrank(F, 100)
@@ -288,13 +288,18 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
     want = KS2B[tag].get(k)
     if want is None:
         return None
-    F = _feat(tag, h1, h4, d1)
-    if F is None:
-        return None
+    key = "_F_sd_" + tag
+    if key in h1:
+        F = h1[key]
+    else:
+        F = _feat(tag, h1, h4, d1)
+        if F is None:
+            return None
+        h1[key] = F  # cache per (tag, series-object); F is pure function of the series
     i = int(np.searchsorted(h1["ts"], ts, side="right")) - 1
     if i < 0:
         return None
-    b = _bucket(F, i, tag)
+    b = _bucket(F, i, tag, h1)
     if b is None:
         return None
     return b == want

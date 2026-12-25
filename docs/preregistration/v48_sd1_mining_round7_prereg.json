@@ -3,7 +3,7 @@
  "phase": "PHASE v48-FULL SD1 MASSIVE MINING round-7 N=%d = 80 NEW zero-overlap bases x 16 NEW SD-series predicates (NDA..NDP) x 4 ks (owner word RESEARCH EXPANSION MINING N=5000+; prereg committed BEFORE run R13). Non-overlap: (a) tag-collision mechanical proof in runner (SDA..SDP absent from ALL prior prereg/battery files), (b) base selection excludes EVERY sid referenced in any prior file (913 used sids scanned from 255 files, selection artifact docs/preregistration/v48_sd1_bases_selected.json committed alongside), FX/metals only (cross-TF predicates; crypto h1-native handled by prior SG1/SG3 batteries). Generic causal bucketing declared in module docstring (rolling pctrank 25/60/85). Survivors => STAGING SPEC ONLY (data/preregistration/tracksd_cells_v48.json, ENQUEUE per R154/R25; binding requires owner word; lesson-26 two-deploy).",
  "generated_utc": "2026-12-25T10:45:00Z",
  "predicates": "scripts/v48_families_sd.py fam_cond (NEW frozen SD-series NDA..NDP; OHLC-only volume-free R45; cross-TF h1+h4+d1; nearest-neighbor distinctness documented per tag in module docstring)",
- "predicates_module_sha16": "bb49feed0a928310",
+ "predicates_module_sha16": "9fba3f78744cdf11",
  "bases_selection_artifact": "docs/preregistration/v48_sd1_bases_selected.json",
  "n_declared": 5120,
  "gates_tuple": [
@@ -198,5 +198,13 @@
   "V10-000720",
   "V10-000721"
  ],
- "commit_before_run": true
+ "commit_before_run": true,
+ "amendments": [
+  {
+   "n": 1,
+   "utc": "2026-12-25T10:52:00Z",
+   "change": "perf-only caching added to v48_families_sd.py (F cached per (tag, series-object); rank cache keyed per (tag, series-object)) - ZERO change to predicate semantics (pure-function memoization); sha16 bb49feed0a928310 -> 9fba3f78744cdf11; declared BEFORE run per R13 amendment precedent",
+   "semantics_changed": false
+  }
+ ]
 }
