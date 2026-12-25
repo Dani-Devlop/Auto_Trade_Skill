@@ -200,5 +200,16 @@
   "V10-000721"
  ],
  "bases_selection_artifact": "docs/preregistration/v48_sd1_bases_selected.json",
- "commit_before_run": true
+ "commit_before_run": true,
+ "tag_collision_exempt": [
+  "v48_sd1_mining_round7_prereg.json"
+ ],
+ "amendments": [
+  {
+   "n": 1,
+   "utc": "2026-12-25T10:47:00Z",
+   "change": "tag_collision_exempt declared: this CONDITIONED battery intentionally reuses the round-7 parent tag set (NDA..NDP); the collision proof still requires absence from ALL OTHER prior prereg/battery files; declared BEFORE run",
+   "semantics_changed": false
+  }
+ ]
 }

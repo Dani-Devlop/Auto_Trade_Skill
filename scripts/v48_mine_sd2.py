@@ -59,6 +59,8 @@ def main() -> int:
     for f in files:
         if pathlib.Path(f).resolve() == PREREG.resolve():
             continue
+        if any(str(pathlib.Path(f).name) == ex for ex in prereg.get("tag_collision_exempt", [])):
+            continue
         try:
             txt = pathlib.Path(f).read_text()
         except Exception:
