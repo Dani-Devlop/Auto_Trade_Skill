@@ -683,3 +683,10 @@ path. Phase memory for future cycles:
     trend classics are 0.998 correlated with each other; mean-reversion classics die at
     cost2x. The bar (50/1.5/1.2/15/1.5/0.05/0.05) is doing exactly what it was designed
     to do — KEEP BAR.
+
+## FAILURE ATLAS — v48-FULL cycle-1 additions (2026-12-25)
+
+- **I-48.1 push-gate stall (~12h)**: sandbox-side push carried a file (`data/preregistration/trackgc_cells_v47c.json`) that existed UNTRACKED on the device with identical content; rebase checkout refused every pusher cycle. LESSON: after any sandbox-side push, ensure the device pulls BEFORE the same path is created device-side untracked; heal = byte-compare + move-aside + resync (refuse-newer preserved).
+- **I-48.2 pin-var clobber + display arg-order**: a duplicated prior-phase pin line (`TRACK_GC_FORWARD_START_UTC = "2026-12-24T18:44:19Z" # v54.1 ZD2`) silently overwrote the GC pin ~12h (counting SAFE — epoch computed pre-clobber; R114 intact) and the composition line's tail args were shifted so `gc_bound` displayed T's value and `u2_bound` displayed GC's. LESSON: (a) new pin blocks must be INSERTED, never appended by anchor-replace without re-reading the block; (b) format placeholder/arg tails must be diff-checked after any bind patch; (c) **source-text pins cannot catch runtime var clobber** — runtime import pins added (test_v48f_runtime_pins.py, suite 719->724).
+- **I-48.3 staleness root-cause discipline**: FX/metals feed staleness ~16h was diagnosed as CHRISTMAS MARKET CLOSE (last bar 2026-12-24T18:00:00Z = official COMEX early close), NOT a pipeline defect; AF5 guard + retry+sha + backfill behaved correctly. LESSON: always verify venue calendar before diagnosing feed staleness; direct upstream fetch (device-side) is the fastest discriminator.
+- **I-48.4 sandbox-path hardcoding**: v50_xd_poison.py ROOT hardcoded to the sandbox clone path — device copy failed fail-visible on write. LESSON: repo scripts must derive ROOT from __file__; portable-path check added to review discipline.

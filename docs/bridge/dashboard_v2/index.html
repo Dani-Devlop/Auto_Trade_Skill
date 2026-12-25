@@ -1,52 +1,100 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>ATS owner dashboard v2 (v45.1)</title>
+<title>ATS owner dashboard v2.1 (v36k)</title>
 <style>
-body{font-family:Georgia,serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#111}
+body{font-family:Georgia,serif;max-width:920px;margin:2rem auto;padding:0 1rem;color:#111}
 h1{font-size:1.4rem}h2{font-size:1.1rem;border-bottom:1px solid #ddd;padding-bottom:.2rem;margin-top:2rem}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 td,th{border:1px solid #e5e5e5;padding:.35rem .5rem;text-align:left}
 th{background:#f6f6f6}
 .banner{background:#fff7ed;border:1px solid #fdba74;padding:.6rem .8rem;border-radius:4px;font-size:.9rem}
+.lock{background:#fef2f2;border:1px solid #fca5a5;padding:.6rem .8rem;border-radius:4px;font-size:.9rem}
 .muted{color:#777}.num{text-align:right}
 .footer{margin-top:2rem;font-size:.8rem;color:#555;border-top:1px solid #ddd;padding-top:.5rem}
 </style></head><body>
-<h1>Auto_Trade_Skill — owner dashboard v2 (v45.1)</h1>
-<p class="muted">generated_utc 2026-12-24T00:47:08Z | HEAD-branch main | source=GitHub</p>
+<h1>Auto_Trade_Skill — owner dashboard v2.1 (PHASE 3K v36k)</h1>
+<p class="muted">generated_utc 2026-12-25T10:53:50Z | branch main | source=GitHub | supersedes v45.1 dashboard</p>
 <div class="banner"><b>STATUS: pass-set=0 — NO demo or live orders have ever been
 placed (R1). Shadow-demo is simulated fills only (R52). forward_demo_trades=0.
-Historical 8125655 replays NEVER summed with forward counters (never_summed).</b></div>
+Historical 8125655 replays NEVER summed with forward counters (never_summed).
+Demo pipeline rehearsal = MOCK (R59); demo activation LOCKED (R49).</b></div>
+
+<h2>PHASE 3K v36k cycle panel (HB1-HB5)</h2>
+<table><tr><th>item</th><th>state (verbatim from artifacts)</th><th>artifact</th></tr>
+<tr><td>HB1 mining N=150</td><td>HONEST ZERO | survivors 0 | candidates 0</td><td class='muted'>data/battery/v36k_hb1_results.json</td></tr><tr><td>HB2 parallel bench</td><td>1.40x @ 2 workers (2 vCPU sandbox); parity True / True; 8-core verify PENDING_DEVICE_RUN</td><td class='muted'>data/battery/v36k_parallel_bench.json</td></tr><tr><td>HB3 risk modeling</td><td>71 series + 3 pools; worst VaR99 1.0091R; worst P(ruin15) 1.0</td><td class='muted'>data/battery/v36k_risk_results.json</td></tr><tr><td>HB4 portfolio (LOCKED)</td><td>21 clusters; demonstration mostly NOT_LIVEABLE; fwd gate insufficient_days</td><td class='muted'>data/battery/v36k_portfolio_results.json</td></tr><tr><td>HB5 demo pipeline rehearsal</td><td>PASSED; kill-switch fired @ 18.9561% DD; rc=7 locks live-verified</td><td class='muted'>data/forward/demo_rehearsal_v36k/rehearsal_summary.json</td></tr></table>
 
 <h2>Candidate accrual (counted forward evidence; verdict gate n&gt;=30/cell)</h2>
-<p class="muted">snapshot as-of 2026-12-24T00:41:13Z (device report; device recomputes every cycle).
-ETAs are ESTIMATE labels (observed cadence since each track's own bind) — never
-commitments (R54).</p>
+<p class="muted">snapshot as-of 2026-12-25T10:51:14Z. ETAs are ESTIMATE labels — never commitments (R54).</p>
 <table><tr><th>track</th><th>cells</th><th>n forward</th><th>ETA to n=30</th><th>note</th></tr>
-<tr><td>track_a</td><td>3</td><td>24</td><td>ESTIMATE 3d</td><td class='muted'>auto-REJECT pre-staged (~12-29)</td></tr><tr><td>track_e</td><td>5</td><td>10</td><td>ESTIMATE 14d</td><td class='muted'></td></tr><tr><td>track_f</td><td>5</td><td>16</td><td>ESTIMATE 6d</td><td class='muted'></td></tr><tr><td>track_g</td><td>2</td><td>11</td><td>ESTIMATE 11d</td><td class='muted'></td></tr><tr><td>track_k</td><td>1</td><td>10</td><td>ESTIMATE 12d</td><td class='muted'></td></tr><tr><td>track_h34</td><td>1</td><td>9</td><td>ESTIMATE 14d</td><td class='muted'></td></tr><tr><td>track_l2</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_m</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_n</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_p</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_r</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_t</td><td>5</td><td>0</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_t2</td><td>7</td><td>0</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_c</td><td>16</td><td>116</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_aj</td><td>9</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_ak</td><td>29</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_ao</td><td>19</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_aq</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_ad</td><td>2</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr></table>
+<tr><td>track_a</td><td>3</td><td>26</td><td>ESTIMATE 2d</td><td class='muted'>auto-REJECT pre-staged (~12-29)</td></tr><tr><td>track_e</td><td>5</td><td>15</td><td>ESTIMATE 9d</td><td class='muted'></td></tr><tr><td>track_f</td><td>5</td><td>30</td><td>ESTIMATE 0d</td><td class='muted'></td></tr><tr><td>track_g</td><td>2</td><td>14</td><td>ESTIMATE 9d</td><td class='muted'></td></tr><tr><td>track_k</td><td>1</td><td>17</td><td>ESTIMATE 6d</td><td class='muted'></td></tr><tr><td>track_h34</td><td>1</td><td>9</td><td>ESTIMATE 18d</td><td class='muted'></td></tr><tr><td>track_l2</td><td>1</td><td>1</td><td>ESTIMATE 219d</td><td class='muted'></td></tr><tr><td>track_m</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_n</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_p</td><td>1</td><td>1</td><td>ESTIMATE 204d</td><td class='muted'></td></tr><tr><td>track_r</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_t</td><td>5</td><td>0</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_t2</td><td>7</td><td>0</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_c</td><td>16</td><td>131</td><td>UNBOUND</td><td class='muted'></td></tr><tr><td>track_aj</td><td>9</td><td>3</td><td>ESTIMATE 16d</td><td class='muted'></td></tr><tr><td>track_ak</td><td>29</td><td>3</td><td>ESTIMATE 16d</td><td class='muted'></td></tr><tr><td>track_ao</td><td>19</td><td>5</td><td>ESTIMATE 8d</td><td class='muted'></td></tr><tr><td>track_aq</td><td>1</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr><tr><td>track_ad</td><td>2</td><td>0</td><td>ESTIMATE n/a (0 accrued)</td><td class='muted'></td></tr></table>
 
 <h2>Gate calendar (pre-staged; fire ONLY on live cross — R50)</h2>
 <table><tr><th>event</th><th>window</th></tr><tr><td>A auto-REJECT window (n&gt;=30 DD-breach, R50)</td><td>2026-12-29</td></tr><tr><td>H34 CONFIRM window (pre-staged, R50)</td><td>2026-12-30</td></tr><tr><td>F verdict window (cadence ESTIMATE)</td><td>2027-01-06</td></tr><tr><td>K verdict window (cadence ESTIMATE)</td><td>2027-01-12</td></tr><tr><td>Day-30 contingency (v44 FA8)</td><td>2027-01-11</td></tr></table>
 
+<h2>Risk gauges (HB3 — historical + MOCK only, never summed)</h2>
+<table><tr><th>pool</th><th>n</th><th>PF</th><th>maxDD%</th><th>VaR99 R</th><th>CVaR99 R</th><th>P(ruin15%)</th></tr>
+<tr><td>pool:trackd_v25</td><td class='num'>222041</td><td class='num'>0.613749</td><td class='num'>100.0</td><td class='num'>14.5936</td><td class='num'>20.3132</td><td class='num'>1.0</td></tr><tr><td>pool:tracke_v27</td><td class='num'>739</td><td class='num'>1.80288</td><td class='num'>42.4693</td><td class='num'>5.6801</td><td class='num'>9.8014</td><td class='num'>0.989</td></tr><tr><td>pool:tracke_b2</td><td class='num'>1002</td><td class='num'>4.680686</td><td class='num'>26.2774</td><td class='num'>1.4653</td><td class='num'>2.9986</td><td class='num'>0.002</td></tr></table>
+<p class="muted">worst VaR99 across series: 1.0091R | worst S1 tail-shock DD: 100.0% |
+Key finding: dropping the best 5% of trades collapses nearly every pool — edge
+concentration disclosed (S2 no-persistence).</p>
+
+<h2>Portfolio (HB4 — BUILD-ONLY)</h2>
+<div class="lock"><b>LOCKED (R53/R58):</b> weights are documents; application
+requires owner word CONNECT MT5 AND pass-set&gt;0 (currently 0). Investable
+universe EMPTY; forward-ledger gate: insufficient_days.</div>
+
 <h2>Shadow-demo (R52)</h2>
-<p>mode: <b>SHADOW_DEMO</b> | n=57 | equity 3000.00 -> <b>2966.80</b> | maxDD 1.31% | WR 0.385965 | PF 0.877549 | halted False</p>
-<svg viewBox='0 0 720 180' style='width:100%;max-width:720px'><polyline fill='none' stroke='#2563eb' stroke-width='1.5' points='0.0,2.5 4.1,21.5 4.3,40.3 7.2,21.9 9.8,40.9 14.8,59.7 19.1,78.5 20.4,41.3 20.4,60.1 34.6,78.8 40.4,97.5 77.4,116.2 77.4,134.8 80.5,98.3 81.3,116.9 82.3,98.8 83.6,117.4 83.6,136.1 144.1,154.6 145.0,173.3 156.9,159.0 160.3,177.5 160.3,140.9 160.3,159.5 170.8,104.6 210.0,123.3 211.1,141.9 211.9,128.4 219.9,147.1 220.3,110.5 225.4,129.1 225.5,110.8 381.4,74.0 384.3,92.7 387.5,111.4 390.4,74.6 399.7,56.2 399.8,37.8 412.1,56.6 413.2,75.3 423.6,94.0 440.7,112.9 442.4,131.7 442.4,150.4 449.8,169.1 460.6,114.3 486.0,132.9 688.1,114.8 688.1,96.6 695.4,115.5 696.0,134.1 701.4,118.0 702.5,99.7 703.5,81.3 707.1,63.2 716.9,82.0 720.0,101.0'/></svg>
+<p>mode: <b>SHADOW_DEMO</b> | n=63 | equity 3000.00 -> <b>2966.40</b> | maxDD 1.33% | WR 0.412698 | PF 0.882854 | halted False</p>
+<svg viewBox='0 0 720 180' style='width:100%;max-width:720px'><polyline fill='none' stroke='#2563eb' stroke-width='1.5' points='0.0,2.5 3.7,21.5 3.8,40.3 6.4,21.9 8.8,40.9 13.3,59.7 17.2,78.5 18.4,41.3 18.4,60.1 31.0,78.8 36.3,97.5 69.5,116.2 69.5,134.8 72.3,98.3 73.0,116.9 73.9,98.8 75.1,117.4 75.1,136.1 129.4,154.6 130.2,173.3 140.9,159.0 143.9,177.5 143.9,140.9 143.9,159.5 153.3,104.6 188.6,123.3 189.5,141.9 190.3,128.4 197.4,147.1 197.8,110.5 202.4,129.1 202.5,110.8 342.5,74.0 345.1,92.7 347.9,111.4 350.5,74.6 358.8,56.2 358.9,37.8 370.0,56.6 371.0,75.3 380.4,94.0 395.7,112.9 397.2,131.7 397.2,150.4 403.9,169.1 413.5,114.3 436.4,132.9 617.8,114.8 617.8,96.6 624.3,115.5 624.9,134.1 629.8,118.0 630.7,99.7 631.7,81.3 634.9,63.2 643.7,82.0 646.4,101.0 679.3,120.1 682.9,101.8 710.6,83.4 714.9,102.2 720.0,102.1 720.0,102.0'/></svg>
 
-<h2>Completion rubric (GB7, R54 — evidence-backed)</h2>
-<p>pre <b>53.0%</b> -> post <b>72.0%</b> | target band 60-74% | owner words:
-TARGET 60-74%</p>
+<h2>Demo pipeline rehearsal (HB5 — MOCK, R59)</h2>
+<p>rehearsal passed: True | kill-switch fired at 18.9561% DD | flatten OK | rc=7
+refusal paths executed live | demo activation still LOCKED (R49)</p>
+
+<h2>Completion rubric (v36k (HB8), R54 — evidence-backed)</h2>
+<p>pre <b>72.0%</b> -> post <b>75.0%</b></p>
 <table><tr><th>component</th><th>weight</th><th>pre</th><th>post</th><th>pending items</th></tr>
-<tr><td>infra durable+supervised (rebuild deployed+verified)</td><td>10</td><td>40%</td><td>40%</td><td class='muted'>OWNER DEPLOY (GB8 runbook committed but not executed — sandbox SSH egress-blocked R51; no device verification of supervisord units/sshd/GitHub-at-boot)</td></tr><tr><td>data-integrity+regression</td><td>10</td><td>80%</td><td>80%</td><td class='muted'>device-side selfcheck run (verify on rebuilt container — GB8)</td></tr><tr><td>candidate-surface (&gt;=8 genuine-edge enqueued)</td><td>15</td><td>100%</td><td>100%</td><td class='muted'>none</td></tr><tr><td>forward-evidence pipeline (accrual+sequential+auto-fire+gate-actions)</td><td>15</td><td>80%</td><td>80%</td><td class='muted'>post-rebuild soak + device verify of the new children (shadow/kill_switch/reconcile) — GB8</td></tr><tr><td>promotion pipeline (auto-dossier+proposal)</td><td>10</td><td>60%</td><td>80%</td><td class='muted'>no live confirm event yet — the fill path is proven by rehearsal/sandbox only</td></tr><tr><td>demo-execution proven (shadow track record)</td><td>15</td><td>0%</td><td>33%</td><td class='muted'>REAL-DEMO sustained record (&gt;=24h or &gt;=50 FORWARD_SIGNAL fills on REAL broker demo quotes) — PENDING_DEVICE_RUN (GB8 deploy); NOT claimed; sandbox cannot sustain wall-clock 24h — honest limitation</td></tr><tr><td>live-readiness package (risk/capital/kill/recon/DR/monitor/runbooks)</td><td>15</td><td>20%</td><td>80%</td><td class='muted'>device fire-drill (KILL file -&gt; alert -&gt; executor halt -&gt; clear) — PENDING_DEVICE_RUN; first device reconcile cycle</td></tr><tr><td>owner product (dashboard v2+playbook v5+briefs)</td><td>10</td><td>50%</td><td>80%</td><td class='muted'>device-side dashboard refresh wiring (regenerate on deploy) — GB8</td></tr></table>
+<tr><td>infra durable+supervised (rebuild deployed+verified)</td><td>10</td><td>40%</td><td>40%</td><td class='muted'>OWNER DEPLOY of rebuild + GA0 post-rebuild verify (GB8 runbook 10 assertions)</td></tr><tr><td>data-integrity+regression</td><td>10</td><td>80%</td><td>90%</td><td class='muted'>device-side selfcheck run on rebuilt container (GB8)</td></tr><tr><td>candidate-surface (&gt;=8 genuine-edge enqueued)</td><td>15</td><td>100%</td><td>100%</td><td class='muted'>none</td></tr><tr><td>forward-evidence pipeline (accrual+sequential+auto-fire+gate-actions)</td><td>15</td><td>80%</td><td>80%</td><td class='muted'>post-rebuild soak + device verify of children incl audit child</td></tr><tr><td>promotion pipeline (auto-dossier+proposal)</td><td>10</td><td>80%</td><td>80%</td><td class='muted'>first live confirm event on device</td></tr><tr><td>demo-execution proven (shadow track record)</td><td>15</td><td>33%</td><td>40%</td><td class='muted'>REAL-DEMO sustained record (&gt;=24h or &gt;=50 signals on REAL broker demo quotes) — device run after rebuild deploy</td></tr><tr><td>live-readiness package (risk/capital/kill/recon/DR/monitor/runbooks)</td><td>15</td><td>80%</td><td>80%</td><td class='muted'>device fire-drill (GB8)</td></tr><tr><td>owner product (dashboard+briefs+audit)</td><td>10</td><td>80%</td><td>90%</td><td class='muted'>device-side dashboard refresh wiring (regenerate on deploy); playbook v6 (lands at HB9 this cycle)</td></tr></table>
 
-<h2>Owner words currently authorized (v45.1)</h2>
-<p>DEPLOY REBUILD (owner) ; KEEP BAR ; CONTINUE ACCRUAL ; GATE EVENTS AUTO ;
-DEMO READINESS ; AUTHORIZE SHADOW-DEMO ; AUTHORIZE LIVE-READINESS PACKAGE ;
-AUTHORIZE CANDIDATE EXPANSION ; AUTHORIZE PORTFOLIO ; AUTHORIZE OWNER PRODUCT ;
-TARGET 60-74%. (CONNECT MT5 / CONNECT LIVE / AUTONOMOUS remain gated by
-pass-set&gt;0 — currently 0.)</p>
+<h2>Audit trail tail (HB7 — signed entries)</h2>
+<ul><li>2026-12-25T10:16:40Z | v48F_checkpoint | PHASE v48-FULL SA5 (R168) FIRST-CONFIRM PUSH: NOT FIRED honest N/A - t</li><li>2026-12-25T10:17:38Z | v48F_checkpoint | PHASE v48-FULL SA7 (R170) TRUST DOSSIER v6: full evidence aggregate (1</li><li>2026-12-25T10:24:41Z | v48F_checkpoint | PHASE v48-FULL SB1-SB5 cycle-1: SB1 ledgers 33 / corr fresh 29 tracks </li><li>2026-12-25T10:28:55Z | v48F_checkpoint | PHASE v48-FULL SC1-SC2 cycle-1: SC1 RED-TEAM fresh PASS - I-48.4 porta</li><li>2026-12-25T10:29:41Z | v48F_checkpoint | PHASE v48-FULL SC3-SC5 cycle-1: SC3 DECAY monitor armed, no retirement</li><li>2026-12-25T10:47:44Z | v48F_checkpoint | PHASE v48-FULL SD1-SD5 RESULTS CHECKPOINT: SD1 round-7 N=5120 (80 new </li></ul>
+
+<h2>Owner words currently authorized (PHASE 3K v36k)</h2>
+<p>KEEP BAR ; AUTHORIZE MASSIVE EXPANSION ; AUTHORIZE PARALLEL SCALE ;
+AUTHORIZE ADVANCED RISK ; AUTHORIZE PORTFOLIO OPTIMIZATION ; AUTHORIZE DEMO
+PIPELINE (MOCK rc=7) ; AUTHORIZE OWNER PRODUCT ; TARGET 80-85%.
+(CONNECT MT5 / CONNECT LIVE / AUTONOMOUS remain gated by pass-set&gt;0 —
+currently 0.)</p>
 
 <div class="footer">Honesty contract: no fabricated metrics; every number traces
 to a committed artifact; failures documented verbatim; no bar lowering (R10);
-no auto-promotion (R25); no orders (R1/R52); BUILD-ONLY live-readiness (R53).
-This page is generated from committed JSON only — regenerate on device after
-the GB8 rebuild deploy for live numbers.</div>
+no auto-promotion (R25); no orders (R1/R52/R59); BUILD-ONLY live-readiness (R53);
+portfolio LOCKED (R58). This page is generated from committed JSON only —
+regenerate on device after the rebuild deploy for live numbers.</div>
+
+<h2>v38 (3J) cycle addendum — generated from committed JSONs only</h2>
+<table class="k">
+<tr><th>Item</th><th>Value (source file)</th></tr>
+<tr><td>Mining N</td><td>294 variants / 86 configs / 0 candidates / survivors 2 —
+    data/battery/v383j_ib1_results.json (prereg committed-before-run R13, 4415f38)</td></tr>
+<tr><td>BH-FDR survivors (Track U2 staged)</td><td>
+    <table class="k"><tr><td>CRCFG-d1-long-{"horizon_cap": 126}-v40</td><td>n=828 WR=0.615942 PF=4.455419</td></tr><tr><td>CRCFG-d1-long-{}-v40</td><td>n=828 WR=0.603865 PF=4.618855</td></tr></table>
+    cells 4 (2 configs x XAUUSD/XAGUSD d1), binds UNBOUND (lesson-26), scenario count 53 -&gt; 57 post-patch</td></tr>
+<tr><td>IC1 regime atlas</td><td>40 series w/ dwell+transition; state-gated N=12 honest zero (0 candidates) — data/battery/v383j_ic1_atlas.json / v383j_ic1_results.json</td></tr>
+<tr><td>IC2 microstructure (research-only)</td><td>taker ACF1 0.165/0.171 (persistence REAL); naive 5m signal net-of-cost -9.94/-10.00 bps -> 0 BH survivors; funding persistence 10/10; premia corr gate FAIL — data/battery/v383j_ic2_micro.json</td></tr>
+<tr><td>IC4 risk gauges (260 pools)</td><td>worst DD 100.0% / median DD 41.3264% / S5 black-swan worst 100.0% / worst VaR99 1.5961R — data/battery/v383j_ic4_risk.json (counted tracks carried verbatim, device frozen)</td></tr>
+<tr><td>Portfolio</td><td>HONEST REFUSE STANDS (device FULL ledgers pending; v36m IB3 deep artifacts unchanged, investable=0, LOCKED R53/R58)</td></tr>
+<tr><td>Rubric</td><td>76.0 (post) — target 80-85% — BELOW BAND by 0; single blocker OWNER DEPLOY +6.0 -> 82.0 — data/forward/reports/v383j_rubric.json</td></tr>
+<tr><td>Integrity</td><td>pytest 379/0 PASS (canonical; 2 in-cycle regressions caught+fixed); paths 7/7; merge 16/17 (same disclosed skip); secret scan clean; audit chain 142 entries verified</td></tr>
+<tr><td>Device</td><td>pusher silent since 36fc278 (2026-12-18T10:37:23Z) — owner 'device HEALTHY' statement recorded verbatim; rebuild OWNER-PENDING verification (R51)</td></tr>
+</table>
+
+
+<h2>v31 (3K) cycle addendum — generated from committed JSONs only</h2>
+<table class="k">
+<tr><th>Panel</th><th>Value (source file)</th></tr>
+<tr><td>Regime indicator — XAUUSD_d1 GMM dwell (IC1 lineage)</td><td>s0 7.38 / s1 19.75 / s2 18.90 bars — data/battery/v313k_ia1_atlas.json</td></tr><tr><td>Regime indicator — XAUUSD_d1 HMM dwell (NEW v2 leg)</td><td>s0 59.50 (persistent low-vol) / s1 1.00 / s2 1.00 — hmmlearn 0.3.3 IS-frozen</td></tr><tr><td>Regime expectancy join</td><td>591793/591793 rows (27 families, both models) — data/battery/v313k_ia1_results.json</td></tr><tr><td>Regime-gated grid N=24</td><td>survivors 0 — HONEST ZERO regime-v2 (all fail per_symbol_base_or_min_symbols); NO Track Y/Z staging (enqueue rule not met)</td></tr><tr><td>Microstructure v2 (IA2)</td><td>BH-FDR survivors 11/12 trials — L1 BTC funding-vs-Amihud rho -0.475; T1-T10 funding ACF slope decay (half-lives 2-12x8h); research-only NO enqueue path</td></tr><tr><td>Risk gauges v2 (IA3, descriptive-only)</td><td>VaR99 block-bootstrap CI width: median 0.0177R / p90 4.8935R / max 14.2560R (530 pools n>=30, 590,267 rows) — small-n fragility quantified</td></tr><tr><td>Engine v313k (IA5)</td><td>parallel speedups honest nproc=2: parse 1.25x / replay 1.40x / GMM-EM 1.34x; warm memmap load 86.78x vs re-parse; parity bit-identical vs v10</td></tr><tr><td>Portfolio (IA4)</td><td>HONEST REFUSE STANDS — LOCKED until CONNECT MT5; last device pusher fd0c036 2026-12-18T10:42:25Z; FULL per-trade ledgers PENDING_DEVICE (V1)</td></tr>
+</table>
+
+<section class="card" id="addendum-3l"><h2>PHASE 3L addendum (built from committed JSONs; 2026-12-25)</h2><ul><li>Gate distances (device dark 105.8h, last data 2026-12-18T10:42:25Z): 16 cells tracked; A-017853 n=11 dist=19 [PRESTAGED-REJECT armed]; H34-001 n=2 dist=28 (R50 fire-on-live-cross only)</li><li>IE1 regime v3: pooled N=12 grid, BH survivors 2 RG3-GMM-base-POOLEDMETALS-long-s2, RG3-GMM-hc126-POOLEDMETALS-long-s2 => Track Z 2 cells ENQUEUED (UNBOUND); Track Y NOT consumed</li><li>IE3 mining: N=228 declared, BH survivors 47 => Track W 47 cells ENQUEUED (mechanical order, UNBOUND); near-miss one-leg 49</li><li>IE4 risk v3: 530 pools ann_sharpe median -0.216, 0/530 ruined @1% sizing; 15 forward ledgers stress-laddered</li><li>Production-ready: 21/21 sandbox checks pass (device-gated remainder pending ROTATE)</li><li>Rubric: post 77.0 UNCHANGED (no inflation; single blocker OWNER ROTATE => 83.0 in band)</li></ul><table><tr><th>cell</th><th>n</th><th>dist30</th><th>rate/d</th><th>eta</th></tr><tr><td>V10-017850</td><td>0</td><td>30</td><td>0.0</td><td>n/a</td></tr><tr><td>V10-017853</td><td>11</td><td>19</td><td>1.9157</td><td>2026-12-31</td></tr><tr><td>V10-017900</td><td>0</td><td>30</td><td>0.0</td><td>n/a</td></tr><tr><td>V10-002209</td><td>0</td><td>30</td><td>0.0</td><td>n/a</td></tr><tr><td>V10-005713</td><td>0</td><td>30</td><td>0.0</td><td>n/a</td></tr><tr><td>V10-016567</td><td>0</td><td>30</td><td>0.0</td><td>n/a</td></tr><tr><td>V10-023912</td><td>0</td><td>30</td><td>0.0</td><td>n/a</td></tr><tr><td>V10-024378</td><td>5</td><td>25</td><td>0.8708</td><td>2027-01-19</td></tr></table></section>
 </body></html>
