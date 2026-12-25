@@ -1,0 +1,571 @@
+{
+ "schema": "v48_sd1_bases_selected",
+ "generated_utc": "2026-12-25T10:35:19Z",
+ "excluded_used_sids": 913,
+ "files_scanned": 255,
+ "tested": 220,
+ "n_selected": 80,
+ "selection_rule": "registry order, exclude all prior-used, FX/metals only, corrected_bias_rows loads + >=30 OOS rows, first 80",
+ "bases": [
+  {
+   "sid": "V10-000454",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "n_oos": 47,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000461",
+   "symbol": "NSXUSD",
+   "tf": "h4",
+   "n_oos": 45,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000462",
+   "symbol": "NSXUSD",
+   "tf": "h4",
+   "n_oos": 45,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000464",
+   "symbol": "USDCAD",
+   "tf": "h4",
+   "n_oos": 34,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000477",
+   "symbol": "EURCHF",
+   "tf": "m15",
+   "n_oos": 31,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000485",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "n_oos": 43,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000486",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "n_oos": 34,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000496",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "n_oos": 359,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000497",
+   "symbol": "CHFJPY",
+   "tf": "h1",
+   "n_oos": 288,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000498",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "n_oos": 164,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000499",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "n_oos": 138,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000500",
+   "symbol": "SPXUSD",
+   "tf": "h4",
+   "n_oos": 169,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000501",
+   "symbol": "SPXUSD",
+   "tf": "h4",
+   "n_oos": 169,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000502",
+   "symbol": "NSXUSD",
+   "tf": "h1",
+   "n_oos": 60,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000503",
+   "symbol": "NSXUSD",
+   "tf": "h1",
+   "n_oos": 60,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000505",
+   "symbol": "GBPUSD",
+   "tf": "m15",
+   "n_oos": 36,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000509",
+   "symbol": "EURUSD",
+   "tf": "m15",
+   "n_oos": 224,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000512",
+   "symbol": "CADJPY",
+   "tf": "m30",
+   "n_oos": 264,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000513",
+   "symbol": "NSXUSD",
+   "tf": "m30",
+   "n_oos": 75,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000516",
+   "symbol": "USDCAD",
+   "tf": "h4",
+   "n_oos": 35,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000519",
+   "symbol": "AUDJPY",
+   "tf": "h1",
+   "n_oos": 115,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000520",
+   "symbol": "AUDJPY",
+   "tf": "h1",
+   "n_oos": 84,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000521",
+   "symbol": "GBPJPY",
+   "tf": "m15",
+   "n_oos": 87,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000522",
+   "symbol": "EURUSD",
+   "tf": "m30",
+   "n_oos": 52,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000523",
+   "symbol": "BCOUSD",
+   "tf": "m15",
+   "n_oos": 65,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000524",
+   "symbol": "GBPUSD",
+   "tf": "m30",
+   "n_oos": 193,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000528",
+   "symbol": "CADJPY",
+   "tf": "m15",
+   "n_oos": 46,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000529",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "n_oos": 343,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000530",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "n_oos": 145,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000533",
+   "symbol": "AUDUSD",
+   "tf": "m30",
+   "n_oos": 198,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000535",
+   "symbol": "SPXUSD",
+   "tf": "m15",
+   "n_oos": 88,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000538",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "n_oos": 169,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000539",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "n_oos": 78,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000540",
+   "symbol": "CHFJPY",
+   "tf": "h4",
+   "n_oos": 171,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000541",
+   "symbol": "CHFJPY",
+   "tf": "h4",
+   "n_oos": 128,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000543",
+   "symbol": "EURGBP",
+   "tf": "h1",
+   "n_oos": 82,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000544",
+   "symbol": "EURGBP",
+   "tf": "h1",
+   "n_oos": 52,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000545",
+   "symbol": "BCOUSD",
+   "tf": "m30",
+   "n_oos": 223,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000546",
+   "symbol": "JPXJPY",
+   "tf": "h1",
+   "n_oos": 149,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000547",
+   "symbol": "JPXJPY",
+   "tf": "h1",
+   "n_oos": 149,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000548",
+   "symbol": "USDJPY",
+   "tf": "m15",
+   "n_oos": 269,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000549",
+   "symbol": "USDCHF",
+   "tf": "m15",
+   "n_oos": 56,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000550",
+   "symbol": "USDCAD",
+   "tf": "h4",
+   "n_oos": 93,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000551",
+   "symbol": "USDCAD",
+   "tf": "h4",
+   "n_oos": 86,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000554",
+   "symbol": "USDJPY",
+   "tf": "h1",
+   "n_oos": 143,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000555",
+   "symbol": "USDJPY",
+   "tf": "h1",
+   "n_oos": 120,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000556",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "n_oos": 31,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000557",
+   "symbol": "BCOUSD",
+   "tf": "h1",
+   "n_oos": 31,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000560",
+   "symbol": "EURGBP",
+   "tf": "h1",
+   "n_oos": 61,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000561",
+   "symbol": "EURGBP",
+   "tf": "h1",
+   "n_oos": 33,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000562",
+   "symbol": "AUDJPY",
+   "tf": "m30",
+   "n_oos": 321,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000563",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_oos": 171,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000564",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_oos": 86,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000576",
+   "symbol": "EURCHF",
+   "tf": "h1",
+   "n_oos": 41,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000633",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_oos": 97,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000634",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_oos": 34,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000635",
+   "symbol": "BCOUSD",
+   "tf": "m15",
+   "n_oos": 299,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000637",
+   "symbol": "CHFJPY",
+   "tf": "m15",
+   "n_oos": 70,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000638",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "n_oos": 142,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000639",
+   "symbol": "XAGUSD",
+   "tf": "h1",
+   "n_oos": 118,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000643",
+   "symbol": "BCOUSD",
+   "tf": "m30",
+   "n_oos": 48,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000644",
+   "symbol": "NZDUSD",
+   "tf": "m30",
+   "n_oos": 188,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000647",
+   "symbol": "GBPUSD",
+   "tf": "h1",
+   "n_oos": 99,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000648",
+   "symbol": "GBPUSD",
+   "tf": "h1",
+   "n_oos": 36,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000649",
+   "symbol": "GBPUSD",
+   "tf": "h1",
+   "n_oos": 66,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000651",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n_oos": 92,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000657",
+   "symbol": "XAGUSD",
+   "tf": "m30",
+   "n_oos": 56,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000675",
+   "symbol": "SPXUSD",
+   "tf": "m15",
+   "n_oos": 56,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000680",
+   "symbol": "GBPCHF",
+   "tf": "h1",
+   "n_oos": 72,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000682",
+   "symbol": "USDCAD",
+   "tf": "m30",
+   "n_oos": 81,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000687",
+   "symbol": "EURCHF",
+   "tf": "h1",
+   "n_oos": 305,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000688",
+   "symbol": "EURCHF",
+   "tf": "h1",
+   "n_oos": 186,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000690",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n_oos": 69,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000691",
+   "symbol": "EURUSD",
+   "tf": "h1",
+   "n_oos": 31,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000697",
+   "symbol": "NSXUSD",
+   "tf": "h4",
+   "n_oos": 38,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000698",
+   "symbol": "NSXUSD",
+   "tf": "h4",
+   "n_oos": 38,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000704",
+   "symbol": "GBPJPY",
+   "tf": "m15",
+   "n_oos": 110,
+   "bias_corrected": true
+  },
+  {
+   "sid": "V10-000719",
+   "symbol": "SPXUSD",
+   "tf": "h1",
+   "n_oos": 39,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000720",
+   "symbol": "SPXUSD",
+   "tf": "h1",
+   "n_oos": 39,
+   "bias_corrected": false
+  },
+  {
+   "sid": "V10-000721",
+   "symbol": "NZDUSD",
+   "tf": "h4",
+   "n_oos": 32,
+   "bias_corrected": false
+  }
+ ]
+}
