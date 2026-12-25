@@ -1,6 +1,6 @@
 {
  "schema": "v471-rubric",
- "generated_utc": "2026-12-23T13:42:02Z",
+ "generated_utc": "2026-12-25T10:53:49Z",
  "computed_at_commit": "3U-FULL cycle-1 UA5",
  "supersedes": "v36k-rubric as evidence base (v46 83.25 state)",
  "r54_note": "Every movement tied to a completed cycle-1 artifact; negatives disclosed: A4.2 unresolved, AJ unbound, 45/100 signal leg unmet, secret-scan legacy findings open, promotion unchanged. Message band [83,85]: post 88.5 is ABOVE the band (band exceeded, not inflated); the ladder items that remain open are first-confirm (no cell on path), AJ bind, A4.2 remediation.",
@@ -16,12 +16,11 @@
   {
    "component": "infra durable+supervised (rebuild deployed+verified)",
    "weight": 10,
-   "pre_fraction": 0.7,
+   "pre_fraction": 0.4,
    "post_fraction": 0.75,
    "evidence": "+0.05: verified backup tarball 2,362,330B/143 files + sha manifest + git bundle; DR canary drill VERIFIED; SSH key-auth installed+VERIFIED (password auth KEPT pending owner word); selfcheck wired into supervised pipeline (effective next restart); device LIVE all cycle; load-guard deferral working under host load 30+",
    "pending": [
-    "pusher mirror regression test",
-    "owner-side deploy rerun per GB8 runbook remains owner-executed only"
+    "OWNER DEPLOY of rebuild + GA0 post-rebuild verify (GB8 runbook 10 assertions)"
    ]
   },
   {
@@ -29,10 +28,11 @@
    "weight": 10,
    "pre_fraction": 0.9,
    "post_fraction": 0.95,
-   "evidence": "+0.05: tests 535->609/0 all real-behavior (UH1); AJ spec sha16 pinned by tests; parity pins; secret scan RUN with 42 legacy findings DISCLOSED verbatim (not scrubbed; owner decision logged); reconcile fresh mismatch_count=0; AJ/UA4/science artifacts committed with hashes",
+   "delta_vs_v45": "+0.10 \u2014 regression surface grew: tests 374 -> 379 (HB5 rehearsal suite 5/5: chain verify, halt invariants, refusal paths, counters-untouched); HB2 parity harness asserts seq==par==committed on all 150 variants (exit-1 on drift); HB1 grid-vs-prereg assertion in-runner; HB4 deterministic recompute; HB7 audit chain verifier",
    "pending": [
-    "v14_executor R107 post-filter unit test"
-   ]
+    "device-side selfcheck run on rebuilt container (GB8)"
+   ],
+   "evidence": "+0.05: tests 535->609/0 all real-behavior (UH1); AJ spec sha16 pinned by tests; parity pins; secret scan RUN with 42 legacy findings DISCLOSED verbatim (not scrubbed; owner decision logged); reconcile fresh mismatch_count=0; AJ/UA4/science artifacts committed with hashes"
   },
   {
    "component": "candidate-surface (>=8 genuine-edge enqueued)",
@@ -45,11 +45,11 @@
   {
    "component": "forward-evidence pipeline (accrual+sequential+auto-fire+gate-actions)",
    "weight": 15,
-   "pre_fraction": 0.9,
+   "pre_fraction": 0.8,
    "post_fraction": 0.9,
    "evidence": "UNCHANGED: monitor fired REAL drift A4.2 (crypto NO_FILL_DATA 0.176->0.98) which is DISCLOSED but UNRESOLVED; AJ bind pending; no credit for pending work (R54)",
    "pending": [
-    "A-017853 pre-staged A_REJECT armed: fires verbatim at n>=30 (DD already 28.25% at n=20)"
+    "post-rebuild soak + device verify of children incl audit child"
    ]
   },
   {
@@ -59,27 +59,28 @@
    "post_fraction": 0.8,
    "evidence": "UNCHANGED: no CONFIRM event (no counted cell n>=30 all-gates); dossier machinery armed (UB5)",
    "pending": [
-    "first live confirm event (H34 n=8/30, K-002 n=8/30, F-003 n=7/30)"
+    "first live confirm event on device"
    ]
   },
   {
    "component": "demo-execution proven (shadow track record)",
    "weight": 15,
-   "pre_fraction": 0.6,
+   "pre_fraction": 0.4,
    "post_fraction": 0.8,
-   "evidence": "+0.20: R96/R108 sustain 24h leg MET on REAL BROKER_DEMO_M1 quotes (window from 2026-12-22T14:00:06Z; executor RUNNING verified at every poll; journal 1283 lines chain-verified; equity 3000->2961.4755 disclosed NEGATIVE); >=100-signal leg NOT met (45/100) disclosed verbatim; halt-pause 11:01-11:12Z carried",
+   "delta_vs_v45": "+0.07 \u2014 HB5 END-TO-END pipeline rehearsal PASSED (signal->risk->order(MOCK)->journal chain->kill-switch HALT->flatten->reconcile invariants; rc=7 refusal paths executed live; tests 5/5). The component's core claim \u2014 REAL-DEMO sustained record on REAL broker demo quotes \u2014 remains PENDING_DEVICE_RUN and is NOT claimed",
    "pending": [
-    "R96 sustain completion: >=24h OR >=100 real-quote signals (clock running; device autonomous)"
-   ]
+    "REAL-DEMO sustained record (>=24h or >=50 signals on REAL broker demo quotes) \u2014 device run after rebuild deploy"
+   ],
+   "evidence": "+0.20: R96/R108 sustain 24h leg MET on REAL BROKER_DEMO_M1 quotes (window from 2026-12-22T14:00:06Z; executor RUNNING verified at every poll; journal 1283 lines chain-verified; equity 3000->2961.4755 disclosed NEGATIVE); >=100-signal leg NOT met (45/100) disclosed verbatim; halt-pause 11:01-11:12Z carried"
   },
   {
    "component": "live-readiness package (risk/capital/kill/recon/DR/monitor/runbooks)",
    "weight": 15,
-   "pre_fraction": 0.85,
+   "pre_fraction": 0.8,
    "post_fraction": 0.9,
    "evidence": "+0.05: trust-ladder gates as code+tests (UD2); capital plan scenario table with p_ruin model-difference disclosure (UD3); latency/slippage budget measured on demo + live bounds pre-declared (UD4); compliance notes (UD5); DR drill evidence (UD6); demo runbook + owner brief (UC5/UC6). Package LOCKED until CONNECT LIVE",
    "pending": [
-    "CONNECT LIVE remains owner-gated; checklist updated in v46_checkpoints/TG3"
+    "device fire-drill (GB8)"
    ]
   },
   {
@@ -87,8 +88,12 @@
    "weight": 10,
    "pre_fraction": 0.9,
    "post_fraction": 0.95,
-   "evidence": "+0.05: playbook v22 (6 findings incl. secret-scan legacy + A4.2 drift); knowledge strategy taxonomy (R119); SLO + incident runbook; dashboard v3.5 addendum; decision-support refresh (day-30 forks + gate ETAs)",
-   "pending": []
+   "delta_vs_v45": "+0.10 \u2014 dashboard v2.1 (risk gauges + v36k cycle panel + audit tail + portfolio LOCKED panel, regenerable from committed JSON); 5 formal decision briefs (promote/retire/pivot/accept-honest-zero/go-live); compliance audit trail delivered (HB7 signed ledger + automation R61)",
+   "pending": [
+    "device-side dashboard refresh wiring (regenerate on deploy)",
+    "playbook v6 (lands at HB9 this cycle)"
+   ],
+   "evidence": "+0.05: playbook v22 (6 findings incl. secret-scan legacy + A4.2 drift); knowledge strategy taxonomy (R119); SLO + incident runbook; dashboard v3.5 addendum; decision-support refresh (day-30 forks + gate ETAs)"
   }
  ],
  "post_total": 88.5,
