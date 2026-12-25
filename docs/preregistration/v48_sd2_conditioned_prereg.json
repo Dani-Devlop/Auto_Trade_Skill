@@ -210,6 +210,13 @@
    "utc": "2026-12-25T10:47:00Z",
    "change": "tag_collision_exempt declared: this CONDITIONED battery intentionally reuses the round-7 parent tag set (NDA..NDP); the collision proof still requires absence from ALL OTHER prior prereg/battery files; declared BEFORE run",
    "semantics_changed": false
+  },
+  {
+   "n": 2,
+   "utc": "2026-12-25T10:48:00Z",
+   "change": "gates description field added (runner reads prereg['gates'] key; values were already declared in gates_tuple + phase text; zero semantic change); declared BEFORE run",
+   "semantics_changed": false
   }
- ]
+ ],
+ "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234 from docs/preregistration/v51_yf_research_prereg.json#gates (same as round-6/7); BH-FDR alpha 0.05 across ALL 20480 variants of THIS battery; shuffle seed 1234"
 }
