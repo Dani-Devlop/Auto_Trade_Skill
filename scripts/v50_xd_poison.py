@@ -15,7 +15,7 @@ import time
 
 import numpy as np
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]  # I-48.4: was hardcoded sandbox-side path; device-portable now (fail-visible: ran fine from repo-work before, device copy failed on write)
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
