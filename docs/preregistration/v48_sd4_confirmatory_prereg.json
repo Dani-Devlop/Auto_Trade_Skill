@@ -1,0 +1,16 @@
+{
+ "schema": "v48_sd4_confirmatory_prereg",
+ "phase": "PHASE v48-FULL SD4 CONFIRMATORY (owner word RESEARCH EXPANSION; single pre-reg own alpha; perm_p honest). SINGLE hypothesis (declared BEFORE run): the v53 round-3 mining FIRST committed BH-FDR survivor EBLd1rng_ext-V10-V10-000153 (base V10-000153 JPXJPY, tag BL k d1rng_ext, Q-series v51 predicates, staged INERT per R158, never before confirmatory-tested) has OOS mean pnl_R > 0 on its base OOS rows. Test: one-sided permutation test, 10,000 sign-flip permutations, seed 1234; perm_p reported verbatim; NO multiple testing across hypotheses (single test). Selection rule mechanical: FIRST entry of the committed bh_survivors list (no post-hoc choice). NOT a gate for binding (binding governed by R158 + forward gates R142/R145); independent statistical confirmation.",
+ "generated_utc": "2026-12-25T10:40:50Z",
+ "hypothesis_id": "EBLd1rng_ext-V10-V10-000153",
+ "base": "V10-000153",
+ "sym": "JPXJPY",
+ "tag": "BL",
+ "k": "d1rng_ext",
+ "predicates_module": "scripts/v51_families_q.py",
+ "permutations": 10000,
+ "seed": 1234,
+ "side": "one_sided (mean>0)",
+ "commit_before_run": true,
+ "sandbox_side_only": true
+}
