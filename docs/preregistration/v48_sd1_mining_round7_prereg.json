@@ -1,0 +1,202 @@
+{
+ "schema": "v48_sd1_mining_round7_prereg",
+ "phase": "PHASE v48-FULL SD1 MASSIVE MINING round-7 N=%d = 80 NEW zero-overlap bases x 16 NEW SD-series predicates (NDA..NDP) x 4 ks (owner word RESEARCH EXPANSION MINING N=5000+; prereg committed BEFORE run R13). Non-overlap: (a) tag-collision mechanical proof in runner (SDA..SDP absent from ALL prior prereg/battery files), (b) base selection excludes EVERY sid referenced in any prior file (913 used sids scanned from 255 files, selection artifact docs/preregistration/v48_sd1_bases_selected.json committed alongside), FX/metals only (cross-TF predicates; crypto h1-native handled by prior SG1/SG3 batteries). Generic causal bucketing declared in module docstring (rolling pctrank 25/60/85). Survivors => STAGING SPEC ONLY (data/preregistration/tracksd_cells_v48.json, ENQUEUE per R154/R25; binding requires owner word; lesson-26 two-deploy).",
+ "generated_utc": "2026-12-25T10:45:00Z",
+ "predicates": "scripts/v48_families_sd.py fam_cond (NEW frozen SD-series NDA..NDP; OHLC-only volume-free R45; cross-TF h1+h4+d1; nearest-neighbor distinctness documented per tag in module docstring)",
+ "predicates_module_sha16": "bb49feed0a928310",
+ "bases_selection_artifact": "docs/preregistration/v48_sd1_bases_selected.json",
+ "n_declared": 5120,
+ "gates_tuple": [
+  50,
+  1.5,
+  1.2,
+  15,
+  1.5,
+  0.05,
+  0.05,
+  1234
+ ],
+ "gates": "VERBATIM frozen gate tuple 50/1.5/1.2/15/1.5/0.05/0.05/1234 from docs/preregistration/v51_yf_research_prereg.json#gates (same as round-6); BH-FDR alpha 0.05 across ALL 5120 variants of THIS battery; shuffle seed 1234",
+ "seed": 20261225,
+ "ks_grid": {
+  "NDA": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDB": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDC": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDD": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDE": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDF": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDG": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDH": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDI": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDJ": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDK": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDL": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDM": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDN": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDO": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ],
+  "NDP": [
+   "sd_lo",
+   "sd_mid",
+   "sd_hi",
+   "sd_ext"
+  ]
+ },
+ "bases_registry": [
+  "V10-000454",
+  "V10-000461",
+  "V10-000462",
+  "V10-000464",
+  "V10-000477",
+  "V10-000485",
+  "V10-000486",
+  "V10-000496",
+  "V10-000497",
+  "V10-000498",
+  "V10-000499",
+  "V10-000500",
+  "V10-000501",
+  "V10-000502",
+  "V10-000503",
+  "V10-000505",
+  "V10-000509",
+  "V10-000512",
+  "V10-000513",
+  "V10-000516",
+  "V10-000519",
+  "V10-000520",
+  "V10-000521",
+  "V10-000522",
+  "V10-000523",
+  "V10-000524",
+  "V10-000528",
+  "V10-000529",
+  "V10-000530",
+  "V10-000533",
+  "V10-000535",
+  "V10-000538",
+  "V10-000539",
+  "V10-000540",
+  "V10-000541",
+  "V10-000543",
+  "V10-000544",
+  "V10-000545",
+  "V10-000546",
+  "V10-000547",
+  "V10-000548",
+  "V10-000549",
+  "V10-000550",
+  "V10-000551",
+  "V10-000554",
+  "V10-000555",
+  "V10-000556",
+  "V10-000557",
+  "V10-000560",
+  "V10-000561",
+  "V10-000562",
+  "V10-000563",
+  "V10-000564",
+  "V10-000576",
+  "V10-000633",
+  "V10-000634",
+  "V10-000635",
+  "V10-000637",
+  "V10-000638",
+  "V10-000639",
+  "V10-000643",
+  "V10-000644",
+  "V10-000647",
+  "V10-000648",
+  "V10-000649",
+  "V10-000651",
+  "V10-000657",
+  "V10-000675",
+  "V10-000680",
+  "V10-000682",
+  "V10-000687",
+  "V10-000688",
+  "V10-000690",
+  "V10-000691",
+  "V10-000697",
+  "V10-000698",
+  "V10-000704",
+  "V10-000719",
+  "V10-000720",
+  "V10-000721"
+ ],
+ "commit_before_run": true
+}
