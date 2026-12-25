@@ -731,7 +731,6 @@ TRACK_GC_FWD_START = (calendar.timegm(time.strptime(TRACK_GC_FORWARD_START_UTC, 
                       if TRACK_GC_FORWARD_START_UTC else None)
 TRACK_GC_IDS = [c["id"] for c in _TRACK_GC_SPEC["cells"]]
 _TRACK_GC_IDS_SET = set(TRACK_GC_IDS)
-TRACK_GC_FORWARD_START_UTC = "2026-12-24T18:44:19Z"  # v54.1 ZD2 pin: first post-patch cycle observed verbatim in device executor.log at 18:44:19Z (composition 378, db_bound=UNBOUND)
 TRACK_DB_FWD_START = (calendar.timegm(time.strptime(TRACK_DB_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_DB_FORWARD_START_UTC else None)
 _TRACK_DB_IDS_SET = set(TRACK_DB_IDS)
@@ -3336,9 +3335,9 @@ def main() -> int:
            TRACK_BE1_FORWARD_START_UTC or "UNBOUND",
            TRACK_DA_FORWARD_START_UTC or "UNBOUND",
            TRACK_DB_FORWARD_START_UTC or "UNBOUND",
+           TRACK_GC_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
-           TRACK_U2_FORWARD_START_UTC or "UNBOUND",
-           TRACK_GC_FORWARD_START_UTC or "UNBOUND"))
+           TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     def _v52_rotate_cells() -> None:
         """v52 ZA1 (R135/R156): cells_v14.jsonl grows ~3.6MB/h (rows appended
         per cycle); the git mirror hit GitHub's 100MB hard file limit
