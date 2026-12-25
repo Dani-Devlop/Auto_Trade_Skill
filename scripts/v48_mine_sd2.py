@@ -110,7 +110,11 @@ def main() -> int:
     assert xau is not None and xag is not None, "cross-asset conditioner needs XAUUSD/XAGUSD h1"
     # pre-declared conditioner series (causal): ratio + its rolling pctrank aligned to h1 ts
     import v48_families_sd as _sdh
-    xr = xau["c"] / np.maximum(xag["c"], 1e-12)
+    # causal alignment: XAG values mapped onto the XAU ts grid (last xag bar <= t)
+    idxg = np.searchsorted(xag["ts"], xau["ts"], side="right") - 1
+    xag_c_al = np.where(idxg >= 0, xag["c"][np.clip(idxg, 0, len(xag["c"]) - 1)], np.nan)
+    xag_c_al[idxg < 0] = np.nan
+    xr = xau["c"] / np.maximum(xag_c_al, 1e-12)
     xr_rank = _sdh._pctrank(xr, 50)
     x_ts = xau["ts"]
     def ratio_state(ts):
