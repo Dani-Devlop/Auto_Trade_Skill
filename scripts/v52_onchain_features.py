@@ -118,3 +118,14 @@ def provenance_summary(path):
                 e["ok"] += 1
             e["max_latency_ms"] = max(e["max_latency_ms"], float(row.get("latency_ms") or 0))
     return out
+
+
+def walk_forward_split(ts_list, split_epoch, embargo_s=0, purge_s=0):
+    """R199 held-out split: train = ts < split-purge; eval = ts >= split+embargo.
+
+    Returns (train_ts, eval_ts) sorted. Pins: NOTHING in train touches eval
+    (purge removes pre-split leakage window; embargo removes post-split
+    contamination window); equal-to-split rows belong to EVAL (never train)."""
+    train = sorted(t for t in ts_list if t < split_epoch - purge_s)
+    ev = sorted(t for t in ts_list if t >= split_epoch + embargo_s)
+    return train, ev

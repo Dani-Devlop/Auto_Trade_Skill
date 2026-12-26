@@ -1,0 +1,56 @@
+{
+ "schema": "v52-of1-correlation",
+ "generated_utc": "2026-12-26T11:00:29Z",
+ "universe": {
+  "cells": 33,
+  "rows_total": 339
+ },
+ "overlap_days": {
+  "max_pair": 4,
+  "best_pair": [
+   "V10-017853",
+   "V10-019311"
+  ],
+  "unlock_bar": 20,
+  "pairs_meeting_bar": 0
+ },
+ "verdict": "DEFER (honest): correlation/HRP/BL matrix would be fabricated on thin overlap; matrix computed ONLY when >=20 overlap days of FULL ledgers exist",
+ "matrix_computed": false,
+ "hrp_bl": "DEFERRED (same bar; unlock diagnostics continue accruing)",
+ "per_cell_active_days": {
+  "TRACKAJ-001": 1,
+  "TRACKAJ-003": 1,
+  "TRACKAJ-004": 1,
+  "TRACKAK-011": 1,
+  "TRACKF-001-EWMAC-EURJPY": 1,
+  "TRACKF-002-PEF-AUDJPY": 3,
+  "TRACKF-003-PEF-CHFJPY": 3,
+  "TRACKF-005-PEF-USDJPY": 2,
+  "TRACKG-001-ML-XAUUSD": 3,
+  "TRACKG-002-ML-XAGUSD": 3,
+  "TRACKH34-001-REGDIV-XAGUSD": 3,
+  "TRACKK-001-ML-SHORT-XAUUSD": 4,
+  "TRACKK-002-ML-XAUUSD": 5,
+  "TRACKP-001-LL2-XAUUSD": 1,
+  "V10-002209": 1,
+  "V10-017311": 3,
+  "V10-017320": 1,
+  "V10-017853": 6,
+  "V10-017900": 3,
+  "V10-019282": 3,
+  "V10-019283": 3,
+  "V10-019296": 3,
+  "V10-019305": 3,
+  "V10-019306": 3,
+  "V10-019311": 6,
+  "V10-022762": 2,
+  "V10-022771": 4,
+  "V10-022775": 4,
+  "V10-022785": 3,
+  "V10-022790": 2,
+  "V10-022791": 3,
+  "V10-023912": 1,
+  "V10-024378": 2
+ },
+ "precedent": "v53.2 3M IC5 (15 ledgers rho 0.0 zero-overlap fabrication guard)"
+}
