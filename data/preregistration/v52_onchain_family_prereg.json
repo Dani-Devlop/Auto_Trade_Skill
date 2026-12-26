@@ -1,0 +1,37 @@
+{
+  "family": "OCH",
+  "title": "on-chain confluence family (PHASE 5A v52 OB0)",
+  "prereg_utc": "2026-12-26T10:40:00Z",
+  "owner_words_effective": ["ON-CHAIN WHALE CONFLUENCE", "WHALE INVESTIGATION", "ON-CHAIN ADDITIONAL GATE"],
+  "honesty": {
+    "feature_history_hours_at_prereg": 0.5,
+    "mining_status": "BLOCKED-FEATURE (R45 Track Q precedent verbatim)",
+    "variants_evaluated_today": 0,
+    "disclosure": "on-chain features began accruing 2026-12-26T10:13:57Z; publicnode archive eth_call returns 403 at ANY historical block (tested 1h/6h/24h/72h/168h/720h - verbatim probe) so NO honest backfill exists; HL whale positions are snapshot-only (no keyless history); mining therefore evaluates 0 variants today - this is a zero OF EVALUATION (no variant tested), NOT a tested-and-failed zero; BH-FDR will apply across the declared candidates at mining time when feature history >= base horizon"
+  },
+  "bases": [
+    {"base_sid": "V10-000611", "symbol": "BTCUSDT", "tf": "h1", "side": "short", "lineage": "atr_trail_trend__p1__R3__short (Track X staged survivor, spec sha16 197827f47e00c040-pin executor)",
+     "note": "MC funding-bottom-tercile lineage; staged NOT demo-bound"},
+    {"base_sid": "V10-000612", "symbol": "BTCUSDT", "tf": "h1", "side": "short", "lineage": "same as 000611 differing ONLY in intel_gate (ONE lineage, 2 cells, disclosed)"}
+  ],
+  "conditions": [
+    {"id": "C1", "feature": "hl_whale_net", "symbol": "BTC", "predicate": "value < 0", "hypothesis": "whales net short = bearish confirmation for short base", "direction": "side-aligned"},
+    {"id": "C2", "feature": "hl_whale_net", "symbol": "BTC", "predicate": "1h-delta < 0", "hypothesis": "whales adding net shorts = bearish confirmation", "direction": "side-aligned", "implementation": "feature hl_whale_gross_delta_1h sign convention REJECTED for net-delta; net 1h delta derived from consecutive hl_whale_net rows"},
+    {"id": "C3", "feature": "cex_btc_netflow_proxy", "symbol": "BTC", "predicate": "value > 0", "hypothesis": "coins INTO tracked CEX wallets = potential sell supply = bearish confirmation", "direction": "side-aligned", "proxy_disclosure": "curated 2-wallet balance-delta PROXY, community labels UNVERIFIED-HERE"},
+    {"id": "C4", "feature": "btc_burn_delta", "symbol": "BTC", "predicate": "value <= 0", "hypothesis": "no burn shock = no bullish veto for short base (side-aligned absence condition)", "direction": "side-aligned"}
+  ],
+  "ks": [1, 4, 12, 24],
+  "n_declared_candidates": 32,
+  "gates_frozen_verbatim": [
+    "n>=30 per cell verdict gate",
+    "FULL B6 bar: WR>=55% AND PF>=1.5 AND DD<=15% AND costs included (0.10% cost assumption unless TCA refines)",
+    "C3 PBO-aware gate",
+    "R14 rider",
+    "BH-FDR alpha 0.05 across ALL evaluated OCH variants at mining time",
+    "OOS held-out: predict ts<T evaluate ts>=T purged+embargo (R199)"
+  ],
+  "no_lookahead": "features joined ONLY via scripts/v52_onchain_features.py last_feature_before (strict feature_ts < signal_ts; equal-ts row never returned; stale >5400s quarantined; missing = condition NOT confirmed fail-closed)",
+  "enqueue_policy": "ONLY BH-FDR survivors enqueue as cells with own forward_start UNBOUND (lesson-26); never pre-applied (R50); never summed with historical 8,125,655",
+  "crypto_only": "no on-chain feature applies to FX/metals/indices tracks (owner constraint)",
+  "artifact_paths": ["data/onchain/features_hourly.csv", "data/onchain/provenance_log.jsonl", "data/forward/onchain_confluence.jsonl"]
+}
