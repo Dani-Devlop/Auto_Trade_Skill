@@ -1,0 +1,20 @@
+{
+  "tool": "v541_ga0_ws_latency.py",
+  "utc": "2026-12-26T16:26:09Z",
+  "ws_kline_1m": {
+    "n": 7,
+    "p50_ms": 31.8,
+    "p95_ms": 32.0,
+    "max_ms": 32.0,
+    "min_ms": 31.1
+  },
+  "rest_klines_x10": {
+    "n": 10,
+    "p50_ms": 82.5,
+    "p95_ms": 88.1,
+    "max_ms": 88.1,
+    "min_ms": 77.8
+  },
+  "note": "upgrade decision stays OPTIONAL; REST pipeline remains canonical until owner words; no gate change",
+  "recommendation": "WS appears materially lower-latency than REST; adopt for crypto feed when device returns, keeping REST fallback"
+}

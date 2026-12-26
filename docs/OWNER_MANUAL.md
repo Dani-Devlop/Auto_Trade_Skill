@@ -136,3 +136,16 @@ operate and verify.
   zero); 320 hybrid configs (honest zero); ML meta-label on 213 pools (honest zero);
   confirmatory permutation test CONFIRMED (perm_p 0.0001); suite 719/0; audit chain
   verified; 3 bind defects found and repaired fail-closed (zero drift).
+
+## v54.1 addendum (2026-12-26) — NEWS-VETO + GUARDRAILS + TAKEOVER CONTRACT
+- News-veto: ±30min high-impact calendar blocks (fail-closed if calendar unknown);
+  social claims need >=2 independent PRIMARY/SECONDARY sources or official anchor
+  else IGNORED+logged; sentiment blocks only on strong opposition (both directions);
+  vol/regime vetoes default OFF pending owner words (held-out: BTC FAIL / ETH PASS).
+- Guardrails: independent RiskManager pre-order (BLOCK final: duplicate-id, size,
+  fat-finger 1%, risk 1%, heat 3%, daily-loss 5% halt); kill-switches (daily-loss /
+  stale-feed 120s / duplicate stream) with flatten, exits never blocked;
+  exchange API trade-only + withdrawals-disabled + IP-whitelist; sshd key-only.
+- Takeover contract: deliver `.newendpoint` (chmod 600: NEW_SSH_HOST/PORT/USER/
+  PASSWORD) => `python3 scripts/v541_ta0_probe.py` => AUTH_OK_HEALTH gates
+  TB0-TB4; MT5 relogin is owner VNC action; EA attach then 15557 LISTEN check.

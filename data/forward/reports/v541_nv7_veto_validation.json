@@ -1,0 +1,73 @@
+{
+  "tool": "v541_nv6_nv7_validate.py",
+  "utc": "2026-12-26T16:25:42Z",
+  "scope_disclosure": [
+    "OOS replayable legs: NV4 vol-spike + regime-shift ONLY.",
+    "NV0/NV3 calendar leg: thisweek feed has NO history => unit pins + fail-closed tests + forward monitoring only; no OOS claim (fabrication refused).",
+    "NV5 sentiment leg: historical headlines not archived => same treatment; no OOS claim.",
+    "Reference rule is a measurement probe, NOT a promoted strategy; no promotion or gate change is claimed here."
+  ],
+  "pre_declared_pass": "veto ON must not push OOS expectancy<=0 while reducing max DD; else verbatim fail, leg stays OFF pending owner words",
+  "symbols": {
+    "BTCUSDT": {
+      "bars_oos": 52992,
+      "veto_off": {
+        "n_trades": 1693,
+        "n_blocked": 0,
+        "expectancy_R": -0.0313,
+        "win_rate_pct": 24.22,
+        "max_dd_R": 91.0,
+        "final_equity_R": -53.0
+      },
+      "veto_on": {
+        "n_trades": 1755,
+        "n_blocked": 866,
+        "expectancy_R": -0.0519,
+        "win_rate_pct": 23.7,
+        "max_dd_R": 125.0,
+        "final_equity_R": -91.0
+      },
+      "nv6_honest_odds": {
+        "ok": true,
+        "n_replays": 10000,
+        "seed": 19,
+        "horizon_bars": 288,
+        "p_target_first": 0.2497,
+        "p_stop_first": 0.6999,
+        "p_neither": 0.0504,
+        "mean_R": 0.08941863398903946
+      },
+      "verdict": "FAIL/DD_DOWN=False,EDGE_ALIVE=False"
+    },
+    "ETHUSDT": {
+      "bars_oos": 52992,
+      "veto_off": {
+        "n_trades": 1571,
+        "n_blocked": 0,
+        "expectancy_R": 0.0108,
+        "win_rate_pct": 25.27,
+        "max_dd_R": 99.0,
+        "final_equity_R": 17.0
+      },
+      "veto_on": {
+        "n_trades": 1546,
+        "n_blocked": 934,
+        "expectancy_R": 0.0116,
+        "win_rate_pct": 25.29,
+        "max_dd_R": 98.0,
+        "final_equity_R": 18.0
+      },
+      "nv6_honest_odds": {
+        "ok": true,
+        "n_replays": 10000,
+        "seed": 19,
+        "horizon_bars": 288,
+        "p_target_first": 0.2757,
+        "p_stop_first": 0.7028,
+        "p_neither": 0.0215,
+        "mean_R": 0.13281551114174717
+      },
+      "verdict": "PASS: dd reduced & expectancy>0"
+    }
+  }
+}

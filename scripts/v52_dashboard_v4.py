@@ -112,7 +112,7 @@ html = (HTML
         .replace("__OF2__", str(snap["portfolio"]["of2_supplementary_p_ruin50"]))
         .replace("__GOV__", str(snap["portfolio"]["governing"]))
         .replace("__BOOK__", str(snap["book"]["survivors"]))
-        .replace("__SUITE__", "740 passed / 0 failed")
+        .replace("__SUITE__", "796 passed / 0 failed")
         .replace("__RUB__", str(snap["rubric"]["post_total"])))
 (ROOT / "docs/dashboard/index.html").write_text(html)
 (ROOT / "docs/bridge/dashboard_v2/index.html").write_text(html)

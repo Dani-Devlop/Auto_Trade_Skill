@@ -1,0 +1,22 @@
+{
+  "tool": "v541_ta0_probe.py",
+  "phase": "6A-FULL (v54.1)",
+  "mission_item": "TA0",
+  "utc": "2026-12-26T16:20:23Z",
+  "new_endpoint_delivered": false,
+  "old_endpoint": {
+    "host": "reseau.proxy.rlwy.net",
+    "port": 59322,
+    "dns": "ok",
+    "ip": "66.33.22.224",
+    "tcp_open": true,
+    "err": null,
+    "connect_ms": 45,
+    "banner": ""
+  },
+  "new_endpoint": null,
+  "verdict": "OLD_DARK: TCP edge open, NO SSH banner (container not serving sshd)",
+  "notes": [
+    "PENDING_OWNER_ENDPOINT: v54.1 config carries placeholders <NEW_HOST>/<NEW_PORT>/<NEW_VNC_HOST>; per R87/R94 no credential guessing; takeover tooling staged and parameterized; deliver .newendpoint (600) or paste host/port+password to activate TA1-TB4."
+  ]
+}
