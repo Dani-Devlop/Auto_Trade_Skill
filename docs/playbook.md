@@ -690,3 +690,29 @@ path. Phase memory for future cycles:
 - **I-48.2 pin-var clobber + display arg-order**: a duplicated prior-phase pin line (`TRACK_GC_FORWARD_START_UTC = "2026-12-24T18:44:19Z" # v54.1 ZD2`) silently overwrote the GC pin ~12h (counting SAFE — epoch computed pre-clobber; R114 intact) and the composition line's tail args were shifted so `gc_bound` displayed T's value and `u2_bound` displayed GC's. LESSON: (a) new pin blocks must be INSERTED, never appended by anchor-replace without re-reading the block; (b) format placeholder/arg tails must be diff-checked after any bind patch; (c) **source-text pins cannot catch runtime var clobber** — runtime import pins added (test_v48f_runtime_pins.py, suite 719->724).
 - **I-48.3 staleness root-cause discipline**: FX/metals feed staleness ~16h was diagnosed as CHRISTMAS MARKET CLOSE (last bar 2026-12-24T18:00:00Z = official COMEX early close), NOT a pipeline defect; AF5 guard + retry+sha + backfill behaved correctly. LESSON: always verify venue calendar before diagnosing feed staleness; direct upstream fetch (device-side) is the fastest discriminator.
 - **I-48.4 sandbox-path hardcoding**: v50_xd_poison.py ROOT hardcoded to the sandbox clone path — device copy failed fail-visible on write. LESSON: repo scripts must derive ROOT from __file__; portable-path check added to review discipline.
+
+## v52 lessons (playbook v29-v32 consolidated; PHASE 5A cycle-1 2026-12-26; owner words ON-CHAIN WHALE CONFLUENCE / WHALE INVESTIGATION / ON-CHAIN ADDITIONAL GATE / BIND SD4-SURVIVOR / REOPEN ACCRUAL / GATE MONITOR / FIRST-CONFIRM / WALK-FORWARD / DEMO PRE-STAGE / TRUST DOSSIER v8 / KEEP BAR / RUBRIC HONEST)
+
+Version-gap reconciliation disclosed: session-level versions v29-v31 (v48/v53/v54 cycles) did NOT bump playbook.md; this section writes the v52 deltas as playbook v32.
+
+- **F-v52.1 multi-MB JSON must never be parsed wholesale on the ~1GB device** (I-52.1 OOM rc=137 on the 40MB HL leaderboard): byte-regex stream parse + partial-state checkpoint before the risky section (eth/btc deltas survive an HL crash). Deep-agent rule: audit any new external payload >5MB for whole-doc parsing.
+- **F-v52.2 regex quantifier off-by-N**: address pattern demanded 42 hex chars instead of 40 → zero rows with HTTP 200 + 40MB body. LESSON: when a parse yields 0 rows from a known-good payload, FIRST re-check character-class quantifiers against a real sample before blaming the source.
+- **F-v52.3 label-source discipline**: community wallet labels (Etherscan/Arkham community) are NEVER claimed verified-here; every curated address carries label_verified_here=false; a label guess that 400s (mempool) is replaced and the incident logged, never silently swapped.
+- **F-v52.4 leaderboard top-by-AV != active traders**: vault-like entities (HLP-class) hold zero perp margin; whale-position scans must depth-check (25→60) and flag vault_like rows instead of reporting empty whales.
+- **F-v52.5 feature-history honesty is a BLOCKED-FEATURE case (R45 Track Q precedent)**: features born mid-campaign have NO history; declare 0 variants evaluated (zero OF EVALUATION) and accrue forward — archive-RPC 403 tested at 6 horizons before declaring no-backfill.
+- **F-v52.6 stricter-only confluence wiring**: promotion-eligibility layers must live OUTSIDE the counters namespace (journaler child) so accrual is never suppressed; fail-closed predicates (missing/stale/unknown-side → FALSE) pinned by code-shape test (no unconditional True assignment).
+- **F-v52.7 holdout-vs-forward reconciliation**: a held-out PASS on historical replay for ALREADY-STAGED bases does not contradict forward pass-set=0; write the reconciliation verbatim in the same artifact to prevent future misreads (9 PASS = staged survivors; NO new enqueue).
+- **F-v52.8 canonical-suite import pins ride with the test that needs them**: walk_forward_split added sandbox-side after the OB tests shipped device-side → suite caught the drift (1 fail); rule: any lib function referenced by a committed test must be in the SAME commit.
+
+## TAXONOMY — on-chain family addendum (v52)
+
+- Family OCH (on-chain confluence): conditions C1-C4 = whale-net side-alignment, whale net 1h-delta, CEX balance-delta net-flow PROXY (curated 4+2 community-labeled wallets, UNVERIFIED-HERE), burn-delta absence condition; ks 1/4/12/24; bases = staged crypto survivors only (BTCUSDT h1 short lineage). BLOCKED-FEATURE at prereg (0 evaluated).
+- Confluence gate = promotion-eligibility layer (stricter-only R201), NOT a signal filter; verdict sample for promotion = confluence-TRUE subset.
+- Whale investigation (R203) = research input namespace (watchlist + moves log), never a signal source by itself.
+
+## FAILURE ATLAS — v52 additions (2026-12-26)
+
+- **I-52.1 OOM rc=137** (see F-v52.1): full-run state loss → partial-state checkpoint discipline added.
+- **I-52.2 zero-rows-on-200** (see F-v52.2): whales=0 with provenance 200/40MB caught by output inspection.
+- **I-52.3 DEVICE_DARK mid-cycle** (2026-12-26 ~10:38Z): SSH banner EMPTY after OC1 monitor run; TCP edge OK; per 3H precedent all device-side claims marked UNVERIFIABLE_DARK, sandbox-side work continued, device children (supervisor-managed) unaffected — pusher auto-commits accrue; NO fake green checkboxes.
+- **I-52.4 suite-import drift** (see F-v52.8): 1 fail caught by canonical suite before device sync; fixed same cycle (740/0).

@@ -1,0 +1,188 @@
+{
+ "schema": "v52-od1-book-heldout-table",
+ "generated_utc": "2026-12-26T10:50:00Z",
+ "source": "data/battery/v47c_sg1_book_mine.json (generated 2026-12-24; prereg sha16 0ae7d46db90e38a1) \u2014 OOS rows aggregated verbatim, NO re-replay",
+ "note": "OD1 held-out table for the 11 book strategies (SG1 mining already carried IS/OOS split per variant; aggregation only)",
+ "strategies": [
+  {
+   "tag": "BKA",
+   "n_variants": 24,
+   "oos_rows": 24,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKA-s2-XRPUSDT",
+    "n": 58,
+    "wr": 0.2759,
+    "pf": 2.4749,
+    "exp_R": 0.9774,
+    "dd": 1.32
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  },
+  {
+   "tag": "BKB",
+   "n_variants": 24,
+   "oos_rows": 24,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKB-dc55-XRPUSDT",
+    "n": 58,
+    "wr": 0.2759,
+    "pf": 2.4743,
+    "exp_R": 0.9726,
+    "dd": 1.31
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  },
+  {
+   "tag": "BKD",
+   "n_variants": 48,
+   "oos_rows": 48,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKD-x50_100-XAUUSD",
+    "n": 12,
+    "wr": 0.3333,
+    "pf": 3.8322,
+    "exp_R": 1.6421,
+    "dd": 0.37
+   },
+   "survivor": [],
+   "verdict_fail": 48
+  },
+  {
+   "tag": "BKE",
+   "n_variants": 24,
+   "oos_rows": 24,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKE-div5-DOGEUSDT",
+    "n": 40,
+    "wr": 0.8,
+    "pf": 3.7002,
+    "exp_R": 0.5823,
+    "dd": 0.22
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  },
+  {
+   "tag": "BKG",
+   "n_variants": 24,
+   "oos_rows": 24,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKG-bb25-XAUUSD",
+    "n": 37,
+    "wr": 0.6486,
+    "pf": 1.6798,
+    "exp_R": 0.2419,
+    "dd": 0.35
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  },
+  {
+   "tag": "BKF",
+   "n_variants": 24,
+   "oos_rows": 24,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKF-macd_std-XAGUSD",
+    "n": 111,
+    "wr": 0.3333,
+    "pf": 1.2845,
+    "exp_R": 0.1298,
+    "dd": 1.0
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  },
+  {
+   "tag": "BKH",
+   "n_variants": 24,
+   "oos_rows": 24,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKH-st14-AVAXUSDT",
+    "n": 151,
+    "wr": 0.4768,
+    "pf": 1.2663,
+    "exp_R": 0.1487,
+    "dd": 1.14
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  },
+  {
+   "tag": "BKI",
+   "n_variants": 20,
+   "oos_rows": 20,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKI-vwap_24h-SOLUSDT",
+    "n": 204,
+    "wr": 0.2304,
+    "pf": 1.1749,
+    "exp_R": 0.059,
+    "dd": 1.37
+   },
+   "survivor": [],
+   "verdict_fail": 20
+  },
+  {
+   "tag": "BKJ",
+   "n_variants": 36,
+   "oos_rows": 36,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKJ-ab20-BTCUSDT",
+    "n": 31,
+    "wr": 0.2903,
+    "pf": 2.6484,
+    "exp_R": 1.336,
+    "dd": 0.92
+   },
+   "survivor": [],
+   "verdict_fail": 36
+  },
+  {
+   "tag": "BKK",
+   "n_variants": 24,
+   "oos_rows": 24,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKK-mom12-XAGUSD",
+    "n": 22,
+    "wr": 0.3182,
+    "pf": 5.45,
+    "exp_R": 3.1515,
+    "dd": 0.74
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  },
+  {
+   "tag": "BKL",
+   "n_variants": 24,
+   "oos_rows": 20,
+   "fails": 0,
+   "best_filt_oos": {
+    "id": "BKL-mr45-XRPUSDT",
+    "n": 34,
+    "wr": 0.2059,
+    "pf": 1.0355,
+    "exp_R": 0.0308,
+    "dd": 1.89
+   },
+   "survivor": [],
+   "verdict_fail": 24
+  }
+ ],
+ "survivors": [
+  "BKE-div5-AVAXUSDT"
+ ],
+ "honesty": "single survivor BKE-div5-AVAXUSDT (= Track GC, bound); 10/11 families honest zero on FULL gates incl. BH-FDR + cost2x + shuffle"
+}

@@ -1,116 +1,28 @@
-<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>ATS v32.1 Forward Dashboard</title>
+<!doctype html><html><head><meta charset="utf-8"><title>ATS Dashboard v4 (v52)</title>
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:24px;background:#0f1420;color:#dfe6f3}
-h1{font-size:22px} h2{font-size:16px;color:#8ab4ff;margin-top:28px}
-table{border-collapse:collapse;width:100%;font-size:13px}
-td,th{border:1px solid #2a3550;padding:5px 8px;text-align:left}
-th{background:#1a2337;color:#9fb7e8}
-.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;margin-right:8px}
-.red{background:#5c1a1a;color:#ff9c9c} .green{background:#173d1f;color:#9fe2a9} .amber{background:#5c4a1a;color:#ffd98c}
-.small{color:#8fa0bd;font-size:12px}
-.grid{display:flex;gap:16px;flex-wrap:wrap} .card{background:#161f33;border:1px solid #2a3550;border-radius:8px;padding:12px 16px;min-width:220px}
+body{font-family:ui-monospace,Consolas,monospace;background:#0d1117;color:#e6edf3;margin:24px}
+h1{font-size:20px;color:#58a6ff}h2{font-size:15px;color:#79c0ff;margin-top:22px}
+table{border-collapse:collapse;font-size:12.5px;margin-top:8px}
+td,th{border:1px solid #30363d;padding:4px 10px;text-align:left}
+th{background:#161b22;color:#58a6ff}.ok{color:#3fb950}.warn{color:#d29922}.bad{color:#f85149}
+.k{color:#8b949e}.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 16px;margin-top:12px;max-width:900px}
 </style></head><body>
-<h1>Auto_Trade_Skill — v32.1 Forward Dashboard</h1>
-<p>
-<span class="badge red">PASS SET = 0</span>
-<span class="badge amber">no orders · rc=7 · R1</span>
-<span class="badge green">historical 8,125,655 NEVER summed with forward</span>
-<span class="badge green">STARVED 0/27</span>
-</p>
-<div class="grid">
-<div class="card"><b>forward_start</b><br>2026-12-12T16:53:54Z</div>
-<div class="card"><b>mode</b><br>PAPER (research, V8)</div>
-<div class="card"><b>Track E/F/G accrued</b><br>10 / 16 / 11 trades</div>
-        <div class="card"><b>Track K/H34 accrued (v34.1)</b><br>10 / 9 trades (bind 2026-12-17T20:15:24Z)</div>
-        <div class="card"><b>Track L2 accrued (v36 AC1)</b><br>0 trades (bind 2026-12-17T21:35:08Z)</div>
-        <div class="card"><b>Track M/N accrued (v36 AC2)</b><br>0 / 0 trades (bind 2026-12-17T21:52:16Z)</div>
-        <div class="card"><b>Z3 portfolio rule</b><br>gate_PASS=True | agg PF 1.9778 | DD 10.87% | DSR 0.9999992254859806<br><small>kept pairs AFTER disclosed drop rule (pre-reg rule 4); max kept rho=0.147; unlocks nothing (R25/R26)</small></div>
-<div class="card"><b>collector cycles</b><br>193 · rc 0</div>
-</div>
-
-<h2>Track A (pullback_ma family, pre-registered) — forward cells</h2>
-<table><tr><th>cell</th><th>symbol</th><th>tf</th><th>n (fwd)</th><th>WR</th><th>PF</th><th>verdict gate</th></tr>
-<tr><td>V10-017850</td><td>XAGUSD</td><td>h4</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-017900</td><td>CHFJPY</td><td>h4</td><td>3</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-017853</td><td>XAUUSD</td><td>m15</td><td>21</td><td>0.571</td><td>0.782</td><td>VARIANCE (n<30)</td></tr></table>
-<p class="small">Historical validated: pullback_ma H1 WR 57.6 / PF 1.92 / DD 9.45 @0.10%.
-Open A3 question (owner fork pending): registered 017853 is m15 vs historical H1 — n&lt;30 = VARIANCE, surfaced verbatim, no silent fix.</p>
-
-<h2>Track B (14 cells, DEFAULTS families)</h2>
-<table><tr><th>cell</th><th>symbol</th><th>tf</th><th>n (fwd)</th><th>WR</th><th>PF</th><th>verdict gate</th></tr>
-<tr><td>V10-022206</td><td>CHFJPY</td><td>m15</td><td>7</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-022208</td><td>XAGUSD</td><td>m15</td><td>16</td><td>0.125</td><td>0.250</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-022211</td><td>CHFJPY</td><td>h1</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-022212</td><td>CHFJPY</td><td>h1</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-022223</td><td>XAUUSD</td><td>m15</td><td>8</td><td>0.250</td><td>0.873</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-022226</td><td>XAUUSD</td><td>h4</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-022227</td><td>XAUUSD</td><td>h4</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-026129</td><td>XAUUSD</td><td>h4</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-026130</td><td>XAUUSD</td><td>h4</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-026133</td><td>XAUUSD</td><td>h1</td><td>3</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-026134</td><td>XAUUSD</td><td>h1</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-026168</td><td>XAUUSD</td><td>h1</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-026169</td><td>XAUUSD</td><td>h1</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-026179</td><td>XAGUSD</td><td>m15</td><td>1</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr></table>
-
-<h2>Track E (5 regime/session-gated cells — LIVE since device refresh 2026-12-16T21:29:11Z)</h2>
-<table><tr><th>cell</th><th>trades since refresh</th></tr><tr><td>V10-023912</td><td>2</td></tr><tr><td>V10-024378</td><td>7</td></tr><tr><td>V10-005713</td><td>0</td></tr><tr><td>V10-016567</td><td>0</td></tr><tr><td>V10-002209</td><td>1</td></tr></table>
-<table><tr><th>cell</th><th>symbol</th><th>tf</th><th>n (fwd)</th><th>WR</th><th>PF</th><th>verdict gate</th></tr>
-<tr><td>V10-023912</td><td>XAGUSD</td><td>m30</td><td>2</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-024378</td><td>XAGUSD</td><td>m30</td><td>7</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-005713</td><td>XAUUSD</td><td>h4</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-016567</td><td>XAUUSD</td><td>m15</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>V10-002209</td><td>XAUUSD</td><td>m30</td><td>1</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr></table>
-<p class="small">Set-level CSCV PBO = 0.705 ⇒ <b>PBO-aware STRICT bar active</b> (C3): n≥300 forward, PSR≥0.95@N=1,
-≥3 positive sub-periods, stress attach. Projections (pre-reg, wide error bars): V10-023912 ~14-20 mo · V10-024378 ~6-10 mo · V10-005713 ~10-14 mo · V10-016567 ~24-30 mo · V10-002209 ~18-24 mo.</p>
-
-<h2>Track F (5 m5 mining survivors — LIVE, bound 2026-12-17T09:32:37Z)</h2>
-<table><tr><th>cell</th><th>symbol</th><th>tf</th><th>n (fwd)</th><th>WR</th><th>PF</th><th>verdict gate</th></tr>
-<tr><td>TRACKF-001-EWMAC-EURJPY</td><td>EURJPY</td><td>m5</td><td>7</td><td>0.000</td><td>0.000</td><td>VARIANCE (n<30)</td></tr><tr><td>TRACKF-002-PEF-AUDJPY</td><td>AUDJPY</td><td>m5</td><td>3</td><td>0.667</td><td>5.319</td><td>VARIANCE (n<30)</td></tr><tr><td>TRACKF-003-PEF-CHFJPY</td><td>CHFJPY</td><td>m5</td><td>4</td><td>0.750</td><td>0.356</td><td>VARIANCE (n<30)</td></tr><tr><td>TRACKF-004-PEF-GBPCHF</td><td>GBPCHF</td><td>m5</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr><tr><td>TRACKF-005-PEF-USDJPY</td><td>USDJPY</td><td>m5</td><td>2</td><td>0.500</td><td>0.770</td><td>VARIANCE (n<30)</td></tr></table>
-
-<h2>Track G (2 meta-label cells — v32.1 H3 ENQUEUE, bound 2026-12-17T13:13:52Z)</h2>
-<table><tr><th>cell</th><th>symbol</th><th>tf</th><th>n (fwd)</th><th>WR</th><th>PF</th><th>verdict gate</th></tr>
-<tr><td>TRACKG-001-ML-XAUUSD</td><td>XAUUSD</td><td>m15</td><td>6</td><td>0.500</td><td>0.816</td><td>VARIANCE (n<30)</td></tr><tr><td>TRACKG-002-ML-XAGUSD</td><td>XAGUSD</td><td>m15</td><td>5</td><td>0.600</td><td>2.309</td><td>VARIANCE (n<30)</td></tr></table>
-      <h3>Track K &mdash; meta-label variants (v34.1 Z2; K1 short theta .55 / K3 long theta .50 pinned)</h3>
-      <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
-      <tr><td>TRACKK-001-ML-SHORT-XAUUSD</td><td>XAUUSD</td><td>m15</td><td>68</td><td>0.691</td><td>4.195</td><td>n>=30 verdict zone</td></tr><tr><td>TRACKK-002-ML-XAUUSD</td><td>XAUUSD</td><td>m15</td><td>10</td><td>0.400</td><td>1.194</td><td>VARIANCE (n<30)</td></tr></table>
-      <h3>Track H34 &mdash; klass-regime rule (v34.1 Z2; divergence meanrev kept ADX&lt;25)</h3>
-      <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
-      <tr><td>TRACKH34-001-REGDIV-XAGUSD</td><td>XAGUSD</td><td>m15</td><td>9</td><td>0.556</td><td>1.215</td><td>VARIANCE (n<30)</td></tr></table>
-      <h3>Track L2 &mdash; HTF h1-slope confirmation on V10-017853 (v36 AC1 ENQUEUE; overlay frozen)</h3>
-      <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
-      <tr><td>TRACKL2-001-HTF-XAUUSD</td><td>XAUUSD</td><td>m15</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr></table>
-      <h3>Track M &mdash; range-ADX (ADX&lt;20) on V10-002209 (v36 AC2 ENQUEUE; filter frozen)</h3>
-      <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
-      <tr><td>TRACKM-001-RNG2-XAUUSD</td><td>XAUUSD</td><td>m30</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr></table>
-      <h3>Track N &mdash; COT z-alignment CGATE on V10-024378 (v36 AC2 ENQUEUE; engine gate)</h3>
-      <table><tr><th>cell</th><th>sym</th><th>tf</th><th>n</th><th>WR</th><th>PF</th><th>verdict</th></tr>
-      <tr><td>TRACKN-001-COT-XAGUSD</td><td>XAGUSD</td><td>m30</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>VARIANCE (n<30)</td></tr></table>
-<p class="small">Meta-label filter: logistic P(profit) at entry, theta 0.55, weights PINNED
-(trackG_metalabel_v32.md); gate passed: base OOS PF 1.41 -> filtered 2.24, DD 8.88%, BH 2/2,
-shuffle-attribution clean. Entry-side only (R15); FULL B6 + C3 PBO gates unchanged.</p>
-
-<h2>P1 sequential confirmation (SPRT alpha=0.025/leg, bounds ±3.4657/-1.5841, min-n 30)</h2>
-<table><tr><th>cell</th><th>n</th><th>LLR_WR</th><th>dist to confirm</th><th>LLR_expR</th><th>dist to reject</th><th>action</th></tr>
-<tr><td>V10-017850</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>V10-017900</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>V10-017853</td><td>11</td><td>-0.156</td><td>3.621</td><td>-0.246</td><td>1.429</td><td>HOLD</td></tr><tr><td>V10-023912</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>V10-024378</td><td>5</td><td>-0.527</td><td>3.993</td><td>-0.028</td><td>1.057</td><td>HOLD</td></tr><tr><td>V10-005713</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>V10-016567</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>V10-002209</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>TRACKF-001-EWMAC-EURJPY</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>TRACKF-002-PEF-AUDJPY</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>TRACKF-003-PEF-CHFJPY</td><td>2</td><td>-0.211</td><td>3.676</td><td>-0.033</td><td>1.373</td><td>HOLD</td></tr><tr><td>TRACKF-004-PEF-GBPCHF</td><td>0</td><td>0.0</td><td>3.466</td><td>0.0</td><td>1.584</td><td>HOLD</td></tr><tr><td>TRACKF-005-PEF-USDJPY</td><td>2</td><td>-0.01</td><td>3.476</td><td>-0.007</td><td>1.574</td><td>HOLD</td></tr></table>
-<h2>P5 ETA-to-confirm (display estimate: observed n/day + LLR slope; NOT a commitment)</h2>
-<table><tr><th>cell</th><th>n/day</th><th>ETA</th><th>track</th></tr><tr><td>TRACKF-001-EWMAC-EURJPY</td><td>0.0</td><td>&mdash;</td><td>track_f</td></tr><tr><td>TRACKF-002-PEF-AUDJPY</td><td>0.0</td><td>&mdash;</td><td>track_f</td></tr><tr><td>TRACKF-003-PEF-CHFJPY</td><td>2.053</td><td>1d</td><td>track_f</td></tr><tr><td>TRACKF-004-PEF-GBPCHF</td><td>0.0</td><td>&mdash;</td><td>track_f</td></tr><tr><td>TRACKF-005-PEF-USDJPY</td><td>2.053</td><td>1d</td><td>track_f</td></tr><tr><td>TRACKG-001-ML-XAUUSD</td><td>0.0</td><td>&mdash;</td><td>track_g</td></tr><tr><td>TRACKG-002-ML-XAGUSD</td><td>0.0</td><td>&mdash;</td><td>track_g</td></tr><tr><td>TRACKH34-001-REGDIV-XAGUSD</td><td>0.0</td><td>&mdash;</td><td>track_h34</td></tr><tr><td>TRACKK-001-ML-SHORT-XAUUSD</td><td>0.0</td><td>&mdash;</td><td>track_k</td></tr><tr><td>TRACKK-002-ML-XAUUSD</td><td>0.0</td><td>&mdash;</td><td>track_k</td></tr><tr><td>TRACKL2-001-HTF-XAUUSD</td><td>&mdash;</td><td>&mdash;</td><td>track_l2</td></tr><tr><td>TRACKM-001-RNG2-XAUUSD</td><td>&mdash;</td><td>&mdash;</td><td>track_m</td></tr><tr><td>TRACKN-001-COT-XAGUSD</td><td>&mdash;</td><td>&mdash;</td><td>track_n</td></tr><tr><td>V10-002209</td><td>0.0</td><td>&mdash;</td><td>track_e</td></tr><tr><td>V10-005713</td><td>0.0</td><td>&mdash;</td><td>track_e</td></tr><tr><td>V10-016567</td><td>0.0</td><td>&mdash;</td><td>track_e</td></tr><tr><td>V10-017850</td><td>0.0</td><td>&mdash;</td><td>track_a</td></tr><tr><td>V10-017853</td><td>2.124</td><td>6d</td><td>track_a</td></tr><tr><td>V10-017900</td><td>0.0</td><td>&mdash;</td><td>track_a</td></tr><tr><td>V10-023912</td><td>0.0</td><td>&mdash;</td><td>track_e</td></tr><tr><td>V10-024378</td><td>5.056</td><td>1d</td><td>track_e</td></tr></table>
-
-<h2>Ruin gauge (REAL-tail MC on forward npz where saved; informational, never summed)</h2>
-<table><tr><th>rung %</th><th>P(DD&gt;=15%)</th><th>P(DD&gt;=50%)</th><th>MC DDmax %</th><th>repo-ruin bal&lt;=0 %</th><th>p5 R</th></tr>
-<tr><td>0.25</td><td>54.0%</td><td>0.0%</td><td>31.52%</td><td>0.0%</td><td>-6.32R</td></tr><tr><td>0.5</td><td>95.41%</td><td>0.14%</td><td>53.72%</td><td>0.0%</td><td>-6.32R</td></tr><tr><td>0.75</td><td>99.38%</td><td>16.14%</td><td>69.91%</td><td>0.0%</td><td>-6.32R</td></tr><tr><td>1.0</td><td>99.89%</td><td>51.19%</td><td>80.18%</td><td>0.0%</td><td>-6.32R</td></tr></table>
-<p class="small">H2 flags: per-cell forward DD 28.25% &gt; 15% bar (VARIANCE zone n=11; pre-reg retirement NOT met; no auto-retirement R15; consistent v28.1 D6) | RESEARCH-informational EARLY-FAIL (C-track PF 0.4553 n=51; C never counts)</p>
-
-<h2>D6 stress suite (fresh OOS, HOLD = PF≥1.5 &amp; expR&gt;0 per condition)</h2>
-<table><tr><th>cell</th><th>track</th><th>symbol/tf</th><th>stress holds</th><th>regime split</th></tr><tr><td>V10-017850</td><td>track_a</td><td>XAGUSD/h4</td><td>8/8</td><td>True</td></tr><tr><td>V10-017900</td><td>track_a</td><td>CHFJPY/h4</td><td>1/8</td><td>False</td></tr><tr><td>V10-017853</td><td>track_a</td><td>XAUUSD/m15</td><td>1/8</td><td>True</td></tr><tr><td>V10-023912</td><td>track_e</td><td>XAGUSD/m30</td><td>8/8</td><td>True</td></tr><tr><td>V10-024378</td><td>track_e</td><td>XAGUSD/m30</td><td>8/8</td><td>True</td></tr><tr><td>V10-005713</td><td>track_e</td><td>XAUUSD/h4</td><td>8/8</td><td>True</td></tr><tr><td>V10-016567</td><td>track_e</td><td>XAUUSD/m15</td><td>8/8</td><td>True</td></tr><tr><td>V10-002209</td><td>track_e</td><td>XAUUSD/m30</td><td>8/8</td><td>False</td></tr></table>
-
-<h2>D1 exit-engine research (owner-authorized) — decisive negative</h2>
-<p class="small">v27.1 B3 discrepancy 187vs388/85vs237 ROOT-CAUSED: variant replay missed the engine&#x27;s LEV_CAP entry skip (RISK/risk_ret&gt;10 -&gt; skip; risk_ret&lt;0.1%) and the BE stop-move (st=entry at MFE&gt;=1R). Verification leg: engine base fresh OOS n == battery v10_cells OOS n on all 4 cells (187/121/26/85).</p>
-<p class="small"><b>be1r_t edge = drawdown-riding</b>: BE-stop variants → expR negative on 3/4 cells (PF&lt;1 4/4);
-cost caps → tail cut but expR collapses; decay keeps expR but fails material-tail bar. 0/24 legs passed →
-family retired verbatim; tail handled by SIZING (C4: worst measured −16.60R = 1.66% equity at 0.10% rung).</p>
-
-<h2>D2 wider-universe mining (836 m5 trials, BH-FDR) — 5 Track F survivors (pre-reg; enqueue gated)</h2>
-<table><tr><th>family</th><th>symbol</th><th>OOS n</th><th>PF</th><th>expR</th></tr><tr><td>ewmac_set__p0__R3__long</td><td>EURJPY</td><td>90</td><td>3.6031</td><td>1.2002</td></tr><tr><td>profile_extreme_fade__p1__be1r_t__long</td><td>AUDJPY</td><td>79</td><td>2.5586</td><td>0.5479</td></tr><tr><td>profile_extreme_fade__p1__be1r_t__long</td><td>CHFJPY</td><td>42</td><td>2.5306</td><td>0.316</td></tr><tr><td>profile_extreme_fade__p1__be1r_t__long</td><td>GBPCHF</td><td>60</td><td>2.2244</td><td>0.3646</td></tr><tr><td>profile_extreme_fade__p1__be1r_t__long</td><td>USDJPY</td><td>45</td><td>2.3511</td><td>0.4534</td></tr></table>
-<h2>D3 portfolio evaluation (13 cells merged fresh-OOS)</h2>
-<p class="small">aggregate PF 3.3212 / expR 1.2403 / DD 11.26% — PF+DD legs pass, materiality leg FAILS (agg 3.32 &lt; 1.2x mean-single 3.66) → no portfolio rule pre-reg; 1/78 pairs |rho|&gt;=0.5 — structure healthy.</p>
-
-<h2>Health &amp; integrity</h2>
-<div class="grid">
-<div class="card"><b>selfcheck</b><br>B7 daemon GREEN as of last fetch; anomalies=0</div>
-<div class="card"><b>broker</b><br>M1 fresh + resub 4/4; counted source = exchange feeds (R9/AD-017)</div>
-<div class="card"><b>counters</b><br>monotonic; forward_demo_trades locked 0; no double-count</div>
-<div class="card"><b>device SSH</b><br><span class="badge green">RESTORED 2026-12-17T09:10Z (owner boot_restore via VNC)</span></div>
-</div>
-
-<h2>Ops readiness (all LOCKED, rc=7)</h2>
-<p class="small">B5 order module 32/32 mock · D5 demo-ops 22/22 mock (runbook + kill-switch harness + journal chain) ·
-kill-switch armed design · EOD-flat documented (default OFF; changing = NEW pre-reg, R15) ·
-demo unlock requires: FULL B6 bar pass + PBO-aware strict bar + owner word CONNECT MT5.</p>
-
-<p class="small">Generated 2026-12-24T00:46:38Z · sources: data/forward (last fetch
-2026-12-24T00:41:13Z), data/battery/v28_d1_exit_engine.json, v28_d6_stress.json, docs/bridge/v32_checkpoints/.
-No fabrication: every number traces to a committed artifact. PASS SET=0 — nothing executes.</p>
+<h1>ATS TRUST DASHBOARD v4 — PHASE 5A (v52) snapshot</h1>
+<div class="k">generated 2026-12-26T11:05:02Z UTC · snapshot sha16 7ad83b0159236f48 · DEVICE_DARK at capture (children supervisor-managed, pusher auto-commit)</div>
+<h2>Invariants (never summed)</h2>
+<div class="card">forward_start <b>2026-12-12T16:53:54Z</b> · forward counted <b>101</b> · demo orders <b>0</b> · historical replays <b>8,125,655</b> <span class="ok">never_summed=True</span> · pass-set=<b>0</b> · rc=7 <span class="ok">LOCKED</span> · composition cells <b>379</b></div>
+<h2>Forward accrual (per-track trades, top 14)</h2>
+<table><tr><th>track</th><th>trades</th></tr><tr><td>track_a_cells_forward</td><td>26</td></tr><tr><td>track_f_cells_forward</td><td>16</td></tr><tr><td>track_k_cells_forward</td><td>16</td></tr><tr><td>track_e_cells_forward</td><td>15</td></tr><tr><td>track_g_cells_forward</td><td>13</td></tr><tr><td>track_h34_cells_forward</td><td>9</td></tr><tr><td>track_aj_cells_forward</td><td>3</td></tr><tr><td>track_ao_cells_forward</td><td>2</td></tr><tr><td>track_p_cells_forward</td><td>1</td></tr><tr><td>track_l2_cells_forward</td><td>0</td></tr><tr><td>track_m_cells_forward</td><td>0</td></tr><tr><td>track_n_cells_forward</td><td>0</td></tr><tr><td>track_r_cells_forward</td><td>0</td></tr><tr><td>track_z_cells_forward</td><td>0</td></tr></table>
+<h2>Gate monitor (autofire verbatim)</h2>
+<div class="card">cells counted <b>None</b> · at/above n=30 <b>None</b> · confirm-candidates <b>None</b> · first-confirm <span class="warn">ABSENT (honest)</span></div>
+<h2>On-chain family (v52, BLOCKED-FEATURE honest)</h2>
+<div class="card">prereg 32 candidates · mining <b>None</b> · whales labeled <b>60</b> · feature registry <b>15</b> · confluence verdicts <b>373</b> (confirmed 0 — features born mid-campaign, honest)</div>
+<h2>Held-out walk-forward (OD, sandbox)</h2>
+<div class="card">evaluable <b>49</b> · held-out pass <b>9</b> (staged bases, reconciled) · fail <b>40</b> · local-series-missing <b>8</b> (crypto stores, disclosed)</div>
+<h2>Portfolio / risk</h2>
+<div class="card">OF1 <span class="warn">DEFER (honest): correlation/HRP/BL matrix would be fabricated on thin overlap; matrix comp</span> · OF2 supplementary p_ruin50 <b>0.037</b> · GOVERNING <span class="bad">REFUSE (frozen rule, R10 structural-empty universe)</span> · capital LOCKED</div>
+<h2>Book strategies (11, SG1)</h2>
+<div class="card">survivors <b>['BKE-div5-AVAXUSDT']</b> (10/11 honest zero)</div>
+<h2>Quality</h2>
+<div class="card">canonical suite <b class="ok">740 passed / 0 failed</b> · rubric standalone <b>88.5</b> (campaign band 93.0 carried)</div>
 </body></html>
