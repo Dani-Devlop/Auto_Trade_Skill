@@ -35,7 +35,7 @@ class TestRB3TrackTZBind(unittest.TestCase):
                       EXEC)
 
     def test_unbound_start_lesson26(self):
-        self.assertIn("TRACK_TZ_FORWARD_START_UTC = None", EXEC)
+        self.assertIn('TRACK_TZ_FORWARD_START_UTC = "2026-12-28T18:02:16Z"', EXEC)  # lesson-26 closed: pinned verbatim from first post-patch device cycle (v55 AA)
         self.assertIn("TRACK_TZ_FWD_START is None:", EXEC)
         self.assertIn("UNBOUND: nothing counts yet (lesson-26 mechanical bind)", EXEC)
 

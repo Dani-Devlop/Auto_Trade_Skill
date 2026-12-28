@@ -762,7 +762,7 @@ assert _hashlib.sha256(_TRACK_TZ_SPEC_PATH.read_bytes()).hexdigest()[:16] == "77
 TRACK_TZ_IDS = [c["id"] for c in _TRACK_TZ_SPEC["survivors"]]
 TRACK_TZ_CELL_BY_ID = {c["id"]: {"sid": c["base"], "tag": c["tag"], "k": c["k"]}
                        for c in _TRACK_TZ_SPEC["survivors"]}
-TRACK_TZ_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed verbatim (lesson-26)
+TRACK_TZ_FORWARD_START_UTC = "2026-12-28T18:02:16Z"  # PINNED verbatim: first post-patch device cycle 2026-12-28T18:02:16Z executor.log "394 scenarios (... tz_bound=UNBOUND ...)" (lesson-26 closed; R114 accrual-only from this instant)
 TRACK_TZ_FWD_START = (calendar.timegm(time.strptime(TRACK_TZ_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_TZ_FORWARD_START_UTC else None)
 _TRACK_TZ_IDS_SET = set(TRACK_TZ_IDS)
@@ -791,7 +791,7 @@ assert _hashlib.sha256(pathlib.Path(__file__).resolve().parents[1].joinpath("scr
 TRACK_TY_IDS = [c["id"] for c in _TRACK_TY_SPEC["survivors"]]
 TRACK_TY_CELL_BY_ID = {c["id"]: {"sid": c["base"], "tag": c["tag"], "k": c["k"]}
                        for c in _TRACK_TY_SPEC["survivors"]}
-TRACK_TY_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed verbatim (lesson-26)
+TRACK_TY_FORWARD_START_UTC = "2026-12-28T18:02:16Z"  # PINNED verbatim: first post-patch device cycle 2026-12-28T18:02:16Z executor.log "394 scenarios (... TZ 10 / TY 13 ..., ty_bound=UNBOUND)" (lesson-26 closed; R114 accrual-only from this instant)
 TRACK_TY_FWD_START = (calendar.timegm(time.strptime(TRACK_TY_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
                       if TRACK_TY_FORWARD_START_UTC else None)
 _TRACK_TY_IDS_SET = set(TRACK_TY_IDS)

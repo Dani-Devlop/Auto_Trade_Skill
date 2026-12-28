@@ -43,7 +43,7 @@ class TestV55AB1BindTrackY(unittest.TestCase):
     def test_executor_binding_structure(self):
         self.assertIn('TRACK_TY_IDS = [c["id"] for c in _TRACK_TY_SPEC["survivors"]]',
                       EXEC)
-        self.assertIn("TRACK_TY_FORWARD_START_UTC = None", EXEC)
+        self.assertIn('TRACK_TY_FORWARD_START_UTC = "2026-12-28T18:02:16Z"', EXEC)  # lesson-26 closed: pinned verbatim from first post-patch device cycle (v55 AA)
         self.assertIn("TRACK_TY_FWD_START is None:", EXEC)
         self.assertIn("UNBOUND: nothing counts yet (lesson-26 mechanical bind)",
                       EXEC)
