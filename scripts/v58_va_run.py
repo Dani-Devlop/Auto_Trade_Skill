@@ -3,6 +3,7 @@
 Mechanical 888-cell grid (12 families x 74 symbols, d1). Frozen gate tuple
 VERBATIM; BH-FDR alpha 0.05; pooled family promotion bar for VA4 binding.
 Honest zero disclosed verbatim. No orders; counters untouched."""
+import calendar
 import hashlib
 import json
 import pathlib
@@ -66,6 +67,17 @@ def _extend(ce):
     for sym in pre["universe"]["crypto"]:
         if sym not in ce.sym_tier:
             ce.sym_tier[sym] = "t1_core" if sym in ("BTCUSDT", "ETHUSDT") else "t1_alt"
+    # committed-entry gap completion (mechanical, disclosed): US30/GER40 legacy
+    # per_symbol entries lack swap_night_frac (battery never ran them on d1);
+    # fill with class-median conservative default, never touching the file
+    cls_swaps = [v.get("swap_night_frac") for v in ps.values()
+                 if v.get("swap_night_frac") is not None]
+    med_swap_all = float(np.median(cls_swaps)) if cls_swaps else 5e-06
+    for sym, cfg in ce.per_symbol.items():
+        if "swap_night_frac" not in cfg:
+            cfg["swap_night_frac"] = med_swap_all
+            cfg["provenance"] = (cfg.get("provenance", "") +
+                                 " | V58-COMMITTED-GAP-COMPLETED class-median swap (disclosed)")
     return ce
 
 
@@ -90,7 +102,7 @@ def main():
         (50, 1.5, 15, 1.5, 0.05, 0.05, 1234), "frozen gate drift"
     log("prereg sha16 %s verified BEFORE run; gates frozen" % psha)
 
-    ce = extend_costs(vb.CostEngine())
+    ce = vb.CostEngine()  # patched __init__ applies prereg class-default extension
 
     scens, order = {}, []
     for cls in ("fx", "crypto", "metals", "indices"):
@@ -117,8 +129,8 @@ def main():
         _cache[sid] = ("OK", [r for r in rows_all if r[13] == 1])
         return _cache[sid]
 
-    # completed-bar trim cutoff: last completed d1 bar = run date 00:00Z
-    cutoff = int(time.mktime(time.gmtime()[:3] + (0, 0, 0, 0, 0, 0)))
+    # completed-bar trim cutoff: last completed d1 bar = run date 00:00Z (UTC)
+    cutoff = calendar.timegm(time.gmtime()[:3] + (0, 0, 0, 0, 0, 0))
     res_all = []
     tA = time.time()
     for i, sid in enumerate(order):
@@ -161,6 +173,7 @@ def main():
         if (i + 1) % 100 == 0:
             log("evaluated %d/%d (%.0fs)" % (i + 1, len(order), time.time() - tA))
 
+    gate_passers_pre = sum(1 for r in res_all if r.get("verdict") == "PASS_pending_BH")
     pvals = [r["legs"]["p_t"] if r.get("verdict") == "PASS_pending_BH" else 1.0
              for r in res_all]
     order_p = sorted(range(len(pvals)), key=lambda i: pvals[i])
@@ -168,7 +181,7 @@ def main():
     for rank, i in enumerate(order_p, start=1):
         if pvals[i] <= (rank / len(pvals)) * gf["bh_alpha"]:
             kmax = rank
-    surv_idx = set(range(len(pvals))) if kmax < 0 else set()
+    surv_idx = set()
     if kmax > 0:
         for rank, i in enumerate(order_p, start=1):
             if rank <= kmax:
@@ -196,9 +209,9 @@ def main():
         for r in rows:
             by_sym[r[15]] = by_sym.get(r[15], 0) + 1
         syms10 = sum(1 for v in by_sym.values() if v >= 10)
-        mid = 1735689600  # 2025-01-01 boundary
-        h1p = float(np.sum([r[7] for r in rows if r[11] < mid])) if rows else 0.0
-        h2p = float(np.sum([r[7] for r in rows if r[11] >= mid])) if rows else 0.0
+        mid = 1735689600  # 2025-01-01 boundary (ts_in col 0)
+        h1p = float(sum(r[7] for r in rows if r[0] < mid))
+        h2p = float(sum(r[7] for r in rows if r[0] >= mid))
         checks = {"n>=200": (m.get("n") or 0) >= 200,
                   "syms10>=2": syms10 >= 2,
                   "wr>=0.55": (m.get("wr") or 0) >= 0.55,
@@ -218,15 +231,18 @@ def main():
            "results": res_all,
            "counts": {"cells": len(res_all),
                       "errors": sum(1 for r in res_all if r["verdict"] == "ERROR"),
-                      "gate_passers": sum(1 for r in res_all if r["verdict"] == "PASS_pending_BH"),
+                      "gate_passers": gate_passers_pre,
                       "bh_survivors": sum(1 for r in res_all if r["verdict"] == "BH_SURVIVOR")},
            "pooled_families": pooled,
            "bind_candidates": [f for f, v in pooled.items() if v["verdict"] == "PASS_PENDING_STAGING"],
            "disclosures": [
                "filt==base (NO predicate filter in VA): filt_pf_vs_base + shuffle-vs-filt computed mechanically but non-discriminative (prereg N/A scope, NOT relaxation)",
                "intel_gate=none (prereg disclosure: COT/funding fail-open for new symbols)",
-               "completed-bar trim at run-date 00:00Z (R220)",
+               "completed-bar trim at run-date 00:00Z UTC (R220)",
                "class-default cost entries for new symbols (prereg cost_policy, ASSUMED-TYPICAL disclosed)",
+               "d1 replay semantics UNVALIDATED: registry_v10 contains ZERO d1 scenarios (battery tfs m15/m30/h1/h4 only); replay_fast fills intrabar stops at stop price WITHOUT gap adjustment => d1 holds across weekend gaps UNDERSTATE losses (long bias in uptrends); cell-level BH survivors are ENGINE-UNVALIDATED findings, NOT staged and NOT bound; a gap-adjusted d1 replay prereg is required before any d1 finding is trusted",
+               "DATA_SHORT symbols (cells ERROR, disclosed verbatim): MATICUSDT 12 cells (254 rows 2024-01-01->2024-09-10, Binance renamed MATIC->POL; prereg POLUSDT fallback did NOT trigger because fetch guard was 50 rows vs battery 300-row floor — fetch-logic shortfall disclosed). US30's earlier 10 ERROR cells were RESOLVED via the disclosed swap-gap completion below (750-row series loads fine)",
+               "committed cost-model gap completed mechanically: legacy US30 (and GER40) per_symbol entries lacked swap_night_frac (battery never ran them on d1); class-median conservative setdefault applied per CostEngine instance, committed file untouched (disclosed)",
                "binding action for PASS families: staged INERT + FORWARD-ONLY shadow (rc=7, no orders; demo/live owner-gated)",
                "counters namespace untouched: hist 8,125,655 never_summed"]}
     OUT.write_text(json.dumps(out, indent=1))
