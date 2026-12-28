@@ -1,0 +1,16 @@
+{
+ "schema": "v573-wa1-regression",
+ "prereg_sha16": "b7f1691b70023fe0",
+ "cell": "TRACKAJ-001",
+ "symbol": "EURUSD",
+ "base": "V10-024378",
+ "tf": "m30",
+ "folds": 2,
+ "checks": {
+  "R1_fold_monotone_embargo": "PASS",
+  "R2_purge_entry_in_window": "PASS",
+  "R3_truncation_parity": "PASS",
+  "R3_n_test_trades": 42
+ },
+ "verdict": "PASS"
+}
