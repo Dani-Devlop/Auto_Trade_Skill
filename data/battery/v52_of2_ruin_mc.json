@@ -1,6 +1,6 @@
 {
  "schema": "v52-of2-ruin-mc",
- "generated_utc": "2026-12-26T10:55:56Z",
+ "generated_utc": "2026-12-28T20:26:01Z",
  "sandbox_side": true,
  "build_only_non_governing": true,
  "n_sim": 10000,
@@ -204,5 +204,5 @@
   "carried_governing_p_ruin": 0.9084,
   "reconciliation": "supplementary MC informs sizing ONLY after first-confirm + pass-set>0; capital LOCKED; TINY-SIZE-ACK owner-gated"
  },
- "runtime_s": 1.9
+ "runtime_s": 1.3
 }
