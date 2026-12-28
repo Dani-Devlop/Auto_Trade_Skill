@@ -1,0 +1,1060 @@
+{
+ "schema": "v561-rc-sixf-validate",
+ "prereg_sha16": "56f172633320f9dc",
+ "generated_utc": "2026-12-28T08:13:25Z",
+ "n_cells": 19,
+ "results": [
+  {
+   "cell": "TRACKDA-002",
+   "track": "DA",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_cell": 103,
+   "off": {
+    "n": 103,
+    "wr": 0.4951,
+    "pf": 2.7192,
+    "exp_R": 0.9194,
+    "dd_pct_at_rung": 1.57
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 103,
+     "wr": 0.4951,
+     "pf": 2.7192,
+     "exp_R": 0.9194,
+     "dd_pct_at_rung": 1.57
+    },
+    "F2_sweep_veto": {
+     "n": 100,
+     "wr": 0.49,
+     "pf": 2.664,
+     "exp_R": 0.8989,
+     "dd_pct_at_rung": 1.57
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 103,
+     "wr": 0.4951,
+     "pf": 2.7192,
+     "exp_R": 0.9194,
+     "dd_pct_at_rung": 1.57
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 18,
+     "eq_vs_price_corr_last60": 0.4327039968040008
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-006",
+   "track": "DA",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "n_cell": 77,
+   "off": {
+    "n": 77,
+    "wr": 0.5714,
+    "pf": 2.1384,
+    "exp_R": 0.3795,
+    "dd_pct_at_rung": 1.17
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 77,
+     "wr": 0.5714,
+     "pf": 2.1384,
+     "exp_R": 0.3795,
+     "dd_pct_at_rung": 1.17
+    },
+    "F2_sweep_veto": {
+     "n": 76,
+     "wr": 0.5789,
+     "pf": 2.1616,
+     "exp_R": 0.3881,
+     "dd_pct_at_rung": 1.17
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 77,
+     "wr": 0.5714,
+     "pf": 2.1384,
+     "exp_R": 0.3795,
+     "dd_pct_at_rung": 1.17
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 6,
+     "eq_vs_price_corr_last60": 0.15397452217719684
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-008",
+   "track": "DA",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_cell": 296,
+   "off": {
+    "n": 296,
+    "wr": 0.3851,
+    "pf": 1.729,
+    "exp_R": 0.4761,
+    "dd_pct_at_rung": 5.8
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 68,
+     "wr": 0.3382,
+     "pf": 1.4249,
+     "exp_R": 0.2971,
+     "dd_pct_at_rung": 1.78
+    },
+    "F2_sweep_veto": {
+     "n": 291,
+     "wr": 0.3814,
+     "pf": 1.7021,
+     "exp_R": 0.4612,
+     "dd_pct_at_rung": 5.97
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 296,
+     "wr": 0.3851,
+     "pf": 1.729,
+     "exp_R": 0.4761,
+     "dd_pct_at_rung": 5.8
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "PASS",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 16,
+     "eq_vs_price_corr_last60": 0.12778014584699163
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-009",
+   "track": "DA",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "n_cell": 172,
+   "off": {
+    "n": 172,
+    "wr": 0.5058,
+    "pf": 2.3253,
+    "exp_R": 0.4921,
+    "dd_pct_at_rung": 1.42
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 172,
+     "wr": 0.5058,
+     "pf": 2.3253,
+     "exp_R": 0.4921,
+     "dd_pct_at_rung": 1.42
+    },
+    "F2_sweep_veto": {
+     "n": 169,
+     "wr": 0.503,
+     "pf": 2.2867,
+     "exp_R": 0.4836,
+     "dd_pct_at_rung": 1.42
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 172,
+     "wr": 0.5058,
+     "pf": 2.3253,
+     "exp_R": 0.4921,
+     "dd_pct_at_rung": 1.42
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 20,
+     "eq_vs_price_corr_last60": -0.26800384745136385
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-012",
+   "track": "DA",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_cell": 113,
+   "off": {
+    "n": 113,
+    "wr": 0.531,
+    "pf": 3.1344,
+    "exp_R": 1.0613,
+    "dd_pct_at_rung": 1.26
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 113,
+     "wr": 0.531,
+     "pf": 3.1344,
+     "exp_R": 1.0613,
+     "dd_pct_at_rung": 1.26
+    },
+    "F2_sweep_veto": {
+     "n": 109,
+     "wr": 0.5229,
+     "pf": 3.0347,
+     "exp_R": 1.029,
+     "dd_pct_at_rung": 1.26
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 113,
+     "wr": 0.531,
+     "pf": 3.1344,
+     "exp_R": 1.0613,
+     "dd_pct_at_rung": 1.26
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 18,
+     "eq_vs_price_corr_last60": 0.06735102184601348
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-013",
+   "track": "DA",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "n_cell": 72,
+   "off": {
+    "n": 72,
+    "wr": 0.5694,
+    "pf": 2.0168,
+    "exp_R": 0.3331,
+    "dd_pct_at_rung": 1.17
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 72,
+     "wr": 0.5694,
+     "pf": 2.0168,
+     "exp_R": 0.3331,
+     "dd_pct_at_rung": 1.17
+    },
+    "F2_sweep_veto": {
+     "n": 71,
+     "wr": 0.5775,
+     "pf": 2.0407,
+     "exp_R": 0.3417,
+     "dd_pct_at_rung": 1.17
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 72,
+     "wr": 0.5694,
+     "pf": 2.0168,
+     "exp_R": 0.3331,
+     "dd_pct_at_rung": 1.17
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 6,
+     "eq_vs_price_corr_last60": 0.15397452217719684
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-014",
+   "track": "DA",
+   "symbol": "CADJPY",
+   "tf": "m15",
+   "n_cell": 50,
+   "off": {
+    "n": 50,
+    "wr": 0.58,
+    "pf": 4.8032,
+    "exp_R": 1.2827,
+    "dd_pct_at_rung": 1.09
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 50,
+     "wr": 0.58,
+     "pf": 4.8032,
+     "exp_R": 1.2827,
+     "dd_pct_at_rung": 1.09
+    },
+    "F2_sweep_veto": {
+     "n": 50,
+     "wr": 0.58,
+     "pf": 4.8032,
+     "exp_R": 1.2827,
+     "dd_pct_at_rung": 1.09
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 50,
+     "wr": 0.58,
+     "pf": 4.8032,
+     "exp_R": 1.2827,
+     "dd_pct_at_rung": 1.09
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 17,
+     "eq_vs_price_corr_last60": null
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-015",
+   "track": "DA",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "n_cell": 120,
+   "off": {
+    "n": 120,
+    "wr": 0.5417,
+    "pf": 2.6762,
+    "exp_R": 0.5794,
+    "dd_pct_at_rung": 2.13
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 116,
+     "wr": 0.5603,
+     "pf": 2.8746,
+     "exp_R": 0.624,
+     "dd_pct_at_rung": 2.13
+    },
+    "F2_sweep_veto": {
+     "n": 119,
+     "wr": 0.5462,
+     "pf": 2.6996,
+     "exp_R": 0.5873,
+     "dd_pct_at_rung": 2.13
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 120,
+     "wr": 0.5417,
+     "pf": 2.6762,
+     "exp_R": 0.5794,
+     "dd_pct_at_rung": 2.13
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 14,
+     "eq_vs_price_corr_last60": -0.08969174858763172
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "TRACKDA-017",
+   "track": "DA",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n_cell": 127,
+   "off": {
+    "n": 127,
+    "wr": 0.4252,
+    "pf": 2.0418,
+    "exp_R": 0.6364,
+    "dd_pct_at_rung": 1.57
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 88,
+     "wr": 0.3864,
+     "pf": 1.7431,
+     "exp_R": 0.4841,
+     "dd_pct_at_rung": 1.37
+    },
+    "F2_sweep_veto": {
+     "n": 125,
+     "wr": 0.416,
+     "pf": 1.9659,
+     "exp_R": 0.5995,
+     "dd_pct_at_rung": 1.57
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 127,
+     "wr": 0.4252,
+     "pf": 2.0418,
+     "exp_R": 0.6364,
+     "dd_pct_at_rung": 1.57
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "PASS",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 12,
+     "eq_vs_price_corr_last60": 0.2986357700733008
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZErun_2_3-V10-000116",
+   "track": "TZ",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n_cell": 453,
+   "off": {
+    "n": 453,
+    "wr": 0.4106,
+    "pf": 1.9923,
+    "exp_R": 0.6052,
+    "dd_pct_at_rung": 7.79
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 182,
+     "wr": 0.4945,
+     "pf": 2.7463,
+     "exp_R": 0.9267,
+     "dd_pct_at_rung": 2.89
+    },
+    "F2_sweep_veto": {
+     "n": 444,
+     "wr": 0.4099,
+     "pf": 1.9863,
+     "exp_R": 0.6023,
+     "dd_pct_at_rung": 7.6
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 453,
+     "wr": 0.4106,
+     "pf": 1.9923,
+     "exp_R": 0.6052,
+     "dd_pct_at_rung": 7.79
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "PASS",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 26,
+     "eq_vs_price_corr_last60": -0.20712019107229587
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZHovl_wide-V10-000116",
+   "track": "TZ",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n_cell": 382,
+   "off": {
+    "n": 382,
+    "wr": 0.4188,
+    "pf": 2.0587,
+    "exp_R": 0.6378,
+    "dd_pct_at_rung": 3.17
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 134,
+     "wr": 0.3731,
+     "pf": 1.6734,
+     "exp_R": 0.4422,
+     "dd_pct_at_rung": 2.45
+    },
+    "F2_sweep_veto": {
+     "n": 377,
+     "wr": 0.4138,
+     "pf": 2.0163,
+     "exp_R": 0.6175,
+     "dd_pct_at_rung": 3.07
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 382,
+     "wr": 0.4188,
+     "pf": 2.0587,
+     "exp_R": 0.6378,
+     "dd_pct_at_rung": 3.17
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "PASS",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 26,
+     "eq_vs_price_corr_last60": 0.5454663753666017
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZBbody_up_big-V10-000116",
+   "track": "TZ",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n_cell": 527,
+   "off": {
+    "n": 527,
+    "wr": 0.3586,
+    "pf": 1.6054,
+    "exp_R": 0.401,
+    "dd_pct_at_rung": 6.33
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 127,
+     "wr": 0.3622,
+     "pf": 1.5995,
+     "exp_R": 0.4005,
+     "dd_pct_at_rung": 2.41
+    },
+    "F2_sweep_veto": {
+     "n": 515,
+     "wr": 0.3573,
+     "pf": 1.5961,
+     "exp_R": 0.3956,
+     "dd_pct_at_rung": 6.04
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 527,
+     "wr": 0.3586,
+     "pf": 1.6054,
+     "exp_R": 0.401,
+     "dd_pct_at_rung": 6.33
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "PASS",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 25,
+     "eq_vs_price_corr_last60": -0.542889989718672
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZErun_2_3-V10-000142",
+   "track": "TZ",
+   "symbol": "XAUUSD",
+   "tf": "m30",
+   "n_cell": 145,
+   "off": {
+    "n": 145,
+    "wr": 0.4483,
+    "pf": 2.36,
+    "exp_R": 0.7689,
+    "dd_pct_at_rung": 1.64
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 145,
+     "wr": 0.4483,
+     "pf": 2.36,
+     "exp_R": 0.7689,
+     "dd_pct_at_rung": 1.64
+    },
+    "F2_sweep_veto": {
+     "n": 144,
+     "wr": 0.4514,
+     "pf": 2.3897,
+     "exp_R": 0.7813,
+     "dd_pct_at_rung": 1.64
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 145,
+     "wr": 0.4483,
+     "pf": 2.36,
+     "exp_R": 0.7689,
+     "dd_pct_at_rung": 1.64
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 13,
+     "eq_vs_price_corr_last60": 0.202942290683199
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZOenv_midhi-V10-000116",
+   "track": "TZ",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n_cell": 126,
+   "off": {
+    "n": 126,
+    "wr": 0.4444,
+    "pf": 2.2595,
+    "exp_R": 0.732,
+    "dd_pct_at_rung": 3.03
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 126,
+     "wr": 0.4444,
+     "pf": 2.2595,
+     "exp_R": 0.732,
+     "dd_pct_at_rung": 3.03
+    },
+    "F2_sweep_veto": {
+     "n": 123,
+     "wr": 0.4472,
+     "pf": 2.2841,
+     "exp_R": 0.7428,
+     "dd_pct_at_rung": 2.93
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 126,
+     "wr": 0.4444,
+     "pf": 2.2595,
+     "exp_R": 0.732,
+     "dd_pct_at_rung": 3.03
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 21,
+     "eq_vs_price_corr_last60": -0.09401608145143804
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZOenv_hi-V10-000135",
+   "track": "TZ",
+   "symbol": "JPXJPY",
+   "tf": "h1",
+   "n_cell": 62,
+   "off": {
+    "n": 62,
+    "wr": 0.5161,
+    "pf": 2.9848,
+    "exp_R": 1.0111,
+    "dd_pct_at_rung": 0.94
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 62,
+     "wr": 0.5161,
+     "pf": 2.9848,
+     "exp_R": 1.0111,
+     "dd_pct_at_rung": 0.94
+    },
+    "F2_sweep_veto": {
+     "n": 57,
+     "wr": 0.5088,
+     "pf": 2.8973,
+     "exp_R": 0.9813,
+     "dd_pct_at_rung": 0.93
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 62,
+     "wr": 0.5161,
+     "pf": 2.9848,
+     "exp_R": 1.0111,
+     "dd_pct_at_rung": 0.94
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 7,
+     "eq_vs_price_corr_last60": -0.2893111792295191
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZOenv_hi-V10-000136",
+   "track": "TZ",
+   "symbol": "JPXJPY",
+   "tf": "h1",
+   "n_cell": 62,
+   "off": {
+    "n": 62,
+    "wr": 0.5161,
+    "pf": 2.9848,
+    "exp_R": 1.0111,
+    "dd_pct_at_rung": 0.94
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 62,
+     "wr": 0.5161,
+     "pf": 2.9848,
+     "exp_R": 1.0111,
+     "dd_pct_at_rung": 0.94
+    },
+    "F2_sweep_veto": {
+     "n": 57,
+     "wr": 0.5088,
+     "pf": 2.8973,
+     "exp_R": 0.9813,
+     "dd_pct_at_rung": 0.93
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 62,
+     "wr": 0.5161,
+     "pf": 2.9848,
+     "exp_R": 1.0111,
+     "dd_pct_at_rung": 0.94
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 7,
+     "eq_vs_price_corr_last60": -0.2893111792295191
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZBbody_up-V10-000225",
+   "track": "TZ",
+   "symbol": "SPXUSD",
+   "tf": "m15",
+   "n_cell": 79,
+   "off": {
+    "n": 79,
+    "wr": 0.481,
+    "pf": 2.6195,
+    "exp_R": 0.8792,
+    "dd_pct_at_rung": 1.67
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 79,
+     "wr": 0.481,
+     "pf": 2.6195,
+     "exp_R": 0.8792,
+     "dd_pct_at_rung": 1.67
+    },
+    "F2_sweep_veto": {
+     "n": 77,
+     "wr": 0.4805,
+     "pf": 2.6136,
+     "exp_R": 0.8771,
+     "dd_pct_at_rung": 1.56
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 79,
+     "wr": 0.481,
+     "pf": 2.6195,
+     "exp_R": 0.8792,
+     "dd_pct_at_rung": 1.67
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 37,
+     "eq_vs_price_corr_last60": -0.19887554344162456
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZGenergy_hi-V10-001480",
+   "track": "TZ",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n_cell": 67,
+   "off": {
+    "n": 67,
+    "wr": 0.4925,
+    "pf": 2.8523,
+    "exp_R": 0.9498,
+    "dd_pct_at_rung": 0.9
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 67,
+     "wr": 0.4925,
+     "pf": 2.8523,
+     "exp_R": 0.9498,
+     "dd_pct_at_rung": 0.9
+    },
+    "F2_sweep_veto": {
+     "n": 67,
+     "wr": 0.4925,
+     "pf": 2.8523,
+     "exp_R": 0.9498,
+     "dd_pct_at_rung": 0.9
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 67,
+     "wr": 0.4925,
+     "pf": 2.8523,
+     "exp_R": 0.9498,
+     "dd_pct_at_rung": 0.9
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "FAIL",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 7,
+     "eq_vs_price_corr_last60": -0.06292949717757067
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  },
+  {
+   "cell": "ZOenv_midhi-V10-000225",
+   "track": "TZ",
+   "symbol": "SPXUSD",
+   "tf": "m15",
+   "n_cell": 58,
+   "off": {
+    "n": 58,
+    "wr": 0.5172,
+    "pf": 3.0234,
+    "exp_R": 1.0239,
+    "dd_pct_at_rung": 1.67
+   },
+   "on": {
+    "F1_decay_retire": {
+     "n": 58,
+     "wr": 0.5172,
+     "pf": 3.0234,
+     "exp_R": 1.0239,
+     "dd_pct_at_rung": 1.67
+    },
+    "F2_sweep_veto": {
+     "n": 56,
+     "wr": 0.5179,
+     "pf": 3.0293,
+     "exp_R": 1.0261,
+     "dd_pct_at_rung": 1.56
+    },
+    "F3_spoof_prev": null,
+    "F3_thin": null,
+    "F4_regime_shift": {
+     "n": 58,
+     "wr": 0.5172,
+     "pf": 3.0234,
+     "exp_R": 1.0239,
+     "dd_pct_at_rung": 1.67
+    }
+   },
+   "verdicts": {
+    "F1_decay_retire": "FAIL",
+    "F2_sweep_veto": "PASS",
+    "F3_spoof_prev": "NOT_EVALUABLE_NO_VOLUME",
+    "F3_thin": "NOT_EVALUABLE_NO_VOLUME",
+    "F4_regime_shift": "FAIL"
+   },
+   "monitor": {
+    "F1_crowding_proxy": {
+     "max_entries_per_24h": 37,
+     "eq_vs_price_corr_last60": null
+    }
+   },
+   "disclosed": [
+    "no volume data -> F3_thin/F3_spoof_prev not evaluable (fail-open, R45)"
+   ]
+  }
+ ],
+ "runtime_s": 11.1,
+ "disclosures": [
+  "defenses evaluated as post-entry-filter vetoes on rows_oos (held-out)",
+  "F2_stop_offset NOT pnl-validated this cycle (stays OFF, disclosed)",
+  "volume-absent cells disclosed per defense",
+  "counters untouched; no orders; rc=7 LOCKED"
+ ]
+}

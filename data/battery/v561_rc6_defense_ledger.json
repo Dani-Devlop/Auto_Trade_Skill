@@ -1,0 +1,49 @@
+{
+ "schema": "v561-rc6-defense-ledger",
+ "generated_utc": "2026-12-28T08:13:25Z",
+ "prereg_sha16": "56f172633320f9dc",
+ "rule": "ENFORCED iff PASS on >= 2/3 of evaluated cells with n>=30 each; else MONITOR_ONLY (never blocks)",
+ "defenses": {
+  "F1_decay_retire": {
+   "evaluated": 19,
+   "passed_n30": 5,
+   "pass_fraction": 0.263,
+   "enforcement": "MONITOR_ONLY"
+  },
+  "F2_sweep_veto": {
+   "evaluated": 19,
+   "passed_n30": 8,
+   "pass_fraction": 0.421,
+   "enforcement": "MONITOR_ONLY"
+  },
+  "F3_spoof_prev": {
+   "evaluated": 0,
+   "passed_n30": 0,
+   "pass_fraction": 0.0,
+   "enforcement": "MONITOR_ONLY"
+  },
+  "F3_thin": {
+   "evaluated": 0,
+   "passed_n30": 0,
+   "pass_fraction": 0.0,
+   "enforcement": "MONITOR_ONLY"
+  },
+  "F4_regime_shift": {
+   "evaluated": 19,
+   "passed_n30": 0,
+   "pass_fraction": 0.0,
+   "enforcement": "MONITOR_ONLY"
+  }
+ },
+ "monitor_only_modules": {
+  "F1_crowding_proxy": "MONITOR_ONLY (no filter claim)",
+  "F6_divergence_alert": "MONITOR_ONLY (alert layer; synthetic pins)",
+  "F2_stop_offset": "OFF (design+pins only; full re-replay pnl proof pending; R222)"
+ },
+ "layer_invariants": {
+  "places_no_orders": true,
+  "stricter_only": true,
+  "r222_gated_enforcement": true,
+  "rc7_compatible": true
+ }
+}

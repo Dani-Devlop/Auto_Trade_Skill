@@ -1,0 +1,25 @@
+{
+  "schema": "v561-rc-sixf-prereg",
+  "phase": "6C-FULL (v56.1)",
+  "generated_utc": "2026-12-28T08:11:00Z",
+  "prereg_first": "frozen BEFORE any RC validation run (R13); sha16 asserted by the harness",
+  "scope": "RC six-F anti-trap defenses (R214 additive-only, R222 defense proof). Evaluation = ON vs OFF held-out replay filters on the 19 currently-bound forward-only cells (9 RB1-requalified Track DA + 10 Track TZ).",
+  "held_out": "rows_oos (engine OOS flag r[13]==1) of each bound base — post-split replay rows; no train rows touched",
+  "pre_declared_pass_rule_R222": "PASS(cell, defense) = exp_R_ON > 0 AND dd_pct_at_rung_ON < dd_pct_at_rung_OFF AND n_ON >= 30. ENFORCED iff PASS on >= 2/3 of evaluated cells (each n_ON >= 30); else MONITOR_ONLY (journaling only; never blocks). Any defense without this proof stays OFF — no exceptions, no bar lowering.",
+  "defenses": {
+    "F1_decay_retire": "rolling window of the cell's last W=50 replay trades (chronological); once rolling expectancy_R <= 0 the cell is RETIRED for the remainder of the horizon (no re-entry). ON = apply retirement.",
+    "F2_sweep_veto": "entry-bar sweep against direction: bar j takes out the prior L=12-bar extreme (low for long / high for short) by any amount AND closes back beyond the swept level (close > swept low for long side). Veto those entries.",
+    "F3_spoof_prev": "volume-spike-then-retrace in the 2 COMPLETED bars immediately before entry: vol z-score >= 3.0 vs trailing 200-bar mean/std AND that bar's close retrace >= 60% of its own range. Veto entries after such bars (spoof proxy; NO orderbook data — disclosed proxy).",
+    "F3_thin": "entry-bar volume percentile < 10% of trailing 200 bars => veto (liquidity floor). Metals/FX series carry NO volume (R45) => feature unavailable => NOT vetoed (fail-open by data availability, disclosed per cell).",
+    "F4_regime_shift": "v541_news_veto.regime_shift_veto(closes up to entry, slope_win=30, slope_thresh_atr=2.0) veto==True => skip entry (stricter-only, imported — not re-implemented)."
+  },
+  "monitor_only_modules": {
+    "F1_crowding_proxy": "entry-burst density (max entries per rolling 24h) + rolling 60-trade correlation of cell equity vs symbol close returns. NO trade filter; recorded for the decay ledger.",
+    "F6_divergence_alert": "live-vs-shadow expectancy and slippage divergence detector (two-sided threshold). Alert layer only; synthetic pins; never blocks by itself.",
+    "F2_stop_offset": "k*ATR offset from obvious cluster levels — DESIGN + STATIC PINS ONLY in cycle-1 (full re-replay pnl proof not yet run; per R222 it STAYS OFF until proven; disclosed)."
+  },
+  "cells": "9 requalified Track DA (TRACKDA-002/006/008/009/012/013/014/015/017) + 10 Track TZ survivors, verbatim from their specs",
+  "honesty": "no fabrication; small-n cells disclosed; volume-absent cells disclosed per defense; zero-improvement verdicts reported verbatim",
+  "rc7_compatible": true,
+  "no_orders": true
+}
