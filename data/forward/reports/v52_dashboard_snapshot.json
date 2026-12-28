@@ -1,29 +1,29 @@
 {
- "generated_utc": "2026-12-28T20:28:25Z",
+ "generated_utc": "2026-12-28T08:52:45Z",
  "counters": {
   "forward_start_utc": "2026-12-12T16:53:54Z",
-  "research_trades": 29,
+  "research_trades": 117,
   "forward_demo_trades": 0,
   "historical_replays_total_all_phases": 8125655,
   "forward_and_historical_never_summed": true
  },
  "composition_cells": 381,
- "trades_forward_sum": 55,
+ "trades_forward_sum": 101,
  "per_track_trades": {
-  "track_ak_cells_forward": 28,
-  "track_a_cells_forward": 12,
-  "track_ao_cells_forward": 8,
-  "track_aj_cells_forward": 7,
-  "track_e_cells_forward": 0,
-  "track_f_cells_forward": 0,
-  "track_g_cells_forward": 0,
-  "track_k_cells_forward": 0,
-  "track_h34_cells_forward": 0,
+  "track_a_cells_forward": 26,
+  "track_f_cells_forward": 16,
+  "track_k_cells_forward": 16,
+  "track_e_cells_forward": 15,
+  "track_g_cells_forward": 13,
+  "track_h34_cells_forward": 9,
+  "track_aj_cells_forward": 3,
+  "track_ao_cells_forward": 2,
+  "track_p_cells_forward": 1,
   "track_l2_cells_forward": 0,
   "track_m_cells_forward": 0,
   "track_n_cells_forward": 0,
-  "track_p_cells_forward": 0,
-  "track_r_cells_forward": 0
+  "track_r_cells_forward": 0,
+  "track_z_cells_forward": 0
  },
  "suite": {
   "passed": 851,
