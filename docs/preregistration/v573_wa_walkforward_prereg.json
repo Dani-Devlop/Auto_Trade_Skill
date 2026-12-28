@@ -1,0 +1,212 @@
+{
+ "schema": "v57.3-wa-walkforward-prereg",
+ "phase": "4C-FULL-MASSIVE+WF (v57.3)",
+ "generated_utc": "2026-12-28T23:59:00Z",
+ "rule": "R224 MASSIVE WALK-FORWARD + WA0..WA7",
+ "committed_before_run": true,
+ "mission_stale_carry_disclosure": "mission text SA1/SA2 says 'AT 12 cells / AU 12 cells'; repo actuals are AT 2 / AU 1 (sha-pinned specs listed); repo actuals govern (v58 VH4 precedent), no state rollback R10/R13; SA0/SA1/SA2 are therefore VERIFICATION of already-bound tracks, not new binds",
+ "cells": {
+  "tracks": [
+   {
+    "track": "AJ",
+    "spec": "trackaj_cells_v471.json",
+    "spec_sha16": "25876d975839b407",
+    "predicate": "v471_families.fam_cond"
+   },
+   {
+    "track": "AK",
+    "spec": "trackak_cells_v48.json",
+    "spec_sha16": "b44ee00f9d619f2e",
+    "predicate": "v48_families_k.fam_cond"
+   },
+   {
+    "track": "AO",
+    "spec": "trackao_cells_v49.json",
+    "spec_sha16": "9a2171488842fd5b",
+    "predicate": "v49_families_m.fam_cond"
+   },
+   {
+    "track": "AQ",
+    "spec": "trackaq_cells_v49.json",
+    "spec_sha16": "a196cc8b38f78f2a",
+    "predicate": "inline ts-derived (executor 2123 verbatim)"
+   },
+   {
+    "track": "AD",
+    "spec": "trackad_cells_v49.json",
+    "spec_sha16": "df66400fd5c96e27",
+    "predicate": "v49_regime_nc state_age_cache+keep"
+   },
+   {
+    "track": "AS",
+    "spec": "trackas_cells_v51.json",
+    "spec_sha16": "c8939121535e2e80",
+    "predicate": "v51_families_q.fam_cond"
+   },
+   {
+    "track": "AT",
+    "spec": "trackat_cells_v51.json",
+    "spec_sha16": "e9ce7255136a4c21",
+    "predicate": "v51_regime_rvol.vol_state"
+   },
+   {
+    "track": "AU",
+    "spec": "trackau_cells_v51.json",
+    "spec_sha16": "2ecb5b40d776eafe",
+    "predicate": "meta_label_lr_v51 pinned weights"
+   },
+   {
+    "track": "BE1",
+    "spec": "trackbe1_cells_v53_2.json",
+    "spec_sha16": "a29a8c8393da89fa",
+    "predicate": "v51_families_q.fam_cond"
+   }
+  ],
+  "counts_declared": {
+   "AJ": 9,
+   "AK": 29,
+   "AO": 19,
+   "AQ": 1,
+   "AD": 2,
+   "AS": 18,
+   "AT": 2,
+   "AU": 1,
+   "BE1": 3
+  },
+  "total_declared": 84,
+  "composition_note": "executor 394 scenarios incl W37/V46/Y59/AA/AB/AC/AG/TY/Z/CS/DA/DB/GC etc; WA grid = the 9 R224-named bound tracks ONLY (84 cells), disclosed"
+ },
+ "symbols": {
+  "fx15": [
+   "EURUSD",
+   "GBPUSD",
+   "USDJPY",
+   "AUDUSD",
+   "USDCAD",
+   "NZDUSD",
+   "USDCHF",
+   "EURJPY",
+   "GBPJPY",
+   "EURGBP",
+   "AUDJPY",
+   "CADJPY",
+   "NZDJPY",
+   "CHFJPY",
+   "AUDCAD"
+  ],
+  "fx_local_full_tf": 13,
+  "fx_d1_only": [
+   "NZDJPY",
+   "AUDCAD"
+  ],
+  "crypto50": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "ADAUSDT",
+   "DOTUSDT",
+   "LINKUSDT",
+   "XRPUSDT",
+   "SOLUSDT",
+   "AVAXUSDT",
+   "MATICUSDT",
+   "ATOMUSDT",
+   "UNIUSDT",
+   "LTCUSDT",
+   "ETCUSDT",
+   "FILUSDT",
+   "ALGOUSDT",
+   "VETUSDT",
+   "TRXUSDT",
+   "NEOUSDT",
+   "ICPUSDT",
+   "AAVEUSDT",
+   "SUSHIUSDT",
+   "COMPUSDT",
+   "SNXUSDT",
+   "YFIUSDT",
+   "CRVUSDT",
+   "1INCHUSDT",
+   "ENJUSDT",
+   "CHZUSDT",
+   "THETAUSDT",
+   "XTZUSDT",
+   "EGLTHUSDT",
+   "SANDUSDT",
+   "MANAUSDT",
+   "AXSUSDT",
+   "GALAUSDT",
+   "IMRUSDT",
+   "ROSEUSDT",
+   "NEARUSDT",
+   "FTMUSDT",
+   "HBARUSDT",
+   "ICXUSDT",
+   "ZILUSDT",
+   "QTUMUSDT",
+   "OMGUSDT",
+   "BATUSDT",
+   "ZRXUSDT",
+   "KNCUSDT",
+   "RENUSDT",
+   "LRCUSDT"
+  ],
+  "crypto_invalid_tickers_expected": [
+   "EGLTHUSDT",
+   "IMRUSDT"
+  ],
+  "crypto_granularity": [
+   "d1_full",
+   "h1_full"
+  ],
+  "metals": [
+   "XAUUSD",
+   "XAGUSD"
+  ],
+  "indices": "best-effort Yahoo d1 proxies as available (VA precedent); count disclosed",
+  "missing_series_semantics": "cell x symbol missing base-tf or context series => computability FAIL, disclosed verbatim (VB precedent); never fabricated"
+ },
+ "engine": "engine-exact: registry scenario retarget (symbol swap ONLY; primitive/params/exit_family/session/regime/bias verbatim); vb.load_series+indicators+d1_bias_map+primitive+apply_masks+replay_fast+gate_filter+trades_to_rows; vb.CostEngine campaign costs incl crypto funding; entry-side filter = the sha-pinned shared predicate module per track (parity by construction)",
+ "walkforward": {
+  "anchored_roll": true,
+  "train_frac": 0.4,
+  "test_frac": 0.2,
+  "step_frac": 0.2,
+  "max_folds": 8,
+  "embargo_base_tf_bars": 24,
+  "purge": "only trades with ENTRY ts inside [test_start, test_end) count as OOS test trades; trades opened before test_start excluded (carry-over purge); train-window metrics diagnostic-only (cells FROZEN: no refit, no selection, no parameter search)",
+  "no_lookahead_proofs": [
+   "fold boundaries strictly increasing ts",
+   "truncation-parity regression: test-window trade set identical when all series truncated at test_end",
+   "embargo gap assert train_end+embargo<=test_start"
+  ]
+ },
+ "test_units": {
+  "bar_test": "one OOS evaluation of the cell decision surface over one test-window bar (unit mapped to R224 'tests')",
+  "fold_test": "one (cell, symbol, fold) test-window evaluation; disclosed separately",
+  "targets": {
+   "fx_bar_tests_total": 15000000,
+   "crypto_bar_tests_total": 250000000,
+   "fx_bar_per_pair": 1000000,
+   "crypto_bar_per_coin": 5000000
+  },
+  "honesty": "ACHIEVED counts disclosed verbatim vs targets (R224/WA6); never fake; shortfall disclosed, not hidden"
+ },
+ "gates_frozen": {
+  "expectancy": "exp_R > 0 (pooled test-window net R)",
+  "pf": "pf > 1.5",
+  "dd": "dd_pct_at_rung < 15",
+  "wr": "wr > 0.5",
+  "sharpe": "sharpe_pt = mean(net_r)/std(net_r) > 1.0 (per-trade unit, prereg-pinned BEFORE run)",
+  "bh_fdr": "alpha 0.05 across the FULL (cell x symbol) grid; p_t = g1.pvalue_t on pooled test net_r",
+  "note": "R224 gate set VERBATIM (5 gates); NO n>=30 added at WF-verdict level (no bar change); forward per-cell n>=30 verdict gates R142/R145 UNCHANGED at any future live cross; thin-n passers flagged n<30 and disclosed"
+ },
+ "binding": "BH survivors => INERT forward-only staging track VWA (VB2 v58 precedent): spec json sha-pinned + counters note + executor registration pattern; staging != promotion (R25); promotion still forward-gated (R142/R145 live n>=30 verdict UNCHANGED); demo/live owner-gated; kill armed; counters monotonic; never summed with historical 8,125,655",
+ "budget": {
+  "wall_clock_cap_min": 60,
+  "time_box_disclosed": true,
+  "compute": "sandbox CPU; vectorized predicates; engine rows cached per (base,symbol)"
+ },
+ "hard_rules": "no bar lowering; no fabrication; rc=7 LOCKED; no scheduled tasks R97; NO ROTATE; secrets never committed",
+ "prereg_sha_note": "sha16 of THIS file asserted by the runner BEFORE any evaluation"
+}
