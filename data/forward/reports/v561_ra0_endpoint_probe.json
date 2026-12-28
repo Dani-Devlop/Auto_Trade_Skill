@@ -1,0 +1,30 @@
+{
+  "tool": "v561_ra0_endpoint_probe",
+  "utc": "2026-12-28T07:51:03Z",
+  "endpoint": {
+    "ssh": "yamabiko.proxy.rlwy.net:57900",
+    "vnc": "turntable.proxy.rlwy.net:31442",
+    "note": "stored .newendpoint/.sshpw 600; never committed/printed"
+  },
+  "timeline_verbatim": [
+    "07:33-07:35Z TCP connect OK on 57900; SSH banner EMPTY (x1)",
+    "07:37:43Z..07:40:19Z six retries x30s: SSH banner EMPTY every time; VNC banner 'RFB 003.008' every time",
+    "07:41:30Z VNC capture 1: slim login greeter (X stack healthy, 1920x1080 bpp=32)",
+    "07:45:47Z Ctrl+Alt+F2: no VT switch (screen unchanged; no getty text console)",
+    "07:46:5xZ slim login root via keyboard OK -> X session: winecfg first-run dialog present (metatrader/wine first-run), NO terminal window, NO WM, pointer events rejected by x11vnc (v54.3 finding reconfirmed)",
+    "07:48-07:49Z Enter key cannot reach dialog (no focused window); keyboard-only shell rescue IMPOSSIBLE (same conclusion as v54.3, re-documented)"
+  ],
+  "diagnosis": "SSHD NOT LISTENING post-owner-restart (proxy TCP accepts then closes with empty banner = backend port 22 dark; VNC/X stack healthy). Signature matches I-54.7 boot-fragility loop: sshd unsupervised + no OOM protection + boot memory storm (X/wine init) kills sshd; sshd never respawns outside supervisord. Device is UP; supervisord children (dbus/slim/x11vnc) alive.",
+  "health": "UNVERIFIABLE_SSH_DARK (honest; no fabricated metrics)",
+  "single_owner_unblock_action": "Railway console/Shell one line (idempotent, no secrets): wget -qO /tmp/r561.sh https://raw.githubusercontent.com/Dani-Devlop/Auto_Trade_Skill/main/scripts/v561_rescue_device.sh && sh /tmp/r561.sh  \u2014 then SSH returns and RA1..RA6 run autonomously. Owner may instead do Railway Restart-only repeatedly until a boot window where sshd survives; rescue script is the permanent fix (R219 sshd-first).",
+  "queued_chain_ready": [
+    "sshd supervise (OOM-protected, stopasgroup)",
+    "thrifty deps py3-zmq apk (no gcc)",
+    "MT5 LFS sha-verify + ATS_Bridge compile",
+    "DR-reseed counters EXACT",
+    "supervise stack + news_veto",
+    "push-gate heal",
+    "accrual resume"
+  ],
+  "sandbox_side_continues": "RB..RL proceed without device; device missions fire immediately on SSH return."
+}
