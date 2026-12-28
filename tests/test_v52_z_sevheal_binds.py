@@ -308,7 +308,7 @@ def test_zb_executor_import_pins():
     assert ex.TRACK_AS_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
     assert ex.TRACK_AT_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
     assert ex.TRACK_AU_FORWARD_START_UTC == "2026-12-24T11:05:24Z"
-    assert len(ex._V52_DERIVE_M15_IDS) == 79  # MOVED 39->59 v54.1 ZC2 owner word BIND ALL SURVIVORS: AS 18 + AT 2 + AU 1 + CS 18 + BE1 3 + DA 17 (pins 2026-12-24T17:50:21Z verbatim executor.log '358 scenarios')
+    assert len(ex._V52_DERIVE_M15_IDS) == 89  # MOVED 79->89 owner words RE-QUALIFY + BIND 10 (v56.1 RB3: Track TZ 10 forward-only staged v54.3 TE1 mined completed-bar added to the m15 derive set; sandbox-side cycle-1; lesson-26 UNBOUND; device activation PENDING) # MOVED 39->59 v54.1 ZC2 owner word BIND ALL SURVIVORS: AS 18 + AT 2 + AU 1 + CS 18 + BE1 3 + DA 17 (pins 2026-12-24T17:50:21Z verbatim executor.log '358 scenarios')
     assert len(ex._TRACK_AU_W) == 7  # [w1..w6, bias]
     # AU feature-order parity: spec features vs runner order
     spec = (ROOT / "data/preregistration/trackau_cells_v51.json").read_text()

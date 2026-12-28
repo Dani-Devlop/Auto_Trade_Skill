@@ -1,0 +1,35 @@
+{
+ "interpreter": "/usr/bin/python3",
+ "python_version": "3.8.15",
+ "numpy_version": "1.19.5",
+ "canonical_python": "3.8.15 1.19.5",
+ "heartbeat_age_s": 0,
+ "executor_rc": 0,
+ "collector_rc": 0,
+ "fs_degraded": false,
+ "counters": {
+  "fwd": 0,
+  "res": 95,
+  "hist": 8125655
+ },
+ "m1_files_today": 18,
+ "gaps_today": 2147,
+ "cells_seen_in_tail": 41,
+ "track_e_ready_in_counters": true,
+ "broker_m1_max_age_s": 24,
+ "disk_free_gb": 19.16,
+ "checked_utc": "2026-12-18T10:24:24Z",
+ "anomalies": [
+  "R36 ledger pending (backfill): V10-017853(n=11),V10-024378(n=5)"
+ ],
+ "summary": "SELFCHECK 2026-12-18T10:24:24Z | hb=0 m1=18 gaps=2147 cells_tail=41 brokerAge=24 disk=19.16GB | anomalies=0",
+ "v39": {
+  "coverage_gaps": 0,
+  "ledger_pending_r36": [
+   "V10-017853(n=11)",
+   "V10-024378(n=5)"
+  ],
+  "path_strays": [],
+  "cot_panel_clean": true
+ }
+}

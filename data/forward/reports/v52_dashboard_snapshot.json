@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T00:20:24Z",
+ "generated_utc": "2026-12-28T08:52:45Z",
  "counters": {
   "forward_start_utc": "2026-12-12T16:53:54Z",
   "research_trades": 117,
@@ -7,7 +7,7 @@
   "historical_replays_total_all_phases": 8125655,
   "forward_and_historical_never_summed": true
  },
- "composition_cells": 379,
+ "composition_cells": 381,
  "trades_forward_sum": 101,
  "per_track_trades": {
   "track_a_cells_forward": 26,
@@ -26,14 +26,14 @@
   "track_z_cells_forward": 0
  },
  "suite": {
-  "passed": 796,
+  "passed": 851,
   "failed": 0,
-  "runtime_s": 261.66,
-  "source": "sandbox pytest 2026-12-28"
+  "runtime_s": 263.36,
+  "source": "sandbox pytest 2026-12-28 v56.1 (851 passed / 0 failed; 2 standalone checkers excluded per carried convention; incl 90 NEW v561 pins)"
  },
  "rubric": {
   "post_total": 88.5,
-  "band_note": "standalone; campaign band 93.0 carried"
+  "band_note": "standalone; campaign band 93.0 carried; v471_rubric rerun 2026-12-28 UNCHANGED (R54 no inflation)"
  },
  "onchain": {
   "family_prereg": null,

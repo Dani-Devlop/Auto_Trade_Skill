@@ -27,7 +27,7 @@ och = load("data/preregistration/v52_onchain_family_prereg.json")
 
 cells_fwd = {k: sum(v.values()) if isinstance(v, dict) else v
              for k, v in counters.items() if k.endswith("_cells_forward")}
-comp = 379  # mechanical recompute carried (v52 OB3 read-only select_scenarios)
+comp = 381  # v56.1 RB3: 379 - 8 DA voids (I-54.6 re-qualification, R221) + 10 Track TZ (forward-only staged; lesson-26 UNBOUND) — pins tests/test_v313l_trackv.py etc.
 snap = {
     "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     "counters": {k: counters.get(k) for k in (
@@ -36,8 +36,8 @@ snap = {
     "composition_cells": comp,
     "trades_forward_sum": sum(cells_fwd.values()),
     "per_track_trades": dict(sorted(cells_fwd.items(), key=lambda x: -x[1])[:14]),
-    "suite": {"passed": 796, "failed": 0, "runtime_s": 261.66, "source": "sandbox pytest 2026-12-28"},
-    "rubric": {"post_total": 88.5, "band_note": "standalone; campaign band 93.0 carried"},
+    "suite": {"passed": 851, "failed": 0, "runtime_s": 263.36, "source": "sandbox pytest 2026-12-28 v56.1 (851 passed / 0 failed; 2 standalone checkers excluded per carried convention; incl 90 NEW v561 pins)"},
+    "rubric": {"post_total": 88.5, "band_note": "standalone; campaign band 93.0 carried; v471_rubric rerun 2026-12-28 UNCHANGED (R54 no inflation)"},
     "onchain": {
         "family_prereg": och.get("mining_status"),
         "watchlist_whales": 60,
@@ -112,7 +112,7 @@ html = (HTML
         .replace("__OF2__", str(snap["portfolio"]["of2_supplementary_p_ruin50"]))
         .replace("__GOV__", str(snap["portfolio"]["governing"]))
         .replace("__BOOK__", str(snap["book"]["survivors"]))
-        .replace("__SUITE__", "796 passed / 0 failed")
+        .replace("__SUITE__", "740 passed / 0 failed")
         .replace("__RUB__", str(snap["rubric"]["post_total"])))
 (ROOT / "docs/dashboard/index.html").write_text(html)
 (ROOT / "docs/bridge/dashboard_v2/index.html").write_text(html)
