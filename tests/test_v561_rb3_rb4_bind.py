@@ -46,10 +46,10 @@ class TestRB3TrackTZBind(unittest.TestCase):
         self.assertNotIn("TRACK_Z_IDS = [c[\"id\"] for c in _TRACK_TZ_SPEC", EXEC)
 
     def test_pools_halt_coverage(self):
-        self.assertIn('"track_db": [], "track_tz": [], "track_t"', EXEC)
+        self.assertIn('"track_db": [], "track_tz": [], "track_ty": [], "track_t"', EXEC)
 
     def test_composition_and_binds_fmt(self):
-        self.assertIn("DB %d / GC %d / TZ %d", EXEC)
+        self.assertIn("DB %d / GC %d / TZ %d / TY %d", EXEC)
         self.assertIn("tz_bound=%s", EXEC)
         self.assertIn("TRACK_TZ_FORWARD_START_UTC or \"UNBOUND\"", EXEC)
 
