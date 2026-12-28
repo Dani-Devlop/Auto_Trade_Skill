@@ -1,6 +1,6 @@
 {
  "schema": "v33-IB2-risk-v4",
- "generated_utc": "2026-12-20T12:32:14Z",
+ "generated_utc": "2026-12-28T20:26:05Z",
  "prereg": "docs/preregistration/v33_risk_prereg_ib2.json",
  "prereg_sha16": "bb51581e94ba4cc8",
  "universe": {
@@ -9582,17 +9582,113 @@
   }
  },
  "forward": {
+  "TRACKAJ-001": {
+   "n": 1,
+   "ann_sharpe": null,
+   "ann_sortino": null,
+   "calmar": -1629.443,
+   "max_dd_pct": 0.0614,
+   "exp_R": -0.061371,
+   "var95": 0.061371,
+   "cvar95": 0.061371,
+   "var99": 0.061371,
+   "cvar99": 0.061371,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKAJ-003": {
+   "n": 1,
+   "ann_sharpe": null,
+   "ann_sortino": null,
+   "calmar": -1629.443,
+   "max_dd_pct": 0.0614,
+   "exp_R": -0.061371,
+   "var95": 0.061371,
+   "cvar95": 0.061371,
+   "var99": 0.061371,
+   "cvar99": 0.061371,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKAJ-004": {
+   "n": 1,
+   "ann_sharpe": null,
+   "ann_sortino": null,
+   "calmar": -1629.443,
+   "max_dd_pct": 0.0614,
+   "exp_R": -0.061371,
+   "var95": 0.061371,
+   "cvar95": 0.061371,
+   "var99": 0.061371,
+   "cvar99": 0.061371,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKAK-011": {
+   "n": 1,
+   "ann_sharpe": null,
+   "ann_sortino": null,
+   "calmar": -507.1162,
+   "max_dd_pct": 0.1972,
+   "exp_R": -0.197193,
+   "var95": 0.197193,
+   "cvar95": 0.197193,
+   "var99": 0.197193,
+   "cvar99": 0.197193,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKF-001-EWMAC-EURJPY": {
+   "n": 7,
+   "ann_sharpe": -16004.467,
+   "ann_sortino": -16004.467,
+   "calmar": -13.7863,
+   "max_dd_pct": 7.2536,
+   "exp_R": -1.069967,
+   "var95": 1.073968,
+   "cvar95": 1.074853,
+   "var99": 1.074676,
+   "cvar99": 1.074853,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKF-002-PEF-AUDJPY": {
+   "n": 3,
+   "ann_sharpe": 6.7856,
+   "ann_sortino": null,
+   "calmar": 425.5339,
+   "max_dd_pct": 0.4761,
+   "exp_R": 0.610142,
+   "var95": 0.350093,
+   "cvar95": 0.476148,
+   "var99": 0.450937,
+   "cvar99": 0.476148,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
   "TRACKF-003-PEF-CHFJPY": {
-   "n": 2,
-   "ann_sharpe": -43.5424,
-   "ann_sortino": -43.5424,
-   "calmar": -34.5306,
-   "max_dd_pct": 2.896,
-   "exp_R": -1.457196,
-   "var95": 1.935329,
-   "cvar95": 1.988454,
-   "var99": 1.977829,
-   "cvar99": 1.988454,
+   "n": 4,
+   "ann_sharpe": -3.8589,
+   "ann_sortino": null,
+   "calmar": -33.3504,
+   "max_dd_pct": 1.0315,
+   "exp_R": -0.171637,
+   "var95": 0.87204,
+   "cvar95": 1.031477,
+   "var99": 0.99959,
+   "cvar99": 1.031477,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
@@ -9600,63 +9696,135 @@
   },
   "TRACKF-005-PEF-USDJPY": {
    "n": 2,
-   "ann_sharpe": -7.8661,
+   "ann_sharpe": -2.0625,
    "ann_sortino": null,
-   "calmar": -116.1502,
-   "max_dd_pct": 0.8356,
-   "exp_R": -0.276862,
-   "var95": 0.779722,
-   "cvar95": 0.835596,
-   "var99": 0.824421,
-   "cvar99": 0.835596,
+   "calmar": -81.8034,
+   "max_dd_pct": 0.9123,
+   "exp_R": -0.104903,
+   "var95": 0.831571,
+   "cvar95": 0.912312,
+   "var99": 0.896164,
+   "cvar99": 0.912312,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKG-001-ML-XAUUSD": {
+   "n": 8,
+   "ann_sharpe": 5.0549,
+   "ann_sortino": 6.8023,
+   "calmar": 133.7582,
+   "max_dd_pct": 2.5158,
+   "exp_R": 0.331609,
+   "var95": 1.368605,
+   "cvar95": 1.816636,
+   "var99": 1.72703,
+   "cvar99": 1.816636,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
   "TRACKG-002-ML-XAGUSD": {
-   "n": 1,
-   "ann_sharpe": null,
-   "ann_sortino": null,
-   "calmar": null,
-   "max_dd_pct": 0.0,
-   "exp_R": 1.998954,
-   "var95": -1.998954,
-   "cvar95": -1.998954,
-   "var99": -1.998954,
-   "cvar99": -1.998954,
+   "n": 5,
+   "ann_sharpe": 4.0047,
+   "ann_sortino": 4.7855,
+   "calmar": 207.6028,
+   "max_dd_pct": 3.3951,
+   "exp_R": 0.592483,
+   "var95": 2.537916,
+   "cvar95": 3.09497,
+   "var99": 2.983559,
+   "cvar99": 3.09497,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
   "TRACKH34-001-REGDIV-XAGUSD": {
-   "n": 2,
-   "ann_sharpe": -40.2582,
-   "ann_sortino": -40.2582,
-   "calmar": -19.9504,
-   "max_dd_pct": 5.0124,
-   "exp_R": -2.533319,
-   "var95": 3.432358,
-   "cvar95": 3.532252,
-   "var99": 3.512273,
-   "cvar99": 3.532252,
+   "n": 9,
+   "ann_sharpe": 1.7407,
+   "ann_sortino": 4.1748,
+   "calmar": 20.9731,
+   "max_dd_pct": 5.2921,
+   "exp_R": 0.128988,
+   "var95": 1.795378,
+   "cvar95": 1.907482,
+   "var99": 1.885061,
+   "cvar99": 1.907482,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
   "TRACKK-001-ML-SHORT-XAUUSD": {
+   "n": 68,
+   "ann_sharpe": 32.5646,
+   "ann_sortino": 87.59,
+   "calmar": 45.216,
+   "max_dd_pct": 22.116,
+   "exp_R": 1.46685,
+   "var95": 2.263861,
+   "cvar95": 2.928303,
+   "var99": 3.307868,
+   "cvar99": 4.098134,
+   "cvar99_ci95": [
+    5.3238,
+    8.7674
+   ],
+   "small_n_flag": false,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKK-002-ML-XAUUSD": {
+   "n": 15,
+   "ann_sharpe": 5.8757,
+   "ann_sortino": 9.658,
+   "calmar": 120.092,
+   "max_dd_pct": 8.327,
+   "exp_R": 0.613971,
+   "var95": 3.712854,
+   "cvar95": 3.924931,
+   "var99": 3.882515,
+   "cvar99": 3.924931,
+   "cvar99_ci95": [
+    4.1488,
+    4.5142
+   ],
+   "small_n_flag": false,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "TRACKP-001-LL2-XAUUSD": {
    "n": 1,
    "ann_sharpe": null,
    "ann_sortino": null,
-   "calmar": -85.7066,
-   "max_dd_pct": 1.1668,
-   "exp_R": -1.166772,
-   "var95": 1.166772,
-   "cvar95": 1.166772,
-   "var99": 1.166772,
-   "cvar99": 1.166772,
+   "calmar": -23.4962,
+   "max_dd_pct": 4.256,
+   "exp_R": -4.255998,
+   "var95": 4.255998,
+   "cvar95": 4.255998,
+   "var99": 4.255998,
+   "cvar99": 4.255998,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "V10-002209": {
+   "n": 1,
+   "ann_sharpe": null,
+   "ann_sortino": null,
+   "calmar": -49.6733,
+   "max_dd_pct": 2.0132,
+   "exp_R": -2.013153,
+   "var95": 2.013153,
+   "cvar95": 2.013153,
+   "var99": 2.013153,
+   "cvar99": 2.013153,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
@@ -9664,34 +9832,106 @@
   },
   "V10-017311": {
    "n": 4,
-   "ann_sharpe": 12.5784,
+   "ann_sharpe": 14.2714,
    "ann_sortino": null,
    "calmar": 3132.4676,
    "max_dd_pct": 0.3192,
-   "exp_R": 1.053423,
-   "var95": 0.262436,
+   "exp_R": 1.970193,
+   "var95": 0.016054,
    "cvar95": 0.319237,
-   "var99": 0.307877,
+   "var99": 0.258601,
    "cvar99": 0.319237,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
+  "V10-017320": {
+   "n": 1,
+   "ann_sharpe": null,
+   "ann_sortino": null,
+   "calmar": null,
+   "max_dd_pct": 0.0,
+   "exp_R": 1.163478,
+   "var95": -1.163478,
+   "cvar95": -1.163478,
+   "var99": -1.163478,
+   "cvar99": -1.163478,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
   "V10-017853": {
-   "n": 14,
-   "ann_sharpe": -12.3914,
-   "ann_sortino": -17.0059,
-   "calmar": -3.5402,
+   "n": 21,
+   "ann_sharpe": -2.2407,
+   "ann_sortino": -3.0714,
+   "calmar": -3.4517,
    "max_dd_pct": 28.2467,
-   "exp_R": -1.614954,
-   "var95": 7.443959,
-   "cvar95": 8.027973,
-   "var99": 7.91117,
+   "exp_R": -0.361015,
+   "var95": 7.129489,
+   "cvar95": 7.578731,
+   "var99": 7.848277,
    "cvar99": 8.027973,
    "cvar99_ci95": [
-    2.1968,
-    4.309
+    2.7782,
+    7.3043
+   ],
+   "small_n_flag": false,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "V10-017900": {
+   "n": 3,
+   "ann_sharpe": 37.1181,
+   "ann_sortino": null,
+   "calmar": null,
+   "max_dd_pct": 0.0,
+   "exp_R": 1.172347,
+   "var95": -0.714982,
+   "cvar95": -0.68693,
+   "var99": -0.692541,
+   "cvar99": -0.68693,
+   "small_n_flag": true,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "V10-019282": {
+   "n": 11,
+   "ann_sharpe": 10.1264,
+   "ann_sortino": 27.4781,
+   "calmar": 178.1414,
+   "max_dd_pct": 5.6135,
+   "exp_R": 0.709096,
+   "var95": 1.964048,
+   "cvar95": 2.226419,
+   "var99": 2.173945,
+   "cvar99": 2.226419,
+   "cvar99_ci95": [
+    0.1349,
+    2.4932
+   ],
+   "small_n_flag": false,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "V10-019283": {
+   "n": 11,
+   "ann_sharpe": 10.1264,
+   "ann_sortino": 27.4781,
+   "calmar": 178.1414,
+   "max_dd_pct": 5.6135,
+   "exp_R": 0.709096,
+   "var95": 1.964048,
+   "cvar95": 2.226419,
+   "var99": 2.173945,
+   "cvar99": 2.226419,
+   "cvar99_ci95": [
+    0.1349,
+    2.4932
    ],
    "small_n_flag": false,
    "S_regime_shift": {
@@ -9699,18 +9939,18 @@
    }
   },
   "V10-019296": {
-   "n": 51,
-   "ann_sharpe": -23.166,
-   "ann_sortino": -42.0306,
-   "calmar": -2.0708,
-   "max_dd_pct": 48.2906,
-   "exp_R": -1.163804,
-   "var95": 6.322418,
-   "cvar95": 7.060457,
-   "var99": 7.420254,
+   "n": 35,
+   "ann_sharpe": 2.3033,
+   "ann_sortino": 3.7255,
+   "calmar": 29.2243,
+   "max_dd_pct": 34.2181,
+   "exp_R": 0.127098,
+   "var95": 5.869232,
+   "cvar95": 7.420254,
+   "var99": 7.496733,
    "cvar99": 7.659252,
    "cvar99_ci95": [
-    2.1987,
+    4.6908,
     9.2149
    ],
    "small_n_flag": false,
@@ -9718,18 +9958,62 @@
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
+  "V10-019305": {
+   "n": 10,
+   "ann_sharpe": 6.9196,
+   "ann_sortino": 16.8711,
+   "calmar": 183.0786,
+   "max_dd_pct": 5.4621,
+   "exp_R": 0.501002,
+   "var95": 1.990285,
+   "cvar95": 2.226419,
+   "var99": 2.179192,
+   "cvar99": 2.226419,
+   "cvar99_ci95": [
+    0.158,
+    2.4936
+   ],
+   "small_n_flag": false,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "V10-019306": {
+   "n": 10,
+   "ann_sharpe": 6.9196,
+   "ann_sortino": 16.8711,
+   "calmar": 183.0786,
+   "max_dd_pct": 5.4621,
+   "exp_R": 0.501002,
+   "var95": 1.990285,
+   "cvar95": 2.226419,
+   "var99": 2.179192,
+   "cvar99": 2.226419,
+   "cvar99_ci95": [
+    1.2575,
+    2.4936
+   ],
+   "small_n_flag": false,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
   "V10-019311": {
-   "n": 9,
-   "ann_sharpe": -8.4953,
-   "ann_sortino": -15.4392,
-   "calmar": -29.6754,
-   "max_dd_pct": 3.0776,
-   "exp_R": -0.243572,
-   "var95": 1.265029,
+   "n": 14,
+   "ann_sharpe": 3.3528,
+   "ann_sortino": 8.4717,
+   "calmar": 55.9875,
+   "max_dd_pct": 4.1304,
+   "exp_R": 0.17766,
+   "var95": 1.243226,
    "cvar95": 1.299912,
-   "var99": 1.292936,
+   "var99": 1.288575,
    "cvar99": 1.299912,
-   "small_n_flag": true,
+   "cvar99_ci95": [
+    0.5967,
+    2.9133
+   ],
+   "small_n_flag": false,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
@@ -9755,63 +10039,75 @@
    }
   },
   "V10-022771": {
-   "n": 6,
-   "ann_sharpe": -32.5064,
-   "ann_sortino": -38.8182,
-   "calmar": -5.151,
-   "max_dd_pct": 19.4136,
-   "exp_R": -3.418005,
-   "var95": 7.32002,
-   "cvar95": 8.329168,
-   "var99": 8.127338,
-   "cvar99": 8.329168,
-   "small_n_flag": true,
+   "n": 10,
+   "ann_sharpe": -11.3472,
+   "ann_sortino": -23.7608,
+   "calmar": -3.8057,
+   "max_dd_pct": 26.2754,
+   "exp_R": -2.276575,
+   "var95": 6.369131,
+   "cvar95": 7.259659,
+   "var99": 7.081554,
+   "cvar99": 7.259659,
+   "cvar99_ci95": [
+    3.2889,
+    3.2995
+   ],
+   "small_n_flag": false,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
   "V10-022775": {
-   "n": 9,
-   "ann_sharpe": 17.4546,
-   "ann_sortino": 72.9678,
-   "calmar": 169.9034,
-   "max_dd_pct": 5.8857,
-   "exp_R": 2.408069,
-   "var95": 3.111374,
-   "cvar95": 3.615146,
-   "var99": 3.514392,
-   "cvar99": 3.615146,
-   "small_n_flag": true,
+   "n": 19,
+   "ann_sharpe": 21.8935,
+   "ann_sortino": 112.3993,
+   "calmar": 209.997,
+   "max_dd_pct": 4.762,
+   "exp_R": 2.420928,
+   "var95": 1.190281,
+   "cvar95": 1.709349,
+   "var99": 1.605535,
+   "cvar99": 1.709349,
+   "cvar99_ci95": [
+    3.8406,
+    8.1671
+   ],
+   "small_n_flag": false,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
   "V10-022785": {
-   "n": 2,
-   "ann_sharpe": 23.4322,
-   "ann_sortino": null,
-   "calmar": null,
-   "max_dd_pct": 0.0,
-   "exp_R": 2.646308,
-   "var95": -1.032801,
-   "cvar95": -0.853522,
-   "var99": -0.889378,
-   "cvar99": -0.853522,
-   "small_n_flag": true,
+   "n": 14,
+   "ann_sharpe": -2.8704,
+   "ann_sortino": -4.3654,
+   "calmar": -5.4022,
+   "max_dd_pct": 18.2694,
+   "exp_R": -0.449291,
+   "var95": 5.577624,
+   "cvar95": 7.549929,
+   "var99": 7.155468,
+   "cvar99": 7.549929,
+   "cvar99_ci95": [
+    1.1472,
+    8.8529
+   ],
+   "small_n_flag": false,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
   "V10-022790": {
-   "n": 1,
-   "ann_sharpe": null,
+   "n": 2,
+   "ann_sharpe": 4.0319,
    "ann_sortino": null,
-   "calmar": -148.84,
+   "calmar": 379.2835,
    "max_dd_pct": 0.6719,
-   "exp_R": -0.671862,
-   "var95": 0.671862,
+   "exp_R": 0.878888,
+   "var95": 0.516787,
    "cvar95": 0.671862,
-   "var99": 0.671862,
+   "var99": 0.640847,
    "cvar99": 0.671862,
    "small_n_flag": true,
    "S_regime_shift": {
@@ -9819,32 +10115,52 @@
    }
   },
   "V10-022791": {
-   "n": 3,
-   "ann_sharpe": -5.0232,
-   "ann_sortino": -7.8192,
-   "calmar": -74.2329,
-   "max_dd_pct": 1.3471,
-   "exp_R": -0.213766,
-   "var95": 1.240807,
-   "cvar95": 1.347111,
-   "var99": 1.32585,
-   "cvar99": 1.347111,
+   "n": 10,
+   "ann_sharpe": 16.3293,
+   "ann_sortino": 66.5812,
+   "calmar": 742.8284,
+   "max_dd_pct": 1.3462,
+   "exp_R": 2.647411,
+   "var95": 0.868216,
+   "cvar95": 1.346206,
+   "var99": 1.250608,
+   "cvar99": 1.346206,
+   "cvar99_ci95": [
+    3.4731,
+    9.8747
+   ],
+   "small_n_flag": false,
+   "S_regime_shift": {
+    "note": "forward spans short - regime join not applied (IE4 guard carried)"
+   }
+  },
+  "V10-023912": {
+   "n": 2,
+   "ann_sharpe": -11642.6516,
+   "ann_sortino": -11642.6516,
+   "calmar": -49.1609,
+   "max_dd_pct": 2.0341,
+   "exp_R": -1.022294,
+   "var95": 1.023549,
+   "cvar95": 1.023688,
+   "var99": 1.02366,
+   "cvar99": 1.023688,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
    }
   },
   "V10-024378": {
-   "n": 5,
-   "ann_sharpe": -302.9975,
-   "ann_sortino": -302.9975,
-   "calmar": -28.6718,
-   "max_dd_pct": 3.4877,
-   "exp_R": -0.707462,
-   "var95": 0.808391,
-   "cvar95": 0.820497,
-   "var99": 0.818076,
-   "cvar99": 0.820497,
+   "n": 8,
+   "ann_sharpe": -45.3883,
+   "ann_sortino": -45.3883,
+   "calmar": -13.9412,
+   "max_dd_pct": 7.0213,
+   "exp_R": -0.905355,
+   "var95": 1.03316,
+   "cvar95": 1.033909,
+   "var99": 1.033759,
+   "cvar99": 1.033909,
    "small_n_flag": true,
    "S_regime_shift": {
     "note": "forward spans short - regime join not applied (IE4 guard carried)"
