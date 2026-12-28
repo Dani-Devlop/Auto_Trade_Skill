@@ -1,5 +1,5 @@
 # ATS RESEARCH PLAYBOOK — validated lessons, honest zero, viable set, risk plan
-(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v20)
+(v32.1 P6 deliverable; owner-readable; every number traces to a committed artifact; playbook v21 — v58 addendum section 29)
 
 ## 1. What this project is
 
@@ -747,3 +747,26 @@ Version-gap reconciliation disclosed (same pattern as v29-v31): session-level v5
 - **I-55.4 live chaos drill beats tabletop:** killing the executor child mid-session and watching supervisor restart it with pinned binds, intact counters, no orphans, no OOM proved the recovery chain better than any assertion. LESSON: schedule one live child-kill drill per cycle (process loop, R97-safe) while the owner is not mid-deployment.
 - **I-55.5 fresh-clone env-fails are a disclosure class, not regressions:** the suite shows 839 passed / 20 failed on a fresh clone because historical series files are not committed (stateful sandbox had them); baseline diff (pristine HEAD vs patched) is the ONLY honest way to attribute failures. LESSON: always run the pristine-HEAD baseline before claiming zero regressions; publish both numbers.
 - **I-55.6 prereg-first ordering is provable via git:** RE1 prereg sha16 83072f599e4db882 was frozen BEFORE the mining run and the bind re-used the same sha asserts at executor spec load. LESSON: sha-pin the prereg and assert it wherever the survivors are consumed (staging file + executor + tests).
+
+## 29. v58 addendum (cycle-1, 2026-12-28) — playbook v20 -> v21
+
+- Comprehensive backtest ALL pairs (R214): 888 cells = 12 registry-native families x 74
+  symbols (26 FX + 30 crypto + 4 metals + 14 indices), d1, frozen tuple VERBATIM.
+  61 pre-BH cell passes, 27 BH survivors — all ENGINE-UNVALIDATED (d1 replay gap-fill
+  semantics never validated; registry has zero d1 scenarios). Pooled promotion bar:
+  0/12 families PASS. Lesson: d1 findings are untrusted until a gap-adjusted replay
+  prereg exists; occurrence floors (n>=50) dominate daily-bar failures (KEEP BAR).
+- Massive mining N=10000 (R215): 10 NEW F-series predicates x 4 ks x 250 zero-overlap
+  bases => 23 gate-passers => **5 BH-FDR survivors** (first FDR-level survivors of the
+  campaign: FFvollevel_midlo + FHskew_neg on NSXUSD m30; FDupfrac_midlo + FHskew_flatneg
+  + FIacc_hot on USDJPY m15 atr_trail_trend D1BIAS bases). Staged INERT + FORWARD-ONLY.
+  Lesson: FDR-level survivors emerge at N=10000 with engine-VALIDATED tfs; concentration
+  (2 bases) disclosed; target >=100 NOT met (5), verbatim.
+- Accrual economics: measured 15.14/day across 9 near cells; MT5/wine exit 2026-12-28
+  18:28 device-local PAUSED accrual (near-cell counters 0 post-crash); ETAs frozen,
+  day-for-day slip. Lesson: device-plane health is the accrual bottleneck, not code.
+- Portfolio/risk: p_ruin 0.9061 refuse stands; stress 2x-adverse ruin 1.0; exp_R
+  -0.0334 net-negative guard — capital LOCKED unchanged.
+- Carry adjudication: v58 carry numbers (rubric 92.9 / tests 692/0 / composition 338 /
+  audit 116 / fwd=21 / K-002 n=17 / H34 n=11) are STALE vs repo actuals (88.5 / 859+/0 /
+  394 counters-tracks / seq149 / fwd=9 / n=21 / n=9) — repo actuals govern, verbatim.
