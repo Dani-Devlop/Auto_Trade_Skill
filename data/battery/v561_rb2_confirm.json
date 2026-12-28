@@ -1,0 +1,69 @@
+{
+ "schema": "v561-rb2-mining-confirm",
+ "generated_utc": "2026-12-28T08:06:03Z",
+ "phase": "6C-FULL (v56.1)",
+ "runner": "scripts/v543_te1_mine_z1.py (prereg sha16 asserted pre-run: f2e6a11951cc48cb)",
+ "run": {
+  "n_declared": 5120,
+  "gate_passers": 75,
+  "bh_survivors": 10
+ },
+ "confirm": {
+  "survivors_identical_on_base_tag_k": true,
+  "id_convention_note": "runner ids carry a cosmetic double 'V10-V10-' prefix (id='Z%s%s-V10-%s'%%(t[1],k,sid) with sid already V10-prefixed); staging ids are normalized \u2014 comparison on (base, tag, k) is exact",
+  "staging_spec_sha16": "77a25d0aa0a1e7a5"
+ },
+ "survivors_verbatim": [
+  [
+   "V10-000116",
+   "ZB",
+   "body_up_big"
+  ],
+  [
+   "V10-000116",
+   "ZE",
+   "run_2_3"
+  ],
+  [
+   "V10-000116",
+   "ZH",
+   "ovl_wide"
+  ],
+  [
+   "V10-000116",
+   "ZO",
+   "env_midhi"
+  ],
+  [
+   "V10-000135",
+   "ZO",
+   "env_hi"
+  ],
+  [
+   "V10-000136",
+   "ZO",
+   "env_hi"
+  ],
+  [
+   "V10-000142",
+   "ZE",
+   "run_2_3"
+  ],
+  [
+   "V10-000225",
+   "ZB",
+   "body_up"
+  ],
+  [
+   "V10-000225",
+   "ZO",
+   "env_midhi"
+  ],
+  [
+   "V10-001480",
+   "ZG",
+   "energy_hi"
+  ]
+ ],
+ "verdict": "RB2 CONFIRMED: mining completed-bar re-run deterministic; the 10 staged forward-only survivors are exactly reproduced (honest, no selection drift)"
+}

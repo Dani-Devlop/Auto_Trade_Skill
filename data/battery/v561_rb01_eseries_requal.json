@@ -1,0 +1,539 @@
+{
+ "schema": "v561-rb01-eseries-requal",
+ "generated_utc": "2026-12-28T07:57:28Z",
+ "phase": "6C-FULL (v56.1)",
+ "spec": "data/preregistration/trackda_cells_v54.json (sha16 3b4d889ea0322884)",
+ "modules": {
+  "orig_flawed": "v54_families_e.py (sha16 3b4d889ea0322884)",
+  "corrected": "v561_families_e_completed.py (sha16 7b48f1d579f9c877)",
+  "canonical": "v561_completed_bar.py"
+ },
+ "gates": "VERBATIM frozen tuple (50/1.5/1.2/15/1.5/0.05/0.05/1234)",
+ "method": "per-bound-cell re-qualification under R221 (no BH re-selection; fixed bound set), forming-violation audit for d1-reading tags",
+ "counts": {
+  "REQUALIFIED_COMPLETED_BAR": 9,
+  "VOID_I546_FORMING_BAR": 8,
+  "GATE_FAIL_BOTH": 0
+ },
+ "cells": [
+  {
+   "id": "TRACKDA-001",
+   "mine_id": "EEJprs_dn-V10-V10-000201",
+   "base": "V10-000201",
+   "symbol": "CHFJPY",
+   "tf": "m30",
+   "tag": "EJ",
+   "k": "prs_dn",
+   "orig_filt": {
+    "n": 156,
+    "wr": 0.5256,
+    "pf": 3.0453,
+    "exp_R": 1.0346,
+    "dd_pct_at_rung": 2.63
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 89,
+    "wr": 0.2247,
+    "pf": 0.7949,
+    "exp_R": -0.1697,
+    "dd_pct_at_rung": 3.56
+   },
+   "corr_fails": [
+    "filt.pf<1.5",
+    "filt.pf<1.2*base",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "shuffle>=filt",
+    "p_t>0.05"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 156,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-002",
+   "mine_id": "EEJprs_up-V10-V10-000203",
+   "base": "V10-000203",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "tag": "EJ",
+   "k": "prs_up",
+   "orig_filt": {
+    "n": 50,
+    "wr": 0.6,
+    "pf": 4.143,
+    "exp_R": 1.336,
+    "dd_pct_at_rung": 0.64
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 103,
+    "wr": 0.4951,
+    "pf": 2.7192,
+    "exp_R": 0.9194,
+    "dd_pct_at_rung": 1.57
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 50,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-003",
+   "mine_id": "EENnet5_dn-V10-V10-000364",
+   "base": "V10-000364",
+   "symbol": "USDCHF",
+   "tf": "m15",
+   "tag": "EN",
+   "k": "net5_dn",
+   "orig_filt": {
+    "n": 116,
+    "wr": 0.5431,
+    "pf": 3.4213,
+    "exp_R": 0.915,
+    "dd_pct_at_rung": 1.01
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 46,
+    "wr": 0.3913,
+    "pf": 3.0368,
+    "exp_R": 1.0739,
+    "dd_pct_at_rung": 1.96
+   },
+   "corr_fails": [
+    "filt.n<50"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 116,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-004",
+   "mine_id": "EEFd1_up3-V10-V10-000344",
+   "base": "V10-000344",
+   "symbol": "NSXUSD",
+   "tf": "h1",
+   "tag": "EF",
+   "k": "d1_up3",
+   "orig_filt": {
+    "n": 86,
+    "wr": 0.6512,
+    "pf": 3.1979,
+    "exp_R": 0.6271,
+    "dd_pct_at_rung": 0.82
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 90,
+    "wr": 0.3556,
+    "pf": 0.9288,
+    "exp_R": -0.0402,
+    "dd_pct_at_rung": 2.22
+   },
+   "corr_fails": [
+    "filt.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 86,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-005",
+   "mine_id": "EEFd1_up3-V10-V10-000345",
+   "base": "V10-000345",
+   "symbol": "NSXUSD",
+   "tf": "h1",
+   "tag": "EF",
+   "k": "d1_up3",
+   "orig_filt": {
+    "n": 86,
+    "wr": 0.6512,
+    "pf": 3.1979,
+    "exp_R": 0.6271,
+    "dd_pct_at_rung": 0.82
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 90,
+    "wr": 0.3556,
+    "pf": 0.9288,
+    "exp_R": -0.0402,
+    "dd_pct_at_rung": 2.22
+   },
+   "corr_fails": [
+    "filt.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 86,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-006",
+   "mine_id": "EECd10_near-V10-V10-000356",
+   "base": "V10-000356",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "tag": "EC",
+   "k": "d10_near",
+   "orig_filt": {
+    "n": 94,
+    "wr": 0.617,
+    "pf": 3.3724,
+    "exp_R": 0.582,
+    "dd_pct_at_rung": 0.93
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 77,
+    "wr": 0.5714,
+    "pf": 2.1384,
+    "exp_R": 0.3795,
+    "dd_pct_at_rung": 1.17
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 94,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-007",
+   "mine_id": "EECd10_ext-V10-V10-000180",
+   "base": "V10-000180",
+   "symbol": "AUDJPY",
+   "tf": "m15",
+   "tag": "EC",
+   "k": "d10_ext",
+   "orig_filt": {
+    "n": 73,
+    "wr": 0.5205,
+    "pf": 2.8657,
+    "exp_R": 0.9786,
+    "dd_pct_at_rung": 1.7
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 21,
+    "wr": 0.8095,
+    "pf": 11.2489,
+    "exp_R": 2.1448,
+    "dd_pct_at_rung": 0.12
+   },
+   "corr_fails": [
+    "filt.n<50"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 73,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-008",
+   "mine_id": "EEKzdev_mid-V10-V10-000203",
+   "base": "V10-000203",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "tag": "EK",
+   "k": "zdev_mid",
+   "orig_filt": {
+    "n": 296,
+    "wr": 0.3851,
+    "pf": 1.729,
+    "exp_R": 0.4761,
+    "dd_pct_at_rung": 5.8
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 296,
+    "wr": 0.3851,
+    "pf": 1.729,
+    "exp_R": 0.4761,
+    "dd_pct_at_rung": 5.8
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": null,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-009",
+   "mine_id": "EEIe20_2dn-V10-V10-000305",
+   "base": "V10-000305",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "tag": "EI",
+   "k": "e20_2dn",
+   "orig_filt": {
+    "n": 172,
+    "wr": 0.5058,
+    "pf": 2.3253,
+    "exp_R": 0.4921,
+    "dd_pct_at_rung": 1.42
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 172,
+    "wr": 0.5058,
+    "pf": 2.3253,
+    "exp_R": 0.4921,
+    "dd_pct_at_rung": 1.42
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": null,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-010",
+   "mine_id": "EEFd1_dn3-V10-V10-000203",
+   "base": "V10-000203",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "tag": "EF",
+   "k": "d1_dn3",
+   "orig_filt": {
+    "n": 173,
+    "wr": 0.4162,
+    "pf": 1.9573,
+    "exp_R": 0.5959,
+    "dd_pct_at_rung": 3.53
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 137,
+    "wr": 0.3577,
+    "pf": 1.5254,
+    "exp_R": 0.3601,
+    "dd_pct_at_rung": 4.08
+   },
+   "corr_fails": [
+    "filt.pf<1.2*base",
+    "cost2x.pf<1.5"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 173,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-011",
+   "mine_id": "EENnet5_dn-V10-V10-000180",
+   "base": "V10-000180",
+   "symbol": "AUDJPY",
+   "tf": "m15",
+   "tag": "EN",
+   "k": "net5_dn",
+   "orig_filt": {
+    "n": 202,
+    "wr": 0.4158,
+    "pf": 1.8525,
+    "exp_R": 0.5504,
+    "dd_pct_at_rung": 3.21
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 91,
+    "wr": 0.2967,
+    "pf": 1.1074,
+    "exp_R": 0.0834,
+    "dd_pct_at_rung": 3.29
+   },
+   "corr_fails": [
+    "filt.pf<1.5",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "p_t>0.05"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 202,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-012",
+   "mine_id": "EECd10_mid-V10-V10-000203",
+   "base": "V10-000203",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "tag": "EC",
+   "k": "d10_mid",
+   "orig_filt": {
+    "n": 83,
+    "wr": 0.4819,
+    "pf": 2.5805,
+    "exp_R": 0.8667,
+    "dd_pct_at_rung": 1.34
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 113,
+    "wr": 0.531,
+    "pf": 3.1344,
+    "exp_R": 1.0613,
+    "dd_pct_at_rung": 1.26
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 83,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-013",
+   "mine_id": "EECd10_near-V10-V10-000357",
+   "base": "V10-000357",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "tag": "EC",
+   "k": "d10_near",
+   "orig_filt": {
+    "n": 86,
+    "wr": 0.6047,
+    "pf": 2.8151,
+    "exp_R": 0.4593,
+    "dd_pct_at_rung": 0.93
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 72,
+    "wr": 0.5694,
+    "pf": 2.0168,
+    "exp_R": 0.3331,
+    "dd_pct_at_rung": 1.17
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 86,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-014",
+   "mine_id": "EEBhh_hi-V10-V10-000311",
+   "base": "V10-000311",
+   "symbol": "CADJPY",
+   "tf": "m15",
+   "tag": "EB",
+   "k": "hh_hi",
+   "orig_filt": {
+    "n": 50,
+    "wr": 0.58,
+    "pf": 4.8032,
+    "exp_R": 1.2827,
+    "dd_pct_at_rung": 1.09
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 50,
+    "wr": 0.58,
+    "pf": 4.8032,
+    "exp_R": 1.2827,
+    "dd_pct_at_rung": 1.09
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": null,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-015",
+   "mine_id": "EEEh4rng_ext-V10-V10-000305",
+   "base": "V10-000305",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "tag": "EE",
+   "k": "h4rng_ext",
+   "orig_filt": {
+    "n": 120,
+    "wr": 0.5417,
+    "pf": 2.6762,
+    "exp_R": 0.5794,
+    "dd_pct_at_rung": 2.13
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 120,
+    "wr": 0.5417,
+    "pf": 2.6762,
+    "exp_R": 0.5794,
+    "dd_pct_at_rung": 2.13
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": null,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  },
+  {
+   "id": "TRACKDA-016",
+   "mine_id": "EECd10_ext-V10-V10-000364",
+   "base": "V10-000364",
+   "symbol": "USDCHF",
+   "tf": "m15",
+   "tag": "EC",
+   "k": "d10_ext",
+   "orig_filt": {
+    "n": 67,
+    "wr": 0.5373,
+    "pf": 3.8368,
+    "exp_R": 1.1252,
+    "dd_pct_at_rung": 1.78
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 26,
+    "wr": 0.2692,
+    "pf": 0.7234,
+    "exp_R": -0.1808,
+    "dd_pct_at_rung": 1.46
+   },
+   "corr_fails": [
+    "filt.n<50",
+    "filt.pf<1.5",
+    "filt.pf<1.2*base",
+    "cost2x.pf<1.5",
+    "cost2x.expR<=0",
+    "shuffle>=filt",
+    "p_t>0.05"
+   ],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": 67,
+   "verdict": "VOID_I546_FORMING_BAR"
+  },
+  {
+   "id": "TRACKDA-017",
+   "mine_id": "EEOwick_dn-V10-V10-000203",
+   "base": "V10-000203",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "tag": "EO",
+   "k": "wick_dn",
+   "orig_filt": {
+    "n": 127,
+    "wr": 0.4252,
+    "pf": 2.0418,
+    "exp_R": 0.6364,
+    "dd_pct_at_rung": 1.57
+   },
+   "orig_fails": [],
+   "corr_filt": {
+    "n": 127,
+    "wr": 0.4252,
+    "pf": 2.0418,
+    "exp_R": 0.6364,
+    "dd_pct_at_rung": 1.57
+   },
+   "corr_fails": [],
+   "orig_vs_spec_parity": true,
+   "forming_violations_under_flawed": null,
+   "verdict": "REQUALIFIED_COMPLETED_BAR"
+  }
+ ],
+ "runtime_s": 4.6,
+ "disclosures": [
+  "R221: no bind/reliance of any survivor until completed-bar re-qualification passes; voided cells retire/freeze verbatim",
+  "forward accrual unaffected (live reads carry no future info)",
+  "5 non-d1 tags (EB/EE/EI/EK/EO) expected unchanged: corrected legs == original legs (no d1 read)"
+ ]
+}

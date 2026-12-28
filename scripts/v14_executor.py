@@ -573,6 +573,8 @@ _TRACK_AO_IDS_SET = set(TRACK_AO_IDS)
 import v51_families_q as ffq  # noqa: E402 (v52 ZB0: AS shared predicates)
 import v54_families_e as fe54  # noqa: E402 (v54.1 ZC2: DA E-series predicates, sha16 3b4d889ea0322884)
 import v54_families_l as fl54  # noqa: E402 (v54.1 ZD2: DB L-series predicates, sha16 66b3dce6d02102e6)
+import v543_families_z as fz543  # noqa: E402 (v56.1 RB3: TZ Z-series predicates, sha16 eabb3db61a62c224; completed-bar d1 semantics)
+import v561_families_e_completed as fec  # noqa: E402 (v56.1 RB4: DA keep switches to the RB0 corrected copy — re-qualification semantics; predicates identical except completed-bar d1)
 import v47c_families_book as fbGC  # noqa: E402 (v47c R166(4): GC BOOK-BASED strategies, sha16 084f632db207ff8f)
 prim.PRIMITIVES.setdefault("p_book_bke_div5", fbGC.p_book_bke_div5)  # v47c GC: book primitive (device-parity, amendment_5)
 import v51_regime_rvol as rvol  # noqa: E402 (v52 ZB1: AT shared state)
@@ -735,9 +737,47 @@ TRACK_DB_FWD_START = (calendar.timegm(time.strptime(TRACK_DB_FORWARD_START_UTC, 
                       if TRACK_DB_FORWARD_START_UTC else None)
 _TRACK_DB_IDS_SET = set(TRACK_DB_IDS)
 
+# =========================================================================
+# v56.1 RB3 BIND TZ (owner word BIND 10 honest forward-only; R221/R142/R158):
+# the 10 v54.3 TE1 Z-series BH-FDR survivors (N=5120 = 80 NEW zero-overlap
+# bases x 16 ZA..ZP tags x 4ks; prereg v2 sha16 f2e6a11951cc48cb frozen
+# BEFORE run; predicates v543_families_z sha16 eabb3db61a62c224 with the
+# CORRECTED completed-bar d1 semantics — mined post-I-54.6-fix, so NO
+# re-qualification needed (RB2 deterministic re-run 2026-12-28 reproduced
+# the identical 10 survivors; staging spec sha16 77a25d0aa0a1e7a5).
+# FORWARD-ACCRUAL-ONLY shadow (rc=7, no orders; demo/live owner-gated).
+# Namespace NOTE: 'track_z' was ALREADY TAKEN by the v40-era GS2 cells
+# (TRACKZ-001/002-GS2-XAUUSD/XAGUSD), so this track binds as TRACK TZ
+# (track_tz). UNBOUND (lesson-26): TRACK_TZ_FORWARD_START_UTC = None until
+# the first post-patch cycle is observed verbatim in device executor.log
+# (composition 381, tz_bound=UNBOUND), then pinned by the bind commit;
+# trades counted ONLY from that instant (R114); never retroactive.
+# Keeps reuse the Track AS feature cache (identical series needs); unknown
+# tag/k => fam_cond None => entry DROPPED (fail-closed).
+# =========================================================================
+_TRACK_TZ_SPEC_PATH = pathlib.Path(__file__).resolve().parents[1] / "data" / "preregistration" / "trackz_cells_v543.json"
+_TRACK_TZ_SPEC = json.loads(_TRACK_TZ_SPEC_PATH.read_text())
+assert _hashlib.sha256(_TRACK_TZ_SPEC_PATH.read_bytes()).hexdigest()[:16] == "77a25d0aa0a1e7a5", "Track TZ spec sha16 drift (fail-closed)"
+TRACK_TZ_IDS = [c["id"] for c in _TRACK_TZ_SPEC["survivors"]]
+TRACK_TZ_CELL_BY_ID = {c["id"]: {"sid": c["base"], "tag": c["tag"], "k": c["k"]}
+                       for c in _TRACK_TZ_SPEC["survivors"]}
+TRACK_TZ_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle observed verbatim (lesson-26)
+TRACK_TZ_FWD_START = (calendar.timegm(time.strptime(TRACK_TZ_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
+                      if TRACK_TZ_FORWARD_START_UTC else None)
+_TRACK_TZ_IDS_SET = set(TRACK_TZ_IDS)
+# v56.1 RB1 E-series re-qualification (R221): 8/17 Track DA cells VOID —
+# I-54.6 forming-daily-bar lookahead polluted their selection AND their
+# corrected-bar legs fail the VERBATIM frozen gates (artifact
+# data/battery/v561_rb01_eseries_requal.json, module pair
+# v54_families_e 3b4d889ea0322884 vs v561_families_e_completed
+# 7b48f1d579f9c877). Retire/freeze verbatim; forward accrual counters
+# unaffected (track_da_trades_forward=0 at void time); 9/17 REQUALIFIED.
+TRACKDA_VOID_IDS = ["TRACKDA-001", "TRACKDA-003", "TRACKDA-004", "TRACKDA-005", "TRACKDA-007", "TRACKDA-010", "TRACKDA-011", "TRACKDA-016"]
+TRACKDA_VOID_UTC = "2026-12-28T07:57:28Z"  # v561_rb01 requal run completion
+
 _V52_DERIVE_M15_IDS = (set(TRACK_AS_IDS) | set(TRACK_AT_IDS) | set(TRACK_AU_IDS)
                        | set(TRACK_CS_IDS) | set(TRACK_BE1_IDS) | set(TRACK_DA_IDS)
-                       | set(TRACK_DB_IDS))  # v54.1 ZD2: DB m15 bases included (harmless: FX m15 uses direct m15 stores)
+                       | set(TRACK_DB_IDS) | set(TRACK_TZ_IDS))  # v54.1 ZD2 + v56.1 RB3: DB/TZ m15 bases included (harmless: FX m15 uses direct m15 stores)
 
 TRACK_AC_FORWARD_START_UTC = None  # UNBOUND until first post-patch cycle (lesson-26)
 TRACK_AC_FWD_START = (calendar.timegm(time.strptime(TRACK_AC_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ"))
@@ -2742,8 +2782,43 @@ def _track_da_keep(cell: dict, sym: str, ts: int, side: int):
     spec load). Reuses the Track AS feature cache (identical series needs).
     None = feature unavailable -> entry DROPPED (fail-closed, disclosed)."""
     h1, h4, d1, xau, xag, xau_d1, xag_d1 = _track_as_feature(sym)
-    return fe54.fam_cond(cell["tag"], cell["k"], ts, side, h1, h4, d1,
-                         xau, xag, xau_d1, xag_d1)
+    # v56.1 RB4 PARITY (R221): the 9 REQUALIFIED DA cells are bound with the
+    # SAME completed-bar semantics that re-qualified them (fe54 forming-bar
+    # replay semantics differ from the re-qualification basis; miner==executor
+    # requires the corrected module). fe54 itself stays frozen/unused.
+    return fec.fam_cond(cell["tag"], cell["k"], ts, side, h1, h4, d1,
+                        xau, xag, xau_d1, xag_d1)
+
+
+def _track_tz_keep(cell: dict, sym: str, ts: int, side: int):
+    """v56.1 RB3 FROZEN entry-side filter: v543_families_z.fam_cond
+    (Z-series ZA..ZP) — the IDENTICAL implementation the TE1 v2 miner ran
+    (parity by construction; module sha16 eabb3db61a62c224 asserted at spec
+    load; completed-bar d1 semantics). Reuses the Track AS feature cache
+    (identical series needs). None = feature unavailable -> entry DROPPED
+    (fail-closed, disclosed)."""
+    h1, h4, d1, xau, xag, xau_d1, xag_d1 = _track_as_feature(sym)
+    return fz543.fam_cond(cell["tag"], cell["k"], ts, side, h1, h4, d1,
+                          xau, xag, xau_d1, xag_d1)
+
+
+def _track_tz_scenarios() -> list[dict]:
+    """v56.1 RB3 BIND TZ: registry base scenario copied VERBATIM with ONLY
+    the id changed (CS/DA/DB precedent). Missing base = cell SKIPPED and
+    logged verbatim (no fabrication)."""
+    reg = {s["id"]: s for s in vb.load_registry()}
+    out = []
+    for cid in TRACK_TZ_IDS:
+        cell = TRACK_TZ_CELL_BY_ID[cid]
+        base = reg.get(cell["sid"])
+        if base is None:
+            log("TRACK TZ base %s MISSING from registry - cell %s skipped (verbatim)"
+                % (cell["sid"], cid))
+            continue
+        scen = dict(base)
+        scen["id"] = cid
+        out.append(scen)
+    return out
 
 
 def _track_da_scenarios() -> list[dict]:
@@ -2753,6 +2828,10 @@ def _track_da_scenarios() -> list[dict]:
     reg = {s["id"]: s for s in vb.load_registry()}
     out = []
     for cid in TRACK_DA_IDS:
+        if cid in TRACKDA_VOID_IDS:  # v56.1 RB1: VOID (I-54.6; R221) — retire/freeze
+            log("TRACK DA cell %s VOIDED by v56.1 RB1 re-qualification (I-54.6 forming-d1 lookahead; corrected legs failed frozen gates; R221) - skipped from composition (verbatim)"
+                % cid)
+            continue
         cell = TRACK_DA_CELL_BY_ID[cid]
         base = reg.get(cell["sid"])
         if base is None:
@@ -2977,7 +3056,7 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
                        "track_g": [], "track_k": [], "track_h34": [], "track_l2": [],
                        "track_m": [], "track_n": [], "track_p": [], "track_r": [],
                        "track_z": [], "track_w": [], "track_v": [], "track_x": [], "track_ag": [], "track_y": [], "track_t": [], "track_t2": [],
-                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": [], "track_ad": [], "track_aj": [], "track_ak": [], "track_ao": [], "track_aq": [], "track_as": [], "track_at": [], "track_au": [], "track_cs": [], "track_be1": [], "track_da": [], "track_db": []}
+                       "track_u2": [], "track_c": [], "track_aa": [], "track_ab": [], "track_ac": [], "track_ad": [], "track_aj": [], "track_ak": [], "track_ao": [], "track_aq": [], "track_as": [], "track_at": [], "track_au": [], "track_cs": [], "track_be1": [], "track_da": [], "track_db": [], "track_tz": []}
     reg = {s["id"]: s for s in vb.load_registry()}
     seen: set[str] = set()
     # v44 FA3 PRE-STAGED A-REJECT (owner words PRE-STAGE GATE EVENTS 2026-12-19,
@@ -3110,6 +3189,9 @@ def select_scenarios(trackb: dict) -> tuple[list[dict], dict]:
     for scen_db in _track_db_scenarios():  # v54.1 ZD2 BIND DB (own forward_start; own counters)
         if scen_db["id"] not in seen:
             scens.append(scen_db); meta["track_db"].append(scen_db["id"]); seen.add(scen_db["id"])
+    for scen_tz in _track_tz_scenarios():  # v56.1 RB3 BIND TZ (own forward_start; own counters)
+        if scen_tz["id"] not in seen:
+            scens.append(scen_tz); meta["track_tz"].append(scen_tz["id"]); seen.add(scen_tz["id"])
     for scen_gc in _track_gc_scenarios():  # v47c R166(4) BIND GC (own forward_start; own counters)
         if scen_gc["id"] not in seen:
             scens.append(scen_gc); meta["track_gc"] = meta.get("track_gc", []) + [scen_gc["id"]]
@@ -3293,8 +3375,8 @@ def main() -> int:
         ce.funding[sym] = ([r["t"] for r in d["series"]], [r["r"] for r in d["series"]])
 
     scens, meta = select_scenarios(trackb)
-    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / AJ %d / AK %d / AO %d / AQ %d / AS %d / AT %d / AU %d / CS %d / BE1 %d / DA %d / DB %d / GC %d / T %d / T2 %d / U2 %d / C %d), "
-        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, aj_bound=%s, ak_bound=%s, ao_bound=%s, aq_bound=%s, as_bound=%s, at_bound=%s, au_bound=%s, cs_bound=%s, be1_bound=%s, da_bound=%s, db_bound=%s, gc_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
+    log("v14 executor: %d scenarios (A %d / B %d / E %d / F %d / G %d / K %d / H34 %d / L2 %d / M %d / N %d / P %d / R %d / Z %d / W %d / V %d / X %d / AG %d / Y %d / AA %d / AB %d / AC %d / AD %d / AJ %d / AK %d / AO %d / AQ %d / AS %d / AT %d / AU %d / CS %d / BE1 %d / DA %d / DB %d / GC %d / TZ %d / T %d / T2 %d / U2 %d / C %d), "
+        "forward_start=%s, warmup=%d, f_bound=%s, g_bound=%s, k_bound=%s, h34_bound=%s, l2_bound=%s, m_bound=%s, n_bound=%s, p_bound=%s, r_bound=%s, z_bound=%s, w_bound=%s, v_bound=%s, x_bound=%s, ag_bound=%s, y_bound=%s, aa_bound=%s, ab_bound=%s, ac_bound=%s, ad_bound=%s, aj_bound=%s, ak_bound=%s, ao_bound=%s, aq_bound=%s, as_bound=%s, at_bound=%s, au_bound=%s, cs_bound=%s, be1_bound=%s, da_bound=%s, db_bound=%s, gc_bound=%s, tz_bound=%s, t_bound=%s, t2_bound=%s, u2_bound=%s"
         % (len(scens), len(meta["track_a"]), len(meta["track_b"]), len(meta["track_e"]),
            len(meta["track_f"]), len(meta["track_g"]), len(meta["track_k"]),
            len(meta["track_h34"]), len(meta["track_l2"]), len(meta["track_m"]),
@@ -3310,6 +3392,7 @@ def main() -> int:
            len(meta.get("track_cs", [])),
            len(meta.get("track_be1", [])), len(meta.get("track_da", [])),
            len(meta.get("track_db", [])), len(meta.get("track_gc", [])),
+           len(meta.get("track_tz", [])),
            len(meta.get("track_t", [])), len(meta.get("track_t2", [])), len(meta.get("track_u2", [])), len(meta["track_c"]),
            prereg["forward_start_utc"], warmup,
            TRACK_F_FORWARD_START_UTC or "UNBOUND", TRACK_G_FORWARD_START_UTC or "UNBOUND",
@@ -3336,6 +3419,7 @@ def main() -> int:
            TRACK_DA_FORWARD_START_UTC or "UNBOUND",
            TRACK_DB_FORWARD_START_UTC or "UNBOUND",
            TRACK_GC_FORWARD_START_UTC or "UNBOUND",
+           TRACK_TZ_FORWARD_START_UTC or "UNBOUND",
            TRACK_T_FORWARD_START_UTC or "UNBOUND", TRACK_T2_FORWARD_START_UTC or "UNBOUND",
            TRACK_U2_FORWARD_START_UTC or "UNBOUND"))
     def _v52_rotate_cells() -> None:
@@ -3387,7 +3471,7 @@ def main() -> int:
              "track_ag": [], "track_y": [], "track_aa": [], "track_ab": [],
              "track_ac": [], "track_ad": [], "track_aj": [], "track_ak": [],
              "track_ao": [], "track_aq": [], "track_as": [], "track_at": [],
-             "track_au": [], "track_cs": [], "track_be1": [], "track_da": [], "track_db": [], "track_t": [], "track_t2": [],
+             "track_au": [], "track_cs": [], "track_be1": [], "track_da": [], "track_db": [], "track_tz": [], "track_t": [], "track_t2": [],
              "track_u2": [], "track_c": []}  # track -> (sid, sym, A)
     pool_row = []  # (track, sid, sym, row)
     track_e_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track E ledger)
@@ -3418,6 +3502,7 @@ def main() -> int:
     track_be1_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track BE1 ledger, v54.1 ZC2)
     track_da_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track DA ledger, v54.1 ZC2)
     track_db_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track DB ledger, v54.1 ZD2)
+    track_tz_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track TZ ledger, v56.1 RB3)
     track_gc_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track GC ledger, v47c R166(4))
     track_as_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AS ledger, v52 ZB0)
     track_at_fwd: dict[str, int] = {}  # sid -> forward trades this cycle (Track AT ledger, v52 ZB1)
@@ -3949,6 +4034,25 @@ def main() -> int:
             trades = kept
             da_fwd_trades = len(trades)
             track_da_fwd[scen["id"]] = da_fwd_trades
+        tz_bound_row = None
+        if scen["id"] in _TRACK_TZ_IDS_SET:  # v56.1 RB3: bound Track TZ to OWN forward_start
+            if TRACK_TZ_FWD_START is None:
+                trades = []  # UNBOUND: nothing counts yet (lesson-26 mechanical bind)
+                tz_bound_row = False
+            else:
+                trades = [t for t in trades if t[0] >= TRACK_TZ_FWD_START]
+                tz_bound_row = True
+            tz_raw_fwd = len(trades)
+            cell_tz = TRACK_TZ_CELL_BY_ID[scen["id"]]
+            kept = []
+            for t in trades:
+                v = _track_tz_keep(cell_tz, scen["symbol"], t[0],
+                                   1 if t[1] == 1 else -1)
+                if bool(v) is True:
+                    kept.append(t)
+            trades = kept
+            tz_fwd_trades = len(trades)
+            track_tz_fwd[scen["id"]] = tz_fwd_trades
         cs_bound_row = None
         if scen["id"] in _TRACK_CS_IDS_SET:  # v53 AA0: bound Track CS to OWN forward_start
             if TRACK_CS_FWD_START is None:
@@ -4319,6 +4423,12 @@ def main() -> int:
                 m["track_db_forward_start_utc"] = TRACK_DB_FORWARD_START_UTC
                 m["trades_forward_since_bind"] = db_fwd_trades
                 m["trades_forward_raw_pre_filter"] = db_raw_fwd
+        if scen["id"] in TRACK_TZ_IDS:
+            m["track_tz_bound"] = tz_bound_row
+            if TRACK_TZ_FWD_START is not None:
+                m["track_tz_forward_start_utc"] = TRACK_TZ_FORWARD_START_UTC
+                m["trades_forward_since_bind"] = tz_fwd_trades
+                m["trades_forward_raw_pre_filter"] = tz_raw_fwd
         if scen["id"] in _TRACK_GC_IDS_SET:
             m["track_gc_bound"] = gc_bound_row
             if TRACK_GC_FWD_START is not None:
@@ -4460,7 +4570,8 @@ def main() -> int:
                      "track_cs" if scen["id"] in TRACK_CS_IDS else
                      "track_be1" if scen["id"] in TRACK_BE1_IDS else
                      "track_da" if scen["id"] in TRACK_DA_IDS else
-                     "track_db" if scen["id"] in TRACK_DB_IDS else "track_c")
+                     "track_db" if scen["id"] in TRACK_DB_IDS else
+                     "track_tz" if scen["id"] in TRACK_TZ_IDS else "track_c")
             pools[track].append((scen["id"], sym, A))
     cells_fh.close()
 
@@ -4777,6 +4888,22 @@ def main() -> int:
                             "with historical 8,125,655" % ("197827f47e00c040", "084f632db207ff8f"))
     out["track_db_trades_forward"] = int(sum(track_db_fwd.values()))
     out["track_db_cells_forward"] = dict(track_db_fwd)
+    out["track_tz_trades_forward"] = int(sum(track_tz_fwd.values()))
+    out["track_tz_cells_forward"] = dict(track_tz_fwd)
+    out["track_tz_note"] = ("Track TZ cells (v56.1 RB3 BIND 10 honest forward-only, owner word; R221/R142/R158): "
+                            "the 10 v54.3 TE1 Z-series BH-FDR survivors (N=5120, prereg v2 sha16 f2e6a11951cc48cb "
+                            "frozen BEFORE run; spec sha16 77a25d0aa0a1e7a5; predicates v543_families_z sha16 "
+                            "eabb3db61a62c224 with CORRECTED completed-bar d1 semantics; RB2 deterministic re-run "
+                            "2026-12-28 reproduced the identical 10). FORWARD-ACCRUAL-ONLY shadow (rc=7, no "
+                            "orders; demo/live owner-gated); promotion forward-gated R142/R145; UNBOUND until "
+                            "first post-patch cycle verbatim (lesson-26); never summed with historical 8,125,655")
+    out["track_da_requal_note"] = ("v56.1 RB1 E-series re-qualification (R221): 9/17 Track DA cells REQUALIFIED "
+                                   "under canonical completed-bar d1 semantics (v561_families_e_completed sha16 "
+                                   "7b48f1d579f9c877; canonical v561_completed_bar); 8/17 VOID "
+                                   "(TRACKDA-001/003/004/005/007/010/011/016) — I-54.6 forming-d1 lookahead; "
+                                   "corrected legs failed the VERBATIM frozen gates; retire/freeze verbatim; "
+                                   "artifact data/battery/v561_rb01_eseries_requal.json; forward counters "
+                                   "unaffected (track_da_trades_forward=0 at void time)")
     out["track_db_note"] = ("Track DB cells (v54.1 ZD2 BIND, R167 bind immediately + standing owner word "
                             "BIND ALL SURVIVORS, R158 accrual-only): 20 BH-FDR survivors of round-5 MASSIVE "
                             "MINING N=5504 (prereg sha16 86d46332f4ee452c w/ amendments 1+2 BEFORE run; spec "
