@@ -1,0 +1,116 @@
+{
+ "schema": "v561-re2-re6",
+ "prereg_sha16": "b22a7a2ad5cfe597",
+ "generated_utc": "2026-12-28T08:39:56Z",
+ "n_rows": 3091,
+ "RE2_regime": {
+  "cells_with_regime_split": 19,
+  "significant_after_BH": 9,
+  "survivor_cells": [
+   "TRACKDA-008",
+   "TRACKDA-013",
+   "ZGenergy_hi-V10-001480",
+   "ZErun_2_3-V10-000116",
+   "TRACKDA-006",
+   "TRACKDA-009",
+   "TRACKDA-015",
+   "ZBbody_up-V10-000225",
+   "ZOenv_midhi-V10-000225"
+  ],
+  "pooled_exp_by_tercile": null,
+  "note": "NO gate change; regime-conditional expectancy recorded only"
+ },
+ "RE2_season": {
+  "cells_evaluated": 19,
+  "significant_after_BH": 12,
+  "survivor_cells": [
+   "ZErun_2_3-V10-000116",
+   "ZHovl_wide-V10-000116",
+   "ZBbody_up_big-V10-000116",
+   "ZErun_2_3-V10-000142",
+   "ZOenv_midhi-V10-000116",
+   "ZGenergy_hi-V10-001480",
+   "TRACKDA-002",
+   "ZOenv_hi-V10-000135",
+   "ZOenv_hi-V10-000136",
+   "ZBbody_up-V10-000225",
+   "TRACKDA-012",
+   "TRACKDA-017"
+  ],
+  "event_note": "archived event calendar NOT claimable (disclosed in prereg); weekday proxy only"
+ },
+ "RE2_micro": {
+  "cells_evaluated": 19,
+  "significant_after_BH": 0,
+  "survivor_cells": [],
+  "honest_note": "5th consecutive micro study expected zero; disclosed verbatim"
+ },
+ "RE2_cross": {
+  "lead_lag_vs_XAUUSD_h1": {
+   "EURAUD": {
+    "lag_-1": -0.002962397877465348,
+    "lag_0": -0.006137962997413237,
+    "lag_1": -0.006744871419857245
+   }
+  },
+  "note": "descriptive only; no filter claim"
+ },
+ "RE3_meta": {
+  "folds": [
+   {
+    "fold": 1,
+    "n_te": 620,
+    "exp_all": 0.676962093230383,
+    "exp_meta": 0.8489703771818907
+   },
+   {
+    "fold": 2,
+    "n_te": 619,
+    "exp_all": 0.7952469918945161,
+    "exp_meta": 0.919367707567001
+   },
+   {
+    "fold": 3,
+    "n_te": 620,
+    "exp_all": 0.15535758228196958,
+    "exp_meta": 0.21383283021302898
+   },
+   {
+    "fold": 4,
+    "n_te": 619,
+    "exp_all": 0.8242104002240812,
+    "exp_meta": 0.9190674004254451
+   }
+  ],
+  "folds_better": 4,
+  "folds_total": 4,
+  "pooled_perm_p": 0.6015,
+  "verdict": "NOT_ENQUEUED",
+  "labels_note": "win/loss at replay horizon (triple-barrier simplified; disclosed)"
+ },
+ "RE4_confirmatory": {
+  "candidate": "TRACKDA-012",
+  "n": 113,
+  "exp_R": 1.0612688421463903,
+  "perm_p": 0.0,
+  "verdict": "CONFIRMED",
+  "scope_note": "confirmatory on REPLAY OOS (not fresh forward; disclosed)"
+ },
+ "RE5_ensemble": {
+  "constructed": false,
+  "verdict": "HONEST_ZERO",
+  "reason": "R148 validated-only: no forward-validated component exists (pass-set=0); ensemble refused"
+ },
+ "RE6_onchain": {
+  "store_files": [
+   "btc_balances.csv",
+   "eth_balances.csv",
+   "features_hourly.csv",
+   "hl_whale_series.csv",
+   "onchain_state.json",
+   "provenance_log.jsonl",
+   "watchlist.json"
+  ],
+  "note": "on-chain feature refresh runs on device (RF0 collector supervised); family mining requires crypto price series + fresh store \u2014 queued PENDING_DEVICE; confluence stricter-only fail-closed"
+ }
+}

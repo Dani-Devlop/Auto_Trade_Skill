@@ -1,0 +1,213 @@
+{
+ "schema": "tracky_cells_v561",
+ "phase": "6C-FULL (v56.1) RE1 MASSIVE RESEARCH staging (owner words MASSIVE RESEARCH N=5000+; R185/R167)",
+ "generated_utc": "2026-12-28T08:37:57Z",
+ "source_results": "data/battery/v561_re1_mining_runs.json",
+ "prereg": "docs/preregistration/v561_re1_mining_prereg_y1.json",
+ "prereg_sha16": "83072f599e4db882",
+ "predicates_module": "scripts/v561_families_y.py",
+ "predicates_module_sha16": "9aecea2d0d1b6309",
+ "n_declared": 5100,
+ "gate_passers": 54,
+ "n_survivors": 13,
+ "completed_bar_note": "Mined POST-I-54.6-fix with canonical completed-bar d1 semantics (v561_completed_bar); R221 re-qualification NOT required (no forming-bar reads exist); A/B pins carried.",
+ "binding_resolution": "v56.1 owner word MASSIVE RESEARCH + BIND after R221: these survivors register FORWARD-ONLY shadow (rc=7, no orders); executor wiring (Track TY namespace) queued PENDING_DEVICE with lesson-26 UNBOUND; demo/live owner-gated.",
+ "zero_overlap_note": "Y-series tokens YA..YP (YF taken) mechanically free: word-boundary grep corpus over scripts/+prereg = no hits; 85 NEW bases zero-overlap vs ALL prior preregs (mechanical scan excluded 2244)",
+ "survivors": [
+  {
+   "id": "YBbodypct_midhi-V10-V10-001559",
+   "base": "V10-001559",
+   "sym": "BCOUSD",
+   "tag": "YB",
+   "k": "bodypct_midhi",
+   "filt_oos": {
+    "n": 77,
+    "wr": 0.5844,
+    "pf": 3.002,
+    "exp_R": 0.9043,
+    "dd_pct_at_rung": 1.06
+   },
+   "p_t": 6e-06
+  },
+  {
+   "id": "YEac_pos-V10-V10-001559",
+   "base": "V10-001559",
+   "sym": "BCOUSD",
+   "tag": "YE",
+   "k": "ac_pos",
+   "filt_oos": {
+    "n": 108,
+    "wr": 0.5093,
+    "pf": 2.6126,
+    "exp_R": 0.8273,
+    "dd_pct_at_rung": 1.82
+   },
+   "p_t": 3e-06
+  },
+  {
+   "id": "YIer_strong-V10-V10-001559",
+   "base": "V10-001559",
+   "sym": "BCOUSD",
+   "tag": "YI",
+   "k": "er_strong",
+   "filt_oos": {
+    "n": 92,
+    "wr": 0.5435,
+    "pf": 2.9573,
+    "exp_R": 0.8609,
+    "dd_pct_at_rung": 1.31
+   },
+   "p_t": 2e-06
+  },
+  {
+   "id": "YLband_hi-V10-V10-001559",
+   "base": "V10-001559",
+   "sym": "BCOUSD",
+   "tag": "YL",
+   "k": "band_hi",
+   "filt_oos": {
+    "n": 51,
+    "wr": 0.5882,
+    "pf": 3.2279,
+    "exp_R": 1.011,
+    "dd_pct_at_rung": 1.11
+   },
+   "p_t": 5.7e-05
+  },
+  {
+   "id": "YNma_cross_up-V10-V10-001559",
+   "base": "V10-001559",
+   "sym": "BCOUSD",
+   "tag": "YN",
+   "k": "ma_cross_up",
+   "filt_oos": {
+    "n": 70,
+    "wr": 0.6286,
+    "pf": 3.7506,
+    "exp_R": 1.1285,
+    "dd_pct_at_rung": 0.86
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "YPwd_mid-V10-V10-001559",
+   "base": "V10-001559",
+   "sym": "BCOUSD",
+   "tag": "YP",
+   "k": "wd_mid",
+   "filt_oos": {
+    "n": 111,
+    "wr": 0.5135,
+    "pf": 2.4353,
+    "exp_R": 0.6978,
+    "dd_pct_at_rung": 2.22
+   },
+   "p_t": 1.7e-05
+  },
+  {
+   "id": "YAtpz_low-V10-V10-001566",
+   "base": "V10-001566",
+   "sym": "NZDUSD",
+   "tag": "YA",
+   "k": "tpz_low",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6346,
+    "pf": 3.3428,
+    "exp_R": 0.8449,
+    "dd_pct_at_rung": 0.64
+   },
+   "p_t": 8.5e-05
+  },
+  {
+   "id": "YBbodypct_midlo-V10-V10-001575",
+   "base": "V10-001575",
+   "sym": "CHFJPY",
+   "tag": "YB",
+   "k": "bodypct_midlo",
+   "filt_oos": {
+    "n": 72,
+    "wr": 0.6389,
+    "pf": 2.6316,
+    "exp_R": 0.6069,
+    "dd_pct_at_rung": 0.87
+   },
+   "p_t": 5.6e-05
+  },
+  {
+   "id": "YBbodypct_midhi-V10-V10-001595",
+   "base": "V10-001595",
+   "sym": "XAUUSD",
+   "tag": "YB",
+   "k": "bodypct_midhi",
+   "filt_oos": {
+    "n": 55,
+    "wr": 0.6182,
+    "pf": 3.0589,
+    "exp_R": 0.7932,
+    "dd_pct_at_rung": 0.4
+   },
+   "p_t": 2e-05
+  },
+  {
+   "id": "YPwd_mid-V10-V10-001646",
+   "base": "V10-001646",
+   "sym": "BCOUSD",
+   "tag": "YP",
+   "k": "wd_mid",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6538,
+    "pf": 3.5965,
+    "exp_R": 0.8102,
+    "dd_pct_at_rung": 1.0
+   },
+   "p_t": 4e-06
+  },
+  {
+   "id": "YKatrslope_flat-V10-V10-001691",
+   "base": "V10-001691",
+   "sym": "USDCHF",
+   "tag": "YK",
+   "k": "atrslope_flat",
+   "filt_oos": {
+    "n": 53,
+    "wr": 0.6415,
+    "pf": 3.7547,
+    "exp_R": 0.784,
+    "dd_pct_at_rung": 0.64
+   },
+   "p_t": 6e-06
+  },
+  {
+   "id": "YEac_zero-V10-V10-001864",
+   "base": "V10-001864",
+   "sym": "XAGUSD",
+   "tag": "YE",
+   "k": "ac_zero",
+   "filt_oos": {
+    "n": 53,
+    "wr": 0.7358,
+    "pf": 6.2454,
+    "exp_R": 1.2661,
+    "dd_pct_at_rung": 0.49
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "YMcol_3_5-V10-V10-001864",
+   "base": "V10-001864",
+   "sym": "XAGUSD",
+   "tag": "YM",
+   "k": "col_3_5",
+   "filt_oos": {
+    "n": 96,
+    "wr": 0.75,
+    "pf": 4.9421,
+    "exp_R": 1.1493,
+    "dd_pct_at_rung": 0.69
+   },
+   "p_t": 0.0
+  }
+ ]
+}

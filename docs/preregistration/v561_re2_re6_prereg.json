@@ -1,0 +1,15 @@
+{
+  "schema": "v561-re2-re6-prereg",
+  "phase": "6C-FULL (v56.1)",
+  "generated_utc": "2026-12-28T08:40:00Z",
+  "prereg_first": "frozen BEFORE the RE2-RE6 run (R13); sha16 asserted by the script",
+  "RE2_regime": "tercile split of each base symbol's realized h1 vol (trailing 200-bar) at entry; expectancy per tercile on held-out legs; BH-FDR alpha 0.05 across cells; NO gate change",
+  "RE2_season_event": "weekday + UTC-hour buckets on held-out legs; BH-FDR alpha 0.05; calendar-event layer NOT claimable (no archived event calendar — disclosed; weekday is proxy only)",
+  "RE2_micro": "entry-bar close-range-position + entry-hour clustering on held-out legs; BH-FDR alpha 0.05",
+  "RE2_cross": "lead-lag Pearson corr of base-symbol h1 returns vs XAUUSD h1 returns at lags -1/0/+1 (descriptive only; no trade filter claim)",
+  "RE3_meta_label": "pooled 19 bound cells' held-out rows; features: hour, weekday, atr-ratio, entry close-range-position, wick asymmetry, gap-to-prior-close, sweep flag, regime slope-z; label = pnl>0 (triple-barrier simplified: win/loss at replay horizon, disclosed); sklearn GradientBoosting, 5 purged CV folds by ts with 5-day embargo; pre-declared pass: OOS exp_R(meta-selected) > exp_R(all) on >= 4/5 folds AND pooled perm_p <= 0.05; else NOT_ENQUEUED (honest)",
+  "RE4_confirmatory": "single pre-registered candidate TRACKDA-012 (EC d10_mid; best requalified DA cell, corrected legs n=113 pf=3.1344); permutation test: 5000 random same-size subsets of the base's OOS rows (seed 1234); pre-declared pass: perm_p(exp_R) <= 0.05; confirmatory on REPLAY OOS disclosed (not fresh forward)",
+  "RE5_ensemble": "R148 validated-only: no component is forward-validated (pass-set=0) => ensemble NOT constructed; honest zero artifact",
+  "RE6_onchain": "refresh on-chain feature store if collector artifacts present; on-chain family mining requires crypto price series availability — check honestly and disclose; confluence stays stricter-only fail-closed (R201/R205)",
+  "no_orders": true, "rc7_compatible": true, "counters_untouched": true
+}
