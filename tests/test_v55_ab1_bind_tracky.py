@@ -73,16 +73,17 @@ class TestV55AB1BindTrackY(unittest.TestCase):
         self.assertIn('out["forward_paper_trades"]', EXEC)
         self.assertIn('"historical_replays_total_all_phases": 8125655', EXEC)
 
-    def test_composition_math_394(self):
-        # 381 (v56.1 RB3 final) + 13 TY = 394; pinned across 11 test files.
+    def test_composition_math_398(self):
+        # 394 (v55 AB1 final) + 4 VWA = 398; pinned across 12 test files.
+        # (history: 381 + 13 TY = 394 v55 AB1; 4 VWA = v57.3 WA5 BIND PASSERS)
         n = 0
         for f in (ROOT / "tests").glob("test_*.py"):
-            n += f.read_text().count("len(scens) == 394")
+            n += f.read_text().count("len(scens) == 398")
         self.assertGreaterEqual(n, 11)
         stale = [f.name for f in (ROOT / "tests").glob("test_*.py")
                  if f.name != "test_v55_ab1_bind_tracky.py"
-                 and "len(scens) == 381" in f.read_text()]
-        self.assertEqual(stale, [], "stale 381 composition pins: %s" % stale)
+                 and "len(scens) == 394" in f.read_text()]
+        self.assertEqual(stale, [], "stale 394 composition pins: %s" % stale)
 
 
 if __name__ == "__main__":

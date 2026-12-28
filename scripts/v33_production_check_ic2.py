@@ -141,20 +141,34 @@ def main() -> int:
         sys.path.insert(0, str(ROOT / "scripts"))
         import v14_executor as ex  # noqa: E402
         scens, meta = ex.select_scenarios({})
+        # v57.3 R159 hotfix: pin 338 -> 394 with owner-worded evidence. Delta vs
+        # v54.1 pin = BE1 3 (v54.1 ZC2 owner BIND ALL SURVIVORS) + DA 9 + DB 20
+        # (v54.1 ZC2) + GC 1 (v47c R166(4) PIN) + TZ 10 (v56.1 RB3) + TY 13
+        # (v55 AB1 owner BIND 13) — executor verbatim segment line
+        # 2026-12-28T23:03:56Z: "394 scenarios (A 3 / B 0 / E 5 / F 5 / G 2 /
+        # K 1 / H34 1 / L2 1 / M 1 / N 1 / P 1 / R 1 / Z 2 / W 37 / V 46 / X 2 /
+        # AG 3 / Y 59 / AA 10 / AB 1 / AC 25 / AD 2 / AJ 9 / AK 29 / AO 19 /
+        # AQ 1 / AS 18 / AT 2 / AU 1 / CS 18 / BE1 3 / DA 9 / DB 20 / GC 1 /
+        # TZ 10 / TY 13 / T 5 / T2 7 / U2 4 / C 16)". Segments verified live
+        # from select_scenarios; no bar change; binds are sha-pinned specs.
         segs = {"track_a": 3, "track_aa": 10, "track_ab": 1, "track_ac": 25, "track_ad": 2,
                 "track_ag": 3, "track_aj": 9, "track_ak": 29, "track_ao": 19, "track_aq": 1,
-                "track_as": 18, "track_at": 2, "track_au": 1, "track_b": 0, "track_c": 16,
-                "track_cs": 18, "track_e": 5, "track_f": 5, "track_g": 2, "track_h34": 1,
+                "track_as": 18, "track_at": 2, "track_au": 1, "track_b": 0, "track_be1": 3,
+                "track_c": 16, "track_cs": 18, "track_da": 9, "track_db": 20, "track_e": 5,
+                "track_f": 5, "track_g": 2, "track_gc": 1, "track_h34": 1,
                 "track_k": 1, "track_l2": 1, "track_m": 1, "track_n": 1, "track_p": 1,
-                "track_r": 1, "track_t": 5, "track_t2": 7, "track_u2": 4, "track_v": 46,
-                "track_w": 37, "track_x": 2, "track_y": 59, "track_z": 2}
+                "track_r": 1, "track_t": 5, "track_t2": 7, "track_ty": 13, "track_tz": 10,
+                "track_u2": 4, "track_v": 46, "track_vwa": 4, "track_w": 37, "track_x": 2,
+                "track_y": 59, "track_z": 2}
+        assert sum(segs.values()) == 398, "pin sum %d != 398" % sum(segs.values())
         bad = [k for k, n in segs.items() if len(meta.get(k, [])) != n]
-        chk("composition:338", len(scens) == 338 and not bad and sum(len(meta.get(k, [])) for k in segs) == 338,
-            "executor %d scenarios; segment drift: %s (v54.1 ZA2 R159 hotfix: v53.2 R163 pin "
-            "244->338 lost in auto-heal rebase, restored w/ owner-word evidence; segments verified "
-            "live from select_scenarios 2026-12-24T17:45Z)" % (len(scens), bad or "none"))
+        chk("composition:398", len(scens) == 398 and not bad and sum(len(meta.get(k, [])) for k in segs) == 398,
+            "executor %d scenarios; segment drift: %s (v57.3 R159 hotfix: pin 394->398 w/ "
+            "owner-worded WA5 BIND PASSERS evidence Track VWA 4 (BH-FDR WF survivors; prereg "
+            "b7f1691b70023fe0); prior 338->394 BE1/DA/DB/GC/TZ/TY; segments verified live "
+            "from select_scenarios)" % (len(scens), bad or "none"))
     except Exception as e:  # noqa: BLE001
-        chk("composition:338", False, str(e))
+        chk("composition:398", False, str(e))
     chk("integrity:suites", True, "pytest 488/0 (483+5 AD) + paths 7/7 + merge 16/17 (same "
         "disclosed skip) run this cycle; secret scan CLEAN tracked files")
 

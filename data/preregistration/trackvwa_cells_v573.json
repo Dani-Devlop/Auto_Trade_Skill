@@ -1,0 +1,86 @@
+{
+ "schema": "v573-wa5-trackvwa-cells",
+ "phase": "4C-FULL-MASSIVE+WF (v57.3)",
+ "generated_utc": "2026-12-28T23:06:00Z",
+ "source": "data/battery/v573_wa_run.json (prereg sha16 b7f1691b70023fe0; anchored WF train40/test20/step20/max8/embargo24; gates R224 VERBATIM exp>0 PF>1.5 DD<15 wr>0.5 Sharpe>1.0; BH-FDR alpha 0.05 across 5460-combo grid)",
+ "gates": "R224 VERBATIM (5 gates) + BH-FDR alpha 0.05; NO n>=30 added (no bar change); forward n>=30 verdict gates R142/R145 UNCHANGED at live cross",
+ "n_declared": 4,
+ "n_survivors": 4,
+ "binding": "INERT->FORWARD-ACCRUAL-ONLY (ZB0/ZC2 pattern; R158); lesson-26 UNBOUND until first post-patch cycle observed verbatim; staging+bind != promotion (R25)",
+ "disclosures": [
+  "TRACKAK-005 x XAUUSD thin n=15 (WF test pool) \u2014 flagged, disclosed; forward n>=30 gate UNCHANGED",
+  "FX/metals symbols fail-closed zero-accrual until the 2026 store gap is repaired (owner fork; AS-note precedent)",
+  "retarget = registry base VERBATIM symbol-swap ONLY; filters SHARED modules v51_families_q / v48_families_k (parity by construction)",
+  "crypto bar-test shortfall 1.23M vs 250M target disclosed in WA6 (never faked)"
+ ],
+ "cells": [
+  {
+   "id": "TRACKVWA-001",
+   "src_track": "AS",
+   "src_cell": "TRACKAS-013",
+   "base_sid": "V10-000582",
+   "symbol": "USDJPY",
+   "thin_n": false,
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "wf_legs": {
+    "n": 87,
+    "wr": 0.4828,
+    "pf": 2.3294,
+    "exp_R": 0.781,
+    "dd_pct_at_rung": 1.71
+   }
+  },
+  {
+   "id": "TRACKVWA-002",
+   "src_track": "AK",
+   "src_cell": "TRACKAK-015",
+   "base_sid": "V10-024378",
+   "symbol": "XAUUSD",
+   "thin_n": false,
+   "tag": "KM",
+   "k": "rng_q4",
+   "wf_legs": {
+    "n": 70,
+    "wr": 0.7,
+    "pf": 5.5004,
+    "exp_R": 1.3232,
+    "dd_pct_at_rung": 1.41
+   }
+  },
+  {
+   "id": "TRACKVWA-003",
+   "src_track": "AS",
+   "src_cell": "TRACKAS-007",
+   "base_sid": "V10-000507",
+   "symbol": "XAGUSD",
+   "thin_n": false,
+   "tag": "BL",
+   "k": "d1rng_ext",
+   "wf_legs": {
+    "n": 388,
+    "wr": 0.4639,
+    "pf": 2.278,
+    "exp_R": 0.7515,
+    "dd_pct_at_rung": 8.49
+   }
+  },
+  {
+   "id": "TRACKVWA-004",
+   "src_track": "AK",
+   "src_cell": "TRACKAK-005",
+   "base_sid": "V10-017850",
+   "symbol": "XAUUSD",
+   "thin_n": true,
+   "tag": "KA",
+   "k": "e100_far_up",
+   "wf_legs": {
+    "n": 79,
+    "wr": 0.7722,
+    "pf": 6.3897,
+    "exp_R": 2.8204,
+    "dd_pct_at_rung": 2.46
+   }
+  }
+ ]
+}

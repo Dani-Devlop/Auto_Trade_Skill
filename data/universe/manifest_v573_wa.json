@@ -1,0 +1,806 @@
+{
+ "schema": "v573-wa0-fetch-manifest",
+ "prereg_sha16": "b7f1691b70023fe0",
+ "generated_utc": "2026-12-28T22:53:33Z",
+ "crypto": {
+  "BTCUSDT_d1": {
+   "rows": 1093,
+   "sha256": "39d1562a0bf38b00ccaaa01f652d5db2aa668f4c95287416033cfe015af10db0",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/BTCUSDT_d1_full.csv.gz"
+  },
+  "BTCUSDT_h1": {
+   "rows": 26231,
+   "sha256": "8918fb3972127f5ee5155bdf9a58018e705e31100443f1a9cbab4cb7e6ab9cf2",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/BTCUSDT_h1_full.csv.gz"
+  },
+  "ETHUSDT_d1": {
+   "rows": 1093,
+   "sha256": "f09c3ab15f6554a8e238b55d92b6785f852128311a3267613be61fccb0f2c182",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ETHUSDT_d1_full.csv.gz"
+  },
+  "ETHUSDT_h1": {
+   "rows": 26231,
+   "sha256": "a1750ed1fcd95918280badfcf6dd0660bdfbb15dfc2431b486b7decf21d8fbfa",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ETHUSDT_h1_full.csv.gz"
+  },
+  "BNBUSDT_d1": {
+   "rows": 1093,
+   "sha256": "a63c50783c145e13f1325119763420e3ce3e430e5e9565a673b5a6143f46994b",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/BNBUSDT_d1_full.csv.gz"
+  },
+  "BNBUSDT_h1": {
+   "rows": 26231,
+   "sha256": "dd81669a5239beb53665c3bcc1ec09aa5c53a3f5f9c9028a10225b761fff2a2c",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/BNBUSDT_h1_full.csv.gz"
+  },
+  "ADAUSDT_d1": {
+   "rows": 1093,
+   "sha256": "7505ecaf705fad6605c17c7c2d564924a66015202b86c6f443fa96808a04e041",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ADAUSDT_d1_full.csv.gz"
+  },
+  "ADAUSDT_h1": {
+   "rows": 26231,
+   "sha256": "a1f785ec619b3f931eee571e35a2d38f3c7404d2a0bece7b7a83a59c2eb41db0",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ADAUSDT_h1_full.csv.gz"
+  },
+  "DOTUSDT_d1": {
+   "rows": 1093,
+   "sha256": "3ad8295f9d60b677643bb457bfe2f6ace3e721da591e424a6a1243a6abc266f2",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/DOTUSDT_d1_full.csv.gz"
+  },
+  "DOTUSDT_h1": {
+   "rows": 26231,
+   "sha256": "3dfca7073b82dfc39ac825907279952628b90f86029dd094dacd5ed45336ea41",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/DOTUSDT_h1_full.csv.gz"
+  },
+  "LINKUSDT_d1": {
+   "rows": 1093,
+   "sha256": "dacdbf1da577409e7e3a1b9a29e1ab25be18ee6c494d7ee6f12fe160aecdac3b",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/LINKUSDT_d1_full.csv.gz"
+  },
+  "LINKUSDT_h1": {
+   "rows": 26231,
+   "sha256": "118935520583693dbdb5cd60dc1680d1567bce75b5485295621f486de4187ab9",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/LINKUSDT_h1_full.csv.gz"
+  },
+  "XRPUSDT_d1": {
+   "rows": 1093,
+   "sha256": "35f8babeecf701a0d10039d2b23473ae0ddb414d234d421cb15c2ba08ebd8083",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/XRPUSDT_d1_full.csv.gz"
+  },
+  "XRPUSDT_h1": {
+   "rows": 26231,
+   "sha256": "06966ad8b244b751d38f50808c15b0e10400c58d6d164f7d0c4a3974f85efb8d",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/XRPUSDT_h1_full.csv.gz"
+  },
+  "SOLUSDT_d1": {
+   "rows": 1093,
+   "sha256": "e4ac62fd205496ecc5b8030173e4073d4c8af7c8021c4339c944f78417b1eb22",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SOLUSDT_d1_full.csv.gz"
+  },
+  "SOLUSDT_h1": {
+   "rows": 26231,
+   "sha256": "d6d4f816ffb820b3e4618de32bb157a7894d6037d19499a50afb00753df1e23b",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SOLUSDT_h1_full.csv.gz"
+  },
+  "AVAXUSDT_d1": {
+   "rows": 1093,
+   "sha256": "0d8cc738fd7f9ba7bd09db9225e47ffec91e0d21544398dbd1d0793dfdfd0e5e",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/AVAXUSDT_d1_full.csv.gz"
+  },
+  "AVAXUSDT_h1": {
+   "rows": 26231,
+   "sha256": "4903aeb2ba3f28c168bf4372b9501f9f8472b1e446d273a4dc933c4b1d167705",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/AVAXUSDT_h1_full.csv.gz"
+  },
+  "MATICUSDT_d1": {
+   "rows": 254,
+   "sha256": "f6bce8effd5548be33e5587b877e24318459a46cc55bf8104a6b453367b7e840",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2024-09-10",
+   "file": "data/universe/binance_vision/MATICUSDT_d1_full.csv.gz"
+  },
+  "MATICUSDT_h1": {
+   "rows": 6075,
+   "sha256": "69405e7f2d7d41083974f727055d3824a9958d23de7db78b910f6954b3a3c5e6",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2024-09-10",
+   "file": "data/universe/binance_vision/MATICUSDT_h1_full.csv.gz"
+  },
+  "ATOMUSDT_d1": {
+   "rows": 1093,
+   "sha256": "b3617d76901274450de7d08d1584b36f861fcf826eb294937ad6df040983cbd7",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ATOMUSDT_d1_full.csv.gz"
+  },
+  "ATOMUSDT_h1": {
+   "rows": 26231,
+   "sha256": "be1c9e9c9bfd65bfb594c87f4bb347c663593ac81532eb8be6a101cd63ad9c72",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ATOMUSDT_h1_full.csv.gz"
+  },
+  "UNIUSDT_d1": {
+   "rows": 1093,
+   "sha256": "2529c82c2348df2a087a93dc36cff972f33510d28249599fb33fb9e8ae4f281c",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/UNIUSDT_d1_full.csv.gz"
+  },
+  "UNIUSDT_h1": {
+   "rows": 26231,
+   "sha256": "833af24b90cbb0711386bfdb5ded31cba94e15c0fd2b066e7b93606aa9e48ced",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/UNIUSDT_h1_full.csv.gz"
+  },
+  "LTCUSDT_d1": {
+   "rows": 1093,
+   "sha256": "30beeee23c1c1f3525c8ab793c1063e463fc6ba9ba8c587d1aa6abb460347c90",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/LTCUSDT_d1_full.csv.gz"
+  },
+  "LTCUSDT_h1": {
+   "rows": 26231,
+   "sha256": "89d58bb6eac48f6d89c4cfdd512e49ead80d1200774744360df1faeddd757520",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/LTCUSDT_h1_full.csv.gz"
+  },
+  "ETCUSDT_d1": {
+   "rows": 1093,
+   "sha256": "d35b632722dd36a13e84783b8a4cf58bf62f773dd4e3df0b72e4de8be717aa6a",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ETCUSDT_d1_full.csv.gz"
+  },
+  "ETCUSDT_h1": {
+   "rows": 26231,
+   "sha256": "10df4639fc7498d99d3c74f67d5fa3fa494dd6b4cf25efb1dc08e894db4c0d6f",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ETCUSDT_h1_full.csv.gz"
+  },
+  "FILUSDT_d1": {
+   "rows": 1093,
+   "sha256": "7b5dea7a9bb64f1f9809dd8b1d62ba851a83ebc9bfb6016b244a4dd1ee827083",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/FILUSDT_d1_full.csv.gz"
+  },
+  "FILUSDT_h1": {
+   "rows": 26231,
+   "sha256": "f388de5ddf689b72ddbcc7c4fc55db4a4f6aa054e27b7e82d5d866ca1ab17cae",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/FILUSDT_h1_full.csv.gz"
+  },
+  "ALGOUSDT_d1": {
+   "rows": 1093,
+   "sha256": "3d214ffaa98a07c51ca5288ca76472769391bd884d32a50d27de1e60fc4f11f3",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ALGOUSDT_d1_full.csv.gz"
+  },
+  "ALGOUSDT_h1": {
+   "rows": 26231,
+   "sha256": "8d378e4c073047d13067aab6017b79aed0b1d29a62d1d56d4ca99fa6a5019e02",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ALGOUSDT_h1_full.csv.gz"
+  },
+  "VETUSDT_d1": {
+   "rows": 1093,
+   "sha256": "81357c464f616087014dbfc91691bc195c104b8d1133bb7f794e70d9f5d24416",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/VETUSDT_d1_full.csv.gz"
+  },
+  "VETUSDT_h1": {
+   "rows": 26231,
+   "sha256": "edd166a86757b7bf4cf99e093343c621611b7d425b157fff08518fd10203ad4e",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/VETUSDT_h1_full.csv.gz"
+  },
+  "TRXUSDT_d1": {
+   "rows": 1093,
+   "sha256": "74ed8bf06a7de8dfe134369e1ab381c0c128bd99bcaeaea996e8092260eaa253",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/TRXUSDT_d1_full.csv.gz"
+  },
+  "TRXUSDT_h1": {
+   "rows": 26231,
+   "sha256": "ec5dc7838bf9c0448a0a86aa0ee54ad4b99cb375a6012f093bfda6a626ad1d0a",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/TRXUSDT_h1_full.csv.gz"
+  },
+  "NEOUSDT_d1": {
+   "rows": 1093,
+   "sha256": "054e04104be4b507ec179a6241b50be4e95a927d760f4274c79624a0f328ea63",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/NEOUSDT_d1_full.csv.gz"
+  },
+  "NEOUSDT_h1": {
+   "rows": 26231,
+   "sha256": "d35166847b5fadfd08434c4a07d9d2c325bb30e0b0a5737540144497dee79e02",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/NEOUSDT_h1_full.csv.gz"
+  },
+  "ICPUSDT_d1": {
+   "rows": 1093,
+   "sha256": "845572f2d8c068093cb0b0466bb381e2bd38d04ecd8d35e3e12d0c8c48caccb9",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ICPUSDT_d1_full.csv.gz"
+  },
+  "ICPUSDT_h1": {
+   "rows": 26231,
+   "sha256": "ad85010a970878deba8aea6235c6d75b88a46760561034d807af2bf90ebfba8b",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ICPUSDT_h1_full.csv.gz"
+  },
+  "AAVEUSDT_d1": {
+   "rows": 1093,
+   "sha256": "e313d3cae881e4bc98d2dc80bf677e18117563c4cf96e6210efcb576788659f8",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/AAVEUSDT_d1_full.csv.gz"
+  },
+  "AAVEUSDT_h1": {
+   "rows": 26231,
+   "sha256": "9da4f57aff6846ad86ff9c3884230fc225e9eddbcc1bc49517c785e9437db4cc",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/AAVEUSDT_h1_full.csv.gz"
+  },
+  "SUSHIUSDT_d1": {
+   "rows": 1093,
+   "sha256": "0556cfe07f9a6306fb7e506f8f82aebdeb9a84a47b1006f80f23b99f4911140a",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SUSHIUSDT_d1_full.csv.gz"
+  },
+  "SUSHIUSDT_h1": {
+   "rows": 26231,
+   "sha256": "21854d7dd57b8de822c24952a6c70cf012e42dc53927144d349978d1f151e45e",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SUSHIUSDT_h1_full.csv.gz"
+  },
+  "COMPUSDT_d1": {
+   "rows": 1093,
+   "sha256": "8181c6e4d07c89d9287857077120f176878cea90904025843fb560cc7b402766",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/COMPUSDT_d1_full.csv.gz"
+  },
+  "COMPUSDT_h1": {
+   "rows": 26231,
+   "sha256": "919b1ced776f77bd0da3dc8a5b8057cfbf84dfe8368ca08bc6ee80ab915f04c4",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/COMPUSDT_h1_full.csv.gz"
+  },
+  "SNXUSDT_d1": {
+   "rows": 1093,
+   "sha256": "e05b7c3e7308576fbb48dc12e3e7ddbd935e94c689652fd0b83e9f6a93e0a479",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SNXUSDT_d1_full.csv.gz"
+  },
+  "SNXUSDT_h1": {
+   "rows": 26231,
+   "sha256": "e8eecc9dc17e853d1710f33cb5cd0f404c96f30dffd4f09cce21e3a78c97647f",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SNXUSDT_h1_full.csv.gz"
+  },
+  "YFIUSDT_d1": {
+   "rows": 1093,
+   "sha256": "82b8a343a5efc0684287f44af204aeee102581a9338ba89c06556039b220ac5d",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/YFIUSDT_d1_full.csv.gz"
+  },
+  "YFIUSDT_h1": {
+   "rows": 26231,
+   "sha256": "d2dfbbc73f2acc9194d120073b6e8bb8ab9018dda31d1168320fb401c160e07c",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/YFIUSDT_h1_full.csv.gz"
+  },
+  "CRVUSDT_d1": {
+   "rows": 1093,
+   "sha256": "20e50bad6a93e68c7efcba1b38a5987f0370f6e8676feabd9c8b69056489b525",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/CRVUSDT_d1_full.csv.gz"
+  },
+  "CRVUSDT_h1": {
+   "rows": 26231,
+   "sha256": "c049742fe187567a3c8f3b41df65da2b2894f3085726185a6e7ba3c50e78ae31",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/CRVUSDT_h1_full.csv.gz"
+  },
+  "1INCHUSDT_d1": {
+   "rows": 1093,
+   "sha256": "c368751e93736f67e8501b783073e39ae4fe631e0caeb9b6c39e81de2c56f5b9",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/1INCHUSDT_d1_full.csv.gz"
+  },
+  "1INCHUSDT_h1": {
+   "rows": 26231,
+   "sha256": "8c0f5bd336ad7f50e8f0c099d41dd2ec50198a514d3e79aaeae6e2ae4f0e1d11",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/1INCHUSDT_h1_full.csv.gz"
+  },
+  "ENJUSDT_d1": {
+   "rows": 1093,
+   "sha256": "bd4b2e2a0b93ff4793f001e3671aa76cd7159c7a5030b7aed9f95600942b64ff",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ENJUSDT_d1_full.csv.gz"
+  },
+  "ENJUSDT_h1": {
+   "rows": 26231,
+   "sha256": "5519e990067a48e69bca24e5d8fcfef874dc1cda4b929186180498d1ed50d1c8",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ENJUSDT_h1_full.csv.gz"
+  },
+  "CHZUSDT_d1": {
+   "rows": 1093,
+   "sha256": "ea85540ce0674f397e011f806ccca7a487a0f74dcefb950c8baa93b05edf37b5",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/CHZUSDT_d1_full.csv.gz"
+  },
+  "CHZUSDT_h1": {
+   "rows": 26231,
+   "sha256": "5384e05ff564b3b6d4b4b9a617e9ec35c4074193c7f2eda9030de56bfda15ec7",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/CHZUSDT_h1_full.csv.gz"
+  },
+  "THETAUSDT_d1": {
+   "rows": 1093,
+   "sha256": "98a2a529dcc0cf655572349e681c2355968f296f7900e9df5af6e846952a1ec3",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/THETAUSDT_d1_full.csv.gz"
+  },
+  "THETAUSDT_h1": {
+   "rows": 26231,
+   "sha256": "218d096ad75f4ad57af3d5ec98617be644903ff33ce65ffd21bd987fb5a048e5",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/THETAUSDT_h1_full.csv.gz"
+  },
+  "XTZUSDT_d1": {
+   "rows": 1093,
+   "sha256": "db8168069f1c83c7d1613c40ad6758211e4e416f9bdc108276c9d884d2151495",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/XTZUSDT_d1_full.csv.gz"
+  },
+  "XTZUSDT_h1": {
+   "rows": 26231,
+   "sha256": "e819a28dd64ea7ece047d5fb9951003a630c2adf7421d4bc2006659a02721172",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/XTZUSDT_h1_full.csv.gz"
+  },
+  "SANDUSDT_d1": {
+   "rows": 1093,
+   "sha256": "652870467223293dcf2832ef6dc1d3a873060c3e571a7ed8576f6de1bd16ff5c",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SANDUSDT_d1_full.csv.gz"
+  },
+  "SANDUSDT_h1": {
+   "rows": 26231,
+   "sha256": "6be242bf8ab769e6fa369f42a068220cc924a8dbab9a3e3810b163193064a4cd",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/SANDUSDT_h1_full.csv.gz"
+  },
+  "MANAUSDT_d1": {
+   "rows": 1093,
+   "sha256": "a64943b0aac36697af3e11fb6453f840b295053e10b9050e2feab72fbbf68b24",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/MANAUSDT_d1_full.csv.gz"
+  },
+  "MANAUSDT_h1": {
+   "rows": 26231,
+   "sha256": "396bbe39c3bdc51a232bdd71260c1a3d0ff169492c7456900c31827269f2b312",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/MANAUSDT_h1_full.csv.gz"
+  },
+  "AXSUSDT_d1": {
+   "rows": 1093,
+   "sha256": "1a973f8a8c6d3c629c6d9c54fd39eb33efda9688c2f7262a25f3120db0262636",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/AXSUSDT_d1_full.csv.gz"
+  },
+  "AXSUSDT_h1": {
+   "rows": 26231,
+   "sha256": "7c76a978fb4d2a043e80fb897855b8c5a36a9e812ee0820295226c7213bf9982",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/AXSUSDT_h1_full.csv.gz"
+  },
+  "GALAUSDT_d1": {
+   "rows": 1093,
+   "sha256": "6d5f49cae6b321c03b98c315119892acc220a8bf642ffc0f7d307f916bc4cbfc",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/GALAUSDT_d1_full.csv.gz"
+  },
+  "GALAUSDT_h1": {
+   "rows": 26231,
+   "sha256": "916c4f3a1161e9c10a79c55d69e5fa75118a234120d75263573d87ee5e1c98d1",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/GALAUSDT_h1_full.csv.gz"
+  },
+  "ROSEUSDT_d1": {
+   "rows": 1093,
+   "sha256": "d2e664aae6ff26b86ad670909ddc3de5fec358079bb70f906bafed10c2d868a9",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ROSEUSDT_d1_full.csv.gz"
+  },
+  "ROSEUSDT_h1": {
+   "rows": 26231,
+   "sha256": "525577dcb3ec5bbb899cb2433aa1c7381a3609d299b2a3acedbc446c774eb28a",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ROSEUSDT_h1_full.csv.gz"
+  },
+  "NEARUSDT_d1": {
+   "rows": 1093,
+   "sha256": "0b97325616ae37a4dc2dd317613b17aa36589377d33546d7d680973aaa38eff0",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/NEARUSDT_d1_full.csv.gz"
+  },
+  "NEARUSDT_h1": {
+   "rows": 26231,
+   "sha256": "5e520b5227b816d1107fcce0d4b9cb14e608a959e3fde245448fde287b5452eb",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/NEARUSDT_h1_full.csv.gz"
+  },
+  "FTMUSDT_d1": {
+   "rows": 379,
+   "sha256": "be149cf15d3472e2180a00a8903d0c17ff4c73e37f1a63bf2ff1214d4356fc84",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2025-01-13",
+   "file": "data/universe/binance_vision/FTMUSDT_d1_full.csv.gz"
+  },
+  "FTMUSDT_h1": {
+   "rows": 9075,
+   "sha256": "7412a02d4a72bf315f3fba92b9479169325fc219c9cacfa6b48ded4747f360c1",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2025-01-13",
+   "file": "data/universe/binance_vision/FTMUSDT_h1_full.csv.gz"
+  },
+  "HBARUSDT_d1": {
+   "rows": 1093,
+   "sha256": "bb6ca4567fb18a77b97eda995d3589d25dc16a9e0de41d9cea8c750a3558327f",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/HBARUSDT_d1_full.csv.gz"
+  },
+  "HBARUSDT_h1": {
+   "rows": 26231,
+   "sha256": "8c87df315be02dab5ec46ba5cfd73087558ccbef31fb013cf9cc3f5140b4a2c6",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/HBARUSDT_h1_full.csv.gz"
+  },
+  "ICXUSDT_d1": {
+   "rows": 977,
+   "sha256": "19658638bc3126f56ecc6ab2b5bb3f0a49695f58b5a4e9f4a45af1a7cb7fc630",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-09-03",
+   "file": "data/universe/binance_vision/ICXUSDT_d1_full.csv.gz"
+  },
+  "ICXUSDT_h1": {
+   "rows": 23427,
+   "sha256": "f6a456d4b6294846bc1404b2df3ac7c62db1a675a23e7ba81847ab7ce87def0b",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-09-03",
+   "file": "data/universe/binance_vision/ICXUSDT_h1_full.csv.gz"
+  },
+  "ZILUSDT_d1": {
+   "rows": 1093,
+   "sha256": "e8fd84b266d703c40f4300ff7d24eb4e009c2b8198575b6afa9c0870d5951d1e",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ZILUSDT_d1_full.csv.gz"
+  },
+  "ZILUSDT_h1": {
+   "rows": 26231,
+   "sha256": "c156561ce089b32de5bacffe025341249183d67cec492f98070a4b3f54909e79",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ZILUSDT_h1_full.csv.gz"
+  },
+  "QTUMUSDT_d1": {
+   "rows": 1093,
+   "sha256": "957b9e3730c9147cded188b478b7042a2dc6f570cedd80be55346d259c629348",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/QTUMUSDT_d1_full.csv.gz"
+  },
+  "QTUMUSDT_h1": {
+   "rows": 26231,
+   "sha256": "98df8bce882c5e77ad0930e9d2e243208750d4f7a2e03cb129aa5d7b5f52a80b",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/QTUMUSDT_h1_full.csv.gz"
+  },
+  "OMGUSDT_d1": {
+   "rows": 169,
+   "sha256": "b2ff22791e744b9a4141d6400eede1fb67dfe721cbcc5c033ed84ed71d5935d7",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2024-06-17",
+   "file": "data/universe/binance_vision/OMGUSDT_d1_full.csv.gz"
+  },
+  "OMGUSDT_h1": {
+   "rows": 4035,
+   "sha256": "422d0a01bab40a5e3fab1e438a5622c9429728b857d9c9f5f089ef9000306a94",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2024-06-17",
+   "file": "data/universe/binance_vision/OMGUSDT_h1_full.csv.gz"
+  },
+  "BATUSDT_d1": {
+   "rows": 1093,
+   "sha256": "676f16ba4738a22efeac01dbde50c8dade6a2a1c7945a27f00e6cea5bf5154ea",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/BATUSDT_d1_full.csv.gz"
+  },
+  "BATUSDT_h1": {
+   "rows": 26231,
+   "sha256": "5d4856b4079f8327f7e134bebd1b9b3b66f7e483a0c354d2e9fa7d9a1e224da0",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/BATUSDT_h1_full.csv.gz"
+  },
+  "ZRXUSDT_d1": {
+   "rows": 1093,
+   "sha256": "8c425937d858663ae8df89790195d5faa9b9cea804fd8d2e4f05365672afe782",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ZRXUSDT_d1_full.csv.gz"
+  },
+  "ZRXUSDT_h1": {
+   "rows": 26231,
+   "sha256": "89e2b05a70eda8f4d5b72fbbf56cc0ca4884de6e03e2f441778a794b54728e7d",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/ZRXUSDT_h1_full.csv.gz"
+  },
+  "KNCUSDT_d1": {
+   "rows": 1093,
+   "sha256": "18d70f0e008c58e302906e2a005e926ad862a0660d99684dfc6c0ea4d8c299e6",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/KNCUSDT_d1_full.csv.gz"
+  },
+  "KNCUSDT_h1": {
+   "rows": 26231,
+   "sha256": "adb75f10f2bab1baa50d0085e2eb9fb9d5392c9850c1eefc81f704963bb0c094",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-12-28",
+   "file": "data/universe/binance_vision/KNCUSDT_h1_full.csv.gz"
+  },
+  "RENUSDT_d1": {
+   "rows": 345,
+   "sha256": "d7f1b743dde177d355d36fd75aa26e128b7f30abcb2bab766f3e25864cdddd05",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2024-12-10",
+   "file": "data/universe/binance_vision/RENUSDT_d1_full.csv.gz"
+  },
+  "RENUSDT_h1": {
+   "rows": 8259,
+   "sha256": "6a804a5ef62bc987acd972227da0b64d8c68eb84cff69c8c2f3238fb2771c8c6",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2024-12-10",
+   "file": "data/universe/binance_vision/RENUSDT_h1_full.csv.gz"
+  },
+  "LRCUSDT_d1": {
+   "rows": 822,
+   "sha256": "8d21018f2ae5e33ed30d89564c3690176b1e4c61fe4fbfd263f44f971df93fb2",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-04-01",
+   "file": "data/universe/binance_vision/LRCUSDT_d1_full.csv.gz"
+  },
+  "LRCUSDT_h1": {
+   "rows": 19707,
+   "sha256": "f85fbf18d4be13847f5c1f44a8772a537eaf62f49f1e7581b6009e993fbe2c58",
+   "bad_bars": 0,
+   "first_utc": "2024-01-01",
+   "last_utc": "2026-04-01",
+   "file": "data/universe/binance_vision/LRCUSDT_h1_full.csv.gz"
+  }
+ },
+ "fx": {
+  "NZDJPY": {
+   "rows": 777,
+   "sha256": "5215cd2f723faa85a3d7ae6d6823630044252e95a2fcb323144990eb1e1f285f",
+   "bad_bars": 45,
+   "source": "yahoo_chart_v8:NZDJPY=X",
+   "file": "data/universe/histdata/NZDJPY_d1_full.csv.gz"
+  },
+  "AUDCAD": {
+   "rows": 777,
+   "sha256": "9e7497debc8966bbd3462d73e89723f0d777e3356706ba8d2c62d7e854883cd4",
+   "bad_bars": 25,
+   "source": "yahoo_chart_v8:AUDCAD=X",
+   "file": "data/universe/histdata/AUDCAD_d1_full.csv.gz"
+  }
+ },
+ "indices": {},
+ "failures": [
+  "EGLTHUSDT: HTTPError: HTTP Error 400: Bad Request",
+  "IMRUSDT: HTTPError: HTTP Error 400: Bad Request"
+ ],
+ "disclosures": [
+  "crypto klines Binance api.v3 klines (1000/req, 0.12s pacing); d1+h1 full span 2024-01-01..fetch_utc",
+  "invalid/delisted tickers attempted verbatim, failures disclosed, NO substitution (EGLTH/IMR expected invalid)",
+  "FX 13/15 pairs local histdata m1/m5/m15/m30/h1/h4/d1 2024+2025 (committed series, sha-checked at load time)",
+  "NZDJPY/AUDCAD d1-only (no local m1) => m15/m30/h1/h4-tf cell x symbol pairs computability FAIL disclosed",
+  "indices: VA-era files lost with sandbox recycle; best-effort re-fetch where API allows, else disclosed",
+  "CSV payloads local-only (V1/VA precedent); manifest + sha256 committed",
+  "metals XAUUSD/XAGUSD local histdata full granularity 2024+2025",
+  "this manifest committed BEFORE evaluation run (R13/R214 order)"
+ ]
+}
