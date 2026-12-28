@@ -1,0 +1,98 @@
+{
+ "schema": "v58-vb-staging-spec",
+ "phase": "5G-FULL (v58)",
+ "rule": "R215 bind-immediately",
+ "created_utc": "2026-12-28T20:19:16Z",
+ "mining_prereg_sha16": "c1354243ca180f4d",
+ "mining_artifact": "data/battery/v58_vb1_mine.json",
+ "status": "STAGED INERT \u2014 FORWARD-ONLY shadow registration; rc=7 LOCKED; NO orders; demo/live owner-gated",
+ "executor_impact": "NONE (no spec patch, no allocation, counters untouched \u2014 INERT staging per v56.1 RE precedent)",
+ "survivors": [
+  {
+   "id": "FFvollevel_midlo-V10-V10-000086",
+   "base": "V10-000086",
+   "symbol": "NSXUSD",
+   "tf": "m30",
+   "tag": "FF",
+   "k": "vollevel_midlo",
+   "filt_oos": {
+    "n": 195,
+    "wr": 0.4359,
+    "pf": 2.2249,
+    "exp_R": 0.7115,
+    "dd_pct_at_rung": 5.12
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "FHskew_neg-V10-V10-000086",
+   "base": "V10-000086",
+   "symbol": "NSXUSD",
+   "tf": "m30",
+   "tag": "FH",
+   "k": "skew_neg",
+   "filt_oos": {
+    "n": 188,
+    "wr": 0.4043,
+    "pf": 1.9573,
+    "exp_R": 0.5868,
+    "dd_pct_at_rung": 3.36
+   },
+   "p_t": 2e-05
+  },
+  {
+   "id": "FDupfrac_midlo-V10-V10-000526",
+   "base": "V10-000526",
+   "symbol": "USDJPY",
+   "tf": "m15",
+   "tag": "FD",
+   "k": "upfrac_midlo",
+   "filt_oos": {
+    "n": 58,
+    "wr": 0.6207,
+    "pf": 4.5961,
+    "exp_R": 1.4266,
+    "dd_pct_at_rung": 2.07
+   },
+   "p_t": 0.0
+  },
+  {
+   "id": "FHskew_flatneg-V10-V10-000526",
+   "base": "V10-000526",
+   "symbol": "USDJPY",
+   "tf": "m15",
+   "tag": "FH",
+   "k": "skew_flatneg",
+   "filt_oos": {
+    "n": 164,
+    "wr": 0.439,
+    "pf": 2.1813,
+    "exp_R": 0.6993,
+    "dd_pct_at_rung": 3.55
+   },
+   "p_t": 3e-06
+  },
+  {
+   "id": "FIacc_hot-V10-V10-000526",
+   "base": "V10-000526",
+   "symbol": "USDJPY",
+   "tf": "m15",
+   "tag": "FI",
+   "k": "acc_hot",
+   "filt_oos": {
+    "n": 52,
+    "wr": 0.6154,
+    "pf": 4.5197,
+    "exp_R": 1.4174,
+    "dd_pct_at_rung": 1.04
+   },
+   "p_t": 0.0
+  }
+ ],
+ "disclosures": [
+  "concentration: all 5 survivors on 2 bases (V10-000086,V10-000526) \u2014 disclosed, no diversification claim",
+  "p_t 0.00e+00 entries are t-test underflow (very strong), recorded verbatim",
+  "bases are engine-VALIDATED tfs (battery m15/h1/h4) \u2014 unlike VA d1 findings",
+  "promotion to any active bind still requires: device-side bind + first-confirm n>=30 + all gates + portfolio unlock + owner word"
+ ]
+}

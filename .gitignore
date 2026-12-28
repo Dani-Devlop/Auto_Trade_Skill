@@ -71,3 +71,4 @@ data/historical/*.csv.gz
 data/universe/npy_cache/
 .git-auth
 .git-auth-token
+.env_secret
