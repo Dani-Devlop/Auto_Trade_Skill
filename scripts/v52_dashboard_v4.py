@@ -36,7 +36,7 @@ snap = {
     "composition_cells": comp,
     "trades_forward_sum": sum(cells_fwd.values()),
     "per_track_trades": dict(sorted(cells_fwd.items(), key=lambda x: -x[1])[:14]),
-    "suite": {"passed": 740, "failed": 0, "runtime_s": 261.24, "source": "sandbox pytest 2026-12-26"},
+    "suite": {"passed": 796, "failed": 0, "runtime_s": 261.66, "source": "sandbox pytest 2026-12-28"},
     "rubric": {"post_total": 88.5, "band_note": "standalone; campaign band 93.0 carried"},
     "onchain": {
         "family_prereg": och.get("mining_status"),

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T16:37:11Z",
+ "generated_utc": "2026-12-28T00:20:24Z",
  "counters": {
   "forward_start_utc": "2026-12-12T16:53:54Z",
   "research_trades": 117,
@@ -26,10 +26,10 @@
   "track_z_cells_forward": 0
  },
  "suite": {
-  "passed": 740,
+  "passed": 796,
   "failed": 0,
-  "runtime_s": 261.24,
-  "source": "sandbox pytest 2026-12-26"
+  "runtime_s": 261.66,
+  "source": "sandbox pytest 2026-12-28"
  },
  "rubric": {
   "post_total": 88.5,
