@@ -2,7 +2,7 @@
  "schema": "v54-zd6-metalabel-runs",
  "battery": "ZD6-ml-meta-label",
  "prereg_sha16": "e77df92c283f7a76",
- "generated_utc": "2026-12-24T18:41:54Z",
+ "generated_utc": "2026-12-28T00:08:53Z",
  "sandbox_side": true,
  "inputs": "validated-only bound survivors (Track BE1 3 + Track DA 17)",
  "model": "numpy logistic, 8 frozen meta features, purged 6-fold CV (embargo 24 bars)",

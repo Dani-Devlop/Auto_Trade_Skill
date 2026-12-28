@@ -1,0 +1,23 @@
+{
+  "step": "health2",
+  "rc": 0,
+  "out": "=== MARKER v543_health2 v1 ===\nDEVICE_UTC 2026-12-27T22:46:49Z\n--- supervisor ---\ndbus                             RUNNING   pid 6, uptime 0:31:41\nenvstart                         RUNNING   pid 8018, uptime 0:08:33\nmetatrader                       FATAL     Exited too quickly (process log may have details)\nslim                             RUNNING   pid 3, uptime 0:31:41\nx11vnc                           RUNNING   pid 8039, uptime 0:06:57\n5\nNO sshd stanza\n--- python deps individually ---\nnumpy MISSING\nzmq MISSING\nrequests MISSING\n/usr/bin/python3: No module named pip\n--- wine/x ---\n/usr/bin/wine\n   14 root      2:09 /usr/bin/wineserver\n   42 root      0:00 {winedevice.exe} C:\\windows\\system32\\winedevice.exe\n 8019 root      0:00 winecfg.exe\n 8039 root      0:00 {x11vnc-session.} /bin/sh /root/x11vnc-session.sh\n 8040 root      0:00 /usr/bin/x11vnc -xkb -noxrecord -noxfixes -noxdamage -display :0 -repeat -nopw -wait 5 -permitfiletransfer -tightfilexfer -auth /var/run/slim.auth\n--- /root/Metatrader layout ---\nBases\nConfig\nMQL5\nProfiles\nTerminal.ico\nlogs\nmetaeditor64.exe\nmetatester64.exe\nterminal64.exe\nuninstall.exe\n/root/Metatrader/MQL5/Experts\n--- sha ---\na516a12d24ff764fde2501831daa33ccd3b96af1070e044ac63375746449072a  /root/Metatrader/terminal64.exe\n0c826ac62dbd009631f27d00359cb1e4ec8907f07ed6493582402de704b66510  /root/Metatrader/metaeditor64.exe\n--- git ---\ngit version 2.30.6\n--- disk/mem ---\n/proc/self/fd/18         24.6G    710.3M     23.9G   3% /\nMemTotal:         740464 kB\nMemFree:          315272 kB\n2\n=== END ===\n",
+  "verdict": {
+    "marker_ok": true,
+    "deps": {
+      "numpy": "MISSING",
+      "zmq": "MISSING",
+      "requests": "MISSING"
+    },
+    "terminal_sha": null,
+    "supervised_programs": null,
+    "wine_edge": "wine MISSING",
+    "experts_dirs": [
+      "/root/Metatrader/MQL5/Experts"
+    ],
+    "portable_mode": false,
+    "summary_verdict": "HEALTH_OK"
+  },
+  "tool": "v543_takeover.py",
+  "utc": "2026-12-27T22:46:50Z"
+}

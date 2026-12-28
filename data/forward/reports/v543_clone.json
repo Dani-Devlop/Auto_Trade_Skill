@@ -1,0 +1,14 @@
+{
+  "step": "clone",
+  "rc": 0,
+  "out": "=== MARKER v543_clone v1 ===\nCloning into '/root/ats'...\nUpdating files:  70% (1884/2674)\rUpdating files:  71% (1899/2674)\rUpdating files:  72% (1926/2674)\rUpdating files:  73% (1953/2674)\rUpdating files:  74% (1979/2674)\rUpdating files:  75% (2006/2674)\rUpdating files:  75% (2030/2674)\rUpdating files:  76% (2033/2674)\rUpdating files:  77% (2059/2674)\rUpdating files:  78% (2086/2674)\rUpdating files:  79% (2113/2674)\rUpdating files:  80% (2140/2674)\rUpdating files:  81% (2166/2674)\rUpdating files:  82% (2193/2674)\rUpdating files:  83% (2220/2674)\rUpdating files:  84% (2247/2674)\rUpdating files:  85% (2273/2674)\rUpdating files:  86% (2300/2674)\rUpdating files:  87% (2327/2674)\rUpdating files:  88% (2354/2674)\rUpdating files:  89% (2380/2674)\rUpdating files:  90% (2407/2674)\rUpdating files:  91% (2434/2674)\rUpdating files:  91% (2445/2674)\rUpdating files:  92% (2461/2674)\rUpdating files:  93% (2487/2674)\rUpdating files:  94% (2514/2674)\rUpdating files:  95% (2541/2674)\rUpdating files:  96% (2568/2674)\rUpdating files:  97% (2594/2674)\rUpdating files:  98% (2621/2674)\rUpdating files:  99% (2648/2674)\rUpdating files: 100% (2674/2674)\rUpdating files: 100% (2674/2674), done.\n--- HEAD ---\n8cac78d1d14fb0496b8d8765bcea939de8a3a0738046939abb289eefb7623e7d\n%ci %s\n\n--- top dirs ---\nINSTALL.md\nLICENSE\nLearned4BookAfterBackTest.md\nLearned4BookBeforeBackTest.md\nREADME.md\nSKILL.md\nStrategyAfterPassedBackTest.md\nalerts\nbacktest-engine\nbootstrap.py\nchart-surgery\ncommon\n=== END ===\n",
+  "verdict": {
+    "device_head": "8cac78d1d14fb0496b8d8765bcea939de8a3a073",
+    "origin_head": "8cac78d1d14fb0496b8d8765bcea939de8a3a0738046939abb289eefb7623e7d",
+    "clone_match": false,
+    "marker_ok": true,
+    "summary_verdict": "CLONE_MISMATCH"
+  },
+  "tool": "v543_takeover.py",
+  "utc": "2026-12-27T22:50:25Z"
+}

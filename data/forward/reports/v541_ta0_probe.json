@@ -2,21 +2,33 @@
   "tool": "v541_ta0_probe.py",
   "phase": "6A-FULL (v54.1)",
   "mission_item": "TA0",
-  "utc": "2026-12-26T16:20:23Z",
-  "new_endpoint_delivered": false,
-  "old_endpoint": {
-    "host": "reseau.proxy.rlwy.net",
-    "port": 59322,
-    "dns": "ok",
-    "ip": "66.33.22.224",
-    "tcp_open": true,
-    "err": null,
-    "connect_ms": 45,
-    "banner": ""
-  },
+  "utc": "2026-12-27T22:43:42Z",
+  "new_endpoint_delivered": true,
+  "old_endpoint": null,
   "new_endpoint": null,
-  "verdict": "OLD_DARK: TCP edge open, NO SSH banner (container not serving sshd)",
+  "verdict": "AUTH_OK_HEALTH",
   "notes": [
-    "PENDING_OWNER_ENDPOINT: v54.1 config carries placeholders <NEW_HOST>/<NEW_PORT>/<NEW_VNC_HOST>; per R87/R94 no credential guessing; takeover tooling staged and parameterized; deliver .newendpoint (600) or paste host/port+password to activate TA1-TB4."
-  ]
+    "TA0 runs AFTER owner endpoint delivery per mission; TA1-TA4 device-side items gated on this verdict."
+  ],
+  "new_endpoint_meta": {
+    "host": "yamabiko.proxy.rlwy.net",
+    "port": 57900,
+    "user": "root"
+  },
+  "new_endpoint_tcp": {
+    "host": "yamabiko.proxy.rlwy.net",
+    "port": 57900,
+    "dns": "ok",
+    "ip": "66.33.22.235",
+    "tcp_open": true,
+    "banner": "SSH-2.0-OpenSSH_8.4",
+    "err": null,
+    "connect_ms": 146
+  },
+  "new_endpoint_auth": {
+    "auth": "auth_ok",
+    "health_rc": 0,
+    "health_err": ""
+  },
+  "health_out": "=== MARKER v541_ta0_health v1 ===\nDEVICE_UTC 2026-12-27T22:43:45Z\nLinux rep-86276940-2dc557295479-0-0 6.18.60-railway #1 SMP Thu Dec 17 13:13:40 UTC 2026 x86_64 Linux\nNAME=\"Alpine Linux\"\nID=alpine\nVERSION_ID=3.13.4\n--- /root/ats? ---\n--- /root/forward_state? ---\n--- python/zmq ---\nPython 3.8.15\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n--- mt5 ---\n/root/Metatrader/terminal64.exe\n--- listeners 15557 ---\ntcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      \ntcp        0      0 0.0.0.0:5900            0.0.0.0:*               LISTEN      \ntcp        0      0 :::22                   :::*                    LISTEN      \ntcp        0      0 :::5900                 :::*                    LISTEN      \n=== END ===\n"
 }

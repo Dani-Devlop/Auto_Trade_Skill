@@ -1,0 +1,165 @@
+{
+ "schema": "trackz_cells_v543",
+ "phase": "PHASE 6A-FULL-TAKEOVER (v54.3) TE1 MASSIVE RESEARCH staging (owner words MASSIVE RESEARCH N=5000+ bind immediately; R185): 10 BH-FDR survivors of N=5120 = 80 NEW zero-overlap bases x 16 NEW Z-series tags (ZA..ZP, module sha16 see below) x 4ks; prereg v2 sha16 f2e6a11951cc48cb committed BEFORE run (R13); 75 gate-passers; BH-FDR alpha 0.05 across ALL 5120 variants",
+ "generated_utc": "2026-12-28T00:05:30Z",
+ "source_results": "data/battery/v543_te1_mining_runs.json",
+ "prereg": "docs/preregistration/v543_te1_mining_prereg_z1.json",
+ "prereg_sha16": "f2e6a11951cc48cb",
+ "predicates_module": "scripts/v543_families_z.py",
+ "predicates_module_sha16": "eabb3db61a62c224",
+ "n_declared": 5120,
+ "gate_passers": 75,
+ "n_survivors": 10,
+ "incident_disclosure": "I-54.6: v1 run (48 survivors) VOIDED \u2014 _d1_j returned the FORMING daily bar (lookahead in replay). Quarantined artifact data/battery/v543_te1_mining_runs_v1_lookahead_contaminated.json. v2 uses completed-bar d1 semantics, verified vs prior-day ground truth. Committed v54.1 E-series impact: EC(5)/EN(2)/EJ(2)/EF(3) = 12/17 survivors selection-polluted (EB/EE/EI/EK/EO safe); forward accrual unaffected (live reads carry no future info); E-series re-qualification required before first-confirm reliance.",
+ "binding_resolution": "v54.3 owner word 'bind immediately': these 10 survivors are registered FORWARD-ONLY shadow cells (rc=7, no orders; executor wiring at device return TB3); demo/live remain owner-word gated. R158 staging-INERT rule superseded by explicit v54.3 instruction, resolution documented.",
+ "survivors": [
+  {
+   "id": "ZErun_2_3-V10-000116",
+   "base": "V10-000116",
+   "tag": "ZE",
+   "k": "run_2_3",
+   "filt_oos": {
+    "n": 453,
+    "wr": 0.411,
+    "pf": 1.992,
+    "exp_R": 0.605,
+    "dd_pct_at_rung": 7.79
+   },
+   "p_t": 0.0,
+   "p_t_note": "6-decimal rounding floor (t=6.56)"
+  },
+  {
+   "id": "ZHovl_wide-V10-000116",
+   "base": "V10-000116",
+   "tag": "ZH",
+   "k": "ovl_wide",
+   "filt_oos": {
+    "n": 382,
+    "wr": 0.419,
+    "pf": 2.059,
+    "exp_R": 0.638,
+    "dd_pct_at_rung": 3.17
+   },
+   "p_t": 0.0,
+   "p_t_note": "rounding floor"
+  },
+  {
+   "id": "ZBbody_up_big-V10-000116",
+   "base": "V10-000116",
+   "tag": "ZB",
+   "k": "body_up_big",
+   "filt_oos": {
+    "n": 527,
+    "wr": 0.359,
+    "pf": 1.605,
+    "exp_R": 0.401,
+    "dd_pct_at_rung": 6.33
+   },
+   "p_t": 1e-06
+  },
+  {
+   "id": "ZErun_2_3-V10-000142",
+   "base": "V10-000142",
+   "tag": "ZE",
+   "k": "run_2_3",
+   "filt_oos": {
+    "n": 145,
+    "wr": 0.448,
+    "pf": 2.36,
+    "exp_R": 0.769,
+    "dd_pct_at_rung": 1.64
+   },
+   "p_t": 2e-06
+  },
+  {
+   "id": "ZOenv_midhi-V10-000116",
+   "base": "V10-000116",
+   "tag": "ZO",
+   "k": "env_midhi",
+   "filt_oos": {
+    "n": 126,
+    "wr": 0.444,
+    "pf": 2.26,
+    "exp_R": 0.732,
+    "dd_pct_at_rung": 3.03
+   },
+   "p_t": 1.8e-05
+  },
+  {
+   "id": "ZOenv_hi-V10-000135",
+   "base": "V10-000135",
+   "tag": "ZO",
+   "k": "env_hi",
+   "filt_oos": {
+    "n": 62,
+    "wr": 0.516,
+    "pf": 2.985,
+    "exp_R": 1.011,
+    "dd_pct_at_rung": 0.94
+   },
+   "p_t": 3.4e-05
+  },
+  {
+   "id": "ZOenv_hi-V10-000136",
+   "base": "V10-000136",
+   "tag": "ZO",
+   "k": "env_hi",
+   "filt_oos": {
+    "n": 62,
+    "wr": 0.516,
+    "pf": 2.985,
+    "exp_R": 1.011,
+    "dd_pct_at_rung": 0.94
+   },
+   "p_t": 3.4e-05
+  },
+  {
+   "id": "ZBbody_up-V10-000225",
+   "base": "V10-000225",
+   "tag": "ZB",
+   "k": "body_up",
+   "filt_oos": {
+    "n": 79,
+    "wr": 0.481,
+    "pf": 2.619,
+    "exp_R": 0.879,
+    "dd_pct_at_rung": 1.67
+   },
+   "p_t": 4.7e-05
+  },
+  {
+   "id": "ZGenergy_hi-V10-001480",
+   "base": "V10-001480",
+   "tag": "ZG",
+   "k": "energy_hi",
+   "filt_oos": {
+    "n": 67,
+    "wr": 0.492,
+    "pf": 2.852,
+    "exp_R": 0.95,
+    "dd_pct_at_rung": 0.9
+   },
+   "p_t": 4.7e-05
+  },
+  {
+   "id": "ZOenv_midhi-V10-000225",
+   "base": "V10-000225",
+   "tag": "ZO",
+   "k": "env_midhi",
+   "filt_oos": {
+    "n": 58,
+    "wr": 0.517,
+    "pf": 3.023,
+    "exp_R": 1.024,
+    "dd_pct_at_rung": 1.67
+   },
+   "p_t": 4.9e-05
+  }
+ ],
+ "disclosures": [
+  "all survivors are state-bucket subsets of registry base OOS rows (engine-exact rows; cost-incl)",
+  "id format note: legacy double-prefix 'V10-V10-xxxxxx' in raw results artifact; normalized here",
+  " survivor p_t=0.0 rows are the 6-decimal rounding floor of norm_cdf tails (frozen g1.pvalue_t convention, same across all rounds)",
+  "no orders placed; rc=7 LOCKED; counters untouched"
+ ]
+}

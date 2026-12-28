@@ -1,0 +1,16 @@
+{
+  "step": "deps",
+  "rc": 0,
+  "out": "=== MARKER v543_deps v1 ===\n--- apk packages attempt ---\nfetch https://dl-cdn.alpinelinux.org/alpine/v3.13/community/x86_64/APKINDEX.tar.gz\nERROR: unable to select packages:\n  py3-zmq (no such package):\n    required by: world[py3-zmq]\n--- import re-check ---\nnumpy MISSING\nzmq MISSING\nrequests MISSING\n--- pip fallback for missing ---\n/usr/bin/python3: No module named pip\n--- final import state ---\nnumpy STILL_MISSING\nzmq STILL_MISSING\nrequests STILL_MISSING\n=== END ===\n",
+  "verdict": {
+    "deps": {
+      "numpy": "STILL_MISSING",
+      "zmq": "STILL_MISSING",
+      "requests": "STILL_MISSING"
+    },
+    "marker_ok": true,
+    "summary_verdict": "DEPS_INCOMPLETE"
+  },
+  "tool": "v543_takeover.py",
+  "utc": "2026-12-27T22:51:06Z"
+}

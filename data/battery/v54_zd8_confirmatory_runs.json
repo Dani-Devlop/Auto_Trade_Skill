@@ -21,6 +21,6 @@
  },
  "decision_rule": "perm_p<=0.05 AND split-half expR>0 both => CONFIRMED (evidence upgrade only); otherwise NOT CONFIRMED (honest; cell remains accrual-only, gates unchanged)",
  "verdict": "NOT CONFIRMED",
- "generated_utc": "2026-12-24T18:38:14Z",
+ "generated_utc": "2026-12-28T00:06:48Z",
  "disclosure": "confirmatory evidence ONLY; cell remains accrual-only; promotion forward-gated R142/R145"
 }
