@@ -2,78 +2,79 @@
  "schema": "v58-vb-mining-prereg",
  "phase": "5G-FULL (v58)",
  "rule": "R215 MASSIVE MINING N=10000+",
- "created_utc": "2026-12-28T20:01:05Z",
+ "created_utc": "2026-12-28T20:12:37Z",
+ "amendment_note": "AMEND-1 (pre-run, R13-compliant): original WA..WJ tags REJECTED by runner tag-collision assert (W-block taken by prior families module, zero evaluation had occurred); tags renamed to FREE block FA..FJ; construction semantics, ks grids, bases, gates UNCHANGED; collision-proof assert did its job",
  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
  "predicates_module": "scripts/v58_families_w.py",
- "predicates_module_sha16": "2d9452a63c8051cf",
+ "predicates_module_sha16": "741d587732e15e32",
  "tags": [
-  "WA",
-  "WB",
-  "WC",
-  "WD",
-  "WE",
-  "WF",
-  "WG",
-  "WH",
-  "WI",
-  "WJ"
+  "FA",
+  "FB",
+  "FC",
+  "FD",
+  "FE",
+  "FF",
+  "FG",
+  "FH",
+  "FI",
+  "FJ"
  ],
  "ks_grid": {
-  "WA": [
+  "FA": [
    "coil_lo",
    "coil_midlo",
    "coil_midhi",
    "coil_hi"
   ],
-  "WB": [
+  "FB": [
    "spread_lo",
    "spread_midlo",
    "spread_midhi",
    "spread_hi"
   ],
-  "WC": [
+  "FC": [
    "ren_lo",
    "ren_midlo",
    "ren_midhi",
    "ren_hi"
   ],
-  "WD": [
+  "FD": [
    "upfrac_lo",
    "upfrac_midlo",
    "upfrac_midhi",
    "upfrac_hi"
   ],
-  "WE": [
+  "FE": [
    "hourvol_lo",
    "hourvol_midlo",
    "hourvol_midhi",
    "hourvol_hi"
   ],
-  "WF": [
+  "FF": [
    "vollevel_lo",
    "vollevel_midlo",
    "vollevel_midhi",
    "vollevel_hi"
   ],
-  "WG": [
+  "FG": [
    "rsislope_dn",
    "rsislope_flat",
    "rsislope_up",
    "rsislope_hot"
   ],
-  "WH": [
+  "FH": [
    "skew_neg",
    "skew_flatneg",
    "skew_flatpos",
    "skew_pos"
   ],
-  "WI": [
+  "FI": [
    "acc_cool",
    "acc_flat",
    "acc_warm",
    "acc_hot"
   ],
-  "WJ": [
+  "FJ": [
    "dist_lo",
    "dist_midlo",
    "dist_midhi",
@@ -82,16 +83,16 @@
  },
  "n_tags": 10,
  "n_ks_per_tag": {
-  "WA": 4,
-  "WB": 4,
-  "WC": 4,
-  "WD": 4,
-  "WE": 4,
-  "WF": 4,
-  "WG": 4,
-  "WH": 4,
-  "WI": 4,
-  "WJ": 4
+  "FA": 4,
+  "FB": 4,
+  "FC": 4,
+  "FD": 4,
+  "FE": 4,
+  "FF": 4,
+  "FG": 4,
+  "FH": 4,
+  "FI": 4,
+  "FJ": 4
  },
  "bases_registry": [
   "V10-000000",
@@ -353,7 +354,7 @@
  "staging": "survivors => staged INERT + registered FORWARD-ONLY shadow per prereg enqueue note (rc=7, no orders; demo/live owner-gated); bind = immediate staging per R215, promotion bar unchanged",
  "disclosures": [
   "volume-free predicates (R45); fail-closed fam_cond (None => row dropped => variant fails computability, disclosed)",
-  "zero-overlap: W-tags asserted absent from ALL prior TAGS blocks (runner assert); bases zero-overlap (565 used sids excluded)",
+  "zero-overlap: F-tags asserted absent from ALL prior TAGS blocks (runner assert); bases zero-overlap (565 used sids excluded)",
   "missing series tf => fam_cond None => variant fails (computability, disclosed)",
   "counters namespace untouched: hist 8,125,655 never_summed"
  ]

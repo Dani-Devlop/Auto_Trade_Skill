@@ -75,6 +75,8 @@ def tag_collision_proof():
     prior = set()
     scanned = 0
     for p in sorted((ROOT / "scripts").glob("v*_families*.py")):
+        if p.name == "v58_families_w.py":
+            continue  # own module excluded (zero-overlap vs PRIOR sets only)
         txt = p.read_text()
         m = re.search(r"^TAGS\s*=\s*\((.*?)\)", txt, re.S | re.M)
         if m:

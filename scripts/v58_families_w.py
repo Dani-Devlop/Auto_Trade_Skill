@@ -1,32 +1,32 @@
 #!/usr/bin/env python3
-"""PHASE 5G-FULL (v58) — VB1 MASSIVE MINING W-series predicates (WA..WJ).
+"""PHASE 5G-FULL (v58) — VB1 MASSIVE MINING F-series predicates (FA..FJ).
 
-10 NEW zero-overlap constructions (v58; collision-proof asserted in runner
+10 NEW zero-overlap constructions (v58; FA..FJ block chosen AFTER collision-proof assert rejected WA..WJ (taken by prior module); amend committed BEFORE run per R13; construction semantics unchanged) asserted in runner
 against ALL prior families modules' TAGS). Volume-FREE (metals/FX stores carry
 no volume, R45). Higher-TF reads use the CANONICAL completed-bar helper
 (v561_completed_bar.d1_completed_index; R220). All constructions arithmetically
 DISTINCT from every prior family set (B*/E*/H*/J*/K*/L*/M*/N*/O*/Q*/R/S*/T*/
 U*/V/W-tracks/X/Y/Z series — module docstrings of those sets):
 
-  WA h1 streak of bars fully inside ema20+-0.5*atr14 band (coiling streak)
+  FA h1 streak of bars fully inside ema20+-0.5*atr14 band (coiling streak)
      — location-based streak (ZE was sign run-length; YM was same-color count)
-  WB d1 ema20-ema50 spread z-score, rolling 60 d1 closes (trend spread regime)
+  FB d1 ema20-ema50 spread z-score, rolling 60 d1 closes (trend spread regime)
      — statistical z normalization (YN/YP were ATR-unit cross distances, YK was atr ratio slope)
-  WC h4 two-window range-energy ratio: sum(range,5) / sum(range,20) buckets
+  FC h4 two-window range-energy ratio: sum(range,5) / sum(range,20) buckets
      — sum-over-sum (YH was single-bar rng/rng_mean20; EL was 1-lag ratio)
-  WD d1 up-close fraction over last 12 completed d1 closes EXCLUDING current
+  FD d1 up-close fraction over last 12 completed d1 closes EXCLUDING current
      — windowed exclusion fraction (ZE run-length, YM in-day h1 count, EP majority)
-  WE h1 same-UTC-hour return std over trailing 5 same-hour occurrences
+  FE h1 same-UTC-hour return std over trailing 5 same-hour occurrences
      — hour-seasonal vol regime (KM was d1 range rank raw; no prior hour-seasonal)
-  WF d1 atr14/close level percentile, trailing 250 (price-normalized vol level)
+  FF d1 atr14/close level percentile, trailing 250 (price-normalized vol level)
      — price-normalized ATR level (ZM was atr5/atr20 ratio; KM raw range rank)
-  WG h4 RSI14 3-bar slope buckets (momentum-of-momentum)
+  FG h4 RSI14 3-bar slope buckets (momentum-of-momentum)
      — indicator slope on RSI (no prior RSI-slope family; EA session-typed)
-  WH d1 log-return skewness, trailing 20 completed d1 closes (asymmetry regime)
+  FH d1 log-return skewness, trailing 20 completed d1 closes (asymmetry regime)
      — third-moment statistic (YO median|jump|, ZI std/mean|ret|, YE autocorr)
-  WI h1 atr14 relative acceleration: atr[j]/atr[j-3] - 1 buckets
+  FI h1 atr14 relative acceleration: atr[j]/atr[j-3] - 1 buckets
      — relative vol acceleration (YK was d1 atr5/atr20 slope LEVEL ratio)
-  WJ d1 close distance to trailing 250-bar high, percentile buckets
+  FJ d1 close distance to trailing 250-bar high, percentile buckets
      — DISTANCE percentile to 250-bar extreme (YJ was AGE-since 20-bar extreme)
 
 fam_cond: True/False/None (None = feature unavailable => row dropped,
@@ -40,19 +40,19 @@ import v561_completed_bar as cb
 
 EPS = 1e-12
 
-TAGS = ("WA WB WC WD WE WF WG WH WI WJ").split()
+TAGS = ("FA FB FC FD FE FF FG FH FI FJ").split()
 
 KS_GRID = {
-    "WA": ["coil_lo", "coil_midlo", "coil_midhi", "coil_hi"],
-    "WB": ["spread_lo", "spread_midlo", "spread_midhi", "spread_hi"],
-    "WC": ["ren_lo", "ren_midlo", "ren_midhi", "ren_hi"],
-    "WD": ["upfrac_lo", "upfrac_midlo", "upfrac_midhi", "upfrac_hi"],
-    "WE": ["hourvol_lo", "hourvol_midlo", "hourvol_midhi", "hourvol_hi"],
-    "WF": ["vollevel_lo", "vollevel_midlo", "vollevel_midhi", "vollevel_hi"],
-    "WG": ["rsislope_dn", "rsislope_flat", "rsislope_up", "rsislope_hot"],
-    "WH": ["skew_neg", "skew_flatneg", "skew_flatpos", "skew_pos"],
-    "WI": ["acc_cool", "acc_flat", "acc_warm", "acc_hot"],
-    "WJ": ["dist_lo", "dist_midlo", "dist_midhi", "dist_hi"],
+    "FA": ["coil_lo", "coil_midlo", "coil_midhi", "coil_hi"],
+    "FB": ["spread_lo", "spread_midlo", "spread_midhi", "spread_hi"],
+    "FC": ["ren_lo", "ren_midlo", "ren_midhi", "ren_hi"],
+    "FD": ["upfrac_lo", "upfrac_midlo", "upfrac_midhi", "upfrac_hi"],
+    "FE": ["hourvol_lo", "hourvol_midlo", "hourvol_midhi", "hourvol_hi"],
+    "FF": ["vollevel_lo", "vollevel_midlo", "vollevel_midhi", "vollevel_hi"],
+    "FG": ["rsislope_dn", "rsislope_flat", "rsislope_up", "rsislope_hot"],
+    "FH": ["skew_neg", "skew_flatneg", "skew_flatpos", "skew_pos"],
+    "FI": ["acc_cool", "acc_flat", "acc_warm", "acc_hot"],
+    "FJ": ["dist_lo", "dist_midlo", "dist_midhi", "dist_hi"],
 }
 
 
@@ -100,8 +100,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return None
     a1 = _ind(h1, "atr", j1)
 
-    # ---------------- WA h1 coiling streak inside ema20+-0.5atr band -------
-    if tag == "WA":
+    # ---------------- FA h1 coiling streak inside ema20+-0.5atr band -------
+    if tag == "FA":
         e = _ind(h1, "ema20", j1)
         if a1 is None or e is None or a1 <= EPS or j1 < 25:
             return None
@@ -118,8 +118,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"coil_lo": n <= 1, "coil_midlo": 2 <= n <= 4,
                         "coil_midhi": 5 <= n <= 8, "coil_hi": n >= 9}, k)
 
-    # ---------------- WB d1 ema20-ema50 spread z-score, rolling 60 ---------
-    if tag == "WB":
+    # ---------------- FB d1 ema20-ema50 spread z-score, rolling 60 ---------
+    if tag == "FB":
         st = _d1_state(d1, ts)
         if st is None:
             return None
@@ -148,8 +148,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"spread_lo": z < -1.0, "spread_midlo": -1.0 <= z < -0.25,
                         "spread_midhi": -0.25 <= z < 0.75, "spread_hi": z >= 0.75}, k)
 
-    # ---------------- WC h4 two-window range-energy ratio ------------------
-    if tag == "WC":
+    # ---------------- FC h4 two-window range-energy ratio ------------------
+    if tag == "FC":
         st4 = _tf_state(h4, ts, DUR["h4"], 40)
         if st4 is None:
             return None
@@ -165,8 +165,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"ren_lo": ratio < 0.15, "ren_midlo": 0.15 <= ratio < 0.25,
                         "ren_midhi": 0.25 <= ratio < 0.40, "ren_hi": ratio >= 0.40}, k)
 
-    # ---------------- WD d1 up-close fraction, last 12 excl current --------
-    if tag == "WD":
+    # ---------------- FD d1 up-close fraction, last 12 excl current --------
+    if tag == "FD":
         st = _d1_state(d1, ts)
         if st is None:
             return None
@@ -178,8 +178,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"upfrac_lo": ups < 0.25, "upfrac_midlo": 0.25 <= ups < 0.45,
                         "upfrac_midhi": 0.45 <= ups < 0.65, "upfrac_hi": ups >= 0.65}, k)
 
-    # ---------------- WE h1 same-UTC-hour vol, trailing 5 occurrences ------
-    if tag == "WE":
+    # ---------------- FE h1 same-UTC-hour vol, trailing 5 occurrences ------
+    if tag == "FE":
         if j1 < 200 or a1 is None or a1 <= EPS:
             return None
         hr = int((int(ts) // 3600) % 24)
@@ -200,8 +200,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"hourvol_lo": z < 0.4, "hourvol_midlo": 0.4 <= z < 0.8,
                         "hourvol_midhi": 0.8 <= z < 1.4, "hourvol_hi": z >= 1.4}, k)
 
-    # ---------------- WF d1 atr14/close level percentile, trailing 250 -----
-    if tag == "WF":
+    # ---------------- FF d1 atr14/close level percentile, trailing 250 -----
+    if tag == "FF":
         st = _d1_state(d1, ts)
         if st is None:
             return None
@@ -221,8 +221,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"vollevel_lo": pct < 0.25, "vollevel_midlo": 0.25 <= pct < 0.5,
                         "vollevel_midhi": 0.5 <= pct < 0.75, "vollevel_hi": pct >= 0.75}, k)
 
-    # ---------------- WG h4 RSI14 3-bar slope ------------------------------
-    if tag == "WG":
+    # ---------------- FG h4 RSI14 3-bar slope ------------------------------
+    if tag == "FG":
         st4 = _tf_state(h4, ts, DUR["h4"], 40)
         if st4 is None:
             return None
@@ -235,8 +235,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"rsislope_dn": slope < -8.0, "rsislope_flat": -8.0 <= slope < -1.0,
                         "rsislope_up": -1.0 <= slope < 6.0, "rsislope_hot": slope >= 6.0}, k)
 
-    # ---------------- WH d1 log-return skewness, trailing 20 ---------------
-    if tag == "WH":
+    # ---------------- FH d1 log-return skewness, trailing 20 ---------------
+    if tag == "FH":
         st = _d1_state(d1, ts)
         if st is None:
             return None
@@ -257,8 +257,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"skew_neg": sk < -0.8, "skew_flatneg": -0.8 <= sk < -0.1,
                         "skew_flatpos": -0.1 <= sk < 0.5, "skew_pos": sk >= 0.5}, k)
 
-    # ---------------- WI h1 atr relative acceleration -----------------------
-    if tag == "WI":
+    # ---------------- FI h1 atr relative acceleration -----------------------
+    if tag == "FI":
         a0 = _ind(h1, "atr", j1)
         a3 = _ind(h1, "atr", j1 - 3)
         if a0 is None or a3 is None or a3 <= EPS or a0 <= EPS:
@@ -267,8 +267,8 @@ def fam_cond(tag, k, ts, side, h1, h4, d1, xau, xag, xau_d1, xag_d1):
         return _bucket({"acc_cool": acc < -0.10, "acc_flat": -0.10 <= acc < 0.02,
                         "acc_warm": 0.02 <= acc < 0.15, "acc_hot": acc >= 0.15}, k)
 
-    # ---------------- WJ d1 close distance to 250-bar high -----------------
-    if tag == "WJ":
+    # ---------------- FJ d1 close distance to 250-bar high -----------------
+    if tag == "FJ":
         st = _d1_state(d1, ts)
         if st is None:
             return None
