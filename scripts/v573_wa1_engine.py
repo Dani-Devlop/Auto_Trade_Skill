@@ -31,6 +31,33 @@ PREREG_SHA_FILE = ROOT / "scripts/v573_wa_prereg_sha.txt"
 TRAIN_FRAC, TEST_FRAC, STEP_FRAC, MAX_FOLDS, EMBARGO_BARS = 0.4, 0.2, 0.2, 8, 24
 
 
+
+_BNV_WA = ROOT / "data/universe/binance_vision"
+_ORIG_LOAD = vb.load_series
+
+
+def _wa_load_series(symbol, tf):
+    """WA-scoped loader: wa_<SYM>_<TF>_full.csv.gz first (v57.3 WA0 fetch,
+    non-colliding namespace), else the canonical loader (committed stores /
+    histdata) — parity-test data plane untouched."""
+    import gzip as _gzip
+    if symbol.endswith("USDT"):
+        pth = _BNV_WA / ("wa_%s_%s_full.csv.gz" % (symbol, tf))
+        if pth.exists():
+            arr = vb._read_csv_gz(pth)
+            if arr is not None and len(arr):
+                arr = arr[np.argsort(arr[:, 0], kind="stable")]
+                o, h, l, c, v, ts = arr[:, 1], arr[:, 2], arr[:, 3], arr[:, 4], arr[:, 5], arr[:, 0]
+                keep = np.ones(len(ts), dtype=bool)
+                keep[1:] = np.diff(ts) > 0
+                return {"ts": ts[keep].astype(np.int64), "o": o[keep], "h": h[keep],
+                        "l": l[keep], "c": c[keep], "v": np.maximum(v[keep], 0.0),
+                        "n": int(keep.sum()), "symbol": symbol, "tf": tf}
+    return _ORIG_LOAD(symbol, tf)
+
+
+vb.load_series, _WA_LOAD = _wa_load_series, True  # WA scripts run under the WA loader
+
 def prereg():
     sha = hashlib.sha256(PREREG_PATH.read_bytes()).hexdigest()[:16]
     assert sha == PREREG_SHA_FILE.read_text().strip(), "prereg drift: %s" % sha

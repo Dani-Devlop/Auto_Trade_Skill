@@ -4061,7 +4061,6 @@ def main() -> int:
             else:
                 import datetime as _dt
                 _fs = _dt.datetime.strptime(TRACK_VWA_FORWARD_START_UTC, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc)
-                _t0 = _dt.datetime.fromtimestamp(int(trades[0][0]) if trades else 0, _dt.timezone.utc) if trades else None
                 trades = [t for t in trades if _dt.datetime.fromtimestamp(int(t[0]), _dt.timezone.utc) >= _fs]
                 vwa_bound_row = True
             vwa_raw_fwd = len(trades)

@@ -94,7 +94,7 @@ def main():
             if rows and sc is not None:
                 key = (symbol, sc["tf"])
                 if key not in fold_cache:
-                    s = vb.load_series(symbol, sc["tf"])
+                    s = wa._wa_load_series(symbol, sc["tf"])
                     if s is None:
                         fold_cache[key] = ([], None)
                     else:

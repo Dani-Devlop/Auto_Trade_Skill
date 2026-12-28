@@ -9,7 +9,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/BTCUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_BTCUSDT_d1_full.csv.gz"
   },
   "BTCUSDT_h1": {
    "rows": 26231,
@@ -17,7 +17,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/BTCUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_BTCUSDT_h1_full.csv.gz"
   },
   "ETHUSDT_d1": {
    "rows": 1093,
@@ -25,7 +25,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ETHUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ETHUSDT_d1_full.csv.gz"
   },
   "ETHUSDT_h1": {
    "rows": 26231,
@@ -33,7 +33,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ETHUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ETHUSDT_h1_full.csv.gz"
   },
   "BNBUSDT_d1": {
    "rows": 1093,
@@ -41,7 +41,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/BNBUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_BNBUSDT_d1_full.csv.gz"
   },
   "BNBUSDT_h1": {
    "rows": 26231,
@@ -49,7 +49,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/BNBUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_BNBUSDT_h1_full.csv.gz"
   },
   "ADAUSDT_d1": {
    "rows": 1093,
@@ -57,7 +57,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ADAUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ADAUSDT_d1_full.csv.gz"
   },
   "ADAUSDT_h1": {
    "rows": 26231,
@@ -65,7 +65,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ADAUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ADAUSDT_h1_full.csv.gz"
   },
   "DOTUSDT_d1": {
    "rows": 1093,
@@ -73,7 +73,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/DOTUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_DOTUSDT_d1_full.csv.gz"
   },
   "DOTUSDT_h1": {
    "rows": 26231,
@@ -81,7 +81,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/DOTUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_DOTUSDT_h1_full.csv.gz"
   },
   "LINKUSDT_d1": {
    "rows": 1093,
@@ -89,7 +89,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/LINKUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_LINKUSDT_d1_full.csv.gz"
   },
   "LINKUSDT_h1": {
    "rows": 26231,
@@ -97,7 +97,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/LINKUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_LINKUSDT_h1_full.csv.gz"
   },
   "XRPUSDT_d1": {
    "rows": 1093,
@@ -105,7 +105,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/XRPUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_XRPUSDT_d1_full.csv.gz"
   },
   "XRPUSDT_h1": {
    "rows": 26231,
@@ -113,7 +113,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/XRPUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_XRPUSDT_h1_full.csv.gz"
   },
   "SOLUSDT_d1": {
    "rows": 1093,
@@ -121,7 +121,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SOLUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SOLUSDT_d1_full.csv.gz"
   },
   "SOLUSDT_h1": {
    "rows": 26231,
@@ -129,7 +129,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SOLUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SOLUSDT_h1_full.csv.gz"
   },
   "AVAXUSDT_d1": {
    "rows": 1093,
@@ -137,7 +137,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/AVAXUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_AVAXUSDT_d1_full.csv.gz"
   },
   "AVAXUSDT_h1": {
    "rows": 26231,
@@ -145,7 +145,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/AVAXUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_AVAXUSDT_h1_full.csv.gz"
   },
   "MATICUSDT_d1": {
    "rows": 254,
@@ -153,7 +153,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2024-09-10",
-   "file": "data/universe/binance_vision/MATICUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_MATICUSDT_d1_full.csv.gz"
   },
   "MATICUSDT_h1": {
    "rows": 6075,
@@ -161,7 +161,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2024-09-10",
-   "file": "data/universe/binance_vision/MATICUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_MATICUSDT_h1_full.csv.gz"
   },
   "ATOMUSDT_d1": {
    "rows": 1093,
@@ -169,7 +169,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ATOMUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ATOMUSDT_d1_full.csv.gz"
   },
   "ATOMUSDT_h1": {
    "rows": 26231,
@@ -177,7 +177,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ATOMUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ATOMUSDT_h1_full.csv.gz"
   },
   "UNIUSDT_d1": {
    "rows": 1093,
@@ -185,7 +185,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/UNIUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_UNIUSDT_d1_full.csv.gz"
   },
   "UNIUSDT_h1": {
    "rows": 26231,
@@ -193,7 +193,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/UNIUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_UNIUSDT_h1_full.csv.gz"
   },
   "LTCUSDT_d1": {
    "rows": 1093,
@@ -201,7 +201,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/LTCUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_LTCUSDT_d1_full.csv.gz"
   },
   "LTCUSDT_h1": {
    "rows": 26231,
@@ -209,7 +209,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/LTCUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_LTCUSDT_h1_full.csv.gz"
   },
   "ETCUSDT_d1": {
    "rows": 1093,
@@ -217,7 +217,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ETCUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ETCUSDT_d1_full.csv.gz"
   },
   "ETCUSDT_h1": {
    "rows": 26231,
@@ -225,7 +225,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ETCUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ETCUSDT_h1_full.csv.gz"
   },
   "FILUSDT_d1": {
    "rows": 1093,
@@ -233,7 +233,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/FILUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_FILUSDT_d1_full.csv.gz"
   },
   "FILUSDT_h1": {
    "rows": 26231,
@@ -241,7 +241,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/FILUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_FILUSDT_h1_full.csv.gz"
   },
   "ALGOUSDT_d1": {
    "rows": 1093,
@@ -249,7 +249,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ALGOUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ALGOUSDT_d1_full.csv.gz"
   },
   "ALGOUSDT_h1": {
    "rows": 26231,
@@ -257,7 +257,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ALGOUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ALGOUSDT_h1_full.csv.gz"
   },
   "VETUSDT_d1": {
    "rows": 1093,
@@ -265,7 +265,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/VETUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_VETUSDT_d1_full.csv.gz"
   },
   "VETUSDT_h1": {
    "rows": 26231,
@@ -273,7 +273,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/VETUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_VETUSDT_h1_full.csv.gz"
   },
   "TRXUSDT_d1": {
    "rows": 1093,
@@ -281,7 +281,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/TRXUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_TRXUSDT_d1_full.csv.gz"
   },
   "TRXUSDT_h1": {
    "rows": 26231,
@@ -289,7 +289,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/TRXUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_TRXUSDT_h1_full.csv.gz"
   },
   "NEOUSDT_d1": {
    "rows": 1093,
@@ -297,7 +297,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/NEOUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_NEOUSDT_d1_full.csv.gz"
   },
   "NEOUSDT_h1": {
    "rows": 26231,
@@ -305,7 +305,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/NEOUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_NEOUSDT_h1_full.csv.gz"
   },
   "ICPUSDT_d1": {
    "rows": 1093,
@@ -313,7 +313,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ICPUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ICPUSDT_d1_full.csv.gz"
   },
   "ICPUSDT_h1": {
    "rows": 26231,
@@ -321,7 +321,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ICPUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ICPUSDT_h1_full.csv.gz"
   },
   "AAVEUSDT_d1": {
    "rows": 1093,
@@ -329,7 +329,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/AAVEUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_AAVEUSDT_d1_full.csv.gz"
   },
   "AAVEUSDT_h1": {
    "rows": 26231,
@@ -337,7 +337,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/AAVEUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_AAVEUSDT_h1_full.csv.gz"
   },
   "SUSHIUSDT_d1": {
    "rows": 1093,
@@ -345,7 +345,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SUSHIUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SUSHIUSDT_d1_full.csv.gz"
   },
   "SUSHIUSDT_h1": {
    "rows": 26231,
@@ -353,7 +353,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SUSHIUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SUSHIUSDT_h1_full.csv.gz"
   },
   "COMPUSDT_d1": {
    "rows": 1093,
@@ -361,7 +361,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/COMPUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_COMPUSDT_d1_full.csv.gz"
   },
   "COMPUSDT_h1": {
    "rows": 26231,
@@ -369,7 +369,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/COMPUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_COMPUSDT_h1_full.csv.gz"
   },
   "SNXUSDT_d1": {
    "rows": 1093,
@@ -377,7 +377,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SNXUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SNXUSDT_d1_full.csv.gz"
   },
   "SNXUSDT_h1": {
    "rows": 26231,
@@ -385,7 +385,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SNXUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SNXUSDT_h1_full.csv.gz"
   },
   "YFIUSDT_d1": {
    "rows": 1093,
@@ -393,7 +393,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/YFIUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_YFIUSDT_d1_full.csv.gz"
   },
   "YFIUSDT_h1": {
    "rows": 26231,
@@ -401,7 +401,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/YFIUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_YFIUSDT_h1_full.csv.gz"
   },
   "CRVUSDT_d1": {
    "rows": 1093,
@@ -409,7 +409,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/CRVUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_CRVUSDT_d1_full.csv.gz"
   },
   "CRVUSDT_h1": {
    "rows": 26231,
@@ -417,7 +417,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/CRVUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_CRVUSDT_h1_full.csv.gz"
   },
   "1INCHUSDT_d1": {
    "rows": 1093,
@@ -425,7 +425,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/1INCHUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_1INCHUSDT_d1_full.csv.gz"
   },
   "1INCHUSDT_h1": {
    "rows": 26231,
@@ -433,7 +433,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/1INCHUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_1INCHUSDT_h1_full.csv.gz"
   },
   "ENJUSDT_d1": {
    "rows": 1093,
@@ -441,7 +441,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ENJUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ENJUSDT_d1_full.csv.gz"
   },
   "ENJUSDT_h1": {
    "rows": 26231,
@@ -449,7 +449,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ENJUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ENJUSDT_h1_full.csv.gz"
   },
   "CHZUSDT_d1": {
    "rows": 1093,
@@ -457,7 +457,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/CHZUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_CHZUSDT_d1_full.csv.gz"
   },
   "CHZUSDT_h1": {
    "rows": 26231,
@@ -465,7 +465,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/CHZUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_CHZUSDT_h1_full.csv.gz"
   },
   "THETAUSDT_d1": {
    "rows": 1093,
@@ -473,7 +473,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/THETAUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_THETAUSDT_d1_full.csv.gz"
   },
   "THETAUSDT_h1": {
    "rows": 26231,
@@ -481,7 +481,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/THETAUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_THETAUSDT_h1_full.csv.gz"
   },
   "XTZUSDT_d1": {
    "rows": 1093,
@@ -489,7 +489,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/XTZUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_XTZUSDT_d1_full.csv.gz"
   },
   "XTZUSDT_h1": {
    "rows": 26231,
@@ -497,7 +497,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/XTZUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_XTZUSDT_h1_full.csv.gz"
   },
   "SANDUSDT_d1": {
    "rows": 1093,
@@ -505,7 +505,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SANDUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SANDUSDT_d1_full.csv.gz"
   },
   "SANDUSDT_h1": {
    "rows": 26231,
@@ -513,7 +513,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/SANDUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_SANDUSDT_h1_full.csv.gz"
   },
   "MANAUSDT_d1": {
    "rows": 1093,
@@ -521,7 +521,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/MANAUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_MANAUSDT_d1_full.csv.gz"
   },
   "MANAUSDT_h1": {
    "rows": 26231,
@@ -529,7 +529,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/MANAUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_MANAUSDT_h1_full.csv.gz"
   },
   "AXSUSDT_d1": {
    "rows": 1093,
@@ -537,7 +537,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/AXSUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_AXSUSDT_d1_full.csv.gz"
   },
   "AXSUSDT_h1": {
    "rows": 26231,
@@ -545,7 +545,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/AXSUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_AXSUSDT_h1_full.csv.gz"
   },
   "GALAUSDT_d1": {
    "rows": 1093,
@@ -553,7 +553,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/GALAUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_GALAUSDT_d1_full.csv.gz"
   },
   "GALAUSDT_h1": {
    "rows": 26231,
@@ -561,7 +561,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/GALAUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_GALAUSDT_h1_full.csv.gz"
   },
   "ROSEUSDT_d1": {
    "rows": 1093,
@@ -569,7 +569,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ROSEUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ROSEUSDT_d1_full.csv.gz"
   },
   "ROSEUSDT_h1": {
    "rows": 26231,
@@ -577,7 +577,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ROSEUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ROSEUSDT_h1_full.csv.gz"
   },
   "NEARUSDT_d1": {
    "rows": 1093,
@@ -585,7 +585,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/NEARUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_NEARUSDT_d1_full.csv.gz"
   },
   "NEARUSDT_h1": {
    "rows": 26231,
@@ -593,7 +593,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/NEARUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_NEARUSDT_h1_full.csv.gz"
   },
   "FTMUSDT_d1": {
    "rows": 379,
@@ -601,7 +601,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2025-01-13",
-   "file": "data/universe/binance_vision/FTMUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_FTMUSDT_d1_full.csv.gz"
   },
   "FTMUSDT_h1": {
    "rows": 9075,
@@ -609,7 +609,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2025-01-13",
-   "file": "data/universe/binance_vision/FTMUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_FTMUSDT_h1_full.csv.gz"
   },
   "HBARUSDT_d1": {
    "rows": 1093,
@@ -617,7 +617,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/HBARUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_HBARUSDT_d1_full.csv.gz"
   },
   "HBARUSDT_h1": {
    "rows": 26231,
@@ -625,7 +625,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/HBARUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_HBARUSDT_h1_full.csv.gz"
   },
   "ICXUSDT_d1": {
    "rows": 977,
@@ -633,7 +633,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-09-03",
-   "file": "data/universe/binance_vision/ICXUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ICXUSDT_d1_full.csv.gz"
   },
   "ICXUSDT_h1": {
    "rows": 23427,
@@ -641,7 +641,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-09-03",
-   "file": "data/universe/binance_vision/ICXUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ICXUSDT_h1_full.csv.gz"
   },
   "ZILUSDT_d1": {
    "rows": 1093,
@@ -649,7 +649,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ZILUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ZILUSDT_d1_full.csv.gz"
   },
   "ZILUSDT_h1": {
    "rows": 26231,
@@ -657,7 +657,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ZILUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ZILUSDT_h1_full.csv.gz"
   },
   "QTUMUSDT_d1": {
    "rows": 1093,
@@ -665,7 +665,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/QTUMUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_QTUMUSDT_d1_full.csv.gz"
   },
   "QTUMUSDT_h1": {
    "rows": 26231,
@@ -673,7 +673,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/QTUMUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_QTUMUSDT_h1_full.csv.gz"
   },
   "OMGUSDT_d1": {
    "rows": 169,
@@ -681,7 +681,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2024-06-17",
-   "file": "data/universe/binance_vision/OMGUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_OMGUSDT_d1_full.csv.gz"
   },
   "OMGUSDT_h1": {
    "rows": 4035,
@@ -689,7 +689,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2024-06-17",
-   "file": "data/universe/binance_vision/OMGUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_OMGUSDT_h1_full.csv.gz"
   },
   "BATUSDT_d1": {
    "rows": 1093,
@@ -697,7 +697,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/BATUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_BATUSDT_d1_full.csv.gz"
   },
   "BATUSDT_h1": {
    "rows": 26231,
@@ -705,7 +705,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/BATUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_BATUSDT_h1_full.csv.gz"
   },
   "ZRXUSDT_d1": {
    "rows": 1093,
@@ -713,7 +713,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ZRXUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ZRXUSDT_d1_full.csv.gz"
   },
   "ZRXUSDT_h1": {
    "rows": 26231,
@@ -721,7 +721,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/ZRXUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_ZRXUSDT_h1_full.csv.gz"
   },
   "KNCUSDT_d1": {
    "rows": 1093,
@@ -729,7 +729,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/KNCUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_KNCUSDT_d1_full.csv.gz"
   },
   "KNCUSDT_h1": {
    "rows": 26231,
@@ -737,7 +737,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-12-28",
-   "file": "data/universe/binance_vision/KNCUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_KNCUSDT_h1_full.csv.gz"
   },
   "RENUSDT_d1": {
    "rows": 345,
@@ -745,7 +745,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2024-12-10",
-   "file": "data/universe/binance_vision/RENUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_RENUSDT_d1_full.csv.gz"
   },
   "RENUSDT_h1": {
    "rows": 8259,
@@ -753,7 +753,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2024-12-10",
-   "file": "data/universe/binance_vision/RENUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_RENUSDT_h1_full.csv.gz"
   },
   "LRCUSDT_d1": {
    "rows": 822,
@@ -761,7 +761,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-04-01",
-   "file": "data/universe/binance_vision/LRCUSDT_d1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_LRCUSDT_d1_full.csv.gz"
   },
   "LRCUSDT_h1": {
    "rows": 19707,
@@ -769,7 +769,7 @@
    "bad_bars": 0,
    "first_utc": "2024-01-01",
    "last_utc": "2026-04-01",
-   "file": "data/universe/binance_vision/LRCUSDT_h1_full.csv.gz"
+   "file": "data/universe/binance_vision/wa_LRCUSDT_h1_full.csv.gz"
   }
  },
  "fx": {
@@ -801,6 +801,7 @@
   "indices: VA-era files lost with sandbox recycle; best-effort re-fetch where API allows, else disclosed",
   "CSV payloads local-only (V1/VA precedent); manifest + sha256 committed",
   "metals XAUUSD/XAGUSD local histdata full granularity 2024+2025",
-  "this manifest committed BEFORE evaluation run (R13/R214 order)"
+  "this manifest committed BEFORE evaluation run (R13/R214 order)",
+  "AMEND-1 (post-commit, disclosed): files renamed wa_* to avoid shadowing the committed single-file crypto stores consumed by parity tests + executor features (load_series glob collision found by test_v33_trackx parity); run consumed the SAME bytes (rename only) => v573_wa_run.json unchanged"
  ]
 }

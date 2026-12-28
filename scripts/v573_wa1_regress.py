@@ -32,7 +32,7 @@ def main():
     sid = cell["base_sid"]
     sc = ab1.SCENS[sid]
     symbol = "EURUSD"  # retarget: regression on a clean FX symbol
-    s = vb.load_series(symbol, sc["tf"])
+    s = wa._wa_load_series(symbol, sc["tf"])
     folds = wa.wf_folds(s["n"])
     assert folds, "no folds"
     # R1
@@ -62,7 +62,7 @@ def main():
     cut_idx = min(thi_hi + margin, s["n"])
     cut_ts = int(ts_arr[cut_idx - 1]) + 1
     thi_ts = int(ts_arr[thi_hi - 1]) + 1
-    orig_load = vb.load_series
+    orig_load = wa._wa_load_series
     def truncated_load(symbol_, tf_, *a, **k):
         s_ = orig_load(symbol_, tf_)
         if s_ is None or tf_ != sc["tf"]:
