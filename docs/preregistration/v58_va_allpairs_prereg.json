@@ -1,0 +1,72 @@
+{
+  "schema": "v58-va-allpairs-prereg",
+  "phase": "5G-FULL (v58)",
+  "rule": "R214 COMPREHENSIVE BACKTEST ALL PAIRS",
+  "created_utc": "2026-12-28T20:05:00Z",
+  "author": "Dani-Devlop <214831379+Dani-Devlop@users.noreply.github.com>",
+  "purpose": "Comprehensive backtest of the battery core family set across ALL available pairs (FX/crypto/metals/indices), complete coverage, honest zero/fail disclosed. Frozen gate tuple verbatim; NO bar lowering; NO fabrication.",
+  "universe": {
+    "fx": ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","NZDUSD","USDCHF","EURJPY","GBPJPY","EURGBP","AUDJPY","CADJPY","NZDJPY","CHFJPY","AUDCAD","AUDNZD","CADCHF","EURAUD","EURCHF","EURNZD","GBPAUD","GBPCAD","GBPCHF","GBPNZD","NZDCAD","NZDCHF"],
+    "crypto": ["BTCUSDT","ETHUSDT","BNBUSDT","ADAUSDT","DOTUSDT","LINKUSDT","XRPUSDT","SOLUSDT","AVAXUSDT","MATICUSDT","ATOMUSDT","UNIUSDT","LTCUSDT","ETCUSDT","FILUSDT","ALGOUSDT","VETUSDT","TRXUSDT","NEOUSDT","ICPUSDT","AAVEUSDT","SUSHIUSDT","COMPUSDT","SNXUSDT","YFIUSDT","CRVUSDT","1INCHUSDT","ENJUSDT","CHZUSDT","THETAUSDT"],
+    "metals": ["XAUUSD","XAGUSD","XPTUSD","XPDUSD"],
+    "indices": ["SPX500","NSD100","US30","JP225","UK100","GER30","FRA40","AUS200","HK50","CHN50","IND50","SGP20","TWSE","CN50"],
+    "n_symbols": 74
+  },
+  "data_policy": {
+    "tf": "d1",
+    "window_start_utc": "2024-01-01T00:00:00Z",
+    "window_end_rule": "last COMPLETED d1 bar at run start (completed-bar discipline R220; live partial bar excluded)",
+    "crypto_source": "https://data-api.binance.vision/api/v3/klines interval=1d (public, unauthenticated); paginated; ts epoch-seconds written",
+    "noncrypto_source": "Yahoo Finance chart API v8 (UA header; 429 backoff)",
+    "local_committed_series_used_when_present": ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","NZDUSD","USDCHF","EURJPY","GBPJPY","EURGBP","AUDJPY","CADJPY","CHFJPY","EURAUD","EURCHF","GBPCHF","XAUUSD","XAGUSD","SPX500->SPXUSD","NSD100->NSXUSD","JP225->JPXJPY"],
+    "yahoo_symbol_map": {
+      "AUDCAD": "AUDCAD=X", "AUDNZD": "AUDNZD=X", "CADCHF": "CADCHF=X", "EURNZD": "EURNZD=X",
+      "GBPAUD": "GBPAUD=X", "GBPCAD": "GBPCAD=X", "GBPNZD": "GBPNZD=X", "NZDCAD": "NZDCAD=X",
+      "NZDCHF": "NZDCHF=X", "NZDJPY": "NZDJPY=X",
+      "XPTUSD": "PL=F (platinum futures proxy, disclosed)", "XPDUSD": "PA=F (palladium futures proxy, disclosed)",
+      "US30": "^DJI", "UK100": "^FTSE", "GER30": "^GDAXI", "FRA40": "^FCHI", "AUS200": "^AXJO",
+      "HK50": "^HSI", "CHN50": "^HSCE (proxy, disclosed)", "IND50": "^NSEI", "SGP20": "^STI",
+      "TWSE": "^TWII", "CN50": "000001.SS (Shanghai Composite proxy, disclosed)"
+    },
+    "matic_note": "MATICUSDT delisted/renamed POL by Binance; fetch tries MATICUSDT then POLUSDT as documented fallback; substitution disclosed in manifest if used",
+    "min_bars": 300,
+    "short_series_policy": "symbols below 300 bars or with NaNs are recorded DATA_SHORT and excluded from evaluation (counted verbatim, never interpolated)"
+  },
+  "families": ["pullback_ma__p0__be1r_t__long","pullback_ma__p1__be1r_t__long","pullback_ma__p0__be1r_t__short","pullback_ma__p1__be1r_t__short","divergence__p0__be1r_t__long","divergence__p0__be1r_t__short","breakout_pullback__p0__be1r_t__long","breakout_pullback__p0__be1r_t__short","breakout_donchian__p0__R3__long","breakout_donchian__p0__R3__short","nr_breakout__p0__R3__long","nr_breakout__p0__R3__short"],
+  "family_note": "12 registry-native families (428-family registry, verbatim definitions). Track B names squeeze_break/vol_breakout are RETIRED (owner word, counters frozen); the registry-native breakout class (breakout_pullback, breakout_donchian, nr_breakout) covers the same breakout edge class and is used instead. Mechanical selection, no re-shop.",
+  "n_declared": 888,
+  "scenario_order": "class order fx->crypto->metals->indices (universe order above), family order families list above; ids V58VA-0001..0888 mechanical enumeration, NO selection",
+  "engine": "corrected_bias_rows (v33_conventions) over ab1.SCENS injected VA scenarios; engine-exact replay, self-parity asserted per scenario; IS/OOS battery-convention flag r[13] (purge boundary embedded in engine)",
+  "intel_gate": "none",
+  "intel_disclosure": "Intel post-filters (CGATE COT-z / FGATE funding-p90) NOT applied in VA: COT/funding history covers the original battery universe only; CostEngine is documented fail-open for missing symbols so applying them to new symbols is a no-op. Frozen gates n/pf/dd/cost2x/p_t/BH unchanged. Intel gates are trade SUBSET filters; omitting them is a scope note, NOT a bar lowering.",
+  "cost_policy": {
+    "committed_per_symbol_used_where_covered": true,
+    "new_symbols_class_default": "mechanical class-default: fx_cross -> median rt_typical_pips of committed fx_cross entries (pip_size by quote ccy: JPY 0.01 else 0.0001); indices -> copy committed SPXUSD entry verbatim; XPTUSD/XPDUSD -> copy committed XAUUSD entry (metal class); crypto -> engine tier path with mechanical extension BTCUSDT/ETHUSDT -> t1_core, all other USDT -> t1_alt",
+    "provenance": "ASSUMED-TYPICAL class defaults disclosed; cost model measured entries untouched; cost2x sweep preserved"
+  },
+  "gates": {
+    "note": "VERBATIM frozen tuple (docs/preregistration/v51_yf_research_prereg.json#gates identity asserted in runner); filt==base (NO predicate filter in VA) so filt_pf_vs_base and shuffle-vs-filt are NON-DISCRIMINATIVE here and are computed mechanically but cannot fail; disclosed as N/A scope, NOT a relaxation",
+    "filt_n_min": 50,
+    "filt_pf_min": 1.5,
+    "filt_dd_max": 15,
+    "cost2x_pf_min": 1.5,
+    "cost2x_expR_gt": 0,
+    "p_t_max": 0.05,
+    "bh_alpha": 0.05,
+    "shuffle_seed": 1234
+  },
+  "bind_criteria_va4": {
+    "note": "PROMOTION BAR (campaign, never lowered): per family POOLED across symbols",
+    "n_min": 200,
+    "min_symbols_contributing_10": 2,
+    "regime_diversity": "regime dimension = all (unconditional family); year-half split (2024H2..2026H2) descriptive diversity check: both halves must be net-positive",
+    "wr_min": 0.55,
+    "pf_min": 1.5,
+    "dd_max_pct": 15,
+    "cost2x_pf_min": 1.5,
+    "cost2x_expR_gt": 0,
+    "p_t_max": 0.05,
+    "binding_action": "PASS family => staged INERT + registered FORWARD-ONLY shadow (rc=7, no orders; demo/live owner-gated per R25/R207); FAIL/zero => honest zero disclosed verbatim"
+  },
+  "honesty": "no fabricated metrics; every number traces to artifact data/battery/v58_va_results.json + fetch manifest; short/missing series disclosed verbatim; counters namespace untouched (hist 8,125,655 never_summed)"
+}
