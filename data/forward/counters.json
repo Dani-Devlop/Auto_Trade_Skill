@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-28T23:15:32Z",
+ "generated_utc": "2026-12-28T23:30:33Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -394,6 +394,12 @@
   ],
   "track_au": [
    "TRACKAU-001"
+  ],
+  "track_vwa": [
+   "TRACKVWA-001",
+   "TRACKVWA-002",
+   "TRACKVWA-003",
+   "TRACKVWA-004"
   ],
   "track_cs": [
    "TRACKCS-001",
@@ -805,6 +811,13 @@
   "TRACKAS-017": 0,
   "TRACKAS-018": 0
  },
+ "track_vwa_trades_forward": 0,
+ "track_vwa_cells_forward": {
+  "TRACKVWA-002": 0,
+  "TRACKVWA-004": 0
+ },
+ "track_vwa_bound_utc": null,
+ "track_vwa_note": "Track VWA cells (v57.3 WA5 BIND PASSERS, owner word, R224+R162 accrual-only): 4 BH-FDR walk-forward survivors of the v57.3 MASSIVE WALK-FORWARD (prereg sha16 b7f1691b70023fe0 commit BEFORE run R13; run data/battery/v573_wa_run.json = 5460/5460 combos, bar_tests 14,380,660, gate-passers 6, BH survivors 4; gates R224 VERBATIM exp>0/PF>1.5/DD<15/wr>0.5/Sharpe>1.0 + BH-FDR alpha 0.05 across the full grid; anchored purged+embargo WF train40/test20/step20/max8; NO-LOOKAHEAD regression R1/R2/R3 PASS; retarget = registry base VERBATIM symbol-swap ONLY; filters SHARED v51_families_q/v48_families_k parity by construction); cells: TRACKVWA-001 = TRACKAS-013 x USDJPY (n_test 58 PF 7.54 exp_R 1.86 dd 0.62 sharpe 1.03), TRACKVWA-002 = TRACKAK-015 x XAUUSD (n_test 56 PF 15.40 exp_R 1.49 dd 0.27 sharpe 1.05), TRACKVWA-003 = TRACKAS-007 x XAGUSD (n_test 59 PF 16.35 exp_R 2.28 dd 0.50 sharpe 1.74), TRACKVWA-004 = TRACKAK-005 x XAUUSD (n_test 15 THIN PF 367.58 exp_R 3.84 dd 0.02 sharpe 1.01 \u2014 thin-n flagged disclosed); promotion still forward-gated R142/R145 (live n>=30 verdict UNCHANGED); FX/metals symbols fail-closed zero-accrual until the 2026 store gap is repaired (owner fork); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); never summed with historical 8,125,655",
  "track_at_trades_forward": 0,
  "track_at_cells_forward": {},
  "track_au_trades_forward": 0,
