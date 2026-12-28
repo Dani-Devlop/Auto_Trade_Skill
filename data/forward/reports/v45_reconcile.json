@@ -1,6 +1,6 @@
 {
  "schema": "v45.1-GB2-reconcile",
- "generated_utc": "2026-12-28T22:44:47Z",
+ "generated_utc": "2026-12-28T23:24:59Z",
  "state_root": "/root/forward_state",
  "shadow": {
   "journal": {
@@ -53,6 +53,7 @@
    "track_tz": 0,
    "track_u2": 0,
    "track_v": 0,
+   "track_vwa": 0,
    "track_w": 0,
    "track_x": 0,
    "track_y": 0,
