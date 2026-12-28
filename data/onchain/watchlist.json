@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T10:24:14Z",
+ "generated_utc": "2026-12-28T18:10:25Z",
  "disclaimer": "research input only (R203) - NOT a trade signal; CEX labels are public community labels UNVERIFIED-HERE; on-chain family is a separate research family gated by frozen bars",
  "sources": {
   "paid_apis": "UNAVAILABLE (no owner API keys in device .env: Nansen/Glassnode/CryptoQuant/Arkham/WhaleAlert all absent; disclosed verbatim)",
@@ -71,8 +71,8 @@
    "rank": 1,
    "addr_short": "0xa822a9ce...18d748",
    "addr": "0xa822a9ceb6d6cb5b565bd10098abcfa9cf18d748",
-   "leaderboard_account_value_usd": 13729954588.694178,
-   "clearinghouse_account_value_usd": 6543.13,
+   "leaderboard_account_value_usd": 13790503962.250511,
+   "clearinghouse_account_value_usd": 6468.13,
    "window_perf": {
     "day": {
      "pnl": 0.0,
@@ -88,7 +88,7 @@
    "rank": 2,
    "addr_short": "0x1c498a93...e1cc3f",
    "addr": "0x1c498a93b145e7a73d69691e9023f6f308e1cc3f",
-   "leaderboard_account_value_usd": 4132280025.683271,
+   "leaderboard_account_value_usd": 4002041398.993427,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -105,7 +105,7 @@
    "rank": 3,
    "addr_short": "0x24de6b77...a71b0f",
    "addr": "0x24de6b77e8bc31c40aa452926daa6bbab7a71b0f",
-   "leaderboard_account_value_usd": 870247110.584099,
+   "leaderboard_account_value_usd": 895604329.966276,
    "clearinghouse_account_value_usd": 4500.0,
    "window_perf": {
     "day": {
@@ -122,7 +122,7 @@
    "rank": 4,
    "addr_short": "0x393d0b87...082109",
    "addr": "0x393d0b87ed38fc779fd9611144ae649ba6082109",
-   "leaderboard_account_value_usd": 575210998.009618,
+   "leaderboard_account_value_usd": 567768888.574236,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -139,12 +139,12 @@
    "rank": 5,
    "addr_short": "0xaacda0c3...a481a6",
    "addr": "0xaacda0c3abb5da3d13cd5c1429b0a7410aa481a6",
-   "leaderboard_account_value_usd": 518112040.2228,
+   "leaderboard_account_value_usd": 502222039.1573,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
-     "pnl": 6342000.3107,
-     "roi": 0.0123922852
+     "pnl": 0.0,
+     "roi": 0.0
     }
    },
    "n_active_positions": 0,
@@ -156,7 +156,7 @@
    "rank": 6,
    "addr_short": "0x8d68efbf...4852dc",
    "addr": "0x8d68efbf06fb8cf932518bcb53705e674c4852dc",
-   "leaderboard_account_value_usd": 322040500.699694,
+   "leaderboard_account_value_usd": 305633671.025959,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -173,7 +173,7 @@
    "rank": 7,
    "addr_short": "0xe6111266...d798a7",
    "addr": "0xe6111266afdcdf0b1fe8505028cc1f7419d798a7",
-   "leaderboard_account_value_usd": 236969500.267931,
+   "leaderboard_account_value_usd": 226289508.384742,
    "clearinghouse_account_value_usd": 9500.0,
    "window_perf": {
     "day": {
@@ -190,7 +190,7 @@
    "rank": 8,
    "addr_short": "0x875783b1...7a31d1",
    "addr": "0x875783b13e6157e8fb70985c9602afa18e7a31d1",
-   "leaderboard_account_value_usd": 216351199.193966,
+   "leaderboard_account_value_usd": 213378205.652797,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -207,7 +207,7 @@
    "rank": 9,
    "addr_short": "0x488d2a9b...59fe08",
    "addr": "0x488d2a9b70cc18ef66057a48ab3d59da1c59fe08",
-   "leaderboard_account_value_usd": 213489687.589417,
+   "leaderboard_account_value_usd": 212156876.196827,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -224,7 +224,7 @@
    "rank": 10,
    "addr_short": "0x4eb8d907...6f7819",
    "addr": "0x4eb8d907136189a34c9b087950211b6a566f7819",
-   "leaderboard_account_value_usd": 169868325.700146,
+   "leaderboard_account_value_usd": 167714408.758793,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -241,7 +241,7 @@
    "rank": 11,
    "addr_short": "0x05cafe98...cac655",
    "addr": "0x05cafe987297448f21a3c7ae0ae815fddecac655",
-   "leaderboard_account_value_usd": 164566099.188921,
+   "leaderboard_account_value_usd": 162478752.425435,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -258,12 +258,12 @@
    "rank": 12,
    "addr_short": "0xdfc24b07...0df303",
    "addr": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
-   "leaderboard_account_value_usd": 139284592.177254,
-   "clearinghouse_account_value_usd": 6856165.331369,
+   "leaderboard_account_value_usd": 140220746.453373,
+   "clearinghouse_account_value_usd": 7771559.398192,
    "window_perf": {
     "day": {
-     "pnl": 28513.44047,
-     "roi": 0.0002041761
+     "pnl": 22723.647045,
+     "roi": 0.0001619695
     }
    },
    "n_active_positions": 0,
@@ -273,10 +273,10 @@
   },
   {
    "rank": 13,
-   "addr_short": "0x85530f0f...77737f",
-   "addr": "0x85530f0ff6496c72a619f37a60f3c1a59077737f",
-   "leaderboard_account_value_usd": 132182622.504152,
-   "clearinghouse_account_value_usd": 0.0,
+   "addr_short": "0x527366e6...48065f",
+   "addr": "0x527366e601d2e378aa0e6f488ce318be4948065f",
+   "leaderboard_account_value_usd": 131418495.615,
+   "clearinghouse_account_value_usd": 50.0,
    "window_perf": {
     "day": {
      "pnl": 0.0,
@@ -290,10 +290,10 @@
   },
   {
    "rank": 14,
-   "addr_short": "0x527366e6...48065f",
-   "addr": "0x527366e601d2e378aa0e6f488ce318be4948065f",
-   "leaderboard_account_value_usd": 131418495.615,
-   "clearinghouse_account_value_usd": 50.0,
+   "addr_short": "0x85530f0f...77737f",
+   "addr": "0x85530f0ff6496c72a619f37a60f3c1a59077737f",
+   "leaderboard_account_value_usd": 131106885.739068,
+   "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
      "pnl": 0.0,
@@ -309,7 +309,7 @@
    "rank": 15,
    "addr_short": "0x1ab185be...0752e3",
    "addr": "0x1ab185be5ff61f7b678d6a871d439307cd0752e3",
-   "leaderboard_account_value_usd": 124073976.743865,
+   "leaderboard_account_value_usd": 122779088.120869,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -326,12 +326,12 @@
    "rank": 16,
    "addr_short": "0x87f9cd15...ece2cf",
    "addr": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
-   "leaderboard_account_value_usd": 99631250.73097001,
-   "clearinghouse_account_value_usd": 412789.693077,
+   "leaderboard_account_value_usd": 101422022.06689496,
+   "clearinghouse_account_value_usd": 175085.693077,
    "window_perf": {
     "day": {
-     "pnl": 1875116.3787849997,
-     "roi": 0.0287276181
+     "pnl": 3998675.008357,
+     "roi": 0.0609226332
     }
    },
    "n_active_positions": 0,
@@ -343,12 +343,12 @@
    "rank": 17,
    "addr_short": "0x469f6902...09d7d8",
    "addr": "0x469f690213c467c39a23efacfd2816896009d7d8",
-   "leaderboard_account_value_usd": 93149129.995849,
+   "leaderboard_account_value_usd": 93166789.898629,
    "clearinghouse_account_value_usd": 1000.0,
    "window_perf": {
     "day": {
-     "pnl": 8120.77696,
-     "roi": 8.7188e-05
+     "pnl": 7904.233075,
+     "roi": 8.48468e-05
     }
    },
    "n_active_positions": 0,
@@ -360,7 +360,7 @@
    "rank": 18,
    "addr_short": "0x493db0ed...6763e3",
    "addr": "0x493db0ed7514c975e9abcc110bd40c473b6763e3",
-   "leaderboard_account_value_usd": 90926743.416348,
+   "leaderboard_account_value_usd": 89634614.991043,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -377,7 +377,7 @@
    "rank": 19,
    "addr_short": "0x3258e4e0...db3943",
    "addr": "0x3258e4e06929b746854c989de764efd015db3943",
-   "leaderboard_account_value_usd": 90686857.157961,
+   "leaderboard_account_value_usd": 89339934.310866,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -392,34 +392,34 @@
   },
   {
    "rank": 20,
-   "addr_short": "0xecb63caa...b82b00",
-   "addr": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
-   "leaderboard_account_value_usd": 82336970.280036,
-   "clearinghouse_account_value_usd": 29864695.330796,
+   "addr_short": "0xf5d81a13...c3ad53",
+   "addr": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
+   "leaderboard_account_value_usd": 82920549.16898,
+   "clearinghouse_account_value_usd": 370789.443239,
    "window_perf": {
     "day": {
-     "pnl": 1416309.906857,
-     "roi": 0.032941178
+     "pnl": 3005651.0897230003,
+     "roi": 0.037105659
     }
    },
-   "n_active_positions": 84,
+   "n_active_positions": 40,
    "vault_like": false,
    "label": "HL-TOPWHALE-20",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
   {
    "rank": 21,
-   "addr_short": "0xf5d81a13...c3ad53",
-   "addr": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
-   "leaderboard_account_value_usd": 80839821.999831,
-   "clearinghouse_account_value_usd": 355407.04888,
+   "addr_short": "0xecb63caa...b82b00",
+   "addr": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+   "leaderboard_account_value_usd": 80415537.397294,
+   "clearinghouse_account_value_usd": 31369137.509434,
    "window_perf": {
     "day": {
-     "pnl": 133869.469552,
-     "roi": 0.0016674469
+     "pnl": 2886370.733196,
+     "roi": 0.0587131405
     }
    },
-   "n_active_positions": 40,
+   "n_active_positions": 84,
    "vault_like": false,
    "label": "HL-TOPWHALE-21",
    "label_source": "hyperliquid public leaderboard (self-describing)"
@@ -428,7 +428,7 @@
    "rank": 22,
    "addr_short": "0xfec495e7...4f6635",
    "addr": "0xfec495e7432264678175bea68c4d7678944f6635",
-   "leaderboard_account_value_usd": 78107271.189284,
+   "leaderboard_account_value_usd": 77471613.780266,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -445,7 +445,7 @@
    "rank": 23,
    "addr_short": "0x7aa14144...9d864c",
    "addr": "0x7aa14144f5811aab1ba4a07f014a592f8c9d864c",
-   "leaderboard_account_value_usd": 77785342.776309,
+   "leaderboard_account_value_usd": 77299730.603658,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -462,12 +462,12 @@
    "rank": 24,
    "addr_short": "0xe867fbda...50c78e",
    "addr": "0xe867fbdad3291530e41530301ecb77693850c78e",
-   "leaderboard_account_value_usd": 76582346.397889,
-   "clearinghouse_account_value_usd": 7701.25,
+   "leaderboard_account_value_usd": 75723346.105222,
+   "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
-     "pnl": 3485.763549,
-     "roi": 0.0701168964
+     "pnl": -7478.539767,
+     "roi": -0.1066474406
     }
    },
    "n_active_positions": 0,
@@ -496,7 +496,7 @@
    "rank": 26,
    "addr_short": "0xf8e3128c...b4af4d",
    "addr": "0xf8e3128c778a828f079049eefb89a9041cb4af4d",
-   "leaderboard_account_value_usd": 70430413.004117,
+   "leaderboard_account_value_usd": 69695552.788692,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -513,7 +513,7 @@
    "rank": 27,
    "addr_short": "0x4e14fc11...7c0eab",
    "addr": "0x4e14fc11f58b64740e66e4b1aa188a4b007c0eab",
-   "leaderboard_account_value_usd": 69624192.898933,
+   "leaderboard_account_value_usd": 68536459.093135,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -530,7 +530,7 @@
    "rank": 28,
    "addr_short": "0xd0e2842e...3b4018",
    "addr": "0xd0e2842e830f2107f151ec0bd307c5871a3b4018",
-   "leaderboard_account_value_usd": 67356265.87053,
+   "leaderboard_account_value_usd": 66935515.686602,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -547,7 +547,7 @@
    "rank": 29,
    "addr_short": "0xbdfa4f44...bf5c50",
    "addr": "0xbdfa4f4492dd7b7cf211209c4791af8d52bf5c50",
-   "leaderboard_account_value_usd": 65420960.037724,
+   "leaderboard_account_value_usd": 64460272.078658,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -564,7 +564,7 @@
    "rank": 30,
    "addr_short": "0x659ddde4...4a9d63",
    "addr": "0x659ddde484fd9dc313917d5de92a52b6a74a9d63",
-   "leaderboard_account_value_usd": 64133461.8628,
+   "leaderboard_account_value_usd": 63607936.8646,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -581,7 +581,7 @@
    "rank": 31,
    "addr_short": "0xf9693821...ee9e12",
    "addr": "0xf9693821d9235a3c08b1c5abfd8dd6d908ee9e12",
-   "leaderboard_account_value_usd": 59726705.701364,
+   "leaderboard_account_value_usd": 58839617.256245,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -598,7 +598,7 @@
    "rank": 32,
    "addr_short": "0xef406d8e...c49956",
    "addr": "0xef406d8e729b6de82852912289f8b70bbdc49956",
-   "leaderboard_account_value_usd": 57450642.788628,
+   "leaderboard_account_value_usd": 57089294.995121,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -615,12 +615,12 @@
    "rank": 33,
    "addr_short": "0x856c3503...0e910d",
    "addr": "0x856c35038594767646266bc7fd68dc26480e910d",
-   "leaderboard_account_value_usd": 56343457.897675,
-   "clearinghouse_account_value_usd": 196192.34244,
+   "leaderboard_account_value_usd": 56245877.452814,
+   "clearinghouse_account_value_usd": 195336.501183,
    "window_perf": {
     "day": {
-     "pnl": 1053656.4916219995,
-     "roi": 0.0333884474
+     "pnl": 812627.782437,
+     "roi": 0.0253852474
     }
    },
    "n_active_positions": 28,
@@ -632,12 +632,12 @@
    "rank": 34,
    "addr_short": "0xfc667adb...37ca06",
    "addr": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
-   "leaderboard_account_value_usd": 55535386.088879004,
-   "clearinghouse_account_value_usd": 13787119.893806,
+   "leaderboard_account_value_usd": 55415428.442249,
+   "clearinghouse_account_value_usd": 13607383.765207,
    "window_perf": {
     "day": {
-     "pnl": -267823.67314,
-     "roi": -0.0049237126
+     "pnl": 86883.515439,
+     "roi": 0.0016105662
     }
    },
    "n_active_positions": 8,
@@ -649,12 +649,12 @@
    "rank": 35,
    "addr_short": "0x03b9a189...2130fa",
    "addr": "0x03b9a189e2480d1e4c3007080b29f362282130fa",
-   "leaderboard_account_value_usd": 53716681.089076,
+   "leaderboard_account_value_usd": 53014967.94027,
    "clearinghouse_account_value_usd": 272512.003769,
    "window_perf": {
     "day": {
-     "pnl": -1514.006966,
-     "roi": -0.0021668586
+     "pnl": 1886.816105,
+     "roi": 0.0027089003
     }
    },
    "n_active_positions": 0,
@@ -664,14 +664,14 @@
   },
   {
    "rank": 36,
-   "addr_short": "0xf47aad93...3cb942",
-   "addr": "0xf47aad93dbdd5cfae218fe02ede7fe6e503cb942",
-   "leaderboard_account_value_usd": 53013481.453306,
-   "clearinghouse_account_value_usd": 0.0,
+   "addr_short": "0x85ecf584...f72052",
+   "addr": "0x85ecf584f25db6f146718b86d493e33c5af72052",
+   "leaderboard_account_value_usd": 52820212.92648,
+   "clearinghouse_account_value_usd": 12147.499631,
    "window_perf": {
     "day": {
-     "pnl": 0.0,
-     "roi": 0.0
+     "pnl": -203504.244946,
+     "roi": -0.0043938436
     }
    },
    "n_active_positions": 0,
@@ -681,26 +681,9 @@
   },
   {
    "rank": 37,
-   "addr_short": "0x85ecf584...f72052",
-   "addr": "0x85ecf584f25db6f146718b86d493e33c5af72052",
-   "leaderboard_account_value_usd": 52875554.974763,
-   "clearinghouse_account_value_usd": 15141.499631,
-   "window_perf": {
-    "day": {
-     "pnl": -189503.3788919998,
-     "roi": -0.0041729375
-    }
-   },
-   "n_active_positions": 0,
-   "vault_like": true,
-   "label": "HL-TOPWHALE-37",
-   "label_source": "hyperliquid public leaderboard (self-describing)"
-  },
-  {
-   "rank": 38,
-   "addr_short": "0x5a264a3c...8c2208",
-   "addr": "0x5a264a3c43e7c4a7355f15af76f865cfde8c2208",
-   "leaderboard_account_value_usd": 50495425.549109,
+   "addr_short": "0xf47aad93...3cb942",
+   "addr": "0xf47aad93dbdd5cfae218fe02ede7fe6e503cb942",
+   "leaderboard_account_value_usd": 52682459.2288,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -710,23 +693,40 @@
    },
    "n_active_positions": 0,
    "vault_like": true,
+   "label": "HL-TOPWHALE-37",
+   "label_source": "hyperliquid public leaderboard (self-describing)"
+  },
+  {
+   "rank": 38,
+   "addr_short": "0xdf954bbe...dc7d72",
+   "addr": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+   "leaderboard_account_value_usd": 50997155.390568,
+   "clearinghouse_account_value_usd": 14823011.66987,
+   "window_perf": {
+    "day": {
+     "pnl": 3844353.0451080003,
+     "roi": 0.2008158993
+    }
+   },
+   "n_active_positions": 169,
+   "vault_like": false,
    "label": "HL-TOPWHALE-38",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
   {
    "rank": 39,
-   "addr_short": "0xdf954bbe...dc7d72",
-   "addr": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
-   "leaderboard_account_value_usd": 49104709.346192,
-   "clearinghouse_account_value_usd": 14205275.678441,
+   "addr_short": "0x5a264a3c...8c2208",
+   "addr": "0x5a264a3c43e7c4a7355f15af76f865cfde8c2208",
+   "leaderboard_account_value_usd": 49855066.655523,
+   "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
-     "pnl": 2383108.079112,
-     "roi": 0.1241159083
+     "pnl": 0.0,
+     "roi": 0.0
     }
    },
-   "n_active_positions": 168,
-   "vault_like": false,
+   "n_active_positions": 0,
+   "vault_like": true,
    "label": "HL-TOPWHALE-39",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
@@ -734,12 +734,12 @@
    "rank": 40,
    "addr_short": "0x77375a8c...f5bf66",
    "addr": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
-   "leaderboard_account_value_usd": 46729083.097971,
-   "clearinghouse_account_value_usd": 2796901.015752,
+   "leaderboard_account_value_usd": 47487636.444593005,
+   "clearinghouse_account_value_usd": 3043657.308347,
    "window_perf": {
     "day": {
-     "pnl": 50845.383912,
-     "roi": 0.0074877529
+     "pnl": 1150304.44721,
+     "roi": 0.1711250815
     }
    },
    "n_active_positions": 2,
@@ -751,12 +751,12 @@
    "rank": 41,
    "addr_short": "0xff4cd382...fc463c",
    "addr": "0xff4cd3826ecee12acd4329aada4a2d3419fc463c",
-   "leaderboard_account_value_usd": 46079455.524153,
+   "leaderboard_account_value_usd": 46152751.67953501,
    "clearinghouse_account_value_usd": 572.0,
    "window_perf": {
     "day": {
-     "pnl": -25976.060732,
-     "roi": -0.0007127457
+     "pnl": 92582.639599,
+     "roi": 0.0025337531
     }
    },
    "n_active_positions": 0,
@@ -768,7 +768,7 @@
    "rank": 42,
    "addr_short": "0x4f861350...6977f1",
    "addr": "0x4f8613500222a4b6e7f570c23ec59c7d936977f1",
-   "leaderboard_account_value_usd": 45763753.058165,
+   "leaderboard_account_value_usd": 45391482.827913,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -783,26 +783,26 @@
   },
   {
    "rank": 43,
-   "addr_short": "0x5db8407a...29f18c",
-   "addr": "0x5db8407afb7d4afe1f9c47e59be79e7a7c29f18c",
-   "leaderboard_account_value_usd": 45227465.423691,
-   "clearinghouse_account_value_usd": 0.0,
+   "addr_short": "0x45d26f28...ed4029",
+   "addr": "0x45d26f28196d226497130c4bac709d808fed4029",
+   "leaderboard_account_value_usd": 44883113.80802,
+   "clearinghouse_account_value_usd": 14046525.998641,
    "window_perf": {
     "day": {
-     "pnl": 0.0,
-     "roi": 0.0
+     "pnl": 2401310.132897,
+     "roi": 0.1254563112
     }
    },
-   "n_active_positions": 0,
-   "vault_like": true,
+   "n_active_positions": 47,
+   "vault_like": false,
    "label": "HL-TOPWHALE-43",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
   {
    "rank": 44,
-   "addr_short": "0xf55fb97d...fff1c2",
-   "addr": "0xf55fb97d4f572a6ffb13a64a03d8b18afdfff1c2",
-   "leaderboard_account_value_usd": 44568698.624508,
+   "addr_short": "0x5db8407a...29f18c",
+   "addr": "0x5db8407afb7d4afe1f9c47e59be79e7a7c29f18c",
+   "leaderboard_account_value_usd": 44550545.333246,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -817,26 +817,9 @@
   },
   {
    "rank": 45,
-   "addr_short": "0x7fdafde5...c517d1",
-   "addr": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
-   "leaderboard_account_value_usd": 44351064.041875996,
-   "clearinghouse_account_value_usd": 21185041.964653,
-   "window_perf": {
-    "day": {
-     "pnl": 2928435.213358,
-     "roi": 0.066672094
-    }
-   },
-   "n_active_positions": 35,
-   "vault_like": false,
-   "label": "HL-TOPWHALE-45",
-   "label_source": "hyperliquid public leaderboard (self-describing)"
-  },
-  {
-   "rank": 46,
-   "addr_short": "0x931dee7d...5492c5",
-   "addr": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
-   "leaderboard_account_value_usd": 43535496.584532,
+   "addr_short": "0xf55fb97d...fff1c2",
+   "addr": "0xf55fb97d4f572a6ffb13a64a03d8b18afdfff1c2",
+   "leaderboard_account_value_usd": 43906851.412105,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -846,14 +829,31 @@
    },
    "n_active_positions": 0,
    "vault_like": true,
+   "label": "HL-TOPWHALE-45",
+   "label_source": "hyperliquid public leaderboard (self-describing)"
+  },
+  {
+   "rank": 46,
+   "addr_short": "0xf818fa41...a2c268",
+   "addr": "0xf818fa41af44a1b42ba7433f4ec472be40a2c268",
+   "leaderboard_account_value_usd": 43385999.649497,
+   "clearinghouse_account_value_usd": 493719.993861,
+   "window_perf": {
+    "day": {
+     "pnl": 710425.3856830001,
+     "roi": 0.0613703364
+    }
+   },
+   "n_active_positions": 9,
+   "vault_like": false,
    "label": "HL-TOPWHALE-46",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
   {
    "rank": 47,
-   "addr_short": "0xb6a498c9...b91d47",
-   "addr": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
-   "leaderboard_account_value_usd": 43535496.58249,
+   "addr_short": "0x931dee7d...5492c5",
+   "addr": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
+   "leaderboard_account_value_usd": 43263705.443305,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -868,9 +868,9 @@
   },
   {
    "rank": 48,
-   "addr_short": "0x5c28f772...d46ca6",
-   "addr": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
-   "leaderboard_account_value_usd": 43534255.253309,
+   "addr_short": "0xb6a498c9...b91d47",
+   "addr": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
+   "leaderboard_account_value_usd": 43263705.441276,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -885,18 +885,18 @@
   },
   {
    "rank": 49,
-   "addr_short": "0x45d26f28...ed4029",
-   "addr": "0x45d26f28196d226497130c4bac709d808fed4029",
-   "leaderboard_account_value_usd": 43517843.253157,
-   "clearinghouse_account_value_usd": 12623885.024457,
+   "addr_short": "0x5c28f772...d46ca6",
+   "addr": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
+   "leaderboard_account_value_usd": 43261236.980715,
+   "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
-     "pnl": 1270907.066253,
-     "roi": 0.0675298718
+     "pnl": 0.0,
+     "roi": 0.0
     }
    },
-   "n_active_positions": 47,
-   "vault_like": false,
+   "n_active_positions": 0,
+   "vault_like": true,
    "label": "HL-TOPWHALE-49",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
@@ -904,7 +904,7 @@
    "rank": 50,
    "addr_short": "0x6b05807c...024b4e",
    "addr": "0x6b05807ca5015895ed3e5175ae00b3d41d024b4e",
-   "leaderboard_account_value_usd": 43511047.46318,
+   "leaderboard_account_value_usd": 42994188.216603,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -919,18 +919,18 @@
   },
   {
    "rank": 51,
-   "addr_short": "0x5a4c72ba...15072c",
-   "addr": "0x5a4c72baec04cb0a3b4e61b373727c793315072c",
-   "leaderboard_account_value_usd": 43370424.079457,
-   "clearinghouse_account_value_usd": 0.0,
+   "addr_short": "0x7fdafde5...c517d1",
+   "addr": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+   "leaderboard_account_value_usd": 42930243.17012499,
+   "clearinghouse_account_value_usd": 19013490.987351,
    "window_perf": {
     "day": {
-     "pnl": 0.0,
-     "roi": 0.0
+     "pnl": 1312566.6952600002,
+     "roi": 0.0309428496
     }
    },
-   "n_active_positions": 0,
-   "vault_like": true,
+   "n_active_positions": 35,
+   "vault_like": false,
    "label": "HL-TOPWHALE-51",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
@@ -938,7 +938,7 @@
    "rank": 52,
    "addr_short": "0x6183aecb...e74318",
    "addr": "0x6183aecb22b09b4cb167f2b42c611243c7e74318",
-   "leaderboard_account_value_usd": 43134750.465012,
+   "leaderboard_account_value_usd": 42783813.302628,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -953,9 +953,9 @@
   },
   {
    "rank": 53,
-   "addr_short": "0x910538a1...ed0541",
-   "addr": "0x910538a18bd911de72e849822c8d658b72ed0541",
-   "leaderboard_account_value_usd": 42978518.115526,
+   "addr_short": "0x5a4c72ba...15072c",
+   "addr": "0x5a4c72baec04cb0a3b4e61b373727c793315072c",
+   "leaderboard_account_value_usd": 42726423.986501,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -970,26 +970,26 @@
   },
   {
    "rank": 54,
-   "addr_short": "0xf818fa41...a2c268",
-   "addr": "0xf818fa41af44a1b42ba7433f4ec472be40a2c268",
-   "leaderboard_account_value_usd": 42931138.514263004,
-   "clearinghouse_account_value_usd": 471118.443058,
+   "addr_short": "0x4c7ea3e9...c09899",
+   "addr": "0x4c7ea3e9b0e7f0f2ab0d60c22b6d12ff81c09899",
+   "leaderboard_account_value_usd": 42442260.627031,
+   "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
-     "pnl": 195149.148795,
-     "roi": 0.0169490552
+     "pnl": 0.0,
+     "roi": 0.0
     }
    },
-   "n_active_positions": 9,
-   "vault_like": false,
+   "n_active_positions": 0,
+   "vault_like": true,
    "label": "HL-TOPWHALE-54",
    "label_source": "hyperliquid public leaderboard (self-describing)"
   },
   {
    "rank": 55,
-   "addr_short": "0x4c7ea3e9...c09899",
-   "addr": "0x4c7ea3e9b0e7f0f2ab0d60c22b6d12ff81c09899",
-   "leaderboard_account_value_usd": 42890097.149428,
+   "addr_short": "0x910538a1...ed0541",
+   "addr": "0x910538a18bd911de72e849822c8d658b72ed0541",
+   "leaderboard_account_value_usd": 42306719.071312,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -1006,7 +1006,7 @@
    "rank": 56,
    "addr_short": "0xf992aa32...aad625",
    "addr": "0xf992aa323ec183733213f874b6322b8bd1aad625",
-   "leaderboard_account_value_usd": 42788220.914954,
+   "leaderboard_account_value_usd": 42280102.237487,
    "clearinghouse_account_value_usd": 0.01,
    "window_perf": {
     "day": {
@@ -1023,7 +1023,7 @@
    "rank": 57,
    "addr_short": "0x1419e753...412d5f",
    "addr": "0x1419e75330c71ce463102e6a1eb62fe80b412d5f",
-   "leaderboard_account_value_usd": 41640040.397028,
+   "leaderboard_account_value_usd": 41301566.748316,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -1040,7 +1040,7 @@
    "rank": 58,
    "addr_short": "0x91870403...c2a7c5",
    "addr": "0x918704031c1519800241a92736b2903dc5c2a7c5",
-   "leaderboard_account_value_usd": 41577310.785642,
+   "leaderboard_account_value_usd": 41239046.819283,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -1057,7 +1057,7 @@
    "rank": 59,
    "addr_short": "0xdc94648b...ffb55f",
    "addr": "0xdc94648b243ba2b3e627d7984018b72d96ffb55f",
-   "leaderboard_account_value_usd": 41177714.786318,
+   "leaderboard_account_value_usd": 40841695.946393,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {
@@ -1074,7 +1074,7 @@
    "rank": 60,
    "addr_short": "0x80d70db0...9609b9",
    "addr": "0x80d70db097193ad5a60d434329e72251c19609b9",
-   "leaderboard_account_value_usd": 40954947.419624,
+   "leaderboard_account_value_usd": 40375995.034161,
    "clearinghouse_account_value_usd": 0.0,
    "window_perf": {
     "day": {

@@ -149,10 +149,3 @@ operate and verify.
 - Takeover contract: deliver `.newendpoint` (chmod 600: NEW_SSH_HOST/PORT/USER/
   PASSWORD) => `python3 scripts/v541_ta0_probe.py` => AUTH_OK_HEALTH gates
   TB0-TB4; MT5 relogin is owner VNC action; EA attach then 15557 LISTEN check.
-
-## v55 OWNER MANUAL addendum (PHASE 7A-FULL cycle-1, 2026-12-28)
-
-- DEVICE IS LIVE AGAIN: SSH supervised + OOM-protected; 9 programs under supervisord (sshd, pipeline[collector/executor/alerts/tg_daily/z8], pusher, gate_loop hourly, onchain_loop 900s, confluence_loop 120s, news_veto_loop 900s JOURNAL-ONLY, metatrader). State pushes to GitHub every 5 min; PUSH-GATE FRESH observed.
-- WHAT GOT FIXED THIS CYCLE: device MT5 exes were git-LFS pointers (root cause of terminal FATAL) — restored + sha-verified; ATS_Bridge.ex5 compiled (0 errors); forward_state reseeded 304 files counters-EXACT; 4.07-day outage gap journaled; pusher auth healed; Track TY 13 bound (composition 394) with forward starts pinned to the observed first cycle.
-- YOUR ONE MANUAL STEP: VNC (turntable.proxy.rlwy.net:31442) -> MetaTrader terminal is already running -> open/verify EURUSD M1 chart -> drag Experts/ATS_Bridge onto it -> tick Allow DLL imports -> confirm the Experts tab shows the bridge green -> then port 15557 serves DATA-ONLY M1. Demo login (10013976002 @ MetaQuotes-Demo) is pre-written in config/common.ini — verify the terminal shows the account connected.
-- WORDS THAT CHANGE STATE (none issued this cycle): AUTONOMOUS DEMO (still blocked: pass-set=0, first-confirm ABSENT, portfolio p_ruin 0.9061 REFUSE), ACCEPT_HONEST_ZERO (standing recommendation at Day-30 2027-01-11), STOP CAMPAIGN. KEEP BAR remains the default.
