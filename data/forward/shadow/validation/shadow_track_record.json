@@ -1,18 +1,18 @@
 {
  "version": "v45.1-GB1",
- "generated_utc": "2026-12-28T20:24:32Z",
+ "generated_utc": "2026-12-18T18:05:43Z",
  "mode": "MOCK_SANDBOX_VALIDATION",
  "r52_note": "simulated fills only; never places real orders; forward_demo_trades untouched",
  "equity_start": 3000.0,
- "equity": 2999.5082,
- "peak_equity": 3038.8993,
- "max_dd_pct": 1.2962,
+ "equity": 2978.6917,
+ "peak_equity": 3000.0,
+ "max_dd_pct": 0.7103,
  "kill_switch_halted": false,
- "n": 45,
- "win_rate": 0.355556,
- "profit_factor": 1.004068,
- "expectancy_R": 0.002651,
- "sum_r": 0.119276,
+ "n": 31,
+ "win_rate": 0.354839,
+ "profit_factor": 0.862068,
+ "expectancy_R": -0.089894,
+ "sum_r": -2.786723,
  "cost_model": {
   "commission_frac_per_side": 2e-05,
   "slippage": "max(0.25*spread, 0.0001*mid)",
@@ -28,26 +28,26 @@
  },
  "per_symbol": {
   "XRPUSDT": {
-   "n": 17,
-   "sum_r": 0.961918,
-   "wins": 5
+   "n": 9,
+   "sum_r": -9.092462,
+   "wins": 0
   },
   "BTCUSDT": {
-   "n": 11,
-   "sum_r": -1.652369,
-   "wins": 5
+   "n": 9,
+   "sum_r": -1.568153,
+   "wins": 4
   },
   "ETHUSDT": {
-   "n": 17,
-   "sum_r": 0.809727,
-   "wins": 6
+   "n": 13,
+   "sum_r": 7.873892,
+   "wins": 7
   }
  },
  "per_track": {
   "mock": {
-   "n": 45,
-   "sum_r": 0.119276,
-   "wins": 16
+   "n": 31,
+   "sum_r": -2.786723,
+   "wins": 11
   }
  }
 }
