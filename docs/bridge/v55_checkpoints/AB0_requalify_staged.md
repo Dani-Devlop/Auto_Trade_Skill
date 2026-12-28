@@ -1,0 +1,6 @@
+# AB0 — RE-QUALIFY STAGED (10 Z + 13 Y, completed-bar)
+- Status: DONE (satisfied by v56.1 artifacts + provenance verified; no new forming-bar reads exist)
+- Track TZ (10 Z): mined POST-I-54.6-fix with corrected completed-bar d1 semantics (RB2 deterministic re-run 2026-12-28 reproduced the identical 10 survivors; staging spec sha16 77a25d0aa0a1e7a5) — staging artifact verbatim: no re-qualification needed.
+- Track TY (13 Y): staging `data/preregistration/tracky_cells_v561.json` (sha16 27a1f82b7db491b0) VERBATIM: "Mined POST-I-54.6-fix with canonical completed-bar d1 semantics (v561_completed_bar); R221 re-qualification NOT required (no forming-bar reads exist); A/B pins carried."
+- E-series re-qualification carried VERBATIM (v56.1 RB1, artifact data/battery/v561_rb01_eseries_requal.json): 9/17 REQUALIFIED; 8/17 VOID — TRACKDA-001/003/004/005/007/010/011/016 (I-54.6 forming-d1 lookahead; corrected legs failed VERBATIM frozen gates; retire/freeze; forward counters unaffected at void time). v55 carried "E-series 12/17 flawed" refers to the v54.1-era count; the authoritative RB1 artifact supersedes (9/17 kept, 8/17 voided).
+- R220 negative-control + parity pins: tests/test_v561_completed_bar.py green (device subset 79/0).
