@@ -1,0 +1,59 @@
+{
+ "schema": "v561-rf5-ri4-rj2-rj4-batch",
+ "utc": "2026-12-28T08:42:39Z",
+ "RF5_honest_odds": {
+  "scope": "XAUUSD representative entry 2600/2585/2630 (timemachine 10k)",
+  "n_replays": 10000,
+  "seed": 19,
+  "p_target_first": 0.0667,
+  "p_stop_first": 0.3716,
+  "p_neither": 0.5617,
+  "mean_R": -0.04488396194986906
+ },
+ "RI4_mirror_integrity": {
+  "files": [
+   {
+    "file": "counters.json",
+    "sha16": "4afeb22072c4b19e",
+    "bytes": 45829
+   },
+   {
+    "file": "cells_v14.jsonl",
+    "sha16": "a5dff841d3495fbd",
+    "bytes": 31500577
+   },
+   {
+    "file": "checkpoints.json",
+    "sha16": "9e1fbf63519a52c8",
+    "bytes": 9345
+   },
+   {
+    "file": "forward_service_heartbeat.json",
+    "sha16": "831c3c2e82aa1d7e",
+    "bytes": 257
+   },
+   {
+    "file": "collector_heartbeat.json",
+    "sha16": "788ac31e961c1e87",
+    "bytes": 130
+   }
+  ],
+  "counters_exact": true,
+  "note": "device-side integrity PENDING_DEVICE (sshd dark)"
+ },
+ "RJ2_corr90d_vs_XAUUSD": {
+  "AUDJPY": 0.0104,
+  "CADJPY": 0.0091,
+  "CHFJPY": 0.0139,
+  "EURAUD": -0.0054,
+  "JPXJPY": 0.0438,
+  "NSXUSD": 0.0341,
+  "SPXUSD": 0.0337,
+  "USDCHF": -0.0042
+ },
+ "RJ4_repro_parity": {
+  "re1_survivors_staging_match": true,
+  "rb2_confirm": true,
+  "note": "deterministic rebuilds reproduce survivors exactly (RB2 rerun + RE1 staging)"
+ }
+}
