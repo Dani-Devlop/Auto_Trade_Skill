@@ -42,8 +42,11 @@ class TestV573VwaBind(unittest.TestCase):
         self.assertEqual([c["id"] for c in thin], ["TRACKVWA-004"])
         self.assertIn("thin n=15", EXEC)
 
-    def test_unbound_lesson26(self):
-        self.assertIn("TRACK_VWA_FORWARD_START_UTC = None", EXEC)
+    def test_bound_lesson26_pinned(self):
+        # MOVED None->pinned: first post-patch cycle observed verbatim
+        # 2026-12-28T23:26:52Z in device executor.log (deploy 8735f4a);
+        # lesson-26 mechanical bind; trades counted ONLY from this instant.
+        self.assertIn('TRACK_VWA_FORWARD_START_UTC = "2026-12-28T23:26:52Z"', EXEC)
         self.assertIn("UNBOUND: nothing counts yet (lesson-26 mechanical bind)", EXEC)
 
     def test_counters_wiring(self):

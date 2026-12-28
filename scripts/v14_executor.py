@@ -557,7 +557,7 @@ TRACK_VWA_CELL_BY_ID = {c["id"]: {"sid": c["base_sid"], "symbol": c["symbol"],
                                   "thin_n": c.get("thin_n", False)}
                         for c in _TRACK_VWA_SPEC["cells"]}
 _TRACK_VWA_IDS_SET = set(TRACK_VWA_IDS)
-TRACK_VWA_FORWARD_START_UTC = None  # UNBOUND (lesson-26) until first observed post-patch cycle
+TRACK_VWA_FORWARD_START_UTC = "2026-12-28T23:26:52Z"  # v57.3 WA5 BIND PIN (lesson-26 mechanical bind, Track E/F/G/K/H34/L2/M/N/P/R/AC/AJ/AK/AO/AQ/AD/AS/AT/AU/CS/BE1/DA/DB/GC/TY/TZ precedent): first post-patch cycle observed verbatim in device executor.log at 2026-12-28T23:26:52Z ("398 scenarios (... VWA 4 ...)" vwa UNBOUND; deploy commit 8735f4a; counters track_vwa_trades_forward=0 UNBOUND); trades counted ONLY from this instant (R114); counters monotonic; never retroactive; R158 accrual-ONLY (promotion still forward-gated R142/R145); never summed with historical 8,125,655
 
 # v49.1 WH2 STAGING -> v50.1 XA0 BIND AO (owner word BIND AO, 2026-12-24; prereg
 # docs/preregistration/v49_wh2_mining_prereg_m1.json sha16 cb66f2894ea04ad8,
