@@ -57,6 +57,10 @@ class TestRD2RiskMetrics(unittest.TestCase):
         self.assertAlmostEqual(m["exp_R"], 0.8, places=6)
         self.assertGreater(m["max_dd_pct"], 0.0)
         self.assertGreater(m["sharpe_ann"], 0.0)
+        self.assertAlmostEqual(m["var99_R"], -1.0)  # 1st pct of this series
+
+    def test_var_refused_small_n(self):
+        m = ba.risk_metrics_R([1.0] * 90 + [-1.0] * 9)  # n=99
         self.assertIsNone(m["var99_R"])  # n < 100 => no VaR claim
 
     def test_var99_with_n100(self):
