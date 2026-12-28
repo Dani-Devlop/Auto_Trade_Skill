@@ -1,0 +1,297 @@
+{
+ "schema": "v561-rd1-baseline-benchmark",
+ "utc": "2026-12-28T08:17:08Z",
+ "note": "coin-flip exp_R=0/PF=1 iid baseline by construction; buy&hold % column filled when price windows are attached in dossier v10; rubric addition carried as INFORMATIONAL (weight 0.0) pending owner adjudication \u2014 no score change, no inflation (R190/R54)",
+ "cells": [
+  {
+   "cell": "TRACKDA-002",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n": 103,
+   "cell_pf": 2.7192,
+   "cell_exp_R": 0.9194,
+   "cell_dd": 1.57,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-006",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "n": 77,
+   "cell_pf": 2.1384,
+   "cell_exp_R": 0.3795,
+   "cell_dd": 1.17,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-008",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n": 296,
+   "cell_pf": 1.729,
+   "cell_exp_R": 0.4761,
+   "cell_dd": 5.8,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-009",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "n": 172,
+   "cell_pf": 2.3253,
+   "cell_exp_R": 0.4921,
+   "cell_dd": 1.42,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-012",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n": 113,
+   "cell_pf": 3.1344,
+   "cell_exp_R": 1.0613,
+   "cell_dd": 1.26,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-013",
+   "symbol": "AUDJPY",
+   "tf": "h4",
+   "n": 72,
+   "cell_pf": 2.0168,
+   "cell_exp_R": 0.3331,
+   "cell_dd": 1.17,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-014",
+   "symbol": "CADJPY",
+   "tf": "m15",
+   "n": 50,
+   "cell_pf": 4.8032,
+   "cell_exp_R": 1.2827,
+   "cell_dd": 1.09,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-015",
+   "symbol": "JPXJPY",
+   "tf": "m30",
+   "n": 120,
+   "cell_pf": 2.6762,
+   "cell_exp_R": 0.5794,
+   "cell_dd": 2.13,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "TRACKDA-017",
+   "symbol": "EURAUD",
+   "tf": "h1",
+   "n": 127,
+   "cell_pf": 2.0418,
+   "cell_exp_R": 0.6364,
+   "cell_dd": 1.57,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZErun_2_3-V10-000116",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n": 453,
+   "cell_pf": 1.9923,
+   "cell_exp_R": 0.6052,
+   "cell_dd": 7.79,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZHovl_wide-V10-000116",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n": 382,
+   "cell_pf": 2.0587,
+   "cell_exp_R": 0.6378,
+   "cell_dd": 3.17,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZBbody_up_big-V10-000116",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n": 527,
+   "cell_pf": 1.6054,
+   "cell_exp_R": 0.401,
+   "cell_dd": 6.33,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZErun_2_3-V10-000142",
+   "symbol": "XAUUSD",
+   "tf": "m30",
+   "n": 145,
+   "cell_pf": 2.36,
+   "cell_exp_R": 0.7689,
+   "cell_dd": 1.64,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZOenv_midhi-V10-000116",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n": 126,
+   "cell_pf": 2.2595,
+   "cell_exp_R": 0.732,
+   "cell_dd": 3.03,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZOenv_hi-V10-000135",
+   "symbol": "JPXJPY",
+   "tf": "h1",
+   "n": 62,
+   "cell_pf": 2.9848,
+   "cell_exp_R": 1.0111,
+   "cell_dd": 0.94,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZOenv_hi-V10-000136",
+   "symbol": "JPXJPY",
+   "tf": "h1",
+   "n": 62,
+   "cell_pf": 2.9848,
+   "cell_exp_R": 1.0111,
+   "cell_dd": 0.94,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZBbody_up-V10-000225",
+   "symbol": "SPXUSD",
+   "tf": "m15",
+   "n": 79,
+   "cell_pf": 2.6195,
+   "cell_exp_R": 0.8792,
+   "cell_dd": 1.67,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZGenergy_hi-V10-001480",
+   "symbol": "XAUUSD",
+   "tf": "m15",
+   "n": 67,
+   "cell_pf": 2.8523,
+   "cell_exp_R": 0.9498,
+   "cell_dd": 0.9,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  },
+  {
+   "cell": "ZOenv_midhi-V10-000225",
+   "symbol": "SPXUSD",
+   "tf": "m15",
+   "n": 58,
+   "cell_pf": 3.0234,
+   "cell_exp_R": 1.0239,
+   "cell_dd": 1.67,
+   "coin_flip_ref": {
+    "exp_R": 0.0,
+    "pf": 1.0,
+    "note": "iid random-entry baseline by construction"
+   },
+   "buy_hold_pct": null
+  }
+ ],
+ "summary": {
+  "cells": 19,
+  "cells_pf_gt_1": 19,
+  "median_pf": 2.36
+ }
+}

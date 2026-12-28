@@ -1,0 +1,21 @@
+{
+ "schema": "v561-rd2-risk-metrics",
+ "utc": "2026-12-28T08:17:25Z",
+ "source": "19 bound forward-only cells, held-out rows_oos, frozen entry filters",
+ "rung_frac": 0.001,
+ "equity_usd": 3000.0,
+ "metrics": {
+  "n": 3091,
+  "exp_R": 0.6336340350571448,
+  "std_R": 1.9196064928380772,
+  "sharpe_ann": 5.239942931769399,
+  "sortino_ann": 63.40259894388291,
+  "max_dd_pct": 7.788558516965558,
+  "tuw_trades": 209,
+  "var99_R": -1.080211437294642,
+  "cvar99_R": -1.1051348867419828,
+  "total_return_pct": 604.4573950568563,
+  "calmar": 6.327179329561168,
+  "final_equity_usd": 21133.72185170569
+ }
+}
