@@ -187,4 +187,12 @@ def test_drill_restart_only_and_writes_verdict():
     assert "restart slim x11vnc metatrader" in t
     for bad in ("redeploy", "DELETE", "rm -rf /"):
         assert bad not in t
-    assert "v62_restart_drill.json" in t and '"orders_sent":0' in t
+    # v64 RA1 honest rewrite (45d7c9e): verdict file renamed v62->v64; the drill
+    # got STRICTER, not weaker — contract upgraded accordingly:
+    assert "v64_restart_drill.json" in t and '"orders_sent":0' in t
+    assert "wineserver -k" in t                    # REAL dirty kill (supervisor
+                                                   # stop alone is escaped by wine
+                                                   # re-parenting — verbatim evidence)
+    assert "terminal64_new_pid_differs" in t       # proves an actual restart happened
+    assert "experts_init_after_start" in t         # EA INIT timestamp-gated vs drill start
+    assert 'auth_up=1' in t                        # v62 bug (auth_up never set) fixed
