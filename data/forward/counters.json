@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-29T18:49:28Z",
+ "generated_utc": "2026-12-29T18:54:27Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -963,14 +963,14 @@
  "track_r_note": "Track R cell (v39.1 AE4 ENQUEUE, owner word NEW-FEATURE MINING): XAU h1 24h-return trend-alignment filter on registry cell V10-017850 (XAGUSD h4 pullback long) per trackR_leadlag_xag_v39.md; survivor F1-V10-017850-k24 (filt n=76 PF 16.3527 vs base 4.999) from FROZEN prereg v39_mining_prereg.json (sha16 ab061ba...); deterministic filter, no learned weights, entry-side only (R15), missing feature dropped (structural, disclosed); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
  "track_q_note": "Track Q family (v39.1 AE4, research-only): UPX-inverse filter survivor F3-V10-017853-k24 (filt n=103 PF 3.6768) NOT enqueued - forward feature UNAVAILABLE: UPX needs EURUSD/GBPUSD/USDCAD/USDCHF h1 forward stores which the collector does not fetch (disclosed; fellow survivors F1-k12/F3-k4/F3-k12/F6-DOW recorded research-only by the one-cell-per-family dedup policy stated in the AE4 checkpoint)",
  "track_h34_note": "Track H34 cell (v34.1 Z2 ENQUEUE, owner word): klass-regime rule (divergence meanrev long XAGUSD kept ONLY when entry-bar ADX<25) per trackH34_regimealloc_v34.md; constants pinned, no learned model; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
- "research_trades": 60,
+ "research_trades": 61,
  "track_c_metrics": {
-  "n": 60,
-  "wr": 0.0833,
-  "pf": 0.0123,
-  "exp_R": -2.6529,
-  "dd_pct_at_rung_3k": 14.79,
-  "final_equity_3k": 2557.51
+  "n": 61,
+  "wr": 0.0656,
+  "pf": 0.0113,
+  "exp_R": -2.7577,
+  "dd_pct_at_rung_3k": 15.56,
+  "final_equity_3k": 2534.4
  },
  "target_research_trades": 10000
 }
