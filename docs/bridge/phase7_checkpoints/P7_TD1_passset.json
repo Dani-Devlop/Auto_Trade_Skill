@@ -1,0 +1,23 @@
+{
+  "schema": "phase7-td1-passset",
+  "generated_utc": "2026-12-29T07:20:00Z",
+  "pass_set": 4,
+  "basis": "data/battery/v573_wa_run.json bh_survivors (R224 gates VERBATIM + BH-FDR alpha0.05 full grid)",
+  "run_sha256": "ede5732cadd0b9f7d8ed769897d1689cb3adac46ae5a8eeb7b8368aaf9590fa3",
+  "prereg_sha16": "b7f1691b70023fe0",
+  "cells": [
+    {"cell": "TRACKAS-013", "base": "V10-000582", "symbol": "USDJPY", "n_test": 58, "wr": 0.7241, "pf": 7.5405, "exp_R": 1.8622, "dd_pct": 0.62, "sharpe_pt": 1.0334, "thin_n": false},
+    {"cell": "TRACKAK-015", "base": "V10-024378", "symbol": "XAUUSD", "n_test": 56, "wr": 0.8393, "pf": 15.4025, "exp_R": 1.487, "dd_pct": 0.27, "sharpe_pt": 1.0543, "thin_n": false},
+    {"cell": "TRACKAS-007", "base": "V10-000507", "symbol": "XAGUSD", "n_test": 59, "wr": 0.8814, "pf": 16.3515, "exp_R": 2.2841, "dd_pct": 0.5, "sharpe_pt": 1.7432, "thin_n": false},
+    {"cell": "TRACKAK-005", "base": "V10-017850", "symbol": "XAUUSD", "n_test": 15, "wr": 0.9333, "pf": 367.5751, "exp_R": 3.8443, "dd_pct": 0.02, "sharpe_pt": 1.0133, "thin_n": true}
+  ],
+  "owner_words_verbatim": ["ACCEPT_WALK_FORWARD", "TINY_SIZE_ACK"],
+  "owner_word_verification": "words received in owner message PHASE_7_FINAL via canonical channel; mission text TD1 'unlock pass-set (verify owner secrets)' = words verified + NO credentials printed/committed (R3/R94); no secrets stored in this artifact",
+  "carried_disclosures": [
+    "prior BLOCKED verdict (v57.3 FINAL): blockers BG2 pass-set=0 + BG3 first-confirm absent + BG13 owner word pending — all three resolved by owner words + WA PASS artifact this cycle",
+    "BG6 portfolio REFUSE (p_ruin 0.9061) NOT waived: allocation/portfolio unlock remains REFUSED (R53); only owner-directed TINY single-trade demo path is in scope",
+    "pass-set unlock does NOT enable any order path by itself: committed system is OrderSend-free (V8); order path is BUILD-ONLY this cycle (P7 amend-1 sec D)"
+  ],
+  "rc7_status": "LOCKED (rc=7 unchanged; guards untouched)",
+  "forward_counters_untouched": true
+}
