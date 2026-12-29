@@ -1,0 +1,45 @@
+{
+ "schema": "v65-se1-mining-v1",
+ "prereg_sha16": "4fff066a59d9a38c",
+ "generated_utc": "2026-12-29T20:10:01Z",
+ "prereg_shortfall_declared": true,
+ "n_events_mined": 0,
+ "n1000_target": 1000,
+ "shortfall_verbatim": "N>=1000 non-overlap completed-bar events NOT reachable on the available forward plane (~17 days for the chosen cell; other cells' m15 stores not repaired this cycle); shortfall is the honest result, never padded (R114/R221 held)",
+ "results": [
+  {
+   "cell": "TRACKAS-007",
+   "symbol": "XAGUSD",
+   "base": "V10-000507",
+   "status": "MINED",
+   "n_kept": 0,
+   "exp_R": null,
+   "wr": null,
+   "p_t": null,
+   "series_n": 773,
+   "n_forward": 173,
+   "bias_loaded": true
+  },
+  {
+   "cell": "TRACKAS-013",
+   "symbol": "USDJPY",
+   "base": "V10-000582",
+   "status": "SKIPPED",
+   "reason": "cell not in Track AS spec or symbol mismatch"
+  },
+  {
+   "cell": "TRACKAK-015",
+   "symbol": "XAUUSD",
+   "base": "V10-024378",
+   "status": "NOT_RUNNABLE_THIS_CYCLE",
+   "reason": "AK predicates bound to the AK track miner; cross-track mining = owner fork (R221 binding unchanged)"
+  },
+  {
+   "cell": "TRACKAK-005",
+   "symbol": "XAUUSD",
+   "base": "V10-017850",
+   "status": "NOT_RUNNABLE_THIS_CYCLE",
+   "reason": "AK predicates bound to the AK track miner; cross-track mining = owner fork (R221 binding unchanged)"
+  }
+ ]
+}

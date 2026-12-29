@@ -1,0 +1,27 @@
+{
+  "schema": "v65-se1-mining-prereg-v1",
+  "committed_utc": "2026-12-29T20:09:30Z",
+  "prereg_discipline": "R13/R154: committed BEFORE the run; the run reads this file and refuses drift (sha16 pinned at run time)",
+  "mission": "SE1: mine non-overlap completed-bar events, prereg-first, BH-FDR, bind passers (R221)",
+  "universe": {
+    "cells": ["TRACKAS-007/XAGUSD", "TRACKAS-013/USDJPY", "TRACKAK-015/XAUUSD", "TRACKAK-005/XAUUSD"],
+    "note": "the 4 bh_survivors of v57.3 WA (pass_set.json); AK-005 carries thin_n=true (never tradable, audit-only)"
+  },
+  "data_plane": {
+    "stores": "/root/forward_state/data/forward (live collector stores)",
+    "available_span_days": 17.0,
+    "n1000_shortfall_declared_before_run": true,
+    "reason": "FX/metals forward stores began 2026-12-13 (R161 repair window); USDJPY/XAUUSD m15 stores NOT repaired this cycle (scope = chosen cell only) -> the 4-cell forward grid cannot reach N>=1000 non-overlap completed-bar events; the shortfall is the HONEST RESULT, never padded"
+  },
+  "rules": {
+    "event": "one engine-exact kept trade (v14_retarget.replay_kept_trades chain verbatim: primitive -> apply_masks incl bias -> replay_fast -> gate_filter -> bind filter -> fam_cond)",
+    "non_overlap": "events with entry ts >= bind only (TRACK_AS_FWD_START=2026-12-24T11:05:24Z for AS cells); no retroactive entries (R114)",
+    "tests": "one test per cell with n>=1 kept event; BH-FDR alpha 0.05 across the tested family; p_t via scipy ttest_1samp when n>=2 else excluded",
+    "binding": "R221: nothing binds on forward accrual alone; promotion still forward-gated (R142/R145)"
+  },
+  "gates_frozen": {
+    "promotion_bar_unchanged": "KEEP BAR (owner word): WR>=55% && PF>=1.5 && DD<=15% && n>=30 && costs included && >=2 symbols && >=2 regimes",
+    "no_bar_lowering": true
+  },
+  "outputs": ["data/battery/v65_se1_mining.json (repo-committed after run)"]
+}

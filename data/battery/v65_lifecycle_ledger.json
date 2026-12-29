@@ -1,0 +1,59 @@
+{
+ "schema": "v65-lifecycle-ledger-v1",
+ "generated_utc": "2026-12-29T20:10:01Z",
+ "decay_retire_rule_verbatim": "half-life < 30d => RETIRE proposal logged verbatim (execution = owner decision; KEEP BAR unchanged)",
+ "cells": [
+  {
+   "cell": "TRACKAS-007",
+   "symbol": "XAGUSD",
+   "base": "V10-000507",
+   "status": "ALIVE",
+   "wa_heldout": {
+    "exp_R": 2.2841,
+    "dd_pct_at_rung": 0.5,
+    "n_test": 59
+   },
+   "thin_n": false,
+   "decay_evidence": "NONE (forward accrual for the chosen cell starts now; half-life monitor = future checkpoints; nothing retire-able at init)"
+  },
+  {
+   "cell": "TRACKAS-013",
+   "symbol": "USDJPY",
+   "base": "V10-000582",
+   "status": "ALIVE",
+   "wa_heldout": {
+    "exp_R": 1.8622,
+    "dd_pct_at_rung": 0.62,
+    "n_test": 58
+   },
+   "thin_n": false,
+   "decay_evidence": "NONE (forward accrual for the chosen cell starts now; half-life monitor = future checkpoints; nothing retire-able at init)"
+  },
+  {
+   "cell": "TRACKAK-015",
+   "symbol": "XAUUSD",
+   "base": "V10-024378",
+   "status": "ALIVE",
+   "wa_heldout": {
+    "exp_R": 1.487,
+    "dd_pct_at_rung": 0.27,
+    "n_test": 56
+   },
+   "thin_n": false,
+   "decay_evidence": "NONE (forward accrual for the chosen cell starts now; half-life monitor = future checkpoints; nothing retire-able at init)"
+  },
+  {
+   "cell": "TRACKAK-005",
+   "symbol": "XAUUSD",
+   "base": "V10-017850",
+   "status": "ALIVE",
+   "wa_heldout": {
+    "exp_R": 3.8443,
+    "dd_pct_at_rung": 0.02,
+    "n_test": 15
+   },
+   "thin_n": true,
+   "decay_evidence": "NONE (forward accrual for the chosen cell starts now; half-life monitor = future checkpoints; nothing retire-able at init)"
+  }
+ ]
+}
