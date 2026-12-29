@@ -58,7 +58,13 @@ def zreq(port: int, obj: dict, timeout_ms: int = 8000):
         s.setsockopt(zmq.LINGER, 0)
         s.setsockopt(zmq.RCVTIMEO, timeout_ms)
         s.connect("tcp://127.0.0.1:%d" % port)
-        s.send_json(obj)
+        # v64 RC1 FIX: compact JSON. zmq send_json default separators emit
+        # '"action": "PING"' (space after colon); the V9Order EA ExtractField
+        # pattern is '"action":' followed by the value quote with NO space
+        # tolerance => action extracted empty => unknown_or_forbidden_action.
+        # The DATA bridge (15557) parser is whitespace-tolerant (PONG worked);
+        # the ORDER bridge is not. Compact separators satisfy both.
+        s.send_json(obj, separators=(",", ":"))
         return s.recv_json()
     except Exception as e:
         return {"error": True, "error_code": "NO_BRIDGE", "detail": "%s: %s" % (type(e).__name__, e)}
