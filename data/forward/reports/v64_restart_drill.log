@@ -1,0 +1,5 @@
+2026-12-29T18:12:26Z drill begin (pre terminal64 pid=16634)
+2026-12-29T18:12:29Z wine killed; supervisorctl restart slim x11vnc metatrader
+2026-12-29T18:13:23Z drill begin (pre terminal64 pid=17036)
+2026-12-29T18:13:26Z wine killed; supervisorctl restart slim x11vnc metatrader
+2026-12-29T18:13:51Z drill verdict: PARTIAL(EA-init-unverified)
