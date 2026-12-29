@@ -78,15 +78,29 @@ def tg_send(text: str, env: dict) -> bool:
 
 def ports_listening() -> dict:
     out = {"15557": False, "15558": False}
+    lines: list[str] = []
     try:
         p = subprocess.run(["ss", "-ltn"], capture_output=True, text=True, timeout=10)
-        for ln in p.stdout.splitlines():
-            if ":15557 " in ln or ln.endswith(":15557"):
-                out["15557"] = True
-            if ":15558 " in ln or ln.endswith(":15558"):
-                out["15558"] = True
+        lines = p.stdout.splitlines()
+    except FileNotFoundError:
+        # v64 RA1 FIX: device (busybox/Alpine) has no iproute2 `ss`; fall back to
+        # busybox `netstat -tln`. Without this the listener check always failed
+        # (FileNotFoundError -> both ports "dark"), causing false dark episodes.
+        try:
+            p = subprocess.run(["netstat", "-tln"], capture_output=True, text=True,
+                               timeout=10)
+            lines = p.stdout.splitlines()
+        except Exception as exc:
+            out["error"] = type(exc).__name__
+            return out
     except Exception as exc:
         out["error"] = type(exc).__name__
+        return out
+    for ln in lines:
+        if ":15557 " in ln or ln.endswith(":15557"):
+            out["15557"] = True
+        if ":15558 " in ln or ln.endswith(":15558"):
+            out["15558"] = True
     return out
 
 
