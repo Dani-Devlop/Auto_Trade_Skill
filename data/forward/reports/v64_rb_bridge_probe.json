@@ -1,0 +1,71 @@
+{
+ "utc": "2026-12-29T18:16:56Z",
+ "ping": {
+  "status": "PONG",
+  "ea": "ATS_Bridge",
+  "version": "1.00",
+  "repo": "Auto_Trade_Skill",
+  "phase": "PHASE 3S (v45)",
+  "port": 15557,
+  "demo": true,
+  "server": "MetaQuotes-Demo",
+  "server_gmt_offset_s": -7199,
+  "utc": "2026-12-29T18:16:56Z"
+ },
+ "ping_latency_ms": 14.9,
+ "account": {
+  "error": false,
+  "broker": "MetaQuotes Ltd.",
+  "currency": "USD",
+  "server": "MetaQuotes-Demo",
+  "login": 10013976002,
+  "trade_mode": "demo",
+  "trading_allowed": false,
+  "bot_trading": true,
+  "balance": 3000.0,
+  "equity": 3000.0,
+  "margin": 0.0,
+  "margin_free": 3000.0,
+  "margin_level": 0.0,
+  "server_gmt_offset_s": -7199,
+  "utc": "2026-12-29T18:16:56Z"
+ },
+ "account_latency_ms": 11.8,
+ "m1": {
+  "error": false,
+  "action": "M1",
+  "symbol": "EURUSD",
+  "count": 3,
+  "server_gmt_offset_s": -7199,
+  "utc": "2026-12-29T18:16:56Z",
+  "bars": [
+   [
+    1798575180,
+    1.06307,
+    1.06307,
+    1.06297,
+    1.063,
+    50
+   ],
+   [
+    1798575240,
+    1.063,
+    1.06305,
+    1.06299,
+    1.063,
+    37
+   ],
+   [
+    1798575300,
+    1.063,
+    1.06301,
+    1.06292,
+    1.06297,
+    58
+   ]
+  ]
+ },
+ "m1_latency_ms": 15.7,
+ "m1_last_close_epoch": 1798575300,
+ "m1_age_s": -7083.9
+}
