@@ -2,6 +2,10 @@
 # v58 FA3 (R225 FIX MT5) — repo-archived verbatim copy of device /root/mt5-run.sh
 # (v64 RA1: archived from device 2026-12-29T16:4xZ so apply_boot_bundle.sh can
 # reinstall it at every boot; content unchanged from the deployed v58 FA3 fix.)
+# v65 SA0 (R236/R231): credential injection added — /root/mt5-inject.sh replaces
+# the __V65_ENV_*__ placeholders in start_bridge.ini from /root/.env (600) BEFORE
+# terminal launch, at every boot. Fail-closed (missing .env => placeholders stay
+# => login fails => watchdog/restart_drill + TG surface it; nothing fabricated).
 # v58 FA3 (R225 FIX MT5): chart-load race recovery + adoption wrapper.
 # MT5 build 6416 on wine 4.0.3 races profile-chart load vs symbol sync at
 # startup; losing the race logs "error loading chart []" (no chart window).
@@ -9,12 +13,17 @@
 # supervisor stops do not kill it); (2) otherwise start terminal64 and retry
 # up to 6 times until an instance loads WITHOUT the chart error; (3) stay in
 # foreground tracking terminal64 so supervisord reflects true state.
+# v65 SA0 (R236/R231): credential injection added - /root/mt5-inject.sh replaces
+# the placeholders in start_bridge.ini from /root/.env (600) BEFORE terminal
+# launch, at every boot. Fail-closed (missing .env => placeholders stay =>
+# login fails => watchdog/restart_drill + TG surface it; nothing fabricated).
 cd /root/Metatrader
 export DISPLAY=:0 WINEPREFIX=/root/.wine XAUTHORITY=/var/run/slim.auth
 LOG=/root/Metatrader/logs/$(date +%Y%m%d).log
 if pgrep -f "terminal6[4].exe" >/dev/null 2>&1; then
     echo "[mt5-run] existing terminal64 adopted" >&2
 else
+    sh /root/mt5-inject.sh /root/Metatrader/start_bridge.ini || echo "[mt5-run] inject FAILED (placeholders left; fail-closed)" >&2
     i=0
     while [ $i -lt 6 ]; do
         i=$((i+1))

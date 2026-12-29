@@ -16,9 +16,10 @@ install -m 0755 "$SRC/slim-safe.sh" /root/slim-safe.sh
 install -m 0755 "$SRC/x11vnc-session.sh" /root/x11vnc-session.sh
 install -m 0755 "$SRC/start_envstart.sh" /root/start_envstart.sh
 install -m 0755 "$SRC/mt5-run.sh" /root/mt5-run.sh
+install -m 0755 "$SRC/mt5-inject.sh" /root/mt5-inject.sh
 install -m 0755 "$SRC/v62_watchdog.py" /root/v62_watchdog.py
 install -m 0755 "$SRC/restart_drill.sh" /root/restart_drill.sh
-say "wrappers installed to /root/ (incl. mt5-run.sh, v64 RA1)"
+say "wrappers installed to /root/ (incl. mt5-run.sh + mt5-inject.sh, v65 SA0)"
 
 python3 "$SRC/supervisord_boot_patch.py" || { say "PATCH REFUSED/FAILED rc=$?"; exit 3; }
 supervisorctl reread || true
