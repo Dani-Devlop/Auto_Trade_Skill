@@ -1,0 +1,35 @@
+#!/bin/sh
+# v58 FA3 (R225 FIX MT5) — repo-archived verbatim copy of device /root/mt5-run.sh
+# (v64 RA1: archived from device 2026-12-29T16:4xZ so apply_boot_bundle.sh can
+# reinstall it at every boot; content unchanged from the deployed v58 FA3 fix.)
+# v58 FA3 (R225 FIX MT5): chart-load race recovery + adoption wrapper.
+# MT5 build 6416 on wine 4.0.3 races profile-chart load vs symbol sync at
+# startup; losing the race logs "error loading chart []" (no chart window).
+# Behavior: (1) adopt an already-running terminal64 (wine re-parents, so
+# supervisor stops do not kill it); (2) otherwise start terminal64 and retry
+# up to 6 times until an instance loads WITHOUT the chart error; (3) stay in
+# foreground tracking terminal64 so supervisord reflects true state.
+cd /root/Metatrader
+export DISPLAY=:0 WINEPREFIX=/root/.wine XAUTHORITY=/var/run/slim.auth
+LOG=/root/Metatrader/logs/$(date +%Y%m%d).log
+if pgrep -f "terminal6[4].exe" >/dev/null 2>&1; then
+    echo "[mt5-run] existing terminal64 adopted" >&2
+else
+    i=0
+    while [ $i -lt 6 ]; do
+        i=$((i+1))
+        SZ=$(wc -c < "$LOG" 2>/dev/null || echo 0)
+        /usr/bin/wine terminal64.exe /portable /config:Z:/root/Metatrader/start_bridge.ini >/dev/null 2>&1 &
+        sleep 85
+        NSZ=$(wc -c < "$LOG" 2>/dev/null || echo 0)
+        if [ "$NSZ" -gt "$SZ" ] && tr -d "\000" < "$LOG" | tail -c +"$((SZ+1))" | grep -q "error loading chart"; then
+            echo "[mt5-run] try $i race lost - retry" >&2
+            /usr/bin/wineserver -k 2>/dev/null
+            sleep 6
+            continue
+        fi
+        echo "[mt5-run] try $i OK" >&2
+        break
+    done
+fi
+while pgrep -f "terminal6[4].exe" >/dev/null 2>&1; do sleep 10; done

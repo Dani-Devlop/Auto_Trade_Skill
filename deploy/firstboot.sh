@@ -53,6 +53,18 @@ if [ -f /root/.env ] || [ -d /root/forward_state ]; then
     || say "WARN: v44_fa0_verify rc!=0 (disclosed in log)"
 fi
 
+# --- 4.5 v64 RA1 (R231 BOOT-DURABLE): apply repo-owned boot bundle at EVERY boot.
+# Idempotent; installs X-stack wrappers (slim-safe / x11vnc-wait / mt5-run /
+# start_envstart / v62_watchdog) and patches /etc/supervisord.conf BEFORE
+# supervisord starts, so no Restart/Redeploy can resurrect the v58-era FATAL
+# boot defect (slim+x11vnc FATAL / metatrader exit69 / envstart respawn spam).
+if [ -f /root/ats/scripts/device_boot/apply_boot_bundle.sh ]; then
+  sh /root/ats/scripts/device_boot/apply_boot_bundle.sh \
+    || say "WARN: boot bundle apply rc!=0 (disclosed; supervisord still starts)"
+else
+  say "WARN: boot bundle missing from /root/ats (repo refresh step ran?)"
+fi
+
 # --- 5. hand off to supervisord (sshd/noVNC/wine/pipeline/selfcheck) ---
 say "firstboot complete - exec supervisord"
 exec /usr/bin/supervisord -c /etc/supervisord.conf

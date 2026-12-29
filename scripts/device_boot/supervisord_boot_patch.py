@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """v62 RB1 SUPERVISORD BOOT PATCH — additive, idempotent, backup-first.
 
-Applies the R227 durable boot-stability contract to /etc/supervisord.conf:
+Applies the R227/R229 durable boot-stability contract to /etc/supervisord.conf:
   [program:slim]        command=/bin/sh /root/slim-safe.sh ; startretries=10
   [program:x11vnc]      command=/bin/sh /root/x11vnc-session.sh ; startretries=10
   [program:envstart]    command=/bin/sh /root/start_envstart.sh ; autorestart=false
+  [program:metatrader]  command=/bin/sh /root/mt5-run.sh ; autorestart=true
+                        startsecs=120 startretries=10 stopasgroup=true   (v64 RA1, R229)
   [program:v62_watchdog] command=/usr/bin/python3 /root/v62_watchdog.py ; autorestart=true
 
 Rules:
@@ -12,6 +14,9 @@ Rules:
     updated ONLY for the four managed keys per program (command/startretries/
     autorestart/startsecs); every other line is preserved byte-for-byte.
   * Sections that do not exist are CREATED (watchdog), never silently skipped.
+  * v64 RA1: metatrader is a MANAGED section (R229 auto-restart). Its command is
+    the adoption wrapper (repo-archived mt5-run.sh); non-managed keys of the
+    section (environment=DISPLAY/WINEPREFIX/XAUTHORITY) are preserved verbatim.
   * Backup written ONCE per invocation stamp: /etc/supervisord.conf.bak_v62rb1_<ts>
     (existing .bak_v58fa* backups are never touched or overwritten).
   * Idempotent: running twice changes nothing (exit 0, "already compliant").
@@ -35,6 +40,12 @@ WRAPPERS = {
     "slim": ("/bin/sh /root/slim-safe.sh", {"command", "startretries", "startsecs"}),
     "x11vnc": ("/bin/sh /root/x11vnc-session.sh", {"command", "startretries", "startsecs"}),
     "envstart": ("/bin/sh /root/start_envstart.sh", {"command", "autorestart", "startsecs"}),
+    # v64 RA1 (R229): metatrader joins the managed set — auto-restart with
+    # backoff; startsecs=120 exceeds the wrapper's 85s chart-race retry window;
+    # stopasgroup=true so a supervisor stop takes down the whole wine tree.
+    "metatrader": ("/bin/sh /root/mt5-run.sh",
+                   {"command", "autorestart", "startsecs", "startretries",
+                    "stopasgroup"}),
     "v62_watchdog": ("/usr/bin/python3 /root/v62_watchdog.py",
                      {"command", "autorestart", "startsecs"}),
 }
@@ -45,6 +56,10 @@ VALUES = {
     ("x11vnc", "startsecs"): "5",
     ("envstart", "autorestart"): "false",
     ("envstart", "startsecs"): "5",
+    ("metatrader", "autorestart"): "true",
+    ("metatrader", "startsecs"): "120",
+    ("metatrader", "startretries"): "10",
+    ("metatrader", "stopasgroup"): "true",
     ("v62_watchdog", "autorestart"): "true",
     ("v62_watchdog", "startsecs"): "10",
 }
@@ -69,10 +84,14 @@ def parse_sections(text: str) -> list[tuple[str, list[str], int, int]]:
 
 def patch_text(text: str, no_create: bool) -> tuple[str, list[str], list[str]]:
     lines = text.splitlines()
-    sections = parse_sections(text)
     changes: list[str] = []
     created: list[str] = []
     for name, (want_cmd, managed) in WRAPPERS.items():
+        # v64 RA1 idempotence FIX: FRESH parse per target. The v62 loop parsed
+        # sections once and then mutated `lines` (insertions for earlier
+        # programs shifted later sections' indices), so a single pass could
+        # miss managed keys (second run was needed => not idempotent).
+        sections = parse_sections("\n".join(lines))
         idx = None
         for sname, _sl, s0, s1 in sections:
             if sname == name:
@@ -101,7 +120,8 @@ def patch_text(text: str, no_create: bool) -> tuple[str, list[str], list[str]]:
             if not m:
                 continue
             key = m.group(2)
-            if key == "command" and name in ("slim", "x11vnc", "envstart", "v62_watchdog"):
+            if key == "command" and name in ("slim", "x11vnc", "envstart",
+                                             "metatrader", "v62_watchdog"):
                 if m.group(3).strip() != want_cmd:
                     lines[j] = "%scommand=%s" % (m.group(1), want_cmd)
                     changes.append("[%s] command -> %s" % (name, want_cmd))

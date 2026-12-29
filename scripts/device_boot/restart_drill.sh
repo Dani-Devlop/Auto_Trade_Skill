@@ -28,10 +28,14 @@ while [ $i -lt 120 ]; do
   if ss -ltn 2>/dev/null | grep -q ':15557'; then p15557=1; break; fi
   sleep 2; i=$((i+2))
 done
-# Experts log "initialized" (today's MQL5/Logs file)
+# Experts log "INIT OK" (v64 RA1 path FIX: portable layout is the LIVE one —
+# /root/Metatrader/MQL5/Logs/<date>.log; the v62 path pointed at the non-portable
+# wine 'Program Files' layout and always missed => PARTIAL verdicts. UTF-16LE:
+# strip NULs before grep; accept both 'initialized' and 'INIT OK').
 TODAY=$(date -u +%Y%m%d)
-LOGF="/root/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Logs/${TODAY}.log"
-[ -f "$LOGF" ] && grep -q 'initialized' "$LOGF" 2>/dev/null && ea_init=1
+LOGF="/root/Metatrader/MQL5/Logs/${TODAY}.log"
+[ -f "$LOGF" ] || LOGF="/root/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Logs/${TODAY}.log"
+[ -f "$LOGF" ] && tr -d "\000" < "$LOGF" | grep -qE 'initialized|INIT OK' && ea_init=1
 
 verdict="PASS"
 [ "$x_up" = 1 ] || verdict="FAIL"
