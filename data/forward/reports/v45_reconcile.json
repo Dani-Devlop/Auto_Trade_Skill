@@ -1,6 +1,6 @@
 {
  "schema": "v45.1-GB2-reconcile",
- "generated_utc": "2026-12-29T08:15:52Z",
+ "generated_utc": "2026-12-29T09:28:04Z",
  "state_root": "/root/forward_state",
  "shadow": {
   "journal": {
@@ -32,7 +32,7 @@
    "track_at": 0,
    "track_au": 0,
    "track_be1": 0,
-   "track_c": 32,
+   "track_c": 34,
    "track_cs": 0,
    "track_da": 0,
    "track_db": 0,
@@ -59,8 +59,8 @@
    "track_y": 0,
    "track_z": 0
   },
-  "counters_res": 32,
-  "cells_res_sum": 32,
+  "counters_res": 34,
+  "cells_res_sum": 34,
   "mismatch": []
  },
  "broker_latest_account": {
