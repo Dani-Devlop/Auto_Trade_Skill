@@ -1,7 +1,7 @@
 {
  "schema": "v45.1-GB2-reconcile",
- "generated_utc": "2026-12-29T11:23:26Z",
- "state_root": "/root/forward_state",
+ "generated_utc": "2026-12-29T14:53:54Z",
+ "state_root": "/home/z/my-project/repo-work/Auto_Trade_Skill",
  "shadow": {
   "journal": {
    "ok": true,
@@ -59,9 +59,15 @@
    "track_y": 0,
    "track_z": 0
   },
-  "counters_res": 39,
+  "counters_res": 49,
   "cells_res_sum": 39,
-  "mismatch": []
+  "mismatch": [
+   "track_aj_trades_forward=12 != track_aj cells last-row sum=8",
+   "track_ak_trades_forward=45 != track_ak cells last-row sum=33",
+   "track_ao_trades_forward=12 != track_ao cells last-row sum=9",
+   "track_f_trades_forward=9 != track_f cells last-row sum=0",
+   "research_trades=49 != track_c last-row sum=39"
+  ]
  },
  "broker_latest_account": {
   "balance": 3000.0,
@@ -70,5 +76,6 @@
   "server": "MetaQuotes-Demo"
  },
  "r53_note": "read-only reconciliation; BUILD-ONLY; enables nothing",
- "mismatch_count": 0
+ "r157_reread_used": true,
+ "mismatch_count": 5
 }

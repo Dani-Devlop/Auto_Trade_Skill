@@ -770,3 +770,15 @@ Version-gap reconciliation disclosed (same pattern as v29-v31): session-level v5
 - Carry adjudication: v58 carry numbers (rubric 92.9 / tests 692/0 / composition 338 /
   audit 116 / fwd=21 / K-002 n=17 / H34 n=11) are STALE vs repo actuals (88.5 / 859+/0 /
   394 counters-tracks / seq149 / fwd=9 / n=21 / n=9) — repo actuals govern, verbatim.
+
+## 30. v62 addendum (cycle-1, 2026-12-29) — playbook v21 -> v22
+Owner words: BRIDGE VERIFY / BOOT-STABILITY / ACCRUAL RESUME / GATE MONITOR / FIRST-CONFIRM / A REJECT / DEMO PRE-STAGE VERIFY / KEEP BAR / RUBRIC HONEST.
+
+Failure-atlas additions (verbatim evidence, no folklore):
+- **Inbound-plane death with live egress** (I-62.1): container up, pusher/collector streaming, but SSH banner EOF-at-edge + VNC dead within (12:47Z,14:27Z] — signature: TCP edge accepts in <0.15s then immediate EOF on ALL proxy planes. Detection: raw-socket banner probe (paramiko banner check alone can mask the signature). Triage: verify EGRESS alive first (pusher commits) before declaring DEVICE_DARK — the v39 "DEVICE_DARK" label would have been WRONG here; correct label is DEVICE_SSH_DARK (control plane only).
+- **Device-ephemeral fixes regress** (I-62.2 root cause of recurrence): boot-stability fixes that live only in /root/*.sh + /etc/supervisord.conf are lost on re-image/volume reset. Rule: every durable device fix must be REPO-OWNED (scripts/device_boot/) + idempotent-applied + pin-tested from the sandbox.
+- **Executor output can go stale while rc=0** (I-62.3): service heartbeat executor_rc=0 + fresh generated_utc counters do NOT prove cell-snapshot freshness; ALWAYS cross-check cells_v14.jsonl mtime + per-cell forward_bars growth vs raw-bar freshness (this cycle: cells silent 3h+ while bars fresh 0.5h). Rc=0 is necessary, never sufficient.
+- **Logging without dedup grows unbounded** (I-62.4): postmortems re-appended +4 identical rows per run (+240/h, 17,229 rows). Every append-only sink needs a key-dedup invariant + size guard (ZA1 90MB tail-rotation caught the GH side; the device-side dedup fix remains open).
+- **R228 claim discipline held under pressure**: accrual resume was the mission headline, but bridge unverified + executor stale => measured signals/day published as 0 with NO accrual claim. Publishing the honest zero beat carrying the mission's expected number.
+
+Carried verbatim from this cycle: pass-set=4 (walk-forward owner-granted) governs first-confirm; demo gate ladder blockers enumerated in TRUST_DOSSIER_v11; KEEP BAR everywhere (strict P7 conjunction governs); no scheduled tasks created (R97); sandbox-side device-domain mutations from rehearsals reverted to HEAD (provenance guard, 3N-IG1 pattern).
