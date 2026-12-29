@@ -51,9 +51,9 @@ TODAY=$(date -u +%Y%m%d)
 LOGF="/root/Metatrader/MQL5/Logs/${TODAY}.log"
 [ -f "$LOGF" ] || LOGF="/root/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Logs/${TODAY}.log"
 if [ -f "$LOGF" ]; then
-  LAST_INIT=$(tr -d "\000\r" < "$LOGF" | grep "INIT OK" | tail -1 | cut -c4-15 | tr -d " :.")  # HHMMSSmmm -> HHMMSS(+ms)
+  LAST_INIT=$(tr -d "\000\r" < "$LOGF" | grep "INIT OK" | tail -1 | grep -oE "[0-9]{2}:[0-9]{2}:[0-9]{2}" | tr -d ":")
   [ -n "$LAST_INIT" ] || LAST_INIT=0
-  if [ "$((10#$LAST_INIT / 1000))" -ge "$((10#$T0))" ]; then ea_init=1; fi
+  if [ "$LAST_INIT" -ge "$T0" ]; then ea_init=1; fi
 fi
 
 verdict="PASS"
