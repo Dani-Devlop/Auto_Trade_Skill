@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-29T14:40:13Z",
+ "generated_utc": "2026-12-29T14:45:24Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -527,7 +527,8 @@
   "TRACKF-001-EWMAC-EURJPY": 0,
   "TRACKF-002-PEF-AUDJPY": 4,
   "TRACKF-003-PEF-CHFJPY": 5,
-  "TRACKF-004-PEF-GBPCHF": 0
+  "TRACKF-004-PEF-GBPCHF": 0,
+  "TRACKF-005-PEF-USDJPY": 0
  },
  "track_f_bound_utc": "2026-12-17T09:32:37Z",
  "track_f_note": "Track F cells (v31 F4 ENQUEUE, owner word): 5 m5 mining survivors per trackF_v28.md; own forward_start = first executor cycle after the v31 refresh (UNBOUND until observed, nothing before counts); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
