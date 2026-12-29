@@ -202,9 +202,10 @@ def evaluate(data_root: str, entry_price: float | None = None,
               "entry_ts": int(entry_ts), "signal_bar_ts": int(sig_bar_ts),
               "signal_bar_utc": time.strftime("%FT%TZ", time.gmtime(sig_bar_ts)),
               "generated_utc": diag["checked_utc"],
-              # engine (store/SI=F plane) risk constants — order layer converts
+              # engine (store/SI=F plane) risk constants — order layer converts;
+              # tp derived from the ROUNDED sl so 3R holds exactly in the JSON
               "sl_dist_store": round(1.5 * atr_i, 6),
-              "tp_dist_store": round(3.0 * 1.5 * atr_i, 6),   # R3 = 3R
+              "tp_dist_store": round(3.0 * round(1.5 * atr_i, 6), 6),   # R3 = 3R
               "ref_price_store": round(float(s["c"][i]), 6),
               "atr14_store": round(float(atr_i), 6),
               "risk_ret": round(risk_ret, 8),
