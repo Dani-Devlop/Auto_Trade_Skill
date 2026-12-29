@@ -71,11 +71,29 @@ def bridge_health() -> tuple[bool, dict]:
         pong = zreq(15557, {"action": "PING"}, 4000)
         if pong.get("status") != "PONG":
             return False, {"gate": "G-AUTH", "why": "15557 no PONG"}
-        acct = zreq(15557, {"action": "ACCOUNT"}, 4000)
-        d = acct.get("data", {}) if not acct.get("error") else {}
-        if str(d.get("trade_mode")) != "0":
-            return False, {"gate": "G-AUTH", "why": "trade_mode != DEMO(0)"}
-        return True, {"gate": "G-AUTH", "account": d}
+        acct = None
+        d = {}
+        for _ in range(3):   # REQ/REP can transiently wedge after EA restart; retry
+            try:
+                acct = zreq(15557, {"action": "ACCOUNT"}, 4000)
+                d = acct.get("data", {}) if not acct.get("error") else {}
+                if d:
+                    break
+            except Exception:
+                pass
+            time.sleep(1.0)
+        tm = str(d.get("trade_mode")).lower()
+        # DATA bridge ACCOUNT returns trade_mode "demo" (string); the ORDER
+        # bridge (15558, used by the guarded client A5) returns "0" for
+        # ACCOUNT_TRADE_MODE_DEMO. Accept either demo spelling. If the ACCOUNT
+        # probe fails entirely, fall back to the PING demo flag (fail-closed:
+        # neither present => refuse).
+        if tm in ("0", "demo"):
+            return True, {"gate": "G-AUTH", "account": d}
+        if not d and pong.get("demo") is True:
+            return True, {"gate": "G-AUTH", "account": {"ping_demo": True,
+                                                        "note": "ACCOUNT unavailable; PING demo flag used"}}
+        return False, {"gate": "G-AUTH", "why": "trade_mode != DEMO(0/demo): %s" % d.get("trade_mode")}
     except Exception as e:  # noqa: BLE001
         return False, {"gate": "G-AUTH", "why": "%s: %s" % (type(e).__name__, e)}
 
@@ -118,21 +136,22 @@ def main() -> int:
     sig_log = root / "phase7_signal_log.jsonl"
     baseline = root / "phase7_day_baseline.json"
     deadline = time.time() + a.watch_minutes * 60
-    last_bucket = 0
+    last_eval_done = 0
     dispatched = False
     breaker = False
     log("v65 order runner: watch %d min, dry_run=%s, ONE dispatch max (R232)" %
         (a.watch_minutes, a.dry_run))
+    stale_note_logged = set()
     while time.time() < deadline:
         now = int(time.time())
         bucket = now // TF_SEC * TF_SEC
-        if bucket != last_bucket:
-            last_bucket = bucket
+        if bucket != last_eval_done:
             ok, auth = bridge_health()
             if not ok:
                 log("GATE %s: %s" % (auth["gate"], auth.get("why")))
                 jlog(sig_log, {"kind": "gate_block", "utc": time.strftime("%FT%TZ"),
                                "bucket": bucket, **auth})
+                time.sleep(10)
                 continue
             equity = float(auth["account"].get("equity", 0) or 0)
             ask, pip, symd = symbol_pip_ask()
@@ -143,16 +162,30 @@ def main() -> int:
             rec = {"kind": "eval", "utc": time.strftime("%FT%TZ"), "bucket": bucket,
                    "broker_ask": ask, "pip": pip, "digits": symd.get("digits")}
             if signal is None:
+                is_stale = "not the just-closed bucket" in str(diag.get("block"))
+                if is_stale:
+                    # store tail lags the bucket boundary (collector cadence) —
+                    # re-check next tick; verbatim pending line logged once
+                    if bucket not in stale_note_logged:
+                        stale_note_logged.add(bucket)
+                        jlog(sig_log, {"kind": "signal_pending",
+                                       "verbatim": "signal pending, order not placed",
+                                       "utc": time.strftime("%FT%TZ"), "bucket": bucket,
+                                       "block": diag.get("block")})
+                    time.sleep(10)
+                    continue
                 rec.update({"kind": "signal_pending",
                             "verbatim": "signal pending, order not placed",
                             "block": diag.get("block"), "side": diag.get("side"),
                             "fam_cond": diag.get("fam_cond"),
                             "bias_at_bar": diag.get("bias_at_bar")})
                 jlog(sig_log, rec)
+                last_eval_done = bucket
                 log("bucket %s: %s" % (bucket, diag.get("block")))
             else:
                 rec.update({"kind": "signal", "signal": signal})
                 jlog(sig_log, rec)
+                last_eval_done = bucket
                 log("SIGNAL: entry_ts=%s side=%s" % (signal["entry_ts"], signal["side"]))
                 if dispatched or breaker:
                     log("skip dispatch (dispatched=%s breaker=%s)" % (dispatched, breaker))
