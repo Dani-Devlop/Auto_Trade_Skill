@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-29T19:30:23Z",
+ "generated_utc": "2026-12-29T19:35:31Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -532,9 +532,10 @@
  },
  "track_f_bound_utc": "2026-12-17T09:32:37Z",
  "track_f_note": "Track F cells (v31 F4 ENQUEUE, owner word): 5 m5 mining survivors per trackF_v28.md; own forward_start = first executor cycle after the v31 refresh (UNBOUND until observed, nothing before counts); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
- "track_g_trades_forward": 0,
+ "track_g_trades_forward": 11,
  "track_g_cells_forward": {
-  "TRACKG-001-ML-XAUUSD": 0
+  "TRACKG-001-ML-XAUUSD": 0,
+  "TRACKG-002-ML-XAGUSD": 11
  },
  "track_g_bound_utc": "2026-12-17T13:13:52Z",
  "track_g_status": "RESEARCH",
@@ -545,8 +546,10 @@
  },
  "track_k_bound_utc": "2026-12-17T20:15:24Z",
  "track_k_note": "Track K cells (v34.1 Z2 ENQUEUE, owner word MULTI-CANDIDATE MINING): meta-label variants on pre-registered bases (K1 pullback_ma p1 SHORT XAUUSD theta .55; K3 pullback_ma p0 LONG XAUUSD theta .50) per trackK_metalabel_v34.md; per-cell weights PINNED (no on-device fit); SHORT features mirrored (f4/f5); own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 UNCHANGED; never summed with historical 8,125,655",
- "track_h34_trades_forward": 0,
- "track_h34_cells_forward": {},
+ "track_h34_trades_forward": 11,
+ "track_h34_cells_forward": {
+  "TRACKH34-001-REGDIV-XAGUSD": 11
+ },
  "track_h34_bound_utc": "2026-12-17T20:15:24Z",
  "track_l2_trades_forward": 0,
  "track_l2_cells_forward": {
@@ -805,6 +808,7 @@
  "track_aq_cells_forward": {},
  "track_as_trades_forward": 0,
  "track_as_cells_forward": {
+  "TRACKAS-007": 0,
   "TRACKAS-008": 0,
   "TRACKAS-009": 0,
   "TRACKAS-010": 0,
@@ -820,6 +824,7 @@
  "track_vwa_trades_forward": 0,
  "track_vwa_cells_forward": {
   "TRACKVWA-002": 0,
+  "TRACKVWA-003": 0,
   "TRACKVWA-004": 0
  },
  "track_vwa_bound_utc": "2026-12-28T23:26:52Z",
@@ -845,9 +850,10 @@
  "track_gc_trades_forward": 0,
  "track_gc_cells_forward": {},
  "track_gc_note": "Track GC cell (v47c R166(4) BIND, owner instruction 'bind immediately' in the PHASE 4C message; R158 accrual-ONLY): 1 SG1 book-mining BH-FDR survivor BKE-div5-AVAXUSDT (RSI Divergence, Wilder 1978; prereg amendments 1-5 BEFORE runs; spec sha16 197827f47e00c040; module sha16 084f632db207ff8f; device-parity re-verification PASS p_t 5e-06 BEFORE bind); UNBOUND lesson-26 until first post-patch cycle observed verbatim; promotion still forward-gated R142/R145; never summed with historical 8,125,655",
- "track_db_trades_forward": 0,
+ "track_db_trades_forward": 5,
  "track_db_cells_forward": {
-  "TRACKDB-008": 0
+  "TRACKDB-008": 0,
+  "TRACKDB-019": 5
  },
  "track_tz_trades_forward": 0,
  "track_tz_cells_forward": {
@@ -967,10 +973,10 @@
  "track_c_metrics": {
   "n": 61,
   "wr": 0.0656,
-  "pf": 0.0107,
-  "exp_R": -2.918,
-  "dd_pct_at_rung_3k": 16.39,
-  "final_equity_3k": 2509.62
+  "pf": 0.0108,
+  "exp_R": -2.9007,
+  "dd_pct_at_rung_3k": 16.3,
+  "final_equity_3k": 2512.27
  },
  "target_research_trades": 10000
 }
