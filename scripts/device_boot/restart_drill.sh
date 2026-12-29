@@ -51,9 +51,16 @@ TODAY=$(date -u +%Y%m%d)
 LOGF="/root/Metatrader/MQL5/Logs/${TODAY}.log"
 [ -f "$LOGF" ] || LOGF="/root/.wine/drive_c/Program Files/MetaTrader 5/MQL5/Logs/${TODAY}.log"
 if [ -f "$LOGF" ]; then
-  LAST_INIT=$(tr -d "\000\r" < "$LOGF" | grep "INIT OK" | tail -1 | grep -oE "[0-9]{2}:[0-9]{2}:[0-9]{2}" | tr -d ":")
-  [ -n "$LAST_INIT" ] || LAST_INIT=0
-  if [ "$LAST_INIT" -ge "$T0" ]; then ea_init=1; fi
+  # bounded re-check (<=60s): the INIT OK line flushes to the log file a few
+  # seconds AFTER the 15557 socket appears (log flush latency, verbatim 18:13Z
+  # run: port=1 but ea_init=0 at verdict time).
+  j=0
+  while [ $j -lt 60 ]; do
+    LAST_INIT=$(tr -d "\000\r" < "$LOGF" | grep "INIT OK" | tail -1 | grep -oE "[0-9]{2}:[0-9]{2}:[0-9]{2}" | tr -d ":")
+    [ -n "$LAST_INIT" ] || LAST_INIT=0
+    if [ "$LAST_INIT" -ge "$T0" ]; then ea_init=1; break; fi
+    sleep 2; j=$((j+2))
+  done
 fi
 
 verdict="PASS"
