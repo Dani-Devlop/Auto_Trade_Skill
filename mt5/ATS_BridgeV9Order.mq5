@@ -225,6 +225,7 @@ int OnInit() {
       Print("V9ORDER bind FAILED on ", InpPort);
       return(INIT_FAILED);
    }
+   EventSetMillisecondTimer(100);   // v45 pattern: REP serviced from OnTimer
    Print("V9ORDER bound tcp://*", InpPort,
          " demo=", IsDemoAccount() ? "true" : "false",
          " orders_enabled=", InpEnableOrders ? "true" : "false",
@@ -233,15 +234,14 @@ int OnInit() {
    return(INIT_SUCCEEDED);
 }
 
-void OnDeinit(const int reason) { g_sock.unbind(); }
+void OnDeinit(const int reason) {
+   EventKillTimer();
+   g_sock.unbind();
+}
 
-void OnTick() {
-   ulong now = GetTickCount64();
-   static ulong last = 0;
-   if(now - last < 50) return;   // bounded REP servicing
-   last = now;
-   string req;
-   if(g_sock.recv(req, true)) {
-      g_sock.send(Handle(req), true);
-   }
+void OnTimer() {
+   ZmqMsg request;
+   g_sock.recv(request, true);              // non-blocking poll (v45 pattern)
+   if(request.size() > 0)
+      g_sock.send(Handle(request.getData()), true);
 }
