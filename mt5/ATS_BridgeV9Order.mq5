@@ -236,7 +236,8 @@ int OnInit() {
 
 void OnDeinit(const int reason) {
    EventKillTimer();
-   g_sock.unbind();
+   const string uri = "tcp://" + InpBindHost + ":" + IntegerToString(InpPort);
+   g_sock.unbind(uri);   // v45 pattern: unbind requires the bound uri
 }
 
 void OnTimer() {
