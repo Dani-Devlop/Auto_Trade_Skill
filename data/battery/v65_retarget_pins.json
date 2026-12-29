@@ -1,0 +1,39 @@
+{
+  "schema": "v65-retarget-pins-v1",
+  "generated_utc": "2026-12-29T19:42:15Z",
+  "cell": "TRACKAS-007",
+  "base": "V10-000507",
+  "symbol": "XAGUSD",
+  "tf": "m15",
+  "engine_module_sha16": "b3d771b41d56f5ef",
+  "gap_repair_module_sha16": "40fc56e61d044e4f",
+  "prereg_refs": {
+    "trackas_cells_v51_sha16": "c8939121535e2e80",
+    "v573_wa_run_sha16": "ede5732cadd0b9f7",
+    "prereg_sha16": "b7f1691b70023fe0",
+    "sb0_commit": "524be70"
+  },
+  "parity": {
+    "pass": true,
+    "n_miner": 0,
+    "n_executor": 0,
+    "miner_sha16": "4f53cda18c2baa0c",
+    "executor_sha16": "4f53cda18c2baa0c",
+    "note": "miner path = vg.run_rows + executor-identical bind/predicate; executor path = executor inline chain (primitive->apply_masks->replay_fast->gate_filter->bind->fam_cond). Identification tuples (entry_ts, side, entry, exit, hold) byte-identical sha16 pins. n=0 kept at pin time (bias gate suppresses all 16 raw entries); re-run must reproduce the same pins (idempotent recompute proof)."
+  },
+  "replay_diag": {
+    "series_n": 771,
+    "n_forward": 171,
+    "raw_trades": 0,
+    "kept": 0,
+    "bias_none": false,
+    "pin": "4f53cda18c2baa0c",
+    "note": "raw_trades was 16 BEFORE the bias-plane repair (bias None => bias mask inert); after the repair the validated cell's D1BIAS gate suppresses all 16 — the loosened run is DISCLOSED as the un-bias counterfactual, never counted."
+  },
+  "data_plane": {
+    "repair": "v65_sb_gap_repair_R161 (m15 760 rows + h1 143 rows + d1 6 rows, strictly pre-bind windows) + v65_sb_bias_context_R161 (d1 context +1048 rows 2020-01..2024-03) + v65_sb_bias_fwd_R161 (3 post-bind d1 rows in yah65_XAGUSD_d1_20261224.csv.gz with sacrificial header line)",
+    "manifest_kinds": ["v65_sb_gap_repair_R161", "v65_sb_bias_context_R161", "v65_sb_bias_fwd_R161"],
+    "m15_no_backfill_window": "[bind 2026-12-24T11:05:24Z .. 2026-12-27) intentionally NOT backfilled (R114 spirit: no retroactively-counted candidate trades); stays a disclosed data hole"
+  },
+  "idempotency_rule": "re-running scripts/v14_retarget.py --parity/--replay on the same stores must reproduce the sha16 pins above; drift => FAIL-CLOSED (no signal emission)"
+}
