@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-29T12:34:10Z",
+ "generated_utc": "2026-12-29T12:39:09Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -522,9 +522,10 @@
   "V10-002209": 0
  },
  "track_e_note": "Track E cells: own forward_start (first cycle after device refresh with these ids); n>=30/cell gate before any per-cell verdict; FULL B6 bar unchanged; N_confirm=1 PSR on forward returns (AD-017)",
- "track_f_trades_forward": 0,
+ "track_f_trades_forward": 4,
  "track_f_cells_forward": {
-  "TRACKF-001-EWMAC-EURJPY": 0
+  "TRACKF-001-EWMAC-EURJPY": 0,
+  "TRACKF-002-PEF-AUDJPY": 4
  },
  "track_f_bound_utc": "2026-12-17T09:32:37Z",
  "track_f_note": "Track F cells (v31 F4 ENQUEUE, owner word): 5 m5 mining survivors per trackF_v28.md; own forward_start = first executor cycle after the v31 refresh (UNBOUND until observed, nothing before counts); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate UNCHANGED; never summed with historical 8,125,655",
@@ -963,10 +964,10 @@
  "track_c_metrics": {
   "n": 42,
   "wr": 0.5238,
-  "pf": 0.5564,
-  "exp_R": -0.2074,
-  "dd_pct_at_rung_3k": 1.49,
-  "final_equity_3k": 2973.89
+  "pf": 0.5592,
+  "exp_R": -0.2051,
+  "dd_pct_at_rung_3k": 1.48,
+  "final_equity_3k": 2974.18
  },
  "target_research_trades": 10000
 }
