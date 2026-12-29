@@ -1,6 +1,6 @@
 {
  "version": "2I-v14",
- "generated_utc": "2026-12-29T19:40:33Z",
+ "generated_utc": "2026-12-29T19:45:41Z",
  "forward_start_utc": "2026-12-12T16:53:54Z",
  "forward_demo_trades": 0,
  "historical_replays_total_all_phases": 8125655,
@@ -586,7 +586,9 @@
  },
  "track_r_bound_utc": "2026-12-18T09:55:01Z",
  "track_z_trades_forward": 0,
- "track_z_cells_forward": {},
+ "track_z_cells_forward": {
+  "TRACKZ-002-GS2-XAGUSD": 0
+ },
  "track_z_bound_utc": null,
  "track_z_note": "Track Z cells (v313l IE1 ENQUEUE, owner word DEEP RESEARCH, prereg 13f14a6+c21b26b): tsmom_daily__p0__R4__long d1 metals with FROZEN XAUUSD_d1 GMM reference-state==2 entry gate (pinned params data/scenarios/trackz_gmm_ref_v313l.json sha16 a7b30f6e7a85f0df; refit reproduces frozen 3K artifact 625/625; no on-device refit). Survivors of N=12 pooled market-wide grid: pooled n=228 WR .7807 PF 15.0630, OOS n=127 PF 8.5452, perm p=0.000999, BH q=0.10 reject over ALL 12; BOTH survivors are ONE strategy family (two exit variants) - no inflation. Entry-side only (R15); per-cell n>=30 verdict gate + FULL B6 + C3 PBO-aware + R14 rider UNCHANGED; own forward_start UNBOUND until first post-patch cycle observed verbatim (lesson-26); never summed with historical 8,125,655",
  "track_w_trades_forward": 0,
@@ -961,7 +963,10 @@
  },
  "track_t2_note": "Track T2 cells (v43 EA1 ENQUEUE, owner word AUTHORIZE COLLECTOR EXTENSION): the 7 R45-BLOCKED-FEATURE survivors of the committed v40 BA1 queue (v40_track_st_queue.json; v40_ba1_prereg sha16 6f1a1100fe92c601), unlocked by collector extension + NEW prereg AMENDMENT data/preregistration/v43_track_t2_prereg.json sha16 7d31c8d9144bb1ea committed BEFORE eval (R13/R10). Leads: SPXUSD -> yahoo ES=F h1 (CME E-mini proxy, GC=F/SI=F precedent), EURUSD -> yahoo EURUSD=X h1, USDJPY -> yahoo USDJPY=X 1h (5m unchanged), BTCUSDT -> binance m1 store + executor m1->h1 derivation (left-closed 3600s, engine-standard h4/m30 rule, h1-files precedence, verified vs native binance 1h klines pre-enqueue). Cells copied VERBATIM from the committed queue (NOT re-mined). Lead features load through _load_h1_feature_series (closed/aligned trim - v43 EA0 empirical frozen-partial finding disclosed pre-result; T/T2 feature path ONLY; T UNBOUND + T2 new => zero counted impact). Deterministic entry-side filter, no learned weights, R15; own forward_start UNBOUND (count 0) until the first post-patch cycle is observed verbatim in executor.log and committed (lesson-26 TWO-DEPLOY bind); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
  "track_u2_trades_forward": 0,
- "track_u2_cells_forward": {},
+ "track_u2_cells_forward": {
+  "TRACKU2-002-TSMOML-VG40-XAGUSD": 0,
+  "TRACKU2-004-TSMOML-HC126-XAGUSD": 0
+ },
  "track_u2_bound_utc": null,
  "track_u2_note": "Track U2 cells (v38 3J IB3 ENQUEUE per the committed v383j prereg enqueue_rule): the 2 BH-FDR survivors of the v383j N=294 mining run x their G1 base-pass symbols = 4 D1 tsmom_daily long cells (2 configs x XAUUSD/XAGUSD; p=0.000999 each, BH q=0.10 ranks 1-2 reject). Entry gate = trailing 500-bar percentile-40 ATR14/price (mining vol_pctile_threshold VERBATIM, no lookahead R48); exits UNCHANGED (R4); warmup 1200 D1 bars for U2 cells; own forward_start UNBOUND (count 0) until the first post-patch cycle is observed verbatim in executor.log and committed (lesson-26 TWO-DEPLOY bind); n>=30/cell verdict gate + FULL B6 bar + SPRT p0=0.5/p1=0.55 UNCHANGED; enqueue != promotion (R25); no REAL orders (R1); never summed with historical 8,125,655",
  "track_t_note": "Track T cells (v41.1 CA1 ENQUEUE, owner word ENQUEUE TRACK T): 5 of the 12 committed v40 BA1 queue survivors (v40_ba1_prereg sha16 6f1a1100fe92c601 + v40_track_st_queue.json) whose leads are FORWARD-FEATURE-COMPUTABLE (XAUUSD h1, XAGUSD h1 collector stores) \u2014 the other 7 are BLOCKED-FEATURE and NOT enqueued (R45, Track Q precedent; list emitted verbatim in track_t_blocked_feature). Deterministic entry-side lead-lag co-movement conditioning filters side*ret(lead h1,k)>0 (bisect_right-1 semantics), no learned weights, entry-side only (R15); own forward_start UNBOUND (count 0) until the first post-patch cycle is observed verbatim in executor.log and committed (lesson-26 TWO-DEPLOY bind, P/R precedent); n>=30/cell verdict gate + FULL B6 bar + C3 PBO-aware gate + R14 rider UNCHANGED; never summed with historical 8,125,655",
