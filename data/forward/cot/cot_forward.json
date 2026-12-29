@@ -1913,7 +1913,7 @@
    }
   ],
   "report": "disagg",
-  "fetched_utc": "2026-12-29T17:39:20Z"
+  "fetched_utc": "2026-12-29T17:44:19Z"
  },
  "XAGUSD": {
   "status": "ok",
@@ -2956,13 +2956,13 @@
    }
   ],
   "report": "disagg",
-  "fetched_utc": "2026-12-29T17:39:59Z"
+  "fetched_utc": "2026-12-29T17:44:56Z"
  },
  "CHFJPY": {
   "status": "unsupported",
   "contract": null,
   "series": [],
   "report": null,
-  "fetched_utc": "2026-12-29T17:39:59Z"
+  "fetched_utc": "2026-12-29T17:44:56Z"
  }
 }
