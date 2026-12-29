@@ -1,6 +1,6 @@
 {
  "schema": "v321-LC-portfolio",
- "generated_utc": "2026-12-29T14:54:59Z",
+ "generated_utc": "2026-12-28T08:41:39Z",
  "lc1_ledger_inventory": {
   "device_published_ledgers": [
    {
@@ -420,7 +420,7 @@
   "heat_acceptable_per_frozen_rule": null,
   "v45_1000rep_reference": {
    "heat_accepted": null,
-   "p_ruin_at_accepted_heat": 0.646,
+   "p_ruin_at_accepted_heat": 0.628,
    "not_liveable": true
   }
  },
