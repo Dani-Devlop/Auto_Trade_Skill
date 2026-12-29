@@ -124,8 +124,13 @@ def main() -> int:
             return fail("A5 ORDER bridge unreachable (%s) — WAITING_FOR_EA "
                         "(attach = owner VNC step)" % acct.get("error_code"))
         data = acct.get("data", {})
-        if str(data.get("trade_mode")) != "2":
-            return fail("A5 account trade_mode != DEMO(2): %s" % data.get("trade_mode"))
+        # v64 RC1 FIX (guard-correctness): MQL5 ACCOUNT_TRADE_MODE_DEMO == 0
+        # (CONTEST=1, REAL=2). The original A5 compared against "2" — inverted:
+        # it REFUSED the demo account and would have ACCEPTED a REAL account.
+        # Fail-closed: require exactly "0" (demo), refuse anything else.
+        if str(data.get("trade_mode")) != "0":
+            return fail("A5 account trade_mode != DEMO(0): %s (REAL=2 — refuse "
+                        "anything that is not exactly demo)" % data.get("trade_mode"))
         # A4 single-trade cap
         tf = FWD / "phase7_demo_trades.json"
         st = load_json(tf) or {"count": 0, "trades": []}
