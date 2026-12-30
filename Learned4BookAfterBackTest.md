@@ -436,3 +436,15 @@ All bars and locks UNCHANGED.
     append-only contamination). Rule: every track's forward_start must exist as a code constant
     compared against trade entry ts, verified by the auditor each fetch; a pre-reg whose
     mechanics disagree with its text is an A3-class defect to surface verbatim.
+
+
+## v70.2 OD0 addendum (2026-12-30)
+
+LESSON: BH-survivor count is not edge. 26/28 grid WF survivors were duplicate
+session/regime variants of two d1 turn-of-month families (tec-seasonal-menkhoff
+x10 + tec-seasonal-gao x10) on a 2-year window — wr 0.98, pf 147.77,
+artifact-grade, not tradeable-credible. CSCV PBO 0.0 reflects the fold matrix,
+not tradeability. Promotion path requirements: dedup by (symbol, primitive,
+effective-rule), cost-floor at execution granularity (R252), n>=30 test trades
+per fold, pre-registered staging. Disposition: SCIENCE-PASS ONLY; registry v2
+(93 cells) UNCHANGED (R214); no live claim (rc=7 LOCKED).
