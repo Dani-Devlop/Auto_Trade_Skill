@@ -34,18 +34,24 @@ Final state (verbatim evidence):
   demo=true orders_enabled=true max_lots=0.01 (guards G1-G5 armed)`
 - `15558 PONG {demo:true, orders_enabled:true, max_lots:0.01, port:15558}`
 - `15557 PONG {demo:true, ...}` (DATA bridge untouched throughout)
-- ACCOUNT demo balance 3000.0 equity 3000.0; Uptime sampler: 13/13 RUNNING,
-  0 FATAL, p15557=1 across the whole window
-- Boot-durable: profile chart02.chr re-attaches the tier at every boot (R231)
+- ACCOUNT demo balance 3000.0 equity 3000.0
+- IA2 sampler FINAL (76 samples, 76min, self-terminated): **2 violations —
+  BOTH are the operator-initiated IG0 cold-restart windows** (sup_running 12
+  or 15557 dark for <=2 minutes during stop/wineserver -k/start; drill-proven
+  recovery each time) — **0 spontaneous FATAL, 0 crash-loops**; RSS 151-258MB;
+  load <=3.7 on 2 vCPU. Boot-durable: profile chart02.chr re-attaches the tier
+  at every boot (R231).
 
-**Bounded watch (IG1)**: `v65_order_runner.py --watch-minutes 45` (NOHUP pid
-68843; dies at cycle end — R97-clean; NO cron). Safeguards armed: G-AUTH /
-G-LOSS 3% / G-FAT 2% / G-SIZE 0.01 / G-CB / G-ONE (single dispatch max).
-Signal log = verbatim only: completed-bar refusals ("store tail=... expected
-...") then conclusive per-bucket verdicts ("no long signal at the just-closed
-bar (dirr=0)" with broker_ask/pip/bias attached) —
-`"signal pending, order not placed"`. No order was dispatched (no valid
-signal); NOTHING fabricated; slippage/latency UNMEASURED (no fill — honest).
+**Bounded watch (IG1) — FINAL**: `v65_order_runner.py --watch-minutes 45`
+(NOHUP pid 68843; **"watch window ended (deadline)" 06:05:28Z** — self-terminated,
+R97-clean; NO cron). Safeguards armed: G-AUTH / G-LOSS 3% / G-FAT 2% /
+G-SIZE 0.01 / G-CB / G-ONE (single dispatch max). Result: **3 conclusive
+m15-bucket verdicts (05:24 / 05:39 / 05:54), all "no long signal at the
+just-closed bar (dirr=0)"** (completed-bar refusals correctly logged when the
+store tail lagged, then re-checked within bucket); **17 verbatim
+"signal pending, order not placed" lines**; **0 orders, 0 fills, 0
+fabrications**; slippage/latency UNMEASURED (no fill — honest). Bridge PONG
+re-verified post-watch: 15557 DATA + 15558 ORDER (enabled=true, max 0.01).
 
 **Deployment posture fork (disclosed, no auto-decide)**: v65 re-locked 15558
 dark at cycle end (SC3). v68's IG0 is an ONGOING deployment mission under
