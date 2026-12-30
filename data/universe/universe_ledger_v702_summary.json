@@ -1,0 +1,35 @@
+{
+  "schema": "v702-universe-ledger-summary",
+  "utc": "2026-12-30T18:32:33Z",
+  "total_entries": 28172,
+  "entries_out": 28172,
+  "zero_delete": true,
+  "status_fixes_parse_err": 0,
+  "counts_by_status_v702": {
+    "REPAIRED": 99,
+    "REPAIRABLE": 13654,
+    "IRREPARABLE": 93,
+    "NEW": 20,
+    "GRID_EVAL": 13362,
+    "GRID_SERIES_MISSING": 804,
+    "GRID_BAR_PASS": 140
+  },
+  "grid_evaluated": 14306,
+  "grid_bar_passers": 140,
+  "conf_rung": 24,
+  "series_missing": 804,
+  "me_promoted": 42,
+  "stage2_breadth_dedup": 167,
+  "breadth_target": {
+    "lo": 100,
+    "hi": 800
+  },
+  "breadth_in_band": true,
+  "breadth_disclosure": "stage-2 breadth 167 vs 100-800 target: IN BAND",
+  "grid_results_sha16": "229e40f49223269f",
+  "provenance": {
+    "ledger_in": "universe_ledger_v70.jsonl (28,172 entries carried)",
+    "grid": "grid_v70_results_v2.jsonl (v70.2 deterministic re-run; grid1 archive sha16 be84593c48c6872f preserved)",
+    "me": "repair_summary_v70.json (42 promoted / 55 exhausted)"
+  }
+}

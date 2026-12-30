@@ -1,0 +1,31 @@
+{
+  "schema": "v702-od0-wf-grid-prereg",
+  "declared_before_walkforward": true,
+  "cell_rule": "MECHANICAL: all rows of grid_v70_results_v2.jsonl with bar_pass==true plus confluence-rung rows (rung=confluence_*), dedup by candidate_id; no selection; grid gates frozen (wr>=0.55 pf>=1.5 dd<15 n>=30); no retune",
+  "grid_results_sha16": "229e40f49223269f",
+  "cells_count": 140,
+  "wf": {
+    "train_frac": 0.4,
+    "test_frac": 0.2,
+    "step_frac": 0.2,
+    "max_folds": 8,
+    "embargo_bars": 24,
+    "purge": "entry-ts in test window only (wa.fold_eval)"
+  },
+  "gate": {
+    "fails": [
+      "exp<=0",
+      "pf<=1.5",
+      "dd>=15",
+      "wr<=0.5",
+      "sharpe<=1.0"
+    ],
+    "thin_n_disclosed_below_30": true
+  },
+  "multiplicity": {
+    "bh_fdr_alpha": 0.05,
+    "cscv_pbo": true,
+    "deflated_sharpe": "normal approx, N=evaluated"
+  },
+  "note": "42 ME-promoted cells already WF-covered by committed ND1 (9bb7a2c) — NOT re-run (R250). This prereg covers ONLY the recovered grid bar-passer set."
+}

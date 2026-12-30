@@ -46,20 +46,23 @@ def main() -> int:
             if not l.strip():
                 continue
             r = json.loads(l)
-            grid[r["candidate_id"]] = r
+            cid = r["candidate_id"]
+            if str(r.get("rung", "")).startswith("confluence"):
+                conf_rung.append(cid)
+                # a confluence row never overrides the bar_pass row's status:
+                # only enrich the existing entry's confluence flag
+                if cid in grid:
+                    grid[cid]["conf_rung"] = True
+                continue
+            prev = grid.get(cid)
+            # bar_pass row wins over a plain eval row for the same id
+            if prev is None or (r.get("bar_pass") is True and not prev.get("bar_pass")):
+                grid[cid] = r
             if r.get("bar_pass") is True:
-                bar_pass.append(r["candidate_id"])
-            elif r.get("conf_rung") is True:
-                conf_rung.append(r["candidate_id"])
+                bar_pass.append(cid)
             elif r.get("error", "").startswith("series_missing"):
-                series_missing.append(r["candidate_id"])
-    if GSUM.exists():
-        try:
-            conf_ids = json.load(open(GSUM)).get("conf_cells") or []
-            conf_runk = set(conf_rung) | set(conf_ids)
-            conf_rung = sorted(conf_runk)
-        except Exception:
-            pass
+                series_missing.append(cid)
+    conf_rung = sorted(set(conf_rung))
 
     me_promoted = []
     me_cells = set()
@@ -89,7 +92,8 @@ def main() -> int:
             if g.get("bar_pass") is True:
                 e["status"] = "GRID_BAR_PASS"
             elif g.get("conf_rung") is True:
-                e["status"] = "CONF_RUNG"
+                e["status"] = "GRID_BAR_PASS"
+                e["conf_rung"] = True
             elif g.get("error", "").startswith("series_missing"):
                 e["status"] = "GRID_SERIES_MISSING"
             else:

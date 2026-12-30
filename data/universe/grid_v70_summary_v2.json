@@ -2,30 +2,30 @@
  "schema": "v70-grid",
  "prereg_sha16": "336725eda6c9d18a",
  "candidates_declared": 14306,
- "evaluated_cumulative": 12260,
+ "evaluated_cumulative": 14238,
  "this_pass": {
-  "evaluated": 12260,
-  "missing": 736,
-  "bar_pass": 125
+  "evaluated": 1242,
+  "missing": 68,
+  "bar_pass": 15
  },
  "style_breakdown": {
   "tec": {
-   "cells": 4866,
-   "bar_pass": 63,
+   "cells": 5706,
+   "bar_pass": 77,
    "best_exp_R": 2.9895
   },
   "ict": {
-   "cells": 3310,
+   "cells": 3576,
    "bar_pass": 0,
    "best_exp_R": 2.9214
   },
   "pa": {
-   "cells": 1922,
-   "bar_pass": 60,
+   "cells": 1950,
+   "bar_pass": 61,
    "best_exp_R": 7.39
   },
   "wyckoff": {
-   "cells": 790,
+   "cells": 818,
    "bar_pass": 0,
    "best_exp_R": 2.9874
   },
@@ -35,13 +35,13 @@
    "best_exp_R": 1.2104
   },
   "sess": {
-   "cells": 676,
+   "cells": 756,
    "bar_pass": 0,
    "best_exp_R": 2.9619
   }
  },
  "confluence_cells": 24,
- "elapsed_s": 9002.5,
+ "elapsed_s": 647.9,
  "bar": {
   "wr": 0.55,
   "pf": 1.5,

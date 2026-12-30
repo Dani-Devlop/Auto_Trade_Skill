@@ -45,16 +45,26 @@ CAP_MIN = 60
 
 def mechanical_cells():
     rows = [json.loads(l) for l in GRID.read_text().splitlines() if l.strip()]
-    cells = []
+    cells_by_id = {}
     for r in rows:
-        if r.get("bar_pass") is True or r.get("conf_rung") is True:
-            cells.append({"candidate_id": r["candidate_id"], "symbol": r["symbol"],
-                          "tf": r["tf"], "style": r.get("style"),
-                          "bar_pass": r.get("bar_pass") is True,
-                          "conf_rung": r.get("conf_rung") is True,
-                          "grid_n": r.get("n"), "grid_wr": r.get("wr"),
-                          "grid_pf": r.get("pf"), "grid_exp_R": r.get("exp_R")})
-    return rows, cells
+        cid = r.get("candidate_id")
+        if not cid:
+            continue
+        is_bar = r.get("bar_pass") is True
+        is_conf = str(r.get("rung", "")).startswith("confluence")
+        if not (is_bar or is_conf):
+            continue
+        cell = cells_by_id.setdefault(cid, {
+            "candidate_id": cid, "symbol": r.get("symbol"), "tf": r.get("tf"),
+            "style": r.get("style"), "bar_pass": False, "conf_rung": False,
+            "grid_n": r.get("n"), "grid_wr": r.get("wr"),
+            "grid_pf": r.get("pf"), "grid_exp_R": r.get("exp_R")})
+        cell["bar_pass"] = cell["bar_pass"] or is_bar
+        cell["conf_rung"] = cell["conf_rung"] or is_conf
+        if is_bar:
+            cell.update({"grid_n": r.get("n"), "grid_wr": r.get("wr"),
+                         "grid_pf": r.get("pf"), "grid_exp_R": r.get("exp_R")})
+    return rows, list(cells_by_id.values())
 
 
 def build_prereg(cells):
@@ -62,8 +72,9 @@ def build_prereg(cells):
         "schema": "v702-od0-wf-grid-prereg",
         "declared_before_walkforward": True,
         "cell_rule": "MECHANICAL: all rows of grid_v70_results_v2.jsonl with "
-                     "bar_pass==true plus confluence-rung cells; no selection; "
-                     "grid gates frozen (wr>=0.55 pf>=1.5 dd<15 n>=30); no retune",
+                     "bar_pass==true plus confluence-rung rows (rung=confluence_*), "
+                     "dedup by candidate_id; no selection; grid gates frozen "
+                     "(wr>=0.55 pf>=1.5 dd<15 n>=30); no retune",
         "grid_results_sha16": hashlib.sha256(GRID.read_bytes()).hexdigest()[:16],
         "cells_count": len(cells),
         "wf": {"train_frac": 0.4, "test_frac": 0.2, "step_frac": 0.2,
