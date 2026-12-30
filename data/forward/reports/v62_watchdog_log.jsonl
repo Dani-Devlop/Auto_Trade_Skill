@@ -1,3 +1,5 @@
 {"down_for_s":303.5,"event":"REATTACH_ATTEMPT","out":"metatrader: stopped\nmetatrader: started","ports":{"15557":false,"15558":false,"error":"FileNotFoundError"},"utc":"2026-12-29T16:53:22Z"}
 {"dark_s":63.4,"event":"RECOVERED","ports":{"15557":true,"15558":false},"utc":"2026-12-29T19:53:55Z"}
 {"dark_s":60.6,"event":"RECOVERED","ports":{"15557":true,"15558":false},"utc":"2026-12-29T21:15:31Z"}
+{"dark_s":60.6,"event":"RECOVERED","ports":{"15557":true,"15558":false},"utc":"2026-12-30T04:28:48Z"}
+{"dark_s":63.0,"event":"RECOVERED","ports":{"15557":true,"15558":false},"utc":"2026-12-30T04:31:52Z"}

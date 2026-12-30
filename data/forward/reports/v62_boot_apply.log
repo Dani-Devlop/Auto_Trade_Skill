@@ -10,3 +10,7 @@
 2026-12-30T04:26:20Z wrappers installed to /root/ (incl. mt5-run.sh + mt5-inject.sh, v65 SA0)
 2026-12-30T04:26:21Z supervisord reread+update done (watchdog program now supervised)
 2026-12-30T04:26:21Z v62 RB1 apply end
+2026-12-30T04:27:32Z v62 RB1 apply begin (idempotent)
+2026-12-30T04:27:32Z wrappers installed to /root/ (incl. mt5-run.sh + mt5-inject.sh, v65 SA0; dbus-safe.sh + v68 sampler, v68 IA0)
+2026-12-30T04:27:37Z supervisord reread+update done (watchdog program now supervised)
+2026-12-30T04:27:37Z v62 RB1 apply end
