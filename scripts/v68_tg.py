@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v68 Telegram reporter (device-side). Reads TELEGRAM_BOT_TOKEN and
 TELEGRAM_OWNER_CHAT_ID from /root/.env (0600). Values are NEVER printed,
-never logged, never committed. Usage: python3 v68_tg.py "<message>""""
+never logged, never committed. Usage: python3 v68_tg.py MESSAGE_TEXT"""
 import json
 import sys
 import urllib.request
@@ -21,8 +21,9 @@ if not TOK or not CHAT:
     sys.exit(1)
 
 msg = sys.argv[1] if len(sys.argv) > 1 else "v68 empty message"
-data = urllib.parse.urlencode(
-    {"chat_id": CHAT, "text": msg[:3800], "parse_mode": "HTML"}).encode()
+# PLAIN TEXT mode: parse_mode omitted — angle brackets in engineering notes
+# (e.g. "<=120s") would make Telegram's HTML parser 400. Nothing is lost.
+data = urllib.parse.urlencode({"chat_id": CHAT, "text": msg[:3800]}).encode()
 req = urllib.request.Request(
     "https://api.telegram.org/bot%s/sendMessage" % TOK, data=data)
 try:
