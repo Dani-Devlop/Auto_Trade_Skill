@@ -1,0 +1,52 @@
+{
+ "schema": "v70-grid",
+ "prereg_sha16": "336725eda6c9d18a",
+ "candidates_declared": 14306,
+ "evaluated_cumulative": 12260,
+ "this_pass": {
+  "evaluated": 12260,
+  "missing": 736,
+  "bar_pass": 125
+ },
+ "style_breakdown": {
+  "tec": {
+   "cells": 4866,
+   "bar_pass": 63,
+   "best_exp_R": 2.9895
+  },
+  "ict": {
+   "cells": 3310,
+   "bar_pass": 0,
+   "best_exp_R": 2.9214
+  },
+  "pa": {
+   "cells": 1922,
+   "bar_pass": 60,
+   "best_exp_R": 7.39
+  },
+  "wyckoff": {
+   "cells": 790,
+   "bar_pass": 0,
+   "best_exp_R": 2.9874
+  },
+  "vol": {
+   "cells": 696,
+   "bar_pass": 2,
+   "best_exp_R": 1.2104
+  },
+  "sess": {
+   "cells": 676,
+   "bar_pass": 0,
+   "best_exp_R": 2.9619
+  }
+ },
+ "confluence_cells": 24,
+ "elapsed_s": 9002.5,
+ "bar": {
+  "wr": 0.55,
+  "pf": 1.5,
+  "dd_pct": 15.0,
+  "min_n": 30
+ },
+ "honest_note": "missing series disclosed; breadth-first; no bar lowering"
+}
