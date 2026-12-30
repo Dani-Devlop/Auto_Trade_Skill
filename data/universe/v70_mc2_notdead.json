@@ -1,0 +1,251 @@
+{
+ "schema": "v70-mc2-notdead",
+ "utc": "2026-12-30T10:51:18Z",
+ "cells": [
+  {
+   "klass": "TRACKAJ-007",
+   "symbol": "XAUUSD",
+   "base": "V10-002209",
+   "signals_window": 256,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAJ-008",
+   "symbol": "XAUUSD",
+   "base": "V10-022785",
+   "signals_window": 776,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAJ-009",
+   "symbol": "XAUUSD",
+   "base": "V10-022785",
+   "signals_window": 776,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-001",
+   "symbol": "XAUUSD",
+   "base": "V10-017853",
+   "signals_window": 713,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-002",
+   "symbol": "XAUUSD",
+   "base": "V10-017853",
+   "signals_window": 713,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-003",
+   "symbol": "XAUUSD",
+   "base": "V10-017853",
+   "signals_window": 713,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-004",
+   "symbol": "XAUUSD",
+   "base": "V10-017853",
+   "signals_window": 713,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-005",
+   "symbol": "XAUUSD",
+   "base": "V10-017850",
+   "signals_window": 91,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-006",
+   "symbol": "EURUSD",
+   "base": "V10-017850",
+   "signals_window": 339,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-007",
+   "symbol": "EURUSD",
+   "base": "V10-017850",
+   "signals_window": 339,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-008",
+   "symbol": "EURUSD",
+   "base": "V10-017850",
+   "signals_window": 339,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-009",
+   "symbol": "CHFJPY",
+   "base": "V10-017850",
+   "signals_window": 711,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-010",
+   "symbol": "EURUSD",
+   "base": "V10-017850",
+   "signals_window": 339,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-015",
+   "symbol": "XAUUSD",
+   "base": "V10-024378",
+   "signals_window": 1006,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-016",
+   "symbol": "XAUUSD",
+   "base": "V10-002209",
+   "signals_window": 256,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-017",
+   "symbol": "USDJPY",
+   "base": "V10-019305",
+   "signals_window": 493,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-018",
+   "symbol": "XAUUSD",
+   "base": "V10-022785",
+   "signals_window": 776,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-020",
+   "symbol": "EURGBP",
+   "base": "V10-022785",
+   "signals_window": 215,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-022",
+   "symbol": "CHFJPY",
+   "base": "V10-022785",
+   "signals_window": 591,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-023",
+   "symbol": "XAUUSD",
+   "base": "V10-022785",
+   "signals_window": 776,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-024",
+   "symbol": "AUDJPY",
+   "base": "V10-022785",
+   "signals_window": 630,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAK-029",
+   "symbol": "AUDJPY",
+   "base": "V10-019311",
+   "signals_window": 2803,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAO-001",
+   "symbol": "XAUUSD",
+   "base": "V10-017853",
+   "signals_window": 713,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAO-002",
+   "symbol": "XAGUSD",
+   "base": "V10-017850",
+   "signals_window": 545,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAO-003",
+   "symbol": "EURUSD",
+   "base": "V10-017850",
+   "signals_window": 339,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAO-010",
+   "symbol": "XAUUSD",
+   "base": "V10-002209",
+   "signals_window": 256,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAO-013",
+   "symbol": "CHFJPY",
+   "base": "V10-022785",
+   "signals_window": 591,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAO-014",
+   "symbol": "XAUUSD",
+   "base": "V10-022785",
+   "signals_window": 776,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAO-015",
+   "symbol": "CADJPY",
+   "base": "V10-019311",
+   "signals_window": 2233,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAS-006",
+   "symbol": "USDJPY",
+   "base": "V10-000526",
+   "signals_window": 1891,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAS-007",
+   "symbol": "XAGUSD",
+   "base": "V10-000507",
+   "signals_window": 5126,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAS-013",
+   "symbol": "USDJPY",
+   "base": "V10-000582",
+   "signals_window": 1362,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAS-017",
+   "symbol": "EURUSD",
+   "base": "V10-000119",
+   "signals_window": 256,
+   "verdict": "FIRES"
+  },
+  {
+   "klass": "TRACKAS-018",
+   "symbol": "USDJPY",
+   "base": "V10-000119",
+   "signals_window": 629,
+   "verdict": "FIRES"
+  }
+ ],
+ "summary": {
+  "cells": 34,
+  "fires": 34,
+  "dead": 0,
+  "no_base": 0,
+  "note": "DEAD/NO_BASE/SERIES_MISSING cells take the repair/retire path per MC2 spec (disclosed, never deleted)"
+ }
+}
