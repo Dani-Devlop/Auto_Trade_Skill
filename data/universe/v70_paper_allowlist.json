@@ -1,0 +1,483 @@
+{
+ "schema": "v70-paper-allowlist",
+ "generated_note": "R244 DEMO-PAPER-TIER: klass-level allowlist derived from universe_ledger_v68 REPAIRED entries (53) + P7 pass_set cells (4). Per-signal gates still apply: entry-quality DEMO>=0.45, cost-floor R252, completed-bar R220, stale-skip, daily-loss breaker, max-concurrent, lots<=0.01.",
+ "source_ledger": "data/universe/universe_ledger_v68.jsonl",
+ "source_sha256": "3557922c9201813142e8e0c04d3b9a638dca514c8830652e1ae838b27e725b7b",
+ "repaired_entries": 53,
+ "klasses": {
+  "TRACKAJ-007": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 60,
+    "wr": 0.6833,
+    "pf": 2.4108,
+    "exp_R": 0.8722,
+    "dd_pct": 2.06,
+    "sharpe_pt": 0.3158458727574788,
+    "p_t": 0.006809
+   },
+   "n_cells": 1
+  },
+  "TRACKAJ-008": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 91,
+    "wr": 0.6264,
+    "pf": 2.246,
+    "exp_R": 1.0566,
+    "dd_pct": 1.68,
+    "sharpe_pt": 0.2575018458013676,
+    "p_t": 0.006755
+   },
+   "n_cells": 1
+  },
+  "TRACKAJ-009": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 107,
+    "wr": 0.6355,
+    "pf": 2.1504,
+    "exp_R": 0.9618,
+    "dd_pct": 2.41,
+    "sharpe_pt": 0.2943947875311458,
+    "p_t": 0.001108
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-001": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 108,
+    "wr": 0.713,
+    "pf": 3.4914,
+    "exp_R": 1.5295,
+    "dd_pct": 2.44,
+    "sharpe_pt": 0.39972197096827994,
+    "p_t": 1.5e-05
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-002": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 120,
+    "wr": 0.65,
+    "pf": 2.7743,
+    "exp_R": 1.1911,
+    "dd_pct": 2.69,
+    "sharpe_pt": 0.32802146336242566,
+    "p_t": 0.000154
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-003": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 57,
+    "wr": 0.7719,
+    "pf": 4.2227,
+    "exp_R": 1.3791,
+    "dd_pct": 0.74,
+    "sharpe_pt": 0.4527305992394701,
+    "p_t": 0.000282
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-004": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 107,
+    "wr": 0.7103,
+    "pf": 4.1378,
+    "exp_R": 1.6363,
+    "dd_pct": 1.76,
+    "sharpe_pt": 0.44636650584284415,
+    "p_t": 2e-06
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-005": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 15,
+    "wr": 0.9333,
+    "pf": 367.5751,
+    "exp_R": 3.8443,
+    "dd_pct": 0.02,
+    "sharpe_pt": 1.0132505756057608,
+    "p_t": 2.4e-05
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-006": {
+   "symbol": "EURUSD",
+   "metrics": {
+    "n": 80,
+    "wr": 0.65,
+    "pf": 2.4599,
+    "exp_R": 2.0068,
+    "dd_pct": 8.87,
+    "sharpe_pt": 0.33664359106606084,
+    "p_t": 0.001223
+   },
+   "n_cells": 2
+  },
+  "TRACKAK-007": {
+   "symbol": "EURUSD",
+   "metrics": {
+    "n": 68,
+    "wr": 0.6176,
+    "pf": 2.277,
+    "exp_R": 1.7983,
+    "dd_pct": 8.04,
+    "sharpe_pt": 0.304612873254107,
+    "p_t": 0.005694
+   },
+   "n_cells": 2
+  },
+  "TRACKAK-008": {
+   "symbol": "EURUSD",
+   "metrics": {
+    "n": 63,
+    "wr": 0.619,
+    "pf": 1.9268,
+    "exp_R": 1.2386,
+    "dd_pct": 7.46,
+    "sharpe_pt": 0.2503088781517756,
+    "p_t": 0.022603
+   },
+   "n_cells": 2
+  },
+  "TRACKAK-009": {
+   "symbol": "CHFJPY",
+   "metrics": {
+    "n": 129,
+    "wr": 0.6124,
+    "pf": 2.0673,
+    "exp_R": 1.0147,
+    "dd_pct": 3.5,
+    "sharpe_pt": 0.26007890603963163,
+    "p_t": 0.001511
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-010": {
+   "symbol": "EURUSD",
+   "metrics": {
+    "n": 81,
+    "wr": 0.6173,
+    "pf": 2.1965,
+    "exp_R": 1.8466,
+    "dd_pct": 9.89,
+    "sharpe_pt": 0.30217144278050123,
+    "p_t": 0.003105
+   },
+   "n_cells": 2
+  },
+  "TRACKAK-015": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 56,
+    "wr": 0.8393,
+    "pf": 15.4025,
+    "exp_R": 1.487,
+    "dd_pct": 0.27,
+    "sharpe_pt": 1.0542793376917878,
+    "p_t": 0.0
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-016": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 56,
+    "wr": 0.7143,
+    "pf": 2.975,
+    "exp_R": 1.0456,
+    "dd_pct": 1.26,
+    "sharpe_pt": 0.38394168414921825,
+    "p_t": 0.001871
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-017": {
+   "symbol": "USDJPY",
+   "metrics": {
+    "n": 145,
+    "wr": 0.5241,
+    "pf": 1.5252,
+    "exp_R": 0.8461,
+    "dd_pct": 6.87,
+    "sharpe_pt": 0.16153876139662351,
+    "p_t": 0.025473
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-018": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 124,
+    "wr": 0.621,
+    "pf": 1.9238,
+    "exp_R": 0.8362,
+    "dd_pct": 2.6,
+    "sharpe_pt": 0.25528428669636366,
+    "p_t": 0.002157
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-020": {
+   "symbol": "EURGBP",
+   "metrics": {
+    "n": 38,
+    "wr": 0.6053,
+    "pf": 3.572,
+    "exp_R": 0.9471,
+    "dd_pct": 0.67,
+    "sharpe_pt": 0.43028312443414063,
+    "p_t": 0.003594
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-022": {
+   "symbol": "CHFJPY",
+   "metrics": {
+    "n": 57,
+    "wr": 0.614,
+    "pf": 2.4412,
+    "exp_R": 1.0775,
+    "dd_pct": 1.79,
+    "sharpe_pt": 0.3262776791023752,
+    "p_t": 0.006473
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-023": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 104,
+    "wr": 0.5,
+    "pf": 2.1387,
+    "exp_R": 1.4757,
+    "dd_pct": 4.0,
+    "sharpe_pt": 0.2582684778824466,
+    "p_t": 0.004065
+   },
+   "n_cells": 1
+  },
+  "TRACKAK-024": {
+   "symbol": "AUDJPY",
+   "metrics": {
+    "n": 67,
+    "wr": 0.7015,
+    "pf": 3.7971,
+    "exp_R": 1.7082,
+    "dd_pct": 2.6,
+    "sharpe_pt": 0.5113304682239377,
+    "p_t": 1.2e-05
+   },
+   "n_cells": 2
+  },
+  "TRACKAK-029": {
+   "symbol": "AUDJPY",
+   "metrics": {
+    "n": 224,
+    "wr": 0.6384,
+    "pf": 2.2473,
+    "exp_R": 1.4024,
+    "dd_pct": 7.61,
+    "sharpe_pt": 0.2504569204623202,
+    "p_t": 8.6e-05
+   },
+   "n_cells": 1
+  },
+  "TRACKAO-001": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 158,
+    "wr": 0.6646,
+    "pf": 2.4804,
+    "exp_R": 1.1499,
+    "dd_pct": 6.42,
+    "sharpe_pt": 0.2763408638451062,
+    "p_t": 0.000246
+   },
+   "n_cells": 1
+  },
+  "TRACKAO-002": {
+   "symbol": "XAGUSD",
+   "metrics": {
+    "n": 128,
+    "wr": 0.6562,
+    "pf": 2.3262,
+    "exp_R": 1.4064,
+    "dd_pct": 3.65,
+    "sharpe_pt": 0.2723589394034434,
+    "p_t": 0.000989
+   },
+   "n_cells": 1
+  },
+  "TRACKAO-003": {
+   "symbol": "EURUSD",
+   "metrics": {
+    "n": 94,
+    "wr": 0.6064,
+    "pf": 2.5033,
+    "exp_R": 1.8566,
+    "dd_pct": 8.43,
+    "sharpe_pt": 0.3581153530906123,
+    "p_t": 0.000241
+   },
+   "n_cells": 2
+  },
+  "TRACKAO-010": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 68,
+    "wr": 0.6912,
+    "pf": 2.9313,
+    "exp_R": 0.9565,
+    "dd_pct": 1.32,
+    "sharpe_pt": 0.38005959264932804,
+    "p_t": 0.000796
+   },
+   "n_cells": 1
+  },
+  "TRACKAO-013": {
+   "symbol": "CHFJPY",
+   "metrics": {
+    "n": 58,
+    "wr": 0.7241,
+    "pf": 5.7129,
+    "exp_R": 1.6357,
+    "dd_pct": 1.11,
+    "sharpe_pt": 0.5750676899771493,
+    "p_t": 5e-06
+   },
+   "n_cells": 3
+  },
+  "TRACKAO-014": {
+   "symbol": "XAUUSD",
+   "metrics": {
+    "n": 120,
+    "wr": 0.5417,
+    "pf": 1.8183,
+    "exp_R": 0.8861,
+    "dd_pct": 4.42,
+    "sharpe_pt": 0.2068634654629002,
+    "p_t": 0.011436
+   },
+   "n_cells": 1
+  },
+  "TRACKAO-015": {
+   "symbol": "CADJPY",
+   "metrics": {
+    "n": 365,
+    "wr": 0.6986,
+    "pf": 3.6279,
+    "exp_R": 1.4874,
+    "dd_pct": 2.84,
+    "sharpe_pt": 0.4763176837113042,
+    "p_t": 0.0
+   },
+   "n_cells": 2
+  },
+  "TRACKAS-006": {
+   "symbol": "USDJPY",
+   "metrics": {
+    "n": 316,
+    "wr": 0.5443,
+    "pf": 3.3718,
+    "exp_R": 1.1289,
+    "dd_pct": 3.53,
+    "sharpe_pt": 0.5667757156618914,
+    "p_t": 0.0
+   },
+   "n_cells": 1
+  },
+  "TRACKAS-007": {
+   "symbol": "XAGUSD",
+   "metrics": {
+    "n": 59,
+    "wr": 0.8814,
+    "pf": 16.3515,
+    "exp_R": 2.2841,
+    "dd_pct": 0.5,
+    "sharpe_pt": 1.7432245975669274,
+    "p_t": 0.0
+   },
+   "n_cells": 1
+  },
+  "TRACKAS-013": {
+   "symbol": "USDJPY",
+   "metrics": {
+    "n": 58,
+    "wr": 0.7241,
+    "pf": 7.5405,
+    "exp_R": 1.8622,
+    "dd_pct": 0.62,
+    "sharpe_pt": 1.0333905479685181,
+    "p_t": 0.0
+   },
+   "n_cells": 1
+  },
+  "TRACKAS-017": {
+   "symbol": "EURUSD",
+   "metrics": {
+    "n": 92,
+    "wr": 0.4022,
+    "pf": 1.8535,
+    "exp_R": 0.5423,
+    "dd_pct": 1.17,
+    "sharpe_pt": 0.2756007570802969,
+    "p_t": 0.003931
+   },
+   "n_cells": 1
+  },
+  "TRACKAS-018": {
+   "symbol": "USDJPY",
+   "metrics": {
+    "n": 70,
+    "wr": 0.5857,
+    "pf": 3.9633,
+    "exp_R": 1.2894,
+    "dd_pct": 1.86,
+    "sharpe_pt": 0.6505618588154584,
+    "p_t": 0.0
+   },
+   "n_cells": 1
+  }
+ },
+ "pass_set_cells": {
+  "TRACKAS-013": "USDJPY",
+  "TRACKAK-015": "XAUUSD",
+  "TRACKAS-007": "XAGUSD",
+  "TRACKAK-005": "XAUUSD"
+ },
+ "_ps_metrics": {
+  "TRACKAS-013": {
+   "n": 29,
+   "wr": 0.7241,
+   "pf": 7.5405,
+   "exp_R": 1.8622
+  },
+  "TRACKAK-015": {
+   "n": 28,
+   "wr": 0.8393,
+   "pf": 15.4025,
+   "exp_R": 1.487
+  },
+  "TRACKAS-007": {
+   "n": 34,
+   "wr": 0.8814,
+   "pf": 16.3515,
+   "exp_R": 2.2841
+  },
+  "TRACKAK-005": {
+   "n": 91,
+   "wr": 0.9333,
+   "pf": 367.5751,
+   "exp_R": 3.8443
+  }
+ }
+}
