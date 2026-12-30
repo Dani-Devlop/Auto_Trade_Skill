@@ -1,0 +1,37 @@
+{
+  "schema": "v70-knowledge-mining-prereg",
+  "declared_before_backtest": true,
+  "generated_utc": null,
+  "templates_total": 122,
+  "templates_new_vs_v68": 81,
+  "candidates_declared": 14306,
+  "dedup_note": "cells identical to v68 registrations are skipped (additive R214); dup count recorded in library",
+  "symbols_fx": [
+    "EURUSD",
+    "USDJPY",
+    "GBPUSD",
+    "XAUUSD",
+    "XAGUSD",
+    "AUDUSD",
+    "USDCHF",
+    "USDCAD",
+    "NZDUSD",
+    "EURJPY",
+    "AUDJPY",
+    "GBPJPY"
+  ],
+  "symbols_crypto": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "engine": "engine-exact v10_battery + v32_ghij_gates.run_rows + g1.pool_metrics (same path as v57.3 WA / v68 repair ladder / v68 IF0 grid); completed-bar R220; cost-aware vb.CostEngine + R252 cost-floor; NO lookahead",
+  "evaluation_plan": "MF0 massive grid (budget-bounded, checkpoint/resume R250); metrics n/wr/pf/exp_R/dd via g1.pool_metrics; promotion ONLY via carried bar wr>0.55 pf>=1.5 dd<=15 n>=30 + MF1 purged walk-forward + BH-FDR across variants; NO metric fabricated",
+  "multiplicity_control": "BH-FDR at selection over ALL evaluated variants; PBO/deflated checks at MF1; candidate count fixed BEFORE backtest",
+  "bar": {
+    "wr": 0.55,
+    "pf": 1.5,
+    "dd_pct": 15.0,
+    "min_n": 30
+  },
+  "additive_note": "v68 library/candidates files untouched (R214); v70 files are new"
+}

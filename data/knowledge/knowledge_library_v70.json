@@ -1,0 +1,3237 @@
+{
+  "schema": "v70-knowledge-library",
+  "base_library": "data/knowledge/knowledge_library_v68.json (41 templates, untouched)",
+  "sources": {
+    "book_anchors_committed": 42,
+    "book_anchor_ids_parsed_by_regex": 30,
+    "parse_coverage_note": "42 anchors are the committed evidence (Learned4BookBeforeBackTest.md header + \u00a71); the header regex parsed 30 machine-readable ids \u2014 the count difference is a PARSING fact, not a data loss",
+    "curriculum_cards": 20,
+    "agent_derived": 22,
+    "total_knowledge_sources": 84,
+    "directive_count_disclosure": "directive says 45 books/papers; committed evidence is 42 anchors \u2014 recorded verbatim, unreconciled (owner may reconcile)"
+  },
+  "style_coverage": [
+    "ict",
+    "pa",
+    "sess",
+    "tec",
+    "vol",
+    "wyckoff"
+  ],
+  "template_count": 122,
+  "templates_new_vs_v68": 81,
+  "templates": [
+    {
+      "template_id": "tec-trend-ema-pullback",
+      "style": "tec",
+      "anchor": "brooks_trends",
+      "primitive": "pullback_ma",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "all",
+        "overlap",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "pullback to MA in trend",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-macross-fast",
+      "style": "tec",
+      "anchor": "chan_machine",
+      "primitive": "ma_cross",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "MA cross continuation",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-macross-50-200",
+      "style": "tec",
+      "anchor": "tradingwithrayner.com (curriculum RY-MA-CROSS-50-200)",
+      "primitive": "ma_cross_50_200",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "golden/death cross regime",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-supertrend-follow",
+      "style": "tec",
+      "anchor": "carver_systematic",
+      "primitive": "supertrend",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "ATR supertrend",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-kama-adaptive",
+      "style": "tec",
+      "anchor": "chan_quantitative",
+      "primitive": "kama_er",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "adaptive KAMA efficiency",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-donchian-break",
+      "style": "tec",
+      "anchor": "moskowitz_tsmom",
+      "primitive": "breakout_donchian",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "Donchian channel breakout (TSMOM lineage)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-squeeze-break",
+      "style": "tec",
+      "anchor": "carver_leveraged",
+      "primitive": "squeeze_break",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "all",
+        "overlap",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "volatility squeeze expansion",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-osc-fade",
+      "style": "tec",
+      "anchor": "aronson_ebta",
+      "primitive": "osc_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "oscillator fade in range (EBTA skeptical frame)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-stoch-trend",
+      "style": "tec",
+      "anchor": "chan_machine",
+      "primitive": "stoch_cross_trend",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "stoch cross with trend filter",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-triple-screen",
+      "style": "tec",
+      "anchor": "chan_machine (Elder lineage)",
+      "primitive": "triple_screen",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "multi-TF triple screen",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-zscore-mr",
+      "style": "tec",
+      "anchor": "chan_quantitative",
+      "primitive": "zscore_mr",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "z-score mean reversion",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-ewmac-set",
+      "style": "tec",
+      "anchor": "carver_systematic",
+      "primitive": "ewmac_set",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "EWMAC crossover set (Carver\u30b9\u30bf\u30f3\u30c0\u30fc\u30c9)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-tscocktail-daily",
+      "style": "tec",
+      "anchor": "moskowitz_tsmom",
+      "primitive": "tsmom_daily",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "12m TSMOM daily (paper-exact lineage)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "ict-order-block-retest",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "ob_retest",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "order-block retest after displacement",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "ict-fvg-retrace",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "fvg_retrace",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "FVG retrace entry",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "ict-liquidity-sweep-reclaim",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "sweep_reclaim",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "sweep + reclaim (turtle-soup lineage)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "ict-impulse-pullback",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "impulse_pullback",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "impulse leg pullback",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "ict-second-entry",
+      "style": "ict",
+      "anchor": "wyckoff_sitr (spring/second-entry lineage)",
+      "primitive": "second_entry",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "second entry after failed first",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "ict-failure-fade",
+      "style": "ict",
+      "anchor": "volman_fpas",
+      "primitive": "failure_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "failed-breakout fade",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "ict-bos-continuation",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "breakout_pullback",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "all",
+        "ny",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "BOS then pullback continuation",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-inside-bar-break",
+      "style": "pa",
+      "anchor": "brooks_ranges",
+      "primitive": "inside_bar_break",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "inside bar breakout",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-shadow-tail-reversal",
+      "style": "pa",
+      "anchor": "volman_upa",
+      "primitive": "shadow_tail",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "tail/wick rejection",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-belt-hold",
+      "style": "pa",
+      "anchor": "brooks_reversals",
+      "primitive": "belt_hold",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "belt-hold reversal bar",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-open-drive",
+      "style": "pa",
+      "anchor": "volman_fpas",
+      "primitive": "open_drive",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "session-open drive",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-spike-channel",
+      "style": "pa",
+      "anchor": "brooks_trends",
+      "primitive": "spike_channel",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "spike-and-channel",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-wedge-reversal",
+      "style": "pa",
+      "anchor": "brooks_reversals",
+      "primitive": "wedge_reversal",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "wedge reversal",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-nr-breakout",
+      "style": "pa",
+      "anchor": "volman_upa",
+      "primitive": "nr_breakout",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "narrow-range breakout",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-double-extreme",
+      "style": "pa",
+      "anchor": "naked_forex",
+      "primitive": "double_extreme",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "double extreme (W/M) fade",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-sr-test-hold",
+      "style": "pa",
+      "anchor": "naked_forex",
+      "primitive": "sr_test_hold",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "S/R test-and-hold",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-perfect-order",
+      "style": "pa",
+      "anchor": "beggs_ytc",
+      "primitive": "perfect_order",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "perfect MA stack trend",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "pa-round-number",
+      "style": "pa",
+      "anchor": "volman_fpas",
+      "primitive": "round_number",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "round-number magnets",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "wyckoff-balance-break",
+      "style": "wyckoff",
+      "anchor": "dalton_mom",
+      "primitive": "profile_balance_break",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "balance-area breakout (Wyckoff line)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "wyckoff-extreme-fade",
+      "style": "wyckoff",
+      "anchor": "dalton_mip",
+      "primitive": "profile_extreme_fade",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "profile extreme fade (MIP balance rules)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "wyckoff-climax-fade",
+      "style": "wyckoff",
+      "anchor": "wyckoff_sitr",
+      "primitive": "climax_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "climactic action fade",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "wyckoff-value-zone",
+      "style": "wyckoff",
+      "anchor": "dalton_mom",
+      "primitive": "value_zone",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "value-area rules",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "wyckoff-overnight-split",
+      "style": "wyckoff",
+      "anchor": "dalton_mip",
+      "primitive": "overnight_split",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "overnight inventory split",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "vol-vpa-climax",
+      "style": "vol",
+      "anchor": "coulling_vpa",
+      "primitive": "vpa_climax",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "volume-climax reversal",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "vol-vpa-no-supply",
+      "style": "vol",
+      "anchor": "coulling_vpa",
+      "primitive": "vpa_no_supply",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "no-supply pullback (mark-up entry)",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "vol-breakout-lowvol",
+      "style": "vol",
+      "anchor": "moreira_vol (vol-managed frame)",
+      "primitive": "vol_breakout_lowvol",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "breakout from low-vol base",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "vol-regime-hold",
+      "style": "vol",
+      "anchor": "moreira_vol",
+      "primitive": "vol_regime_hold",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "vol-regime position hold",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "vol-gap-go",
+      "style": "vol",
+      "anchor": "livermore_rso (line-of-least-resistance)",
+      "primitive": "gap_go",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "gap-and-go continuation",
+      "executable": true,
+      "added_in": "v70_widen"
+    },
+    {
+      "template_id": "tec-atr-trail-tharp",
+      "style": "tec",
+      "anchor": "tharp_trade_your_way",
+      "primitive": "p_atr_trail_trend",
+      "param_grid": [
+        {
+          "k": 2.0
+        },
+        {
+          "k": 3.0
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "ATR trailing-stop trend follow (risk-first R framing)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-atr-trail-carver",
+      "style": "tec",
+      "anchor": "carver_systematic",
+      "primitive": "p_atr_trail_trend",
+      "param_grid": [
+        {
+          "k": 3.0
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "ATR trail asCarver-style stop regime",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-divergence-kaufman",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_divergence",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "price/oscillator divergence (adaptive systems view)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-divergence-gao",
+      "style": "tec",
+      "anchor": "gao_mim",
+      "primitive": "p_divergence",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "divergence under momentum-anomaly lens (MIM)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-donchian-adapt-kaufman",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_donchian_adapt",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "adaptive Donchian (efficiency-scaled channel)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-donchian-adapt-tsmom",
+      "style": "tec",
+      "anchor": "moskowitz_tsmom",
+      "primitive": "p_donchian_adapt",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "TSMOM-lineage adaptive channel breakout",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-doublebb-chan",
+      "style": "tec",
+      "anchor": "chan_quantitative",
+      "primitive": "p_double_bb",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "double Bollinger band structure trades",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-doublebb-aronson",
+      "style": "tec",
+      "anchor": "aronson_ebta",
+      "primitive": "p_double_bb",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "double-BB fade under EBTA skepticism (ex-post only)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-filterrule-menkhoff",
+      "style": "tec",
+      "anchor": "menkhoff_cm",
+      "primitive": "p_filter_rule",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "filter rule (x-break) FX momentum framing",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-filterrule-gao",
+      "style": "tec",
+      "anchor": "gao_mim",
+      "primitive": "p_filter_rule",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "filter rule vs momentum anomaly controls",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-kalman-afml",
+      "style": "tec",
+      "anchor": "ldp_afml",
+      "primitive": "p_kalman_pairs",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "Kalman-filtered pair spread (AFML feature-lab framing)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-kalman-thorp",
+      "style": "tec",
+      "anchor": "thorp_kelly",
+      "primitive": "p_kalman_pairs",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "stat-arb spread (Kelly-era statistical framing)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-magap-rayner",
+      "style": "tec",
+      "anchor": "tradingwithrayner.com (curriculum RY-MA-GAP)",
+      "primitive": "p_ma_gap_test",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "MA gap test (curriculum card)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-magap-elder",
+      "style": "tec",
+      "anchor": "elder_new_trading",
+      "primitive": "p_ma_gap_test",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "elder-style MA separation impulse test",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-nhnl-bounce-elder",
+      "style": "pa",
+      "anchor": "elder_new_trading",
+      "primitive": "p_nhnl_bounce",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "new-high/new-low list bounce",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-nhnl-bellafiore",
+      "style": "pa",
+      "anchor": "bellafiore_playbook",
+      "primitive": "p_nhnl_bounce",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "relative-strength list bounce (playbook A+ setup)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "sess-orb-harris",
+      "style": "sess",
+      "anchor": "harris_te",
+      "primitive": "p_orb_session",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "london",
+        "overlap"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "opening-range breakout (session style)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "sess-orb-bellafiore",
+      "style": "sess",
+      "anchor": "bellafiore_ogt",
+      "primitive": "p_orb_session",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "one-good-trade ORB with trend side",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-rangefade-dalton",
+      "style": "tec",
+      "anchor": "dalton_mom",
+      "primitive": "p_range_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m30",
+        "h1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "range fade at profile extremes",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-rangefade-laidi",
+      "style": "tec",
+      "anchor": "laidi_cti",
+      "primitive": "p_range_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "asia",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "risk-tone range fade (CTI framing, asia session)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-rsiextreme-aronson",
+      "style": "tec",
+      "anchor": "aronson_ebta",
+      "primitive": "p_rsi_extreme",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "RSI extreme fade, EBTA ex-post discipline",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-rsiextreme-kaufman",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_rsi_extreme",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "adaptive-window RSI extreme",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-seasonal-menkhoff",
+      "style": "tec",
+      "anchor": "menkhoff_op",
+      "primitive": "p_seasonal_month",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "monthly seasonality tilt (order-flow lens)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-seasonal-gao",
+      "style": "tec",
+      "anchor": "gao_mim",
+      "primitive": "p_seasonal_month",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "seasonality vs momentum anomaly controls",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "sess-momentum-harris",
+      "style": "sess",
+      "anchor": "harris_te",
+      "primitive": "p_session_momentum",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m30",
+        "h1"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "session momentum (open-to-open persistence)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "sess-momentum-volman",
+      "style": "sess",
+      "anchor": "volman_fpas",
+      "primitive": "p_session_momentum",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "first-hour momentum continuation",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-trend3rules-livermore",
+      "style": "tec",
+      "anchor": "livermore_rso (line-of-least-resistance)",
+      "primitive": "p_trend_3rules",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "pivots + line-of-least-resistance (3-rule trend)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-trend3rules-chan",
+      "style": "tec",
+      "anchor": "chan_machine",
+      "primitive": "p_trend_3rules",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "three-rule trend regime (Elder-lineage machine)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-pullback-tharp",
+      "style": "tec",
+      "anchor": "tharp_trade_your_way",
+      "primitive": "p_pullback_ma",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "pullback with R-multiple framing",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-pullback-elder",
+      "style": "tec",
+      "anchor": "elder_new_trading",
+      "primitive": "p_pullback_ma",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "elder safezone pullback",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-pullback-kaufman",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_pullback_ma",
+      "param_grid": [
+        {
+          "p": 3
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "adaptive-MA pullback",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-macross-kaufman",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_ma_cross",
+      "param_grid": [
+        {
+          "p": 3
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "adaptive cross timing",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-macross-menkhoff",
+      "style": "tec",
+      "anchor": "menkhoff_cm",
+      "primitive": "p_ma_cross",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "FX momentum MA cross (cm lens)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-breakout-kaufman2",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_breakout_donchian",
+      "param_grid": [
+        {
+          "p": 3
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "time-adaptive breakout",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-breakout-volmoreira",
+      "style": "tec",
+      "anchor": "moreira_vol",
+      "primitive": "p_breakout_donchian",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "vol-managed breakout filter",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "ict-ob-volman",
+      "style": "ict",
+      "anchor": "volman_fpas",
+      "primitive": "p_ob_retest",
+      "param_grid": [
+        {
+          "p": 3
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "absorption-block retest",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "ict-ob-naked",
+      "style": "ict",
+      "anchor": "naked_forex",
+      "primitive": "p_ob_retest",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "zone retest without indicators",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "ict-sweep-wyckoff",
+      "style": "ict",
+      "anchor": "wyckoff_sitr",
+      "primitive": "p_sweep_reclaim",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "spring/shakeout reclaim",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "ict-sweep-volman",
+      "style": "ict",
+      "anchor": "volman_upa",
+      "primitive": "p_sweep_reclaim",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "sweep + tail rejection",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "ict-fvg-second",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "p_fvg_retrace",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "mid-FVG retrace variant",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-inside-harris",
+      "style": "pa",
+      "anchor": "harris_te",
+      "primitive": "p_inside_bar_break",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "session-context inside-bar break",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-shadow-naked",
+      "style": "pa",
+      "anchor": "naked_forex",
+      "primitive": "p_shadow_tail",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "wick rejection at levels",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-belthold-naked",
+      "style": "pa",
+      "anchor": "naked_forex",
+      "primitive": "p_belt_hold",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "higher-TF belt hold",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-open-drive-harris",
+      "style": "pa",
+      "anchor": "harris_te",
+      "primitive": "p_open_drive",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "m15",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "london open drive",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-wedge-chan",
+      "style": "pa",
+      "anchor": "chan_quantitative",
+      "primitive": "p_wedge_reversal",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "trend-channel reversal",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-nr-harris",
+      "style": "pa",
+      "anchor": "harris_te",
+      "primitive": "p_nr_breakout",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "compression breakout (TE frame)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-doubleext-brooks",
+      "style": "pa",
+      "anchor": "brooks_reversals",
+      "primitive": "p_double_extreme",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "double extreme (W/M) second angle",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-sr-bellafiore",
+      "style": "pa",
+      "anchor": "bellafiore_playbook",
+      "primitive": "p_sr_test_hold",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "A+ level hold playbook",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-perfect-rayner",
+      "style": "pa",
+      "anchor": "tradingwithrayner.com (curriculum RY-MA-STACK)",
+      "primitive": "p_perfect_order",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "MA stack curriculum variant",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-round-harris",
+      "style": "pa",
+      "anchor": "harris_te",
+      "primitive": "p_round_number",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "round-number second angle",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-failure-brooks",
+      "style": "pa",
+      "anchor": "brooks_ranges",
+      "primitive": "p_failure_fade",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "failed breakout fade (ranges)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-spike-naked",
+      "style": "pa",
+      "anchor": "naked_forex",
+      "primitive": "p_spike_channel",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "spike-and-channel second angle",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "wyckoff-balance-kaufman2",
+      "style": "wyckoff",
+      "anchor": "kaufman_systems",
+      "primitive": "p_profile_balance_break",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h4",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "efficiency-filtered balance break",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "wyckoff-extreme-dalton2",
+      "style": "wyckoff",
+      "anchor": "dalton_mip",
+      "primitive": "p_profile_extreme_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m30"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "MIP extreme fade intraday",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "wyckoff-climax-coulling",
+      "style": "wyckoff",
+      "anchor": "coulling_vpa",
+      "primitive": "p_climax_fade",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "volume-climax fade (VPA lens)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "wyckoff-value-laidi",
+      "style": "wyckoff",
+      "anchor": "laidi_cti",
+      "primitive": "p_value_zone",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "value rules under risk-tone filter",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "wyckoff-split-steen",
+      "style": "wyckoff",
+      "anchor": "steenbarger_tp2_es",
+      "primitive": "p_overnight_split",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m30",
+        "h1",
+        "m5"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "overnight inventory split (psychology frame)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "vol-climax-wyckoff",
+      "style": "vol",
+      "anchor": "wyckoff_sitr",
+      "primitive": "p_vpa_climax",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "climactic volume second angle",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "vol-nosupply-wyckoff",
+      "style": "vol",
+      "anchor": "wyckoff_sitr",
+      "primitive": "p_vpa_no_supply",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "no-supply in mark-up",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "vol-breakout-gao",
+      "style": "vol",
+      "anchor": "gao_mim",
+      "primitive": "p_vol_breakout_lowvol",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "low-vol breakout vs anomaly controls",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "vol-regime-taleb",
+      "style": "vol",
+      "anchor": "taleb_fooled",
+      "primitive": "p_vol_regime_hold",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "vol-regime hold (fat-tail awareness frame)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "vol-gap-harris",
+      "style": "vol",
+      "anchor": "harris_te",
+      "primitive": "p_gap_go",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "ny",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "gap continuation (TE frame)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "ict-bos-volman",
+      "style": "ict",
+      "anchor": "volman_upa",
+      "primitive": "p_breakout_pullback",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1",
+        "m5",
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "BOS-pullback continuation (UPA)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-supertrend-kaufman2",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_supertrend",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "adaptive supertrend",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-kama2-kaufman",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_kama_er",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "d1",
+        "m5"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "KAMA second angle",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-stoch-elder",
+      "style": "tec",
+      "anchor": "elder_new_trading",
+      "primitive": "p_stoch_cross_trend",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "stoch with elder trend filter",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-zscore-aronson",
+      "style": "tec",
+      "anchor": "aronson_ebta",
+      "primitive": "p_zscore_mr",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "z-score MR, EBTA skeptic frame",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-zscore-laidi",
+      "style": "tec",
+      "anchor": "laidi_cti",
+      "primitive": "p_zscore_mr",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "asia",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "asia-session z-score MR",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-osc-elder",
+      "style": "tec",
+      "anchor": "elder_new_trading",
+      "primitive": "p_osc_fade",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "elder oscillator fade",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-triple-elder2",
+      "style": "tec",
+      "anchor": "elder_new_trading",
+      "primitive": "p_triple_screen",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "triple screen second angle",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-ewmac-tsmom",
+      "style": "tec",
+      "anchor": "moskowitz_tsmom",
+      "primitive": "p_ewmac_set",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "EWMAC under TSMOM evidence",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-tsmom-menkhoff",
+      "style": "tec",
+      "anchor": "menkhoff_cm",
+      "primitive": "p_tsmom_daily",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "FX TSMOM (cm lens)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "wyckoff-balance-dalton2",
+      "style": "wyckoff",
+      "anchor": "dalton_mom",
+      "primitive": "p_profile_balance_break",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "balance break at overlap",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "sess-orb-volman",
+      "style": "sess",
+      "anchor": "volman_fpas",
+      "primitive": "p_orb_session",
+      "param_grid": [
+        {
+          "p": 3
+        }
+      ],
+      "tf_grid": [
+        "m30"
+      ],
+      "session_grid": [
+        "london",
+        "overlap"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "london ORB (fpas frame)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "sess-momentum-kaufman",
+      "style": "sess",
+      "anchor": "kaufman_systems",
+      "primitive": "p_session_momentum",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "asia",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "asia momentum persistence",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-rangefade-douglas",
+      "style": "tec",
+      "anchor": "douglas_zone",
+      "primitive": "p_range_fade",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "range fade with process-discipline frame",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "ict-second-brooks",
+      "style": "ict",
+      "anchor": "brooks_reversals",
+      "primitive": "p_second_entry",
+      "param_grid": [
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "second entry (brooks m2b)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "pa-belt-brooks2",
+      "style": "pa",
+      "anchor": "brooks_trends",
+      "primitive": "p_belt_hold",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "trend-context belt hold",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-filter-kaufman",
+      "style": "tec",
+      "anchor": "kaufman_systems",
+      "primitive": "p_filter_rule",
+      "param_grid": [
+        {
+          "p": 3
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "adaptive filter rule",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-divergence-laidi",
+      "style": "tec",
+      "anchor": "laidi_cti",
+      "primitive": "p_divergence",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "divergence under risk-tone",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    },
+    {
+      "template_id": "tec-atr-trail-taleb",
+      "style": "tec",
+      "anchor": "taleb_blackswan",
+      "primitive": "p_atr_trail_trend",
+      "param_grid": [
+        {
+          "k": 4.0
+        }
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all",
+        "asia"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "wide-trail trend (black-swan aware)",
+      "executable": true,
+      "crypto_set": true,
+      "added_in": "v70"
+    }
+  ],
+  "runnable_primitive_note": "every template maps to an existing scripts/p2b_primitives.p_* entry (engine-exact, R233)",
+  "prereg_sha16": "336725eda6c9d18a",
+  "candidates_generated": 14306,
+  "candidates_skipped_v68_overlap": 828
+}
