@@ -193,13 +193,18 @@ def _mk_signal(key, scen="TRACKAK-005", ts_in=None, risk_ret=0.004,
         "utc": "2026-12-30T10:00:00Z"})
 
 
-def _setup(tmp_path, monkeypatch, lines):
-    inbox = tmp_path / "signals_inbox.jsonl"
-    inbox.write_text("\n".join(lines) + "\n")
-    monkeypatch.setattr(d, "INBOX", inbox)
+def _setup(tmp_path, monkeypatch, lines, fresh_lines=None):
+    legacy = tmp_path / "signals_inbox.jsonl"
+    fresh = tmp_path / "engine_inbox.jsonl"
+    legacy.write_text("\n".join(lines) + ("\n" if lines else ""))
+    fresh.write_text("\n".join(fresh_lines or []) + ("\n" if fresh_lines else ""))
+    monkeypatch.setattr(d, "INBOX", legacy)
+    monkeypatch.setattr(d, "INBOXES", [legacy, fresh])
     monkeypatch.setattr(d, "DISP", tmp_path / "disp")
     monkeypatch.setattr(d, "ALLOWLIST_PATH",
                         REPO / "data/universe/v70_paper_allowlist.json")
+    monkeypatch.setattr(d, "ALLOWLIST_V2_PATH",
+                        REPO / "data/universe/v70_paper_allowlist_v2.json")
     fb = FakeBridges(tmp_path)
     monkeypatch.setattr(d, "zreq", fb)
     return fb
@@ -212,7 +217,7 @@ def test_pipeline_skip_stale_then_dup(tmp_path, monkeypatch):
     s = d.process_signals(st)
     assert sum(v for k, v in s["skips"].items() if k.startswith("stale")) == 1
     # same signal re-processed (cursor reset) -> dup skip
-    st["cursor_offset"] = 0
+    st["cursor_offsets"][str(d.INBOXES[0])] = 0
     s2 = d.process_signals(st)
     assert s2["skips"].get("dup_or_empty_key", 0) == 1
 
@@ -264,6 +269,47 @@ def test_pipeline_allowlist_blocks(tmp_path, monkeypatch):
     st = d.load_state()
     s = d.process_signals(st)
     assert s["skips"].get("not_allowlisted", 0) == 1
+
+
+def test_dual_locus_union_and_v2_lookup(tmp_path, monkeypatch):
+    """R258 pin: FRESH locus signals dispatch; v2 klass|symbol registry used;
+    LEGACY cursor migrated from pre-patch state format; drained loci emit the
+    verbatim 'signal pending' decision."""
+    fresh_ts = d.now() - 400
+    fresh_sig = _mk_signal("KF|1|1", scen="TRACKAK-005|XAUUSD|V10-017850|base",
+                           ts_in=fresh_ts, sym="XAUUSD")
+    fb = _setup(tmp_path, monkeypatch, [], fresh_lines=[fresh_sig])
+    st = d.load_state()
+    st["cursor_offset"] = 0  # pre-patch state format (migration path)
+    s = d.process_signals(st)
+    assert s["placed"] == 1 and len(fb.orders) == 1
+    assert "cursor_offset" not in st and str(d.INBOXES[0]) in st["cursor_offsets"]
+    # drained -> verbatim signal pending
+    s2 = d.process_signals(st)
+    assert s2["seen"] == 0 and s2.get("pending") == 1
+
+
+def test_allowlist_v2_registry_shape():
+    al = json.loads(
+        (REPO / "data/universe/v70_paper_allowlist_v2.json").read_text())
+    assert al["schema"] == "v70-paper-allowlist-v2"
+    assert al["counts"]["entries"] == 93
+    assert al["counts"]["par_mismatch"] == 0
+    assert al["counts"]["par_exact"] == 90
+    # every entry traceable: klass|symbol key exists and carries scen sha16
+    for e in al["entries"]:
+        assert al["klasses"].get("%s|%s" % (e["klass"], e["symbol"])) == e
+        assert e.get("scen_sha16")
+    # pass_set cells: 3 added as pass_set (TRACKAK-005|XAUUSD is covered by the
+    # v70-ladder promotion — dual-ladder dedup keeps the deepest rung, disclosed)
+    ps = [e for e in al["entries"] if e["source"] == "pass_set"]
+    assert len(ps) == 3
+    ak5 = al["klasses"]["TRACKAK-005|XAUUSD"]
+    assert ak5["source"] == "v70_ladder" and ak5["rung"] == "bias_d1"
+    for e in ps:
+        if "metrics_conservative" in e:
+            assert e["metrics"]["exp_R"] == e["metrics_conservative"]["exp_R"]
+            assert "passset_window_metrics" in e
 
 
 # ---------------------------------------------------------------- MI3 (R252 regression)

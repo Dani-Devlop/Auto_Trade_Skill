@@ -51,8 +51,16 @@ import time
 CODE_ROOT = pathlib.Path("/root/ats")
 FWD = pathlib.Path("/root/forward_state")
 DISP = FWD / "v70_dispatch"
-INBOX = FWD / "data/forward/shadow/signals_inbox.jsonl"
+# R258 emission-locus fix (v70.1 NB1): additive union of loci. LEGACY = the
+# pre-existing shadow-plane inbox (dispatcher's original locus, retained);
+# FRESH = v701_forward_engine mirror. Old paths archived, never deleted.
+INBOXES = [
+    FWD / "data/forward/shadow/signals_inbox.jsonl",   # LEGACY locus
+    FWD / "v70_dispatch/engine_inbox.jsonl",            # FRESH engine locus
+]
+INBOX = INBOXES[0]  # backward-compat single-locus reference
 ALLOWLIST_PATH = CODE_ROOT / "data/universe/v70_paper_allowlist.json"
+ALLOWLIST_V2_PATH = CODE_ROOT / "data/universe/v70_paper_allowlist_v2.json"
 MAX_LOTS = 0.01
 DAILY_LOSS_PCT = 3.0
 RISK_PER_TRADE_PCT = 0.5  # phase7_tiny_config risk_per_trade_pct
@@ -70,8 +78,18 @@ M1_COUNT_BY_TF = {"m5": 900, "m15": 1800, "m30": 3200, "h1": 4200, "m1": 400}
 sys.path.insert(0, str(CODE_ROOT / "scripts"))
 
 
-def now() -> float:
-    return time.time()
+def load_allowlist() -> dict:
+    """v2 first (93-cell registry), v1 fallback. v2 klasses dict is keyed BOTH
+    klass (backward-compat first-symbol view) and klass|symbol (full registry)."""
+    al = load_json(ALLOWLIST_V2_PATH)
+    if al and al.get("klasses"):
+        al["_schema"] = "v2"
+        return al
+    al = load_json(ALLOWLIST_PATH)
+    if al and al.get("klasses"):
+        al["_schema"] = "v1"
+        return al
+    return {}
 
 
 def load_json(p: pathlib.Path, default=None):
@@ -79,6 +97,24 @@ def load_json(p: pathlib.Path, default=None):
         return json.loads(p.read_text())
     except Exception:
         return default
+
+
+def now() -> float:
+    return time.time()
+
+
+def load_allowlist() -> dict:
+    """v2 first (93-cell registry), v1 fallback. v2 klasses dict is keyed BOTH
+    klass (backward-compat first-symbol view) and klass|symbol (full registry)."""
+    al = load_json(ALLOWLIST_V2_PATH)
+    if al and al.get("klasses"):
+        al["_schema"] = "v2"
+        return al
+    al = load_json(ALLOWLIST_PATH)
+    if al and al.get("klasses"):
+        al["_schema"] = "v1"
+        return al
+    return {}
 
 
 def append_jsonl(p: pathlib.Path, obj: dict) -> None:
@@ -378,7 +414,7 @@ def place_order(symbol: str, side: str, lots: float, sl_pips: float,
 def process_signals(st: dict, t: float | None = None) -> dict:
     """Consume new inbox lines since cursor; gate; dispatch. Returns summary."""
     t = t if t is not None else now()
-    allow = load_json(ALLOWLIST_PATH)
+    allow = load_allowlist()
     if not allow or not allow.get("klasses"):
         return {"fatal": "allowlist missing/empty"}
     klasses = allow["klasses"]
@@ -386,168 +422,180 @@ def process_signals(st: dict, t: float | None = None) -> dict:
     dispatched = set(st.get("dispatched", []))
     summary = {"seen": 0, "placed": 0, "skips": {}, "pending": 0, "fills": []}
 
-    try:
-        data = INBOX.read_bytes()
-    except FileNotFoundError:
-        data = b""
-    new = data[st.get("cursor_offset", 0):]
-    if not new.strip():
+    # R258: per-locus cursors (union of LEGACY + FRESH inboxes). Migrates the
+    # pre-patch single cursor to the LEGACY locus once, additively. All loci
+    # drained -> verbatim "signal pending" (unchanged semantics, below).
+    cur = st.setdefault("cursor_offsets", {})
+    if "cursor_offset" in st:  # legacy state migration (one-time)
+        cur.setdefault(str(INBOXES[0]), st.pop("cursor_offset"))
+    drained_all = True
+    for locus in INBOXES:
+        try:
+            data = locus.read_bytes()
+        except FileNotFoundError:
+            continue
+        off = int(cur.get(str(locus), 0) or 0)
+        if off > len(data):  # truncate/rotate safety: re-read from 0
+            off = 0
+        new = data[off:]
+        cur[str(locus)] = len(data)
+        if new.strip():
+            drained_all = False
+        for line in new.decode("utf-8", "replace").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                sig = json.loads(line)
+            except Exception:
+                continue
+            if sig.get("label") != "FORWARD_SIGNAL":
+                continue
+            summary["seen"] += 1
+            key = sig.get("key", "")
+            scen = sig.get("scenario", "")
+            klass = scen.split("|")[0].strip()
+            sym = sig.get("symbol", "")
+            tf = sig.get("tf", "m30")
+            side = int(sig.get("side", 0))
+            ts_in = float(sig.get("ts_in", 0) or 0)
+            risk_ret = float(sig.get("risk_ret", 0) or 0)
+            fam = sig.get("exit_family", "R2")
+
+            def skip(reason: str, extra: dict | None = None) -> None:
+                summary["skips"][reason] = summary["skips"].get(reason, 0) + 1
+                append_jsonl(DISP / "decisions.jsonl",
+                             {"utc": time.strftime("%FT%TZ", time.gmtime()),
+                              "event": "SKIP", "reason": reason, "key": key,
+                              "scenario": scen, "symbol": sym, "tf": tf,
+                              "side": side, **(extra or {})})
+            if not key or key in dispatched:
+                skip("dup_or_empty_key")
+                continue
+            # G3 allowlist (klass or pass_set cell id), symbol must agree.
+            # v2 registry: klass|symbol full key first, then klass compat view.
+            al = klasses.get("%s|%s" % (klass, sym)) or klasses.get(klass)
+            if al is None and scen in pass_set_cells:
+                al = {"symbol": pass_set_cells[scen],
+                      "metrics": load_json(ALLOWLIST_PATH, {}).get("_ps_metrics", {}) or {}}
+            if al is None:
+                skip("not_allowlisted", {"klass": klass})
+                dispatched.add(key)
+                continue
+            if al.get("symbol") and al["symbol"] != sym:
+                skip("symbol_mismatch", {"ledger_symbol": al["symbol"]})
+                dispatched.add(key)
+                continue
+            # G5 completed-bar + freshness
+            ok, why = completed_bar_and_fresh(ts_in, tf, t)
+            if not ok:
+                skip(why)
+                dispatched.add(key)
+                continue
+            # G6 breakers
+            day = time.strftime("%F", time.gmtime(t))
+            acct = zreq(15558, {"action": "ACCOUNT"})
+            if acct.get("error"):
+                skip("account_unreachable")
+                continue
+            adata = acct.get("data", acct)
+            equity = float(adata.get("equity", 0) or 0)
+            day_eq = st.setdefault("day_equity", {})
+            if day not in day_eq and equity > 0:
+                day_eq[day] = equity
+            base = day_eq.get(day, equity)
+            if base > 0 and (base - equity) / base * 100.0 >= DAILY_LOSS_PCT:
+                skip("daily_loss_breaker(%.2f%%)" % ((base - equity) / base * 100))
+                dispatched.add(key)
+                continue
+            if st.get("orders_today", {}).get(day, 0) >= DAILY_ORDER_CAP:
+                skip("daily_order_cap")
+                dispatched.add(key)
+                continue
+            pos_rep = zreq(15558, {"action": "POSITIONS"})
+            open_pos = pos_rep.get("positions", pos_rep.get("data", {}).get("positions", [])) \
+                if isinstance(pos_rep, dict) else []
+            if len(open_pos) >= MAX_CONCURRENT:
+                skip("max_concurrent(%d)" % len(open_pos))
+                dispatched.add(key)
+                continue
+            # G3b EA symbol gate (InpAllowSyms truth: USDJPY,XAUUSD,XAGUSD)
+            if sym not in EA_SYMBOLS:
+                skip("ea_symbol_not_allowed(%s)" % sym)
+                dispatched.add(key)
+                continue
+            # G9 symbol metrics
+            try:
+                si = zreq(15557, {"action": "SYMBOLINFO", "symbol": sym})
+            except Exception:
+                si = {"error": True}
+            if si.get("error"):
+                skip("symbol_unresolvable")
+                dispatched.add(key)
+                continue
+            sd = si.get("data", si)
+            entry = float(sd.get("ask", 0) or 0) if side >= 0 else float(sd.get("bid", 0) or 0)
+            if entry <= 0:
+                skip("no_price")
+                dispatched.add(key)
+                continue
+            exp_r_cell = float((al.get("metrics") or {}).get("exp_R", 0) or 0)
+            okcf, whycf, cfd = cost_floor(sym, side, entry, risk_ret, exp_r_cell, si)
+            if not okcf:
+                skip(whycf, {"cost": cfd})
+                dispatched.add(key)
+                continue
+            # tiny-risk ack: risk_usd <= RISK_PER_TRADE_PCT%% of day-start equity
+            ru = risk_usd_estimate(sym, entry, float(cfd["sl_dist"]))
+            if base > 0 and ru > base * RISK_PER_TRADE_PCT / 100.0:
+                skip("risk_usd_over_ack(%.2f>%.2f)" % (ru, base * RISK_PER_TRADE_PCT / 100.0),
+                     {"risk_usd": round(ru, 2)})
+                dispatched.add(key)
+                continue
+            # G8 entry quality (DEMO relaxed)
+            score, eqd = entry_quality_score(sym, side, entry, tf, ts_in, si)
+            if not entry_quality_gate(score, "demo"):
+                skip("entry_quality(%.3f<0.45)" % score, {"eq": eqd})
+                dispatched.add(key)
+                continue
+            # order
+            sl_pips = max(5.0, min(float(cfd["sl_pips"]), 4000.0))
+            tp_mult = TP_MULT.get(fam, 2.0)
+            tp_pips = min(sl_pips * tp_mult, 4 * sl_pips)
+            lots = MAX_LOTS
+            rep = place_order(sym, "BUY" if side >= 0 else "SELL", lots,
+                              sl_pips, tp_pips, key)
+            if rep.get("error") or rep.get("status") != "ORDER_OK":
+                skip("order_refused(%s)" % rep.get("error_code", rep.get("status")),
+                     {"reply": rep})
+                dispatched.add(key)
+                queue_tg(st, "v70 FAIL %s %s: %s" % (sym, key, json.dumps(rep)[:160]))
+                continue
+            st.setdefault("dispatched", []).append(key)
+            dispatched.add(key)
+            st["dispatched"] = list(dispatched)
+            st.setdefault("orders_today", {})[day] = st.get("orders_today", {}).get(day, 0) + 1
+            st.setdefault("open_positions", []).append(
+                {"key": key, "symbol": sym, "side": "BUY" if side >= 0 else "SELL",
+                 "lots": lots, "sl_pips": sl_pips, "tp_pips": tp_pips,
+                 "open_utc": time.strftime("%FT%TZ", time.gmtime(t)),
+                 "reply": rep, "score": round(score, 3), "cost": cfd})
+            append_jsonl(DISP / "decisions.jsonl",
+                         {"utc": time.strftime("%FT%TZ", time.gmtime()),
+                          "event": "ORDER_PLACED", "key": key, "scenario": scen,
+                          "symbol": sym, "tf": tf, "side": side, "lots": lots,
+                          "sl_pips": sl_pips, "tp_pips": tp_pips,
+                          "score": round(score, 3), "cost": cfd, "reply": rep})
+            summary["placed"] += 1
+            summary["fills"].append({"key": key, "symbol": sym, "reply": rep})
+            queue_tg(st, "v70 PAPER FILL %s %s %.2flots sl%.0ftp%.0f score%.2f lat%sms" %
+                     (sym, "BUY" if side >= 0 else "SELL", lots, sl_pips, tp_pips,
+                      score, rep.get("latency_ms")))
+    if drained_all:
         summary["pending"] = 1
         append_jsonl(DISP / "decisions.jsonl",
                      {"utc": time.strftime("%FT%TZ", time.gmtime()),
                       "event": "signal pending"})
-        return summary
-    st["cursor_offset"] = len(data)
-
-    for line in new.decode("utf-8", "replace").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            sig = json.loads(line)
-        except Exception:
-            continue
-        if sig.get("label") != "FORWARD_SIGNAL":
-            continue
-        summary["seen"] += 1
-        key = sig.get("key", "")
-        scen = sig.get("scenario", "")
-        klass = scen.split("|")[0].strip()
-        sym = sig.get("symbol", "")
-        tf = sig.get("tf", "m30")
-        side = int(sig.get("side", 0))
-        ts_in = float(sig.get("ts_in", 0) or 0)
-        risk_ret = float(sig.get("risk_ret", 0) or 0)
-        fam = sig.get("exit_family", "R2")
-
-        def skip(reason: str, extra: dict | None = None) -> None:
-            summary["skips"][reason] = summary["skips"].get(reason, 0) + 1
-            append_jsonl(DISP / "decisions.jsonl",
-                         {"utc": time.strftime("%FT%TZ", time.gmtime()),
-                          "event": "SKIP", "reason": reason, "key": key,
-                          "scenario": scen, "symbol": sym, "tf": tf,
-                          "side": side, **(extra or {})})
-        if not key or key in dispatched:
-            skip("dup_or_empty_key")
-            continue
-        # G3 allowlist (klass or pass_set cell id), symbol must agree
-        al = klasses.get(klass)
-        if al is None and scen in pass_set_cells:
-            al = {"symbol": pass_set_cells[scen],
-                  "metrics": load_json(ALLOWLIST_PATH, {}).get("_ps_metrics", {}) or {}}
-        if al is None:
-            skip("not_allowlisted", {"klass": klass})
-            dispatched.add(key)
-            continue
-        if al.get("symbol") and al["symbol"] != sym:
-            skip("symbol_mismatch", {"ledger_symbol": al["symbol"]})
-            dispatched.add(key)
-            continue
-        # G5 completed-bar + freshness
-        ok, why = completed_bar_and_fresh(ts_in, tf, t)
-        if not ok:
-            skip(why)
-            dispatched.add(key)
-            continue
-        # G6 breakers
-        day = time.strftime("%F", time.gmtime(t))
-        acct = zreq(15558, {"action": "ACCOUNT"})
-        if acct.get("error"):
-            skip("account_unreachable")
-            continue
-        adata = acct.get("data", acct)
-        equity = float(adata.get("equity", 0) or 0)
-        day_eq = st.setdefault("day_equity", {})
-        if day not in day_eq and equity > 0:
-            day_eq[day] = equity
-        base = day_eq.get(day, equity)
-        if base > 0 and (base - equity) / base * 100.0 >= DAILY_LOSS_PCT:
-            skip("daily_loss_breaker(%.2f%%)" % ((base - equity) / base * 100))
-            dispatched.add(key)
-            continue
-        if st.get("orders_today", {}).get(day, 0) >= DAILY_ORDER_CAP:
-            skip("daily_order_cap")
-            dispatched.add(key)
-            continue
-        pos_rep = zreq(15558, {"action": "POSITIONS"})
-        open_pos = pos_rep.get("positions", pos_rep.get("data", {}).get("positions", [])) \
-            if isinstance(pos_rep, dict) else []
-        if len(open_pos) >= MAX_CONCURRENT:
-            skip("max_concurrent(%d)" % len(open_pos))
-            dispatched.add(key)
-            continue
-        # G3b EA symbol gate (InpAllowSyms truth: USDJPY,XAUUSD,XAGUSD)
-        if sym not in EA_SYMBOLS:
-            skip("ea_symbol_not_allowed(%s)" % sym)
-            dispatched.add(key)
-            continue
-        # G9 symbol metrics
-        try:
-            si = zreq(15557, {"action": "SYMBOLINFO", "symbol": sym})
-        except Exception:
-            si = {"error": True}
-        if si.get("error"):
-            skip("symbol_unresolvable")
-            dispatched.add(key)
-            continue
-        sd = si.get("data", si)
-        entry = float(sd.get("ask", 0) or 0) if side >= 0 else float(sd.get("bid", 0) or 0)
-        if entry <= 0:
-            skip("no_price")
-            dispatched.add(key)
-            continue
-        exp_r_cell = float((al.get("metrics") or {}).get("exp_R", 0) or 0)
-        okcf, whycf, cfd = cost_floor(sym, side, entry, risk_ret, exp_r_cell, si)
-        if not okcf:
-            skip(whycf, {"cost": cfd})
-            dispatched.add(key)
-            continue
-        # tiny-risk ack: risk_usd <= RISK_PER_TRADE_PCT%% of day-start equity
-        ru = risk_usd_estimate(sym, entry, float(cfd["sl_dist"]))
-        if base > 0 and ru > base * RISK_PER_TRADE_PCT / 100.0:
-            skip("risk_usd_over_ack(%.2f>%.2f)" % (ru, base * RISK_PER_TRADE_PCT / 100.0),
-                 {"risk_usd": round(ru, 2)})
-            dispatched.add(key)
-            continue
-        # G8 entry quality (DEMO relaxed)
-        score, eqd = entry_quality_score(sym, side, entry, tf, ts_in, si)
-        if not entry_quality_gate(score, "demo"):
-            skip("entry_quality(%.3f<0.45)" % score, {"eq": eqd})
-            dispatched.add(key)
-            continue
-        # order
-        sl_pips = max(5.0, min(float(cfd["sl_pips"]), 4000.0))
-        tp_mult = TP_MULT.get(fam, 2.0)
-        tp_pips = min(sl_pips * tp_mult, 4 * sl_pips)
-        lots = MAX_LOTS
-        rep = place_order(sym, "BUY" if side >= 0 else "SELL", lots,
-                          sl_pips, tp_pips, key)
-        if rep.get("error") or rep.get("status") != "ORDER_OK":
-            skip("order_refused(%s)" % rep.get("error_code", rep.get("status")),
-                 {"reply": rep})
-            dispatched.add(key)
-            queue_tg(st, "v70 FAIL %s %s: %s" % (sym, key, json.dumps(rep)[:160]))
-            continue
-        st.setdefault("dispatched", []).append(key)
-        dispatched.add(key)
-        st["dispatched"] = list(dispatched)
-        st.setdefault("orders_today", {})[day] = st.get("orders_today", {}).get(day, 0) + 1
-        st.setdefault("open_positions", []).append(
-            {"key": key, "symbol": sym, "side": "BUY" if side >= 0 else "SELL",
-             "lots": lots, "sl_pips": sl_pips, "tp_pips": tp_pips,
-             "open_utc": time.strftime("%FT%TZ", time.gmtime(t)),
-             "reply": rep, "score": round(score, 3), "cost": cfd})
-        append_jsonl(DISP / "decisions.jsonl",
-                     {"utc": time.strftime("%FT%TZ", time.gmtime()),
-                      "event": "ORDER_PLACED", "key": key, "scenario": scen,
-                      "symbol": sym, "tf": tf, "side": side, "lots": lots,
-                      "sl_pips": sl_pips, "tp_pips": tp_pips,
-                      "score": round(score, 3), "cost": cfd, "reply": rep})
-        summary["placed"] += 1
-        summary["fills"].append({"key": key, "symbol": sym, "reply": rep})
-        queue_tg(st, "v70 PAPER FILL %s %s %.2flots sl%.0ftp%.0f score%.2f lat%sms" %
-                 (sym, "BUY" if side >= 0 else "SELL", lots, sl_pips, tp_pips,
-                  score, rep.get("latency_ms")))
     st["dispatched"] = list(dispatched)
     return summary
 
