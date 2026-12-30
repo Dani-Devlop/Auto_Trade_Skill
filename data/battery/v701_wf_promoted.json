@@ -1,0 +1,2392 @@
+{
+  "schema": "v701-wf-promoted-run",
+  "generated_utc": "2026-12-30T12:18:21Z",
+  "prereg_sha16": "95bf775bb8e3fb9a",
+  "cells_declared": 93,
+  "resolvable_evaluated": 93,
+  "unresolvable": 0,
+  "bar_tests_achieved": 734676,
+  "gate_passers": 1,
+  "bh_survivors": [
+    {
+      "cell": "TRACKAK-005",
+      "symbol": "XAUUSD",
+      "rung": "bias_d1",
+      "n_test": 20,
+      "wr": 0.95,
+      "pf": 478.8017,
+      "exp_R": 3.7581,
+      "dd_pct_at_rung": 0.02,
+      "p_t": 0.0,
+      "dsr_approx": 0.9347,
+      "thin_n": true
+    }
+  ],
+  "cscv_pbo": 0.5625,
+  "pbo_ruling": "HIGH (>=0.5) => WF selection UNRELIABLE on this set; forward tier unchanged; nothing promoted INTO live by WF; disclosed",
+  "results": [
+    {
+      "cell": "TRACKAJ-007",
+      "symbol": "USDJPY",
+      "base": "V10-002209",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 44,
+      "wr": 0.6136,
+      "pf": 2.194,
+      "exp_R": 0.7293,
+      "dd_pct_at_rung": 0.91,
+      "sharpe_pt": 0.2815833091846794,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        25,
+        19
+      ],
+      "p_t": 0.029419,
+      "dsr_approx": 0.1386
+    },
+    {
+      "cell": "TRACKAJ-007",
+      "symbol": "XAUUSD",
+      "base": "V10-002209",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 76,
+      "wr": 0.6842,
+      "pf": 2.4622,
+      "exp_R": 0.8864,
+      "dd_pct_at_rung": 2.08,
+      "sharpe_pt": 0.3202317548367469,
+      "folds": 2,
+      "bar_tests": 9464,
+      "per_fold_n": [
+        41,
+        35
+      ],
+      "p_t": 0.002475,
+      "dsr_approx": 0.423
+    },
+    {
+      "cell": "TRACKAJ-008",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAJ-009",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-001",
+      "symbol": "XAUUSD",
+      "base": "V10-017853",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 191,
+      "wr": 0.623,
+      "pf": 2.036,
+      "exp_R": 0.885,
+      "dd_pct_at_rung": 6.65,
+      "sharpe_pt": 0.22284390800520543,
+      "folds": 2,
+      "bar_tests": 18926,
+      "per_fold_n": [
+        70,
+        121
+      ],
+      "p_t": 0.001008,
+      "dsr_approx": 0.5302
+    },
+    {
+      "cell": "TRACKAK-002",
+      "symbol": "XAUUSD",
+      "base": "V10-017853",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 191,
+      "wr": 0.623,
+      "pf": 2.036,
+      "exp_R": 0.885,
+      "dd_pct_at_rung": 6.65,
+      "sharpe_pt": 0.22284390800520543,
+      "folds": 2,
+      "bar_tests": 18926,
+      "per_fold_n": [
+        70,
+        121
+      ],
+      "p_t": 0.001008,
+      "dsr_approx": 0.5302
+    },
+    {
+      "cell": "TRACKAK-003",
+      "symbol": "XAUUSD",
+      "base": "V10-017853",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 191,
+      "wr": 0.623,
+      "pf": 2.036,
+      "exp_R": 0.885,
+      "dd_pct_at_rung": 6.65,
+      "sharpe_pt": 0.22284390800520543,
+      "folds": 2,
+      "bar_tests": 18926,
+      "per_fold_n": [
+        70,
+        121
+      ],
+      "p_t": 0.001008,
+      "dsr_approx": 0.5302
+    },
+    {
+      "cell": "TRACKAK-004",
+      "symbol": "XAUUSD",
+      "base": "V10-017853",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 191,
+      "wr": 0.623,
+      "pf": 2.036,
+      "exp_R": 0.885,
+      "dd_pct_at_rung": 6.65,
+      "sharpe_pt": 0.22284390800520543,
+      "folds": 2,
+      "bar_tests": 18926,
+      "per_fold_n": [
+        70,
+        121
+      ],
+      "p_t": 0.001008,
+      "dsr_approx": 0.5302
+    },
+    {
+      "cell": "TRACKAK-005",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.4746,
+      "exp_R": 0.6331,
+      "dd_pct_at_rung": 2.18,
+      "sharpe_pt": 0.14908133394339637,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.17896,
+      "dsr_approx": 0.0201
+    },
+    {
+      "cell": "TRACKAK-005",
+      "symbol": "XAUUSD",
+      "base": "V10-017850",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "PASS_pending_BH",
+      "fails": [],
+      "n_test": 20,
+      "wr": 0.95,
+      "pf": 478.8017,
+      "exp_R": 3.7581,
+      "dd_pct_at_rung": 0.02,
+      "sharpe_pt": 1.0867417427783812,
+      "folds": 2,
+      "bar_tests": 1276,
+      "per_fold_n": [
+        20,
+        0
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9347,
+      "thin_n": true
+    },
+    {
+      "cell": "TRACKAK-006",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "param_lo",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 311,
+      "wr": 0.5884,
+      "pf": 1.8145,
+      "exp_R": 0.7801,
+      "dd_pct_at_rung": 11.8,
+      "sharpe_pt": 0.22056092958505782,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        115,
+        196
+      ],
+      "p_t": 4.9e-05,
+      "dsr_approx": 0.8087
+    },
+    {
+      "cell": "TRACKAK-006",
+      "symbol": "EURUSD",
+      "base": "V10-017850",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 93,
+      "wr": 0.7634,
+      "pf": 7.6827,
+      "exp_R": 3.4272,
+      "dd_pct_at_rung": 1.72,
+      "sharpe_pt": 0.7159351705127159,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        14,
+        79
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9998
+    },
+    {
+      "cell": "TRACKAK-006",
+      "symbol": "XAGUSD",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.0453,
+      "exp_R": 0.0885,
+      "dd_pct_at_rung": 3.37,
+      "sharpe_pt": 0.01594481794565945,
+      "folds": 2,
+      "bar_tests": 1276,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.460837,
+      "dsr_approx": 0.002
+    },
+    {
+      "cell": "TRACKAK-007",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.4746,
+      "exp_R": 0.6331,
+      "dd_pct_at_rung": 2.18,
+      "sharpe_pt": 0.14908133394339637,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.17896,
+      "dsr_approx": 0.0201
+    },
+    {
+      "cell": "TRACKAK-007",
+      "symbol": "EURUSD",
+      "base": "V10-017850",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 93,
+      "wr": 0.7634,
+      "pf": 7.6827,
+      "exp_R": 3.4272,
+      "dd_pct_at_rung": 1.72,
+      "sharpe_pt": 0.7159351705127159,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        14,
+        79
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9998
+    },
+    {
+      "cell": "TRACKAK-007",
+      "symbol": "XAGUSD",
+      "base": "V10-017850",
+      "rung": "param_lo",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 217,
+      "wr": 0.5806,
+      "pf": 1.3312,
+      "exp_R": 0.5466,
+      "dd_pct_at_rung": 9.33,
+      "sharpe_pt": 0.09675716208048775,
+      "folds": 2,
+      "bar_tests": 1276,
+      "per_fold_n": [
+        89,
+        128
+      ],
+      "p_t": 0.076557,
+      "dsr_approx": 0.0576
+    },
+    {
+      "cell": "TRACKAK-008",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.4746,
+      "exp_R": 0.6331,
+      "dd_pct_at_rung": 2.18,
+      "sharpe_pt": 0.14908133394339637,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.17896,
+      "dsr_approx": 0.0201
+    },
+    {
+      "cell": "TRACKAK-008",
+      "symbol": "EURUSD",
+      "base": "V10-017850",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 93,
+      "wr": 0.7634,
+      "pf": 7.6827,
+      "exp_R": 3.4272,
+      "dd_pct_at_rung": 1.72,
+      "sharpe_pt": 0.7159351705127159,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        14,
+        79
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9998
+    },
+    {
+      "cell": "TRACKAK-008",
+      "symbol": "XAGUSD",
+      "base": "V10-017850",
+      "rung": "param_lo",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 217,
+      "wr": 0.5806,
+      "pf": 1.3312,
+      "exp_R": 0.5466,
+      "dd_pct_at_rung": 9.33,
+      "sharpe_pt": 0.09675716208048775,
+      "folds": 2,
+      "bar_tests": 1276,
+      "per_fold_n": [
+        89,
+        128
+      ],
+      "p_t": 0.076557,
+      "dsr_approx": 0.0576
+    },
+    {
+      "cell": "TRACKAK-009",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "param_lo",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 311,
+      "wr": 0.5884,
+      "pf": 1.8145,
+      "exp_R": 0.7801,
+      "dd_pct_at_rung": 11.8,
+      "sharpe_pt": 0.22056092958505782,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        115,
+        196
+      ],
+      "p_t": 4.9e-05,
+      "dsr_approx": 0.8087
+    },
+    {
+      "cell": "TRACKAK-010",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.4746,
+      "exp_R": 0.6331,
+      "dd_pct_at_rung": 2.18,
+      "sharpe_pt": 0.14908133394339637,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.17896,
+      "dsr_approx": 0.0201
+    },
+    {
+      "cell": "TRACKAK-010",
+      "symbol": "EURUSD",
+      "base": "V10-017850",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 93,
+      "wr": 0.7634,
+      "pf": 7.6827,
+      "exp_R": 3.4272,
+      "dd_pct_at_rung": 1.72,
+      "sharpe_pt": 0.7159351705127159,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        14,
+        79
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9998
+    },
+    {
+      "cell": "TRACKAK-010",
+      "symbol": "USDJPY",
+      "base": "V10-017850",
+      "rung": "regime",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 73,
+      "wr": 0.5753,
+      "pf": 1.4445,
+      "exp_R": 0.6261,
+      "dd_pct_at_rung": 6.0,
+      "sharpe_pt": 0.13277872608144475,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        29,
+        44
+      ],
+      "p_t": 0.126662,
+      "dsr_approx": 0.0323
+    },
+    {
+      "cell": "TRACKAK-010",
+      "symbol": "XAGUSD",
+      "base": "V10-017850",
+      "rung": "param_lo",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 217,
+      "wr": 0.5806,
+      "pf": 1.3312,
+      "exp_R": 0.5466,
+      "dd_pct_at_rung": 9.33,
+      "sharpe_pt": 0.09675716208048775,
+      "folds": 2,
+      "bar_tests": 1276,
+      "per_fold_n": [
+        89,
+        128
+      ],
+      "p_t": 0.076557,
+      "dsr_approx": 0.0576
+    },
+    {
+      "cell": "TRACKAK-015",
+      "symbol": "XAUUSD",
+      "base": "V10-024378",
+      "rung": "base",
+      "source": "pass_set",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "wr<=0.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 458,
+      "wr": 0.4127,
+      "pf": 1.368,
+      "exp_R": 0.2085,
+      "dd_pct_at_rung": 8.69,
+      "sharpe_pt": 0.13440454091928838,
+      "folds": 2,
+      "bar_tests": 9464,
+      "per_fold_n": [
+        234,
+        224
+      ],
+      "p_t": 0.001991,
+      "dsr_approx": 0.4481
+    },
+    {
+      "cell": "TRACKAK-016",
+      "symbol": "USDJPY",
+      "base": "V10-002209",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 44,
+      "wr": 0.6136,
+      "pf": 2.194,
+      "exp_R": 0.7293,
+      "dd_pct_at_rung": 0.91,
+      "sharpe_pt": 0.2815833091846794,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        25,
+        19
+      ],
+      "p_t": 0.029419,
+      "dsr_approx": 0.1386
+    },
+    {
+      "cell": "TRACKAK-016",
+      "symbol": "XAUUSD",
+      "base": "V10-002209",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 76,
+      "wr": 0.6842,
+      "pf": 2.4622,
+      "exp_R": 0.8864,
+      "dd_pct_at_rung": 2.08,
+      "sharpe_pt": 0.3202317548367469,
+      "folds": 2,
+      "bar_tests": 9464,
+      "per_fold_n": [
+        41,
+        35
+      ],
+      "p_t": 0.002475,
+      "dsr_approx": 0.423
+    },
+    {
+      "cell": "TRACKAK-017",
+      "symbol": "USDJPY",
+      "base": "V10-019305",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 135,
+      "wr": 0.5852,
+      "pf": 1.5542,
+      "exp_R": 0.698,
+      "dd_pct_at_rung": 5.29,
+      "sharpe_pt": 0.15359632315863492,
+      "folds": 2,
+      "bar_tests": 4980,
+      "per_fold_n": [
+        85,
+        50
+      ],
+      "p_t": 0.036625,
+      "dsr_approx": 0.1135
+    },
+    {
+      "cell": "TRACKAK-018",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-019",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-020",
+      "symbol": "CHFJPY",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 78,
+      "wr": 0.6795,
+      "pf": 4.88,
+      "exp_R": 1.3455,
+      "dd_pct_at_rung": 1.02,
+      "sharpe_pt": 0.5170113697333552,
+      "folds": 2,
+      "bar_tests": 4978,
+      "per_fold_n": [
+        31,
+        47
+      ],
+      "p_t": 2e-06,
+      "dsr_approx": 0.9303
+    },
+    {
+      "cell": "TRACKAK-020",
+      "symbol": "EURGBP",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 54,
+      "wr": 0.6481,
+      "pf": 2.826,
+      "exp_R": 1.2219,
+      "dd_pct_at_rung": 1.52,
+      "sharpe_pt": 0.37067647386468744,
+      "folds": 2,
+      "bar_tests": 4984,
+      "per_fold_n": [
+        22,
+        32
+      ],
+      "p_t": 0.002984,
+      "dsr_approx": 0.4012
+    },
+    {
+      "cell": "TRACKAK-020",
+      "symbol": "EURUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 111,
+      "wr": 0.6126,
+      "pf": 2.0894,
+      "exp_R": 0.8358,
+      "dd_pct_at_rung": 1.96,
+      "sharpe_pt": 0.2785721798748433,
+      "folds": 2,
+      "bar_tests": 4986,
+      "per_fold_n": [
+        30,
+        81
+      ],
+      "p_t": 0.001598,
+      "dsr_approx": 0.4756
+    },
+    {
+      "cell": "TRACKAK-020",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-021",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-022",
+      "symbol": "CHFJPY",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 78,
+      "wr": 0.6795,
+      "pf": 4.88,
+      "exp_R": 1.3455,
+      "dd_pct_at_rung": 1.02,
+      "sharpe_pt": 0.5170113697333552,
+      "folds": 2,
+      "bar_tests": 4978,
+      "per_fold_n": [
+        31,
+        47
+      ],
+      "p_t": 2e-06,
+      "dsr_approx": 0.9303
+    },
+    {
+      "cell": "TRACKAK-022",
+      "symbol": "EURGBP",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 54,
+      "wr": 0.6481,
+      "pf": 2.826,
+      "exp_R": 1.2219,
+      "dd_pct_at_rung": 1.52,
+      "sharpe_pt": 0.37067647386468744,
+      "folds": 2,
+      "bar_tests": 4984,
+      "per_fold_n": [
+        22,
+        32
+      ],
+      "p_t": 0.002984,
+      "dsr_approx": 0.4012
+    },
+    {
+      "cell": "TRACKAK-022",
+      "symbol": "GBPJPY",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 137,
+      "wr": 0.5182,
+      "pf": 1.4282,
+      "exp_R": 0.4132,
+      "dd_pct_at_rung": 3.48,
+      "sharpe_pt": 0.11804059957411873,
+      "folds": 2,
+      "bar_tests": 4980,
+      "per_fold_n": [
+        41,
+        96
+      ],
+      "p_t": 0.082767,
+      "dsr_approx": 0.0534
+    },
+    {
+      "cell": "TRACKAK-022",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-023",
+      "symbol": "CHFJPY",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 78,
+      "wr": 0.6795,
+      "pf": 4.88,
+      "exp_R": 1.3455,
+      "dd_pct_at_rung": 1.02,
+      "sharpe_pt": 0.5170113697333552,
+      "folds": 2,
+      "bar_tests": 4978,
+      "per_fold_n": [
+        31,
+        47
+      ],
+      "p_t": 2e-06,
+      "dsr_approx": 0.9303
+    },
+    {
+      "cell": "TRACKAK-023",
+      "symbol": "EURUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 111,
+      "wr": 0.6126,
+      "pf": 2.0894,
+      "exp_R": 0.8358,
+      "dd_pct_at_rung": 1.96,
+      "sharpe_pt": 0.2785721798748433,
+      "folds": 2,
+      "bar_tests": 4986,
+      "per_fold_n": [
+        30,
+        81
+      ],
+      "p_t": 0.001598,
+      "dsr_approx": 0.4756
+    },
+    {
+      "cell": "TRACKAK-023",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-024",
+      "symbol": "AUDJPY",
+      "base": "V10-022785",
+      "rung": "regime",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 259,
+      "wr": 0.5483,
+      "pf": 1.4832,
+      "exp_R": 0.577,
+      "dd_pct_at_rung": 8.21,
+      "sharpe_pt": 0.14065275507286112,
+      "folds": 2,
+      "bar_tests": 4984,
+      "per_fold_n": [
+        128,
+        131
+      ],
+      "p_t": 0.011665,
+      "dsr_approx": 0.2303
+    },
+    {
+      "cell": "TRACKAK-024",
+      "symbol": "GBPJPY",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 137,
+      "wr": 0.5182,
+      "pf": 1.4282,
+      "exp_R": 0.4132,
+      "dd_pct_at_rung": 3.48,
+      "sharpe_pt": 0.11804059957411873,
+      "folds": 2,
+      "bar_tests": 4980,
+      "per_fold_n": [
+        41,
+        96
+      ],
+      "p_t": 0.082767,
+      "dsr_approx": 0.0534
+    },
+    {
+      "cell": "TRACKAK-024",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAK-028",
+      "symbol": "GBPJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 654,
+      "wr": 0.5734,
+      "pf": 1.6976,
+      "exp_R": 0.5874,
+      "dd_pct_at_rung": 6.03,
+      "sharpe_pt": 0.19747315483257874,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        339,
+        315
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9784
+    },
+    {
+      "cell": "TRACKAK-028",
+      "symbol": "USDJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 551,
+      "wr": 0.6788,
+      "pf": 2.7804,
+      "exp_R": 1.1733,
+      "dd_pct_at_rung": 7.61,
+      "sharpe_pt": 0.37197226573769127,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        256,
+        295
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAK-029",
+      "symbol": "AUDJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 613,
+      "wr": 0.6117,
+      "pf": 1.8779,
+      "exp_R": 0.7414,
+      "dd_pct_at_rung": 6.2,
+      "sharpe_pt": 0.24126137463203776,
+      "folds": 2,
+      "bar_tests": 9966,
+      "per_fold_n": [
+        227,
+        386
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9983
+    },
+    {
+      "cell": "TRACKAK-029",
+      "symbol": "CADJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 578,
+      "wr": 0.6505,
+      "pf": 2.7212,
+      "exp_R": 1.358,
+      "dd_pct_at_rung": 8.74,
+      "sharpe_pt": 0.3480759521100996,
+      "folds": 2,
+      "bar_tests": 9970,
+      "per_fold_n": [
+        246,
+        332
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAK-029",
+      "symbol": "GBPJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 654,
+      "wr": 0.5734,
+      "pf": 1.6976,
+      "exp_R": 0.5874,
+      "dd_pct_at_rung": 6.03,
+      "sharpe_pt": 0.19747315483257874,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        339,
+        315
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9784
+    },
+    {
+      "cell": "TRACKAK-029",
+      "symbol": "USDJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 551,
+      "wr": 0.6788,
+      "pf": 2.7804,
+      "exp_R": 1.1733,
+      "dd_pct_at_rung": 7.61,
+      "sharpe_pt": 0.37197226573769127,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        256,
+        295
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAO-001",
+      "symbol": "XAUUSD",
+      "base": "V10-017853",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 191,
+      "wr": 0.623,
+      "pf": 2.036,
+      "exp_R": 0.885,
+      "dd_pct_at_rung": 6.65,
+      "sharpe_pt": 0.22284390800520543,
+      "folds": 2,
+      "bar_tests": 18926,
+      "per_fold_n": [
+        70,
+        121
+      ],
+      "p_t": 0.001008,
+      "dsr_approx": 0.5302
+    },
+    {
+      "cell": "TRACKAO-002",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.4746,
+      "exp_R": 0.6331,
+      "dd_pct_at_rung": 2.18,
+      "sharpe_pt": 0.14908133394339637,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.17896,
+      "dsr_approx": 0.0201
+    },
+    {
+      "cell": "TRACKAO-002",
+      "symbol": "EURUSD",
+      "base": "V10-017850",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 93,
+      "wr": 0.7634,
+      "pf": 7.6827,
+      "exp_R": 3.4272,
+      "dd_pct_at_rung": 1.72,
+      "sharpe_pt": 0.7159351705127159,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        14,
+        79
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9998
+    },
+    {
+      "cell": "TRACKAO-002",
+      "symbol": "XAGUSD",
+      "base": "V10-017850",
+      "rung": "param_lo",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 217,
+      "wr": 0.5806,
+      "pf": 1.3312,
+      "exp_R": 0.5466,
+      "dd_pct_at_rung": 9.33,
+      "sharpe_pt": 0.09675716208048775,
+      "folds": 2,
+      "bar_tests": 1276,
+      "per_fold_n": [
+        89,
+        128
+      ],
+      "p_t": 0.076557,
+      "dsr_approx": 0.0576
+    },
+    {
+      "cell": "TRACKAO-003",
+      "symbol": "CHFJPY",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.4746,
+      "exp_R": 0.6331,
+      "dd_pct_at_rung": 2.18,
+      "sharpe_pt": 0.14908133394339637,
+      "folds": 2,
+      "bar_tests": 1284,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.17896,
+      "dsr_approx": 0.0201
+    },
+    {
+      "cell": "TRACKAO-003",
+      "symbol": "EURUSD",
+      "base": "V10-017850",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 93,
+      "wr": 0.7634,
+      "pf": 7.6827,
+      "exp_R": 3.4272,
+      "dd_pct_at_rung": 1.72,
+      "sharpe_pt": 0.7159351705127159,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        14,
+        79
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9998
+    },
+    {
+      "cell": "TRACKAO-003",
+      "symbol": "USDJPY",
+      "base": "V10-017850",
+      "rung": "param_lo",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 243,
+      "wr": 0.5597,
+      "pf": 1.3546,
+      "exp_R": 0.5189,
+      "dd_pct_at_rung": 7.69,
+      "sharpe_pt": 0.10380778382678668,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        101,
+        142
+      ],
+      "p_t": 0.052451,
+      "dsr_approx": 0.0834
+    },
+    {
+      "cell": "TRACKAO-003",
+      "symbol": "XAGUSD",
+      "base": "V10-017850",
+      "rung": "session",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 37,
+      "wr": 0.5405,
+      "pf": 1.0453,
+      "exp_R": 0.0885,
+      "dd_pct_at_rung": 3.37,
+      "sharpe_pt": 0.01594481794565945,
+      "folds": 2,
+      "bar_tests": 1276,
+      "per_fold_n": [
+        13,
+        24
+      ],
+      "p_t": 0.460837,
+      "dsr_approx": 0.002
+    },
+    {
+      "cell": "TRACKAO-009",
+      "symbol": "XAUUSD",
+      "base": "V10-024378",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 458,
+      "wr": 0.6135,
+      "pf": 1.7033,
+      "exp_R": 0.1038,
+      "dd_pct_at_rung": 0.93,
+      "sharpe_pt": 0.1955835433464897,
+      "folds": 2,
+      "bar_tests": 9464,
+      "per_fold_n": [
+        234,
+        224
+      ],
+      "p_t": 1.4e-05,
+      "dsr_approx": 0.8784
+    },
+    {
+      "cell": "TRACKAO-010",
+      "symbol": "USDJPY",
+      "base": "V10-002209",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 44,
+      "wr": 0.6136,
+      "pf": 2.194,
+      "exp_R": 0.7293,
+      "dd_pct_at_rung": 0.91,
+      "sharpe_pt": 0.2815833091846794,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        25,
+        19
+      ],
+      "p_t": 0.029419,
+      "dsr_approx": 0.1386
+    },
+    {
+      "cell": "TRACKAO-010",
+      "symbol": "XAUUSD",
+      "base": "V10-002209",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 76,
+      "wr": 0.6842,
+      "pf": 2.4622,
+      "exp_R": 0.8864,
+      "dd_pct_at_rung": 2.08,
+      "sharpe_pt": 0.3202317548367469,
+      "folds": 2,
+      "bar_tests": 9464,
+      "per_fold_n": [
+        41,
+        35
+      ],
+      "p_t": 0.002475,
+      "dsr_approx": 0.423
+    },
+    {
+      "cell": "TRACKAO-011",
+      "symbol": "AUDJPY",
+      "base": "V10-005713",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "exp<=0",
+        "pf<=1.5",
+        "wr<=0.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 244,
+      "wr": 0.4303,
+      "pf": 0.8946,
+      "exp_R": -0.0819,
+      "dd_pct_at_rung": 8.75,
+      "sharpe_pt": -0.041021517957118725,
+      "folds": 2,
+      "bar_tests": 1286,
+      "per_fold_n": [
+        52,
+        192
+      ],
+      "p_t": 0.260406,
+      "dsr_approx": 0.0001
+    },
+    {
+      "cell": "TRACKAO-012",
+      "symbol": "USDJPY",
+      "base": "V10-019305",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 135,
+      "wr": 0.5852,
+      "pf": 1.5542,
+      "exp_R": 0.698,
+      "dd_pct_at_rung": 5.29,
+      "sharpe_pt": 0.15359632315863492,
+      "folds": 2,
+      "bar_tests": 4980,
+      "per_fold_n": [
+        85,
+        50
+      ],
+      "p_t": 0.036625,
+      "dsr_approx": 0.1135
+    },
+    {
+      "cell": "TRACKAO-013",
+      "symbol": "CHFJPY",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 78,
+      "wr": 0.6795,
+      "pf": 4.88,
+      "exp_R": 1.3455,
+      "dd_pct_at_rung": 1.02,
+      "sharpe_pt": 0.5170113697333552,
+      "folds": 2,
+      "bar_tests": 4978,
+      "per_fold_n": [
+        31,
+        47
+      ],
+      "p_t": 2e-06,
+      "dsr_approx": 0.9303
+    },
+    {
+      "cell": "TRACKAO-013",
+      "symbol": "EURGBP",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 54,
+      "wr": 0.6481,
+      "pf": 2.826,
+      "exp_R": 1.2219,
+      "dd_pct_at_rung": 1.52,
+      "sharpe_pt": 0.37067647386468744,
+      "folds": 2,
+      "bar_tests": 4984,
+      "per_fold_n": [
+        22,
+        32
+      ],
+      "p_t": 0.002984,
+      "dsr_approx": 0.4012
+    },
+    {
+      "cell": "TRACKAO-013",
+      "symbol": "EURUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 111,
+      "wr": 0.6126,
+      "pf": 2.0894,
+      "exp_R": 0.8358,
+      "dd_pct_at_rung": 1.96,
+      "sharpe_pt": 0.2785721798748433,
+      "folds": 2,
+      "bar_tests": 4986,
+      "per_fold_n": [
+        30,
+        81
+      ],
+      "p_t": 0.001598,
+      "dsr_approx": 0.4756
+    },
+    {
+      "cell": "TRACKAO-013",
+      "symbol": "USDCHF",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 71,
+      "wr": 0.5775,
+      "pf": 1.982,
+      "exp_R": 0.8233,
+      "dd_pct_at_rung": 1.49,
+      "sharpe_pt": 0.24661478470615936,
+      "folds": 2,
+      "bar_tests": 4986,
+      "per_fold_n": [
+        57,
+        14
+      ],
+      "p_t": 0.018183,
+      "dsr_approx": 0.1846
+    },
+    {
+      "cell": "TRACKAO-013",
+      "symbol": "XAGUSD",
+      "base": "V10-022785",
+      "rung": "session",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "exp<=0",
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 52,
+      "wr": 0.5769,
+      "pf": 0.8977,
+      "exp_R": -0.2106,
+      "dd_pct_at_rung": 5.32,
+      "sharpe_pt": -0.03609985535645502,
+      "folds": 2,
+      "bar_tests": 4732,
+      "per_fold_n": [
+        31,
+        21
+      ],
+      "p_t": 0.396329,
+      "dsr_approx": 0.0006
+    },
+    {
+      "cell": "TRACKAO-013",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAO-014",
+      "symbol": "CHFJPY",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 78,
+      "wr": 0.6795,
+      "pf": 4.88,
+      "exp_R": 1.3455,
+      "dd_pct_at_rung": 1.02,
+      "sharpe_pt": 0.5170113697333552,
+      "folds": 2,
+      "bar_tests": 4978,
+      "per_fold_n": [
+        31,
+        47
+      ],
+      "p_t": 2e-06,
+      "dsr_approx": 0.9303
+    },
+    {
+      "cell": "TRACKAO-014",
+      "symbol": "EURUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 111,
+      "wr": 0.6126,
+      "pf": 2.0894,
+      "exp_R": 0.8358,
+      "dd_pct_at_rung": 1.96,
+      "sharpe_pt": 0.2785721798748433,
+      "folds": 2,
+      "bar_tests": 4986,
+      "per_fold_n": [
+        30,
+        81
+      ],
+      "p_t": 0.001598,
+      "dsr_approx": 0.4756
+    },
+    {
+      "cell": "TRACKAO-014",
+      "symbol": "XAUUSD",
+      "base": "V10-022785",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 212,
+      "wr": 0.5755,
+      "pf": 1.7912,
+      "exp_R": 1.0657,
+      "dd_pct_at_rung": 5.84,
+      "sharpe_pt": 0.20732527105727463,
+      "folds": 2,
+      "bar_tests": 4734,
+      "per_fold_n": [
+        106,
+        106
+      ],
+      "p_t": 0.00124,
+      "dsr_approx": 0.5059
+    },
+    {
+      "cell": "TRACKAO-015",
+      "symbol": "AUDJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 613,
+      "wr": 0.6117,
+      "pf": 1.8779,
+      "exp_R": 0.7414,
+      "dd_pct_at_rung": 6.2,
+      "sharpe_pt": 0.24126137463203776,
+      "folds": 2,
+      "bar_tests": 9966,
+      "per_fold_n": [
+        227,
+        386
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9983
+    },
+    {
+      "cell": "TRACKAO-015",
+      "symbol": "CADJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 578,
+      "wr": 0.6505,
+      "pf": 2.7212,
+      "exp_R": 1.358,
+      "dd_pct_at_rung": 8.74,
+      "sharpe_pt": 0.3480759521100996,
+      "folds": 2,
+      "bar_tests": 9970,
+      "per_fold_n": [
+        246,
+        332
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAO-015",
+      "symbol": "CHFJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 552,
+      "wr": 0.6159,
+      "pf": 2.2552,
+      "exp_R": 0.8536,
+      "dd_pct_at_rung": 7.88,
+      "sharpe_pt": 0.2947091083972362,
+      "folds": 2,
+      "bar_tests": 9950,
+      "per_fold_n": [
+        178,
+        374
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9999
+    },
+    {
+      "cell": "TRACKAO-015",
+      "symbol": "EURJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 684,
+      "wr": 0.5819,
+      "pf": 1.875,
+      "exp_R": 0.6613,
+      "dd_pct_at_rung": 8.29,
+      "sharpe_pt": 0.23359266798158052,
+      "folds": 2,
+      "bar_tests": 9954,
+      "per_fold_n": [
+        323,
+        361
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9989
+    },
+    {
+      "cell": "TRACKAO-015",
+      "symbol": "GBPJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 654,
+      "wr": 0.5734,
+      "pf": 1.6976,
+      "exp_R": 0.5874,
+      "dd_pct_at_rung": 6.03,
+      "sharpe_pt": 0.19747315483257874,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        339,
+        315
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9784
+    },
+    {
+      "cell": "TRACKAO-015",
+      "symbol": "USDJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 551,
+      "wr": 0.6788,
+      "pf": 2.7804,
+      "exp_R": 1.1733,
+      "dd_pct_at_rung": 7.61,
+      "sharpe_pt": 0.37197226573769127,
+      "folds": 2,
+      "bar_tests": 9960,
+      "per_fold_n": [
+        256,
+        295
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAO-019",
+      "symbol": "AUDJPY",
+      "base": "V10-019311",
+      "rung": "bias_d1",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 613,
+      "wr": 0.6117,
+      "pf": 1.8779,
+      "exp_R": 0.7414,
+      "dd_pct_at_rung": 6.2,
+      "sharpe_pt": 0.24126137463203776,
+      "folds": 2,
+      "bar_tests": 9966,
+      "per_fold_n": [
+        227,
+        386
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9983
+    },
+    {
+      "cell": "TRACKAS-006",
+      "symbol": "CADJPY",
+      "base": "V10-000526",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 975,
+      "wr": 0.599,
+      "pf": 1.5644,
+      "exp_R": 0.4655,
+      "dd_pct_at_rung": 9.9,
+      "sharpe_pt": 0.17420534685767175,
+      "folds": 2,
+      "bar_tests": 19940,
+      "per_fold_n": [
+        405,
+        570
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9921
+    },
+    {
+      "cell": "TRACKAS-006",
+      "symbol": "GBPJPY",
+      "base": "V10-000526",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 1137,
+      "wr": 0.5638,
+      "pf": 1.348,
+      "exp_R": 0.316,
+      "dd_pct_at_rung": 9.71,
+      "sharpe_pt": 0.11667879313725477,
+      "folds": 2,
+      "bar_tests": 19916,
+      "per_fold_n": [
+        583,
+        554
+      ],
+      "p_t": 4.1e-05,
+      "dsr_approx": 0.8217
+    },
+    {
+      "cell": "TRACKAS-006",
+      "symbol": "USDJPY",
+      "base": "V10-000526",
+      "rung": "exit_x2",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 948,
+      "wr": 0.6793,
+      "pf": 2.9245,
+      "exp_R": 1.0603,
+      "dd_pct_at_rung": 8.68,
+      "sharpe_pt": 0.40661092002529503,
+      "folds": 2,
+      "bar_tests": 19922,
+      "per_fold_n": [
+        431,
+        517
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAS-007",
+      "symbol": "XAGUSD",
+      "base": "V10-000507",
+      "rung": "base",
+      "source": "pass_set",
+      "verdict": "FAIL",
+      "fails": [
+        "exp<=0",
+        "pf<=1.5",
+        "dd>=15",
+        "wr<=0.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 2446,
+      "wr": 0.2081,
+      "pf": 0.579,
+      "exp_R": -0.4165,
+      "dd_pct_at_rung": 67.72,
+      "sharpe_pt": -0.2560997574398391,
+      "folds": 2,
+      "bar_tests": 18916,
+      "per_fold_n": [
+        928,
+        1518
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.0
+    },
+    {
+      "cell": "TRACKAS-007",
+      "symbol": "XAUUSD",
+      "base": "V10-000507",
+      "rung": "exit_x2",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 1856,
+      "wr": 0.5857,
+      "pf": 1.7667,
+      "exp_R": 0.5756,
+      "dd_pct_at_rung": 10.38,
+      "sharpe_pt": 0.21408788023967384,
+      "folds": 2,
+      "bar_tests": 18926,
+      "per_fold_n": [
+        959,
+        897
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAS-013",
+      "symbol": "USDJPY",
+      "base": "V10-000582",
+      "rung": "base",
+      "source": "pass_set",
+      "verdict": "FAIL",
+      "fails": [
+        "pf<=1.5",
+        "wr<=0.5",
+        "sharpe<=1.0"
+      ],
+      "n_test": 658,
+      "wr": 0.3343,
+      "pf": 1.4174,
+      "exp_R": 0.2908,
+      "dd_pct_at_rung": 4.12,
+      "sharpe_pt": 0.1539710055954225,
+      "folds": 2,
+      "bar_tests": 19922,
+      "per_fold_n": [
+        343,
+        315
+      ],
+      "p_t": 3.9e-05,
+      "dsr_approx": 0.8252
+    },
+    {
+      "cell": "TRACKAS-017",
+      "symbol": "CADJPY",
+      "base": "V10-000119",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 405,
+      "wr": 0.637,
+      "pf": 2.088,
+      "exp_R": 0.7184,
+      "dd_pct_at_rung": 2.87,
+      "sharpe_pt": 0.2826390170059703,
+      "folds": 2,
+      "bar_tests": 19940,
+      "per_fold_n": [
+        156,
+        249
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 0.9957
+    },
+    {
+      "cell": "TRACKAS-017",
+      "symbol": "EURUSD",
+      "base": "V10-000119",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 252,
+      "wr": 0.5714,
+      "pf": 1.8664,
+      "exp_R": 0.6113,
+      "dd_pct_at_rung": 6.1,
+      "sharpe_pt": 0.24474561472898185,
+      "folds": 2,
+      "bar_tests": 19946,
+      "per_fold_n": [
+        61,
+        191
+      ],
+      "p_t": 5e-05,
+      "dsr_approx": 0.8071
+    },
+    {
+      "cell": "TRACKAS-017",
+      "symbol": "USDJPY",
+      "base": "V10-000119",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 332,
+      "wr": 0.6777,
+      "pf": 3.713,
+      "exp_R": 1.3538,
+      "dd_pct_at_rung": 3.19,
+      "sharpe_pt": 0.47658662389939643,
+      "folds": 2,
+      "bar_tests": 19922,
+      "per_fold_n": [
+        143,
+        189
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKAS-017",
+      "symbol": "XAUUSD",
+      "base": "V10-000119",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 675,
+      "wr": 0.5733,
+      "pf": 1.5435,
+      "exp_R": 0.4812,
+      "dd_pct_at_rung": 8.59,
+      "sharpe_pt": 0.16230024929579967,
+      "folds": 2,
+      "bar_tests": 18926,
+      "per_fold_n": [
+        378,
+        297
+      ],
+      "p_t": 1.2e-05,
+      "dsr_approx": 0.885
+    },
+    {
+      "cell": "TRACKAS-018",
+      "symbol": "EURUSD",
+      "base": "V10-000119",
+      "rung": "exit_x2",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 252,
+      "wr": 0.5714,
+      "pf": 1.8664,
+      "exp_R": 0.6113,
+      "dd_pct_at_rung": 6.1,
+      "sharpe_pt": 0.24474561472898185,
+      "folds": 2,
+      "bar_tests": 19946,
+      "per_fold_n": [
+        61,
+        191
+      ],
+      "p_t": 5e-05,
+      "dsr_approx": 0.8071
+    },
+    {
+      "cell": "TRACKAS-018",
+      "symbol": "USDJPY",
+      "base": "V10-000119",
+      "rung": "exit_x2",
+      "source": "v68_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 332,
+      "wr": 0.6777,
+      "pf": 3.713,
+      "exp_R": 1.3538,
+      "dd_pct_at_rung": 3.19,
+      "sharpe_pt": 0.47658662389939643,
+      "folds": 2,
+      "bar_tests": 19922,
+      "per_fold_n": [
+        143,
+        189
+      ],
+      "p_t": 0.0,
+      "dsr_approx": 1.0
+    },
+    {
+      "cell": "TRACKBE1-003",
+      "symbol": "EURGBP",
+      "base": "V10-000172",
+      "rung": "exit_x2",
+      "source": "v70_ladder",
+      "verdict": "FAIL",
+      "fails": [
+        "sharpe<=1.0"
+      ],
+      "n_test": 67,
+      "wr": 0.6866,
+      "pf": 2.4265,
+      "exp_R": 0.6308,
+      "dd_pct_at_rung": 2.21,
+      "sharpe_pt": 0.2995156823366654,
+      "folds": 2,
+      "bar_tests": 19940,
+      "per_fold_n": [
+        30,
+        37
+      ],
+      "p_t": 0.006753,
+      "dsr_approx": 0.2998
+    }
+  ],
+  "disclosures": [
+    "WF machinery = v57.3 engine reused verbatim (R199)",
+    "BH-FDR = v573_wa23 verbatim (alpha 0.05, full evaluated grid)",
+    "CSCV PBO S=16 splits seed 20261230 (w68.cscv_pbo verbatim)",
+    "DSR = normal approximation (skew/kurt not estimable) — disclosed",
+    "prereg built FROM the forward-wiring registry (fixed before WF)",
+    "budget cap 45 min; achieved counts disclosed vs declared"
+  ]
+}
