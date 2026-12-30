@@ -45,10 +45,17 @@ def assert_prereg70() -> str:
 
 
 def main() -> int:
+    global RESULTS, SUMMARY
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget-min", type=int, default=120)
     ap.add_argument("--conf-top", type=int, default=24)
+    ap.add_argument("--results", default=None, help="override RESULTS path (v70.2 resume into v2 file)")
+    ap.add_argument("--summary", default=None, help="override SUMMARY path")
     a = ap.parse_args()
+    if a.results:
+        RESULTS = pathlib.Path(a.results)
+    if a.summary:
+        SUMMARY = pathlib.Path(a.summary)
     t0 = time.time()
     sha = assert_prereg70()
     cands = [json.loads(l) for l in CAND.read_text().splitlines() if l.strip()]

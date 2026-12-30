@@ -49,7 +49,36 @@ RESULTS = ROOT / "data" / "universe" / "grid_v68_results.jsonl"
 SUMMARY = ROOT / "data" / "universe" / "grid_v68_summary.json"
 
 EXIT_BY_STYLE = {"tec": "R3", "ict": "R3", "pa": "be1r_t", "wyckoff": "R3",
-                 "vol": "atr_trail"}
+                 "vol": "atr_trail",
+                 # v70.2 OA0 reconstruction (disclosed): sess = session ORB/momentum
+                 # breakout family -> R3, consistent with the other momentum styles
+                 # (tec/ict/wyckoff). The killed session's uncommitted fix is not
+                 # recoverable; this is the family-canonical choice, prereg sha unchanged.
+                 "sess": "R3"}
+
+
+def prim_key(name: str) -> str:
+    """v70.2 OA0 reconstruction (disclosed): alias fn-name -> registry key.
+    Knowledge candidates carry p_-prefixed fn names (p_orb_session); the engine
+    PRIMITIVES + p2b_registry.P spec tables use unprefixed keys. Mirrors the
+    'alias fn-name->key engine-exact' fix the killed session ran but never
+    committed (v701_grid3.log is the witness)."""
+    return name[2:] if isinstance(name, str) and name.startswith("p_") else name
+
+
+def spec_params(primitive: str, params: dict) -> dict:
+    """v70.2 OA0 reconstruction (disclosed): merge the primitive's canonical
+    p2b_registry.P spec defaults under the candidate's explicit params, so thin
+    params ({"p": 1}) evaluate with the engine-canonical spec instead of
+    primitive-internal ad-hoc fallbacks. Engine-exact: the forward engine runs
+    registry cells that carry full params = registry spec + overrides."""
+    import p2b_registry as _p2r  # noqa: PLC0415 (lazy, keeps import graph stable)
+    base = _p2r.P.get(prim_key(primitive), {})
+    merged = dict(base)
+    merged.update(params or {})
+    return merged
+
+
 BAR = {"wr": 0.55, "pf": 1.5, "dd_pct": 15.0, "min_n": 30}
 
 
@@ -62,8 +91,9 @@ def assert_prereg() -> str:
 
 def scen_of(c: dict) -> dict:
     return {
-        "id": c["candidate_id"], "primitive": c["primitive"],
-        "params": dict(c.get("params") or {}), "exit_family": EXIT_BY_STYLE[c["style"]],
+        "id": c["candidate_id"], "primitive": prim_key(c["primitive"]),
+        "params": spec_params(c["primitive"], c.get("params") or {}),
+        "exit_family": EXIT_BY_STYLE[c["style"]],
         "dir": "both", "bias": "any", "klass": c["style"],
         "symbol": c["symbol"], "tf": c["tf"], "session": c["session"],
         "regime": c["regime"], "intel_gate": "none",

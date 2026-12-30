@@ -40,6 +40,7 @@ import p2b_primitives as prim  # noqa: E402
 
 HIST = ROOT / "data" / "universe" / "histdata"
 BNV = ROOT / "data" / "universe" / "binance_vision"
+CRY = ROOT / "data" / "historical"  # v70.2 OA0: crypto single-span files
 BAT = ROOT / "data" / "battery"
 TRADES = BAT / "v10_trades"
 REG = ROOT / "data" / "scenarios" / "registry_v10.json"
@@ -96,9 +97,17 @@ def _read_csv_gz(path: pathlib.Path) -> np.ndarray | None:
 
 
 def load_series(symbol: str, tf: str) -> dict | None:
+    # v70.2 OA0 reconstruction (disclosed): crypto singles live as
+    # {sym}_{tf}.csv.gz in HIST (no year suffix); the old glob
+    # "{sym}_{tf}_*.csv.gz" never matched them (loader-glob defect witnessed by
+    # grid_v70_results.jsonl series_missing_BTCUSDT_h1 x96 rows and fixed
+    # uncommitted by the killed session). Additive fallback, FX d1 per-year
+    # matching unchanged.
     if tf == "d1" or symbol.endswith("USDT"):
         paths = sorted(BNV.glob("%s_%s_full.csv.gz" % (symbol, tf))) or \
-            sorted(HIST.glob("%s_%s_*.csv.gz" % (symbol, tf)))
+            sorted(HIST.glob("%s_%s_*.csv.gz" % (symbol, tf))) or \
+            sorted(HIST.glob("%s_%s.csv.gz" % (symbol, tf))) or \
+            sorted(CRY.glob("%s_%s.csv.gz" % (symbol, tf)))
         if not paths:
             return None
         # full-span crypto files are single; histdata d1 per-year -> concat
