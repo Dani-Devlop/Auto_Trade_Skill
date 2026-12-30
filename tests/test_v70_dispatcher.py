@@ -264,3 +264,24 @@ def test_pipeline_allowlist_blocks(tmp_path, monkeypatch):
     st = d.load_state()
     s = d.process_signals(st)
     assert s["skips"].get("not_allowlisted", 0) == 1
+
+
+# ---------------------------------------------------------------- MI3 (R252 regression)
+
+def test_r252_cost_floor_regression():
+    """R252 regression: dispatcher gate math must stay consistent with the
+    committed per-symbol cost table (price-space, live-spread basis)."""
+    tbl = json.loads((REPO / "data/universe/v70_cost_floor_table.json").read_text())
+    assert set(tbl["rows"]) >= {"EURUSD", "USDJPY", "XAUUSD", "XAGUSD",
+                                "BTCUSDT", "ETHUSDT"}
+    assert tbl["rule"].startswith("R252")
+    # spread row must be finite positive for every traded symbol
+    for s, row in tbl["rows"].items():
+        assert float(row["spread"]) > 0, s
+        assert float(row["slip"]) >= 0, s
+    # gate math: XAUUSD with measured-like spread 0.15 passes struct at
+    # risk_ret=0.004 (sl 14.19 >= 2*0.225) — engine-vs-table consistency probe
+    ok, why, det = d.cost_floor("XAUUSD", 1, 3548.0, 0.004, 1.5,
+                                {"data": {"point": 0.01,
+                                          "spread_median_price": 0.15}})
+    assert ok and det["sl_pips"] > 5

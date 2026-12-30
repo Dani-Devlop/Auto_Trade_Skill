@@ -1,0 +1,144 @@
+{
+ "schema": "v70-cost-floor-table",
+ "generated_note": "R252 per-symbol cost table. Verbatim from measured cost model (crypto funding MEASURED via Binance fapi; FX/metal spread/comm/slip/swap ASSUMED p2b_battery tables \u2014 histdata bid-only). live_spread_median merged at dispatch time from SYMBOLINFO (dispatcher G7 uses live spread; this table is the backtest/audit basis).",
+ "source": "data/universe/cost_model_measured.json",
+ "rule": "R252: reject trade unless expected_gross_edge >= 2 * total_cost; dispatcher price-space form: sl_dist >= 2*(spread+slip) AND cell_exp_R >= 2*cost_R",
+ "rows": {
+  "EURUSD": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06,
+   "class": "fx_major"
+  },
+  "USDJPY": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06,
+   "class": "fx_major"
+  },
+  "GBPUSD": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06,
+   "class": "fx_major"
+  },
+  "AUDUSD": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06,
+   "class": "fx_major"
+  },
+  "USDCHF": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06,
+   "class": "fx_major"
+  },
+  "USDCAD": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06,
+   "class": "fx_major"
+  },
+  "NZDUSD": {
+   "spread": 0.0001,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 6e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 1.5e-06,
+   "class": "fx_major"
+  },
+  "EURJPY": {
+   "spread": 0.00015,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 8e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 2e-06,
+   "class": "fx_cross"
+  },
+  "AUDJPY": {
+   "spread": 0.00015,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 8e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 2e-06,
+   "class": "fx_cross"
+  },
+  "GBPJPY": {
+   "spread": 0.00015,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 8e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 2e-06,
+   "class": "fx_cross"
+  },
+  "CHFJPY": {
+   "spread": 0.00015,
+   "comm": 6e-05,
+   "slip": 3e-05,
+   "asia_extra": 8e-05,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 2e-06,
+   "class": "fx_cross"
+  },
+  "XAUUSD": {
+   "spread": 0.00035,
+   "comm": 6e-05,
+   "slip": 5e-05,
+   "asia_extra": 0.0001,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 3e-06,
+   "class": "metal"
+  },
+  "XAGUSD": {
+   "spread": 0.00035,
+   "comm": 6e-05,
+   "slip": 5e-05,
+   "asia_extra": 0.0001,
+   "rollover_extra": 0.0003,
+   "swap_per_bar": 3e-06,
+   "class": "metal"
+  },
+  "BTCUSDT": {
+   "spread": 0.0004,
+   "comm": 0.001,
+   "slip": 0.00015,
+   "asia_extra": 0.0,
+   "rollover_extra": 0.0,
+   "swap_per_bar": 1.25e-05,
+   "class": "crypto_t1"
+  },
+  "ETHUSDT": {
+   "spread": 0.0004,
+   "comm": 0.001,
+   "slip": 0.00015,
+   "asia_extra": 0.0,
+   "rollover_extra": 0.0,
+   "swap_per_bar": 1.25e-05,
+   "class": "crypto_t1"
+  }
+ },
+ "crypto_t2_t3_note": "crypto_t2/t3 exist in the measured model; v70 candidates trade T1 only (BTC/ETH) \u2014 table rows carried verbatim for completeness"
+}
