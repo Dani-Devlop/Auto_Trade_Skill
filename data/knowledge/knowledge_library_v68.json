@@ -1,0 +1,943 @@
+{
+  "schema": "v68-knowledge-library",
+  "sources": {
+    "book_anchors_committed": 42,
+    "book_anchor_ids_parsed_by_regex": 30,
+    "parse_coverage_note": "42 anchors are the committed evidence (Learned4BookBeforeBackTest.md header + \u00a71); the header regex parsed 30 machine-readable ids \u2014 the count difference is a PARSING fact, not a data loss",
+    "curriculum_cards": 20,
+    "agent_derived": 22,
+    "total_knowledge_sources": 84,
+    "directive_count_disclosure": "directive says 45 books/papers; committed evidence is 42 anchors \u2014 recorded verbatim, unreconciled (owner may reconcile)"
+  },
+  "style_coverage": [
+    "ict",
+    "pa",
+    "tec",
+    "vol",
+    "wyckoff"
+  ],
+  "template_count": 41,
+  "templates": [
+    {
+      "template_id": "tec-trend-ema-pullback",
+      "style": "tec",
+      "anchor": "brooks_trends",
+      "primitive": "pullback_ma",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "pullback to MA in trend",
+      "executable": true
+    },
+    {
+      "template_id": "tec-macross-fast",
+      "style": "tec",
+      "anchor": "chan_machine",
+      "primitive": "ma_cross",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "MA cross continuation",
+      "executable": true
+    },
+    {
+      "template_id": "tec-macross-50-200",
+      "style": "tec",
+      "anchor": "tradingwithrayner.com (curriculum RY-MA-CROSS-50-200)",
+      "primitive": "ma_cross_50_200",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "d1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "golden/death cross regime",
+      "executable": true
+    },
+    {
+      "template_id": "tec-supertrend-follow",
+      "style": "tec",
+      "anchor": "carver_systematic",
+      "primitive": "supertrend",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1",
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "ATR supertrend",
+      "executable": true
+    },
+    {
+      "template_id": "tec-kama-adaptive",
+      "style": "tec",
+      "anchor": "chan_quantitative",
+      "primitive": "kama_er",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "adaptive KAMA efficiency",
+      "executable": true
+    },
+    {
+      "template_id": "tec-donchian-break",
+      "style": "tec",
+      "anchor": "moskowitz_tsmom",
+      "primitive": "breakout_donchian",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "h4",
+        "d1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "Donchian channel breakout (TSMOM lineage)",
+      "executable": true
+    },
+    {
+      "template_id": "tec-squeeze-break",
+      "style": "tec",
+      "anchor": "carver_leveraged",
+      "primitive": "squeeze_break",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "overlap"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "volatility squeeze expansion",
+      "executable": true
+    },
+    {
+      "template_id": "tec-osc-fade",
+      "style": "tec",
+      "anchor": "aronson_ebta",
+      "primitive": "osc_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "oscillator fade in range (EBTA skeptical frame)",
+      "executable": true
+    },
+    {
+      "template_id": "tec-stoch-trend",
+      "style": "tec",
+      "anchor": "chan_machine",
+      "primitive": "stoch_cross_trend",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "overlap"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "stoch cross with trend filter",
+      "executable": true
+    },
+    {
+      "template_id": "tec-triple-screen",
+      "style": "tec",
+      "anchor": "chan_machine (Elder lineage)",
+      "primitive": "triple_screen",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "multi-TF triple screen",
+      "executable": true
+    },
+    {
+      "template_id": "tec-zscore-mr",
+      "style": "tec",
+      "anchor": "chan_quantitative",
+      "primitive": "zscore_mr",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "z-score mean reversion",
+      "executable": true
+    },
+    {
+      "template_id": "tec-ewmac-set",
+      "style": "tec",
+      "anchor": "carver_systematic",
+      "primitive": "ewmac_set",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "EWMAC crossover set (Carver\u30b9\u30bf\u30f3\u30c0\u30fc\u30c9)",
+      "executable": true
+    },
+    {
+      "template_id": "tec-tscocktail-daily",
+      "style": "tec",
+      "anchor": "moskowitz_tsmom",
+      "primitive": "tsmom_daily",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "d1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "12m TSMOM daily (paper-exact lineage)",
+      "executable": true
+    },
+    {
+      "template_id": "ict-order-block-retest",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "ob_retest",
+      "param_grid": [
+        {
+          "p": 1
+        },
+        {
+          "p": 2
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "all"
+      ],
+      "regime_grid": [
+        "trend",
+        "all"
+      ],
+      "note": "order-block retest after displacement",
+      "executable": true
+    },
+    {
+      "template_id": "ict-fvg-retrace",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "fvg_retrace",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "FVG retrace entry",
+      "executable": true
+    },
+    {
+      "template_id": "ict-liquidity-sweep-reclaim",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "sweep_reclaim",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "london",
+        "ny"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "sweep + reclaim (turtle-soup lineage)",
+      "executable": true
+    },
+    {
+      "template_id": "ict-impulse-pullback",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "impulse_pullback",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15"
+      ],
+      "session_grid": [
+        "london",
+        "ny"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "impulse leg pullback",
+      "executable": true
+    },
+    {
+      "template_id": "ict-second-entry",
+      "style": "ict",
+      "anchor": "wyckoff_sitr (spring/second-entry lineage)",
+      "primitive": "second_entry",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "london",
+        "ny",
+        "all"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "second entry after failed first",
+      "executable": true
+    },
+    {
+      "template_id": "ict-failure-fade",
+      "style": "ict",
+      "anchor": "volman_fpas",
+      "primitive": "failure_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15"
+      ],
+      "session_grid": [
+        "london",
+        "ny"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "failed-breakout fade",
+      "executable": true
+    },
+    {
+      "template_id": "ict-bos-continuation",
+      "style": "ict",
+      "anchor": "ict2022_playlist (inbox manifest)",
+      "primitive": "breakout_pullback",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "all",
+        "ny"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "BOS then pullback continuation",
+      "executable": true
+    },
+    {
+      "template_id": "pa-inside-bar-break",
+      "style": "pa",
+      "anchor": "brooks_ranges",
+      "primitive": "inside_bar_break",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "inside bar breakout",
+      "executable": true
+    },
+    {
+      "template_id": "pa-shadow-tail-reversal",
+      "style": "pa",
+      "anchor": "volman_upa",
+      "primitive": "shadow_tail",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "tail/wick rejection",
+      "executable": true
+    },
+    {
+      "template_id": "pa-belt-hold",
+      "style": "pa",
+      "anchor": "brooks_reversals",
+      "primitive": "belt_hold",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "belt-hold reversal bar",
+      "executable": true
+    },
+    {
+      "template_id": "pa-open-drive",
+      "style": "pa",
+      "anchor": "volman_fpas",
+      "primitive": "open_drive",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "ny"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "session-open drive",
+      "executable": true
+    },
+    {
+      "template_id": "pa-spike-channel",
+      "style": "pa",
+      "anchor": "brooks_trends",
+      "primitive": "spike_channel",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "spike-and-channel",
+      "executable": true
+    },
+    {
+      "template_id": "pa-wedge-reversal",
+      "style": "pa",
+      "anchor": "brooks_reversals",
+      "primitive": "wedge_reversal",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range",
+        "trend"
+      ],
+      "note": "wedge reversal",
+      "executable": true
+    },
+    {
+      "template_id": "pa-nr-breakout",
+      "style": "pa",
+      "anchor": "volman_upa",
+      "primitive": "nr_breakout",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15",
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "narrow-range breakout",
+      "executable": true
+    },
+    {
+      "template_id": "pa-double-extreme",
+      "style": "pa",
+      "anchor": "naked_forex",
+      "primitive": "double_extreme",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "double extreme (W/M) fade",
+      "executable": true
+    },
+    {
+      "template_id": "pa-sr-test-hold",
+      "style": "pa",
+      "anchor": "naked_forex",
+      "primitive": "sr_test_hold",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "S/R test-and-hold",
+      "executable": true
+    },
+    {
+      "template_id": "pa-perfect-order",
+      "style": "pa",
+      "anchor": "beggs_ytc",
+      "primitive": "perfect_order",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "perfect MA stack trend",
+      "executable": true
+    },
+    {
+      "template_id": "pa-round-number",
+      "style": "pa",
+      "anchor": "volman_fpas",
+      "primitive": "round_number",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "m15"
+      ],
+      "session_grid": [
+        "london",
+        "ny"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "round-number magnets",
+      "executable": true
+    },
+    {
+      "template_id": "wyckoff-balance-break",
+      "style": "wyckoff",
+      "anchor": "dalton_mom",
+      "primitive": "profile_balance_break",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "balance-area breakout (Wyckoff line)",
+      "executable": true
+    },
+    {
+      "template_id": "wyckoff-extreme-fade",
+      "style": "wyckoff",
+      "anchor": "dalton_mip",
+      "primitive": "profile_extreme_fade",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "profile extreme fade (MIP balance rules)",
+      "executable": true
+    },
+    {
+      "template_id": "wyckoff-climax-fade",
+      "style": "wyckoff",
+      "anchor": "wyckoff_sitr",
+      "primitive": "climax_fade",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "climactic action fade",
+      "executable": true
+    },
+    {
+      "template_id": "wyckoff-value-zone",
+      "style": "wyckoff",
+      "anchor": "dalton_mom",
+      "primitive": "value_zone",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "value-area rules",
+      "executable": true
+    },
+    {
+      "template_id": "wyckoff-overnight-split",
+      "style": "wyckoff",
+      "anchor": "dalton_mip",
+      "primitive": "overnight_split",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "all"
+      ],
+      "note": "overnight inventory split",
+      "executable": true
+    },
+    {
+      "template_id": "vol-vpa-climax",
+      "style": "vol",
+      "anchor": "coulling_vpa",
+      "primitive": "vpa_climax",
+      "param_grid": [
+        {
+          "p": 1
+        }
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range",
+        "all"
+      ],
+      "note": "volume-climax reversal",
+      "executable": true
+    },
+    {
+      "template_id": "vol-vpa-no-supply",
+      "style": "vol",
+      "anchor": "coulling_vpa",
+      "primitive": "vpa_no_supply",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "no-supply pullback (mark-up entry)",
+      "executable": true
+    },
+    {
+      "template_id": "vol-breakout-lowvol",
+      "style": "vol",
+      "anchor": "moreira_vol (vol-managed frame)",
+      "primitive": "vol_breakout_lowvol",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "range"
+      ],
+      "note": "breakout from low-vol base",
+      "executable": true
+    },
+    {
+      "template_id": "vol-regime-hold",
+      "style": "vol",
+      "anchor": "moreira_vol",
+      "primitive": "vol_regime_hold",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h4"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "vol-regime position hold",
+      "executable": true
+    },
+    {
+      "template_id": "vol-gap-go",
+      "style": "vol",
+      "anchor": "livermore_rso (line-of-least-resistance)",
+      "primitive": "gap_go",
+      "param_grid": [
+        {}
+      ],
+      "tf_grid": [
+        "h1",
+        "d1"
+      ],
+      "session_grid": [
+        "all"
+      ],
+      "regime_grid": [
+        "trend"
+      ],
+      "note": "gap-and-go continuation",
+      "executable": true
+    }
+  ],
+  "runnable_primitive_note": "every template maps to an existing p2b_primitives.PRIMITIVES entry (engine-exact, R233)",
+  "prereg_sha16": "ede0ca68a4be6ff9",
+  "candidates_generated": 828
+}
