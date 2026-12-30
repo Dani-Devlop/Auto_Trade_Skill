@@ -37,15 +37,19 @@ def test_live_pass_honest_zero():
     assert s["live_pass"] == 0  # R124 FIRST-CONFIRM: nothing forward-confirmed yet
 
 
-def test_repaired_is_wa_bh_survivors_only():
+def test_repaired_is_wa_bh_survivors_plus_ladder_promotions():
     s = _summary()
-    # v57.3 WA: exactly the 3 non-thin BH survivors (thin AK-005 stays REPAIRABLE)
-    assert s["counts_by_status"].get("REPAIRED") == 3
+    # v68 honest composition: 3 WA BH non-thin survivors + 50 repair-ladder
+    # promotions (IC0/IC2, carried bar + both-halves stability) = 53 REPAIRED;
+    # thin AK-005 WA pass stays REPAIRABLE at ledger level (v65 SB0 precedent)
+    assert s["counts_by_status"].get("REPAIRED") == 53
     assert s["wa"]["bh_survivors"] == 4 and s["wa"]["pass_thin_repairable"] == 1
+    assert s["ic_fold"]["promoted_repaired"] == 50
+    assert s["ic_fold"]["irreparable_marked"] == 36
     ids = set()
     for ln in LED.read_text().splitlines():
         e = json.loads(ln)
-        if e["status"] == "REPAIRED":
+        if e["status"] == "REPAIRED" and "repaired_by_ladder" not in e["flags"]:
             ids.add(e["klass"] + "|" + (e["symbol"] or ""))
     assert ids == {"TRACKAS-013|USDJPY", "TRACKAK-015|XAUUSD", "TRACKAS-007|XAGUSD"}
 

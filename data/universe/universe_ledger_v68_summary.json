@@ -8,11 +8,12 @@
     "min_n": 30
   },
   "counts_by_status": {
-    "REPAIRABLE": 13087,
-    "REPAIRED": 3,
+    "REPAIRED": 53,
+    "REPAIRABLE": 13757,
+    "IRREPARABLE": 36,
     "NEW": 20
   },
-  "total_entries": 13110,
+  "total_entries": 13866,
   "sources": {
     "v573_wa": 5460,
     "battery_stage1_playbook": 2321,
@@ -52,5 +53,16 @@
   "live_pass": 0,
   "live_pass_note": "pass-set=0 forward-confirmed (R124 FIRST-CONFIRM); REPAIRED = historical ladder passed, demo-tier candidates",
   "crypto_note": "crypto M1 stores absent in this sandbox clone; crypto cells kept REPAIRABLE with flags[data_missing_sandbox] (no delete)",
-  "cells_flagged_data_missing_sandbox": 6866
+  "cells_flagged_data_missing_sandbox": 6866,
+  "counts_before_ic": {
+    "REPAIRABLE": 13087,
+    "REPAIRED": 3,
+    "NEW": 20
+  },
+  "ic_fold": {
+    "promoted_repaired": 50,
+    "irreparable_marked": 36,
+    "knowledge_cells_added": 756,
+    "note": "additive status fold (R242/R243); nothing deleted"
+  }
 }

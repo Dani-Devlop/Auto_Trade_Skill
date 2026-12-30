@@ -1,0 +1,530 @@
+{
+  "schema": "v68-grid",
+  "prereg_sha16": "ede0ca68a4be6ff9",
+  "candidates_declared": 828,
+  "evaluated": 756,
+  "series_missing": 72,
+  "bar_pass": 7,
+  "style_breakdown": {
+    "tec": {
+      "cells": 258,
+      "bar_pass": 5,
+      "best_exp_R": 1.8885
+    },
+    "ict": {
+      "cells": 276,
+      "bar_pass": 0,
+      "best_exp_R": 0.5682
+    },
+    "pa": {
+      "cells": 120,
+      "bar_pass": 2,
+      "best_exp_R": 5.3526
+    },
+    "wyckoff": {
+      "cells": 54,
+      "bar_pass": 0,
+      "best_exp_R": 0.9307
+    },
+    "vol": {
+      "cells": 48,
+      "bar_pass": 0,
+      "best_exp_R": 0.0499
+    }
+  },
+  "confluence_rung": {
+    "cells": 24,
+    "records": [
+      {
+        "candidate_id": "KN-tec-donchian-break-1-d1-all-trend-XAGUSD",
+        "base_exp_R": 1.8885,
+        "demo_relaxed": {
+          "n": 41,
+          "wr": 0.878,
+          "pf": 39.7468,
+          "exp_R": 1.8885,
+          "dd_pct_at_rung": 0.1,
+          "sr_per_trade": 1.4268
+        },
+        "live_strict": {
+          "n": 2,
+          "wr": 0.5,
+          "pf": 2.9302,
+          "exp_R": 0.9767,
+          "dd_pct_at_rung": 0.1,
+          "sr_per_trade": 0.4911
+        }
+      },
+      {
+        "candidate_id": "KN-tec-donchian-break-2-d1-all-trend-XAGUSD",
+        "base_exp_R": 1.8885,
+        "demo_relaxed": {
+          "n": 41,
+          "wr": 0.878,
+          "pf": 39.7468,
+          "exp_R": 1.8885,
+          "dd_pct_at_rung": 0.1,
+          "sr_per_trade": 1.4268
+        },
+        "live_strict": {
+          "n": 2,
+          "wr": 0.5,
+          "pf": 2.9302,
+          "exp_R": 0.9767,
+          "dd_pct_at_rung": 0.1,
+          "sr_per_trade": 0.4911
+        }
+      },
+      {
+        "candidate_id": "KN-tec-donchian-break-1-d1-all-trend-XAUUSD",
+        "base_exp_R": 1.6437,
+        "demo_relaxed": {
+          "n": 56,
+          "wr": 0.7679,
+          "pf": 10.1409,
+          "exp_R": 1.6437,
+          "dd_pct_at_rung": 0.8,
+          "sr_per_trade": 1.0536
+        },
+        "live_strict": {
+          "n": 3,
+          "wr": 0.0,
+          "pf": 0.0,
+          "exp_R": -1.0078,
+          "dd_pct_at_rung": 0.3,
+          "sr_per_trade": -1043.921
+        }
+      },
+      {
+        "candidate_id": "KN-tec-donchian-break-2-d1-all-trend-XAUUSD",
+        "base_exp_R": 1.6437,
+        "demo_relaxed": {
+          "n": 56,
+          "wr": 0.7679,
+          "pf": 10.1409,
+          "exp_R": 1.6437,
+          "dd_pct_at_rung": 0.8,
+          "sr_per_trade": 1.0536
+        },
+        "live_strict": {
+          "n": 3,
+          "wr": 0.0,
+          "pf": 0.0,
+          "exp_R": -1.0078,
+          "dd_pct_at_rung": 0.3,
+          "sr_per_trade": -1043.921
+        }
+      },
+      {
+        "candidate_id": "KN-tec-tscocktail-daily-d-d1-all-trend-XAUUSD",
+        "base_exp_R": 1.4338,
+        "demo_relaxed": {
+          "n": 153,
+          "wr": 0.6405,
+          "pf": 5.5038,
+          "exp_R": 1.4338,
+          "dd_pct_at_rung": 1.11,
+          "sr_per_trade": 0.7826
+        },
+        "live_strict": {
+          "n": 57,
+          "wr": 0.5088,
+          "pf": 2.8812,
+          "exp_R": 0.7775,
+          "dd_pct_at_rung": 1.2,
+          "sr_per_trade": 0.4428
+        }
+      },
+      {
+        "candidate_id": "KN-tec-tscocktail-daily-d-d1-all-trend-XAGUSD",
+        "base_exp_R": 0.9728,
+        "demo_relaxed": {
+          "n": 142,
+          "wr": 0.5141,
+          "pf": 3.1022,
+          "exp_R": 0.9728,
+          "dd_pct_at_rung": 3.79,
+          "sr_per_trade": 0.503
+        },
+        "live_strict": {
+          "n": 71,
+          "wr": 0.3099,
+          "pf": 1.321,
+          "exp_R": 0.2246,
+          "dd_pct_at_rung": 3.59,
+          "sr_per_trade": 0.1215
+        }
+      },
+      {
+        "candidate_id": "KN-pa-shadow-tail-reversal-1-h1-all-range-AUDUSD",
+        "base_exp_R": 0.6175,
+        "demo_relaxed": {
+          "n": 169,
+          "wr": 0.574,
+          "pf": 1.6977,
+          "exp_R": 0.6438,
+          "dd_pct_at_rung": 1.99,
+          "sr_per_trade": 0.1837
+        },
+        "live_strict": {
+          "n": 63,
+          "wr": 0.5714,
+          "pf": 1.9892,
+          "exp_R": 0.7944,
+          "dd_pct_at_rung": 1.06,
+          "sr_per_trade": 0.2179
+        }
+      },
+      {
+        "candidate_id": "KN-pa-spike-channel-d-h1-all-trend-USDJPY",
+        "base_exp_R": 0.5843,
+        "demo_relaxed": {
+          "n": 59,
+          "wr": 0.6441,
+          "pf": 1.6156,
+          "exp_R": 0.5843,
+          "dd_pct_at_rung": 2.09,
+          "sr_per_trade": 0.2043
+        },
+        "live_strict": {
+          "n": 42,
+          "wr": 0.619,
+          "pf": 1.2544,
+          "exp_R": 0.2726,
+          "dd_pct_at_rung": 2.79,
+          "sr_per_trade": 0.0939
+        }
+      },
+      {
+        "candidate_id": "KN-pa-belt-hold-d-h1-all-range-XAUUSD",
+        "base_exp_R": 0.5801,
+        "demo_relaxed": {
+          "n": 102,
+          "wr": 0.5294,
+          "pf": 1.4499,
+          "exp_R": 0.5801,
+          "dd_pct_at_rung": 2.88,
+          "sr_per_trade": 0.1282
+        },
+        "live_strict": {
+          "n": 40,
+          "wr": 0.475,
+          "pf": 1.1107,
+          "exp_R": 0.1287,
+          "dd_pct_at_rung": 2.08,
+          "sr_per_trade": 0.0361
+        }
+      },
+      {
+        "candidate_id": "KN-tec-supertrend-follow-1-h4-all-trend-XAUUSD",
+        "base_exp_R": 0.5798,
+        "demo_relaxed": {
+          "n": 51,
+          "wr": 0.4118,
+          "pf": 1.9717,
+          "exp_R": 0.5798,
+          "dd_pct_at_rung": 0.4,
+          "sr_per_trade": 0.299
+        },
+        "live_strict": {
+          "n": 51,
+          "wr": 0.4118,
+          "pf": 1.9717,
+          "exp_R": 0.5798,
+          "dd_pct_at_rung": 0.4,
+          "sr_per_trade": 0.299
+        }
+      },
+      {
+        "candidate_id": "KN-pa-shadow-tail-reversal-1-h1-all-range-EURUSD",
+        "base_exp_R": 0.5086,
+        "demo_relaxed": {
+          "n": 79,
+          "wr": 0.6076,
+          "pf": 1.4757,
+          "exp_R": 0.5086,
+          "dd_pct_at_rung": 1.63,
+          "sr_per_trade": 0.149
+        },
+        "live_strict": {
+          "n": 29,
+          "wr": 0.6552,
+          "pf": 1.7758,
+          "exp_R": 0.7904,
+          "dd_pct_at_rung": 1.58,
+          "sr_per_trade": 0.2184
+        }
+      },
+      {
+        "candidate_id": "KN-wyckoff-balance-break-d-h1-all-range-XAUUSD",
+        "base_exp_R": 0.4793,
+        "demo_relaxed": {
+          "n": 68,
+          "wr": 0.3824,
+          "pf": 1.6211,
+          "exp_R": 0.3843,
+          "dd_pct_at_rung": 1.25,
+          "sr_per_trade": 0.2099
+        },
+        "live_strict": {
+          "n": 13,
+          "wr": 0.3846,
+          "pf": 1.7176,
+          "exp_R": 0.4476,
+          "dd_pct_at_rung": 0.61,
+          "sr_per_trade": 0.24
+        }
+      },
+      {
+        "candidate_id": "KN-tec-macross-fast-1-h4-all-trend-GBPUSD",
+        "base_exp_R": 0.4684,
+        "demo_relaxed": {
+          "n": 30,
+          "wr": 0.3667,
+          "pf": 1.7543,
+          "exp_R": 0.4684,
+          "dd_pct_at_rung": 0.72,
+          "sr_per_trade": 0.2453
+        },
+        "live_strict": {
+          "n": 30,
+          "wr": 0.3667,
+          "pf": 1.7543,
+          "exp_R": 0.4684,
+          "dd_pct_at_rung": 0.72,
+          "sr_per_trade": 0.2453
+        }
+      },
+      {
+        "candidate_id": "KN-tec-macross-fast-2-h4-all-trend-GBPUSD",
+        "base_exp_R": 0.4684,
+        "demo_relaxed": {
+          "n": 30,
+          "wr": 0.3667,
+          "pf": 1.7543,
+          "exp_R": 0.4684,
+          "dd_pct_at_rung": 0.72,
+          "sr_per_trade": 0.2453
+        },
+        "live_strict": {
+          "n": 30,
+          "wr": 0.3667,
+          "pf": 1.7543,
+          "exp_R": 0.4684,
+          "dd_pct_at_rung": 0.72,
+          "sr_per_trade": 0.2453
+        }
+      },
+      {
+        "candidate_id": "KN-ict-impulse-pullback-1-m15-ny-trend-USDJPY",
+        "base_exp_R": 0.4274,
+        "demo_relaxed": {
+          "n": 54,
+          "wr": 0.4074,
+          "pf": 1.7056,
+          "exp_R": 0.4274,
+          "dd_pct_at_rung": 0.82,
+          "sr_per_trade": 0.2348
+        },
+        "live_strict": {
+          "n": 46,
+          "wr": 0.3696,
+          "pf": 1.4231,
+          "exp_R": 0.2727,
+          "dd_pct_at_rung": 0.72,
+          "sr_per_trade": 0.1541
+        }
+      },
+      {
+        "candidate_id": "KN-wyckoff-balance-break-d-h1-all-range-EURUSD",
+        "base_exp_R": 0.4054,
+        "demo_relaxed": {
+          "n": 80,
+          "wr": 0.3875,
+          "pf": 1.6838,
+          "exp_R": 0.4272,
+          "dd_pct_at_rung": 1.08,
+          "sr_per_trade": 0.229
+        },
+        "live_strict": {
+          "n": 19,
+          "wr": 0.5789,
+          "pf": 3.6213,
+          "exp_R": 1.1303,
+          "dd_pct_at_rung": 0.31,
+          "sr_per_trade": 0.5969
+        }
+      },
+      {
+        "candidate_id": "KN-tec-triple-screen-d-h1-all-all-XAUUSD",
+        "base_exp_R": 0.405,
+        "demo_relaxed": {
+          "n": 118,
+          "wr": 0.3559,
+          "pf": 1.6173,
+          "exp_R": 0.405,
+          "dd_pct_at_rung": 1.46,
+          "sr_per_trade": 0.2115
+        },
+        "live_strict": {
+          "n": 82,
+          "wr": 0.2927,
+          "pf": 1.2111,
+          "exp_R": 0.1521,
+          "dd_pct_at_rung": 1.66,
+          "sr_per_trade": 0.0836
+        }
+      },
+      {
+        "candidate_id": "KN-pa-spike-channel-d-h4-all-trend-XAGUSD",
+        "base_exp_R": 0.3958,
+        "demo_relaxed": {
+          "n": 30,
+          "wr": 0.5667,
+          "pf": 1.3123,
+          "exp_R": 0.3958,
+          "dd_pct_at_rung": 2.2,
+          "sr_per_trade": 0.0987
+        },
+        "live_strict": {
+          "n": 25,
+          "wr": 0.56,
+          "pf": 1.3361,
+          "exp_R": 0.4351,
+          "dd_pct_at_rung": 1.89,
+          "sr_per_trade": 0.1029
+        }
+      },
+      {
+        "candidate_id": "KN-tec-donchian-break-1-h4-all-trend-XAUUSD",
+        "base_exp_R": 0.3944,
+        "demo_relaxed": {
+          "n": 234,
+          "wr": 0.4103,
+          "pf": 1.6688,
+          "exp_R": 0.3944,
+          "dd_pct_at_rung": 3.35,
+          "sr_per_trade": 0.2201
+        },
+        "live_strict": {
+          "n": 155,
+          "wr": 0.3871,
+          "pf": 1.5902,
+          "exp_R": 0.361,
+          "dd_pct_at_rung": 2.81,
+          "sr_per_trade": 0.2004
+        }
+      },
+      {
+        "candidate_id": "KN-tec-donchian-break-2-h4-all-trend-XAUUSD",
+        "base_exp_R": 0.3944,
+        "demo_relaxed": {
+          "n": 234,
+          "wr": 0.4103,
+          "pf": 1.6688,
+          "exp_R": 0.3944,
+          "dd_pct_at_rung": 3.35,
+          "sr_per_trade": 0.2201
+        },
+        "live_strict": {
+          "n": 155,
+          "wr": 0.3871,
+          "pf": 1.5902,
+          "exp_R": 0.361,
+          "dd_pct_at_rung": 2.81,
+          "sr_per_trade": 0.2004
+        }
+      },
+      {
+        "candidate_id": "KN-ict-order-block-retest-1-m15-london-trend-GBPUSD",
+        "base_exp_R": 0.3866,
+        "demo_relaxed": {
+          "n": 69,
+          "wr": 0.3623,
+          "pf": 1.571,
+          "exp_R": 0.3866,
+          "dd_pct_at_rung": 1.31,
+          "sr_per_trade": 0.2012
+        },
+        "live_strict": {
+          "n": 64,
+          "wr": 0.3594,
+          "pf": 1.5521,
+          "exp_R": 0.3753,
+          "dd_pct_at_rung": 1.21,
+          "sr_per_trade": 0.1957
+        }
+      },
+      {
+        "candidate_id": "KN-ict-order-block-retest-2-m15-london-trend-GBPUSD",
+        "base_exp_R": 0.3866,
+        "demo_relaxed": {
+          "n": 69,
+          "wr": 0.3623,
+          "pf": 1.571,
+          "exp_R": 0.3866,
+          "dd_pct_at_rung": 1.31,
+          "sr_per_trade": 0.2012
+        },
+        "live_strict": {
+          "n": 64,
+          "wr": 0.3594,
+          "pf": 1.5521,
+          "exp_R": 0.3753,
+          "dd_pct_at_rung": 1.21,
+          "sr_per_trade": 0.1957
+        }
+      },
+      {
+        "candidate_id": "KN-tec-donchian-break-1-h4-all-trend-XAGUSD",
+        "base_exp_R": 0.378,
+        "demo_relaxed": {
+          "n": 168,
+          "wr": 0.3869,
+          "pf": 1.6385,
+          "exp_R": 0.378,
+          "dd_pct_at_rung": 4.98,
+          "sr_per_trade": 0.2108
+        },
+        "live_strict": {
+          "n": 126,
+          "wr": 0.3968,
+          "pf": 1.7561,
+          "exp_R": 0.4477,
+          "dd_pct_at_rung": 3.44,
+          "sr_per_trade": 0.2419
+        }
+      },
+      {
+        "candidate_id": "KN-tec-donchian-break-2-h4-all-trend-XAGUSD",
+        "base_exp_R": 0.378,
+        "demo_relaxed": {
+          "n": 168,
+          "wr": 0.3869,
+          "pf": 1.6385,
+          "exp_R": 0.378,
+          "dd_pct_at_rung": 4.98,
+          "sr_per_trade": 0.2108
+        },
+        "live_strict": {
+          "n": 126,
+          "wr": 0.3968,
+          "pf": 1.7561,
+          "exp_R": 0.4477,
+          "dd_pct_at_rung": 3.44,
+          "sr_per_trade": 0.2419
+        }
+      }
+    ],
+    "demo_relaxed_threshold": 0.45,
+    "live_strict_threshold": 0.65,
+    "note": "ungated metrics kept in ledger (score-not-kill)"
+  },
+  "elapsed_s": 341.2,
+  "bar": {
+    "wr": 0.55,
+    "pf": 1.5,
+    "dd_pct": 15.0,
+    "min_n": 30
+  }
+}
