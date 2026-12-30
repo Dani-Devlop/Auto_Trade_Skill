@@ -1,0 +1,24 @@
+{
+ "schema": "v70-universe-ledger-summary",
+ "utc": "2026-12-30T10:58:39Z",
+ "v68_entries_carried": 13866,
+ "v70_new_candidates_added": 14306,
+ "total_entries": 28172,
+ "counts_by_status": {
+  "REPAIRED": 99,
+  "REPAIRABLE": 13654,
+  "IRREPARABLE": 93,
+  "NEW": 14326,
+  "PARSE_ERR": 14306
+ },
+ "repair_promotions_applied": 46,
+ "irreparable_applied": 57,
+ "wf_gate_passers": [],
+ "grid_bar_passers_among_new": 0,
+ "rules": {
+  "R214": "additive, no delete",
+  "R242": "repair-first",
+  "R243": "broad universe; counts disclosed",
+  "live_pass": "stays 0 until full carried-bar chain + owner word"
+ }
+}
