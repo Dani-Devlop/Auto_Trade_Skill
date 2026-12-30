@@ -17,8 +17,18 @@
 # the placeholders in start_bridge.ini from /root/.env (600) BEFORE terminal
 # launch, at every boot. Fail-closed (missing .env => placeholders stay =>
 # login fails => watchdog/restart_drill + TG surface it; nothing fabricated).
+# v68 IA0 (R241 boot-order): bounded wait (<=120s) for the X socket AND slim.auth
+# before any wine launch — metatrader now starts at priority=30 right after
+# x11vnc, so it must gate itself on X readiness instead of relying on
+# autorestart retries against a not-yet-up display. Adopt path unchanged.
 cd /root/Metatrader
 export DISPLAY=:0 WINEPREFIX=/root/.wine XAUTHORITY=/var/run/slim.auth
+i=0
+while [ $i -lt 120 ]; do
+  [ -S /tmp/.X11-unix/X0 ] && [ -f /var/run/slim.auth ] && break
+  sleep 1
+  i=$((i + 1))
+done
 LOG=/root/Metatrader/logs/$(date +%Y%m%d).log
 if pgrep -f "terminal6[4].exe" >/dev/null 2>&1; then
     echo "[mt5-run] existing terminal64 adopted" >&2

@@ -71,8 +71,11 @@ def test_patch_values_enforce_r227():
     mod = _load("supervisord_boot_patch.py")
     assert mod.VALUES[("envstart", "autorestart")] == "false"
     assert mod.VALUES[("v62_watchdog", "autorestart")] == "true"
-    assert mod.VALUES[("slim", "startretries")] == "10"
-    assert mod.VALUES[("x11vnc", "startretries")] == "10"
+    # v68 IA0 CONTRACT UPGRADE (disclosed, R241): startretries RAISED 10 -> 20
+    # for the X/wine-coupled programs — stricter, not weaker; boot-order
+    # priorities are pinned in test_boot_order_v68.py.
+    assert mod.VALUES[("slim", "startretries")] == "20"
+    assert mod.VALUES[("x11vnc", "startretries")] == "20"
 
 
 def test_patch_backup_before_write_and_additive(tmp_path):

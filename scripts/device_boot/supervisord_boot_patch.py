@@ -9,6 +9,16 @@ Applies the R227/R229 durable boot-stability contract to /etc/supervisord.conf:
                         startsecs=120 startretries=10 stopasgroup=true   (v64 RA1, R229)
   [program:v62_watchdog] command=/usr/bin/python3 /root/v62_watchdog.py ; autorestart=true
 
+  v68 IA0 (R241 boot-order contract) ADDS, still additive-only:
+    [program:dbus]        priority=5
+    [program:slim]        priority=10   startretries raised 10 -> 20
+    [program:envstart]    priority=15   (oneshot, autorestart=false kept)
+    [program:x11vnc]      priority=20   startretries raised 10 -> 20
+    [program:metatrader]  priority=30   startretries raised 10 -> 20
+  Wrappers self-gate on readiness (x11vnc waits X <=120s; mt5-run.sh waits
+  X+slim.auth <=120s; envstart waits X <=60s only when the prefix is missing),
+  because supervisord priority orders SPAWN, not readiness.
+
 Rules:
   * ADDITIVE-ONLY semantics: existing keys of a managed program section are
     updated ONLY for the four managed keys per program (command/startretries/
@@ -37,28 +47,41 @@ import time
 
 CONF = pathlib.Path("/etc/supervisord.conf")
 WRAPPERS = {
-    "slim": ("/bin/sh /root/slim-safe.sh", {"command", "startretries", "startsecs"}),
-    "x11vnc": ("/bin/sh /root/x11vnc-session.sh", {"command", "startretries", "startsecs"}),
-    "envstart": ("/bin/sh /root/start_envstart.sh", {"command", "autorestart", "startsecs"}),
+    "dbus": ("/bin/sh /root/dbus-safe.sh", {"command", "priority"}),
+    "slim": ("/bin/sh /root/slim-safe.sh",
+             {"command", "startretries", "startsecs", "priority"}),
+    "x11vnc": ("/bin/sh /root/x11vnc-session.sh",
+               {"command", "startretries", "startsecs", "priority"}),
+    "envstart": ("/bin/sh /root/start_envstart.sh",
+                 {"command", "autorestart", "startsecs", "priority"}),
     # v64 RA1 (R229): metatrader joins the managed set — auto-restart with
     # backoff; startsecs=120 exceeds the wrapper's 85s chart-race retry window;
     # stopasgroup=true so a supervisor stop takes down the whole wine tree.
     "metatrader": ("/bin/sh /root/mt5-run.sh",
                    {"command", "autorestart", "startsecs", "startretries",
-                    "stopasgroup"}),
+                    "stopasgroup", "priority"}),
     "v62_watchdog": ("/usr/bin/python3 /root/v62_watchdog.py",
                      {"command", "autorestart", "startsecs"}),
 }
 VALUES = {
-    ("slim", "startretries"): "10",
+    # v68 IA0 boot-order (R241): dbus=5, slim(X)=10, envstart=15 (oneshot),
+    # x11vnc=20 (waits X), metatrader=30 (waits X+DISPLAY via mt5-run.sh gate).
+    ("dbus", "priority"): "5",
+    ("slim", "priority"): "10",
+    ("envstart", "priority"): "15",
+    ("x11vnc", "priority"): "20",
+    ("metatrader", "priority"): "30",
+    # v68 IA0: startretries RAISED 10 -> 20 (spec "startretries raised") for the
+    # three X/wine-coupled programs; watchdog/data programs keep their values.
+    ("slim", "startretries"): "20",
     ("slim", "startsecs"): "5",
-    ("x11vnc", "startretries"): "10",
+    ("x11vnc", "startretries"): "20",
     ("x11vnc", "startsecs"): "5",
     ("envstart", "autorestart"): "false",
     ("envstart", "startsecs"): "5",
     ("metatrader", "autorestart"): "true",
     ("metatrader", "startsecs"): "120",
-    ("metatrader", "startretries"): "10",
+    ("metatrader", "startretries"): "20",
     ("metatrader", "stopasgroup"): "true",
     ("v62_watchdog", "autorestart"): "true",
     ("v62_watchdog", "startsecs"): "10",
@@ -120,7 +143,7 @@ def patch_text(text: str, no_create: bool) -> tuple[str, list[str], list[str]]:
             if not m:
                 continue
             key = m.group(2)
-            if key == "command" and name in ("slim", "x11vnc", "envstart",
+            if key == "command" and name in ("dbus", "slim", "x11vnc", "envstart",
                                              "metatrader", "v62_watchdog"):
                 if m.group(3).strip() != want_cmd:
                     lines[j] = "%scommand=%s" % (m.group(1), want_cmd)
