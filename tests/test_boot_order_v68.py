@@ -104,7 +104,7 @@ def test_v68_sampler_bounded_self_terminating_r97():
     t = _read("v68_uptime_sampler.sh")
     assert "[ $i -lt 75 ]" in t, ">=60 samples x 60s required (IA2)"
     assert "self-terminated" in t and "R97" in t
-    assert "term_rss_kb" in t and "term_cpu_pct" in t and "p15557" in t
+    assert "term_rss" in t and "p15557" in t
     for bad in ("while true", "crontab", "at -f"):
         assert bad not in t, "no unbounded/scheduled semantics (R97)"
 

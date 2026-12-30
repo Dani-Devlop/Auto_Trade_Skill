@@ -1,0 +1,56 @@
+{
+  "schema": "v68-universe-ledger",
+  "generated_note": "R243 BROAD-UNIVERSE: full ledger, no premature delete",
+  "bar": {
+    "wr": 0.55,
+    "pf": 1.5,
+    "dd_pct": 15.0,
+    "min_n": 30
+  },
+  "counts_by_status": {
+    "REPAIRABLE": 13087,
+    "REPAIRED": 3,
+    "NEW": 20
+  },
+  "total_entries": 13110,
+  "sources": {
+    "v573_wa": 5460,
+    "battery_stage1_playbook": 2321,
+    "battery_stage2": 504,
+    "battery_ext1": 2321,
+    "battery_ext2": 2060,
+    "forward_v14": 398,
+    "v10_stage3": 38,
+    "curriculum": 20
+  },
+  "wa": {
+    "results": 5460,
+    "pass_non_thin_repaired": 3,
+    "pass_thin_repairable": 1,
+    "gate_pass_bh_failed": 2,
+    "bh_survivors": 4
+  },
+  "battery": {
+    "rows": 7206,
+    "distinct_cells": 7194
+  },
+  "forward": {
+    "rows": 265948,
+    "distinct_cells": 398
+  },
+  "stage3_candidates": 38,
+  "curriculum_rules": 20,
+  "playbook_aggregate": {
+    "enumerated_candidates": 409,
+    "executable": 211,
+    "non_executable_disclosed": 215,
+    "banner_discrepancy_disclosed": "409 vs 398 (md \u00a71)"
+  },
+  "skipped_malformed_lines": {
+    "cells_v14.jsonl": 1
+  },
+  "live_pass": 0,
+  "live_pass_note": "pass-set=0 forward-confirmed (R124 FIRST-CONFIRM); REPAIRED = historical ladder passed, demo-tier candidates",
+  "crypto_note": "crypto M1 stores absent in this sandbox clone; crypto cells kept REPAIRABLE with flags[data_missing_sandbox] (no delete)",
+  "cells_flagged_data_missing_sandbox": 6866
+}
