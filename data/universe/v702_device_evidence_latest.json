@@ -1,0 +1,30 @@
+{
+  "schema": "v702-device-evidence-latest",
+  "source": "DEVICE_DARK (banner reset, no session opened)",
+  "bridge_15557": {
+    "status": "UNREACHABLE_DEVICE_DARK"
+  },
+  "bridge_15558": {
+    "status": "UNREACHABLE_DEVICE_DARK"
+  },
+  "procs": {
+    "engine_loop": "UNVERIFIABLE_DARK",
+    "watcher": "UNVERIFIABLE_DARK",
+    "dispatcher": "UNVERIFIABLE_DARK",
+    "terminal": "UNVERIFIABLE_DARK",
+    "pusher": "UNVERIFIABLE_DARK"
+  },
+  "counters_demo": {
+    "fwd_demo": 0,
+    "note": "sandbox-side EXACT; device unreadable; never invented"
+  },
+  "engine_state": null,
+  "engine_emitted_total": null,
+  "watcher_state": {
+    "status": "UNVERIFIABLE_DARK",
+    "deadline_utc_was": "2026-12-31T02:28:39Z"
+  },
+  "buckets_live": null,
+  "buckets_harvested": null,
+  "ladder_counters": null
+}
