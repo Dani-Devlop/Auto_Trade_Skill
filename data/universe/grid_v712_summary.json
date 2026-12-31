@@ -1,9 +1,9 @@
 {
  "schema": "v73-mine2000-resume-summary",
- "utc": "2026-12-31T09:51:02Z",
+ "utc": "2026-12-31T09:55:58Z",
  "candidates_total": 2000,
- "unique_evaluated": 1988,
- "duplicates_removed": 287,
+ "unique_evaluated": 2000,
+ "duplicates_removed_total": 48,
  "bar_passers": 0,
  "bar": {
   "wr": 0.55,
@@ -11,5 +11,5 @@
   "dd_pct": 15.0,
   "min_n": 30
  },
- "note": "BUDGET_STOP resume-safe; two runner instances raced (disclosed); dedupe kept first occurrence per candidate_id (exact-duplicate rows only)"
+ "note": "final dedupe after both runner instances closed; series_missing remainder disclosed in runner log; zero-delete of science rows held (only exact-duplicate rows collapsed)"
 }
