@@ -1,0 +1,12 @@
+[2026-12-31T06:40:41Z] compile start
+[2026-12-31T06:40:43Z] compiling ATS_Bridge.mq5
+rc=0
+[2026-12-31T06:40:53Z] ATS_Bridge.mq5 result: Z:\root\Metatrader\MQL5\Include\Mql\Lang\Mql.mqh : information: including Z:\root\Metatrader\MQL5\Include\Mql\Lang\Error.mqh
+Result: 0 errors, 0 warnings, 1332 ms elapsed, cpu='X64 Regular'
+-rw-r--r--    1 root     root         51964 Dec 31 06:40 /root/Metatrader/MQL5/Experts/ATS_Bridge.ex5
+[2026-12-31T06:40:53Z] compiling ATS_BridgeV9OrderV2_dedup_attach.mq5
+rc=0
+[2026-12-31T06:41:04Z] ATS_BridgeV9OrderV2_dedup_attach.mq5 result: Z:\root\Metatrader\MQL5\Include\Mql\Lang\Mql.mqh : information: including Z:\root\Metatrader\MQL5\Include\Mql\Lang\Error.mqh
+Result: 0 errors, 0 warnings, 1711 ms elapsed, cpu='X64 Regular'
+-rw-r--r--    1 root     root         71440 Dec 31 06:41 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2_dedup_attach.ex5
+[2026-12-31T06:41:04Z] compile sequence done

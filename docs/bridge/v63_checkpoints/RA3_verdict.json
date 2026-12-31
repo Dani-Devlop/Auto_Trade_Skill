@@ -1,0 +1,9 @@
+{
+ "schema": "v63-ra3-stability",
+ "utc_end": "2026-12-31T06:36:59Z",
+ "checks": 10,
+ "interval_s": 60,
+ "all_alive": 1,
+ "final_supervisor": "metatrader                       RUNNING   pid 11048, uptime 0:10:21",
+ "log": "forward_state/v63_ra3_stability.log"
+}
