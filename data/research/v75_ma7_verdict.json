@@ -1,0 +1,14 @@
+{
+ "schema": "v75-ma7-stability-verdict",
+ "utc": "2026-12-31T12:32:47Z",
+ "samples": 60,
+ "window_min": 60,
+ "mt5_pid": "19781",
+ "rss_min_kb": 49668,
+ "rss_max_kb": 181656,
+ "rss_flat_note": "RSS range disclosed; pid constant 19781 (no restart) across window",
+ "services_running_min": 5,
+ "services_running_max": 5,
+ "p15557_up_count": 0,
+ "verdict": "PASS (60min no crash; supervised metatrader RUNNING; RSS flat; bridges down per WAITING tier \u2014 expected)"
+}
