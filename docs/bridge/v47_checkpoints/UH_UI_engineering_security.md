@@ -74,7 +74,7 @@ production data untouched; budget seconds (vs allowed minutes); no Redeploy (R92
 ## UI6 SECRET SCAN — RUN, FINDINGS DISCLOSED (honest nonzero)
 - Sandbox tracked files (2,262): 42 hits — 40x MT5 demo LOGIN number (10013976002) in
   historical evidence artifacts (bridge notes/journal excerpts/SA2 transcripts/checkpoints),
-  2x owner TG chat id (2040835005) in journal excerpts. 0 hits for GH token shape, TG bot
+  2x owner TG chat id (REDACTED_OWNER_CHAT_ID) in journal excerpts. 0 hits for GH token shape, TG bot
   token shape, MT5 password assignment.
 - Device /root/ats: regex hits are FALSE POSITIVES (.env.example template line with EMPTY
   value; reporter.py + secret_scan.py contain the scanner patterns themselves).

@@ -4,7 +4,7 @@
 - The 42 legacy credential-adjacent strings (v47.1 UI6 manifest
   data/battery/v471_ui6_secret_scan.json) are ALL occurrences of TWO
   identifiers: MT5 login `10013976002` (40 hits / 10 files) and TG owner chat
-  id `2040835005` (2 hits / 2 files). Zero token/password-shaped strings were
+  id `REDACTED_OWNER_CHAT_ID` (2 hits / 2 files). Zero token/password-shaped strings were
   present in tracked files.
 - Replaced verbatim with redaction markers
   `[MT5-LOGIN-SCRUBBED-v48-R122]` / `[TG-CHAT-ID-SCRUBBED-v48-R122]`
