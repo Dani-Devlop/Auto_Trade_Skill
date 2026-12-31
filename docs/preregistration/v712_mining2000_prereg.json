@@ -1,0 +1,19 @@
+{
+ "schema": "v712-mining2000-prereg",
+ "utc_author": "2026-12-31T00:1xZ",
+ "mission": "v71.2 QD2 knowledge-mining continuation: +2000 candidates from the 122-template library",
+ "source_library": "data/knowledge/knowledge_library_v70.json (122 executable templates)",
+ "exclusion_rule": "candidate_id not present in knowledge_candidates_v70.jsonl (14,306) nor knowledge_candidates_v68.jsonl (828); zero delete",
+ "generation": "full cross product of template param_grid x tf_grid x session_grid x regime_grid x symbol-universe; seed=712 shuffle then stable candidate_id sort; first 2000",
+ "n_target": 2000,
+ "seed": 712,
+ "bar_gate": {
+  "wr": 0.55,
+  "pf": 1.5,
+  "dd_pct": 15.0,
+  "min_n": 30
+ },
+ "promotion": "bar-passers enqueued to registry queue; family-level claims gated by BH-FDR across this batch; PBO/SPA re-run on promotes (QE3) honest",
+ "costs": "COST-FLOOR included (engine-exact)",
+ "no_lookahead": "evaluator engine-exact (v32 run_rows), completed bars only (R220)"
+}
