@@ -448,3 +448,15 @@ not tradeability. Promotion path requirements: dedup by (symbol, primitive,
 effective-rule), cost-floor at execution granularity (R252), n>=30 test trades
 per fold, pre-registered staging. Disposition: SCIENCE-PASS ONLY; registry v2
 (93 cells) UNCHANGED (R214); no live claim (rc=7 LOCKED).
+
+
+## v75 MK/ML delta (2026-12-31, verbatim)
+
+- MK0 trade log: no demo/paper trades this cycle (15557/15558 DOWN; dispatcher G1-G9 armed; no valid signal) -> verbatim 'signal pending, order not placed' per-minute decisions only.
+- MK1/MK2 analysis: NOT COMPUTABLE at n=0 (honest zero; milestone 60-70% not evaluable).
+- MK3 retire rule (expectancy<0 @50): DORMANT (no retired candidates; n=0).
+- MK4 scale proposal @100: NOT TRIGGERED (n=0 << 100). PROPOSE only via owner SCALE_UP_ACK after criteria met.
+- MK5 slippage/latency calibration: no fills -> no calibration delta (cost model carried; G7 price-space floor enforced).
+- MK6 TF/SL/TP tuning: WALK-FORWARD-GATED ONLY (od0 carried; no re-tune without prereg+WF pass).
+- ML0-ML3 post-mortem: zero losses -> anatomy queue empty verbatim; failure atlas unchanged.
+- Zero-delete held; additive only (R214).
