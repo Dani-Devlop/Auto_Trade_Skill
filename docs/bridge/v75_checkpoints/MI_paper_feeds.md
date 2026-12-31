@@ -5,3 +5,4 @@
 - MI3: counters labeled PAPER-FEEDS (ladder_counters.json v701 schema; fwd_demo separate; 8,125,655 replays NEVER summed)
 - MI5: per-fill log = decisions.jsonl ORDER_PLACED lines (bridge-gated; currently no PONG -> no orders possible, disclosed)
 - MI9: bounded 24h watcher armed (nohup+poll+15min bucket checkpoints; R97 self-terminating)
+- DEDUP CORRECTION ($ts): tail-based kill dropped the wrong pids (scanner-self exclusion misapplied) -> 2 instances transiently; bracket-trick kill (ps|grep [s]cripts) applied; single instance each verified: engine=1 watcher=1; engine_state.json parsed OK
