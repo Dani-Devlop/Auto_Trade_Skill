@@ -1,0 +1,211 @@
+{
+ "schema": "v75-mg",
+ "utc": "2026-12-31T11:31:17Z",
+ "od0_carried": {
+  "cells_evaluated": 140,
+  "gate_passers": 28,
+  "cscv_pbo": 0.0,
+  "pbo_ruling": "below 0.5 \u2014 WF selection informative",
+  "prereg_sha16": "01c3fc71e2f10c6e"
+ },
+ "reconstructed": {
+  "cells": 28,
+  "fails": []
+ },
+ "spa": {
+  "schema": "v75-mg6-spa",
+  "seed": 20261231,
+  "cells": 28,
+  "bootstraps": 500,
+  "results": {
+   "benchmark_normal_mean0": {
+    "model_excess_mean_t": 2.9953156708862716,
+    "bootstrap_max_p": 0.486,
+    "note": "disclosed simplification of Hansen SPA: cell-level stationary bootstrap; benchmarks mean-matched synthetic; NOT a substitute for price-path SPA",
+    "SPA_reject_10pct": false
+   },
+   "benchmark_iid_pm1": {
+    "model_excess_mean_t": 2.9276115000451948,
+    "bootstrap_max_p": 0.496,
+    "note": "disclosed simplification of Hansen SPA: cell-level stationary bootstrap; benchmarks mean-matched synthetic; NOT a substitute for price-path SPA",
+    "SPA_reject_10pct": false
+   }
+  },
+  "honest_note": "SPA computed on held-out pooled R per od0; approximate; disclosed"
+ },
+ "bh_fdr": {
+  "n_tested": 140,
+  "q_le_0.05": 89,
+  "note": "BH recompute on carried od0 p_t across all evaluated cells (alpha 0.05)"
+ },
+ "rank_by_exp_R": [
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-EURJPY",
+   "n": 51,
+   "sharpe_pt": 5.1952430567720125,
+   "exp_R": 2.894861984540824
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-EURJPY",
+   "n": 51,
+   "sharpe_pt": 5.1952430567720125,
+   "exp_R": 2.894861984540824
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-EURJPY",
+   "n": 51,
+   "sharpe_pt": 5.1952430567720125,
+   "exp_R": 2.894861984540824
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-EURJPY",
+   "n": 51,
+   "sharpe_pt": 5.1952430567720125,
+   "exp_R": 2.894861984540824
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-AUDJPY",
+   "n": 78,
+   "sharpe_pt": 3.6550474495887695,
+   "exp_R": 2.8129870879200163
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-AUDJPY",
+   "n": 78,
+   "sharpe_pt": 3.6550474495887695,
+   "exp_R": 2.8129870879200163
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-AUDJPY",
+   "n": 78,
+   "sharpe_pt": 3.6550474495887695,
+   "exp_R": 2.8129870879200163
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-AUDJPY",
+   "n": 78,
+   "sharpe_pt": 3.6550474495887695,
+   "exp_R": 2.8129870879200163
+  },
+  {
+   "candidate_id": "KN70-tec-breakout-volmoreira-2-d1-all-all-XAUUSD",
+   "n": 35,
+   "sharpe_pt": 2.7942555094974204,
+   "exp_R": 2.695916777908479
+  },
+  {
+   "candidate_id": "KN70-tec-breakout-volmoreira-2-d1-asia-all-XAUUSD",
+   "n": 35,
+   "sharpe_pt": 2.7942555094974204,
+   "exp_R": 2.695916777908479
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-1-d1-all-all-XAUUSD",
+   "n": 35,
+   "sharpe_pt": 2.7942555094974204,
+   "exp_R": 2.695916777908479
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-1-d1-asia-all-XAUUSD",
+   "n": 35,
+   "sharpe_pt": 2.7942555094974204,
+   "exp_R": 2.695916777908479
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-2-d1-all-all-XAUUSD",
+   "n": 35,
+   "sharpe_pt": 2.7942555094974204,
+   "exp_R": 2.695916777908479
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-2-d1-asia-all-XAUUSD",
+   "n": 35,
+   "sharpe_pt": 2.7942555094974204,
+   "exp_R": 2.695916777908479
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-XAUUSD",
+   "n": 107,
+   "sharpe_pt": 2.55054762658242,
+   "exp_R": 2.6898511087816863
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-XAUUSD",
+   "n": 107,
+   "sharpe_pt": 2.55054762658242,
+   "exp_R": 2.6898511087816863
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-XAUUSD",
+   "n": 107,
+   "sharpe_pt": 2.55054762658242,
+   "exp_R": 2.6898511087816863
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-XAUUSD",
+   "n": 107,
+   "sharpe_pt": 2.55054762658242,
+   "exp_R": 2.6898511087816863
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-USDJPY",
+   "n": 51,
+   "sharpe_pt": 2.7499989375287295,
+   "exp_R": 2.616902507070845
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-USDJPY",
+   "n": 51,
+   "sharpe_pt": 2.7499989375287295,
+   "exp_R": 2.616902507070845
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-USDJPY",
+   "n": 51,
+   "sharpe_pt": 2.7499989375287295,
+   "exp_R": 2.616902507070845
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-USDJPY",
+   "n": 51,
+   "sharpe_pt": 2.7499989375287295,
+   "exp_R": 2.616902507070845
+  },
+  {
+   "candidate_id": "KN70-pa-nr-breakout-1-m15-asia-all-NZDUSD",
+   "n": 16,
+   "sharpe_pt": 1.0733940371878519,
+   "exp_R": 1.693231973788285
+  },
+  {
+   "candidate_id": "KN70-pa-nr-harris-2-m15-asia-all-NZDUSD",
+   "n": 16,
+   "sharpe_pt": 1.0733940371878519,
+   "exp_R": 1.693231973788285
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-AUDUSD",
+   "n": 78,
+   "sharpe_pt": 1.7551456166370962,
+   "exp_R": 1.0459628080243863
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-AUDUSD",
+   "n": 78,
+   "sharpe_pt": 1.7551456166370962,
+   "exp_R": 1.0459628080243863
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-AUDUSD",
+   "n": 78,
+   "sharpe_pt": 1.7551456166370962,
+   "exp_R": 1.0459628080243863
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-AUDUSD",
+   "n": 78,
+   "sharpe_pt": 1.7551456166370962,
+   "exp_R": 1.0459628080243863
+  }
+ ]
+}

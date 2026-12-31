@@ -1,0 +1,11 @@
+{
+ "mission": "v75 MH entry-quality scorer refinement",
+ "layer": "confluence bonus on carried v68 scorer; base weights UNCHANGED",
+ "weights": {"W_ICT": 0.10, "W_PA": 0.05},
+ "ict_components": ["OB proximity (0.5-1.0 ATR)", "FVG aligned flag x0.5", "sweep-reclaim flag x0.5"],
+ "pa_components": ["inside-bar", "narrow-range contraction", "tail-alignment"],
+ "thresholds": {"LIVE_STRICT": 0.65, "DEMO_RELAXED": 0.45, "policy": "unchanged; stricter-only"},
+ "status": "HEURISTIC-DISCLOSED (not validated-claim; forward-only advisory)",
+ "no_lookahead": "completed bars only (R220)",
+ "prereg_first": true
+}

@@ -1,0 +1,459 @@
+{
+ "schema": "v75-mh-scores",
+ "utc": "2026-12-31T11:33:40Z",
+ "thresholds": {
+  "demo": 0.45,
+  "live": 0.65
+ },
+ "advisory_only": true,
+ "scores": [
+  {
+   "candidate_id": "KN70-tec-breakout-volmoreira-2-d1-all-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-breakout-volmoreira-2-d1-asia-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-1-d1-all-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-1-d1-asia-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-2-d1-all-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-2-d1-asia-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-XAUUSD",
+   "side": 1,
+   "eq_base": 0.7641,
+   "eq_v75": 0.6953,
+   "demo_gate_045": true,
+   "live_gate_065": true
+  },
+  {
+   "candidate_id": "KN70-tec-breakout-volmoreira-2-d1-all-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-breakout-volmoreira-2-d1-asia-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-1-d1-all-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-1-d1-asia-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-2-d1-all-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-donchian-break-2-d1-asia-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-XAUUSD",
+   "side": -1,
+   "eq_base": 0.6441,
+   "eq_v75": 0.5808,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-AUDJPY",
+   "side": 1,
+   "eq_base": 0.6136,
+   "eq_v75": 0.5549,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-AUDJPY",
+   "side": 1,
+   "eq_base": 0.6136,
+   "eq_v75": 0.5549,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-AUDJPY",
+   "side": 1,
+   "eq_base": 0.6136,
+   "eq_v75": 0.5549,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-AUDJPY",
+   "side": 1,
+   "eq_base": 0.6136,
+   "eq_v75": 0.5549,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-EURJPY",
+   "side": 1,
+   "eq_base": 0.6135,
+   "eq_v75": 0.5548,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-EURJPY",
+   "side": 1,
+   "eq_base": 0.6135,
+   "eq_v75": 0.5548,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-EURJPY",
+   "side": 1,
+   "eq_base": 0.6135,
+   "eq_v75": 0.5548,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-EURJPY",
+   "side": 1,
+   "eq_base": 0.6135,
+   "eq_v75": 0.5548,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-AUDUSD",
+   "side": 1,
+   "eq_base": 0.5719,
+   "eq_v75": 0.5194,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-AUDUSD",
+   "side": 1,
+   "eq_base": 0.5719,
+   "eq_v75": 0.5194,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-AUDUSD",
+   "side": 1,
+   "eq_base": 0.5719,
+   "eq_v75": 0.5194,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-AUDUSD",
+   "side": 1,
+   "eq_base": 0.5719,
+   "eq_v75": 0.5194,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-pa-nr-breakout-1-m15-asia-all-NZDUSD",
+   "side": -1,
+   "eq_base": 0.5726,
+   "eq_v75": 0.4867,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-pa-nr-harris-2-m15-asia-all-NZDUSD",
+   "side": -1,
+   "eq_base": 0.5726,
+   "eq_v75": 0.4867,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-USDJPY",
+   "side": 1,
+   "eq_base": 0.4975,
+   "eq_v75": 0.4562,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-USDJPY",
+   "side": 1,
+   "eq_base": 0.4975,
+   "eq_v75": 0.4562,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-USDJPY",
+   "side": 1,
+   "eq_base": 0.4975,
+   "eq_v75": 0.4562,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-USDJPY",
+   "side": 1,
+   "eq_base": 0.4975,
+   "eq_v75": 0.4562,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-AUDJPY",
+   "side": -1,
+   "eq_base": 0.4936,
+   "eq_v75": 0.4529,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-AUDJPY",
+   "side": -1,
+   "eq_base": 0.4936,
+   "eq_v75": 0.4529,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-AUDJPY",
+   "side": -1,
+   "eq_base": 0.4936,
+   "eq_v75": 0.4529,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-AUDJPY",
+   "side": -1,
+   "eq_base": 0.4936,
+   "eq_v75": 0.4529,
+   "demo_gate_045": true,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-EURJPY",
+   "side": -1,
+   "eq_base": 0.4935,
+   "eq_v75": 0.4195,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-EURJPY",
+   "side": -1,
+   "eq_base": 0.4935,
+   "eq_v75": 0.4195,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-EURJPY",
+   "side": -1,
+   "eq_base": 0.4935,
+   "eq_v75": 0.4195,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-EURJPY",
+   "side": -1,
+   "eq_base": 0.4935,
+   "eq_v75": 0.4195,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-pa-nr-breakout-1-m15-asia-all-NZDUSD",
+   "side": 1,
+   "eq_base": 0.4526,
+   "eq_v75": 0.4181,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-pa-nr-harris-2-m15-asia-all-NZDUSD",
+   "side": 1,
+   "eq_base": 0.4526,
+   "eq_v75": 0.4181,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-AUDUSD",
+   "side": -1,
+   "eq_base": 0.4519,
+   "eq_v75": 0.3841,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-AUDUSD",
+   "side": -1,
+   "eq_base": 0.4519,
+   "eq_v75": 0.3841,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-AUDUSD",
+   "side": -1,
+   "eq_base": 0.4519,
+   "eq_v75": 0.3841,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-AUDUSD",
+   "side": -1,
+   "eq_base": 0.4519,
+   "eq_v75": 0.3841,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-all-all-USDJPY",
+   "side": -1,
+   "eq_base": 0.3775,
+   "eq_v75": 0.3667,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-gao-d-d1-asia-all-USDJPY",
+   "side": -1,
+   "eq_base": 0.3775,
+   "eq_v75": 0.3667,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-all-all-USDJPY",
+   "side": -1,
+   "eq_base": 0.3775,
+   "eq_v75": 0.3667,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  },
+  {
+   "candidate_id": "KN70-tec-seasonal-menkhoff-d-d1-asia-all-USDJPY",
+   "side": -1,
+   "eq_base": 0.3775,
+   "eq_v75": 0.3667,
+   "demo_gate_045": false,
+   "live_gate_065": false
+  }
+ ]
+}
