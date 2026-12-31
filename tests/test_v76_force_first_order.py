@@ -7,6 +7,7 @@ import os, importlib.util, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAND = [
+    os.path.join(os.path.dirname(HERE), "scripts", "v76_force_harness.py"),
     os.path.join(os.path.dirname(HERE), "v76_force_harness.py"),
     "/root/ats/scripts/v76_force_harness.py",
     "/root/scripts_v76/v76_force_harness.py",
