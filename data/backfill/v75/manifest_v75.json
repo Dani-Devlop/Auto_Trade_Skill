@@ -1,0 +1,310 @@
+{
+ "ts_utc": "2026-12-31T11:13:29Z",
+ "binance": {
+  "endpoint": "https://api.binance.com/api/v3/klines",
+  "tf": "M15",
+  "days": 30,
+  "completed": [
+   {
+    "symbol": "BTCUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ETHUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "BNBUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "SOLUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "XRPUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ADAUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "DOGEUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "AVAXUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "LINKUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "DOTUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "MATICUSDT",
+    "bars": 0,
+    "first_ms": null,
+    "last_ms": null
+   },
+   {
+    "symbol": "NEARUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "LTCUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ATOMUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "APTUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ARBUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "OPUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "FILUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "INJUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "SUIUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "SEIUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "TIAUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "RNDRUSDT",
+    "bars": 0,
+    "first_ms": null,
+    "last_ms": null
+   },
+   {
+    "symbol": "FTMUSDT",
+    "bars": 0,
+    "first_ms": null,
+    "last_ms": null
+   },
+   {
+    "symbol": "ALGOUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "VETUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ICPUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "HBARUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "EOSUSDT",
+    "bars": 0,
+    "first_ms": null,
+    "last_ms": null
+   },
+   {
+    "symbol": "AAVEUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "UNIUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ETCUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "BCHUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "XLMUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "TRXUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "GRTUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "LDOUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "CRVUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "SANDUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "MANAUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "AXSUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "GALAUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "CHZUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ENJUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "1INCHUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "ZILUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "KAVAUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   },
+   {
+    "symbol": "CAKEUSDT",
+    "bars": 2880,
+    "first_ms": 1796123700000,
+    "last_ms": 1798715699999
+   }
+  ],
+  "failed": [
+   {
+    "symbol": "DONUSDT",
+    "error": "HTTPError"
+   }
+  ]
+ },
+ "histdata": {
+  "source": "www.histdata.com",
+  "status": "INDEX_REACHABLE_BUT_FORM_DOWNLOAD_NOT_AUTOMATED_BOUNDED"
+ },
+ "warmup_only": true,
+ "never_summed_with_forward_counters": true
+}
