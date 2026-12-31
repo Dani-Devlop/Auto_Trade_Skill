@@ -17,3 +17,5 @@
 - MT5 TIER = WAITING verbatim (login BLOCKED_CONFIG_IGNORED + EA attach BLOCKED_CHR_INJECTION_IGNORED); paper tier UNAFFECTED (R274)
 - bridges 15557/15558 DOWN verbatim; MA6 restart drill PARTIAL: X alive (MB6 screenshot proof) + MT5 supervised RUNNING across 3 restarts + bridges-down disclosed (EA auto-attach unachievable without owner)
 - OWNER ASK queued (TG): single owner login via VNC (turntable.proxy.rlwy.net:28066) + manual EA attach would unlock DATA+ORDER bridges; zero owner actions REQUIRED by this cycle (owner may rest)
+# MC10 hygiene post-attempts — 20261231T111323Z
+- value-based hits after login attempts + ini rebuilds: 95 (tracked tree)
