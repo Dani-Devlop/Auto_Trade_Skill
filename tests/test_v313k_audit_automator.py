@@ -65,9 +65,10 @@ def test_record_chain_grows_and_verifies(tmp_ledger):
 
 
 def test_head_sha_reads_git():
-    # integration: real repo HEAD (12-hex short sha)
+    # integration: real repo HEAD (short sha; git auto-scales core.abbrev with
+    # repo size - 7 chars historically, 8+ now - contract is hex, >=7, <=40)
     sha = auto.head_sha()
-    assert len(sha) == 7 and all(c in "0123456789abcdef" for c in sha)
+    assert 7 <= len(sha) <= 40 and all(c in "0123456789abcdef" for c in sha)
 
 
 def test_scrub_check_clean_text_passes():
