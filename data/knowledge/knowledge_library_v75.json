@@ -1,0 +1,2411 @@
+{
+ "schema": "v75-knowledge-library-expansion",
+ "utc": "2026-12-31T11:22:59Z",
+ "base_library": "data/knowledge/knowledge_library_v70.json (122 templates, untouched; base 41 v68 untouched)",
+ "sources": {
+  "book_anchors_committed": 42,
+  "book_anchor_ids_parsed_by_regex": 30,
+  "parse_coverage_note": "42 anchors are the committed evidence (Learned4BookBeforeBackTest.md header + \u00a71); the header regex parsed 30 machine-readable ids \u2014 the count difference is a PARSING fact, not a data loss",
+  "curriculum_cards": 20,
+  "agent_derived": 22,
+  "total_knowledge_sources": 84,
+  "directive_count_disclosure": "directive says 45 books/papers; committed evidence is 42 anchors \u2014 recorded verbatim, unreconciled (owner may reconcile)"
+ },
+ "style_coverage": [
+  "ict",
+  "pa",
+  "sess",
+  "tec",
+  "vol",
+  "wyckoff"
+ ],
+ "template_count": 204,
+ "templates_new_vs_v75": [
+  {
+   "template_id": "v75mf-tec-ma-cross-1",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "ma_cross",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (ma_cross x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-ma-cross-2",
+   "style": "tec",
+   "anchor": "elder_new_trading",
+   "primitive": "ma_cross",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (ma_cross x elder_new_trading)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-pullback-ma-3",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "pullback_ma",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (pullback_ma x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-pullback-ma-4",
+   "style": "tec",
+   "anchor": "elder_new_trading",
+   "primitive": "pullback_ma",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (pullback_ma x elder_new_trading)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-rsi-extreme-5",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "rsi_extreme",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (rsi_extreme x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-rsi-extreme-6",
+   "style": "tec",
+   "anchor": "elder_new_trading",
+   "primitive": "rsi_extreme",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (rsi_extreme x elder_new_trading)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-osc-fade-7",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "osc_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (osc_fade x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-double-bb-8",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "double_bb",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (double_bb x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-filter-rule-9",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "filter_rule",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (filter_rule x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-atr-trail-trend-10",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "atr_trail_trend",
+   "param_grid": [
+    {
+     "k": 2.5
+    },
+    {
+     "k": 3.5
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (atr_trail_trend x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-kama-er-11",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "kama_er",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (kama_er x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-ewmac-set-12",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "ewmac_set",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (ewmac_set x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-stoch-cross-trend-13",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "stoch_cross_trend",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (stoch_cross_trend x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-divergence-14",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "divergence",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (divergence x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-donchian-adapt-15",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "donchian_adapt",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (donchian_adapt x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-nhnl-bounce-16",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "nhnl_bounce",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (nhnl_bounce x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-ma-gap-test-17",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "ma_gap_test",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (ma_gap_test x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-kalman-pairs-18",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "kalman_pairs",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (kalman_pairs x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-range-fade-19",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "range_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (range_fade x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-double-extreme-20",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "double_extreme",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (double_extreme x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-sr-test-hold-21",
+   "style": "tec",
+   "anchor": "murphy (card MURPHY-ADX25)",
+   "primitive": "sr_test_hold",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF0 indicator family expansion (sr_test_hold x murphy (card MURPHY-ADX25))",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-ict-ob-retest-card",
+   "style": "ict",
+   "anchor": "ICT (card ICT-OB-RETEST)",
+   "primitive": "ob_retest",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "order-block retest framing",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-ict-ob-retest-m15",
+   "style": "ict",
+   "anchor": "ict2022_playlist (inbox manifest)",
+   "primitive": "ob_retest",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "OB retest intraday",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-ict-fvg-retrace-m15",
+   "style": "ict",
+   "anchor": "ICT (card ICT-FVG-RETRACE)",
+   "primitive": "fvg_retrace",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "FVG retrace intraday",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-ict-fvg-h1",
+   "style": "ict",
+   "anchor": "ICT (card ICT-FVG-RETRACE)",
+   "primitive": "fvg_retrace",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "FVG retest swing",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-ict-bos-continuation-m5",
+   "style": "ict",
+   "anchor": "ict2022_playlist (inbox manifest)",
+   "primitive": "breakout_pullback",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "BOS continuation LTF",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-ict-choch-failure",
+   "style": "ict",
+   "anchor": "ICT (card ICT-SWEEP-RECLAIM)",
+   "primitive": "failure_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "CHoCH failure fade (sweep-reclaim lens)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-ict-mitigation-second",
+   "style": "ict",
+   "anchor": "ict2022_playlist (inbox manifest)",
+   "primitive": "second_entry",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "mitigation-block second entry",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-belt-hold-1",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "belt_hold",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (belt_hold x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-belt-hold-2",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "belt_hold",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (belt_hold x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-inside-bar-break-3",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "inside_bar_break",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (inside_bar_break x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-inside-bar-break-4",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "inside_bar_break",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (inside_bar_break x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-nr-breakout-5",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "nr_breakout",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (nr_breakout x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-nr-breakout-6",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "nr_breakout",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (nr_breakout x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-shadow-tail-7",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "shadow_tail",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (shadow_tail x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-shadow-tail-8",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "shadow_tail",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (shadow_tail x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-spike-channel-9",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "spike_channel",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (spike_channel x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-spike-channel-10",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "spike_channel",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (spike_channel x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-perfect-order-11",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "perfect_order",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (perfect_order x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-perfect-order-12",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "perfect_order",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (perfect_order x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-open-drive-13",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "open_drive",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (open_drive x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-open-drive-14",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "open_drive",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (open_drive x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-gap-go-15",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "gap_go",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (gap_go x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-gap-go-16",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "gap_go",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (gap_go x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-second-entry-17",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "second_entry",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (second_entry x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-second-entry-18",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "second_entry",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (second_entry x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-failure-fade-19",
+   "style": "pa",
+   "anchor": "naked_forex",
+   "primitive": "failure_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (failure_fade x naked_forex)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-pa-failure-fade-20",
+   "style": "pa",
+   "anchor": "brooks_reversals",
+   "primitive": "failure_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "v75 MF2 price-action family (failure_fade x brooks_reversals)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-wy-spring-failure",
+   "style": "wyckoff",
+   "anchor": "wyckoff_sitr",
+   "primitive": "failure_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "spring framing (failure fade)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-wy-upthrust-climax",
+   "style": "wyckoff",
+   "anchor": "wyckoff_sitr",
+   "primitive": "climax_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "upthrust-after-distribution (climax fade)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-wy-sos-balance-break",
+   "style": "wyckoff",
+   "anchor": "wyckoff_sitr",
+   "primitive": "profile_balance_break",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "sign-of-strength balance break",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-wy-sow-extreme-fade",
+   "style": "wyckoff",
+   "anchor": "wyckoff_sitr",
+   "primitive": "profile_extreme_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "sign-of-weakness extreme fade",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-wy-effort-result-div",
+   "style": "wyckoff",
+   "anchor": "wyckoff_sitr",
+   "primitive": "divergence",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "effort-vs-result (vol/price divergence lens)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-vol-poc-balance",
+   "style": "vol",
+   "anchor": "dalton_mip",
+   "primitive": "profile_balance_break",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "POC balance-break (market profile)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-vol-vah-fade",
+   "style": "vol",
+   "anchor": "dalton_mip",
+   "primitive": "profile_extreme_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "VAH/VAL extreme fade",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-vol-climax-vpa",
+   "style": "vol",
+   "anchor": "coulling_vpa",
+   "primitive": "climax_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "VPA climax volume fade",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-vol-dryup-squeeze",
+   "style": "vol",
+   "anchor": "volman_fpas",
+   "primitive": "squeeze_break",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "volume dry-up squeeze break",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-vol-spike-impulse",
+   "style": "vol",
+   "anchor": "volman_upa",
+   "primitive": "impulse_pullback",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "volume-spike impulse pullback",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-vol-round-number",
+   "style": "vol",
+   "anchor": "dalton_mom",
+   "primitive": "round_number",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "round-number profile magnet",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-sess-month-seasonal",
+   "style": "sess",
+   "anchor": "kaufman_systems",
+   "primitive": "seasonal_month",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "h4",
+    "h1"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "month-of-year seasonality (d1-lens on h4 series)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-sess-orb-30m",
+   "style": "sess",
+   "anchor": "ORB (card ORB-S-30M)",
+   "primitive": "orb_session",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "opening-range breakout 30m card",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-sess-session-momentum",
+   "style": "sess",
+   "anchor": "laidi_cti",
+   "primitive": "session_momentum",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "session momentum (CTI lens)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-sess-overnight-split",
+   "style": "sess",
+   "anchor": "harris_te",
+   "primitive": "overnight_split",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "overnight-vs-day split (TE evidence lens)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-sess-asia-range-fade",
+   "style": "sess",
+   "anchor": "laidi_cti",
+   "primitive": "range_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m5",
+    "m15",
+    "m30",
+    "h1",
+    "h4"
+   ],
+   "session_grid": [
+    "all",
+    "overlap",
+    "asia"
+   ],
+   "regime_grid": [
+    "trend",
+    "range",
+    "all"
+   ],
+   "note": "Asia-session range fade",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-ma-cross-top1",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "ma_cross",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-pullback-ma-top2",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "pullback_ma",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-rsi-extreme-top3",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "rsi_extreme",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-osc-fade-top4",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "osc_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-double-bb-top5",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "double_bb",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-filter-rule-top6",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "filter_rule",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-atr-trail-trend-top7",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "atr_trail_trend",
+   "param_grid": [
+    {
+     "k": 2.5
+    },
+    {
+     "k": 3.5
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-kama-er-top8",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "kama_er",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-ewmac-set-top9",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "ewmac_set",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-stoch-cross-trend-top10",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "stoch_cross_trend",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-divergence-top11",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "divergence",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-donchian-adapt-top12",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "donchian_adapt",
+   "param_grid": [
+    {
+     "p": 1
+    },
+    {
+     "p": 2
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-nhnl-bounce-top13",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "nhnl_bounce",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-ma-gap-test-top14",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "ma_gap_test",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-kalman-pairs-top15",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "kalman_pairs",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-range-fade-top16",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "range_fade",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-double-extreme-top17",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "double_extreme",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  },
+  {
+   "template_id": "v75mf-tec-sr-test-hold-top18",
+   "style": "tec",
+   "anchor": "aronson_ebta",
+   "primitive": "sr_test_hold",
+   "param_grid": [
+    {
+     "p": 1
+    }
+   ],
+   "tf_grid": [
+    "m30",
+    "h4"
+   ],
+   "session_grid": [
+    "all"
+   ],
+   "regime_grid": [
+    "all"
+   ],
+   "note": "v75 MF0 top-up framing (EBTA skepticism)",
+   "crypto": false
+  }
+ ],
+ "executable_note": "executable=true only because every primitive exists in p2b_primitives (54 primitives); params restricted to previously-used discrete variants and continuous k extensions; NO new engine code (R214 additive)"
+}
