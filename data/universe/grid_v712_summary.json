@@ -1,0 +1,15 @@
+{
+ "schema": "v73-mine2000-resume-summary",
+ "utc": "2026-12-31T09:51:02Z",
+ "candidates_total": 2000,
+ "unique_evaluated": 1988,
+ "duplicates_removed": 287,
+ "bar_passers": 0,
+ "bar": {
+  "wr": 0.55,
+  "pf": 1.5,
+  "dd_pct": 15.0,
+  "min_n": 30
+ },
+ "note": "BUDGET_STOP resume-safe; two runner instances raced (disclosed); dedupe kept first occurrence per candidate_id (exact-duplicate rows only)"
+}
