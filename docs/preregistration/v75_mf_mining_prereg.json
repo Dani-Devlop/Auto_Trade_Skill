@@ -6,7 +6,6 @@
  "non_overlap_prev_ids": 17134,
  "pool_size": 40992,
  "generated_unique": 12000,
- "candidates_sha16": "b64cd8bc323d7aaa",
  "runner": "scripts/v75_grid_device.py (v712_grid_device path-patch variant; engine-exact v68 helpers; BAR wr0.55/pf1.5/dd15/n30 binding)",
  "aggregate_bar_md5": {
   "exp_R_gt": 0.0,
@@ -16,9 +15,9 @@
   "note": "MD5 breadth-triage aggregate ONLY; binding bar for promotion unchanged (55/1.5/15/30 + WF + BH-FDR)"
  },
  "prereg_first": true,
- "utc": "2026-12-31T11:23:00Z",
+ "utc": "2026-12-31T11:26:18Z",
  "library_file": "data/knowledge/knowledge_library_v75.json",
- "library_sha16": "daf09d1ace9dad6a",
+ "library_sha16": "c6afc22ef64e7963",
  "templates_added": 82,
  "template_count_total": 204
 }

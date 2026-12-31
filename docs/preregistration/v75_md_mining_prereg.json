@@ -6,7 +6,6 @@
  "non_overlap_prev_ids": 17134,
  "pool_size": 14628,
  "generated_unique": 12000,
- "candidates_sha16": "0a6e948eb733bd48",
  "runner": "scripts/v75_grid_device.py (v712_grid_device path-patch variant; engine-exact v68 helpers; BAR wr0.55/pf1.5/dd15/n30 binding)",
  "aggregate_bar_md5": {
   "exp_R_gt": 0.0,
@@ -16,5 +15,5 @@
   "note": "MD5 breadth-triage aggregate ONLY; binding bar for promotion unchanged (55/1.5/15/30 + WF + BH-FDR)"
  },
  "prereg_first": true,
- "utc": "2026-12-31T11:23:00Z"
+ "utc": "2026-12-31T11:26:18Z"
 }
