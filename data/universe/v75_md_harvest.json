@@ -1,0 +1,26 @@
+{
+ "schema": "v75-md-partial-harvest",
+ "utc": "2026-12-31T12:34:31Z",
+ "rows_in_results": 2401,
+ "evaluated": 2401,
+ "binding_bar_passers": 30,
+ "binding_bar": {
+  "wr": 0.55,
+  "pf": 1.5,
+  "dd": 15.0,
+  "n": 30
+ },
+ "md5_triage_passers": 68,
+ "md5_aggregate": {
+  "exp_R_gt": 0,
+  "pf": 1.3,
+  "dd": 20.0,
+  "wr": 0.45
+ },
+ "bh_fdr": {
+  "method": "binomial-WR p0=0.5 normal-approx (disclosed)",
+  "n_tested": 1722,
+  "q_le_0.05": 10
+ },
+ "disclosure": "PARTIAL: grid budget 240min/leg; resume-safe; final counts at completion (next harvest)"
+}
