@@ -31,7 +31,7 @@ import json
 import pathlib
 import re
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIB = ROOT / "data" / "knowledge" / "knowledge_library_v68.json"
 CAND = ROOT / "data" / "knowledge" / "knowledge_candidates_v68.jsonl"
 PREREG = ROOT / "docs" / "preregistration" / "v68_knowledge_mining_prereg.json"

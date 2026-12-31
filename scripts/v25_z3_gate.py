@@ -6,7 +6,7 @@ Writes data/battery/trackd_v25_gate.json. NO decisions outside the pre-registere
 import json, pathlib, sys
 import numpy as np
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from v25_z3_trackd_backtest import cscv_pbo, bh_fdr  # noqa: E402
 

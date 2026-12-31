@@ -57,13 +57,21 @@ def _restore():
 # resolution (ModuleNotFoundError). Removing ONLY the staging entries (and any
 # staging-rooted cached modules) is the minimal invariant we need.
 _STAGING_MARK = "z4a_staging"
+# v75 MN0: the v53.2 disease generalized — authoring-era scripts (v573_wa1_engine,
+# v68_grid, ...) carry hardcoded authoring-sandbox ROOTs ("/home/z/my-project/
+# repo-work/...") AND module-level sys.path.insert of those paths, which poisons
+# RUN-TIME module resolution for every later test in any OTHER checkout (observed
+# verbatim this cycle: import v14_pusher resolved to the stale repo-work copy
+# lacking sync_and_push -> 2 R156 heal-fixture failures). Purge those entries +
+# evict their cached modules exactly like the staging purge. Purely test hygiene.
+_SHADOW_MARKS = (_STAGING_MARK, "repo-work")
 
 
 def _restore_syspath():
-    sys.path[:] = [p for p in sys.path if _STAGING_MARK not in str(p)]
+    sys.path[:] = [p for p in sys.path if not any(m in str(p) for m in _SHADOW_MARKS)]
     for _name, _mod in list(sys.modules.items()):
         _f = getattr(_mod, "__file__", None)
-        if _f and _STAGING_MARK in str(_f):
+        if _f and any(m in str(_f) for m in _SHADOW_MARKS):
             del sys.modules[_name]
 
 

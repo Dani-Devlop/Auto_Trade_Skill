@@ -28,7 +28,7 @@ import itertools
 import json
 import pathlib
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIB68 = ROOT / "data/knowledge/knowledge_library_v68.json"
 LIB70 = ROOT / "data/knowledge/knowledge_library_v70.json"
 CAND70 = ROOT / "data/knowledge/knowledge_candidates_v70.jsonl"

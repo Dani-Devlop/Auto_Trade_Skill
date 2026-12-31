@@ -11,7 +11,7 @@ Usage: v32_p3_dossier.py --dry-run V10-024378 | --candidate <id> (only after gat
 """
 import argparse, json, pathlib, time
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOSS = ROOT / "docs" / "dossiers"
 
 TEMPLATE = """# PROMOTION DOSSIER — {cell}

@@ -7,7 +7,7 @@ import sys
 import time
 
 FETCH = pathlib.Path("/tmp/v37fetch")
-REPO = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+REPO = pathlib.Path(__file__).resolve().parents[1]
 HIST_CONST = 8125655
 V36_LAST = {"fwd": 0, "res": 51, "track_e": 5, "track_f": 2, "track_g": 0,
             "track_k": 0, "track_h34": 0, "track_l2": 0, "track_m": 0, "track_n": 0}

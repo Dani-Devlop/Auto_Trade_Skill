@@ -14,7 +14,7 @@ import urllib.request
 
 import numpy as np
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 HIST = ROOT / "data/universe/histdata"
 BNV = ROOT / "data/universe/binance_vision"
 PREREG = json.loads((ROOT / "docs/preregistration/v58_va_allpairs_prereg.json").read_text())

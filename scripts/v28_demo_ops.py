@@ -28,7 +28,7 @@ import pathlib
 import sys
 import time
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 LOCK_RC = 7  # R1/R14: nothing executes while pass_set=0
 MAX_OPEN = 3

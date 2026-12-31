@@ -11,7 +11,7 @@ from collections import defaultdict
 
 import numpy as np
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/battery/v50_xe2_cost_tca.json"
 
 snaps = [json.loads(l) for l in open("/tmp/broker_snaps.jsonl") if l.strip()]

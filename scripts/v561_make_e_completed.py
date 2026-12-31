@@ -10,7 +10,7 @@ import hashlib
 import pathlib
 import re
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "scripts/v54_families_e.py"
 DST = ROOT / "scripts/v561_families_e_completed.py"
 

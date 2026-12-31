@@ -22,7 +22,7 @@ import json
 import pathlib
 from collections import Counter
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data" / "universe" / "universe_ledger_v68.jsonl"
 SUMMARY = ROOT / "data" / "universe" / "universe_ledger_v68_summary.json"
 REPAIR_LEDGER = ROOT / "data" / "universe" / "repair_ledger_v68.jsonl"

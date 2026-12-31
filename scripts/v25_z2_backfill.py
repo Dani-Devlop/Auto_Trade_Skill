@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse, gzip, hashlib, json, pathlib, sys, time
 import urllib.error, urllib.request
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 HIST = ROOT / "data" / "historical"
 FWD_START = 1797094434  # 2026-12-12T16:53:54Z
 DAY = 86400

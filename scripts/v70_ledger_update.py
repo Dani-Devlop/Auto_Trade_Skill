@@ -22,7 +22,7 @@ from __future__ import annotations
 import json
 import pathlib
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 U68 = ROOT / "data/universe/universe_ledger_v68.jsonl"
 CAND = ROOT / "data/knowledge/knowledge_candidates_v70.jsonl"
 REP = ROOT / "data/universe/repair_ledger_v70.jsonl"

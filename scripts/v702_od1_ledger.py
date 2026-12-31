@@ -22,7 +22,7 @@ import json
 import pathlib
 import time
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data/universe/universe_ledger_v70.jsonl"
 OUT = ROOT / "data/universe/universe_ledger_v702.jsonl"
 OUTS = ROOT / "data/universe/universe_ledger_v702_summary.json"

@@ -6,7 +6,7 @@ Files stored local-only (VA precedent: data heavy, manifest committed).
 Failures disclosed verbatim (invalid/delisted tickers never substituted)."""
 import hashlib, json, pathlib, time, urllib.request, urllib.error, gzip, io, sys
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 BNV = ROOT / "data/universe/binance_vision"
 HIST = ROOT / "data/universe/histdata"

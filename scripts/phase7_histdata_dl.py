@@ -16,7 +16,7 @@ import datetime as dt
 import numpy as np
 import requests
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 HIST = ROOT / "data" / "universe" / "histdata"
 CKPT = ROOT / "docs" / "bridge" / "phase7_checkpoints"
 

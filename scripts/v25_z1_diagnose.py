@@ -11,7 +11,7 @@ NO strategy change, NO bar change: diagnosis only.
 """
 import json, pathlib, collections, sys
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 FWD = ROOT / "data" / "forward"
 
 TRACK_A = ["V10-017850", "V10-017900", "V10-017853"]

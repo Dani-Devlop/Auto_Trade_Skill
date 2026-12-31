@@ -11,7 +11,7 @@ LOCKED: model outputs feed the demo runbook + sizing ONLY; no order path touches
 """
 import json, math, pathlib, time
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "battery" / "execution_quality_model_v32.json"
 A, B = 0.55, 1.85  # pinned: slip_bps = A*spread_bps + B*vol_bps_proxy (calibration note below)
 

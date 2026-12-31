@@ -13,7 +13,7 @@ Prints verdict; exit 1 on any FAIL.
 import json, pathlib, sys
 
 FETCH = pathlib.Path("/tmp/v35fetch")
-REPO = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+REPO = pathlib.Path(__file__).resolve().parents[1]
 HIST_CONST = 8125655
 V34_LAST = {"fwd": 0, "res": 51, "track_e": 5, "track_f": 2, "track_g": 0, "track_k": 0, "track_h34": 0}
 FETCH_SHA = "1bf61dac4a2267bc25c64672e7b58d70a39053a7ff87f219e0850a1745e6a063"

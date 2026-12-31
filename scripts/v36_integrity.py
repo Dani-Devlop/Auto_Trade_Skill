@@ -17,7 +17,7 @@ Prints verdict JSON; exit 1 on any FAIL.
 import json, pathlib, sys
 
 FETCH = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/v36fetch")
-REPO = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+REPO = pathlib.Path(__file__).resolve().parents[1]
 HIST_CONST = 8125655
 # last-known forward counters at the v36 fetch baseline (v35.1 cycle-1 final fetch)
 V35_LAST = {"fwd": 0, "res": 51, "track_e": 5, "track_f": 2, "track_g": 0,

@@ -8,7 +8,7 @@ executor (ZB0/ZC2 pattern). Idempotent: exits 0 no-op if already patched.
 """
 import hashlib, json, pathlib, sys
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 EX = ROOT / "scripts/v14_executor.py"
 SPEC_PATH = ROOT / "data/preregistration/trackvwa_cells_v573.json"
 

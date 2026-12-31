@@ -13,7 +13,7 @@ import paramiko
 
 HOST, PORT, USER = "tramway.proxy.rlwy.net", 53142, "root"
 PW_FILE = "/home/z/my-project/.sshpw"
-REPO = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+REPO = pathlib.Path(__file__).resolve().parents[1]
 DEST = REPO / "data" / "forward" / "broker"
 REMOTE_BASE = "/root/.wine/drive_c/users/root/Application Data/MetaQuotes/Terminal/Common/Files/bridge"
 SYMS = ["EURUSD", "XAUUSD", "XAGUSD", "CHFJPY"]

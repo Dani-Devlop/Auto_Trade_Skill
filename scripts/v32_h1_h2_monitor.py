@@ -10,7 +10,7 @@ MC is informational and NEVER summed with anything (never-summed discipline).
 """
 import json, math, pathlib, random
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 FWD = ROOT / "data" / "forward"
 RUNGS = [0.0025, 0.0050, 0.0075, 0.0100]
 MC_PATHS, MC_SEED = 20000, 20260917

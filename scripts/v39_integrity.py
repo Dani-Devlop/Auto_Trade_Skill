@@ -9,7 +9,7 @@ import sys
 import time
 
 FETCH = pathlib.Path("/tmp/v37fetch")
-REPO = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+REPO = pathlib.Path(__file__).resolve().parents[1]
 HIST_CONST = 8125655
 # v39.1 AF4 rebaseline: research 94/95 -> full C-pool coverage (all 18 C cells now write
 # per-trade npz; pre-AF4 only 2 had battery-side npz) - one-time accounting correction,

@@ -13,7 +13,7 @@ gated (R12/R25); NO auto-promotion (R25).
 """
 import json, pathlib, time
 
-ROOT = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 FWD = ROOT / "data" / "forward"
 OUT = FWD / "reports" / "v34_z7_n30_readiness.json"
 COUNTED_PREFIXES = ("V10-", "TRACKF-", "TRACKG-", "TRACKK-", "TRACKH34-", "TRACKL2-",

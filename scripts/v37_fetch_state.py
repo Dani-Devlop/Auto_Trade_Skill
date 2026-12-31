@@ -40,7 +40,7 @@ subprocess.run(["tar", "xzf", "/tmp/v37fetch.tgz", "-C", "/tmp/v37fetch"])
 n_files = sum(1 for _ in pathlib.Path("/tmp/v37fetch").rglob("*") if _.is_file())
 print("extracted files:", n_files)
 # refresh repo data/forward copies (the pusher whitelist surface)
-repo = pathlib.Path("/home/z/my-project/repo-work/Auto_Trade_Skill")
+repo = pathlib.Path(__file__).resolve().parents[1]
 copied = 0
 for p in pathlib.Path("/tmp/v37fetch").rglob("*"):
     if not p.is_file():
