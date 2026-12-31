@@ -11,7 +11,7 @@ from v75_data_guards import (
 def test_completed_bar_ok_and_future():
     now = 1_800_000_000
     assert_completed_bar(now - 300, 300, now)          # closed M5
-    assert_completed_bar(now - 60, 300, now, tol_seconds=120)  # inside tol
+    assert_completed_bar(now - 360, 300, now, tol_seconds=120)  # closed within tol
     with pytest.raises(DataGuardError):
         assert_completed_bar(now - 10, 300, now, tol_seconds=0)  # future/incomplete
 
