@@ -1,0 +1,16 @@
+{
+ "schema": "v712-qa2-repair2-evidence",
+ "utc": "2026-12-30T22:38:37Z",
+ "procs": {
+  "terminal": "2294 /root/Metatrader/terminal64.exe /portable /config:/root/ats/device_run/mt5_login.ini"
+ },
+ "bridge_15557": {
+  "error": "Resource temporarily unavailable"
+ },
+ "bridge_15558": {
+  "error": "Resource temporarily unavailable"
+ },
+ "bin_terminal64.exe": 127725264,
+ "bin_metaeditor64.exe": 60826856,
+ "bin_MQL5_Experts_ATS_Bridge.ex5": 58848
+}

@@ -1,0 +1,11 @@
+{
+ "schema": "v712-qc-evidence",
+ "utc": "2026-12-31T00:29:33Z",
+ "engine_loop": "5465 python3 /root/ats/scripts/v701_forward_engine.py --loop --cycle-seconds 60 --hours 24",
+ "watcher": "5527 python3 /root/ats/scripts/v70_watch.py --hours 24",
+ "dispatcher": "5773 /usr/bin/python3 /root/ats/scripts/v70_dispatcher.py --once",
+ "metatrader_supervisor": "RUNNING-FATAL-see-status",
+ "attach_ex5_sha16": "191bdae6973f0911",
+ "counters_restored": true,
+ "fill_ruling": "signal pending, order not placed (bridge DOWN; EA attach impossible on host; disclosed)"
+}

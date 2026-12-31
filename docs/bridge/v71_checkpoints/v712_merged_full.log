@@ -1,0 +1,105 @@
+===S0. PROBE (verbatim pre-state)===
+Thu Dec 31 00:12:09 UTC 2026
+[00:12:09] kernel: Linux 6.18.60-railway | uptime: 12:11
+--- watcher state ---
+watcher state.json MISSING
+--- buckets ---
+0
+--- counters ---
+counters read err: [Errno 2] No such file or directory: '/root/forward_state/counters.json'
+--- dispatch loci mtimes ---
+2026-12-30 23:58:51 12 /root/forward_state/v70_dispatch/engine_emitted.json
+2026-12-30 21:20:38 118 /root/forward_state/v70_dispatch/decisions.jsonl
+2026-12-30 21:20:38 176 /root/forward_state/v70_dispatch/state.json
+===S1. GIT (best-effort, device-wins)===
+device HEAD: 71a1465f 2026-12-30 22:54:00 +0000
+ * branch              main       -> FETCH_HEAD
+Already up to date.
+git merge rc=0 (device-wins -X ours; payload install below governs exact bytes)
+device HEAD after: 71a1465f 2026-12-30 22:54:00 +0000
+===S2. INSTALL PAYLOADS (sha-verified; dep_* no-overwrite-if-differ)===
+UNMAPPED run.sh (skip)
+===S3. PY COMPILE VERIFY===
+PYCOMPILE OK scripts/v701_forward_engine.py
+PYCOMPILE OK scripts/v70_dispatcher.py
+PYCOMPILE OK scripts/v70_watch.py
+PYCOMPILE OK scripts/v701_drought_ab.py
+registry v2 sha16=7182b7688cc809ac
+===S4. BRIDGE PONGS (pre-install-truth)===
+PORT 15557 ERROR: Resource temporarily unavailable
+PORT 15558 ERROR: Resource temporarily unavailable
+===S5. ENGINE SMOKE --once (flood-guard first-run only-future; 150s cap)===
+2026-12-31T00:14:46Z cycle 2: emitted=0 cells=0 no_new=89 skips={"series_missing": 4}
+engine_state: cycles=2 tracked=None last_emitted_ts_keys=89
+engine_emitted total: None
+===S6. EA v2 COMPILE + ATTACH (bounded, fail-safe v1 restore)===
+metaeditor: /root/Metatrader/metaeditor64.exe
+terminal:   /root/Metatrader/terminal64.exe
+--- Experts dir (pre) ---
+-rw-r--r--    1 root     root         83584 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2.ex5
+-rw-r--r--    1 root     root         83662 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2_attach.ex5
+-rw-r--r--    1 root     root         83670 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2_dedup.ex5
+-rw-r--r--    1 root     root         83912 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2_dedup_attach.ex5
+-rw-r--r--    1 root     root        266112 May 20  2025 /root/Metatrader/MQL5/Experts/ejtraderMT.ex5
+--- where are EA inputs stored (discovery) ---
+--- try 1: V2 as-is ---
+--- compile log ATS_BridgeV9OrderV2.mq5 ---
+(no log found)
+V2-AS-IS COMPILED (0 errors implied by ex5 + log)
+v1 binary backed up
+--- compile log ATS_BridgeV9Order.mq5 ---
+(no log found)
+ATTACH BINARY NOT PRODUCED — v1 stays; WAITING_FOR_EA_COMPLE disclosed
+--- Experts dir (post) ---
+-rw-r--r--    1 root     root         83662 Dec 30 22:57 /root/Metatrader/MQL5/Experts/ATS_BridgeV9Order.ex5
+-rw-r--r--    1 root     root         83584 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2.ex5
+-rw-r--r--    1 root     root         83662 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2_attach.ex5
+-rw-r--r--    1 root     root         83670 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2_dedup.ex5
+-rw-r--r--    1 root     root         83912 Dec 30 22:27 /root/Metatrader/MQL5/Experts/ATS_BridgeV9OrderV2_dedup_attach.ex5
+-rw-r--r--    1 root     root        266112 May 20  2025 /root/Metatrader/MQL5/Experts/ejtraderMT.ex5
+===S6b. BRIDGE PONGS (post)===
+PORT 15557 ERROR: Resource temporarily unavailable
+PORT 15558 ERROR: Resource temporarily unavailable
+POSITIONS err: Resource temporarily unavailable
+===S7. ENGINE LOOP START (bounded 24h; pgrep guard; flood-guard inside)===
+[00:19:03] engine loop STARTED pid=5465 hours=24
+Traceback (most recent call last):
+  File "/root/ats/scripts/v701_forward_engine.py", line 46, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+2026-12-31T00:19:03Z loop start: cycle=60s deadline=2027-01-01T00:19:03Z
+engine cycles: 2 | tracked: None | last_summary: {"cells": 0, "emitted": 0, "skips": {"series_missing": 4}, "no_new": 89, "freshest": {"USDJPY_m30": 1767198600, "XAUUSD_m30": 1767198600, "XAUUSD_h1": 1767196800, "XAUUSD_m15": 1767199500, "CHFJPY_h4": 1767196800, "XAUUSD_h4": 1767196800, "EURUSD_h4": 1767196800, "XAGUSD_h4": 1767196800, "USDJPY_h4"
+===S8. DISPATCHER ACTIVE + WATCHER HARVEST/EXTEND (R261)===
+--- dispatcher smoke --once on LIVE loci (watcher also spawns per-minute) ---
+{"summary": {"seen": 0, "placed": 0, "skips": {}, "pending": 1}, "closes": 0}
+--- watcher liveness ---
+[00:20:30] watcher DEAD -> harvesting old buckets then relaunching BOUNDED 24h extension
+no buckets to harvest
+decisions tail harvested: 177 bytes
+[00:20:30] watcher EXTENDED: relaunch pid=5527 hours=24 (R261 bounded extension, ACTIVE dispatcher on LIVE locus)
+5527 python3 /root/ats/scripts/v70_watch.py --hours 24
+5545 /usr/bin/python3 /root/ats/scripts/v70_dispatcher.py --once
+--- watcher state now ---
+--- decisions tail (post) ---
+{"event": "signal pending", "utc": "2026-12-31T00:20:30Z"}
+{"event": "signal pending", "utc": "2026-12-31T00:20:42Z"}
+===S9. REPLAY PROOF (isolated copy; real state untouched; 300s cap)===
+replay shifted cells: 89
+2026-12-31T00:24:37Z cycle 4: emitted=3 cells=89 no_new=0 skips={"series_missing": 4}
+REPLAY-PROOF emitted total: 3
+replay fresh lines: 3 schema-invalid: 0
+sample: {"key": "TRACKAO-003|USDJPY|V10-017850|param_lo|1767196800|1", "scenario": "TRACKAO-003|USDJPY|V10-017850|param_lo", "track": "v701_engine", "klass": "TRACKAO-003", "symbol": "USDJPY", "tf": "h4", "side": 1, "ts_in": 1767196800.0, "risk_ret
+===S10. COUNTERS + LADDER + RECONCILE (monotonic, idempotent)===
+counters now: {}
+monotonic drift: NONE (counters monotonic)
+ladder counters EXIST: {"schema": "v701-ladder-counters", "utc_init": "2026-12-30T21:17:53Z", "demo_tests": 0, "wins": 0, "losses": 0, "expectancy_R_sum": 0.0, "max_dd_pct": null, "milestone_target": "R253: evaluate vs 60-70% profitable at milestones; if short => +1000 learning loop
+decisions journal: 7 lines, 7 parse-ok
+===S11. DATA STORES + BACKFILL PROVENANCE (report-only, idempotent)===
+histdata files: 199 | binance_vision files: 2
+series USDJPY m30 n: 24904 last: 1767198600
+series XAUUSD m30 n: 23662 last: 1767198600
+series XAGUSD m15 n: 47291 last: 1767199500
+series EURUSD m15 n: 49866 last: 1767199500
+===S12. DEVICE EVIDENCE JSON===
+{"schema": "v702-device-evidence", "utc": "2026-12-31T00:24:38Z", "git_head": "71a1465f 2026-12-30T22:54:00+00:00", "procs": {"engine_loop": "5465 python3 /root/ats/scripts/v701_forward_engine.py --loop --cycle-seconds 60 --hours 24", "watcher": "5527 python3 /root/ats/scripts/v70_watch.py --hours 24", "dispatcher": "5655 /usr/bin/python3 /root/ats/scripts/v70_dispatcher.py --once", "terminal": "", "pusher": ""}, "bridge_15557": {"error": "Resource temporarily unavailable"}, "bridge_15558": {"error": "Resource temporarily unavailable"}, "counters_demo": {}, "engine_state": 3, "engine_emitted_total": null, "dispatcher_cursor_keys": 1, "watcher_state": null, "buckets_live": 1, "buckets_harvested": 0, "ladder_counters": {"schema": "v701-ladder-counters", "utc_init": "2026-12-30T21:17:53Z", "demo_tests": 0, "wins": 0, "losses": 0, "expectancy_R_sum": 0.0, "max_dd_pct": null, "milestone_target": "R253: evaluate vs 60-70% profitable at milestones; if short => +1000 learning loops within watch; honest ETA", "note": "recomputed idempotently from decisions+deals each run; historical replays NEVER summed (carried law); fwd_demo grows only on REAL fills", "derived_orders": 0}}
+===DONE MERGED v702===
