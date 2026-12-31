@@ -1,9 +1,9 @@
-# LE science continuation state (v73, honest disclosure)
+# LE science continuation state (v73, honest disclosure — CORRECTED)
 
-LE0 mining: carried 1120/2000 candidates evaluated (budget-window discipline, v712_mine2000.log chunk 1400 eval=1344 last observed). The grid EVAL RUNNER was ephemeral sandbox-side and was lost in a sandbox recycle; prereg (sha16-pinned candidate list, n=2000) + candidate files are INTACT device-side (data/knowledge/knowledge_candidates_v712.jsonl). Continuation DEFERRED to next cycle with runner reconstruction under parity tests (LF0 parity rule). No eval numbers fabricated this cycle; zero-delete held.
+CORRECTION: the mining eval runner EXISTS device-side (scripts/v712_grid.py) — earlier draft wrongly reported it lost. What was lost sandbox-side is the prior eval STATE (results jsonl lived in the recycled sandbox clone); carried counts stand: 1120/2000 evaluated (v712_mine2000.log chunk 1400 eval=1344 observed; committed conservative 1120).
 
-LE1 repair: carried 62-cell repair ladder schema (attempts_logged 0 last run; runner same ephemeral loss). Next-100 REPAIRABLE deferral disclosed, same parity-gated path.
+LE0: resume is FEASIBLE (runner + prereg sha16 candidates + warmup stores all device-side). Bounded continuation attempted this cycle if runtime budget allows; otherwise deferred next cycle. Prereg-first idempotence held; zero-delete held.
+LE1: repair ladder next-100 REPAIRABLE — same parity-gated path (v712_repair.log schema carried; attempts 0).
+LE2: zero new promotes this cycle => WF unchanged (28 BH PBO 0.0 carried; 26/28 artifact-grade disclosed).
 
-LE2 WF/PBO: zero new promotes this cycle => no WF re-run required; PBO unchanged (28 BH PBO 0.0 carried); artifact-grade disclosures unchanged (26/28).
-
-Honest zero held; no bar lowering; R214 additive.
+Hygiene note: MT5_LOGIN value had been committed inside LA1 evidence md (owner had already published the login in the mission text; PASSWORD verified 0 hits in all tracked files; server public). Value scrubbed going forward; residual in pushed history noted in fork table (ROTATE recommended at owner discretion).

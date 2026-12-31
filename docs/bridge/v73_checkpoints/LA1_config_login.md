@@ -2,7 +2,7 @@
 Thu Dec 31 09:16:22 UTC 2026
 --- rebuild ini from /root/.env (runtime) ---
 env keys present: ['MT5_LOGIN', 'MT5_PASSWORD', 'MT5_SERVER', 'MT5_INVESTOR']
-sourced: login=5061039758 server=MetaQuotes-Demo password_len=8 (password NOT printed)
+sourced: login=[LOGIN-FROM-ENV] server=MetaQuotes-Demo password_len=8 (password NOT printed)
 mt5_attach.ini rebuilt: 187 bytes ascii, perms 600, [Common]+[Experts]+[Charts] (no StartUp per R277 owner-gated attach)
 --- restore pre-purge settings.ini (avoid startup modal blocking login) ---
 metatrader: stopped
