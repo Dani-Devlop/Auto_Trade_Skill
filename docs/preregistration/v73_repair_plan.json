@@ -1,0 +1,29 @@
+{
+ "schema": "v73-fc-repair-prereg",
+ "utc_authored": "2026-12-31T13:02:52Z",
+ "mission": "PHASE 9D-MASSIVE (v73) MISSION FC \u2014 REPAIR LADDER 200 CELLS",
+ "owner_words": "REPAIR-LADDER; FORCE-REAL-EXECUTION (R286-R289)",
+ "selection": "unique candidate_id from carried grid results (grid_v712, grid_v75md, grid_v70_results_v2, grid_v70_results, grid_v68); require n>=30 AND bar_pass=false AND candidate resolvable in knowledge_candidates files; ranked by gate-proximity ascending; first 200 taken",
+ "proximity_weights": {
+  "wr": 0.55,
+  "pf": 0.25,
+  "dd": 0.15,
+  "n": 0.05,
+  "note": "disclosed linear proximity to binding bar; not a promotion bar"
+ },
+ "rungs": {
+  "R1_tf_shift": "adjacent TFs in ladder m5<m15<h1<h4<d1 (up to 2 variants)",
+  "R2_regime_filter": "regime in {trend,range,all} excluding current (up to 2 variants)",
+  "R3_session_filter": "session in {asia,london,ny,all} excluding current (up to 2 variants)",
+  "R4_entry_confluence": "engine-exact confluence_rows with entry_quality DEMO_RELAXED threshold",
+  "R5_param_tune": "only when candidate params contain numeric values; +/-25% (max 2 keys)"
+ },
+ "promotion_rule": "rung passes BINDING bar (wr>0.55, pf>1.5, dd<15, n>=30) while the base cell does NOT pass; binding bar UNCHANGED (no bar lowering R1/R111)",
+ "improvement_rule": "proximity decreases vs base without promotion; logged as improved_not_promoted",
+ "logging": "ALL attempts logged verbatim to data/universe/v73_repair_results.jsonl (incl fails)",
+ "engine": "v68_grid engine-exact helpers (completed-bar R220, cost-aware, no lookahead)",
+ "budget_min": 95,
+ "resume_safe": "cells already attempted (any row with same cell id) are skipped on restart",
+ "no_peek": "this plan is committed BEFORE any ladder run; results file created only after commit",
+ "target_from_directive": "repair success-rate (promoted/attempted) shown; top-20 improvements table"
+}

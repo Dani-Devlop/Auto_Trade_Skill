@@ -1,0 +1,5 @@
+#!/bin/sh
+# v63 R266-patched: wine 11.21 chroot prefix init (idempotent); hold envstart RUNNING without wine4 procs
+WINEPREFIX=/root/.wine WINEARCH=win64 HOME=/root DISPLAY=:0 WINEDEBUG=-all \
+  /usr/bin/chroot /opt/wine-edge /usr/bin/wineboot -u
+exec sleep infinity
