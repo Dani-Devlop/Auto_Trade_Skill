@@ -1,0 +1,36 @@
+{
+ "schema": "v75-mo2-leadlag",
+ "utc": "2026-12-31T11:36:03Z",
+ "pairs": {
+  "BTCUSDT->ETHUSDT": {
+   "n": 17159,
+   "lag": 0,
+   "corr": 0.8343,
+   "note": "positive lag = leader by lag bars"
+  },
+  "EURUSD->GBPUSD": {
+   "n": 12467,
+   "lag": 0,
+   "corr": 0.5488,
+   "note": "positive lag = leader by lag bars"
+  },
+  "USDJPY->EURJPY": {
+   "n": 12444,
+   "lag": 0,
+   "corr": 0.3066,
+   "note": "positive lag = leader by lag bars"
+  },
+  "XAUUSD->XAGUSD": {
+   "n": 11830,
+   "lag": 0,
+   "corr": 0.0593,
+   "note": "positive lag = leader by lag bars"
+  },
+  "EURUSD->USDJPY": {
+   "n": 12451,
+   "lag": 0,
+   "corr": -0.3201,
+   "note": "positive lag = leader by lag bars"
+  }
+ }
+}

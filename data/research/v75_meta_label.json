@@ -1,0 +1,20 @@
+{
+ "schema": "v75-mo5-meta-label",
+ "n_train": 1191,
+ "n_test": 511,
+ "base_rate": 0.9452,
+ "best": {
+  "lam": 0.1,
+  "logloss": 0.2079,
+  "acc": 0.9452
+ },
+ "features": [
+  "const",
+  "hour/24",
+  "dow/7",
+  "cell_positive_mean (thin; disclosed)"
+ ],
+ "labeling": "triple-barrier +-1R with trade-horizon timeout (R-unit barriers; disclosed)",
+ "purge_embargo": "1-day embargo on entry ts; purged split",
+ "honest_note": "thin feature set (entry-time only); NOT a validated predictor; no promotion claim"
+}

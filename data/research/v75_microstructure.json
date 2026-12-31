@@ -1,0 +1,10 @@
+{
+ "schema": "v75-mo1-micro",
+ "utc": "2026-12-31T11:36:03Z",
+ "funding": {
+  "status": "FETCH_BLOCKED:HTTPError"
+ },
+ "taker_store": "data/altdata/taker (carried store)",
+ "obi": "NO L2 store -> honest zero",
+ "note": "no fabrication"
+}

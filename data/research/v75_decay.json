@@ -1,0 +1,12 @@
+{
+ "schema": "v75-mo11-decay",
+ "utc": "2026-12-31T11:36:03Z",
+ "lifecycle": {
+  "forward_start_utc": "2026-12-12T16:53:54Z",
+  "days_elapsed": 19,
+  "alpha_half_life_days": 30,
+  "retire_rule": "half-life<30d => retire verbatim (MO12)",
+  "status": "NO_FORWARD_ACCRUAL_YET (fwd_demo=0; no alpha decay computable from forward counters) -> HONEST ZERO",
+  "next_check": "on first forward fills or next cycle"
+ }
+}
