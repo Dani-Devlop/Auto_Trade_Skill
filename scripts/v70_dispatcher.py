@@ -601,22 +601,48 @@ def process_signals(st: dict, t: float | None = None) -> dict:
 
 
 def reconcile_closes(st: dict) -> list:
-    """Detect tracked positions no longer open; record equity-delta exit."""
+    """Detect tracked positions no longer open; record equity-delta exit.
+
+    v79.2 LIVE-PASS FIX (first dispatcher pass against a real bridge,
+    2027-01-01T06:45:59Z): the V9Order EA replies
+    {"status":"OK","data":[{ticket,symbol,side,lots,price_open},...]}
+    where `data` is a LIST and carries NO `key` field. The old code did
+    pos_rep.get("data", {}).get("positions", []) -> AttributeError
+    ('list' object has no attribute 'get') -> FATAL_CYCLE every pass.
+    Shape-tolerant now; open-position matching by SYMBOL (EA reports only
+    InpMagic positions; InpMaxOpen=1 per symbol => unambiguous), with
+    ticket-key match kept first when present.
+    """
     try:
         pos_rep = zreq(15558, {"action": "POSITIONS"})
-        cur = pos_rep.get("positions", pos_rep.get("data", {}).get("positions", [])) \
-            if isinstance(pos_rep, dict) else []
+        cur = []
+        if not isinstance(pos_rep, dict) or pos_rep.get("error"):
+            # fail-closed: bridge error => can NOT verify open positions =>
+            # DEFER reconcile (no PAPER_EXIT fabrications); retry next pass
+            return []
+        data = pos_rep.get("data")
+        if isinstance(data, list):
+            cur = [p for p in data if isinstance(p, dict)]
+        elif isinstance(data, dict):
+            cur = [p for p in (data.get("positions") or []) if isinstance(p, dict)]
+        if isinstance(pos_rep.get("positions"), list):
+            cur = [p for p in pos_rep["positions"] if isinstance(p, dict)]
     except Exception:
         return []
     cur_keys = set()
-    for p in cur or []:
+    cur_syms = set()
+    for p in cur:
         cur_keys.add(str(p.get("key", p.get("ticket", id(p)))))
+        if p.get("symbol"):
+            cur_syms.add(p.get("symbol"))
     closed = []
     for p in st.get("open_positions", []):
-        if p["key"] not in cur_keys:
+        still_open = p["key"] in cur_keys or p.get("symbol") in cur_syms
+        if not still_open:
             try:
                 acct = zreq(15558, {"action": "ACCOUNT"})
-                eq = float(acct.get("data", acct).get("equity", 0) or 0)
+                adata = acct.get("data") if isinstance(acct.get("data"), dict) else acct
+                eq = float(adata.get("equity", 0) or 0)
             except Exception:
                 eq = None
             rec = {"utc": time.strftime("%FT%TZ", time.gmtime()),
@@ -629,7 +655,7 @@ def reconcile_closes(st: dict) -> list:
             queue_tg(st, "v70 PAPER EXIT %s %s equity~%s" % (p["symbol"], p["side"], eq))
     if closed:
         st["open_positions"] = [p for p in st.get("open_positions", [])
-                                if p["key"] in cur_keys]
+                                if p["key"] in cur_keys or p.get("symbol") in cur_syms]
     return closed
 
 
