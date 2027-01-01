@@ -1,3 +1,28 @@
+# ⚠️🚧 WARNING — EXPERIMENTAL / TESTING ONLY 🚧⚠️
+
+**THIS PROJECT IS IN DEMO/PAPER TESTING. IT IS NOT READY FOR REAL-MONEY TRADING.**
+
+**HIGH RISK OF LOSING MONEY — DO NOT CONNECT REAL FUNDS. DO NOT USE FOR LIVE TRADING.**
+
+- All results are backtest/paper/demo simulations; past or simulated performance does NOT guarantee future results.
+- No validated live edge yet: first-confirm ABSENT; portfolio verdict REFUSE (p_ruin ≈ 0.9); rubric 77.0.
+- LIVE trading is HARD-LOCKED (rc=7) and requires explicit owner authorization; demo orders capped at 0.01 lots.
+- Nothing here is financial advice. Use at your own risk. See docs/SAFETY_WARNING.md.
+
+## Honest status (refreshed 2027-01-01 06Z)
+
+| item | status |
+|---|---|
+| Phase | TESTING (demo/paper only) |
+| LIVE | rc=7 HARD-LOCKED — separate owner word required |
+| Demo/paper | ACTIVE, tiny-size 0.01 lots max |
+| Tests | 959+ green (canonical bar; suite 971 incl. v76 pins: 969 passed / 2 device-gated skips at last full run) |
+| Rubric | 77.0 honest (no inflation) |
+| First-confirm | ABSENT (time-bound campaign) |
+| Portfolio verdict | REFUSE (p_ruin ≈ 0.9; CAPITAL locked) |
+
+---
+
 # chart-surgeon · Auto_Trade_Skill
 
 A general-purpose, free, open-source (MIT) AI trading skill for Claude Code, Claude Desktop, and any skill-capable agent. No signup, no paid API by default. Python 3.12, standard library only, fully offline. **Paper trading by default — the skill never places a live order without your explicit typed approval.**
