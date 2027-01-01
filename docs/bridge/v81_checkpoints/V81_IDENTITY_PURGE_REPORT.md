@@ -36,6 +36,7 @@
 
 ## 5. Disclosures (R301 — verbatim, no secrets)
 
+- Operational addendum (transparency): the first guarded pusher instance (PID 1701) showed a log gap after 15:41:46Z (likely a hung fetch with no timeout); a second instance was launched at 15:45:30Z which fetched/FF'd the device to `91824d14`. The overlap window was ~1 minute with zero commits from either instance; PID 1701 was then killed — exactly ONE pusher (PID 2891) remains running. Subsequent cycles healthy (`PUSH-GATE FRESH origin==device 91824d14` at 15:50:35Z).
 - **Old rewritten SHAs may remain reachable on GitHub** by direct sha URL (events/cache/forks) until GitHub GC. The full old->new mapping is in `docs/bridge/v81_checkpoints/v81_sha_map.csv` (1732 rows, committed). Key old tips: `4fa0b627...` (pre-v81 tip), `81f11728...` (pre-rewrite tip), root `67d578a1...` — all now superseded by the rewritten chain (`9c8a08f1...` etc.).
 - Historical documents referencing old SHAs are intentionally NOT edited (audit content is historical; the sha-map artifact is the canonical translation).
 - **GitHub Support purge-request template** for the owner: `GITHUB_SUPPORT_PURGE_REQUEST_TEMPLATE.md` (optional; submit only if owner wants cache eviction of old SHAs).
