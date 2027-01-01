@@ -242,14 +242,22 @@ def test_pipeline_order_placed_idempotent(tmp_path, monkeypatch):
 
 
 def test_pipeline_symbol_gate(tmp_path, monkeypatch):
+    # v79.2 EA-TRUTH SYNC: the dispatcher G3b pre-filter is now synced to the LIVE EA
+    # PONG allow_syms (R259 v2, 14 symbols). The old pin asserted EURUSD gets blocked
+    # by the stale v1 3-symbol set; EURUSD is in the live 14 -> the EA-gate skip now
+    # fires only for symbols OUTSIDE the live 14 (e.g., crypto/unknown).
     fresh_ts = d.now() - 400
-    # TRACKAK-006 ledger symbol = EURUSD (allowlisted) -> passes G3 symbol
-    # match, then blocked by EA gate (InpAllowSyms lacks EURUSD)
-    sig = _mk_signal("K3|1|1", scen="TRACKAK-006", ts_in=fresh_ts, sym="EURUSD")
+    # EURGBP: in the ledger allowlist (passes G3) but OUTSIDE the live EA 14-symbol
+    # allow_syms (PONG truth) -> blocked exactly at the EA gate, as designed.
+    sig = _mk_signal("K3|1|1", scen="TRACKAK-020", ts_in=fresh_ts, sym="EURGBP")
     _setup(tmp_path, monkeypatch, [sig])
     st = d.load_state()
     s = d.process_signals(st)
-    assert s["skips"].get("ea_symbol_not_allowed(EURUSD)", 0) == 1
+    assert s["skips"].get("ea_symbol_not_allowed(EURGBP)", 0) == 1
+    # and EURUSD must NOT be pre-filtered anymore (it proceeds past G3b or is gated
+    # later by cost-floor/quality — never by ea_symbol_not_allowed)
+    assert all(not k.startswith("ea_symbol_not_allowed(EURUSD")
+               for k in s["skips"])
 
 
 def test_pipeline_cost_floor_blocks(tmp_path, monkeypatch):

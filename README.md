@@ -16,7 +16,7 @@
 | Phase | TESTING (demo/paper only) |
 | LIVE | rc=7 HARD-LOCKED — separate owner word required |
 | Demo/paper | ACTIVE, tiny-size 0.01 lots max |
-| Tests | 959+ green (canonical bar; suite 971 incl. v76 pins: 969 passed / 2 device-gated skips at last full run) |
+| Tests | 978 passed / 0 failed / 2 device-gated skips (980-test suite incl. v76+v79 pins; 415.6s full run at v79.2 cycle-1 close) |
 | Rubric | 77.0 honest (no inflation) |
 | First-confirm | ABSENT (time-bound campaign) |
 | Portfolio verdict | REFUSE (p_ruin ≈ 0.9; CAPITAL locked) |
