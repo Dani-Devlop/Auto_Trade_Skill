@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -346,6 +347,22 @@ def main() -> int:
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    # v81 R300 IDENTITY-GUARD (fail-closed): assert repo identity == TRUE owner
+    # identity BEFORE any commit cycle. Foreign identity (container default
+    # "Z User <z@container>", typo-id lookalikes) => repair repo-locally to
+    # TRUE, or exit nonzero — never commit under a foreign identity (root-cause
+    # fix for the 2026-12-31 identity contamination disclosed in v81).
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ats_identity_guard as _guard
+        ok, gmsg = _guard.ensure_identity(fix=True)
+        log("R300 identity-guard: %s" % gmsg)
+        if not ok:
+            log("R300 identity-guard FATAL: refusing to run commit loop")
+            return 7
+    except Exception as e:  # noqa: BLE001
+        log("R300 identity-guard error: %s — aborting (fail-closed)" % e)
+        return 7
     state = {"t0": time.time(), "last_2h": 0.0, "last_1k": -1, "last_1k_fp": -1,
              "commits": 0, "broke": None}
     log("v14 pusher: every %ds%s" % (a.every, " dry-run" if a.dry_run else ""))
