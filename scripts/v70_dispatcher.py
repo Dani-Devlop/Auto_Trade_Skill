@@ -66,7 +66,11 @@ DAILY_LOSS_PCT = 3.0
 RISK_PER_TRADE_PCT = 0.5  # phase7_tiny_config risk_per_trade_pct
 DAILY_ORDER_CAP = 5
 MAX_CONCURRENT = 3
-EA_SYMBOLS = {"USDJPY", "XAUUSD", "XAGUSD"}  # InpAllowSyms (EA G4 truth)
+EA_SYMBOLS = {"USDJPY", "EURUSD", "GBPUSD", "AUDUSD", "NZDUSD", "USDCAD", "USDCHF",
+              "AUDJPY", "EURJPY", "GBPJPY", "CADJPY", "CHFJPY", "XAUUSD", "XAGUSD"}
+# ^ v79.2: synced to LIVE EA G4 truth — 15558 PONG verbatim allow_syms (14 = R259 v2
+#   allowlist: 12 FX + XAUUSD/XAGUSD). The old v1 3-symbol pre-filter contradicted the
+#   attached 9.10 EA and would have skipped 11/14 symbols at the dispatcher.
 CONTRACT_SIZE = {"XAUUSD": 100.0, "XAGUSD": 5000.0}  # FX=100000 default
 STALE_MULT = 2
 STALE_PAD_S = 1800
@@ -147,6 +151,24 @@ def check_adversarial_env() -> int:
                          "refuses (G0). LIVE locked without owner word.\n")
         return 7
     return 0
+
+
+def positions_from_reply(pos_rep):
+    """Shape-tolerant position list from a V9Order POSITIONS reply (v79.2 live fix).
+    Live EA replies {"status":"OK","data":[{ticket,symbol,side,lots,price_open},...]}
+    with `data` a LIST and NO `key` field. Legacy {"positions":[...]} and
+    data-as-dict tolerated. Error/unknown shape => None (UNVERIFIABLE: callers must
+    defer/skip - NEVER treat as verified-empty, NEVER fabricate position states)."""
+    if not isinstance(pos_rep, dict) or pos_rep.get("error"):
+        return None
+    data = pos_rep.get("data")
+    if isinstance(data, list):
+        return [p for p in data if isinstance(p, dict)]
+    if isinstance(data, dict):
+        return [p for p in (data.get("positions") or []) if isinstance(p, dict)]
+    if isinstance(pos_rep.get("positions"), list):
+        return [p for p in pos_rep["positions"] if isinstance(p, dict)]
+    return None
 
 
 def check_demo_account(acct: dict) -> tuple[bool, str]:
@@ -513,8 +535,11 @@ def process_signals(st: dict, t: float | None = None) -> dict:
                 dispatched.add(key)
                 continue
             pos_rep = zreq(15558, {"action": "POSITIONS"})
-            open_pos = pos_rep.get("positions", pos_rep.get("data", {}).get("positions", [])) \
-                if isinstance(pos_rep, dict) else []
+            open_pos = positions_from_reply(pos_rep)
+            if open_pos is None:
+                skip("positions_unverifiable(bridge_error)")
+                dispatched.add(key)
+                continue
             if len(open_pos) >= MAX_CONCURRENT:
                 skip("max_concurrent(%d)" % len(open_pos))
                 dispatched.add(key)
@@ -615,18 +640,11 @@ def reconcile_closes(st: dict) -> list:
     """
     try:
         pos_rep = zreq(15558, {"action": "POSITIONS"})
-        cur = []
-        if not isinstance(pos_rep, dict) or pos_rep.get("error"):
+        cur = positions_from_reply(pos_rep)
+        if cur is None:
             # fail-closed: bridge error => can NOT verify open positions =>
             # DEFER reconcile (no PAPER_EXIT fabrications); retry next pass
             return []
-        data = pos_rep.get("data")
-        if isinstance(data, list):
-            cur = [p for p in data if isinstance(p, dict)]
-        elif isinstance(data, dict):
-            cur = [p for p in (data.get("positions") or []) if isinstance(p, dict)]
-        if isinstance(pos_rep.get("positions"), list):
-            cur = [p for p in pos_rep["positions"] if isinstance(p, dict)]
     except Exception:
         return []
     cur_keys = set()
